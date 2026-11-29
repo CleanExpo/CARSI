@@ -736,6 +736,13 @@ export async function syncEnrollmentCompletion(
       initiatedByAdminEmail: options?.initiatedByAdminEmail ?? null,
     }).catch((e) => console.error('[enrollment] IICRC CEC auto-submit', enrollmentId, e));
   }
+
+  if (newlyGatedCompletion) {
+    const { notifyEnrollmentCourseComplete } = await import('@/lib/server/learner-lifecycle-nudges');
+    void notifyEnrollmentCourseComplete(enrollmentId).catch((e) =>
+      console.error('[enrollment] lifecycle completion nudge', enrollmentId, e),
+    );
+  }
 }
 
 export async function touchLessonProgress(params: {

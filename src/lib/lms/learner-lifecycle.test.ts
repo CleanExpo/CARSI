@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest';
 
 import {
   allowLifecycleEmail,
+  completionCertificateApiPath,
   completeDedupeKey,
+  courseIsPublishedForNudge,
+  enrollmentHasStarted,
   isNotStartedDue,
   isStalledDue,
   lifecycleNotificationContent,
@@ -42,5 +45,17 @@ describe('learner-lifecycle', () => {
     expect(lifecycleNotificationContent('not_started_d2', 'Water Fundamentals').title).toContain(
       'Water Fundamentals'
     );
+  });
+
+  it('detects started enrolments and published courses', () => {
+    expect(enrollmentHasStarted(null, false)).toBe(false);
+    expect(enrollmentHasStarted('lesson-1', false)).toBe(true);
+    expect(enrollmentHasStarted(null, true)).toBe(true);
+    expect(courseIsPublishedForNudge(null)).toBe(true);
+    expect(courseIsPublishedForNudge(false)).toBe(false);
+  });
+
+  it('builds certificate API path', () => {
+    expect(completionCertificateApiPath('abc')).toBe('/api/lms/enrollments/abc/certificate');
   });
 });

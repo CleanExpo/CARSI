@@ -15,7 +15,9 @@ export async function GET(request: Request) {
     return NextResponse.json({ ok: true, dispatched: 0, reason: 'no_database' });
   }
 
+  const url = new URL(request.url);
+  const dryRun = url.searchParams.get('dryRun') === 'true';
   const now = new Date();
-  const result = await runLearnerLifecycleNudges(now);
+  const result = await runLearnerLifecycleNudges(now, { dryRun });
   return NextResponse.json({ ok: true, ...result, timestamp: now.toISOString() });
 }

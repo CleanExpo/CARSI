@@ -534,7 +534,10 @@ export function renderLearnerLifecycleEmail(params: {
 
   const cta =
     milestone === 'course_complete'
-      ? { label: 'View certificate and CECs', href: params.credentialsUrl }
+      ? {
+          label: 'Download your certificate',
+          href: params.actionUrl || params.credentialsUrl,
+        }
       : { label: milestone === 'stalled_d7' ? 'Continue course' : 'Start lesson 1', href: params.actionUrl };
 
   return render(

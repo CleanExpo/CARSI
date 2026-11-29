@@ -49,6 +49,22 @@ export function learnCoursePath(courseSlug: string, lessonId?: string | null): s
   return `${base}?lesson=${encodeURIComponent(lessonId)}`;
 }
 
+export function completionCertificateApiPath(enrollmentId: string): string {
+  return `/api/lms/enrollments/${encodeURIComponent(enrollmentId)}/certificate`;
+}
+
+/** Learner has opened the course (lesson pointer or any progress row). */
+export function enrollmentHasStarted(
+  lastAccessedLessonId: string | null,
+  hasLessonProgress: boolean,
+): boolean {
+  return lastAccessedLessonId !== null || hasLessonProgress;
+}
+
+export function courseIsPublishedForNudge(isPublished: boolean | null | undefined): boolean {
+  return isPublished !== false;
+}
+
 export function lifecycleNotificationContent(
   milestone: LifecycleMilestone,
   courseTitle: string,

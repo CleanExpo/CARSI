@@ -93,7 +93,7 @@ export async function unreadCount(userId: string): Promise<number> {
 
 export type CreateNotificationInput = {
   userId: string;
-  /** 'toolbox_talk' | 'recert_due' | 'system' | … */
+  /** 'toolbox_talk' | 'recert_due' | 'learner_lifecycle' | 'system' | … */
   type: string;
   title: string;
   body: string;
