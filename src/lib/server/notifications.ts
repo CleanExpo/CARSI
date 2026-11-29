@@ -74,7 +74,7 @@ const DEFAULT_LIMIT = 30;
 /** Recent notifications for a user + total unread count — the bell's `GET /me` payload. */
 export async function listForUser(
   userId: string,
-  opts: { limit?: number } = {},
+  opts: { limit?: number } = {}
 ): Promise<NotificationSummary> {
   const [rows, unread] = await Promise.all([
     prisma.lmsNotification.findMany({
@@ -110,7 +110,7 @@ export type CreateNotificationInput = {
  * notification (and email) fired.
  */
 export async function createNotification(
-  input: CreateNotificationInput,
+  input: CreateNotificationInput
 ): Promise<{ id: string; created: boolean }> {
   const existing = await prisma.lmsNotification.findUnique({
     where: { dedupeKey: input.dedupeKey },
@@ -130,9 +130,10 @@ export async function createNotification(
       },
       select: { id: true },
     });
-    if (input.email) await dispatchEmail(input).catch((e) => {
-      console.error('[notifications] email dispatch failed', e);
-    });
+    if (input.email)
+      await dispatchEmail(input).catch((e) => {
+        console.error('[notifications] email dispatch failed', e);
+      });
     return { id: row.id, created: true };
   } catch (e) {
     // A concurrent create won the unique(dedupe_key) race — treat as already-existing (idempotent).

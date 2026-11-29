@@ -3,8 +3,10 @@
  * In-app always (idempotent dedupe); branded email when CARSI_LEARNER_LIFECYCLE_EMAILS_ENABLED=true.
  */
 
+import { isEnrollmentCompleted } from '@/lib/lms/enrollment-completion';
 import {
   COMPLETE_LOOKBACK_DAYS,
+  MS_PER_DAY,
   allowLifecycleEmail,
   completeDedupeKey,
   completionCertificateApiPath,
@@ -17,18 +19,16 @@ import {
   notStartedDedupeKey,
   stalledDedupeKey,
   type LifecycleMilestone,
-  MS_PER_DAY,
 } from '@/lib/lms/learner-lifecycle';
-import { isEnrollmentCompleted } from '@/lib/lms/enrollment-completion';
+import { prisma } from '@/lib/prisma';
 import { getAppOrigin } from '@/lib/server/app-url';
-import { getFirstLessonLearnPath } from '@/lib/server/first-lesson';
 import { isEmailConfigured } from '@/lib/server/email';
+import { getFirstLessonLearnPath } from '@/lib/server/first-lesson';
 import {
   isLearnerLifecycleEmailsEnabled,
   isLearnerLifecycleNudgesEnabled,
 } from '@/lib/server/learner-lifecycle-flag';
 import { createNotification } from '@/lib/server/notifications';
-import { prisma } from '@/lib/prisma';
 import { sendLearnerLifecycleEmail } from '@/lib/server/transactional-email';
 
 export type LearnerLifecycleRunResult = {
@@ -51,7 +51,7 @@ const CREDENTIALS_PATH = '/dashboard/student/credentials';
 async function lastActivityAt(
   studentId: string,
   courseId: string,
-  enrolledAt: Date,
+  enrolledAt: Date
 ): Promise<Date> {
   const agg = await prisma.lmsLessonProgress.aggregate({
     where: { studentId, lesson: { module: { courseId } } },
@@ -146,7 +146,13 @@ export async function notifyEnrollmentCourseComplete(enrollmentId: string): Prom
       studentId: true,
       status: true,
       student: {
-        select: { email: true, fullName: true, resumeReminderOptIn: true, isVerified: true, isActive: true },
+        select: {
+          email: true,
+          fullName: true,
+          resumeReminderOptIn: true,
+          isVerified: true,
+          isActive: true,
+        },
       },
       course: { select: { title: true, isPublished: true } },
     },
@@ -174,7 +180,7 @@ export async function notifyEnrollmentCourseComplete(enrollmentId: string): Prom
 
 export async function runLearnerLifecycleNudges(
   now: Date = new Date(),
-  options: LearnerLifecycleRunOptions = {},
+  options: LearnerLifecycleRunOptions = {}
 ): Promise<LearnerLifecycleRunResult> {
   const dryRun = options.dryRun === true;
 
@@ -234,8 +240,7 @@ export async function runLearnerLifecycleNudges(
         const learnPath =
           (await getFirstLessonLearnPath(enr.course.slug)) ??
           learnCoursePath(enr.course.slug, null);
-        const name =
-          enr.student.fullName?.trim() || enr.student.email?.split('@')[0] || 'Learner';
+        const name = enr.student.fullName?.trim() || enr.student.email?.split('@')[0] || 'Learner';
         const { created, emailed: sent } = await dispatchMilestone({
           userId: enr.studentId,
           enrollmentId: enr.id,

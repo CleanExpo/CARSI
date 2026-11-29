@@ -738,9 +738,10 @@ export async function syncEnrollmentCompletion(
   }
 
   if (newlyGatedCompletion) {
-    const { notifyEnrollmentCourseComplete } = await import('@/lib/server/learner-lifecycle-nudges');
+    const { notifyEnrollmentCourseComplete } =
+      await import('@/lib/server/learner-lifecycle-nudges');
     void notifyEnrollmentCourseComplete(enrollmentId).catch((e) =>
-      console.error('[enrollment] lifecycle completion nudge', enrollmentId, e),
+      console.error('[enrollment] lifecycle completion nudge', enrollmentId, e)
     );
   }
 }

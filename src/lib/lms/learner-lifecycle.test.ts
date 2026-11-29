@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 
 import {
   allowLifecycleEmail,
-  completionCertificateApiPath,
   completeDedupeKey,
+  completionCertificateApiPath,
   courseIsPublishedForNudge,
   enrollmentHasStarted,
   isNotStartedDue,

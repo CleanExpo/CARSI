@@ -4,11 +4,11 @@
 
 ## Milestones
 
-| Milestone | When | Dedupe key | Email class |
-| --------- | ---- | ---------- | ----------- |
-| Not started | Enrolled 48h+, no lesson access | `learner:not_started:{enrollmentId}` | Service |
-| Stalled | 7+ idle days after first access | `learner:stalled:{enrollmentId}:{lastActivityDate}` | Service |
-| Complete | `firstCompletedAt` in lookback window | `learner:complete:{enrollmentId}` | Service |
+| Milestone   | When                                  | Dedupe key                                          | Email class |
+| ----------- | ------------------------------------- | --------------------------------------------------- | ----------- |
+| Not started | Enrolled 48h+, no lesson access       | `learner:not_started:{enrollmentId}`                | Service     |
+| Stalled     | 7+ idle days after first access       | `learner:stalled:{enrollmentId}:{lastActivityDate}` | Service     |
+| Complete    | `firstCompletedAt` in lookback window | `learner:complete:{enrollmentId}`                   | Service     |
 
 ## Flags
 
