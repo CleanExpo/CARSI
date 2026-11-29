@@ -23,8 +23,16 @@
 ## Ops
 
 ```bash
+# Dry run — counts only, no notifications written
+curl -fsS -H "Authorization: Bearer $CRON_SECRET" \
+  "$ORIGIN/api/cron/learner-lifecycle-nudges?dryRun=true"
+
 curl -fsS -H "Authorization: Bearer $CRON_SECRET" \
   "$ORIGIN/api/cron/learner-lifecycle-nudges"
 ```
+
+Runbook: `docs/runbooks/learner-lifecycle-nudges.md`
+
+**Immediate completion:** `syncEnrollmentCompletion` calls `notifyEnrollmentCourseComplete` when a learner newly completes (same dedupe as cron).
 
 **Linear:** Attach to product excellence / learner engagement epic when opened.
