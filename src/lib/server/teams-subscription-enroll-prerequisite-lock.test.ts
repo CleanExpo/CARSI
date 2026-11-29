@@ -89,7 +89,10 @@ vi.mock('@/lib/prisma', () => {
           where.id === LESSON.id ? LESSON : null
         ),
       },
-      lmsLessonProgress: { upsert: vi.fn(async () => ({})) },
+      lmsLessonProgress: {
+        upsert: vi.fn(async () => ({})),
+        findUnique: vi.fn(async () => null),
+      },
       lmsEnrollment: {
         findUnique: vi.fn(
           async ({

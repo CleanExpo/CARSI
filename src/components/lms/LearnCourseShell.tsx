@@ -1001,9 +1001,9 @@ export function LearnCourseShell({ slug }: { slug: string }) {
       {/* Review ask (spec D5): a sibling of the banner, outside its live region. Mounted whatever
           the lesson flags say — a completed enrolment can show an incomplete lesson after the
           curriculum changes — and shown only when the server says review_ask. */}
-      {shouldMountPlayerReviewAsk({ isOnboardingProgram }) ? (
-        <ReviewAsk slug={curriculum.course.slug} />
-      ) : null}
+      {/* One line on purpose: review-ask.test.ts reads the mount and its condition together. */}
+      {/* prettier-ignore */}
+      {shouldMountPlayerReviewAsk({ isOnboardingProgram }) ? <ReviewAsk slug={curriculum.course.slug} /> : null}
       <ProgressSharePrompt draft={shareDraft} onClose={() => setShareDraft(null)} />
 
       {!online ? (

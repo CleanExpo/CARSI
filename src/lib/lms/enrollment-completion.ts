@@ -1,3 +1,6 @@
+/** The stored statuses that mean completed; use it in a Prisma `where` instead of a literal. */
+export const COMPLETED_ENROLMENT_STATUSES = ['completed', 'complete'] as const;
+
 /**
  * Display-side completion check for an enrolment (GP-769).
  *
@@ -11,5 +14,5 @@
  */
 export function isEnrollmentCompleted(status: string | null | undefined): boolean {
   const s = (status ?? '').toLowerCase().trim();
-  return s === 'completed' || s === 'complete';
+  return (COMPLETED_ENROLMENT_STATUSES as readonly string[]).includes(s);
 }

@@ -68,4 +68,35 @@ describe('resolveDbPathwayNext', () => {
     expect(step?.reason).toMatch(/pathway/i);
     expect(step?.source).toBe('database');
   });
+
+  // `status` is the canonical publication flag (#137); the legacy `isPublished` column drifts.
+  it.each([
+    ['skips a draft course whose legacy flag still says published', 'draft', true, null],
+    ['offers a published course whose legacy flag says unpublished', 'published', false, 'next'],
+    ['reads status without regard to case', 'Published', false, 'next'],
+  ])('%s', async (_label, status, isPublished, expected) => {
+    state.pathways = [
+      {
+        id: 'p1',
+        title: 'Water restoration pathway',
+        iicrcDiscipline: 'WRT',
+        orderIndex: 0,
+        courses: [
+          {
+            orderIndex: 0,
+            course: { slug: 'done', title: 'Done', isPublished: true, status: 'published' },
+          },
+          { orderIndex: 1, course: { slug: 'next', title: 'Next', isPublished, status } },
+        ],
+      },
+    ];
+
+    const step = await resolveDbPathwayNext({
+      completedSlugs: new Set(['done']),
+      enrolledSlugs: new Set(['done']),
+      completedDisciplines: ['WRT'],
+    });
+
+    expect(step?.slug ?? null).toBe(expected);
+  });
 });

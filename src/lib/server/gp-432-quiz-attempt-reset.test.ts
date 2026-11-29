@@ -207,6 +207,7 @@ describe('GP-432 path 5: every attempt counter ignores voided attempts', () => {
     [join('src', 'lib', 'server', 'quiz-attempt-reset.ts'), 'reads failed attempts to void them'],
     [join('src', 'lib', 'server', 'enrollment-service.ts'), 'reads passed attempts only (never voided)'],
     [join('src', 'lib', 'server', 'lesson-checkpoint.ts'), 'reads the passed attempt only'],
+    [join('src', 'lib', 'server', 'learner-learning-journey.ts'), 'quiz gaps; excludes voided attempts (learner-learning-journey.test.ts)'],
     [join('app', 'api', 'lms', 'quizzes', '[quizId]', 'attempt', 'route.ts'), 'inserts attempts; counts via the helper'],
     [join('src', 'lib', 'lms', 'quiz-seed.ts'), 'mentions the table in a comment only'],
   ]);
