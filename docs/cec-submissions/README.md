@@ -43,7 +43,11 @@ right one — so neither looked like the odd one out. It was corrected in six pl
 Three of those render to the public site, and one of them is `alternateName` in structured data,
 which is what search engines and AI answer engines read as the organisation's other name.
 
-### The unverifiable standing claim — CUT 26/08/2026
+### The unverifiable standing claim — CUT 26/08/2026, RESTORED 29/11/2026
+
+**Superseded.** The listing was verified on 26/11/2026 in the IICRC CEC Provider Directory
+(https://iicrccecevents.org/), and every pack states it again in section 1 ("Standing"). The record
+of the August cut is kept below.
 
 Every pack used to assert that CARSI is listed in the IICRC CEC Provider Directory and Online CEC
 Training list. **Founder decision: cut it.** No pack makes that claim now.

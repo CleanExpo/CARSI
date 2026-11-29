@@ -40,10 +40,10 @@ CARSI credential, not an IICRC certification, and that IICRC certification is ob
 IICRC-approved school and examination. If any wording in these packs reads otherwise, tell me and
 I will correct it.
 
-Second, on CEC hours. We display none today. Our approvals register is empty by design: a course
-shows CEC hours only after your committee has approved that specific course, and until then our
-platform shows nothing. This submission is the first step in changing that, and I would rather
-have zero approved courses displaying honestly than an inferred number displaying wrongly.
+Second, on CEC hours. A CARSI course shows CEC hours only after your committee has approved that
+specific course; until then our platform shows none. None of the nine courses in this submission
+shows CEC hours today, and none will until you approve it. I would rather show no number honestly
+than an inferred number wrongly.
 
 I am happy to supply anything further — full course content, assessment instruments, instructor
 credentials, or a reviewer account on the platform so you can work through a course as a student
