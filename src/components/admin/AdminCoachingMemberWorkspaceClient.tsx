@@ -44,33 +44,91 @@ const field =
   'w-full rounded-lg border border-white/15 bg-[#0b1220] px-3 py-2 text-sm text-white placeholder:text-white/30';
 const label = 'text-xs font-semibold tracking-wide text-white/45 uppercase';
 
+/**
+ * A member's loaded workspace, tagged with the selection it was loaded for. The tag is the
+ * selection (a counter that moves on every pick), not the member: coming back to A is a new
+ * selection, so the workspace loaded for the first A is not shown or saved until A loads again.
+ */
+type Loaded = { generation: number; userId: string; workspace: Workspace };
+/** The chapter assignment being edited, tagged with the selection it is for. */
+type ChapterDraft = {
+  generation: number;
+  userId: string;
+  chapterSlug: string;
+  coachUserId: string;
+};
+
 export function AdminCoachingMemberWorkspaceClient() {
   const [members, setMembers] = useState<Member[]>([]);
   const [selected, setSelected] = useState('');
-  const [workspace, setWorkspace] = useState<Workspace | null>(null);
-  const [chapterSlug, setChapterSlug] = useState(DEFAULT_COACHING_CHAPTER_SLUG);
-  const [coachUserId, setCoachUserId] = useState(DEFAULT_COACHING_COACH.id);
-  const selectedRef = useRef('');
-  const [busy, setBusy] = useState(false);
+  // GP-799: every piece of member data carries the member it belongs to, and is shown or saved
+  // only while that member is selected. Picking member B never shows A's chapter or brief under
+  // B, and a save can never post B's userId with A's chapter and coach.
+  const [loaded, setLoaded] = useState<Loaded | null>(null);
+  const [draft, setDraft] = useState<ChapterDraft | null>(null);
+  // One counter for "which selection is this": bumped each time the admin picks a different
+  // member (so A, B, A is three selections, not two). Every
+  // load and save remembers the number it started under and is dropped if the number has moved,
+  // so comparing member ids alone can never let an old request through after A, B, A.
+  const generationRef = useRef(0);
+  const [generation, setGeneration] = useState(0);
+  // The selection a save is running for. Busy only counts on that selection, so a save for A
+  // that never answers cannot lock B's buttons.
+  const [busyGeneration, setBusyGeneration] = useState<number | null>(null);
+  // While a request runs the chapter choice is locked (see the select below), so the answer to
+  // a save can never meet a newer pick: what the server answers is what is shown, and "Saved."
+  // always names the chapter that was posted.
+  const busy = busyGeneration === generation;
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
 
-  const loadWorkspace = useCallback(async (userId: string) => {
-    const res = await fetch(
-      `/api/admin/coaching/member-workspace?userId=${encodeURIComponent(userId)}`
-    );
-    if (!res.ok) {
-      setError((await res.json().catch(() => ({}))).detail ?? 'Could not load member.');
-      setWorkspace(null);
-      return;
-    }
-    const data = (await res.json()) as { workspace: Workspace };
-    if (selectedRef.current !== userId) return;
-    setWorkspace(data.workspace);
-    setChapterSlug(data.workspace.chapterSlug);
-    setCoachUserId(data.workspace.coachUserId);
-    setError('');
+  // The one test for "is this data for what the admin is looking at": the selection counter.
+  const workspace = loaded && loaded.generation === generation ? loaded.workspace : null;
+  const chapter = workspace && draft && draft.generation === generation ? draft : null;
+  const chapterSlug = chapter?.chapterSlug ?? DEFAULT_COACHING_CHAPTER_SLUG;
+  const coachUserId = chapter?.coachUserId ?? DEFAULT_COACHING_COACH.id;
+
+  const showWorkspace = useCallback((userId: string, forGeneration: number, ws: Workspace) => {
+    setLoaded({ generation: forGeneration, userId, workspace: ws });
+    setDraft({
+      generation: forGeneration,
+      userId,
+      chapterSlug: ws.chapterSlug,
+      coachUserId: ws.coachUserId,
+    });
   }, []);
+
+  const loadWorkspace = useCallback(
+    async (userId: string, startedGeneration: number, signal: AbortSignal) => {
+      const stale = () => signal.aborted || generationRef.current !== startedGeneration;
+      let res: Response;
+      try {
+        res = await fetch(
+          `/api/admin/coaching/member-workspace?userId=${encodeURIComponent(userId)}`,
+          { signal }
+        );
+      } catch (err) {
+        // An abort is the admin leaving this member; anything else is a real failure.
+        if (stale()) return;
+        throw err;
+      }
+      if (stale()) return;
+      const data = (await res.json().catch(() => ({}))) as {
+        detail?: string;
+        workspace?: Workspace;
+      };
+      // A response from a selection the admin has since left is dropped, error or not. This
+      // check is after the second await too: the body can arrive after the switch.
+      if (stale()) return;
+      if (!res.ok || !data.workspace) {
+        setError(data.detail ?? 'Could not load member.');
+        return;
+      }
+      showWorkspace(userId, startedGeneration, data.workspace);
+      setError('');
+    },
+    [showWorkspace]
+  );
 
   useEffect(() => {
     void (async () => {
@@ -86,39 +144,61 @@ export function AdminCoachingMemberWorkspaceClient() {
 
   useEffect(() => {
     if (!selected) return;
-    selectedRef.current = selected;
-    void (async () => {
-      await loadWorkspace(selected);
-    })();
+    const controller = new AbortController();
+    void loadWorkspace(selected, generationRef.current, controller.signal).catch(() => {
+      // A failed request for the member still on screen shows an error; one for a member the
+      // admin has left shows nothing.
+      if (!controller.signal.aborted) setError('Could not load member.');
+    });
+    return () => controller.abort();
   }, [selected, loadWorkspace]);
 
+  function selectMember(userId: string) {
+    // Clear the last member's notice and error at once (a setState in the selection effect trips
+    // react-hooks/set-state-in-effect). Their workspace is hidden by its member tag.
+    if (userId !== selected) {
+      generationRef.current += 1;
+      setGeneration(generationRef.current);
+    }
+    setNotice('');
+    setError('');
+    setSelected(userId);
+  }
+
   async function post(op: string, extra: Record<string, unknown> = {}) {
-    if (!selected) return;
-    setBusy(true);
+    // Only for the member whose workspace is on screen.
+    const forUser = selected;
+    if (!forUser || !workspace) return;
+    const startedGeneration = generationRef.current;
+    const stale = () => generationRef.current !== startedGeneration;
+    setBusyGeneration(startedGeneration);
     setNotice('');
     setError('');
     try {
-      const res = await fetch('/api/admin/coaching/member-workspace', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userId: selected, op, ...extra }),
-      });
-      const data = (await res.json().catch(() => ({}))) as {
-        detail?: string;
-        workspace?: Workspace;
-      };
-      if (!res.ok) {
+      let ok = false;
+      let data: { detail?: string; workspace?: Workspace } = {};
+      try {
+        const res = await fetch('/api/admin/coaching/member-workspace', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userId: forUser, op, ...extra }),
+        });
+        ok = res.ok;
+        data = (await res.json().catch(() => ({}))) as typeof data;
+      } catch {
+        // A network failure is a failed request, shown the same way (never an unhandled error).
+      }
+      // The admin moved to another selection while this was in flight (including away and
+      // back): say nothing, and never replace what is now on screen with this old answer.
+      if (stale()) return;
+      if (!ok) {
         setError(data.detail ?? 'Request failed.');
         return;
       }
-      if (data.workspace && selectedRef.current === selected) {
-        setWorkspace(data.workspace);
-        setChapterSlug(data.workspace.chapterSlug);
-        setCoachUserId(data.workspace.coachUserId);
-      }
+      if (data.workspace) showWorkspace(forUser, startedGeneration, data.workspace);
       setNotice('Saved.');
     } finally {
-      setBusy(false);
+      setBusyGeneration((current) => (current === startedGeneration ? null : current));
     }
   }
 
@@ -126,9 +206,14 @@ export function AdminCoachingMemberWorkspaceClient() {
   const chapterOptions = listCoachingChapterOptions();
 
   function pickChapter(slug: string) {
+    if (!chapter) return;
     const opt = chapterOptions.find((c) => c.slug === slug);
-    setChapterSlug(slug);
-    if (opt) setCoachUserId(opt.coachUserId);
+    setDraft({
+      generation: chapter.generation,
+      userId: chapter.userId,
+      chapterSlug: slug,
+      coachUserId: opt ? opt.coachUserId : chapter.coachUserId,
+    });
   }
 
   return (
@@ -152,12 +237,7 @@ export function AdminCoachingMemberWorkspaceClient() {
           id="coaching-member-select"
           className={`${field} mt-2`}
           value={selected}
-          onChange={(e) => {
-            // Clear the last save notice when the admin picks another member (was in the
-            // selection effect; a setState there trips react-hooks/set-state-in-effect).
-            setNotice('');
-            setSelected(e.target.value);
-          }}
+          onChange={(e) => selectMember(e.target.value)}
         >
           {members.length === 0 ? <option value="">No coaching subscribers yet</option> : null}
           {members.map((m) => (
@@ -182,6 +262,12 @@ export function AdminCoachingMemberWorkspaceClient() {
         </p>
       ) : null}
 
+      {selected && !workspace && !error ? (
+        <p className="text-sm text-white/55" role="status">
+          Loading member…
+        </p>
+      ) : null}
+
       {workspace ? (
         <>
           <section className={`${surface} space-y-4 p-5`}>
@@ -195,6 +281,7 @@ export function AdminCoachingMemberWorkspaceClient() {
                   id="chapter-slug"
                   className={`${field} mt-2`}
                   value={chapterSlug}
+                  disabled={busy}
                   onChange={(e) => pickChapter(e.target.value)}
                 >
                   {chapterOptions.map((c) => (
@@ -221,7 +308,7 @@ export function AdminCoachingMemberWorkspaceClient() {
             <button
               type="button"
               className={primaryBtn}
-              disabled={busy || !selected}
+              disabled={busy || !chapter}
               onClick={() => void post('save-chapter', { chapterSlug, coachUserId })}
             >
               Save chapter assignment
