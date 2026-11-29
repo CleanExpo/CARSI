@@ -20,6 +20,7 @@ import {
   interactiveLearningPath,
   listInteractiveDisciplines,
 } from '@/lib/lms/interactive-learning-catalog';
+import { COURSE_CTA_EVENT } from '@/lib/analytics/carsi-events';
 import {
   marketingBtnPrimary,
   marketingBtnSecondary,
@@ -199,6 +200,8 @@ export function InteractiveLearningHubView({ offers }: InteractiveLearningHubVie
           <Link
             href="/dashboard/learn/water-damage-restoration-fundamentals"
             className={cn(marketingBtnPrimary, 'w-full justify-center sm:w-auto')}
+            data-carsi-event={COURSE_CTA_EVENT}
+            data-carsi-context="interactive-hub:open-dashboard"
           >
             Open your learning dashboard
           </Link>
@@ -274,7 +277,12 @@ function LiveOfferCard({
           <Stat label="XP" value={offer.xpTotal != null ? String(offer.xpTotal) : '—'} />
           <Stat label="Time" value={offer.durationLabel ?? '—'} />
         </dl>
-        <Link href={href} className={cn(marketingBtnPrimary, 'w-full justify-center')}>
+        <Link
+          href={href}
+          className={cn(marketingBtnPrimary, 'w-full justify-center')}
+          data-carsi-event={COURSE_CTA_EVENT}
+          data-carsi-context={`interactive-hub:start:${offer.experienceId}`}
+        >
           <Sparkles className="h-4 w-4" aria-hidden />
           Start experience
         </Link>
@@ -298,6 +306,8 @@ function UpcomingOfferCard({ offer }: { offer: InteractiveLearningOffer }) {
       <Link
         href={`/courses/${offer.courseSlug}`}
         className="mt-4 text-sm font-semibold text-[#146fc2] hover:underline"
+        data-carsi-event={COURSE_CTA_EVENT}
+        data-carsi-context={`interactive-hub:course:${offer.courseSlug}`}
       >
         View course
       </Link>
