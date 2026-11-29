@@ -4,7 +4,8 @@ Prepared 2 November 2026 for submission to **CECCourse@iicrcnet.org**.
 
 ## 1. Provider name and website
 
-- **Provider:** Centre for Australian Restoration and Standards Information (CARSI)
+- **Provider:** Cleaning and Restoration Science Institute (CARSI), as registered with the IICRC
+- **Standing:** IICRC Approved CEC Provider, listed in the IICRC CEC Provider Directory
 - **Website:** https://www.carsi.com.au
 
 ## 2. Course title
@@ -31,7 +32,7 @@ Prepared 2 November 2026 for submission to **CECCourse@iicrcnet.org**.
 
 ## 5. Instructor
 
-- Phill McGurk, CARSI founder (nominated 2 November 2026, DECISIONS #36)
+- Philip (Phill) McGurk, CARSI founder (nominated 2 November 2026, DECISIONS #36)
 
 ## 6. Point of contact
 
@@ -41,7 +42,6 @@ Prepared 2 November 2026 for submission to **CECCourse@iicrcnet.org**.
 
 - Full course curriculum export (modules and lessons) from the CARSI LMS
 - Learning-objective map (section 4 above)
-- Sample certificate of completion (issued on course completion; names learner, course, hours)
 - Assessment/quiz outline demonstrating learner evaluation
 
 ---

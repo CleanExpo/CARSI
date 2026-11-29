@@ -3,13 +3,13 @@
 **Nothing has been sent.** This is DECISIONS row 1, founder-only, an external send.
 
 **To:** CECCourse@iicrcnet.org
-**From:** Phill McGurk, CARSI
+**From:** Philip (Phill) McGurk, CARSI
 **Attach:** the nine pack files in this folder (`held-back/` is not part of the submission)
 
-Both blockers are settled, 26/08/2026. The provider name is **Centre for Australian Restoration
-and Standards Information**, now the only name in the repository. The unverifiable
-directory-listing claim has been cut from the generator and the packs regenerated, so no pack
-asserts it. Nothing is outstanding on the packs themselves.
+**Provider name, 29/11/2026 (DECISIONS #56):** the packs use **Cleaning and Restoration Science
+Institute (CARSI)**, the name the IICRC holds in its CEC Provider Directory (checked 26/11/2026).
+This replaces the 26/08/2026 name. The directory listing is now verified, so each pack states it
+again.
 
 ---
 
@@ -21,7 +21,7 @@ Dear CEC Committee,
 
 I am writing to submit nine online courses for IICRC CEC approval.
 
-CARSI is an Australian online continuing education provider for the cleaning and restoration
+CARSI (Cleaning and Restoration Science Institute) is an Australian online continuing education provider for the cleaning and restoration
 trade. We are an IICRC Approved CEC Provider. Our courses are self-paced and delivered online at
 https://www.carsi.com.au, which is how Australian technicians keep their certifications current
 without the flights, hotels and lost days that classroom delivery costs them here.
@@ -40,10 +40,10 @@ CARSI credential, not an IICRC certification, and that IICRC certification is ob
 IICRC-approved school and examination. If any wording in these packs reads otherwise, tell me and
 I will correct it.
 
-Second, on CEC hours. We display none today. Our approvals register is empty by design: a course
-shows CEC hours only after your committee has approved that specific course, and until then our
-platform shows nothing. This submission is the first step in changing that, and I would rather
-have zero approved courses displaying honestly than an inferred number displaying wrongly.
+Second, on CEC hours. A CARSI course shows CEC hours only after your committee has approved that
+specific course; until then our platform shows none. None of the nine courses in this submission
+shows CEC hours today, and none will until you approve it. I would rather show no number honestly
+than an inferred number wrongly.
 
 I am happy to supply anything further — full course content, assessment instruments, instructor
 credentials, or a reviewer account on the platform so you can work through a course as a student
@@ -53,7 +53,7 @@ Thank you for your time.
 
 Kind regards,
 
-Phill McGurk
+Philip (Phill) McGurk
 Founder, CARSI Pty Ltd
 support@carsi.com.au · https://www.carsi.com.au
 
