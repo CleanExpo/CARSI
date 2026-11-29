@@ -23,6 +23,7 @@ import {
   mergeInteractiveSnapshots,
   type InteractiveProgressDocument,
 } from '@/lib/lms/interactive-progress-store';
+import { interactiveExperienceAnchorId } from '@/lib/lms/interactive-player-anchor';
 import { cn } from '@/lib/utils';
 
 type SyncStatus = 'idle' | 'loading' | 'synced' | 'syncing' | 'offline' | 'error';
@@ -204,10 +205,11 @@ export function InteractiveExperiencePlayer({
   if (!hydrated) {
     return (
       <section
+        id={interactiveExperienceAnchorId(experience.id)}
         aria-busy="true"
         aria-label="Loading interactive experience"
         className={cn(
-          'rounded-xl border p-5 sm:p-6',
+          'scroll-mt-24 rounded-xl border p-5 sm:p-6',
           enterprise ? 'border-slate-200 bg-white' : 'border-slate-200 bg-slate-50'
         )}
       >
@@ -226,9 +228,10 @@ export function InteractiveExperiencePlayer({
 
   return (
     <section
+      id={interactiveExperienceAnchorId(experience.id)}
       aria-label={label ?? experience.title}
       className={cn(
-        'rounded-xl border',
+        'scroll-mt-24 rounded-xl border',
         immersive ? 'p-6 sm:p-8 lg:p-9' : 'p-5 sm:p-6',
         enterprise
           ? 'border-slate-200 bg-white shadow-sm'

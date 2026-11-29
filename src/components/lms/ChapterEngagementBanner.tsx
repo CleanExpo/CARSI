@@ -2,9 +2,11 @@
 
 import { ChevronRight, Layers, ShieldAlert } from 'lucide-react';
 
-import { cn } from '@/lib/utils';
+import { interactiveExperienceAnchorId } from '@/lib/lms/interactive-player-anchor';
+import { maxXpForExperience } from '@/lib/lms/interactive-progress';
 import type { LessonResource } from '@/lib/lms/lesson-resources';
 import { isFlashcardResource, isInteractiveLessonResource } from '@/lib/lms/lesson-resources';
+import { cn } from '@/lib/utils';
 
 type Props = {
   resources: LessonResource[];
@@ -40,15 +42,26 @@ export function ChapterEngagementBanner({ resources, lessonTitle, className = ''
         reading — complete each activity below before marking the lesson complete.
       </p>
       <ul className="mt-3 flex flex-wrap gap-2 text-xs font-medium text-sky-800">
-        {interactive.map((r) => (
-          <li
-            key={r.experience.id}
-            className="inline-flex items-center gap-1 rounded-full bg-sky-100 px-2.5 py-1"
-          >
-            <Layers className="h-3 w-3" aria-hidden />
-            {r.label ?? 'Interactive scenario'}
-          </li>
-        ))}
+        {interactive.map((r) => {
+          const activities = r.experience.activities.length;
+          const xp = maxXpForExperience(r.experience);
+          const anchor = interactiveExperienceAnchorId(r.experience.id);
+          return (
+            <li key={r.experience.id}>
+              <a
+                href={`#${anchor}`}
+                className="inline-flex items-center gap-1.5 rounded-full border border-sky-200/80 bg-sky-100 px-2.5 py-1.5 transition hover:border-sky-300 hover:bg-sky-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
+              >
+                <Layers className="h-3 w-3 shrink-0" aria-hidden />
+                <span>{r.label ?? 'Interactive scenario'}</span>
+                <span className="text-[10px] font-semibold text-sky-900/70 tabular-nums">
+                  {activities} activities · {xp} XP
+                </span>
+                <ChevronRight className="h-3 w-3 shrink-0 opacity-70" aria-hidden />
+              </a>
+            </li>
+          );
+        })}
         {flashcards.length > 0 ? (
           <li className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-slate-700">
             Flashcard knowledge check
