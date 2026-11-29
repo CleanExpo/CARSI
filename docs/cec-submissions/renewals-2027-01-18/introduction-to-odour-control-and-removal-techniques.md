@@ -4,7 +4,8 @@ Prepared 2 November 2026 for submission to **CECCourse@iicrcnet.org**.
 
 ## 1. Provider name and website
 
-- **Provider:** Centre for Australian Restoration and Standards Information (CARSI)
+- **Provider:** Cleaning and Restoration Science Institute (CARSI), as registered with the IICRC
+- **Standing:** IICRC Approved CEC Provider, listed in the IICRC CEC Provider Directory
 - **Website:** https://www.carsi.com.au
 
 ## 2. Course title

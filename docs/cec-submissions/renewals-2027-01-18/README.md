@@ -39,20 +39,13 @@ Still open:
 - **Supporting documentation (section 7 of every pack)** lists a curriculum export, a sample
   certificate and an assessment outline. None is attached yet. Attach them, or remove the lines,
   before sending.
-- **Provider name does not match the IICRC's record (decide before sending).** Checked on
-  26/11/2026 against the IICRC CEC Provider Directory (https://iicrccecevents.org/, "CEC
-  provider directory search"). The IICRC lists CARSI as **"CLEANING AND RESTORATION SCIENCE
-  INSTITUTE (CARSI)"**, contact Phill McGurk, support@carsi.com.au, websites
+- **Provider name: RESOLVED 29/11/2026 (DECISIONS #56).** The IICRC CEC Provider Directory
+  (https://iicrccecevents.org/, checked 26/11/2026) lists CARSI as **"CLEANING AND RESTORATION
+  SCIENCE INSTITUTE (CARSI)"**, contact Phill McGurk, support@carsi.com.au, websites
   `carsi.com.au/courses` and `carsi.com.au/restoration-courses`, divisions Hard Surface, Textile,
-  Restoration, Inspection and Business Skills. Every pack names the provider "Centre for
-  Australian Restoration and Standards Information", the name the founder confirmed on
-  26/08/2026. A renewal under a name the IICRC does not hold may not be matched to the existing
-  approvals. Founder's choice: send under the registered name, or name both ("registered with the
-  IICRC as Cleaning and Restoration Science Institute (CARSI)") and ask the IICRC to update the
-  record. Also check that `carsi.com.au/restoration-courses`, the website on the IICRC's record,
-  still resolves.
-- **The directory listing is now verified.** The packs dropped "listed in the IICRC CEC Provider
-  Directory" in August as unverifiable. The listing exists (see above), so it can be restored.
+  Restoration, Inspection and Business Skills. Every pack now names that provider and states the
+  directory listing. Still to check by hand: that `carsi.com.au/restoration-courses` resolves.
+- **The directory listing is verified** and is back in every pack (section 1, "Standing").
 - **Not yet checked against the IICRC's published renewal requirements.** Neither iicrc.org nor
   iicrccecevents.org publishes the course approval or renewal rules for providers (read
   26/11/2026). Ask the IICRC (`IICRC4U@iicrcnet.org`, the instructors and schools helpdesk on
@@ -61,6 +54,33 @@ Still open:
 - Several summaries say the content is "aligned with the IICRC S500 standard". Citing a standard
   nominatively like this is allowed.
 - **Instructor:** Phill McGurk in every pack (DECISIONS #36).
+
+## Send plan (founder 29/11/2026, DECISIONS #57)
+
+Two emails, so a delay on the 4 missing courses cannot put the other 12 at risk before 18/01/2027.
+
+**Batch A: send first (12 packs).** advanced-drying-equipment-and-methods, applied-structural-drying,
+basic-carpet-cleaning-and-drying, odour-control-and-removal-techniques,
+safety-procedures-for-water-damage-work, structural-drying-concepts,
+using-personal-protective-equipment, water-damage-estimating, water-damage-in-commercial-buildings,
+water-damage-principles, water-damage-restoration, water-extraction-methods (all `introduction-to-…`).
+
+**Batch B: follow when Rana has located them (4 packs).** drying-techniques-and-equipment,
+mould-identification-and-remediation, porous-materials-drying, psychrometry-and-the-drying-process.
+Their live pages returned "Course Not Found"; psychrometry has no summary or outline at all.
+
+**Before batch A goes:**
+1. The IICRC helpdesk has answered `iicrc-helpdesk-email.md` (what a renewal must include, and the
+   right address), and the packs are checked against that answer.
+2. Supporting documentation (section 7) is attached or the lines removed:
+   - **Sample certificate:** can be rendered from the live certificate code, but the certificate
+     currently prints "Centre for Applied Restoration Science & Industry" and signs "Philip McGurk",
+     neither of which matches the IICRC record. Hold it until the founder rules on the certificate
+     name and signatory.
+   - **Curriculum export and assessment outline:** the repository holds no lessons or quizzes for
+     these 16 courses (`data/seed/courses-catalog.json` has `modules: []`); only the live database
+     does. Needs an LMS export from Rana per course: module and lesson titles, and the quiz (number
+     of questions, pass mark).
 
 ## Send checklist (per course)
 

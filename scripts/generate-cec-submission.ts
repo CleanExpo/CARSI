@@ -16,13 +16,16 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import type { CatalogCourse, CoursesCatalogFile } from '../src/lib/seed/courses-catalog-types';
+import { IICRC_APPROVED_CEC_PROVIDER } from '../src/lib/iicrc/approved-wording';
 import { getCecApproval } from '../src/lib/seed/cec-approvals';
 import { resolveDurationHours } from '../src/lib/seed/cec-hours';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CATALOG_PATH = join(ROOT, 'data', 'seed', 'courses-catalog.json');
 
-const PROVIDER_NAME = 'Centre for Australian Restoration and Standards Information (CARSI)';
+/** As registered with the IICRC (CEC Provider Directory, checked 26/11/2026; DECISIONS #56). */
+const PROVIDER_NAME = 'Cleaning and Restoration Science Institute (CARSI)';
+const PROVIDER_STANDING = `${IICRC_APPROVED_CEC_PROVIDER}, listed in the IICRC CEC Provider Directory`;
 const PROVIDER_WEBSITE = 'https://www.carsi.com.au';
 const POINT_OF_CONTACT = 'CARSI Support — support@carsi.com.au';
 
@@ -90,7 +93,8 @@ Prepared ${today} for submission to **CECCourse@iicrcnet.org**.
 
 ## 1. Provider name and website
 
-- **Provider:** ${PROVIDER_NAME}
+- **Provider:** ${PROVIDER_NAME}, as registered with the IICRC
+- **Standing:** ${PROVIDER_STANDING}
 - **Website:** ${PROVIDER_WEBSITE}
 
 ## 2. Course title

@@ -6,10 +6,10 @@
 **From:** Phill McGurk, CARSI
 **Attach:** the nine pack files in this folder (`held-back/` is not part of the submission)
 
-Both blockers are settled, 26/08/2026. The provider name is **Centre for Australian Restoration
-and Standards Information**, now the only name in the repository. The unverifiable
-directory-listing claim has been cut from the generator and the packs regenerated, so no pack
-asserts it. Nothing is outstanding on the packs themselves.
+**Provider name, 29/11/2026 (DECISIONS #56):** the packs use **Cleaning and Restoration Science
+Institute (CARSI)**, the name the IICRC holds in its CEC Provider Directory (checked 26/11/2026).
+This replaces the 26/08/2026 name. The directory listing is now verified, so each pack states it
+again.
 
 ---
 
@@ -21,7 +21,7 @@ Dear CEC Committee,
 
 I am writing to submit nine online courses for IICRC CEC approval.
 
-CARSI is an Australian online continuing education provider for the cleaning and restoration
+CARSI (Cleaning and Restoration Science Institute) is an Australian online continuing education provider for the cleaning and restoration
 trade. We are an IICRC Approved CEC Provider. Our courses are self-paced and delivered online at
 https://www.carsi.com.au, which is how Australian technicians keep their certifications current
 without the flights, hotels and lost days that classroom delivery costs them here.
