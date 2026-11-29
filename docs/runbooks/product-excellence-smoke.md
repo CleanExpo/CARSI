@@ -1,5 +1,7 @@
 # Product excellence smoke (Phase 0)
 
+**Linear:** [UNI-3476](https://linear.app/unite-group/issue/UNI-3476/improve-carsi-product-experience-coaching-conversion-release-quality) · **Traceability:** `docs/product/UNI-3476-delivery-traceability.md`
+
 **When:** After deploy to staging or production, or before a founder/partner demo.
 
 ## Automated gate (local or CI-shaped)

@@ -1,5 +1,8 @@
 # CARSI product excellence plan (Phases 0–5)
 
+**Linear parent:** [UNI-3476](https://linear.app/unite-group/issue/UNI-3476/improve-carsi-product-experience-coaching-conversion-release-quality)  
+**Traceability:** `docs/product/UNI-3476-delivery-traceability.md`
+
 **Owner:** engineering + founder QA  
 **Goal:** Tight discover → trust → convert → deliver → expand loops with measurable gates.
 

@@ -6,7 +6,7 @@ Stable `data-carsi-event` names. Clicks are collected app-wide by `CarsiProductE
 | ---------------------- | --------------------------------- | ---------------------------------------------------- |
 | `course_cta`           | Role guide start-here or catalogue card | `role-guide:commercial-cleaning-contractors:start-1`, `catalogue:water-damage-restoration-fundamentals` |
 | `coaching_cta`         | Coaching / CCW secondary card     | `role-guide:nsw-builders`                            |
-| `role_guide_start`     | Hub entry (future)                | `hub`                                                |
+| `role_guide_start`     | Role-guides hub page view (once per mount) | `hub` — `RoleGuideHubViewTracker` on `/role-guides` |
 | `marketing_pack_build` | Pack build button                 | `coaching-marketing`                                 |
 | `employer_trust_cta`   | Employer / manager trust card     | `role-guide:nsw-builders:employer-2`                 |
 
