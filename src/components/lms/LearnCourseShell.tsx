@@ -1,31 +1,29 @@
 'use client';
 
+import { useAuth } from '@/components/auth/auth-provider';
+import { useLessonCheckpoint } from '@/hooks/use-lesson-checkpoint';
+import { CheckpointRequestError, singleLearnerRequest } from '@/lib/lms/checkpoint-controller';
+import { readInteractiveProgress } from '@/lib/lms/interactive-progress';
+import { flushInteractiveProgressForLesson } from '@/lib/lms/interactive-progress-client';
+import type { InteractiveProgressDocument } from '@/lib/lms/interactive-progress-store';
+import { isInteractiveLessonResource } from '@/lib/lms/lesson-resources';
 import { AlertCircle, Check, ChevronRight, Cloud, Loader2, Save } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { useAuth } from '@/components/auth/auth-provider';
-import { useLessonCheckpoint } from '@/hooks/use-lesson-checkpoint';
-import { CheckpointRequestError, singleLearnerRequest } from '@/lib/lms/checkpoint-controller';
-import { flushInteractiveProgressForLesson } from '@/lib/lms/interactive-progress-client';
-import { readInteractiveProgress } from '@/lib/lms/interactive-progress';
-import type { InteractiveProgressDocument } from '@/lib/lms/interactive-progress-store';
-import { isInteractiveLessonResource } from '@/lib/lms/lesson-resources';
 
 import { CampusTopBar } from '@/components/layout/CampusTopBar';
 import { CourseCompletionBanner } from '@/components/lms/CourseCompletionBanner';
-import { LearnerLearningJourneyPanel } from '@/components/lms/LearnerLearningJourneyPanel';
 import { LearnerCourseOutline } from '@/components/lms/LearnerCourseOutline';
 import { LearnerCourseProgress } from '@/components/lms/LearnerCourseProgress';
+import { LearnerLearningJourneyPanel } from '@/components/lms/LearnerLearningJourneyPanel';
 import { LearnerLessonNotes } from '@/components/lms/LearnerLessonNotes';
 import { LearnModuleOverview } from '@/components/lms/LearnModuleOverview';
 import { LessonFooterNav } from '@/components/lms/LessonFooterNav';
 import { LessonPlayer } from '@/components/lms/LessonPlayer';
-import { scrollLessonToTop } from '@/lib/lms/lesson-scroll';
 import { ProgressSharePrompt } from '@/components/lms/ProgressSharePrompt';
-import { ReviewAsk } from '@/components/lms/ReviewAsk';
-import { shouldMountPlayerReviewAsk } from '@/lib/reviews/review-ask';
 import { EnterpriseQuizResult, LearnerQuizResult, QuizPlayer } from '@/components/lms/QuizPlayer';
+import { ReviewAsk } from '@/components/lms/ReviewAsk';
 import { EnterpriseLessonFooter } from '@/components/onboarding/EnterpriseLessonFooter';
 import { OnboardingCurriculumNav } from '@/components/onboarding/OnboardingCurriculumNav';
 import { OnboardingLearnHeader } from '@/components/onboarding/OnboardingLearnHeader';
@@ -35,15 +33,17 @@ import { useOnlineStatus } from '@/hooks/use-online-status';
 import { apiClient, ApiClientError } from '@/lib/api/client';
 import { INTERACTIVE_PILOT_LESSON_IDS } from '@/lib/lms/append-interactive-pilot';
 import type { LessonResource } from '@/lib/lms/lesson-resources';
+import { scrollLessonToTop } from '@/lib/lms/lesson-scroll';
 import { applyNoteFormatting, type NoteFormatAction } from '@/lib/lms/note-formatting';
 import {
   buildProgressShareDraft,
   type ProgressShareDraft,
   type ProgressShareType,
 } from '@/lib/lms/progress-share-post';
+import type { QuizFeedbackItem } from '@/lib/lms/quiz-feedback';
 import { extractQuizIdFromLesson } from '@/lib/lms/quiz-from-lesson';
 import { isOnboardingCourse, parseOnboardingMeta } from '@/lib/onboarding/enterprise';
-import type { QuizFeedbackItem } from '@/lib/lms/quiz-feedback';
+import { shouldMountPlayerReviewAsk } from '@/lib/reviews/review-ask';
 
 interface CurriculumLesson {
   id: string;
@@ -70,7 +70,17 @@ interface CurriculumResponse {
     category?: string | null;
     is_onboarding?: boolean;
     meta?: ReturnType<typeof parseOnboardingMeta>;
-    delivery_profile?: { profileId: string; totalMinutes: number; sessions: Array<{ sessionId: string; objective: string; plannedMinutes: number; readingLessonId: string; assessmentLessonId: string }> } | null;
+    delivery_profile?: {
+      profileId: string;
+      totalMinutes: number;
+      sessions: Array<{
+        sessionId: string;
+        objective: string;
+        plannedMinutes: number;
+        readingLessonId: string;
+        assessmentLessonId: string;
+      }>;
+    } | null;
   };
   enrollment_id: string;
   modules: CurriculumModule[];
@@ -128,7 +138,9 @@ export function LearnCourseShell({ slug }: { slug: string }) {
   const [activeLessonId, setActiveLessonId] = useState<string | null>(null);
   const [activeModuleId, setActiveModuleId] = useState<string | null>(null);
 
-  const [legacyLessonDetail, setLessonDetail] = useState<(LessonDetailResponse & { learner_id: string }) | null>(null);
+  const [legacyLessonDetail, setLessonDetail] = useState<
+    (LessonDetailResponse & { learner_id: string }) | null
+  >(null);
   const [loadingLesson, setLoadingLesson] = useState(false);
   const [lessonError, setLessonError] = useState<string | null>(null);
   const [savingComplete, setSavingComplete] = useState(false);
@@ -182,34 +194,91 @@ export function LearnCourseShell({ slug }: { slug: string }) {
   }, [curriculum]);
 
   const selectedLesson = flatLessons.find((lesson) => lesson.id === activeLessonId);
-  const matchingLegacyDetail = legacyLessonDetail?.lesson.id === activeLessonId && legacyLessonDetail?.learner_id === user?.id ? legacyLessonDetail : null;
-  const associatedQuiz = matchingLegacyDetail ? extractQuizIdFromLesson(matchingLegacyDetail.lesson.content_type,
-    matchingLegacyDetail.lesson.content_body, matchingLegacyDetail.resources) : null;
-  const supportedCheckpoint = view === 'lesson' && (['text', 'video', 'quiz'].includes(selectedLesson?.content_type ?? '') || Boolean(associatedQuiz));
-  const checkpoint = useLessonCheckpoint(loadingIdentity ? null : user?.id ?? null,
+  const matchingLegacyDetail =
+    legacyLessonDetail?.lesson.id === activeLessonId && legacyLessonDetail?.learner_id === user?.id
+      ? legacyLessonDetail
+      : null;
+  const associatedQuiz = matchingLegacyDetail
+    ? extractQuizIdFromLesson(
+        matchingLegacyDetail.lesson.content_type,
+        matchingLegacyDetail.lesson.content_body,
+        matchingLegacyDetail.resources
+      )
+    : null;
+  const supportedCheckpoint =
+    view === 'lesson' &&
+    (['text', 'video', 'quiz'].includes(selectedLesson?.content_type ?? '') ||
+      Boolean(associatedQuiz));
+  const checkpoint = useLessonCheckpoint(
+    loadingIdentity ? null : (user?.id ?? null),
     supportedCheckpoint ? activeLessonId : null,
-    selectedLesson?.content_type === 'quiz' || associatedQuiz ? 'quiz' : selectedLesson?.content_type === 'video' ? 'video' : 'reading');
-  const checkpointReady = Boolean(user && checkpoint.state.draft && checkpoint.state.response &&
+    selectedLesson?.content_type === 'quiz' || associatedQuiz
+      ? 'quiz'
+      : selectedLesson?.content_type === 'video'
+        ? 'video'
+        : 'reading'
+  );
+  const checkpointReady = Boolean(
+    user &&
+    checkpoint.state.draft &&
+    checkpoint.state.response &&
     checkpoint.state.response.content.lesson.id === activeLessonId &&
-    !['loading', 'conflict'].includes(checkpoint.state.status));
-  const lessonDetail = useMemo(() => supportedCheckpoint ? checkpointReady && checkpoint.state.response ?
-    { ...checkpoint.state.response.content, enrollment_id: curriculum?.enrollment_id ?? '' } : null : matchingLegacyDetail,
-    [supportedCheckpoint, checkpointReady, checkpoint.state.response, curriculum?.enrollment_id, matchingLegacyDetail]);
-  const quizData = supportedCheckpoint ? checkpointReady ? checkpoint.state.response?.content.quiz ?? null : null : legacyQuizData;
-  const currentPass = supportedCheckpoint && checkpoint.state.response?.passedAttempt?.versionVerified ? checkpoint.state.response.passedAttempt : null;
+    !['loading', 'conflict'].includes(checkpoint.state.status)
+  );
+  const lessonDetail = useMemo(
+    () =>
+      supportedCheckpoint
+        ? checkpointReady && checkpoint.state.response
+          ? { ...checkpoint.state.response.content, enrollment_id: curriculum?.enrollment_id ?? '' }
+          : null
+        : matchingLegacyDetail,
+    [
+      supportedCheckpoint,
+      checkpointReady,
+      checkpoint.state.response,
+      curriculum?.enrollment_id,
+      matchingLegacyDetail,
+    ]
+  );
+  const quizData = supportedCheckpoint
+    ? checkpointReady
+      ? (checkpoint.state.response?.content.quiz ?? null)
+      : null
+    : legacyQuizData;
+  const currentPass =
+    supportedCheckpoint && checkpoint.state.response?.passedAttempt?.versionVerified
+      ? checkpoint.state.response.passedAttempt
+      : null;
   const learnerScope = `${user?.id ?? ''}:${activeLessonId ?? ''}:${checkpoint.state.response?.contentVersion ?? 'legacy'}`;
   const currentScope = useRef(learnerScope);
-  useLayoutEffect(() => { currentScope.current = learnerScope; }, [learnerScope]);
+  useLayoutEffect(() => {
+    currentScope.current = learnerScope;
+  }, [learnerScope]);
   const unknownQuizResult = unknownResultKey === learnerScope;
-  const scopedQuizResult = quizResult?.userId === user?.id && quizResult?.lessonId === activeLessonId &&
-    (!supportedCheckpoint || quizResult.contentVersion === checkpoint.state.response?.contentVersion) ? quizResult : null;
-  const displayedQuizResult: Omit<NonNullable<typeof quizResult>, 'userId' | 'lessonId' | 'contentVersion'> | null = scopedQuizResult ??
+  const scopedQuizResult =
+    quizResult?.userId === user?.id &&
+    quizResult?.lessonId === activeLessonId &&
+    (!supportedCheckpoint ||
+      quizResult.contentVersion === checkpoint.state.response?.contentVersion)
+      ? quizResult
+      : null;
+  const displayedQuizResult: Omit<
+    NonNullable<typeof quizResult>,
+    'userId' | 'lessonId' | 'contentVersion'
+  > | null =
+    scopedQuizResult ??
     (currentPass ? { score_percent: currentPass.scorePercent, passed: true } : null);
 
   useEffect(() => {
-    const refresh = () => { if (document.visibilityState === 'visible') void refreshUser(); };
-    window.addEventListener('focus', refresh); document.addEventListener('visibilitychange', refresh);
-    return () => { window.removeEventListener('focus', refresh); document.removeEventListener('visibilitychange', refresh); };
+    const refresh = () => {
+      if (document.visibilityState === 'visible') void refreshUser();
+    };
+    window.addEventListener('focus', refresh);
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      window.removeEventListener('focus', refresh);
+      document.removeEventListener('visibilitychange', refresh);
+    };
   }, [refreshUser]);
 
   const allLessonsComplete = useMemo(() => {
@@ -290,7 +359,11 @@ export function LearnCourseShell({ slug }: { slug: string }) {
       return;
     }
     setView('lesson');
-    setActiveLessonId(flatLessons.some((lesson) => lesson.id === curriculum.resume_lesson_id) ? curriculum.resume_lesson_id! : flatLessons[0].id);
+    setActiveLessonId(
+      flatLessons.some((lesson) => lesson.id === curriculum.resume_lesson_id)
+        ? curriculum.resume_lesson_id!
+        : flatLessons[0].id
+    );
     setActiveModuleId(null);
   }, [curriculum, lessonFromQuery, moduleFromQuery, flatLessons]);
 
@@ -302,36 +375,41 @@ export function LearnCourseShell({ slug }: { slug: string }) {
   const handleInteractivePilotComplete = useCallback(() => {
     setInteractivePracticeReady(true);
     requestAnimationFrame(() => {
-      document.querySelector('[data-testid="lesson-footer"]')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      document
+        .querySelector('[data-testid="lesson-footer"]')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
   }, []);
 
-  const loadLesson = useCallback(async (lessonId: string) => {
-    if (!user) return;
-    const learnerId = user.id;
-    setLoadingLesson(true);
-    setLessonError(null);
-    try {
-      const data = await apiClient.get<LessonDetailResponse>(
-        `/api/lms/lessons/${encodeURIComponent(lessonId)}`
-      );
-      if (!currentScope.current.startsWith(`${learnerId}:${lessonId}:`)) return;
-      setLessonDetail({ ...data, learner_id: learnerId });
-      setQuizData(null);
-      setQuizResult(null);
-    } catch (e) {
-      const msg =
-        e instanceof ApiClientError
-          ? e.message
-          : e instanceof Error
+  const loadLesson = useCallback(
+    async (lessonId: string) => {
+      if (!user) return;
+      const learnerId = user.id;
+      setLoadingLesson(true);
+      setLessonError(null);
+      try {
+        const data = await apiClient.get<LessonDetailResponse>(
+          `/api/lms/lessons/${encodeURIComponent(lessonId)}`
+        );
+        if (!currentScope.current.startsWith(`${learnerId}:${lessonId}:`)) return;
+        setLessonDetail({ ...data, learner_id: learnerId });
+        setQuizData(null);
+        setQuizResult(null);
+      } catch (e) {
+        const msg =
+          e instanceof ApiClientError
             ? e.message
-            : 'Failed to load lesson';
-      setLessonError(msg);
-      setLessonDetail(null);
-    } finally {
-      setLoadingLesson(false);
-    }
-  }, [user]);
+            : e instanceof Error
+              ? e.message
+              : 'Failed to load lesson';
+        setLessonError(msg);
+        setLessonDetail(null);
+      } finally {
+        setLoadingLesson(false);
+      }
+    },
+    [user]
+  );
 
   useEffect(() => {
     if (view !== 'lesson' || !activeLessonId || supportedCheckpoint) return;
@@ -365,11 +443,22 @@ export function LearnCourseShell({ slug }: { slug: string }) {
 
   const submitQuiz = useCallback(
     async (answers: Record<string, number>) => {
-      if (!quizData || !user || !activeLessonId || !supportedCheckpoint || !checkpointReady || submissionLock.current || resetLock.current || unknownQuizResult) return;
-      submissionLock.current = true; setSubmittingQuiz(true);
+      if (
+        !quizData ||
+        !user ||
+        !activeLessonId ||
+        !supportedCheckpoint ||
+        !checkpointReady ||
+        submissionLock.current ||
+        resetLock.current ||
+        unknownQuizResult
+      )
+        return;
+      submissionLock.current = true;
+      setSubmittingQuiz(true);
       const scope = learnerScope;
       try {
-        if (supportedCheckpoint && !await checkpoint.controller?.flush()) return;
+        if (supportedCheckpoint && !(await checkpoint.controller?.flush())) return;
         if (currentScope.current !== scope) return;
         const res = await singleLearnerRequest<{
           score_percent: number;
@@ -379,21 +468,43 @@ export function LearnCourseShell({ slug }: { slug: string }) {
           question_count?: number;
           attempts_remaining?: number;
           feedback?: QuizFeedbackItem[];
-        }>(`/api/lms/quizzes/${encodeURIComponent(quizData.id)}/attempt`, user.id, 'POST',
-          { answers, lessonId: activeLessonId, contentVersion: checkpoint.state.response?.contentVersion });
+        }>(`/api/lms/quizzes/${encodeURIComponent(quizData.id)}/attempt`, user.id, 'POST', {
+          answers,
+          lessonId: activeLessonId,
+          contentVersion: checkpoint.state.response?.contentVersion,
+        });
         if (currentScope.current !== scope) return;
-        setQuizResult({ ...res, score_percent: res.score_percent, passed: res.passed, userId: user.id,
-          lessonId: activeLessonId, contentVersion: checkpoint.state.response?.contentVersion });
+        setQuizResult({
+          ...res,
+          score_percent: res.score_percent,
+          passed: res.passed,
+          userId: user.id,
+          lessonId: activeLessonId,
+          contentVersion: checkpoint.state.response?.contentVersion,
+        });
       } catch {
         if (currentScope.current !== scope) return;
         setUnknownResultKey(scope);
-        setCompleteError('Assessment result is not confirmed. Check for a saved pass; do not submit again.');
+        setCompleteError(
+          'Assessment result is not confirmed. Check for a saved pass; do not submit again.'
+        );
         await checkpoint.controller?.load();
       } finally {
-        submissionLock.current = false; setSubmittingQuiz(false);
+        submissionLock.current = false;
+        setSubmittingQuiz(false);
       }
     },
-    [quizData, user, activeLessonId, supportedCheckpoint, checkpointReady, checkpoint.controller, checkpoint.state.response, unknownQuizResult, learnerScope]
+    [
+      quizData,
+      user,
+      activeLessonId,
+      supportedCheckpoint,
+      checkpointReady,
+      checkpoint.controller,
+      checkpoint.state.response,
+      unknownQuizResult,
+      learnerScope,
+    ]
   );
 
   const loadLessonNote = useCallback(async (lessonId: string) => {
@@ -444,20 +555,43 @@ export function LearnCourseShell({ slug }: { slug: string }) {
 
   async function resetDraft() {
     const controller = checkpoint.controller;
-    if (!controller || !user || !activeLessonId || resetLock.current || submissionLock.current || completionLock.current) return;
-    if (!window.confirm('Discard your local and latest saved draft, and reset this lesson to its current content?')) return;
-    resetLock.current = true; setResettingDraft(true);
+    if (
+      !controller ||
+      !user ||
+      !activeLessonId ||
+      resetLock.current ||
+      submissionLock.current ||
+      completionLock.current
+    )
+      return;
+    if (
+      !window.confirm(
+        'Discard your local and latest saved draft, and reset this lesson to its current content?'
+      )
+    )
+      return;
+    resetLock.current = true;
+    setResettingDraft(true);
     const identity = `${user.id}:${activeLessonId}:`;
     try {
       const hydration = controller.getSnapshot().hydration;
       await controller.load(true);
-      if (currentScope.current.startsWith(identity) && controller.getSnapshot().hydration > hydration) await controller.reset();
-    } finally { resetLock.current = false; setResettingDraft(false); }
+      if (
+        currentScope.current.startsWith(identity) &&
+        controller.getSnapshot().hydration > hydration
+      )
+        await controller.reset();
+    } finally {
+      resetLock.current = false;
+      setResettingDraft(false);
+    }
   }
 
   async function selectLesson(lessonId: string) {
-    if (!await canNavigate()) return;
-    setQuizResult(null); setUnknownResultKey(null); setCompleteError(null);
+    if (!(await canNavigate())) return;
+    setQuizResult(null);
+    setUnknownResultKey(null);
+    setCompleteError(null);
     setView('lesson');
     setActiveLessonId(lessonId);
     setActiveModuleId(null);
@@ -467,8 +601,9 @@ export function LearnCourseShell({ slug }: { slug: string }) {
   }
 
   async function selectModuleOverview(moduleId: string) {
-    if (!await canNavigate()) return;
-    setQuizResult(null); setUnknownResultKey(null);
+    if (!(await canNavigate())) return;
+    setQuizResult(null);
+    setUnknownResultKey(null);
     setView('module');
     setActiveModuleId(moduleId);
     setActiveLessonId(null);
@@ -486,10 +621,23 @@ export function LearnCourseShell({ slug }: { slug: string }) {
     activeIndex >= 0 && activeIndex < flatLessons.length - 1 ? flatLessons[activeIndex + 1] : null;
 
   async function toggleComplete(completed: boolean) {
-    if (!activeLessonId || !user || completionLock.current || submissionLock.current || resetLock.current) return;
+    if (
+      !activeLessonId ||
+      !user ||
+      completionLock.current ||
+      submissionLock.current ||
+      resetLock.current
+    )
+      return;
     completionLock.current = true;
     const scope = learnerScope;
-    if ((supportedCheckpoint && !await checkpoint.controller?.flush()) || currentScope.current !== scope) { completionLock.current = false; return; }
+    if (
+      (supportedCheckpoint && !(await checkpoint.controller?.flush())) ||
+      currentScope.current !== scope
+    ) {
+      completionLock.current = false;
+      return;
+    }
     const lessonToAdvance = completed ? nextLesson : null;
     setCompleteError(null);
     setSavingComplete(true);
@@ -498,8 +646,11 @@ export function LearnCourseShell({ slug }: { slug: string }) {
         const interactive = lessonDetail.resources.find(isInteractiveLessonResource);
         if (interactive) {
           const snap =
-            readInteractiveProgress(interactive.experience.id, activeLessonId, interactive.experience) ??
-            null;
+            readInteractiveProgress(
+              interactive.experience.id,
+              activeLessonId,
+              interactive.experience
+            ) ?? null;
           if (snap) {
             await flushInteractiveProgressForLesson({
               lessonId: activeLessonId,
@@ -510,9 +661,14 @@ export function LearnCourseShell({ slug }: { slug: string }) {
           }
         }
       }
-      await singleLearnerRequest(`/api/lms/lessons/${encodeURIComponent(activeLessonId)}/progress`, user.id, 'PATCH', {
-        completed,
-      });
+      await singleLearnerRequest(
+        `/api/lms/lessons/${encodeURIComponent(activeLessonId)}/progress`,
+        user.id,
+        'PATCH',
+        {
+          completed,
+        }
+      );
       if (currentScope.current !== scope) return;
       let nextShare: ProgressShareDraft | null = null;
       let nextShareKey: string | null = null;
@@ -747,7 +903,11 @@ export function LearnCourseShell({ slug }: { slug: string }) {
     return (
       <div className="learner-home-surface mx-auto max-w-lg rounded-[1.25rem] p-8 text-center">
         <p className="text-white">We could not load this course.</p>
-        <Button asChild variant="outline" className="mt-4 border-white/20 bg-transparent text-sky-100 hover:bg-white/10">
+        <Button
+          asChild
+          variant="outline"
+          className="mt-4 border-white/20 bg-transparent text-sky-100 hover:bg-white/10"
+        >
           <Link href="/dashboard/student">Back to My Learning</Link>
         </Button>
       </div>
@@ -758,7 +918,11 @@ export function LearnCourseShell({ slug }: { slug: string }) {
     return (
       <div className="learner-home-surface mx-auto max-w-lg rounded-[1.25rem] p-8 text-center">
         <p className="text-white">This course does not have any lessons yet.</p>
-        <Button asChild variant="outline" className="mt-4 border-white/20 bg-transparent text-sky-100 hover:bg-white/10">
+        <Button
+          asChild
+          variant="outline"
+          className="mt-4 border-white/20 bg-transparent text-sky-100 hover:bg-white/10"
+        >
           <Link href="/dashboard/student">Back to My Learning</Link>
         </Button>
       </div>
@@ -766,14 +930,19 @@ export function LearnCourseShell({ slug }: { slug: string }) {
   }
 
   return (
-    <div ref={shellRef} className="learner-home flex w-full max-w-none min-w-0 flex-col gap-6"
+    <div
+      ref={shellRef}
+      className="learner-home flex w-full max-w-none min-w-0 flex-col gap-6"
       onClickCapture={(event) => {
         const anchor = (event.target as HTMLElement).closest('a');
         const href = anchor?.getAttribute('href');
         if (!supportedCheckpoint || !href?.startsWith('/') || anchor?.target === '_blank') return;
         event.preventDefault();
-        void (async () => { if (await canNavigate()) router.push(href); })();
-      }}>
+        void (async () => {
+          if (await canNavigate()) router.push(href);
+        })();
+      }}
+    >
       {isOnboardingProgram ? (
         <CampusTopBar
           section="Onboarding · Learn"
@@ -832,7 +1001,9 @@ export function LearnCourseShell({ slug }: { slug: string }) {
       {/* Review ask (spec D5): a sibling of the banner, outside its live region. Mounted whatever
           the lesson flags say — a completed enrolment can show an incomplete lesson after the
           curriculum changes — and shown only when the server says review_ask. */}
-      {shouldMountPlayerReviewAsk({ isOnboardingProgram }) ? <ReviewAsk slug={curriculum.course.slug} /> : null}
+      {shouldMountPlayerReviewAsk({ isOnboardingProgram }) ? (
+        <ReviewAsk slug={curriculum.course.slug} />
+      ) : null}
       <ProgressSharePrompt draft={shareDraft} onClose={() => setShareDraft(null)} />
 
       {!online ? (
@@ -842,30 +1013,106 @@ export function LearnCourseShell({ slug }: { slug: string }) {
         >
           <span className="font-semibold text-amber-800">You&apos;re offline.</span>{' '}
           <span className="text-amber-800/90">
-            Checkpoint saves and lesson access need a connection. Unsaved changes stay in this open page only.
+            Checkpoint saves and lesson access need a connection. Unsaved changes stay in this open
+            page only.
           </span>
         </div>
       ) : null}
 
       {supportedCheckpoint ? (
-        <div className="flex flex-wrap items-center gap-3 border-y border-slate-200 py-3 text-sm text-slate-800" data-testid="checkpoint-controls">
+        <div
+          className="flex flex-wrap items-center gap-3 border-y border-slate-200 py-3 text-sm text-slate-800"
+          data-testid="checkpoint-controls"
+        >
           <span role="status" aria-live="polite" className="inline-flex items-center gap-2">
-            {resettingDraft || checkpoint.state.status === 'saving' || checkpoint.state.status === 'loading' ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> :
-              ['error', 'conflict'].includes(checkpoint.state.status) ? <AlertCircle className="h-4 w-4 text-amber-700" aria-hidden /> :
-                checkpoint.state.status === 'saved' ? <Check className="h-4 w-4 text-emerald-700" aria-hidden /> : <Cloud className="h-4 w-4" aria-hidden />}
-            {resettingDraft ? 'Resetting draft' : checkpoint.state.status === 'loading' ? 'Loading checkpoint' : checkpoint.state.status === 'saved' ? 'Saved' : checkpoint.state.status === 'pending' ? 'Pending save' : checkpoint.state.status === 'saving' ? 'Saving' : checkpoint.state.status === 'conflict' ? 'Checkpoint conflict' : 'Save not confirmed'}
+            {resettingDraft ||
+            checkpoint.state.status === 'saving' ||
+            checkpoint.state.status === 'loading' ? (
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+            ) : ['error', 'conflict'].includes(checkpoint.state.status) ? (
+              <AlertCircle className="h-4 w-4 text-amber-700" aria-hidden />
+            ) : checkpoint.state.status === 'saved' ? (
+              <Check className="h-4 w-4 text-emerald-700" aria-hidden />
+            ) : (
+              <Cloud className="h-4 w-4" aria-hidden />
+            )}
+            {resettingDraft
+              ? 'Resetting draft'
+              : checkpoint.state.status === 'loading'
+                ? 'Loading checkpoint'
+                : checkpoint.state.status === 'saved'
+                  ? 'Saved'
+                  : checkpoint.state.status === 'pending'
+                    ? 'Pending save'
+                    : checkpoint.state.status === 'saving'
+                      ? 'Saving'
+                      : checkpoint.state.status === 'conflict'
+                        ? 'Checkpoint conflict'
+                        : 'Save not confirmed'}
           </span>
-          <Button type="button" variant="outline" disabled={!checkpointReady || submittingQuiz || savingComplete || resettingDraft}
-            onClick={() => { void (async () => { if (await checkpoint.controller?.flush()) router.push('/dashboard/student'); })(); }} className="gap-2">
-            <Save className="h-4 w-4" aria-hidden />Save and pause
+          <Button
+            type="button"
+            variant="outline"
+            disabled={!checkpointReady || submittingQuiz || savingComplete || resettingDraft}
+            onClick={() => {
+              void (async () => {
+                if (await checkpoint.controller?.flush()) router.push('/dashboard/student');
+              })();
+            }}
+            className="gap-2"
+          >
+            <Save className="h-4 w-4" aria-hidden />
+            Save and pause
           </Button>
-          {checkpoint.state.status === 'error' ? <Button variant="outline" onClick={() => { void (checkpoint.state.response ? checkpoint.controller?.flush() : checkpoint.controller?.load()); }}>{checkpoint.state.response ? 'Save again' : 'Retry checkpoint'}</Button> : null}
-          {checkpoint.state.response?.content.lesson.content_type === 'video' && /(?:youtube(?:-nocookie)?\.com|youtu\.be|vimeo\.com)/i.test(checkpoint.state.response.content.lesson.content_body ?? '') ? <p className="w-full text-sm text-slate-700">Playback position is not saved for embedded video.</p> : null}
-          {checkpoint.state.status === 'conflict' ? <>
-            <Button variant="outline" onClick={() => { if (window.confirm('Discard your unsaved draft and load the saved checkpoint?')) void checkpoint.controller?.load(true); }}>Discard and reload</Button>
-          </> : null}
-          {checkpoint.state.response && !['loading', 'saving'].includes(checkpoint.state.status) ? <Button variant="outline" disabled={resettingDraft || submittingQuiz || savingComplete} onClick={() => { void resetDraft(); }}>Reset draft</Button> : null}
-          {checkpoint.state.error ? <p role="alert" className="w-full text-sm text-red-700">{checkpoint.state.error}</p> : null}
+          {checkpoint.state.status === 'error' ? (
+            <Button
+              variant="outline"
+              onClick={() => {
+                void (checkpoint.state.response
+                  ? checkpoint.controller?.flush()
+                  : checkpoint.controller?.load());
+              }}
+            >
+              {checkpoint.state.response ? 'Save again' : 'Retry checkpoint'}
+            </Button>
+          ) : null}
+          {checkpoint.state.response?.content.lesson.content_type === 'video' &&
+          /(?:youtube(?:-nocookie)?\.com|youtu\.be|vimeo\.com)/i.test(
+            checkpoint.state.response.content.lesson.content_body ?? ''
+          ) ? (
+            <p className="w-full text-sm text-slate-700">
+              Playback position is not saved for embedded video.
+            </p>
+          ) : null}
+          {checkpoint.state.status === 'conflict' ? (
+            <>
+              <Button
+                variant="outline"
+                onClick={() => {
+                  if (window.confirm('Discard your unsaved draft and load the saved checkpoint?'))
+                    void checkpoint.controller?.load(true);
+                }}
+              >
+                Discard and reload
+              </Button>
+            </>
+          ) : null}
+          {checkpoint.state.response && !['loading', 'saving'].includes(checkpoint.state.status) ? (
+            <Button
+              variant="outline"
+              disabled={resettingDraft || submittingQuiz || savingComplete}
+              onClick={() => {
+                void resetDraft();
+              }}
+            >
+              Reset draft
+            </Button>
+          ) : null}
+          {checkpoint.state.error ? (
+            <p role="alert" className="w-full text-sm text-red-700">
+              {checkpoint.state.error}
+            </p>
+          ) : null}
         </div>
       ) : null}
 
@@ -905,11 +1152,22 @@ export function LearnCourseShell({ slug }: { slug: string }) {
         </aside>
 
         <div className="min-w-0 flex-1">
-          {curriculum.course.delivery_profile && activeLessonId ? (() => {
-            const profile = curriculum.course.delivery_profile;
-            const index = profile.sessions.findIndex((session) => session.readingLessonId === activeLessonId || session.assessmentLessonId === activeLessonId);
-            return index >= 0 ? <p className="mb-4 text-sm font-medium text-slate-700">Session {index + 1} of {profile.sessions.length} · {profile.sessions[index].plannedMinutes} min · Course {profile.totalMinutes} min</p> : null;
-          })() : null}
+          {curriculum.course.delivery_profile && activeLessonId
+            ? (() => {
+                const profile = curriculum.course.delivery_profile;
+                const index = profile.sessions.findIndex(
+                  (session) =>
+                    session.readingLessonId === activeLessonId ||
+                    session.assessmentLessonId === activeLessonId
+                );
+                return index >= 0 ? (
+                  <p className="mb-4 text-sm font-medium text-slate-700">
+                    Session {index + 1} of {profile.sessions.length} ·{' '}
+                    {profile.sessions[index].plannedMinutes} min · Course {profile.totalMinutes} min
+                  </p>
+                ) : null;
+              })()
+            : null}
           {view === 'module' && activeModuleId && !activeModule ? (
             <p className="learner-home-surface rounded-[1.25rem] px-6 py-8 text-center text-slate-300">
               This module is not part of this course, or the link is out of date.
@@ -950,7 +1208,8 @@ export function LearnCourseShell({ slug }: { slug: string }) {
                 </div>
               ) : null}
 
-              {(supportedCheckpoint ? checkpoint.state.status === 'loading' : loadingLesson) && !lessonDetail ? (
+              {(supportedCheckpoint ? checkpoint.state.status === 'loading' : loadingLesson) &&
+              !lessonDetail ? (
                 <div className="flex items-center gap-2 text-slate-500">
                   <Loader2 className="h-5 w-5 animate-spin" />
                   Loading lesson…
@@ -974,15 +1233,52 @@ export function LearnCourseShell({ slug }: { slug: string }) {
                     ) : null}
                     {quizData ? (
                       <>
-                        {checkpoint.state.response?.passedAttempt && !checkpoint.state.response.passedAttempt.versionVerified ? <p role="status" className="mb-4 text-sm text-slate-700">Historical assessment pass ({checkpoint.state.response.passedAttempt.scorePercent}%). Not verified against this lesson version.</p> : null}
-                        {unknownQuizResult && !currentPass ? <div role="alert" className="mb-4 text-sm text-amber-800">Assessment result unknown. An attempt may have been consumed. <Button variant="outline" onClick={() => { void checkpoint.controller?.revalidate(); }}>Check saved result</Button></div> : null}
+                        {checkpoint.state.response?.passedAttempt &&
+                        !checkpoint.state.response.passedAttempt.versionVerified ? (
+                          <p role="status" className="mb-4 text-sm text-slate-700">
+                            Historical assessment pass (
+                            {checkpoint.state.response.passedAttempt.scorePercent}%). Not verified
+                            against this lesson version.
+                          </p>
+                        ) : null}
+                        {unknownQuizResult && !currentPass ? (
+                          <div role="alert" className="mb-4 text-sm text-amber-800">
+                            Assessment result unknown. An attempt may have been consumed.{' '}
+                            <Button
+                              variant="outline"
+                              onClick={() => {
+                                void checkpoint.controller?.revalidate();
+                              }}
+                            >
+                              Check saved result
+                            </Button>
+                          </div>
+                        ) : null}
                         {!displayedQuizResult ? (
                           <QuizPlayer
                             key={`${learnerScope}:${checkpoint.state.hydration}`}
                             quiz={quizData}
-                            initialDraft={checkpoint.state.draft ? { answers: checkpoint.state.draft.answers, activeIndex: checkpoint.state.draft.position.value } : undefined}
-                            onDraftChange={(draft) => checkpoint.controller?.update({ answers: draft.answers, position: { kind: 'quiz', value: draft.activeIndex } })}
-                            disabled={submittingQuiz || unknownQuizResult || savingComplete || resettingDraft || (supportedCheckpoint && !checkpointReady)}
+                            initialDraft={
+                              checkpoint.state.draft
+                                ? {
+                                    answers: checkpoint.state.draft.answers,
+                                    activeIndex: checkpoint.state.draft.position.value,
+                                  }
+                                : undefined
+                            }
+                            onDraftChange={(draft) =>
+                              checkpoint.controller?.update({
+                                answers: draft.answers,
+                                position: { kind: 'quiz', value: draft.activeIndex },
+                              })
+                            }
+                            disabled={
+                              submittingQuiz ||
+                              unknownQuizResult ||
+                              savingComplete ||
+                              resettingDraft ||
+                              (supportedCheckpoint && !checkpointReady)
+                            }
                             variant={isOnboardingProgram ? 'enterprise' : 'default'}
                             // Return the promise, do NOT `void` it. `void submitQuiz(a)` discards
                             // the promise, so QuizPlayer's `await onSubmit(...)` resolved instantly
@@ -1044,7 +1340,13 @@ export function LearnCourseShell({ slug }: { slug: string }) {
                       <LessonPlayer
                         key={`${learnerScope}:${checkpoint.state.hydration}`}
                         initialPosition={checkpoint.state.draft?.position}
-                        onPositionChange={(position) => { if (checkpoint.state.draft) checkpoint.controller?.update({ position, answers: checkpoint.state.draft.answers }); }}
+                        onPositionChange={(position) => {
+                          if (checkpoint.state.draft)
+                            checkpoint.controller?.update({
+                              position,
+                              answers: checkpoint.state.draft.answers,
+                            });
+                        }}
                         lesson={lessonDetail.lesson}
                         enrolled={Boolean(lessonDetail.enrollment_id)}
                         resources={lessonDetail.resources}
@@ -1057,7 +1359,11 @@ export function LearnCourseShell({ slug }: { slug: string }) {
                         moduleLessonTotal={moduleLessonPosition?.total}
                         courseProgressPercent={isOnboardingProgram ? onboardingProgressPct : null}
                         learnerUserId={user?.id}
-                        initialInteractiveProgress={lessonDetail.interactive_progress}
+                        initialInteractiveProgress={
+                          'interactive_progress' in lessonDetail
+                            ? lessonDetail.interactive_progress
+                            : undefined
+                        }
                         onInteractivePilotComplete={handleInteractivePilotComplete}
                         footer={
                           isOnboardingProgram ? (
@@ -1101,7 +1407,9 @@ export function LearnCourseShell({ slug }: { slug: string }) {
                         error={completeError}
                         emphasizeComplete={
                           interactivePracticeReady &&
-                          Boolean(activeLessonId && INTERACTIVE_PILOT_LESSON_IDS.has(activeLessonId)) &&
+                          Boolean(
+                            activeLessonId && INTERACTIVE_PILOT_LESSON_IDS.has(activeLessonId)
+                          ) &&
                           !currentMeta?.completed
                         }
                       />

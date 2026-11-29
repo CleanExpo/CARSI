@@ -1,5 +1,5 @@
-import type { LessonResource } from '@/lib/lms/lesson-resources';
 import { parseInteractiveLessonResource } from '@/lib/lms/interactive-experience-parse';
+import type { LessonResource } from '@/lib/lms/lesson-resources';
 
 /** Catalog lesson id for “Identify the hazards first” (Module 3). */
 export const WATER_DAMAGE_HAZARD_LESSON_ID = '51c6821e-1153-4319-a977-a18768e45ac7';
@@ -28,12 +28,18 @@ function hasInteractivePilot(resources: LessonResource[]): boolean {
   return resources.some((r) => r.kind === 'interactive');
 }
 
+type InteractivePilotAttach = {
+  readonly kind: 'interactive';
+  readonly label: string;
+  readonly experienceId: string;
+};
+
 function appendPilotIfNeeded(
   courseSlug: string,
   lessonId: string,
   expectedCourseSlug: string,
   expectedLessonId: string,
-  attach: typeof WATER_PILOT_ATTACH,
+  attach: InteractivePilotAttach,
   resources: LessonResource[]
 ): LessonResource[] {
   if (courseSlug !== expectedCourseSlug) return resources;
@@ -93,6 +99,7 @@ export function mergeLessonInteractivePilots(
 
 export function getPilotLessonIdForCourse(courseSlug: string): string | null {
   if (courseSlug === 'water-damage-restoration-fundamentals') return WATER_DAMAGE_HAZARD_LESSON_ID;
-  if (courseSlug === 'fire-smoke-damage-restoration-fundamentals') return FIRE_SMOKE_ASBESTOS_LESSON_ID;
+  if (courseSlug === 'fire-smoke-damage-restoration-fundamentals')
+    return FIRE_SMOKE_ASBESTOS_LESSON_ID;
   return null;
 }
