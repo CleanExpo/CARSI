@@ -5,6 +5,8 @@ Stable `data-carsi-event` names. Clicks are collected app-wide by `CarsiProductE
 | Event                  | When                              | `data-carsi-context` example                         |
 | ---------------------- | --------------------------------- | ---------------------------------------------------- |
 | `course_cta`           | Role guide start-here or catalogue card | `role-guide:commercial-cleaning-contractors:start-1`, `catalogue:water-damage-restoration-fundamentals` |
+| `course_cta`           | Learner home / course shell smart journey | `learner-journey:interactive:{nudgeId}`, `learner-journey:skill-gap:{id}`, `learner-journey:pathway:{slug}` |
+| `course_cta`           | Public interactive learning hub     | `interactive-hub:start:{experienceId}`, `interactive-hub:course:{slug}`, `interactive-hub:open-dashboard` |
 | `coaching_cta`         | Coaching / CCW secondary card     | `role-guide:nsw-builders`                            |
 | `role_guide_start`     | Role-guides hub page view (once per mount) | `hub` — `RoleGuideHubViewTracker` on `/role-guides` |
 | `marketing_pack_build` | Pack build button                 | `coaching-marketing`                                 |

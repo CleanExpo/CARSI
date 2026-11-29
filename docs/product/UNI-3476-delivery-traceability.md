@@ -41,6 +41,12 @@ See `docs/product/PRODUCT_EXCELLENCE_PLAN.md` for the phase → code map.
 
 ```bash
 npm run verify:product-excellence
+npm run type-check
+npm run build
 ```
+
+| Date       | SHA (local `main`, pre-push) | `verify:product-excellence` | Notes |
+| ---------- | ---------------------------- | --------------------------- | ----- |
+| 2026-11-29 | _(record after commit)_      | PASS                        | LMS journey UI polish, Phase 5 CTA contexts, `hasLearnerJourneyContent` in smoke |
 
 Record date, branch SHA, and pass/fail in Linear when closing UNI-3476.
