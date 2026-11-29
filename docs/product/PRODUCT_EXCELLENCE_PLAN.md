@@ -15,6 +15,12 @@
 | 4     | AI in Business (controlled) | `docs/product/ai-in-business-publication-gates.md`                                              |
 | 5     | Ops & measurement           | `CarsiProductEventCollector`, `docs/product/analytics-events.md`, coaching env runbook § GP-634 |
 
-Run Phase 0 after every production deploy and before founder demos.
+Run Phase 0 after every production deploy and before founder demos:
+
+```bash
+npm run verify:product-excellence
+```
+
+After LMS journey merges, the same command also exercises learner-journey and interactive-store unit tests (see smoke script).
 
 **Client walkthrough:** `docs/product/client-demo-product-evolution.md` — before/after script for Phill.

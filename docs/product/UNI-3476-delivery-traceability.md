@@ -2,7 +2,7 @@
 
 **Linear:** [UNI-3476 — Improve CARSI Product Experience, Coaching Conversion, Release Quality & Analytics](https://linear.app/unite-group/issue/UNI-3476/improve-carsi-product-experience-coaching-conversion-release-quality)
 
-**Branch:** `rana/uni-3476-product-experience` (documentation closure + verification; feature work lives on `main` from the product-excellence series).
+**Branches:** `rana/uni-3476-product-experience` (traceability docs) · Phases 0–5 features on `main` · LMS journey work merged separately (`feat/lms-interactive-learning-recommendations`).
 
 ## Acceptance criteria map
 
@@ -26,16 +26,16 @@ See `docs/product/PRODUCT_EXCELLENCE_PLAN.md` for the phase → code map.
 ## Production handover (founder / ops — not code)
 
 - [ ] `CARSI_COACHING_BOOKING_URL` on DigitalOcean
-- [ ] Coaching feature flags match production env documentation (`CARSI_COACHING_*` in app env reference)
+- [ ] Coaching env per `docs/runbooks/coaching-slices-production-env.md` (`CARSI_COACHING_BOOKING_URL`, flags)
 - [ ] `NEXT_PUBLIC_GA_MEASUREMENT_ID` and optional PostHog keys
 - [ ] `npm run verify:product-excellence` on staging/production candidate
 - [ ] Manual customer-journey checklist completed; notes in `docs/product/weekly-founder-digest-template.md`
 - [ ] Release approval before prod deploy (Phill)
 
-## Out of scope on this ticket
+## Related engineering (not UNI-3476 acceptance)
 
-- **UNI-2934** — Ivi Sims AI business talk media (Phase 4 dependency; gates doc blocks public promotion until met).
-- **LMS interactive journey** — separate branch `feat/lms-interactive-learning-recommendations` (not UNI-3476).
+- **LMS smart journey + interactive sync** — `LearnerLearningJourneyPanel`, `npm run verify:product-excellence` learner-journey vitest step; requires `prisma migrate deploy` for `interactive_progress`.
+- **UNI-2934** — Ivi Sims AI business talk media (Phase 4); public promotion blocked until gates in `ai-in-business-publication-gates.md`.
 
 ## Verification log (engineering)
 
