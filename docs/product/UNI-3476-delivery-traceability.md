@@ -47,6 +47,6 @@ npm run build
 
 | Date       | SHA (local `main`, pre-push) | `verify:product-excellence` | Notes |
 | ---------- | ---------------------------- | --------------------------- | ----- |
-| 2026-11-29 | `a0e1aa99` (local `main`)    | PASS                        | LMS journey UI polish, Phase 5 CTA contexts, `hasLearnerJourneyContent` in smoke |
+| 2026-11-29 | `4833028b` (local `main`)    | PASS                        | LMS journey UI polish, Phase 5 CTA contexts, `hasLearnerJourneyContent` in smoke |
 
 Record date, branch SHA, and pass/fail in Linear when closing UNI-3476.
