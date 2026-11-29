@@ -5,12 +5,17 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
 import { apiClient } from '@/lib/api/client';
+import { COURSE_CTA_EVENT } from '@/lib/analytics/carsi-events';
 import { dash } from '@/lib/dashboard-light-ui';
+import { hasLearnerJourneyContent } from '@/lib/lms/learner-journey-content';
 import { cn } from '@/lib/utils';
 import type { LearnerLearningJourneyPayload } from '@/types/learner-learning-journey';
 
-const linkClass =
+const sidebarLinkClass =
   'group block rounded-lg border border-slate-200/80 bg-white/80 px-3 py-2.5 transition hover:border-sky-300 hover:bg-sky-50/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500';
+
+const dashboardLinkClass =
+  'learner-home-inset group flex h-full flex-col rounded-xl px-5 py-5 transition hover:border-sky-300/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300';
 
 type Props = {
   courseSlug?: string;
@@ -19,15 +24,6 @@ type Props = {
   /** When provided (e.g. server-rendered home), skip client fetch. */
   initialJourney?: LearnerLearningJourneyPayload | null;
 };
-
-function hasJourneyContent(journey: LearnerLearningJourneyPayload): boolean {
-  return (
-    journey.activity_nudges.length > 0 ||
-    journey.skill_gaps.length > 0 ||
-    Boolean(journey.pathway_next) ||
-    journey.course_recommendations.length > 0
-  );
-}
 
 function courseCatalogHref(slug: string): string {
   return `/dashboard/courses/${encodeURIComponent(slug)}`;
@@ -98,7 +94,22 @@ export function LearnerLearningJourneyPanel({
     );
   }
 
-  if (!journey || !hasJourneyContent(journey)) return null;
+  if (!journey || !hasLearnerJourneyContent(journey)) return null;
+
+  const isDashboard = variant === 'dashboard';
+  const linkClass = isDashboard ? dashboardLinkClass : sidebarLinkClass;
+  const titleClass = isDashboard
+    ? 'text-[1.05rem] font-semibold text-white'
+    : 'text-sm font-semibold text-slate-900';
+  const reasonClass = isDashboard
+    ? 'mt-2 flex-1 text-[14px] leading-6 text-slate-300/80'
+    : 'mt-1 text-xs leading-snug text-slate-600';
+  const sectionHeadingClass = isDashboard
+    ? 'text-[11px] font-semibold tracking-[0.2em] text-sky-300/90 uppercase'
+    : 'text-xs font-semibold tracking-wide text-slate-500 uppercase';
+  const headlineClass = isDashboard
+    ? 'mt-1 text-[14px] leading-relaxed text-slate-300/90'
+    : 'mt-1 text-sm leading-relaxed text-slate-700';
 
   return (
     <aside
@@ -119,36 +130,64 @@ export function LearnerLearningJourneyPanel({
             Smart learning
           </p>
           {journey.headline ? (
-            <p className="mt-1 text-sm leading-relaxed text-slate-700">{journey.headline}</p>
+            <p className={headlineClass}>{journey.headline}</p>
           ) : (
-            <p className="mt-1 text-sm text-slate-600">Personalised next steps for your enrolled courses.</p>
+            <p className={headlineClass}>
+              Personalised next steps for your enrolled courses.
+            </p>
           )}
         </div>
       </div>
 
       {journey.activity_nudges.length > 0 ? (
         <section className="mt-4" aria-labelledby="journey-activities-heading">
-          <h3
-            id="journey-activities-heading"
-            className="text-xs font-semibold tracking-wide text-slate-500 uppercase"
-          >
+          <h3 id="journey-activities-heading" className={sectionHeadingClass}>
             Practice &amp; progress
           </h3>
-          <ul className="mt-2 space-y-2">
-            {journey.activity_nudges.slice(0, 3).map((n) => (
+          <ul
+            className={cn(
+              'mt-2',
+              isDashboard ? 'grid w-full gap-4 sm:grid-cols-2' : 'space-y-2'
+            )}
+          >
+            {journey.activity_nudges.slice(0, isDashboard ? 2 : 3).map((n) => (
               <li key={n.id}>
-                <Link href={n.href} className={linkClass}>
-                  <p className="flex items-center gap-1.5 text-sm font-semibold text-slate-900">
+                <Link
+                  href={n.href}
+                  className={linkClass}
+                  data-carsi-event={COURSE_CTA_EVENT}
+                  data-carsi-context={`learner-journey:${n.kind}:${n.id}`}
+                >
+                  {isDashboard ? (
+                    <p className="text-[11px] font-semibold tracking-[0.2em] text-sky-300/90 uppercase">
+                      {n.kind === 'interactive' ? 'Hands-on practice' : 'Continue course'}
+                    </p>
+                  ) : null}
+                  <p className={cn('flex items-center gap-1.5', titleClass, isDashboard && 'mt-2')}>
                     {n.kind === 'interactive' ? (
-                      <Target className="h-3.5 w-3.5 text-sky-600" aria-hidden />
+                      <Target
+                        className={cn('h-3.5 w-3.5 shrink-0', isDashboard ? 'text-sky-300' : 'text-sky-600')}
+                        aria-hidden
+                      />
                     ) : n.kind === 'quiz' ? (
-                      <BookOpen className="h-3.5 w-3.5 text-sky-600" aria-hidden />
+                      <BookOpen
+                        className={cn('h-3.5 w-3.5 shrink-0', isDashboard ? 'text-sky-300' : 'text-sky-600')}
+                        aria-hidden
+                      />
                     ) : (
-                      <Compass className="h-3.5 w-3.5 text-sky-600" aria-hidden />
+                      <Compass
+                        className={cn('h-3.5 w-3.5 shrink-0', isDashboard ? 'text-sky-300' : 'text-sky-600')}
+                        aria-hidden
+                      />
                     )}
                     {n.title}
                   </p>
-                  <p className="mt-1 text-xs leading-snug text-slate-600">{n.reason}</p>
+                  <p className={reasonClass}>{n.reason}</p>
+                  {isDashboard ? (
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-semibold text-sky-200 transition group-hover:text-white">
+                      Open
+                    </span>
+                  ) : null}
                 </Link>
               </li>
             ))}
@@ -160,23 +199,42 @@ export function LearnerLearningJourneyPanel({
         <section className="mt-4" aria-labelledby="journey-gaps-heading">
           <h3
             id="journey-gaps-heading"
-            className="text-xs font-semibold tracking-wide text-amber-800/80 uppercase"
+            className={
+              isDashboard
+                ? 'text-[11px] font-semibold tracking-[0.2em] text-amber-200/90 uppercase'
+                : 'text-xs font-semibold tracking-wide text-amber-800/80 uppercase'
+            }
           >
             Focus areas
           </h3>
-          <ul className="mt-2 space-y-2">
-            {journey.skill_gaps.map((g) => (
+          <ul className={cn('mt-2', isDashboard ? 'grid gap-4 sm:grid-cols-2' : 'space-y-2')}>
+            {(isDashboard ? journey.skill_gaps.slice(0, 1) : journey.skill_gaps).map((g) => (
               <li
                 key={g.id}
-                className="rounded-lg border border-amber-200/60 bg-amber-50/60 px-3 py-2 text-xs text-amber-950"
+                className={
+                  isDashboard
+                    ? cn(dashboardLinkClass, 'border-amber-500/25')
+                    : 'rounded-lg border border-amber-200/60 bg-amber-50/60 px-3 py-2 text-xs text-amber-950'
+                }
               >
-                <p className="font-semibold tabular-nums">
+                <p
+                  className={cn(
+                    'font-semibold tabular-nums',
+                    isDashboard ? titleClass : 'text-xs text-amber-950'
+                  )}
+                >
                   {g.quiz_title} · {g.score_percent}%
                 </p>
-                <p className="mt-1 text-amber-900/90">{g.reason}</p>
+                <p className={isDashboard ? reasonClass : 'mt-1 text-amber-900/90'}>{g.reason}</p>
                 <Link
                   href={g.href}
-                  className="mt-2 inline-flex text-[13px] font-semibold text-amber-950 underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700"
+                  data-carsi-event={COURSE_CTA_EVENT}
+                  data-carsi-context={`learner-journey:skill-gap:${g.id}`}
+                  className={
+                    isDashboard
+                      ? 'mt-4 inline-flex items-center gap-1.5 text-[14px] font-semibold text-sky-200 transition hover:text-white'
+                      : 'mt-2 inline-flex text-[13px] font-semibold text-amber-950 underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700'
+                  }
                 >
                   Revisit lesson
                 </Link>
@@ -198,11 +256,18 @@ export function LearnerLearningJourneyPanel({
           </p>
           <Link
             href={courseCatalogHref(journey.pathway_next.slug)}
-            className="mt-2 block text-sm font-semibold text-[#146fc2] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
+            data-carsi-event={COURSE_CTA_EVENT}
+            data-carsi-context={`learner-journey:pathway:${journey.pathway_next.slug}`}
+            className={cn(
+              'mt-2 block text-sm font-semibold hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500',
+              isDashboard ? 'text-sky-200 hover:text-white' : 'text-[#146fc2]'
+            )}
           >
             {journey.pathway_next.title}
           </Link>
-          <p className="mt-1 text-xs leading-snug text-slate-600">{journey.pathway_next.reason}</p>
+          <p className={cn('mt-1 leading-snug', isDashboard ? 'text-[14px] text-slate-300/80' : 'text-xs text-slate-600')}>
+            {journey.pathway_next.reason}
+          </p>
         </section>
       ) : null}
 
