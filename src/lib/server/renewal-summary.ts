@@ -3,6 +3,7 @@ import { isRevokedStatus } from '@/lib/server/enrollment-access';
 import { normalizePublicAssetUrl } from '@/lib/remote-image';
 import { getApprovedCecHours, getCurrentCecApproval } from '@/lib/seed/cec-approvals';
 import { prisma } from '@/lib/prisma';
+import { lmsPublishedCourseWhere } from '@/lib/server/public-courses-list';
 import type {
   RenewalCourseSuggestion,
   RenewalSummaryPayload,
@@ -33,15 +34,6 @@ function cycleBoundsFromExpiry(expiry: Date): { start: Date; end: Date } {
   const start = startOfUtcDay(new Date(end));
   start.setUTCFullYear(start.getUTCFullYear() - CYCLE_YEARS);
   return { start, end };
-}
-
-function isPublishedRow(c: { status: string; isPublished: boolean | null }): boolean {
-  if (c.isPublished === true) return true;
-  return (
-    String(c.status ?? '')
-      .toLowerCase()
-      .trim() === 'published'
-  );
 }
 
 /**
@@ -414,11 +406,8 @@ async function pickSuggestedCourses(args: {
   const exclude = new Set([...args.enrolledSlugs, ...args.completedSlugs]);
   const slugFilter = exclude.size > 0 ? { slug: { notIn: Array.from(exclude) } } : {};
 
-  const candidates = await prisma.lmsCourse.findMany({
-    where: {
-      ...slugFilter,
-      OR: [{ isPublished: true }, { status: 'published' }],
-    },
+  const published = await prisma.lmsCourse.findMany({
+    where: { ...slugFilter, ...lmsPublishedCourseWhere },
     select: {
       id: true,
       title: true,
@@ -429,14 +418,11 @@ async function pickSuggestedCourses(args: {
       cecHours: true,
       meta: true,
       iicrcDiscipline: true,
-      status: true,
-      isPublished: true,
     },
     take: 80,
     orderBy: { updatedAt: 'desc' },
   });
 
-  const published = candidates.filter(isPublishedRow);
   if (published.length === 0) return [];
 
   const scored = published.map((c) => {

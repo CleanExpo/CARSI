@@ -15,6 +15,7 @@ import { isInteractiveLessonResource, parseLessonResources } from '@/lib/lms/les
 import { prisma } from '@/lib/prisma';
 import { ACCESS_GRANTING_STATUS_LIST } from '@/lib/server/enrollment-access';
 import { resolveDbPathwayNext } from '@/lib/server/learning-pathways';
+import { lmsPublishedCourseWhere } from '@/lib/server/public-courses-list';
 import { getNextCourseRecommendationsForStudent } from '@/lib/server/renewal-summary';
 import {
   EMPTY_LEARNER_LEARNING_JOURNEY,
@@ -210,7 +211,7 @@ async function loadInteractiveProgressByLesson(
 
 async function loadPathwayCatalog(): Promise<Map<string, { title: string; discipline: string | null }>> {
   const rows = await prisma.lmsCourse.findMany({
-    where: { OR: [{ isPublished: true }, { status: 'published' }] },
+    where: lmsPublishedCourseWhere,
     select: { slug: true, title: true, iicrcDiscipline: true },
     take: 120,
   });
