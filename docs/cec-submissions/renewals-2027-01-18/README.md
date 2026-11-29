@@ -53,7 +53,8 @@ Still open:
   address.
 - Several summaries say the content is "aligned with the IICRC S500 standard". Citing a standard
   nominatively like this is allowed.
-- **Instructor:** Phill McGurk in every pack (DECISIONS #36).
+- **Instructor:** Philip (Phill) McGurk in every pack (DECISIONS #36, #58): the certificate signs
+  "Philip McGurk" and the IICRC record says "Phill McGurk", so the packs carry both.
 
 ## Send plan (founder 29/11/2026, DECISIONS #57)
 
@@ -73,14 +74,12 @@ Their live pages returned "Course Not Found"; psychrometry has no summary or out
 1. The IICRC helpdesk has answered `iicrc-helpdesk-email.md` (what a renewal must include, and the
    right address), and the packs are checked against that answer.
 2. Supporting documentation (section 7) is attached or the lines removed:
-   - **Sample certificate:** can be rendered from the live certificate code, but the certificate
-     currently prints "Centre for Applied Restoration Science & Industry" and signs "Philip McGurk",
-     neither of which matches the IICRC record. Hold it until the founder rules on the certificate
-     name and signatory.
+   - **Sample certificate: not attached (founder 29/11/2026, DECISIONS #58).** The certificate keeps
+     its current wording, so it is not sent with the renewals and the packs no longer list it.
    - **Curriculum export and assessment outline:** the repository holds no lessons or quizzes for
      these 16 courses (`data/seed/courses-catalog.json` has `modules: []`); only the live database
      does. Needs an LMS export from Rana per course: module and lesson titles, and the quiz (number
-     of questions, pass mark).
+     of questions, pass mark). Request for Rana: `rana-request.md`.
 
 ## Send checklist (per course)
 

@@ -3,7 +3,7 @@
 **Nothing has been sent.** This is DECISIONS row 1, founder-only, an external send.
 
 **To:** CECCourse@iicrcnet.org
-**From:** Phill McGurk, CARSI
+**From:** Philip (Phill) McGurk, CARSI
 **Attach:** the nine pack files in this folder (`held-back/` is not part of the submission)
 
 **Provider name, 29/11/2026 (DECISIONS #56):** the packs use **Cleaning and Restoration Science
@@ -53,7 +53,7 @@ Thank you for your time.
 
 Kind regards,
 
-Phill McGurk
+Philip (Phill) McGurk
 Founder, CARSI Pty Ltd
 support@carsi.com.au · https://www.carsi.com.au
 

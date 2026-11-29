@@ -50,7 +50,6 @@ Prepared 27 August 2026 for submission to **CECCourse@iicrcnet.org**.
 
 - Full course curriculum export (modules and lessons) from the CARSI LMS
 - Learning-objective map (section 4 above)
-- Sample certificate of completion (issued on course completion; names learner, course, hours)
 - Assessment/quiz outline demonstrating learner evaluation
 
 ---

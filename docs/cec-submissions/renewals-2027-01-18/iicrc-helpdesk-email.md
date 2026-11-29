@@ -3,7 +3,7 @@
 **Nothing has been sent.** Phill sends this from his own email (DECISIONS #57).
 
 **To:** IICRC4U@iicrcnet.org (Instructors & Schools Helpdesk, listed on iicrc.org/iicrcinstructorsandschools/)
-**From:** Phill McGurk, CARSI
+**From:** Philip (Phill) McGurk, CARSI
 
 ---
 
@@ -11,7 +11,7 @@
 
 Hello,
 
-I'm Phill McGurk, the contact for Cleaning and Restoration Science Institute (CARSI) in the IICRC
+I'm Philip (Phill) McGurk, the contact for Cleaning and Restoration Science Institute (CARSI) in the IICRC
 CEC Provider Directory (support@carsi.com.au). Sixteen of our online, self-paced courses hold CEC
 approvals that expire on 18 January 2027, and I'd like to renew them in good time.
 
@@ -28,6 +28,6 @@ Could you please confirm:
 
 Thank you,
 
-Phill McGurk
+Philip (Phill) McGurk
 Cleaning and Restoration Science Institute (CARSI)
 support@carsi.com.au

@@ -143,7 +143,6 @@ ${objectives.length > 0 ? objectives.map((o) => `- ${o}`).join('\n') : '- TBC â€
 
 - Full course curriculum export (modules and lessons) from the CARSI LMS
 - Learning-objective map (section 4 above)
-- Sample certificate of completion (issued on course completion; names learner, course, hours)
 - Assessment/quiz outline demonstrating learner evaluation
 
 ---
