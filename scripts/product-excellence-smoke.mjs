@@ -40,6 +40,7 @@ const STEPS = [
       'src/lib/lms/learner-journey-insights.test.ts',
       'src/lib/lms/learner-journey-query.test.ts',
       'src/lib/lms/learner-journey-content.test.ts',
+      'src/lib/lms/learner-lifecycle.test.ts',
       'src/lib/lms/interactive-progress-store.test.ts',
       'src/lib/lms/lesson-interactive-resources.test.ts',
       'src/lib/lms/append-interactive-pilot.test.ts',

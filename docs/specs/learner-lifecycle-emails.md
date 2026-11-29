@@ -1,0 +1,30 @@
+# Learner lifecycle nudges (email + in-app)
+
+**Status:** P0 on `main` — cron + in-app; emails behind `CARSI_LEARNER_LIFECYCLE_EMAILS_ENABLED=true`.
+
+## Milestones
+
+| Milestone | When | Dedupe key | Email class |
+| --------- | ---- | ---------- | ----------- |
+| Not started | Enrolled 48h+, no lesson access | `learner:not_started:{enrollmentId}` | Service |
+| Stalled | 7+ idle days after first access | `learner:stalled:{enrollmentId}:{lastActivityDate}` | Service |
+| Complete | `firstCompletedAt` in lookback window | `learner:complete:{enrollmentId}` | Service |
+
+## Flags
+
+- `CARSI_LEARNER_LIFECYCLE_NUDGES_ENABLED` — default on; set `false` to no-op cron body.
+- `CARSI_LEARNER_LIFECYCLE_EMAILS_ENABLED` — must be `true` to send mail (after dry-run in staging).
+
+## Opt-in
+
+- `resumeReminderOptIn === 'none'` → in-app only.
+- `emailOptOut` does **not** suppress these (course access / completion).
+
+## Ops
+
+```bash
+curl -fsS -H "Authorization: Bearer $CRON_SECRET" \
+  "$ORIGIN/api/cron/learner-lifecycle-nudges"
+```
+
+**Linear:** Attach to product excellence / learner engagement epic when opened.
