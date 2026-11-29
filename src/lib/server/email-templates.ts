@@ -492,6 +492,65 @@ export function renderAdminMarketingEmail(params: {
   );
 }
 
+export function renderLearnerLifecycleEmail(params: {
+  appOrigin: string;
+  name: string;
+  courseTitle: string;
+  milestone: 'not_started_d2' | 'stalled_d7' | 'course_complete';
+  actionUrl: string;
+  credentialsUrl: string;
+}): RenderedEmail {
+  const { courseTitle, milestone } = params;
+  const subjectLine =
+    milestone === 'course_complete'
+      ? { preheader: `You finished ${courseTitle}`, eyebrow: 'Course complete', title: `Well done — ${courseTitle}` }
+      : milestone === 'stalled_d7'
+        ? {
+            preheader: `Pick up ${courseTitle} where you left off`,
+            eyebrow: 'Continue learning',
+            title: `Your course is waiting — ${courseTitle}`,
+          }
+        : {
+            preheader: `Start ${courseTitle} when you are ready`,
+            eyebrow: 'Your enrolment',
+            title: `Ready when you are — ${courseTitle}`,
+          };
+
+  const paragraphs =
+    milestone === 'course_complete'
+      ? [
+          `You have completed ${courseTitle}. Your certificate is available from your dashboard, and any IICRC CEC hours for this course are recorded against your learner profile.`,
+          'When you are ready, browse recommended next courses from My Learning or continue along your pathway.',
+        ]
+      : milestone === 'stalled_d7'
+        ? [
+            `It has been a little while since you opened ${courseTitle}. Restoration work does not pause — but neither does your professional development.`,
+            'Open your last lesson and work through the next section. Even a short session keeps momentum.',
+          ]
+        : [
+            `You are enrolled in ${courseTitle}. Your course is ready whenever you have a quiet moment between jobs.`,
+            'Start with lesson 1 — work at your own pace on desktop or mobile.',
+          ];
+
+  const cta =
+    milestone === 'course_complete'
+      ? { label: 'View certificate and CECs', href: params.credentialsUrl }
+      : { label: milestone === 'stalled_d7' ? 'Continue course' : 'Start lesson 1', href: params.actionUrl };
+
+  return render(
+    {
+      appOrigin: params.appOrigin,
+      preheader: subjectLine.preheader,
+      eyebrow: subjectLine.eyebrow,
+      title: subjectLine.title,
+      greeting: `Hi ${params.name},`,
+      paragraphs,
+      cta,
+    },
+    `Hi ${params.name},\n\n${paragraphs.join('\n\n')}\n\n${cta.label}: ${cta.href}`
+  );
+}
+
 export function renderToolboxTalkEmail(params: {
   appOrigin: string;
   name: string;
