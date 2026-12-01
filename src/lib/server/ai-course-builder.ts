@@ -14,6 +14,8 @@
 
 import { z } from 'zod/v3';
 
+import { AiProcessingBlockedError } from '@/lib/ai-governance/errors';
+import { AI_BLOCKED_USER_MESSAGE } from '@/lib/ai-governance/messages';
 import { OpenRouterClient } from '@/lib/openrouter/client';
 import { resolveOpenRouterConfig } from '@/lib/openrouter/provider';
 import {
@@ -172,6 +174,12 @@ export async function generateCourseDraft(input: AiCourseBuilderInput): Promise<
     });
     raw = OpenRouterClient.extractText(response);
   } catch (err) {
+    if (err instanceof AiProcessingBlockedError) {
+      throw new AiCourseBuilderError(err.userMessage || AI_BLOCKED_USER_MESSAGE, 422, {
+        code: err.code,
+        where: err.where,
+      });
+    }
     throw new AiCourseBuilderError(
       `Course generation failed: ${err instanceof Error ? err.message : 'unknown error'}`,
       502

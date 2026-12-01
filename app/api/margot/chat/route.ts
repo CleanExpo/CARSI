@@ -302,8 +302,11 @@ When CURRENT PAGE FOCUS is present, prioritise it for questions about "this cour
                 messages: [{ role: 'system', content: systemContent }, ...conversationMessages],
               });
               assembled = OpenRouterClient.extractText(response).trim() || FALLBACK_REPLY;
-            } catch {
-              assembled = FALLBACK_REPLY;
+            } catch (fallbackErr) {
+              assembled =
+                fallbackErr instanceof AiProcessingBlockedError
+                  ? fallbackErr.userMessage
+                  : FALLBACK_REPLY;
             }
             controller.enqueue(encoder.encode(assembled));
           }

@@ -86,9 +86,17 @@ User / admin text
 ## Verification commands
 
 ```bash
-npx vitest run --config config/vitest.config.ts src/lib/ai-governance/eligibility.test.ts src/lib/course-kit/standards-excerpt.test.ts src/lib/course-kit/ai-course-builder-guard.test.ts src/lib/openrouter/client.test.ts
+node scripts/check-ai-provider-guard-coverage.mjs
+npx vitest run --config config/vitest.config.ts src/lib/ai-governance src/lib/course-kit/standards-excerpt.test.ts src/lib/course-kit/ai-course-builder-guard.test.ts src/lib/openrouter/client.test.ts
 npm run type-check
 ```
+
+## Phase 2 QA hardening (engineering)
+
+- **Split-turn bypass:** Margot workflows scan concatenated `user` turns before provider calls (`chat-history.ts`).
+- **Stream fallback:** Margot no longer maps blocked payloads to generic “try again” on network fallback.
+- **Admin builder:** `AiProcessingBlockedError` surfaces as HTTP 422 with user copy, not 502.
+- **Audit log:** `logAiProcessingBlocked` records workflow/code/where only (no bodies).
 
 Manual: Margot — paste synthetic clause-dense test message (test fixture pattern only, not real standard text) → expect 422 or blocked stream message.
 

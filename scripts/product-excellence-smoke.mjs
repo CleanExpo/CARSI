@@ -48,6 +48,8 @@ const STEPS = [
       'src/lib/lms/interactive-player-anchor.test.ts',
       'src/lib/server/learning-pathways.test.ts',
       'src/lib/ai-governance/eligibility.test.ts',
+      'src/lib/ai-governance/chat-history.test.ts',
+      'src/lib/ai-governance/provider-payload.test.ts',
     ],
   },
   {

@@ -11,4 +11,5 @@ export const AI_BLOCKED_USER_MESSAGE =
 export const AI_BLOCKED_MARGOT_MESSAGE =
   'I cannot send that content to an AI assistant. IICRC standards and related subscription ' +
   'material must not be entered into AI tools. Rephrase in your own words, or ask about CARSI ' +
-  'courses and general industry practice without pasting standard text.';
+  'courses and general industry practice without pasting standard text. Your chat history is ' +
+  'unchanged — edit your last message or start a new question.';

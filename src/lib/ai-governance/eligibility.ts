@@ -9,6 +9,7 @@ import {
   type StandardExcerptHit,
 } from '@/lib/course-kit/standards-excerpt';
 
+import { logAiProcessingBlocked } from './audit-log';
 import { AiProcessingBlockedError } from './errors';
 import type { AiEligibilityVerdict, AiTextField, AiWorkflowId } from './types';
 
@@ -79,7 +80,11 @@ export function assertAiPayloadEligible(
 ): void {
   const verdict = assessAiPayload(fields);
   if (!verdict.eligible) {
-    throw new AiProcessingBlockedError(verdict, opts.userMessage);
+    logAiProcessingBlocked({
+      workflow: opts.workflow,
+      code: verdict.code,
+      where: verdict.where,
+    });
+    throw new AiProcessingBlockedError(verdict, opts.userMessage, opts.workflow);
   }
-  void opts.workflow;
 }
