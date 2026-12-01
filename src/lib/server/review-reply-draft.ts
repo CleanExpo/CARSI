@@ -63,6 +63,7 @@ export async function draftReviewReply(input: ReviewReplyDraftInput): Promise<st
       timeoutMs: REQUEST_TIMEOUT_MS,
     });
     const response = await client.chat({
+      aiWorkflow: 'review_reply_draft',
       model: cfg.model,
       max_tokens: 220,
       messages,

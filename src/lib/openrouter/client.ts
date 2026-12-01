@@ -2,7 +2,12 @@
  * Minimal OpenRouter chat-completions client for Margot's public assistant.
  * OpenRouter exposes an OpenAI-compatible /chat/completions endpoint in
  * front of many providers, including free-tier open-weight models.
+ *
+ * GP-536: Every `chat()` call runs central AI eligibility checks before transmission.
  */
+
+import type { AiWorkflowId } from '@/lib/ai-governance/types';
+import { assertEligibleOpenRouterPayload } from '@/lib/ai-governance/provider-payload';
 
 export interface OpenRouterMessage {
   role: 'system' | 'user' | 'assistant';
@@ -27,6 +32,8 @@ export interface OpenRouterChatRequest {
   messages: OpenRouterMessage[];
   max_tokens?: number;
   temperature?: number;
+  /** GP-536 workflow id for blocked-content messaging (not sent to OpenRouter). */
+  aiWorkflow?: AiWorkflowId;
 }
 
 export interface OpenRouterChatResponse {
@@ -71,6 +78,9 @@ export class OpenRouterClient {
   }
 
   async chat(request: OpenRouterChatRequest): Promise<OpenRouterChatResponse> {
+    const { aiWorkflow = 'unspecified', ...apiRequest } = request;
+    assertEligibleOpenRouterPayload(apiRequest.messages, aiWorkflow);
+
     const headers: HeadersInit = {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${this.apiKey}`,
@@ -83,7 +93,7 @@ export class OpenRouterClient {
       response = await fetch(`${this.baseUrl}/chat/completions`, {
         method: 'POST',
         headers,
-        body: JSON.stringify(request),
+        body: JSON.stringify(apiRequest),
         signal: AbortSignal.timeout(this.timeoutMs),
       });
     } catch (e) {

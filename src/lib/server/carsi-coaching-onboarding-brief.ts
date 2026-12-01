@@ -63,6 +63,7 @@ export async function generateAndStoreOnboardingCoachBrief(
         timeoutMs: MODEL_TIMEOUT_MS,
       });
       const res = await client.chat({
+        aiWorkflow: 'coaching_onboarding_brief',
         model: config.model,
         max_tokens: 1_800,
         messages: [
