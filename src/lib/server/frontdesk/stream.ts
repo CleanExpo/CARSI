@@ -11,9 +11,25 @@
  * registry — the same split `@nexus/front-desk` will extract.
  */
 
+import { assertEligibleOpenRouterPayload } from '@/lib/ai-governance/provider-payload';
+import type { OpenRouterMessage } from '@/lib/openrouter/client';
 import { ACTION_TRAILER_PREFIX } from '@/lib/frontdesk-protocol';
 import { executeToolCall, getFrontDeskTools } from './registry';
 import type { FrontDeskMessage, FrontDeskTool, ToolCall, WriteToolProposal } from './types';
+
+function frontDeskMessagesForGuard(messages: FrontDeskMessage[]): OpenRouterMessage[] {
+  return messages
+    .filter(
+      (m): m is FrontDeskMessage & { content: string } =>
+        (m.role === 'system' || m.role === 'user' || m.role === 'assistant') &&
+        typeof m.content === 'string' &&
+        m.content.trim().length > 0
+    )
+    .map((m) => ({
+      role: m.role as 'system' | 'user' | 'assistant',
+      content: m.content,
+    }));
+}
 
 const BASE_URL = 'https://openrouter.ai/api/v1';
 
@@ -96,6 +112,11 @@ async function* streamOneRequest(
   offerTools: boolean,
   tools: readonly FrontDeskTool[]
 ): AsyncGenerator<string, { assembledToolCalls: ToolCall[] }, unknown> {
+  assertEligibleOpenRouterPayload(
+    frontDeskMessagesForGuard(messages),
+    'margot_frontdesk_stream'
+  );
+
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
     Authorization: `Bearer ${params.apiKey}`,

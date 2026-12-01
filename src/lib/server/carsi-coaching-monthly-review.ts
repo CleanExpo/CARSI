@@ -133,6 +133,7 @@ export const draftMonthlyReviewWithOpenRouter: ModelDraftFn = async (messages) =
       timeoutMs: MODEL_TIMEOUT_MS,
     });
     const response = await client.chat({
+      aiWorkflow: 'coaching_monthly_review',
       model: cfg.model,
       max_tokens: MODEL_MAX_TOKENS,
       messages,

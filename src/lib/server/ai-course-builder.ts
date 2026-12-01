@@ -161,6 +161,7 @@ export async function generateCourseDraft(input: AiCourseBuilderInput): Promise<
   let raw: string;
   try {
     const response = await client.chat({
+      aiWorkflow: 'course_builder',
       model: cfg.model,
       max_tokens: 8000,
       temperature: 0.4,
