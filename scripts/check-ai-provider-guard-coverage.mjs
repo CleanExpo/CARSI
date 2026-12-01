@@ -6,7 +6,7 @@
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import { isEntryPoint } from './lib/is-entry-point.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
