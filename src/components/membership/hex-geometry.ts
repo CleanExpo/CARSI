@@ -106,3 +106,23 @@ export function chooseHexMode(env: { webgl2: boolean; reducedMotion: boolean }):
   if (!env.webgl2) return 'fallback';
   return env.reducedMotion ? 'static' : 'animate';
 }
+
+/** Drawing-buffer pixel budget for the hex floor before any slow frame has been measured. */
+export const HEX_PIXEL_BUDGET = 2_400_000;
+/** The budget never drops below this; the browser scales the smaller buffer up to fill the hero. */
+export const HEX_MIN_PIXELS = 90_000;
+/** An average frame slower than this (about 25 fps) shrinks the budget. */
+export const HEX_SLOW_FRAME_MS = 40;
+
+/**
+ * Frame-time feedback for the hex floor. A device that cannot draw the full-size floor in time
+ * (software WebGL, a weak GPU) gets a smaller drawing buffer instead of a slideshow; a device that
+ * keeps up keeps full resolution. Fragment cost is linear in pixel count, so the new budget aims
+ * at about 25 ms a frame, cuts at most 4x per step, never goes below HEX_MIN_PIXELS and never
+ * grows past the current budget (no oscillation).
+ */
+export function adaptPixelBudget(budget: number, pixels: number, avgFrameMs: number): number {
+  if (!(avgFrameMs > HEX_SLOW_FRAME_MS) || !(pixels > 0)) return budget;
+  const cut = Math.max(0.25, 25 / avgFrameMs);
+  return Math.min(budget, Math.max(HEX_MIN_PIXELS, Math.floor(pixels * cut)));
+}

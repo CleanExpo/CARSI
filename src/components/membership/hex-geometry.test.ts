@@ -3,6 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import {
+  adaptPixelBudget,
   atlasLayout,
   axialRound,
   axialToWorld,
@@ -10,6 +11,9 @@ import {
   chooseHexMode,
   HEX_COURSE_IMAGES,
   HEX_COURSE_TILES,
+  HEX_MIN_PIXELS,
+  HEX_PIXEL_BUDGET,
+  HEX_SLOW_FRAME_MS,
   INSPECTED_IMAGES,
   TILE_HASH,
   tileCourseIndex,
@@ -119,5 +123,29 @@ describe('hex geometry', () => {
     expect(chooseHexMode({ webgl2: false, reducedMotion: true })).toBe('fallback');
     expect(chooseHexMode({ webgl2: true, reducedMotion: true })).toBe('static');
     expect(chooseHexMode({ webgl2: true, reducedMotion: false })).toBe('animate');
+  });
+});
+
+describe('adaptPixelBudget', () => {
+  const FULL_HD_ISH = 1440 * 900;
+
+  it('keeps the full budget while frames keep up', () => {
+    expect(adaptPixelBudget(HEX_PIXEL_BUDGET, FULL_HD_ISH, 16.7)).toBe(HEX_PIXEL_BUDGET);
+    expect(adaptPixelBudget(HEX_PIXEL_BUDGET, FULL_HD_ISH, HEX_SLOW_FRAME_MS)).toBe(
+      HEX_PIXEL_BUDGET
+    );
+  });
+
+  it('cuts towards 25 ms frames when frames are slow, at most 4x per step', () => {
+    expect(adaptPixelBudget(HEX_PIXEL_BUDGET, FULL_HD_ISH, 50)).toBe(FULL_HD_ISH / 2);
+    // The CI software renderer measured about 400 ms a frame at 1440x900.
+    expect(adaptPixelBudget(HEX_PIXEL_BUDGET, FULL_HD_ISH, 400)).toBe(FULL_HD_ISH / 4);
+  });
+
+  it('never drops below the floor, never grows, and ignores unusable input', () => {
+    expect(adaptPixelBudget(FULL_HD_ISH / 4, FULL_HD_ISH / 4, 400)).toBe(HEX_MIN_PIXELS);
+    expect(adaptPixelBudget(100_000, FULL_HD_ISH, 45)).toBe(100_000);
+    expect(adaptPixelBudget(HEX_PIXEL_BUDGET, 0, 400)).toBe(HEX_PIXEL_BUDGET);
+    expect(adaptPixelBudget(HEX_PIXEL_BUDGET, FULL_HD_ISH, Number.NaN)).toBe(HEX_PIXEL_BUDGET);
   });
 });

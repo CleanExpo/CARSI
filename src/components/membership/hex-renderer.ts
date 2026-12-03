@@ -8,7 +8,14 @@
  * a texture atlas; tiles in the pointer trail lift and switch from a navy duotone to full colour.
  * CARSI's own implementation, written for this page.
  */
-import { ATLAS_SLOT, atlasLayout, chooseHexMode, TILE_HASH } from './hex-geometry';
+import {
+  adaptPixelBudget,
+  ATLAS_SLOT,
+  atlasLayout,
+  chooseHexMode,
+  HEX_PIXEL_BUDGET,
+  TILE_HASH,
+} from './hex-geometry';
 
 /** running: animating · paused: the visitor paused it · static: reduced motion · fallback: no canvas. */
 export type HexState = 'running' | 'paused' | 'static' | 'fallback';
@@ -422,9 +429,12 @@ export function createHexRenderer(opts: HexRendererOptions): HexRenderer | null 
     );
   }
 
+  // Drawing-buffer size follows measured frame time (adaptPixelBudget): full size on a fast GPU,
+  // smaller on software WebGL or a weak GPU, so the floor stays interactive instead of stalling.
+  let pixelBudget = HEX_PIXEL_BUDGET;
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const budget = Math.sqrt(2_400_000 / Math.max(1, canvas.clientWidth * canvas.clientHeight));
+    const budget = Math.sqrt(pixelBudget / Math.max(1, canvas.clientWidth * canvas.clientHeight));
     const scale = Math.min(dpr, budget);
     const w = Math.max(1, Math.round(canvas.clientWidth * scale));
     const h = Math.max(1, Math.round(canvas.clientHeight * scale));
@@ -470,12 +480,39 @@ export function createHexRenderer(opts: HexRendererOptions): HexRenderer | null 
   function loop(now: number) {
     raf = 0;
     if (destroyed || stateFor(motion) !== 'running') return;
-    const dt = Math.min(0.05, (now - prev) / 1000);
+    const frameMs = now - prev;
+    const dt = Math.min(0.05, frameMs / 1000);
     prev = now;
     clock += dt;
     stepFlow(dt, now);
     draw();
+    measureFrame(frameMs);
     schedule();
+  }
+  // Frame-time window for adaptPixelBudget. The first frames (shader warm-up, atlas upload) are
+  // not counted; after that, every 5 frames the average decides whether the buffer must shrink.
+  let warmFrames = 0;
+  let windowMs = 0;
+  let windowFrames = 0;
+  function measureFrame(frameMs: number) {
+    if (warmFrames < 3) {
+      warmFrames += 1;
+      return;
+    }
+    windowMs += frameMs;
+    windowFrames += 1;
+    if (windowFrames < 5) return;
+    const next = adaptPixelBudget(
+      pixelBudget,
+      canvas.width * canvas.height,
+      windowMs / windowFrames
+    );
+    windowMs = 0;
+    windowFrames = 0;
+    if (next !== pixelBudget) {
+      pixelBudget = next;
+      canvas.dataset.hexPixelBudget = String(next);
+    }
   }
   function schedule() {
     if (raf || destroyed || !visible || document.hidden || stateFor(motion) !== 'running') return;
