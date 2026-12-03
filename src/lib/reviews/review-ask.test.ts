@@ -52,10 +52,22 @@ describe('isReviewAskEligible — one predicate for every surface (D5)', () => {
 
   it('LearnCourseShell mounts ReviewAsk only through that decision, never gated on lesson state (structural)', () => {
     const shell = readFileSync(join(process.cwd(), 'src/components/lms/LearnCourseShell.tsx'), 'utf8');
-    const mounts = shell.split('\n').filter((line) => line.includes('<ReviewAsk'));
-    expect(mounts).toHaveLength(1);
-    expect(mounts[0]).toContain('shouldMountPlayerReviewAsk({ isOnboardingProgram })');
-    expect(mounts[0]).not.toMatch(/allLessonsComplete|completed|percent|progress/i);
+    const lines = shell.split('\n');
+    const mountAt = lines.flatMap((line, i) => (line.includes('<ReviewAsk') ? [i] : []));
+    expect(mountAt).toHaveLength(1);
+    // The formatter may put the gate on the line above the mount (`{gate ? (` / `<ReviewAsk />`).
+    // Either way the decision that guards the mount must be exactly the shared predicate, with
+    // no lesson-state term beside it.
+    const mount = lines[mountAt[0]];
+    const guard = mount.includes('shouldMountPlayerReviewAsk')
+      ? mount
+      : lines[mountAt[0] - 1].trim();
+    if (guard === mount) {
+      expect(mount).toContain('shouldMountPlayerReviewAsk({ isOnboardingProgram })');
+    } else {
+      expect(guard).toBe('{shouldMountPlayerReviewAsk({ isOnboardingProgram }) ? (');
+    }
+    expect(`${guard}\n${mount}`).not.toMatch(/allLessonsComplete|completed|percent|progress/i);
   });
 
   it('asks once: never after a review exists', () => {
