@@ -111,18 +111,43 @@ export function chooseHexMode(env: { webgl2: boolean; reducedMotion: boolean }):
 export const HEX_PIXEL_BUDGET = 2_400_000;
 /** The budget never drops below this; the browser scales the smaller buffer up to fill the hero. */
 export const HEX_MIN_PIXELS = 90_000;
-/** An average frame slower than this (about 25 fps) shrinks the budget. */
+/** A window whose median frame is slower than this (about 25 fps) shrinks the budget. */
 export const HEX_SLOW_FRAME_MS = 40;
+/** A window whose median frame is this fast is keeping up with the display; the budget may recover. */
+export const HEX_VSYNC_FRAME_MS = 20;
+
+/** budget: pixels the floor may draw now. ceiling: the most it may recover to. */
+export interface HexBudget {
+  readonly budget: number;
+  readonly ceiling: number;
+}
+export const HEX_FULL_BUDGET: HexBudget = { budget: HEX_PIXEL_BUDGET, ceiling: HEX_PIXEL_BUDGET };
 
 /**
- * Frame-time feedback for the hex floor. A device that cannot draw the full-size floor in time
- * (software WebGL, a weak GPU) gets a smaller drawing buffer instead of a slideshow; a device that
- * keeps up keeps full resolution. Fragment cost is linear in pixel count, so the new budget aims
- * at about 25 ms a frame, cuts at most 4x per step, never goes below HEX_MIN_PIXELS and never
- * grows past the current budget (no oscillation).
+ * Frame-time feedback for the hex floor, one call per window of frame times.
+ * - The window is judged by its median, so one stalled frame (GC, a busy main thread) changes nothing.
+ * - Sustained slow frames (software WebGL, a weak GPU) cut the budget towards about 25 ms a frame:
+ *   at most 4x per step, never below HEX_MIN_PIXELS. The cut also lowers the ceiling to 75% of the
+ *   size that was measured slow, so the floor never climbs back to a size it could not draw.
+ * - Windows that keep up with the display double the budget back up to the ceiling.
+ * Returns the same object when nothing changes.
  */
-export function adaptPixelBudget(budget: number, pixels: number, avgFrameMs: number): number {
-  if (!(avgFrameMs > HEX_SLOW_FRAME_MS) || !(pixels > 0)) return budget;
-  const cut = Math.max(0.25, 25 / avgFrameMs);
-  return Math.min(budget, Math.max(HEX_MIN_PIXELS, Math.floor(pixels * cut)));
+export function adaptPixelBudget(
+  state: HexBudget,
+  pixels: number,
+  frameSamples: readonly number[]
+): HexBudget {
+  const ms = frameSamples.filter((v) => Number.isFinite(v) && v > 0).sort((a, b) => a - b);
+  if (ms.length === 0 || !(pixels > 0)) return state;
+  const typical = ms[Math.floor(ms.length / 2)];
+  if (typical > HEX_SLOW_FRAME_MS) {
+    const cut = Math.max(0.25, 25 / typical);
+    const budget = Math.min(state.budget, Math.max(HEX_MIN_PIXELS, Math.floor(pixels * cut)));
+    const ceiling = Math.max(budget, Math.min(state.ceiling, Math.floor(pixels * 0.75)));
+    return budget === state.budget && ceiling === state.ceiling ? state : { budget, ceiling };
+  }
+  if (typical <= HEX_VSYNC_FRAME_MS && state.budget < state.ceiling) {
+    return { budget: Math.min(state.ceiling, state.budget * 2), ceiling: state.ceiling };
+  }
+  return state;
 }

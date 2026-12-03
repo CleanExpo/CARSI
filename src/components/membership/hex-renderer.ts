@@ -13,7 +13,8 @@ import {
   ATLAS_SLOT,
   atlasLayout,
   chooseHexMode,
-  HEX_PIXEL_BUDGET,
+  HEX_FULL_BUDGET,
+  type HexBudget,
   TILE_HASH,
 } from './hex-geometry';
 
@@ -431,10 +432,12 @@ export function createHexRenderer(opts: HexRendererOptions): HexRenderer | null 
 
   // Drawing-buffer size follows measured frame time (adaptPixelBudget): full size on a fast GPU,
   // smaller on software WebGL or a weak GPU, so the floor stays interactive instead of stalling.
-  let pixelBudget = HEX_PIXEL_BUDGET;
+  let budgetState: HexBudget = HEX_FULL_BUDGET;
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const budget = Math.sqrt(pixelBudget / Math.max(1, canvas.clientWidth * canvas.clientHeight));
+    const budget = Math.sqrt(
+      budgetState.budget / Math.max(1, canvas.clientWidth * canvas.clientHeight)
+    );
     const scale = Math.min(dpr, budget);
     const w = Math.max(1, Math.round(canvas.clientWidth * scale));
     const h = Math.max(1, Math.round(canvas.clientHeight * scale));
@@ -489,30 +492,21 @@ export function createHexRenderer(opts: HexRendererOptions): HexRenderer | null 
     measureFrame(frameMs);
     schedule();
   }
-  // Frame-time window for adaptPixelBudget. The first frames (shader warm-up, atlas upload) are
-  // not counted; after that, every 5 frames the average decides whether the buffer must shrink.
+  // Frame-time window for adaptPixelBudget: after 3 warm-up frames (shader compile, atlas upload),
+  // every 5 frames the window's median decides whether the drawing buffer shrinks or recovers.
   let warmFrames = 0;
-  let windowMs = 0;
-  let windowFrames = 0;
+  let samples: number[] = [];
   function measureFrame(frameMs: number) {
     if (warmFrames < 3) {
       warmFrames += 1;
       return;
     }
-    windowMs += frameMs;
-    windowFrames += 1;
-    if (windowFrames < 5) return;
-    const next = adaptPixelBudget(
-      pixelBudget,
-      canvas.width * canvas.height,
-      windowMs / windowFrames
-    );
-    windowMs = 0;
-    windowFrames = 0;
-    if (next !== pixelBudget) {
-      pixelBudget = next;
-      canvas.dataset.hexPixelBudget = String(next);
-    }
+    samples.push(frameMs);
+    if (samples.length < 5) return;
+    const next = adaptPixelBudget(budgetState, canvas.width * canvas.height, samples);
+    samples = [];
+    if (next.budget !== budgetState.budget) canvas.dataset.hexPixelBudget = String(next.budget);
+    budgetState = next;
   }
   function schedule() {
     if (raf || destroyed || !visible || document.hidden || stateFor(motion) !== 'running') return;
