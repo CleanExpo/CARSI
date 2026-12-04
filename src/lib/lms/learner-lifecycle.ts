@@ -3,6 +3,8 @@
  * Cron in `learner-lifecycle-nudges.ts` uses these; unit-tested without a database.
  */
 
+import { isPublishedCourseStatus } from '@/lib/courses/course-status';
+
 export const MS_PER_DAY = 86_400_000;
 /** Minimum hours after enroll before "not started" (avoid clashing with welcome email). */
 export const NOT_STARTED_MIN_HOURS = 48;
@@ -61,8 +63,12 @@ export function enrollmentHasStarted(
   return lastAccessedLessonId !== null || hasLessonProgress;
 }
 
-export function courseIsPublishedForNudge(isPublished: boolean | null | undefined): boolean {
-  return isPublished !== false;
+/**
+ * Nudge only about a published course. `status` decides (#137); the legacy `isPublished` column
+ * is not read, so a course published by status is never skipped and a draft is never nudged.
+ */
+export function courseIsPublishedForNudge(status: string | null | undefined): boolean {
+  return isPublishedCourseStatus(status);
 }
 
 export function lifecycleNotificationContent(
