@@ -1,13 +1,11 @@
 {
   "version": 1,
   "courseSlug": "wireless-environmental-monitoring-sensor-to-service",
-  "model": "gpt_image_2_6",
-  "provider": "Higgsfield plan",
+  "model": "OpenAI image model (Codex image_generation tool)",
+  "provider": "ChatGPT Pro subscription via Codex CLI image_generation (founder direction 2026-12-04; Higgsfield route unavailable)",
   "params": {
-    "quality": "high",
-    "resolution": "2k",
     "aspect_ratio": "16:9",
-    "output_format": "webp"
+    "delivered": "1600x900 WebP, <= 450 KB"
   },
   "caption": "AI illustration, not a site photo",
   "items": [

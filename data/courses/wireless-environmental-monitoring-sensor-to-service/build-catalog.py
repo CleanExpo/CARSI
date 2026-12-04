@@ -30,7 +30,7 @@ DESCRIPTION = (
     "representative and targeted placement; reading graphs honestly and finding faults; scoping, pricing and "
     "explaining a monitoring service without overclaiming; and a practical task.</p>"
     "<p>Each lesson has a diagram, a worked example in metric units, a field download and three self-check "
-    "questions. A 24-question final assessment (pass mark 20 of 24, 80%) closes the course. A sensor supports "
+    "questions. A 24-question final assessment closes the course; the pass mark is 80%, so you need 20 of 24. A sensor supports "
     "an investigation; it does not diagnose mould, prove a cause or guarantee health or compliance, and this "
     "course teaches you to say so. The completion certificate records completion of this CARSI course only.</p>"
 )
@@ -153,8 +153,8 @@ def main():
             "evidenceLedger": LEDGER,
             "draftNote": (
                 "DRAFT v1 for SME review; must not go live. 8 modules and lesson-level inline checks are "
-                "founder-directed and await rulings D-1 and D-2 (docs/governance/DECISIONS.md). Cover and "
-                "23 lesson images are not made (D-3). Open GAP ledger rows, SME review, independent review "
+                "founder-directed (D-1 and D-2 decided, docs/governance/DECISIONS.md). Cover and 23 lesson "
+                "images are AI illustrations (D-3) awaiting SME technical review. Open GAP ledger rows, SME review, independent review "
                 "and a timed learner pilot are listed in research-pack.md."
             ),
         },

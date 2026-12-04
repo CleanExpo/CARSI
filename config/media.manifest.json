@@ -1330,6 +1330,174 @@
       "source": "client",
       "credit": "CARSI self-hosted asset — verify rights",
       "alt": "og image"
+    },
+    {
+      "src": "/courses/wireless-environmental-monitoring-sensor-to-service/images/cover.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "AI illustration made for CARSI with OpenAI's image model via the ChatGPT Pro login (Codex CLI), 4 December 2026; prompt in data/courses/wireless-environmental-monitoring-sensor-to-service/images.prompts.json",
+      "alt": "A small white wireless logger rests on a timber shelf in a calm Australian living room, with a gateway box softly blurred behind it in early morning light."
+    },
+    {
+      "src": "/courses/wireless-environmental-monitoring-sensor-to-service/images/m1l1.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "AI illustration made for CARSI with OpenAI's image model via the ChatGPT Pro login (Codex CLI), 4 December 2026; prompt in data/courses/wireless-environmental-monitoring-sensor-to-service/images.prompts.json",
+      "alt": "A technician photographed from behind holds a blank clipboard in a Ballarat apartment bedroom, where a small logger sits on a shelf and a property manager gestures toward it."
+    },
+    {
+      "src": "/courses/wireless-environmental-monitoring-sensor-to-service/images/m1l2.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "AI illustration made for CARSI with OpenAI's image model via the ChatGPT Pro login (Codex CLI), 4 December 2026; prompt in data/courses/wireless-environmental-monitoring-sensor-to-service/images.prompts.json",
+      "alt": "Hands arrange a logger, a memory stick, a gateway box and a tablet in a line on a hallway table in a Christchurch weatherboard house."
+    },
+    {
+      "src": "/courses/wireless-environmental-monitoring-sensor-to-service/images/m1l3.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "AI illustration made for CARSI with OpenAI's image model via the ChatGPT Pro login (Codex CLI), 4 December 2026; prompt in data/courses/wireless-environmental-monitoring-sensor-to-service/images.prompts.json",
+      "alt": "A technician places two small loggers in a spare room of a Launceston house, with a paper calendar and pencil resting on the desk beside them."
+    },
+    {
+      "src": "/courses/wireless-environmental-monitoring-sensor-to-service/images/m2l1.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "AI illustration made for CARSI with OpenAI's image model via the ChatGPT Pro login (Codex CLI), 4 December 2026; prompt in data/courses/wireless-environmental-monitoring-sensor-to-service/images.prompts.json",
+      "alt": "A technician leans between two small air monitors on separate Hobart office desks, one placed close to a desktop humidifier, with harbour light in the windows."
+    },
+    {
+      "src": "/courses/wireless-environmental-monitoring-sensor-to-service/images/m2l2.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "AI illustration made for CARSI with OpenAI's image model via the ChatGPT Pro login (Codex CLI), 4 December 2026; prompt in data/courses/wireless-environmental-monitoring-sensor-to-service/images.prompts.json",
+      "alt": "Hands connect two thin tubes to a small pressure logger beside a plastic sheet barrier in a Wellington flat under repair, with a gateway box nearby."
+    },
+    {
+      "src": "/courses/wireless-environmental-monitoring-sensor-to-service/images/m2l3.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "AI illustration made for CARSI with OpenAI's image model via the ChatGPT Pro login (Codex CLI), 4 December 2026; prompt in data/courses/wireless-environmental-monitoring-sensor-to-service/images.prompts.json",
+      "alt": "Two people seen from behind compare three small instruments laid on a meeting room table in an Adelaide office, with an Australian wall socket visible."
+    },
+    {
+      "src": "/courses/wireless-environmental-monitoring-sensor-to-service/images/m3l1.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "AI illustration made for CARSI with OpenAI's image model via the ChatGPT Pro login (Codex CLI), 4 December 2026; prompt in data/courses/wireless-environmental-monitoring-sensor-to-service/images.prompts.json",
+      "alt": "A hand aims a small infrared thermometer at a condensation-beaded bedroom window in a Hobart rental, with a small logger sitting on the sill."
+    },
+    {
+      "src": "/courses/wireless-environmental-monitoring-sensor-to-service/images/m3l2.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "AI illustration made for CARSI with OpenAI's image model via the ChatGPT Pro login (Codex CLI), 4 December 2026; prompt in data/courses/wireless-environmental-monitoring-sensor-to-service/images.prompts.json",
+      "alt": "Two small loggers sit side by side on a bench beside a handheld reference meter in a Townsville office, with a technician's hands adjusting their spacing."
+    },
+    {
+      "src": "/courses/wireless-environmental-monitoring-sensor-to-service/images/m3l3.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "AI illustration made for CARSI with OpenAI's image model via the ChatGPT Pro login (Codex CLI), 4 December 2026; prompt in data/courses/wireless-environmental-monitoring-sensor-to-service/images.prompts.json",
+      "alt": "A trainee works through a printed page of readings with a pencil and calculator beside a small logger at a Darwin house kitchen bench."
+    },
+    {
+      "src": "/courses/wireless-environmental-monitoring-sensor-to-service/images/m4l1.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "AI illustration made for CARSI with OpenAI's image model via the ChatGPT Pro login (Codex CLI), 4 December 2026; prompt in data/courses/wireless-environmental-monitoring-sensor-to-service/images.prompts.json",
+      "alt": "A technician fixes a small logger to a classroom wall in a Geelong school building while six more loggers lie in a tray on a desk."
+    },
+    {
+      "src": "/courses/wireless-environmental-monitoring-sensor-to-service/images/m4l2.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "AI illustration made for CARSI with OpenAI's image model via the ChatGPT Pro login (Codex CLI), 4 December 2026; prompt in data/courses/wireless-environmental-monitoring-sensor-to-service/images.prompts.json",
+      "alt": "A hand reaches toward the wall switch powering a small gateway box on a shelf in a Brisbane Queenslander hallway in warm afternoon light."
+    },
+    {
+      "src": "/courses/wireless-environmental-monitoring-sensor-to-service/images/m4l3.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "AI illustration made for CARSI with OpenAI's image model via the ChatGPT Pro login (Codex CLI), 4 December 2026; prompt in data/courses/wireless-environmental-monitoring-sensor-to-service/images.prompts.json",
+      "alt": "A technician hands a printed sheet to a tenant in a Dunedin rental living room, with a small logger on a bookshelf and a gateway on the sideboard."
+    },
+    {
+      "src": "/courses/wireless-environmental-monitoring-sensor-to-service/images/m5l1.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "AI illustration made for CARSI with OpenAI's image model via the ChatGPT Pro login (Codex CLI), 4 December 2026; prompt in data/courses/wireless-environmental-monitoring-sensor-to-service/images.prompts.json",
+      "alt": "A hand holds a small logger away from a power point beside a bathroom door in a Geelong brick-veneer hallway, below a ducted heating outlet."
+    },
+    {
+      "src": "/courses/wireless-environmental-monitoring-sensor-to-service/images/m5l2.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "AI illustration made for CARSI with OpenAI's image model via the ChatGPT Pro login (Codex CLI), 4 December 2026; prompt in data/courses/wireless-environmental-monitoring-sensor-to-service/images.prompts.json",
+      "alt": "A pencil and hands mark positions on a blank floor plan on the floorboards of a Lower Hutt weatherboard house, with three loggers and a gateway as markers."
+    },
+    {
+      "src": "/courses/wireless-environmental-monitoring-sensor-to-service/images/m5l3.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "AI illustration made for CARSI with OpenAI's image model via the ChatGPT Pro login (Codex CLI), 4 December 2026; prompt in data/courses/wireless-environmental-monitoring-sensor-to-service/images.prompts.json",
+      "alt": "A hand lifts a small logger from a low shelf near a heating outlet and window in a Ballarat lounge room toward a better interior wall position."
+    },
+    {
+      "src": "/courses/wireless-environmental-monitoring-sensor-to-service/images/m6l1.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "AI illustration made for CARSI with OpenAI's image model via the ChatGPT Pro login (Codex CLI), 4 December 2026; prompt in data/courses/wireless-environmental-monitoring-sensor-to-service/images.prompts.json",
+      "alt": "A supervisor reviews a printed chart with a gap in the line at a Toowoomba office desk, while a gateway's power plug lies pulled from a wall socket."
+    },
+    {
+      "src": "/courses/wireless-environmental-monitoring-sensor-to-service/images/m6l2.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "AI illustration made for CARSI with OpenAI's image model via the ChatGPT Pro login (Codex CLI), 4 December 2026; prompt in data/courses/wireless-environmental-monitoring-sensor-to-service/images.prompts.json",
+      "alt": "A technician in a Hamilton townhouse bedroom looks toward the living room, where a second small logger sits on a shelf, holding a laptop under his arm."
+    },
+    {
+      "src": "/courses/wireless-environmental-monitoring-sensor-to-service/images/m6l3.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "AI illustration made for CARSI with OpenAI's image model via the ChatGPT Pro login (Codex CLI), 4 December 2026; prompt in data/courses/wireless-environmental-monitoring-sensor-to-service/images.prompts.json",
+      "alt": "A technician writes in a notebook beside a laptop with an abstract graph at a dining table in a Napier art deco ground-floor flat."
+    },
+    {
+      "src": "/courses/wireless-environmental-monitoring-sensor-to-service/images/m7l1.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "AI illustration made for CARSI with OpenAI's image model via the ChatGPT Pro login (Codex CLI), 4 December 2026; prompt in data/courses/wireless-environmental-monitoring-sensor-to-service/images.prompts.json",
+      "alt": "A small business owner reviews a quote on a clipboard at a ute tailgate in Toowoomba, beside a crate of loggers and a gateway box."
+    },
+    {
+      "src": "/courses/wireless-environmental-monitoring-sensor-to-service/images/m7l2.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "AI illustration made for CARSI with OpenAI's image model via the ChatGPT Pro login (Codex CLI), 4 December 2026; prompt in data/courses/wireless-environmental-monitoring-sensor-to-service/images.prompts.json",
+      "alt": "Two people's hands rest on a printed one-page report on a Hamilton rental kitchen table, with a logger visible on a bedroom shelf beyond the open door."
+    },
+    {
+      "src": "/courses/wireless-environmental-monitoring-sensor-to-service/images/m7l3.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "AI illustration made for CARSI with OpenAI's image model via the ChatGPT Pro login (Codex CLI), 4 December 2026; prompt in data/courses/wireless-environmental-monitoring-sensor-to-service/images.prompts.json",
+      "alt": "A technician lifts a small logger from a bedroom wall in a Dunedin flat and places it in a padded tray beside an unplugged gateway."
+    },
+    {
+      "src": "/courses/wireless-environmental-monitoring-sensor-to-service/images/m8l1.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "AI illustration made for CARSI with OpenAI's image model via the ChatGPT Pro login (Codex CLI), 4 December 2026; prompt in data/courses/wireless-environmental-monitoring-sensor-to-service/images.prompts.json",
+      "alt": "A supervisor watches a technician set up a logger, gateway and handheld meter on a wall panel sample at a Perth workshop training bench."
+    },
+    {
+      "src": "/courses/wireless-environmental-monitoring-sensor-to-service/images/m8l2.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "AI illustration made for CARSI with OpenAI's image model via the ChatGPT Pro login (Codex CLI), 4 December 2026; prompt in data/courses/wireless-environmental-monitoring-sensor-to-service/images.prompts.json",
+      "alt": "A supervisor reviews a folder of printed reports and a laptop graph at a Christchurch office table, with a logger and gateway on shelves behind."
     }
   ]
 }

@@ -24,7 +24,7 @@
           "explanation": "Choose instruments only after the monitoring question, the decision it supports and who owns that decision are written down. Without them no placement or logger choice can be judged right or wrong."
         },
         {
-          "questionText": "The logger display shows readings but the cloud dashboard stays blank. Which layer failed?",
+          "questionText": "The logger display shows readings but the cloud dashboard stays blank. Which path do you check first?",
           "options": [
             "The sending path",
             "The sensing element",
@@ -33,7 +33,7 @@
           ],
           "correctIndex": 0,
           "points": 1,
-          "explanation": "A reading on the logger shows it measured and recorded. A blank dashboard points to the sending layer, such as the cellular, Wi-Fi or LoRa link, so check that path first."
+          "explanation": "A reading on the display shows the sensor is measuring, but it does not prove samples are being stored. A blank dashboard points first to the sending path, such as the cellular, Wi-Fi or LoRa link, the gateway or the cloud upload. Check that path first, then confirm the logger is storing samples."
         },
         {
           "questionText": "The dashboard is live with a strong signal. What does that tell you about accuracy?",
