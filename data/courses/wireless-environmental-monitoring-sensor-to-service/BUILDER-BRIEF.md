@@ -80,3 +80,8 @@ method ("check", "record", "test") without a figure. Do not cite them in the sou
 no URL). Any other practical advice you want to give must fit one of these rows or be left out.
 Lessons whose module already has a field tool (skeleton `fieldTool` on an earlier lesson) point the
 "Field download" part at that same tool by name; do not invent a new file.
+
+## Where internal files live (rev 3)
+Only learner-facing course data goes in `v1-draft/`. The course guards (AU English, IICRC scope and
+terminology, ledger checks) scan every file there, so internal tooling (this brief, `build-catalog.py`,
+`images.prompts.json`, scratch notes) lives in `data/courses/SLUG/` beside `v1-draft/`, never inside it.

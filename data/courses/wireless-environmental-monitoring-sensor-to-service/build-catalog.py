@@ -56,7 +56,7 @@ def main():
     # Lesson images (DECISIONS #61). Inserted only when the generated file exists, so the
     # catalogue never points at a missing image.
     img = {}
-    pf = f"{DRAFT}/images.prompts.json"
+    pf = f"data/courses/{SLUG}/images.prompts.json"
     if os.path.isfile(pf):
         pm = json.load(open(pf, encoding="utf-8"))
         cap = pm.get("caption", "AI illustration, not a site photo")
