@@ -67,6 +67,6 @@ Avoid:
 - Mounting on the skirting board or on top of a wardrobe and calling it the room.
 - Blocking the sensor's air openings or placing it in direct sunlight.
 - Calling a cold-corner reading a room average.
-- Using a sensor plot to say a property complies with any rule. Rental rules differ: in New Zealand check Tenancy Services for healthy homes; in Australia rules vary by state and territory, so check your state regulator.
+- Using a sensor plot to say a property complies with any rule. Rental rules differ: in New Zealand check Tenancy Services for healthy homes; in Australia check the relevant state or territory regulator.
 
 Reviewed by: ______________  Date: ____________

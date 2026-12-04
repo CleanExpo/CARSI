@@ -22,8 +22,8 @@ For each instrument fill in: sensing element | conversion and correction | how t
 
 ## NDIR CO2 sensor
 - Sensing element: infrared absorption by CO2 across a gas path
-- Conversion / correction: processing gives ppm; baseline correction per instructions: ______________________
-- Interferences to check: breath near the sensor, placement, baseline setting
+- Conversion / correction: processing gives ppm; setup per the device instructions: ______________________
+- Things to check: placement, air reaching the sensor, setup per the device instructions
 - Cannot tell you: other pollutants; low CO2 does not exclude them
 - Device ID / location: ______________________
 
@@ -35,7 +35,7 @@ For each instrument fill in: sensing element | conversion and correction | how t
 - High port to: ______________  Low port to: ______________  Sign convention: ______________
 
 ## Material moisture logger
-- Sensing element: probe responding to an electrical property of the material
+- Sensing element: probe in or on the material; scale it is set to: ______________
 - Conversion / correction: scale (usually timber-based): ______________________
 - Interferences to check: material type, scale, position
 - Cannot tell you: a moisture percentage of a non-timber material in wood-equivalent mode

@@ -16,7 +16,7 @@
 
 <h2>See it</h2>
 <figure><img src="/courses/wireless-environmental-monitoring-sensor-to-service/diagrams/data-gaps-chart.svg" alt="Line chart of a 5-minute humidity series with two breaks in the line where samples are missing, units on the vertical axis and a time zone label on the horizontal axis" loading="lazy" /><figcaption>A series with two missing samples drawn as breaks, not as a joined line.</figcaption></figure>
-<p>Find the two breaks and check that nothing is drawn across them. Then read the axes: can you tell the unit and the time zone without a legend? Last, ask what could have happened inside each break.</p>
+<p>Find the two breaks and check that nothing is drawn across them. Then read the axes and confirm that the unit and the time zone are shown. Last, note that nothing is known about conditions inside each break.</p>
 
 <h2>Do it in metric</h2>
 <p><em>Illustrative, synthetic data.</em> Time zone: local time, fixed UTC+10. Interval: 5 minutes.</p>
@@ -46,7 +46,7 @@
 <ol>
 <li>A logger should send 288 samples in a day but 252 arrive. What is completeness, and what happens to the 36 missing values?
 <details><summary>Answer</summary><p>252 / 288 = 87.5%. The 36 missing values stay unknown. They are not zero and they are not filled in.</p></details></li>
-<li>The plot shows RH at 75% at 09:20 and the next sample is missing. What can you say about 09:25 to 09:30?
+<li>RH is 61% at 09:10 and 75% at 09:20, and the 09:15 sample is missing. What can you say about 09:15?
 <details><summary>Answer</summary><p>Nothing from this logger for the missing interval. You can describe the samples that exist and flag that a peak may have fallen inside the gap.</p></details></li>
 <li>Which is the observation and which is the hypothesis: "RH rose 14 percentage points in 10 minutes" and "a shower caused it"?
 <details><summary>Answer</summary><p>The first is an observation, taken straight from the data. The second is a hypothesis, which needs an event log or inspection before it is reported as a cause.</p></details></li>

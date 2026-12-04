@@ -30,7 +30,7 @@
 <text x="370.0" y="162.0" font-size="12" text-anchor="middle" fill="#3e4c59">receives packets</text>
 <rect x="256" y="184" width="228" height="50" rx="6" fill="#fdf0e4" stroke="#c2570c" stroke-width="1.5"/>
 <text x="370.0" y="205.0" font-size="12" font-weight="700" text-anchor="middle" fill="#12263f">Processor and buffer</text>
-<text x="370.0" y="220.0" font-size="12" text-anchor="middle" fill="#3e4c59">holds data if uplink is down</text>
+<text x="370.0" y="220.0" font-size="12" text-anchor="middle" fill="#3e4c59">may hold data if uplink is down</text>
 <rect x="256" y="242" width="228" height="50" rx="6" fill="#fdf0e4" stroke="#c2570c" stroke-width="1.5"/>
 <text x="370.0" y="263.0" font-size="12" font-weight="700" text-anchor="middle" fill="#12263f">Power</text>
 <text x="370.0" y="278.0" font-size="12" text-anchor="middle" fill="#3e4c59">mains or battery</text>

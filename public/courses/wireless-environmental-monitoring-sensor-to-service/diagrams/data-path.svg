@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-labelledby="t d" font-family="Manrope, Arial, sans-serif">
 <title id="t">From sensor to dashboard: the data path</title>
-<desc id="d">Seven stages of the data path. A sensor takes a timestamped sample, stores it in local memory, sends it by radio to a gateway, then over a network to cloud storage and a dashboard. If the radio link is down, samples stay in local memory, and a dashed backfill path sends them to the gateway when the link returns.</desc>
+<desc id="d">Seven stages of the data path. A sensor takes a timestamped sample, stores it in local memory, sends it by radio to a gateway, then over a network to cloud storage and a dashboard. If the radio link is down and the device stores readings, samples stay in local memory, and a dashed backfill path sends them to the gateway when the link returns. Some devices do not store readings.</desc>
 <defs>
 <marker id="an" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="#12263f"/></marker>
 <marker id="at" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="#0f7b8a"/></marker>
@@ -44,7 +44,7 @@
 <line x1="625" y1="340" x2="575" y2="340" stroke="#12263f" stroke-width="2" marker-end="url(#an)"/>
 <line x1="425" y1="340" x2="375" y2="340" stroke="#12263f" stroke-width="2" marker-end="url(#an)"/>
 <path d="M300,198 V240 H660 V198" fill="none" stroke="#c2570c" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ao)"/>
-<text x="480" y="262" font-size="12" text-anchor="middle" fill="#c2570c">Backfill: stored samples sent when the link returns</text>
+<text x="480" y="262" font-size="12" text-anchor="middle" fill="#c2570c">If stored: samples sent when the link returns</text>
 <text x="24" y="410" font-size="12" fill="#3e4c59">Solid arrows: live path. Dashed arrows: offline gap and backfill.</text>
 <text x="24" y="438" font-size="12" fill="#3e4c59">Designs vary; functional blocks only</text>
 <text x="776" y="438" font-size="12" text-anchor="end" fill="#52606d">CARSI · Wireless Environmental Monitoring · schematic, not to scale</text>

@@ -69,7 +69,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "On a non-timber material a wood-equivalent reading is a relative number, not a moisture percentage of that material. Report the scale, the mode and the comparison with a dry reference."
+          "explanation": "On a non-timber material a wood-equivalent reading is a relative number, not a moisture percentage of that material. Report the scale, the material and the position."
         },
         {
           "questionText": "Two runs in the same room, with nothing else changed, read -5 Pa and then +5 Pa. What explains it?",
@@ -120,7 +120,7 @@
           "explanation": "Placing a sensor beside a reference or a second logger shows whether the readings are comparable. It is a check on agreement, not a calibration, and it says nothing about drift or location."
         },
         {
-          "questionText": "Sydney and Brisbane loggers on the same schedule show timestamps one hour apart each summer. Why?",
+          "questionText": "A Brisbane logger keeps the same UTC offset all year. Why?",
           "options": [
             "Humidity shifts every logger clock",
             "Queensland skips daylight saving time",
@@ -129,7 +129,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "Queensland, the Northern Territory and Western Australia do not observe daylight saving, so clocks in other states move an hour. Record the time zone and daylight-saving setting for every logger."
+          "explanation": "Queensland, the Northern Territory and Western Australia do not observe daylight saving, so a logger there keeps one offset all year. Record the time zone and daylight-saving setting for every logger."
         },
         {
           "questionText": "A client gives you their Wi-Fi password to commission a logger. What do you do afterwards?",
@@ -285,7 +285,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "Lights and power show only part of the chain. A new reading arriving on the dashboard shows measuring, recording and sending all work, and it belongs in the installation record."
+          "explanation": "Lights and power show only part of the chain. A fresh reading on the dashboard shows the chain worked for that sample. Compare its measured time with the time it arrived, and record both in the installation record."
         },
         {
           "questionText": "A client wants a logger moved away from a damp wall to look better. What first?",

@@ -1,5 +1,5 @@
 <h2>On the job</h2>
-<p>Scenario (invented): a Brisbane client's dashboard shows no data for most of a Sunday. The router had been switched off at the wall. Two loggers kept sampling, but one had no memory for offline readings, so its values for those hours are missing. The weekly report averaged the remaining samples and presented the result as the whole weekend.</p>
+<p>Scenario (invented): a Brisbane client's dashboard shows no data for most of a Sunday. The router had been switched off at the wall. Two loggers kept sampling, but one had no memory for offline readings, so its values for those hours are missing. The weekly report averaged the remaining samples and presented the result as the whole weekend. Nobody could later tell which hours were measured and which were never recorded.</p>
 <h2>The idea</h2>
 <p>Data is only as useful as its timestamps, its gaps and its access control. This lesson covers four habits.</p>
 <p>First, clocks. Record the time zone and the UTC offset for each device, and where possible store timestamps in UTC and show the local offset on reports. The Northern Territory, Queensland and Western Australia do not observe daylight saving, so a logger in one of those states keeps the same offset all year. Other states and territories may change their offset, so check the current dates for the site. New Zealand has its own offset. Check the current rules for the site before you set the clock, and check the first sample against a trusted clock. Do not rewrite stored times without recording why.</p>
@@ -14,7 +14,7 @@
 <ol>
 <li>Logger A stores samples offline and sends all four when the router returns: 4 of 4 samples, 100%, delivered late.</li>
 <li>Logger B has no offline memory. Received: slots 1 and 4. 2 of 4 = 50%.</li>
-<li>Over 12 expected slots with 2 missing: 10 / 12 = 83.3% completeness. The 2 missing values stay blank.</li>
+<li>Both loggers together: 4 + 2 = 6 of 8 expected values = 75% completeness. Logger B's 2 missing values stay blank.</li>
 </ol>
 <p>Time offset: a sample of 21.4 °C and 58 %RH stamped 14:00 UTC, shown with a +10:00 offset, reads 00:00 the next day. Local time = UTC + offset. Use the real offset for the site, and write it on the record.</p>
 <h2>Field download</h2>

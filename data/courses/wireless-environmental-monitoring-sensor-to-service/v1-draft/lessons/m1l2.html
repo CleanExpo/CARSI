@@ -12,7 +12,7 @@
 <p>Finally, the four layers set the limits of your claims. A clean graph shows that the system recorded and sent numbers. It does not show that the sensor was accurate, or that the numbers explain the cause of a problem.</p>
 
 <h2>See it</h2>
-<figure><img src="/courses/wireless-environmental-monitoring-sensor-to-service/diagrams/data-path.svg" alt="Diagram of the data path: sensor measures, logger records with timestamp, link sends to gateway and cloud, person interprets, with a marked point where an outage can occur" loading="lazy" /><figcaption>The four layers: measure, record, send, interpret. Each can fail while the others work.</figcaption></figure>
+<figure><img src="/courses/wireless-environmental-monitoring-sensor-to-service/diagrams/data-path.svg" alt="Diagram of the data path: a sensor takes a timestamped sample, stores it in local memory, sends it by radio to a gateway, then to cloud storage and a dashboard, with a dashed path for stored samples sent after an outage" loading="lazy" /><figcaption>The four layers: measure, record, send, interpret. Each can fail while the others work.</figcaption></figure>
 <p>Follow one reading along the path. Find the point where an outage would break the send layer, and note which layers still work. Then find where the original timestamp is created.</p>
 
 <h2>Do it in metric</h2>
@@ -27,7 +27,7 @@
 </ol>
 
 <h2>Field download</h2>
-<p>Use the Monitoring question card again. Its measurements and limits fields have a place for each layer, so you can note where the original data lives and what happens in an outage. Complete it before the install and update it after the first review.</p>
+<p>Use the Monitoring question card again. Its section 7, the four layers, has a place for each layer, so you can note where the original data lives and what happens in an outage. Complete it before the install and update it after the first review.</p>
 
 <h2>Check yourself</h2>
 <ol>

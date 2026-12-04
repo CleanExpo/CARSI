@@ -13,10 +13,10 @@ Tick each item and name the file, photo or note that proves it.
 | 4 | Placement plan on the floor plan, with height, reason and representative or targeted label for each location | | |
 | 5 | Places you would avoid and why (doors, windows, vents, direct sun, heat sources) | | |
 | 6 | Data exercise: original timestamps kept, gaps marked as gaps, completeness calculated (valid / expected) | | |
-| 7 | Dew point and g/kg dry air for the paired reading, with the pressure assumed and each step shown | | |
+| 7 | Dew point and g/kg dry air for the paired reading (25 deg C, 60 %RH), with the pressure assumed and each step shown | | |
 | 8 | Explanation of wood-equivalent reading versus material moisture, with the scale, material and position recorded | | |
 | 9 | Two alternative hypotheses for one pattern, and the evidence that would separate them | | |
-| 10 | Client explanation recorded (about two minutes): relative humidity versus g/kg, and one data gap | | |
+| 10 | Client explanation recorded (about two minutes): what was measured, relative humidity versus g/kg, one data gap and the next step | | |
 | 11 | Limits stated: what the data cannot show, and what you refer on | | |
 
 ## Part B: assessor rubric
@@ -51,4 +51,4 @@ A total of 80 or more with any required criterion not met is not a pass.
 - Result (pass or not yet):
 - Notes:
 
-The 24-question final assessment follows this module. Pass mark: 20 of 24 (80%).
+The 24-question final assessment follows this module. Pass mark: 20 of 24 (the 80% pass mark rounds up to 20).

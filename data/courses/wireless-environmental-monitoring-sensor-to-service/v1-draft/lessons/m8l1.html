@@ -3,11 +3,11 @@
 
 <h2>The idea</h2>
 <p>Module 8 asks you to show the whole chain once, on equipment, with evidence. The practical task is the same work you would do for a client, done on a bench or an approved training setup, and recorded so that an assessor can check each step.</p>
-<p>The task has five parts. First, commission two loggers and a gateway: label them, set the time and recording interval, confirm the first sample against a reliable clock, and record the settings. Second, map a placement plan for a floor plan you are given, with the reason for each location, and label each location as representative or targeted. Third, complete the data exercise: calculate completeness from the data you are given, mark the gaps as gaps, and calculate the dew point and g/kg for a paired reading. Fourth, write a short explanation of the difference between a wood-equivalent reading and a material moisture result, and give two alternative hypotheses for one pattern in the data. Fifth, record a two-minute client explanation of relative humidity against g/kg, and of one data gap.</p>
+<p>The task has six parts. First, write the objective and permissions: the monitoring question, the decision it supports, who owns that decision, and what the client agreed about the data. Second, map a placement plan for the floor plan you are given, with the height and reason for each location, and label each location as representative or targeted. Third, commission two loggers and a gateway: label them, set the time zone and recording interval, confirm the first sample against a reliable clock, then complete the data exercise, marking gaps as gaps and calculating completeness. Fourth, calculate the dew point and g/kg for the paired reading of 25 degrees C and 60%RH. Fifth, write a short explanation of the difference between a wood-equivalent reading and a material moisture result, and give two alternative hypotheses for one pattern in the data. Sixth, record a two-minute client explanation that covers relative humidity against g/kg, one data gap, what the data cannot show and the next step.</p>
 <p>Work only on a bench or an approved training setup. Never disconnect a client's system to test an outage. Use leads that are in test-and-tag date on a 230 V, 50 Hz, 10 A GPO protected by an RCD, and follow your supervisor's rules on batteries and tools.</p>
 <p>A wood-equivalent reading is a number on a scale calibrated for timber. On another material, it is not a moisture percentage of that material. Record the scale, the material, the position and the method, and never compare it with g/kg as if they were the same quantity. They are different things measured in different places.</p>
 <p>The assessor scores the evidence against a rubric with six areas: objective and permissions 10, safe siting 20, measurement, units and comparison 20, time, data flow and missing-record checks 20, interpretation and limitations 20, and client handover 10. The pass mark is 80 out of 100. The score is not enough on its own. Three criteria must each be fully met: safety, data integrity (original timestamps kept, gaps marked, nothing rewritten) and honest communication (no diagnosis, no compliance claim, no promise about insurance or health). A high total with one of these missed is not a pass.</p>
-<p>The 24-question final assessment follows this module. Its pass mark is 20 of 24 (80%).</p>
+<p>The 24-question final assessment follows this module. Its pass mark is 20 of 24 (the 80% pass mark rounds up to 20).</p>
 
 <h2>See it</h2>
 <figure><img src="/courses/wireless-environmental-monitoring-sensor-to-service/diagrams/material-moisture-logger.svg" alt="Diagram of a material moisture logger with a probe in a wall, labelled to show that the reading is on a wood-equivalent scale" loading="lazy" /><figcaption>A material moisture logger and its probe. The reading belongs to the scale and the position, not to the whole wall.</figcaption></figure>
@@ -16,14 +16,14 @@
 <h2>Do it in metric</h2>
 <p>Illustrative numbers for the dew point step of the data exercise, using the NPL equation at an assumed 101.325 kPa.</p>
 <ol>
-<li>Paired reading: 24 degrees C and 65%RH.</li>
-<li>Saturation pressure at 24 degrees C = 611.2 x exp(17.62 x 24 / (243.12 + 24)) = 2.976 kPa.</li>
-<li>Vapour pressure e = 0.65 x 2.976 = 1.935 kPa.</li>
-<li>Humidity ratio w = 621.98 x 1.935 / (101.325 - 1.935) = 12.1 g/kg dry air.</li>
-<li>Dew point = 17.0 degrees C, found by inverting the same equation.</li>
+<li>Paired reading: 25 degrees C and 60%RH.</li>
+<li>Saturation pressure at 25 degrees C = 611.2 x exp(17.62 x 25 / (243.12 + 25)) = 3.160 kPa.</li>
+<li>Vapour pressure e = 0.60 x 3.160 = 1.896 kPa.</li>
+<li>Humidity ratio w = 621.98 x 1.896 / (101.325 - 1.896) = 11.9 g/kg dry air.</li>
+<li>Dew point = 16.7 degrees C, found by inverting the same equation.</li>
 <li>Completeness: 10 valid samples out of 12 expected = 83.3%. The two missing samples stay missing.</li>
 </ol>
-<p>A surface measured at 15 degrees C is below 17.0 degrees C, so condensation is possible at that spot. A surface at 18 degrees C is only 1 degree above it, so do not overstate certainty.</p>
+<p>A surface measured at 15 degrees C is below 16.7 degrees C, so condensation is possible at that spot. A surface at 18 degrees C is only 1.3 degrees above it, so do not overstate certainty.</p>
 
 <h2>Field download</h2>
 <p>The practical evidence sheet is your checklist for the task and the assessor's rubric on one page. Tick each item as you collect the evidence, and attach the file or note that proves it.</p>
