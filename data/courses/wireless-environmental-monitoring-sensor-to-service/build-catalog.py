@@ -53,6 +53,17 @@ def main():
         die("quiz file does not hold the skeleton quizId")
     final_title = "Final assessment"
 
+    # Lesson images (DECISIONS #61). Inserted only when the generated file exists, so the
+    # catalogue never points at a missing image.
+    img = {}
+    pf = f"{DRAFT}/images.prompts.json"
+    if os.path.isfile(pf):
+        pm = json.load(open(pf, encoding="utf-8"))
+        cap = pm.get("caption", "AI illustration, not a site photo")
+        for it in pm.get("items", []):
+            if os.path.isfile(it["file"]):
+                img[it["id"]] = ("/" + it["file"].split("public/", 1)[1], it["alt"], cap)
+
     modules = []
     for mi, m in enumerate(sk["modules"]):
         lessons = []
@@ -68,6 +79,12 @@ def main():
                 die(f"{l['key']}: missing diagram file public{diag}")
             if "<h3>Sources for this lesson</h3>" not in body:
                 die(f"{l['key']}: no Sources section")
+            if l["key"] in img:
+                src, alt, cap = img[l["key"]]
+                fig = f'<figure><img src="{src}" alt="{alt}" loading="lazy" /><figcaption>{cap}</figcaption></figure>'
+                if body.count("<h2>See it</h2>") != 1:
+                    die(f"{l['key']}: cannot place lesson image")
+                body = body.replace("<h2>See it</h2>", "<h2>See it</h2>\n" + fig, 1)
             resources = []
             tool = l.get("fieldTool")
             if tool:
@@ -106,6 +123,7 @@ def main():
             "service: instruments and their limits, RH, dew point and g/kg in metric, placement, data gaps, "
             "time zones, security and client reporting for Australia and New Zealand."
         ),
+        **({"thumbnailUrl": img["cover"][0]} if "cover" in img else {}),
         "instructorId": "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
         "status": "draft",
         "priceAud": "55",

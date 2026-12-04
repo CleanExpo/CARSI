@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "courseSlug": "wireless-environmental-monitoring-sensor-to-service",
+  "model": "gpt_image_2_6",
+  "provider": "Higgsfield plan",
+  "params": {
+    "quality": "high",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "output_format": "webp"
+  },
+  "caption": "AI illustration, not a site photo",
+  "items": [
+    {
+      "id": "cover",
+      "file": "public/courses/wireless-environmental-monitoring-sensor-to-service/images/cover.webp",
+      "prompt": "Photoreal documentary photograph, natural light, 16:9. A small unbranded white wireless logger sits on a timber shelf in an Australian living room, a soft-focus small gateway box and an Australian 3-pin power point glowing in the background, calm early morning light through sheer curtains, premium editorial composition, shallow depth of field. No text, no numbers, no logos, no brand names, no watermarks, no readable screens.",
+      "alt": "A small white wireless logger rests on a timber shelf in a calm Australian living room, with a gateway box softly blurred behind it in early morning light."
+    },
+    {
+      "id": "m1l1",
+      "lessonId": "92f94dde-a1ab-48a9-93a6-7d6054bb7bda",
+      "file": "public/courses/wireless-environmental-monitoring-sensor-to-service/images/m1l1.webp",
+      "prompt": "Photoreal documentary photograph, natural light, 16:9. A restoration technician seen from behind in plain grey workwear holds a clipboard with a blank checklist beside a unit bedroom in a Ballarat brick apartment block, a small unbranded logger placed on a bedroom shelf, property manager's hand pointing at the room, overcast winter daylight through a window. No text, no numbers, no logos, no brand names, no watermarks, no readable screens.",
+      "alt": "A technician photographed from behind holds a blank clipboard in a Ballarat apartment bedroom, where a small logger sits on a shelf and a property manager gestures toward it."
+    },
+    {
+      "id": "m1l2",
+      "lessonId": "1956dc0e-200e-4315-97f7-e833a65fa987",
+      "file": "public/courses/wireless-environmental-monitoring-sensor-to-service/images/m1l2.webp",
+      "prompt": "Photoreal documentary photograph, natural light, 16:9. Four small unbranded devices in a row on a Christchurch weatherboard house hallway table, a sensor logger, a memory stick, a small gateway box and a tablet showing an abstract line graph, a technician's hands lining them up in order, soft morning light from a front door glass panel. No text, no numbers, no logos, no brand names, no watermarks, no readable screens.",
+      "alt": "Hands arrange a logger, a memory stick, a gateway box and a tablet in a line on a hallway table in a Christchurch weatherboard house."
+    },
+    {
+      "id": "m1l3",
+      "lessonId": "12cf2aec-616a-48d5-8f0d-e3ce45dab13b",
+      "file": "public/courses/wireless-environmental-monitoring-sensor-to-service/images/m1l3.webp",
+      "prompt": "Photoreal documentary photograph, natural light, 16:9. A homeowner's spare room in a Launceston Federation-style house, a technician's bare hands fixing two small unbranded loggers to a shelf and a desk, a paper calendar and pencil on the desk, crisp cool Tasmanian afternoon light through sash windows, tidy and quiet. No text, no numbers, no logos, no brand names, no watermarks, no readable screens.",
+      "alt": "A technician places two small loggers in a spare room of a Launceston house, with a paper calendar and pencil resting on the desk beside them."
+    },
+    {
+      "id": "m2l1",
+      "lessonId": "1fb62a12-4407-4190-bae4-a4bf0127529d",
+      "file": "public/courses/wireless-environmental-monitoring-sensor-to-service/images/m2l1.webp",
+      "prompt": "Photoreal documentary photograph, natural light, 16:9. Two small unbranded air quality monitors sitting on separate desks in a Hobart open-plan office, a desktop humidifier near one of them, a technician in plain workwear seen from behind leaning to compare them, harbour light through tall windows, an Australian 3-pin power board under a desk. No text, no numbers, no logos, no brand names, no watermarks, no readable screens.",
+      "alt": "A technician leans between two small air monitors on separate Hobart office desks, one placed close to a desktop humidifier, with harbour light in the windows."
+    },
+    {
+      "id": "m2l2",
+      "lessonId": "33a4d9e1-4125-4bbe-bf3e-6f55a80c4258",
+      "file": "public/courses/wireless-environmental-monitoring-sensor-to-service/images/m2l2.webp",
+      "prompt": "Photoreal documentary photograph, natural light, 16:9. Close view of a technician's hands fitting two thin clear tubes to the ports of a small unbranded pressure logger beside a plastic-sheeted doorway in a Wellington flat under repair, a small gateway box on a stepladder shelf, plasterboard dust sheets, bright overcast light from a window. No text, no numbers, no logos, no brand names, no watermarks, no readable screens.",
+      "alt": "Hands connect two thin tubes to a small pressure logger beside a plastic sheet barrier in a Wellington flat under repair, with a gateway box nearby."
+    },
+    {
+      "id": "m2l3",
+      "lessonId": "093d2115-418e-4e57-8297-7060acfbe950",
+      "file": "public/courses/wireless-environmental-monitoring-sensor-to-service/images/m2l3.webp",
+      "prompt": "Photoreal documentary photograph, natural light, 16:9. A facilities manager and a technician, both seen from behind, stand in a small Adelaide meeting room with a table and six chairs, comparing three small unbranded instruments laid on the table in a row, an Australian 3-pin wall socket visible, flat even office light and a closed door. No text, no numbers, no logos, no brand names, no watermarks, no readable screens.",
+      "alt": "Two people seen from behind compare three small instruments laid on a meeting room table in an Adelaide office, with an Australian wall socket visible."
+    },
+    {
+      "id": "m3l1",
+      "lessonId": "eed0d381-4d4f-4eb0-9342-b71a55f5e833",
+      "file": "public/courses/wireless-environmental-monitoring-sensor-to-service/images/m3l1.webp",
+      "prompt": "Photoreal documentary photograph, natural light, 16:9. Early morning in a Hobart rental bedroom, condensation beading on a cold single-glazed window, a small unbranded logger on the sill beside the glass, a technician's hand holding a small infrared thermometer toward the pane, soft blue dawn light, curtains pulled back. No text, no numbers, no logos, no brand names, no watermarks, no readable screens.",
+      "alt": "A hand aims a small infrared thermometer at a condensation-beaded bedroom window in a Hobart rental, with a small logger sitting on the sill."
+    },
+    {
+      "id": "m3l2",
+      "lessonId": "b13967ff-9c9d-4255-964c-5d4cbff9edf7",
+      "file": "public/courses/wireless-environmental-monitoring-sensor-to-service/images/m3l2.webp",
+      "prompt": "Photoreal documentary photograph, natural light, 16:9. Two small unbranded loggers placed side by side on a plain wooden bench in a Townsville office, beside a handheld reference meter, a window frame with tropical light behind them, a technician's hands adjusting the spacing, clean workshop-like arrangement and warm humid daylight. No text, no numbers, no logos, no brand names, no watermarks, no readable screens.",
+      "alt": "Two small loggers sit side by side on a bench beside a handheld reference meter in a Townsville office, with a technician's hands adjusting their spacing."
+    },
+    {
+      "id": "m3l3",
+      "lessonId": "20f7184d-45da-4bc3-be28-9544c807d13d",
+      "file": "public/courses/wireless-environmental-monitoring-sensor-to-service/images/m3l3.webp",
+      "prompt": "Photoreal documentary photograph, natural light, 16:9. A trainee's hands working through a printed page of readings at a kitchen-bench desk in a Darwin house, a pencil and a basic calculator beside a small unbranded logger, louvre windows with tropical green foliage outside, monsoonal warm light, an Australian 3-pin power point on the wall. No text, no numbers, no logos, no brand names, no watermarks, no readable screens.",
+      "alt": "A trainee works through a printed page of readings with a pencil and calculator beside a small logger at a Darwin house kitchen bench."
+    },
+    {
+      "id": "m4l1",
+      "lessonId": "cddf92e4-9bd6-4df0-aed0-138dfb37f666",
+      "file": "public/courses/wireless-environmental-monitoring-sensor-to-service/images/m4l1.webp",
+      "prompt": "Photoreal documentary photograph, natural light, 16:9. A technician in plain workwear, seen from behind, mounts a small unbranded logger on a classroom wall in a Geelong school building, six more loggers laid out in a tray on a nearby desk with blank labels, stacked chairs, afternoon sun across a polished floor, no children present. No text, no numbers, no logos, no brand names, no watermarks, no readable screens.",
+      "alt": "A technician fixes a small logger to a classroom wall in a Geelong school building while six more loggers lie in a tray on a desk."
+    },
+    {
+      "id": "m4l2",
+      "lessonId": "1c2bcdb3-26f1-4f8b-9bf4-9e14b527ceda",
+      "file": "public/courses/wireless-environmental-monitoring-sensor-to-service/images/m4l2.webp",
+      "prompt": "Photoreal documentary photograph, natural light, 16:9. A Brisbane Queenslander house hallway, a small unbranded gateway box on a shelf with its power cable running to an Australian 3-pin wall socket, a technician's hand reaching to the wall switch beside it, a wall clock showing no readable time, warm late afternoon light through timber battens. No text, no numbers, no logos, no brand names, no watermarks, no readable screens.",
+      "alt": "A hand reaches toward the wall switch powering a small gateway box on a shelf in a Brisbane Queenslander hallway in warm afternoon light."
+    },
+    {
+      "id": "m4l3",
+      "lessonId": "b1c3fba3-e4bc-4b92-94d7-ce69087fe0ba",
+      "file": "public/courses/wireless-environmental-monitoring-sensor-to-service/images/m4l3.webp",
+      "prompt": "Photoreal documentary photograph, natural light, 16:9. A technician crouches in a Dunedin rental living room handing a tenant, seen only as hands and a shoulder, a single printed sheet beside a small unbranded logger on a bookshelf, cool grey coastal light through a bay window, a gateway box on the sideboard, calm handover moment. No text, no numbers, no logos, no brand names, no watermarks, no readable screens.",
+      "alt": "A technician hands a printed sheet to a tenant in a Dunedin rental living room, with a small logger on a bookshelf and a gateway on the sideboard."
+    },
+    {
+      "id": "m5l1",
+      "lessonId": "9629acc7-fe27-42d1-9a96-f9b919056ea2",
+      "file": "public/courses/wireless-environmental-monitoring-sensor-to-service/images/m5l1.webp",
+      "prompt": "Photoreal documentary photograph, natural light, 16:9. A brick-veneer house hallway in Geelong, a small unbranded logger plugged into a wall-mounted Australian 3-pin power point beside a bathroom door, a ducted heating outlet on the wall above it, a technician's hand holding the logger in one possible new position on a nearby bedroom shelf, soft indoor light. No text, no numbers, no logos, no brand names, no watermarks, no readable screens.",
+      "alt": "A hand holds a small logger away from a power point beside a bathroom door in a Geelong brick-veneer hallway, below a ducted heating outlet."
+    },
+    {
+      "id": "m5l2",
+      "lessonId": "f38ae6d6-6336-4979-9a9f-ef236a2cc36b",
+      "file": "public/courses/wireless-environmental-monitoring-sensor-to-service/images/m5l2.webp",
+      "prompt": "Photoreal documentary photograph, natural light, 16:9. A technician's hands and a pencil on a hand-drawn blank floor plan laid on the floor of a single-storey weatherboard house in Lower Hutt, three small unbranded loggers and one gateway box placed on the plan as markers, low morning light across floorboards, a bedroom window behind. No text, no numbers, no logos, no brand names, no watermarks, no readable screens.",
+      "alt": "A pencil and hands mark positions on a blank floor plan on the floorboards of a Lower Hutt weatherboard house, with three loggers and a gateway as markers."
+    },
+    {
+      "id": "m5l3",
+      "lessonId": "6f1d4c95-2e31-459b-a939-f6339e860d70",
+      "file": "public/courses/wireless-environmental-monitoring-sensor-to-service/images/m5l3.webp",
+      "prompt": "Photoreal documentary photograph, natural light, 16:9. A lounge room in a Ballarat house, a small unbranded logger on a low shelf beside a window with a ducted heating outlet on the wall just beside it, a technician's hand lifting the logger toward a better position on an interior wall at chest height, low winter evening sun. No text, no numbers, no logos, no brand names, no watermarks, no readable screens.",
+      "alt": "A hand lifts a small logger from a low shelf near a heating outlet and window in a Ballarat lounge room toward a better interior wall position."
+    },
+    {
+      "id": "m6l1",
+      "lessonId": "c1061106-b5c7-4f9b-8c37-92abb26fc8bc",
+      "file": "public/courses/wireless-environmental-monitoring-sensor-to-service/images/m6l1.webp",
+      "prompt": "Photoreal documentary photograph, natural light, 16:9. A supervisor at a desk in a Toowoomba rented office, seen from the side, reviewing a printed chart with a visible gap drawn as a blank break in the line, a small unbranded gateway box with its power plug pulled out of the Australian 3-pin socket on the floor nearby, bright Queensland daylight. No text, no numbers, no logos, no brand names, no watermarks, no readable screens.",
+      "alt": "A supervisor reviews a printed chart with a gap in the line at a Toowoomba office desk, while a gateway's power plug lies pulled from a wall socket."
+    },
+    {
+      "id": "m6l2",
+      "lessonId": "0ffafbb8-31bf-4215-ae4f-32305debd9d5",
+      "file": "public/courses/wireless-environmental-monitoring-sensor-to-service/images/m6l2.webp",
+      "prompt": "Photoreal documentary photograph, natural light, 16:9. A technician in a Hamilton New Zealand townhouse stands in a bedroom and then looks through the doorway to the living room, a small unbranded logger on each shelf, a laptop with an abstract flat-line graph under his arm, soft grey overcast light, modern open-plan terrace townhouse interior. No text, no numbers, no logos, no brand names, no watermarks, no readable screens.",
+      "alt": "A technician in a Hamilton townhouse bedroom looks toward the living room, where a second small logger sits on a shelf, holding a laptop under his arm."
+    },
+    {
+      "id": "m6l3",
+      "lessonId": "88b14d72-eba2-4da9-9a8a-e1567fdc3122",
+      "file": "public/courses/wireless-environmental-monitoring-sensor-to-service/images/m6l3.webp",
+      "prompt": "Photoreal documentary photograph, natural light, 16:9. A ground-floor flat in Napier with art deco window trim, a technician at a small dining table writing in a field notebook beside a laptop showing an abstract graph with a blank band across the middle, a small unbranded logger on a bookshelf, warm afternoon light and a quiet, focused mood. No text, no numbers, no logos, no brand names, no watermarks, no readable screens.",
+      "alt": "A technician writes in a notebook beside a laptop with an abstract graph at a dining table in a Napier art deco ground-floor flat."
+    },
+    {
+      "id": "m7l1",
+      "lessonId": "4e6c4f9e-498a-48bd-8cd7-ae7e868f4964",
+      "file": "public/courses/wireless-environmental-monitoring-sensor-to-service/images/m7l1.webp",
+      "prompt": "Photoreal documentary photograph, natural light, 16:9. A small restoration business owner in plain workwear stands at a ute tailgate in Toowoomba reviewing a quote on a clipboard, with a crate of small unbranded loggers and a gateway box beside her, a brick house with a tidy lawn in the background, clear bright Queensland sky. No text, no numbers, no logos, no brand names, no watermarks, no readable screens.",
+      "alt": "A small business owner reviews a quote on a clipboard at a ute tailgate in Toowoomba, beside a crate of loggers and a gateway box."
+    },
+    {
+      "id": "m7l2",
+      "lessonId": "661e8d38-4c1e-4b53-8366-77896f118b04",
+      "file": "public/courses/wireless-environmental-monitoring-sensor-to-service/images/m7l2.webp",
+      "prompt": "Photoreal documentary photograph, natural light, 16:9. A landlord's hands and a technician's hands over a printed one-page report on a kitchen table in a Hamilton New Zealand rental house, a small unbranded logger visible on a bedroom shelf through an open door, a cup of tea, soft grey daylight through a window and a heater unit on the wall. No text, no numbers, no logos, no brand names, no watermarks, no readable screens.",
+      "alt": "Two people's hands rest on a printed one-page report on a Hamilton rental kitchen table, with a logger visible on a bedroom shelf beyond the open door."
+    },
+    {
+      "id": "m7l3",
+      "lessonId": "093261d5-f246-4bcb-9fe7-5d578f261780",
+      "file": "public/courses/wireless-environmental-monitoring-sensor-to-service/images/m7l3.webp",
+      "prompt": "Photoreal documentary photograph, natural light, 16:9. A technician collecting a small unbranded logger from a bedroom wall in a Dunedin flat, placing it into a padded tray with other loggers, a gateway box already unplugged from the wall socket and coiled cable beside it, quiet grey southern light, tidy room. No text, no numbers, no logos, no brand names, no watermarks, no readable screens.",
+      "alt": "A technician lifts a small logger from a bedroom wall in a Dunedin flat and places it in a padded tray beside an unplugged gateway."
+    },
+    {
+      "id": "m8l1",
+      "lessonId": "91551e70-e007-476b-a625-36e45b2a83a1",
+      "file": "public/courses/wireless-environmental-monitoring-sensor-to-service/images/m8l1.webp",
+      "prompt": "Photoreal documentary photograph, natural light, 16:9. A training bench in a Perth restoration company workshop, a supervisor seen from behind watching a technician set up a small unbranded logger, a gateway box and a hand-held moisture meter on a wall panel sample, a printed floor plan pinned to a board, bright even workshop light and a concrete floor. No text, no numbers, no logos, no brand names, no watermarks, no readable screens.",
+      "alt": "A supervisor watches a technician set up a logger, gateway and handheld meter on a wall panel sample at a Perth workshop training bench."
+    },
+    {
+      "id": "m8l2",
+      "lessonId": "554d90c2-1d15-456c-82cb-4d74e6ba2a8c",
+      "file": "public/courses/wireless-environmental-monitoring-sensor-to-service/images/m8l2.webp",
+      "prompt": "Photoreal documentary photograph, natural light, 16:9. A supervisor in a Christchurch small office reviews a month of monitoring, a printed folder of reports and a laptop with an abstract graph on a meeting table, a small unbranded logger on a shelf on the wall behind and a gateway box on a bookcase, crisp winter light, calm and orderly. No text, no numbers, no logos, no brand names, no watermarks, no readable screens.",
+      "alt": "A supervisor reviews a folder of printed reports and a laptop graph at a Christchurch office table, with a logger and gateway on shelves behind."
+    }
+  ]
+}
