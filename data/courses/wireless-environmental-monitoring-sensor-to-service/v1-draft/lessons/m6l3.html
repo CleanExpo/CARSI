@@ -1,0 +1,56 @@
+<h2>On the job</h2>
+<p><em>Scenario, invented for teaching.</em> Hemi, a technician in Napier, New Zealand, has to give a body corporate manager a note about a ground-floor flat. The logger recorded overnight and into the morning, but a gateway outage left a hole in the middle. The manager has asked for "what the data says". Hemi has a table, a particle reading that jumped, and a deadline. The note must keep three things apart: what happened, what might explain it, and what to check.</p>
+
+<h2>The idea</h2>
+<p>A good note has three parts, and each uses different verbs.</p>
+<ul>
+<li><strong>Observation statements</strong> say what the record shows, with values, units, times and sample counts. They use verbs such as "rose", "was", "was not recorded".</li>
+<li><strong>Hypotheses</strong> say what might explain it. They use "may", and each one needs a way to be tested.</li>
+<li><strong>Next checks</strong> are actions that would support or reject a hypothesis: an event log, a second sensor, an inspection, a repeat run.</li>
+</ul>
+<p>Keep these three groups in separate paragraphs of the note. A client who reads one blended paragraph cannot tell which sentence is evidence and which is your opinion. Three rules govern the wording. First, particle sensors are sensitive to high relative humidity, so a PM rise at high RH may be the sensor responding to humidity and not a rise in airborne particles. Second, readings from low-cost particle sensors are a guide only. Report them as indicative and do not use them to name a cause or a health effect. Third, a missing value is unknown. It is not zero, and it is not the previous value.</p>
+<p>Write each statement so that a reader who never sees the chart could repeat it. Give the variable, the value, the unit, the time and the location, and say how many samples sit behind it. Leave out words such as "caused", "proves" and "clean", which belong to a conclusion the record cannot reach alone. Derived numbers need care. Percentage RH depends on temperature, so a rise in RH can come from cooling, from added moisture, or from both. Convert to g/kg of dry air to tell them apart, label the result calculated, and state the pressure you assumed. Name the pressure and the equation you used, so a colleague can repeat the sum and get the same number. Every figure also needs its sample count, because the average of the samples that arrived is not the average of the night.</p>
+
+<h2>See it</h2>
+<figure><img src="/courses/wireless-environmental-monitoring-sensor-to-service/diagrams/data-gaps-chart.svg" alt="Line chart of a 5-minute humidity series with two breaks in the line where samples are missing, units on the vertical axis and a time zone label on the horizontal axis" loading="lazy" /><figcaption>A series with breaks where samples are missing.</figcaption></figure>
+<p>Write one observation sentence that avoids the break, and one that mentions it. Then notice that nothing on the chart tells you why the line moved. That part belongs in a hypothesis.</p>
+
+<h2>Do it in metric</h2>
+<p><em>Illustrative, synthetic data</em>, local time, 15-minute interval, 12 samples expected from 08:00 to 10:45.</p>
+<table>
+<tr><th>Time</th><th>°C</th><th>%RH</th><th>PM2.5 µg/m³ (indicative)</th></tr>
+<tr><td>08:00</td><td>22</td><td>58</td><td>6</td></tr>
+<tr><td>08:15</td><td>22</td><td>58</td><td>6</td></tr>
+<tr><td>08:30</td><td>21</td><td>63</td><td>7</td></tr>
+<tr><td>08:45</td><td>21</td><td>68</td><td>9</td></tr>
+<tr><td>09:00</td><td>20</td><td>73</td><td>12</td></tr>
+<tr><td>09:15 and 09:30</td><td colspan="3">missing</td></tr>
+<tr><td>09:45</td><td>19</td><td>84</td><td>31</td></tr>
+<tr><td>10:00</td><td>19</td><td>82</td><td>29</td></tr>
+<tr><td>10:15</td><td>19</td><td>78</td><td>21</td></tr>
+<tr><td>10:30</td><td>20</td><td>70</td><td>12</td></tr>
+<tr><td>10:45</td><td>20</td><td>66</td><td>9</td></tr>
+</table>
+<p>Step 1: valid = 10 of 12, so completeness = 10 / 12 = 83.3%. Step 2: mean PM2.5 of the 10 valid samples = 14.2 µg/m³, n = 10. Step 3: PM2.5 at 09:45 is 31 against 6 at 08:00, about 5 times higher. Step 4: humidity ratio at 08:00 = 9.53 g/kg, at 09:45 = 11.51 g/kg, calculated at 101.325 kPa, a rise of 1.98 g/kg. The air did get wetter as well as cooler.</p>
+<p><strong>Observation:</strong> "RH rose from 58% to 84% between 08:00 and 09:45 while temperature fell from 22 °C to 19 °C. PM2.5 rose from 6 to 31 µg/m³ over the same period. No data was recorded at 09:15 and 09:30."<br /><strong>Hypotheses:</strong> "Humidity may be affecting the particle reading. Moisture may have been added to the room."<br /><strong>Next checks:</strong> compare with a second sensor, read the event log, inspect for a moisture source, and repeat the recording after the gateway is fixed.</p>
+
+<h2>Field download</h2>
+<p>Use the data completeness worksheet. Copy the layout of your note into its observations, hypotheses and next checks columns, and fill in the expected and valid counts first. A hypothesis with no next check is not finished.</p>
+
+<h2>Check yourself</h2>
+<ol>
+<li>PM2.5 rises from 6 to 31 µg/m³ as RH climbs to 84%. Is it fair to say particles increased?
+<details><summary>Answer</summary><p>Only as an indicative reading. Particle sensors are sensitive to high RH, so the rise may be a response to humidity. Check with a second sensor before you describe the cause.</p></details></li>
+<li>Two samples are missing. A colleague enters 0 so the chart looks complete. What is wrong?
+<details><summary>Answer</summary><p>Zero claims clean air at those times. Missing data is unknown, so leave the gap, and state completeness.</p></details></li>
+<li>Sort into observation, hypothesis or next check: "PM2.5 was 31 at 09:45", "humidity may have affected it", "compare with a second sensor".
+<details><summary>Answer</summary><p>The first is an observation, the second a hypothesis and the third a next check.</p></details></li>
+</ol>
+
+<h2>Takeaway</h2>
+<p>Write what the record shows first, offer explanations only as hypotheses, and attach a check to each. Next: Scoping and pricing a monitoring service.</p>
+
+<h3>Sources for this lesson</h3>
+<ul>
+<li><a href="https://www.epa.vic.gov.au/particle-sensors">EPA Victoria, Particle sensors</a> (accessed 4 December 2026)</li>
+</ul>

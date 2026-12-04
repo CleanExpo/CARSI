@@ -1,0 +1,47 @@
+<h2>On the job</h2>
+<p>Scenario (invented): in a Hobart office, two particle monitors sit on desks three metres apart. One reads 18 and the other reads 31 on the same afternoon. The office manager wants to know which is "right". Neither was checked against anything, one sits beside a humidifier, and the manager is about to book a cleaning contractor on the strength of the higher number.</p>
+
+<h2>The idea</h2>
+<p>Every reading is the end of a signal chain. Something senses, the electronics convert, firmware may correct, and a radio reports a number. At each step something can push the number away from the truth. Learn the chain and you can ask the right question when a value looks odd. Designs vary between devices, so treat what follows as functional blocks, not a teardown of any one product.</p>
+<p><strong>Temperature and humidity logger.</strong> A temperature element and a humidity element respond to the air around them. The circuit converts their signals to values, and firmware may apply corrections. Vents let air reach the elements. Heat from the logger's own electronics, sun on the housing and wetting can bias the values. It reports the conditions at the probe, which is not the same as the whole room.</p>
+<p><strong>Optical particle sensor.</strong> Low-cost particle sensors estimate particle concentration by light scattering. Air passes through a chamber, light meets the particles, a detector registers the scattered light, and software estimates a concentration. The estimate rests on assumptions about the particles. Readings are affected by high relative humidity, and the sensor cannot tell you what the particles are. Treat the readings as a guide only. One peer-reviewed test found that most low-cost monitors under-reported reference particle measurements by up to 50%. A blocked inlet or a failing fan can bias the result as well.</p>
+<p><strong>NDIR CO2 sensor.</strong> Infrared light crosses a small gas path, and CO2 absorbs infrared light in a way specific to that gas. A detector and processing turn the absorption into a concentration in ppm. It measures CO2, and nothing else. A CO2 trend can support an investigation of ventilation in context. It does not tell you about other pollutants, and low CO2 does not exclude them. Follow the manufacturer's instructions on baseline correction, and do not breathe directly onto the sensor.</p>
+<p>For each of the three, you can ask the same three questions. What is the sensing element, and what else can it respond to? What happens between the element and the reported number? What does this reading not tell me? The signal-chain card at the end of this lesson makes you write those answers down.</p>
+<p>When two sensors of the same type disagree, do not pick a winner. Compare their position, their age, the humidity near them and their airflow, and check them side by side before you rely on either.</p>
+
+<h2>See it</h2>
+<figure><img src="/courses/wireless-environmental-monitoring-sensor-to-service/diagrams/optical-particle-sensor.svg" alt="Schematic of an optical particle sensor: air inlet, light source, scattering volume, detector, optional fan, outlet and signal processing" loading="lazy" /><figcaption>A schematic optical particle sensor. Real designs vary.</figcaption></figure>
+<p>Trace the air from inlet to outlet and find where the light meets the particles. Then find the detector. The detector sees scattered light, not particles of a known type, which is why the reading is an estimate.</p>
+
+<h2>Do it in metric</h2>
+<p>Illustrative numbers. A logger's electronics warm its housing, so it reads 22.0 °C while the room air is 20.5 °C. The true relative humidity is 60%. Saturation vapour pressure is e_s = 611.2 x exp(17.62 T / (243.12 + T)) Pa.</p>
+<ol>
+<li>At 20.5 °C: e_s = 611.2 x exp(17.62 x 20.5 / 263.62) = 611.2 x exp(1.3702), about 2,406 Pa.</li>
+<li>Actual vapour pressure: e = 0.60 x 2,406 = 1,443 Pa.</li>
+<li>At 22.0 °C: e_s = 611.2 x exp(17.62 x 22.0 / 265.12), about 2,637 Pa.</li>
+<li>Reported RH if the sensor sees the warmed air: 1,443 / 2,637 = 54.7%.</li>
+<li>A 1.5 °C warm bias makes the humidity read about 5 %RH low.</li>
+</ol>
+<p>Particle example: if a reference reads 40 µg/m3 and a sensor under-reports by 50%, it shows 20 µg/m3.</p>
+
+<h2>Field download</h2>
+<p>The Instrument signal-chain card has one row per instrument type. It traces each from sensing element to reported value, with typical interferences and what the reading cannot tell you. Fill it in before you install, and keep it with the job record.</p>
+
+<h2>Check yourself</h2>
+<ol>
+<li>How does an optical particle sensor estimate concentration?
+<details><summary>Answer</summary><p>By light scattering. A detector registers light scattered by particles in a chamber, and software estimates a concentration. It cannot identify what the particles are.</p></details></li>
+<li>Why should you treat low-cost particle readings as a guide only?
+<details><summary>Answer</summary><p>They are sensitive to high humidity, and a peer-reviewed test found most low-cost monitors under-reported by up to 50%. Check against a reference side by side.</p></details></li>
+<li>A temperature and humidity logger sits in direct sun. What happens to the readings?
+<details><summary>Answer</summary><p>The housing and the element warm, so temperature reads high and relative humidity reads low. Move it, and label the original location in the record.</p></details></li>
+</ol>
+
+<h2>Takeaway</h2>
+<p>Every reading is the end of a signal chain, and each step can add error, so ask what the sensor responds to and what the number cannot tell you. Next: Pressure, material moisture and the gateway.</p>
+
+<h3>Sources for this lesson</h3>
+<ul>
+<li><a href="https://www.epa.vic.gov.au/particle-sensors">EPA Victoria, Particle sensors</a> (accessed 4 December 2026)</li>
+<li><a href="https://infoscience.epfl.ch/record/282137">Demanega et al., Performance assessment of low-cost environmental monitors and single sensors under variable indoor air quality and thermal conditions, Building and Environment (2021), doi:10.1016/j.buildenv.2020.107415</a> (accessed 4 December 2026)</li>
+</ul>

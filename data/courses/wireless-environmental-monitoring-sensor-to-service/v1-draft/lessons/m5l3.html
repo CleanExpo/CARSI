@@ -1,0 +1,44 @@
+<h2>On the job</h2>
+<p><em>Scenario, invented for teaching.</em> Kim, a technician, reviews two weeks of data from a logger she installed in a lounge room in Ballarat, Victoria. Every evening the temperature jumps several degrees and the RH drops with it. The owner thinks the room swings wildly. Kim visits and finds the logger on a low shelf beside the window, 0.4 m above the floor and 0.6 m from a ducted heating outlet. The sensor is fine. The siting is the fault.</p>
+
+<h2>The idea</h2>
+<p>Most placement mistakes are quiet. The logger keeps recording, the numbers look plausible, and the error only shows when someone asks what the reading represents. Learn the common mistakes, the clue each leaves in the data, and the honest way to fix it.</p>
+<table>
+<tr><th>Mistake</th><th>Clue in the data</th><th>Correction</th></tr>
+<tr><td>Near a door, window or duct inlet or exit</td><td>Steps or swings when the door opens or the heating starts</td><td>Move away from it, or keep it and label it targeted</td></tr>
+<tr><td>Too low or too high</td><td>Reads a different layer of air from the one people breathe</td><td>Move into about 0.9 to 1.8 m</td></tr>
+<tr><td>On a cold external wall, when the question is room air</td><td>Cooler than the room, with a higher RH</td><td>Move to an interior wall, or label it targeted</td></tr>
+<tr><td>In sun or beside a heater</td><td>Fast, smooth rise that follows the sun or the heater, not the room</td><td>Shade the housing, move it, and note the exposure</td></tr>
+<tr><td>No label</td><td>A reader cannot tell what the series describes</td><td>Add ID, room, height, reason and type</td></tr>
+</table>
+<p>The sources are the US EPA siting guide and our own practitioner method. Conditions near doors, windows and duct inlets or exits may not represent average indoor conditions, and indoor sensors are ideally near breathing-zone height, about 0.9 to 1.8 m. Heat from a logger's own electronics, direct sun on the housing and wetting can bias temperature and RH, so shade the housing and note any exposure. A sensor at a cold wall answers a different question from one in the breathing zone. A clue is only a lead. Confirm it with a second logger or a site check before you call it a siting fault.</p>
+<p><strong>Moving a logger honestly.</strong> A move is an event in the record. Write down the time, the old and new location, the reason and who did it, and take a photo of the new spot. Give the new location its own ID and its own row in the siting table. Keep the old segment and label it with its old location. Never splice the two series into one line, and never delete the early data so the record looks tidy. The minutes while you carried the logger are a gap, and a gap stays a gap.</p>
+
+<h2>See it</h2>
+<figure><img src="/courses/wireless-environmental-monitoring-sensor-to-service/diagrams/floor-plan-placement.svg" alt="Floor plan of a small house with numbered sensor locations, an outdoor reference and a gateway, and the doors, windows and vents near which a sensor should not be placed" loading="lazy" /><figcaption>The floor plan again, this time used to audit a placement: what is each location next to?</figcaption></figure>
+<p>Pick any one location and read off what it sits next to. Check its height and its label. Then ask which mistake in the table that spot would be most exposed to.</p>
+
+<h2>Do it in metric</h2>
+<p><em>Illustrative numbers.</em> The lounge is 5.0 m x 3.6 m, so the floor area is 5.0 x 3.6 = 18.0 m². The logger W1 sits 0.4 m above the floor, 0.6 m from the outlet. At 19:00 it reads 27 °C. A second logger W2, placed at 1.4 m on an interior wall 2.4 m from the nearest door, reads 22 °C.</p>
+<p>Step 1: height check. 0.4 m is below 0.9 m, so W1 fails. W2 at 1.4 m is inside 0.9 to 1.8 m.<br />Step 2: difference = 27 - 22 = 5 °C. W1 is reading the outlet, not the room.<br />Step 3: a cold-wall logger W3 reads 17 °C and 72 %RH while the room reads 21 °C and 55 %RH. Humidity ratios, at an assumed 101.325 kPa, are about 8.66 g/kg for W3 and 8.49 g/kg for the room, a difference of 0.17 g/kg. The RH differs by 17 points, yet the water in the air is nearly the same. W3 shows a cold surface, not a damp room.<br />Step 4: move W1 to 1.4 m on the interior wall at 10:40. The new logger ID is W1b. At a 5-minute interval, 10:40 to 10:50 gives 3 samples that do not exist. Record "W1 stopped 10:35, W1b started 10:55, reason: duct outlet at 0.6 m".</p>
+
+<h2>Field download</h2>
+<p>Use the placement plan worksheet. Add a row for W1b and keep the W1 row with its original location. Check each row for a type (representative or targeted), a height in metres and a reason before you leave the site.</p>
+
+<h2>Check yourself</h2>
+<ol>
+<li>A logger is 0.4 m above the floor and 0.6 m from a heating outlet. Name two problems.
+<details><summary>Answer</summary><p>It is below the 0.9 to 1.8 m breathing-zone range, and it is near a duct outlet, so its air may not represent the room. Move it, or label it targeted.</p></details></li>
+<li>You move a logger on day 6. How do you keep the record honest?
+<details><summary>Answer</summary><p>Log the time, reason and both locations, give the new spot its own ID, keep the early data with its old location and leave the gap as a gap. Do not splice the series.</p></details></li>
+<li>A cold-wall logger shows 72 %RH and the room shows 55 %RH. Is the wall area wetter?
+<details><summary>Answer</summary><p>Not necessarily. Compare g/kg: the water in the air was nearly the same, so the RH difference mostly reflects the lower temperature. It still describes that spot only.</p></details></li>
+</ol>
+
+<h2>Takeaway</h2>
+<p>A placement mistake is fixed by moving the logger and recording the move, never by editing the past. Next: Reading a trend honestly: gaps, completeness and units.</p>
+
+<h3>Sources for this lesson</h3>
+<ul>
+<li><a href="https://www.epa.gov/air-sensor-toolbox/guide-siting-and-installing-air-sensors">US EPA, A Guide to Siting and Installing Air Sensors</a> (accessed 4 December 2026)</li>
+</ul>

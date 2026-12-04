@@ -1,0 +1,36 @@
+<h2>On the job</h2>
+<p>Scenario (invented): a technician in Geelong installs six loggers in a school building over a Friday afternoon. No one writes down which device is in which room, which firmware each runs or whether any was checked against a reference. In week two one logger reads 5 %RH above its neighbour in the same room. With no record of a bench check, nobody can say whether it was already off when it went on the wall.</p>
+<h2>The idea</h2>
+<p>Commissioning means proving, on the day, that each device does what the job needs, and writing the proof down. The installation record is that proof. It is what you hand over, and what you read in week six when a reading looks wrong.</p>
+<p>Start before you reach the site. Write the objective in one sentence: what question will the data answer, and who will use it. Confirm you have permission and safe access. Give every device a unique ID, and record its model, firmware version, stated range and stated accuracy. Check that the stated range covers the conditions you expect.</p>
+<p>Then do a bench check. Place the devices beside a checked reference in the same air, with vents unblocked, and let them settle. Take readings at several times, not one. This is a side-by-side comparison, the same method as the previous lesson: it shows whether devices agree with the reference, and it does not calibrate them. Before you start, write the acceptance reason: how large a difference you will accept, and why that suits the job. Base it on the maker's stated accuracy and the decision the data will support. If a device is outside the limit, do not adjust its data. Replace it or have it checked, and note the result.</p>
+<p>Next, set the sampling interval. Sampling is how often the device measures. Upload is how often the data leaves the device. They are separate settings. Choose the interval from how fast conditions can change, how much memory and battery the device has, and what the network allows. Five minutes is an example, not a rule.</p>
+<p>Finally, handle power and batteries safely. Charge and store batteries in a cool, dry place, as the Country Fire Authority advises. Charge from a 230 V, 10 A GPO protected by an RCD, with a charger that has been tested and tagged as your workplace requires. Never write passwords, Wi-Fi keys or access codes on the record. Write where they are kept.</p>
+<h2>See it</h2>
+<figure><img src="/courses/wireless-environmental-monitoring-sensor-to-service/diagrams/temperature-rh-logger.svg" alt="Temperature and humidity logger with sensor element, memory, clock, radio and battery labelled" loading="lazy" /><figcaption>The parts you record: ID, firmware, range, stated accuracy, clock and power.</figcaption></figure>
+<p>Look at where the sensor element sits against the vents, and where the clock and battery are. Each labelled part matches a field on the commissioning record: the sensor gives the range and accuracy, the clock gives the time zone check, and the battery gives the charging and storage entries.</p>
+<h2>Do it in metric</h2>
+<p>Numbers are illustrative. Acceptance limit chosen for this job: 3 %RH, because the readings will be used to judge a surface about 1 to 2 °C from dew point. Bench readings at 24 °C, logger minus reference:</p>
+<ol>
+<li>Device 1: +1, +2, +1 %RH. Largest difference 2, inside 3. Accept.</li>
+<li>Device 2: +4, +5, +4 %RH. Largest difference 5, outside 3. Reject for this job.</li>
+</ol>
+<p>Memory check: a 5-minute interval gives 24 × 60 / 5 = 288 samples per day, and 14 × 288 = 4 032 samples over a 14-day job. Compare 4 032 with the memory the maker states, and make sure the upload and battery plan covers 14 days. Record all of it, including the rejected device, with date and who did the check.</p>
+<h2>Field download</h2>
+<p>The commissioning record is a printable form for the whole sequence: site, objective, devices, bench comparison, interval, time zone, offline test, alert test, access handling, battery safety and sign-off. Fill it in on site, sign it and keep a copy with the job file.</p>
+<h2>Check yourself</h2>
+<ol>
+<li>Why write the acceptance reason before the bench check?
+<details><summary>Answer</summary><p>So the limit comes from the job, not from the result you happened to get. A limit chosen afterwards fits whatever the devices did and proves nothing.</p></details></li>
+<li>A device reads 5 %RH above the reference on the bench. Do you add a correction to its stored data?
+<details><summary>Answer</summary><p>No. Keep the original data. Replace the device or send it for a check, and record that it failed the bench comparison. A side-by-side check is not calibration.</p></details></li>
+<li>Where do you store a spare battery pack between jobs?
+<details><summary>Answer</summary><p>In a cool, dry place, and charge it there too.</p></details></li>
+</ol>
+<h2>Takeaway</h2>
+<p>Commissioning is proof written down: devices identified, compared with a reference, set up and signed off. A rejected device is a result, so record it. Next: Clocks, gaps, backfill, security and privacy.</p>
+<h3>Sources for this lesson</h3>
+<ul>
+<li><a href="https://www.epa.gov/air-sensor-toolbox/air-sensor-collocation">US EPA, Air Sensor Collocation</a> (accessed 4 December 2026)</li>
+<li><a href="https://www.cfa.vic.gov.au/plan-prepare/fires-in-the-home/charging-and-battery-safety">Country Fire Authority (Vic), Battery and charging safety</a> (accessed 4 December 2026)</li>
+</ul>

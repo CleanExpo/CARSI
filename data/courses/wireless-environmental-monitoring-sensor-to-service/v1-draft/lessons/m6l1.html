@@ -1,0 +1,61 @@
+<h2>On the job</h2>
+<p><em>Scenario, invented for teaching.</em> Priya, a supervisor in Toowoomba, Queensland, opens a week-end report from a logger in a rented office. The humidity line runs smoothly across the whole weekend and shows nothing unusual. She then notices the gateway lost power for six hours on Saturday. The software had drawn a straight line across the outage, so the report showed readings that were never taken.</p>
+
+<h2>The idea</h2>
+<p>A graph is a claim about what was observed. Four habits keep that claim honest.</p>
+<p><strong>1. Show gaps as gaps.</strong> If a sample is missing, leave the line broken, or show a marker. A joined line across a gap tells the reader that measurements exist when they do not. A missing value is unknown. It is never zero, and it is never the previous value copied forward.</p>
+<p><strong>2. Put units and time zone on the axes.</strong> Write °C, %RH, ppm or µg/m³ next to every vertical axis. Write the time zone and the offset from UTC on the time axis, for example "local time, UTC+10". Two graphs that look the same can describe different hours.</p>
+<p><strong>3. Report completeness.</strong> Completeness = valid samples divided by expected samples. At a 5-minute interval, one hour should hold 12 samples. If 10 arrive, completeness is 10 / 12 = 83.3%. Completeness tells the reader how much of the record exists. It does not tell them whether the readings were accurate.</p>
+<p><strong>4. Separate observations from hypotheses.</strong></p>
+<ul>
+<li>An <strong>observation</strong> is something the data show: "RH rose from 61% to 75% between 09:10 and 09:20."</li>
+<li>A <strong>hypothesis</strong> is a possible explanation: "A shower or cooking raised the moisture in the room." It needs a way to be checked, such as an event log, a second sensor or an inspection.</li>
+</ul>
+<p>An average hides gaps. If the two missing samples fell during a peak, the average of the ten that arrived is lower than the truth. Always state how many samples sit behind a number, so the reader can judge how much weight it can carry.</p>
+<p>Dew point is the temperature at which condensation forms as air is cooled. You can calculate it from a temperature and RH pair, and it is a calculated value, not a measured one. Label it calculated when you show it, and say which pressure and equation you assumed.</p>
+
+<h2>See it</h2>
+<figure><img src="/courses/wireless-environmental-monitoring-sensor-to-service/diagrams/data-gaps-chart.svg" alt="Line chart of a 5-minute humidity series with two breaks in the line where samples are missing, units on the vertical axis and a time zone label on the horizontal axis" loading="lazy" /><figcaption>A series with two missing samples drawn as breaks, not as a joined line.</figcaption></figure>
+<p>Find the two breaks and check that nothing is drawn across them. Then read the axes: can you tell the unit and the time zone without a legend? Last, ask what could have happened inside each break.</p>
+
+<h2>Do it in metric</h2>
+<p><em>Illustrative, synthetic data.</em> Time zone: local time, fixed UTC+10. Interval: 5 minutes.</p>
+<table>
+<tr><th>Time</th><th>°C</th><th>%RH</th><th>CO2 ppm</th><th>PM2.5 µg/m³ (indicative)</th></tr>
+<tr><td>09:00</td><td>25</td><td>60</td><td>650</td><td>8</td></tr>
+<tr><td>09:05</td><td>25</td><td>60</td><td>700</td><td>9</td></tr>
+<tr><td>09:10</td><td>25</td><td>61</td><td>810</td><td>10</td></tr>
+<tr><td>09:15</td><td colspan="4">missing</td></tr>
+<tr><td>09:20</td><td>25</td><td>75</td><td>990</td><td>34</td></tr>
+<tr><td>09:25</td><td>25</td><td>74</td><td>1010</td><td>31</td></tr>
+<tr><td>09:30</td><td>25</td><td>70</td><td>870</td><td>22</td></tr>
+<tr><td>09:35</td><td>25</td><td>65</td><td>710</td><td>13</td></tr>
+<tr><td>09:40</td><td>25</td><td>62</td><td>680</td><td>10</td></tr>
+<tr><td>09:45</td><td>25</td><td>60</td><td>640</td><td>8</td></tr>
+<tr><td>09:50</td><td colspan="4">missing</td></tr>
+<tr><td>09:55</td><td>25</td><td>60</td><td>630</td><td>8</td></tr>
+</table>
+<p>Step 1: expected samples from 09:00 to 09:55 at 5 minutes = 12. Step 2: valid samples = 12 - 2 = 10. Step 3: completeness = 10 / 12 = 0.833 = 83.3% for each channel. Step 4: the two missing rows stay unknown on the plot.</p>
+<p>Step 5: mean RH of the 10 valid samples = 647 / 10 = 64.7 %RH, with n = 10 stated. Step 6: dew point at 09:00 (25 °C, 60 %RH, assumed 101.325 kPa) is about 16.7 °C, calculated. A surface at 15 °C is below that, so condensation is possible at that surface if the adjacent air has those conditions.</p>
+<p>Step 7: write one observation ("RH rose to 75% at 09:20; CO2 and PM2.5 rose at the same time") and one hypothesis ("occupant activity in the room"), with the follow-up that would check it.</p>
+
+<h2>Field download</h2>
+<p>The data completeness worksheet holds this 12-row dataset, the tasks and an answer key. Work it with a pencil before you open the key. Use the same layout for real exports: expected count, valid count, gap list, observations, hypotheses.</p>
+
+<h2>Check yourself</h2>
+<ol>
+<li>A logger should send 288 samples in a day but 252 arrive. What is completeness, and what happens to the 36 missing values?
+<details><summary>Answer</summary><p>252 / 288 = 87.5%. The 36 missing values stay unknown. They are not zero and they are not filled in.</p></details></li>
+<li>The plot shows RH at 75% at 09:20 and the next sample is missing. What can you say about 09:25 to 09:30?
+<details><summary>Answer</summary><p>Nothing from this logger for the missing interval. You can describe the samples that exist and flag that a peak may have fallen inside the gap.</p></details></li>
+<li>Which is the observation and which is the hypothesis: "RH rose 14 percentage points in 10 minutes" and "a shower caused it"?
+<details><summary>Answer</summary><p>The first is an observation, taken straight from the data. The second is a hypothesis, which needs an event log or inspection before it is reported as a cause.</p></details></li>
+</ol>
+
+<h2>Takeaway</h2>
+<p>Show gaps, label units and time zone, and report completeness before you report a trend. Next: Fault-finding: flat lines, spikes and reversed signs.</p>
+
+<h3>Sources for this lesson</h3>
+<ul>
+<li><a href="https://www.npl.co.uk/resources/q-a/dew-point-and-relative-humidity">National Physical Laboratory (UK), How do I convert between dew point and relative humidity?</a> (accessed 4 December 2026)</li>
+</ul>

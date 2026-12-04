@@ -1,0 +1,48 @@
+<h2>On the job</h2>
+<p><em>Scenario, invented for teaching.</em> A technician, Wiremu, reviews a three-room installation in a Hamilton, New Zealand, townhouse. The bedroom humidity line has been flat for two days. The pressure logger on a work-area barrier now reads positive, where it read negative last week. The living room CO2 climbs every evening. The owner wants to know which one means a fault. Wiremu has to work out which are the equipment and which are the building.</p>
+
+<h2>The idea</h2>
+<p>Fault-finding is an order of checks. Start with the data, then the device, then the room. Never start with the explanation you like best.</p>
+<ol>
+<li><strong>Identity and time.</strong> Is it the right device, and is the last-update time recent? A dashboard can show when data last uploaded, not when the sample was taken.</li>
+<li><strong>Sample interval and gaps.</strong> Is the line real data, or a repeat of the last value?</li>
+<li><strong>Context.</strong> What was happening in the room: people, ventilation, doors, weather?</li>
+<li><strong>Independent check.</strong> A second sensor, a reference reading or an inspection.</li>
+</ol>
+<p>Four patterns come up often.</p>
+<p><strong>Flat line.</strong> Check the update time and the interval first. A dead sensor, a stale upload or a stuck value all look flat. A flat line can also be real if the room genuinely did not change, so confirm with an independent reading.</p>
+<p><strong>PM spike with high RH.</strong> Particle sensors estimate concentration by light scattering, and they are sensitive to high relative humidity. A spike that lines up with a humid period may be a real airborne event or a response to moisture. Look at RH on the same time axis, other sensors and the event log, and report the spike as indicative. It does not identify mould or its cause.</p>
+<p><strong>CO2 rise in an occupied room.</strong> A CO2 rise in an occupied room is a trend to investigate, and it can support a conversation about ventilation. NZ Ministry of Education guidance for early learning services says levels above 800 ppm for more than 1 hour suggest more ventilation is needed. That is guidance for that setting. Do not carry it into a home or an office as a universal alarm. NDIR sensors work by infrared absorption specific to CO2, and CO2 alone does not describe all air quality.</p>
+<p><strong>Pressure sign reversal.</strong> A differential pressure logger reports the high-port pressure minus the low-port pressure, so swapping the tubes reverses the sign. Before you blame a fan, check the port labels, the reference points and the tubing. Write the sign convention on the record.</p>
+<p><strong>Two moisture readings disagree.</strong> Check the material, the scale, the temperature, the depth and the position. Repeat the reading in the same way. Record both. Do not average readings that were taken on different bases.</p>
+
+<h2>See it</h2>
+<figure><img src="/courses/wireless-environmental-monitoring-sensor-to-service/diagrams/ndir-co2-sensor.svg" alt="Schematic of an infrared CO2 sensor with an air entry, a light source, a gas path, a detector and a processing stage" loading="lazy" /><figcaption>A schematic NDIR CO2 sensor. Real designs differ; the diagram shows the idea only.</figcaption></figure>
+<p>Follow the air from the entry to the detector. Note that the sensor needs air to move into the gas path, so a blocked opening or a sensor held in a person's breath will mislead it. Then note what the diagram does not show: other gases, particles and moisture.</p>
+
+<h2>Do it in metric</h2>
+<p><em>Illustrative numbers.</em> Living room, evening, two people. CO2 reads 650 ppm at 19:00 and 990 ppm at 19:20.</p>
+<p>Step 1: change = 990 - 650 = 340 ppm. Step 2: rate = 340 / 20 min = 17 ppm per minute. Step 3: context. Two occupants, windows shut, no mechanical ventilation noted. Step 4: observation. CO2 rose 340 ppm in 20 minutes while the room was occupied. Step 5: hypothesis. Ventilation is low for this occupancy. Step 6: follow-up. Open a window for 20 minutes and see whether the trend falls.</p>
+<p>Now the pressure logger. It reads +6 Pa and was labelled "work area minus adjacent". Wiremu finds the tubes swapped. Correct sign = -6 Pa, which means the work area is lower in pressure than the adjacent space at those two points. The record is annotated, not overwritten, and the original value is kept.</p>
+
+<h2>Field download</h2>
+<p>Use the data completeness worksheet for the "observations versus hypotheses" task. Add one line to your record for each fault you check: the pattern, the check you ran and the result.</p>
+
+<h2>Check yourself</h2>
+<ol>
+<li>A PM2.5 spike appears while RH is high. What is the first step?
+<details><summary>Answer</summary><p>Put RH on the same time axis and check other sensors and the event log. Particle sensors are sensitive to high RH, so the spike may not be airborne particles. Report it as indicative.</p></details></li>
+<li>Living room CO2 rises when people are present. Can you apply the 800 ppm early-learning figure?
+<details><summary>Answer</summary><p>No. That figure is NZ guidance for early learning services. Use the trend to support a ventilation conversation and do not call it a universal alarm.</p></details></li>
+<li>A pressure logger changes sign after the tubes were moved. What do you check?
+<details><summary>Answer</summary><p>The port labels, reference points and tubing. Swapping the high and low ports reverses the sign. Annotate the record and keep the original.</p></details></li>
+</ol>
+
+<h2>Takeaway</h2>
+<p>Check identity, time and context before you decide a signal is a fault, and keep every explanation as a hypothesis until a second check supports it. Next: Writing observations from a dataset.</p>
+
+<h3>Sources for this lesson</h3>
+<ul>
+<li><a href="https://www.epa.vic.gov.au/particle-sensors">EPA Victoria, Particle sensors</a> (accessed 4 December 2026)</li>
+<li><a href="https://www.education.govt.nz/education-professionals/early-learning/health-safety-and-wellbeing/ventilation-early-learning-services">NZ Ministry of Education, Ventilation in early learning services</a> (accessed 4 December 2026)</li>
+</ul>

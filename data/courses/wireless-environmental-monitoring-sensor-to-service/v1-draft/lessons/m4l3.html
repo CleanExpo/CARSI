@@ -1,0 +1,47 @@
+<h2>On the job</h2>
+<p>Scenario (invented): a technician finishes a fit-out in a Dunedin rental and tells the tenant "the alerts will tell you if something is wrong". The alert is set at 70 %RH. It fires on the first wet evening, the email goes to the technician's old address, and the tenant reads the dashboard as a safety alarm. No one responds for three days, and no one had been told what an alert means.</p>
+
+<h2>The idea</h2>
+<p>Handover is the point where monitoring passes from you to someone else, and each part of it needs a name and a time. Five parts make it complete.</p>
+<p><strong>What an alert means.</strong> An alert threshold is a number agreed for this job with the decision owner. It is not a safety threshold, a legal limit or a diagnosis. It marks a reading that is worth a look, and it is written down with the reasoning, such as "70 %RH for 6 hours in the bedroom". Say so to the recipient in plain words.</p>
+<p><strong>Who responds, and when.</strong> Every alert has a named person, a backup, and a time by which they look, such as the next working day. An alert that goes to a shared inbox no one reads is not a control. Send a test alert and confirm it arrived.</p>
+<p><strong>The stale-data check.</strong> Sensors can send data to a cloud interface by several technologies, such as cellular, Wi-Fi or LoRa, and each link can fail. The dashboard shows two times: when the gateway last heard the logger, and when the newest sample was measured. A large gap between them means buffered or missing data. A threshold alert cannot fire if no data arrives, so a person checks both times on every review.</p>
+<p><strong>The first-week review.</strong> Within the first week, compare received samples with expected samples (valid / expected), look for gaps, confirm the alerts and the clock, repeat the side-by-side check if the plan calls for one, and ask the decision owner whether the question is still the right one. A first-week review catches set-up faults while they are still cheap to fix.</p>
+<p><strong>The written handover.</strong> Give the client a short document with the question, the plan, device and location list, alert meanings, who responds, how to reach you, the stop rule, and the limits of the data. Keep a copy with the job record, and keep passwords out of it.</p>
+<p><strong>Occupant data.</strong> Loggers in a home or workplace can show when people are in and out. In New Zealand, privacy principles govern how organisations collect, store, use and share personal information, so agree with the client who sees the data, for how long, and how it is deleted. For Australia, check the Office of the Australian Information Commissioner (OAIC) site for the current rules.</p>
+
+<h2>See it</h2>
+<figure><img src="/courses/wireless-environmental-monitoring-sensor-to-service/diagrams/gateway.svg" alt="Diagram of three sensor nodes sending packets to a gateway with radio, processor and buffer, and power, which forwards data over a network uplink to a dashboard showing Last seen and Last measured times" loading="lazy" /><figcaption>The dashboard shows two times that answer two different questions.</figcaption></figure>
+<p>Find the two boxes on the right: Last seen and Last measured. A node can be seen recently yet deliver older samples from its memory. The stale-data check compares them, which is why it belongs in the handover.</p>
+
+<h2>Do it in metric</h2>
+<p>Illustrative numbers. A bedroom logger samples every 5 minutes and uploads every 15. The tenant's alert is "above 70 %RH for 6 hours". The logger sits 12 m from the gateway.</p>
+<ol>
+<li>Alert duration in samples: 6 hours x 12 per hour = 72 consecutive samples above 70 %RH.</li>
+<li>Stale-data time: 3 upload cycles of 15 minutes = 45 minutes with no new sample. Set the stale alert at 45 minutes and test it.</li>
+<li>Dashboard check at 09:00: Last seen 08:55, Last measured 07:40. The gap is 75 minutes, so about 15 samples are buffered or missing. Look at the link before you read the trend.</li>
+<li>First-week review: expected 288 x 7 = 2,016 samples. Received 1,932. Missing 84, which is 84 x 5 = 420 minutes, or 7 hours.</li>
+<li>Completeness: 1,932 / 2,016 = 95.8%. Record the gap as missing and ask which night it fell on.</li>
+</ol>
+
+<h2>Field download</h2>
+<p>Use the Commissioning record. Its alert test section holds the stale-data time and the person who responds, and its access section holds the privacy and sharing entries. Complete both, then add the review date for the first week and sign it with the client.</p>
+
+<h2>Check yourself</h2>
+<ol>
+<li>A tenant asks whether the 70 %RH alert means the room is unsafe. What do you tell them?
+<details><summary>Answer</summary><p>No. The figure was agreed for this job and marks a reading worth looking at. It is not a safety or legal limit, and it does not diagnose a cause.</p></details></li>
+<li>No alert has fired for four days. Is that good news?
+<details><summary>Answer</summary><p>Not until you check the data. Compare Last seen with Last measured. A threshold alert cannot fire when no data arrives, so a stale-data check comes first.</p></details></li>
+<li>At a 5-minute interval, 2,016 samples are expected in a week and 1,890 arrive. What is the completeness?
+<details><summary>Answer</summary><p>1,890 / 2,016 = 93.75%, so about 93.8%. Missing values stay missing and the report states the gap.</p></details></li>
+</ol>
+
+<h2>Takeaway</h2>
+<p>Hand over an alert that has an agreed meaning, a named responder and a time, then check for stale data and review the first week. Write it all down and agree who may see the occupant data. Next: Representative and targeted locations.</p>
+
+<h3>Sources for this lesson</h3>
+<ul>
+<li><a href="https://www.epa.gov/air-sensor-toolbox/guide-siting-and-installing-air-sensors">US EPA, A Guide to Siting and Installing Air Sensors</a> (accessed 4 December 2026)</li>
+<li><a href="https://www.privacy.org.nz/privacy-act-2020/privacy-principles/">Office of the Privacy Commissioner (NZ), Privacy principles</a> (accessed 4 December 2026)</li>
+</ul>

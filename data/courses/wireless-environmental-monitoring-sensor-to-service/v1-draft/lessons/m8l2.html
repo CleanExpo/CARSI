@@ -1,0 +1,44 @@
+<h2>On the job</h2>
+<p>Scenario (invented): Marcus, a supervisor in Christchurch, reviews a month of monitoring for a small office. The report is well formatted and every chart is clean, but the dashboard showed "online" the whole time. A later check shows the gateway clock was an hour out after daylight saving ended, one logger was relocated to a warmer wall, and a gap was drawn as a straight line. Each link in the chain was fine on its own, and the report still could not be trusted.</p>
+
+<h2>The idea</h2>
+<p>A monitoring service is a chain, and the client only gets as much trust as its weakest link. This capstone walks the chain once more so you can see where each earlier module fits and where each link fails.</p>
+<p>The chain runs in this order. The question and decision come first: what does the client need to decide, and who decides. Next comes the instrument: what it measures, and how. A particle sensor, for instance, estimates concentration by light scattering, so it measures an optical response and not a type of particle. Commissioning follows: unique IDs, time and interval settings, a first-sample check, and a bench comparison. Placement comes next: the location answers the question, and representative and targeted locations are labelled apart. Then collection: sampled time, received time, local storage and the gateway. Then quality checks: completeness, gaps, duplicates and units. Interpretation follows: measured against calculated, alternative explanations, and the limits of the data. Last come the report and the follow-up: honest wording, a scope that matches what was delivered, and a proportionate next step.</p>
+<p>Failures travel forward. A wrong clock at commissioning damages every chart. A poorly placed sensor answers a different question from the one the client asked. A gap that is hidden in a chart becomes a false statement in the report. For this reason, you check each link before you rely on the next.</p>
+<p>Know where your competence ends. Mould diagnosis, health advice, compliance decisions and insurance outcomes belong to other people. Your job is to provide a record that is checked, labelled and honestly described, and to refer the rest.</p>
+<p>Finally, be clear about what this course gives you. The completion certificate states completion of this CARSI course only. It is not a licence, an accreditation or a certification, and you must not describe it as one. Online learning does not on its own establish competence in the field. Practise on equipment under supervision, and follow the requirements of your own role.</p>
+<p>After this lesson you sit the 24-question final assessment. The pass mark is 20 of 24 (80%). Your practical evidence is assessed separately against the rubric on the evidence sheet.</p>
+
+<h2>See it</h2>
+<figure><img src="/courses/wireless-environmental-monitoring-sensor-to-service/diagrams/gateway.svg" alt="Diagram of loggers sending readings by radio to a gateway, which passes them on to cloud storage, with local storage shown on each logger" loading="lazy" /><figcaption>Loggers, gateway and cloud storage. Samples can be stored locally and arrive later.</figcaption></figure>
+<p>Trace one sample from a logger to the cloud. Note where it is stamped, where it can be held, and where it can be lost. The time it was sampled and the time it arrived are two different facts.</p>
+
+<h2>Do it in metric</h2>
+<p>Illustrative numbers that tie two links together. Equation: NPL, 611.2 Pa, 17.62, 243.12, assumed 101.325 kPa.</p>
+<ol>
+<li>Collection: a logger records every 5 minutes, which is 288 samples a day. 252 valid samples arrived, so completeness = 252 / 288 = 87.5%. The 36 missing samples stay unknown.</li>
+<li>Interpretation: the office at 20 degrees C and 80%RH has e = 0.80 x 2.3326 = 1.866 kPa and w = 11.67 g/kg.</li>
+<li>After heating, 30 degrees C and 40%RH: e = 0.40 x 4.2337 = 1.694 kPa and w = 10.57 g/kg.</li>
+<li>The air holds 1.10 g/kg less water, but the day is 87.5% complete and no material was measured. Write "air moisture was lower at the sampled times" and not "the building has dried".</li>
+</ol>
+
+<h2>Field download</h2>
+<p>Use the practical evidence sheet to check your own work against the six rubric areas before you submit. Treat any blank item as a gap to close, not a box to skip.</p>
+
+<h2>Check yourself</h2>
+<ol>
+<li>The dashboard says the logger is online. Does that confirm the readings are accurate?
+<details><summary>Answer</summary><p>No. It shows connection only. Accuracy depends on commissioning, placement and checks against a reference.</p></details></li>
+<li>Name two ways an early error spreads through later links.
+<details><summary>Answer</summary><p>Examples: a wrong clock misaligns every chart, and a poor location answers the wrong question. Check each link before relying on the next.</p></details></li>
+<li>What does the completion certificate state?
+<details><summary>Answer</summary><p>Only that you completed this CARSI course. It is not a licence, accreditation or certification, and it is not proof of field competence.</p></details></li>
+</ol>
+
+<h2>Takeaway</h2>
+<p>The service is only as reliable as its weakest link, so check each link, label what you do not know, and refer what is outside your competence. Next: the 24-question final assessment, with a pass mark of 20 of 24 (80%).</p>
+
+<h3>Sources for this lesson</h3>
+<ul>
+<li><a href="https://www.epa.vic.gov.au/particle-sensors">EPA Victoria, Particle sensors</a> (accessed 4 December 2026)</li>
+</ul>

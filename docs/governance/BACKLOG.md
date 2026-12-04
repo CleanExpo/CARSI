@@ -1041,3 +1041,9 @@ Owner: MacBook/codex. Phill requested continuing the complete 15-minute talk and
 - Source publication requires fresh repository checks, independent exact-SHA review and release receipt. Production release, human merge, rights and video-board gates remain separate. Overall presentation remains In Progress.
 
 Owner addition09/11/2026: recovered Mini Claude session fca2924c-1382-41ed-83f6-486db999d1cd six-reel video training brief. Reusable generic presentation text and source hashes: [training block](../ai-demonstration/source-of-truth/INSTAGRAM-TRAINING-TEXT-BLOCK.md). This is source recovery, not completed model training; restoration and CCW campaign content remain outside AI in Business. Recheck final commit after this owner-requested addition.
+
+## GP-809 — Wireless Environmental Monitoring: From Sensor to Service (added 2026-12-04)
+
+| #   | Item | Owner | Gate | Status |
+| --- | ---- | ----- | ---- | ------ |
+| 38  | GP-809 / GitHub #1395: draft course `wireless-environmental-monitoring-sensor-to-service` (AUD 55 inc GST, `cecHours: 0`, 8 modules, 23 teaching lessons, 24-question final at 80%, practical task, field tools, diagrams, evidence ledger) in `data/courses/wireless-environmental-monitoring-sensor-to-service/v1-draft/`. Spec and Done contract: `.claude/done/spm/2026-12-04-gp-809-wireless-monitoring/`. | A→F | DECISIONS #59–61 | **local draft (spec rev 3) on branch `phillmcgurk/gp-809-wireless-monitoring`, not pushed.** Before release: images (#61), GAP ledger rows WEM-026..030, SME technical review, independent Codex review, timed learner pilot (≥120 min), desktop and phone browser check, checkout/entitlement/certificate test. |

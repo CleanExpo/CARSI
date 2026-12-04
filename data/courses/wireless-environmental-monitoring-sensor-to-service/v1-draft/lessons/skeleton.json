@@ -1,0 +1,226 @@
+{
+ "slug": "wireless-environmental-monitoring-sensor-to-service",
+ "courseId": "68e9ad35-4062-4fcf-80bb-9a943bb591d9",
+ "quizId": "a4840fc1-1c1b-4310-8560-7d8e329699a0",
+ "finalLessonId": "da953676-1221-48d6-ab4e-cbf2ab943800",
+ "modules": [
+  {
+   "id": "7e29e044-10f6-4a01-ac30-30eed8a1ece5",
+   "title": "Module 1: Start with the question",
+   "lessons": [
+    {
+     "key": "m1l1",
+     "id": "92f94dde-a1ab-48a9-93a6-7d6054bb7bda",
+     "title": "Start with the question, not the device",
+     "diagram": "monitoring-chain",
+     "fieldTool": "monitoring-question-card.md",
+     "fieldToolLabel": "Monitoring question card"
+    },
+    {
+     "key": "m1l2",
+     "id": "1956dc0e-200e-4315-97f7-e833a65fa987",
+     "title": "Measure, record, send, interpret: the four layers",
+     "diagram": "data-path",
+     "fieldTool": "monitoring-question-card.md",
+     "fieldToolLabel": null
+    },
+    {
+     "key": "m1l3",
+     "id": "12cf2aec-616a-48d5-8f0d-e3ce45dab13b",
+     "title": "Writing the monitoring plan: duration, interval and a stop rule",
+     "diagram": "monitoring-chain"
+    }
+   ]
+  },
+  {
+   "id": "037e1d6b-bed1-4355-bb0f-6b918ce61cd2",
+   "title": "Module 2: Inside the instruments",
+   "lessons": [
+    {
+     "key": "m2l1",
+     "id": "1fb62a12-4407-4190-bae4-a4bf0127529d",
+     "title": "Inside the air sensors: temperature and humidity, particles and CO2",
+     "diagram": "optical-particle-sensor",
+     "fieldTool": "instrument-signal-chain-card.md",
+     "fieldToolLabel": "Instrument signal-chain card"
+    },
+    {
+     "key": "m2l2",
+     "id": "33a4d9e1-4125-4bbe-bf3e-6f55a80c4258",
+     "title": "Pressure, material moisture and the gateway",
+     "diagram": "differential-pressure",
+     "fieldTool": "instrument-signal-chain-card.md",
+     "fieldToolLabel": null
+    },
+    {
+     "key": "m2l3",
+     "id": "093d2115-418e-4e57-8297-7060acfbe950",
+     "title": "Choosing the instrument for the question",
+     "diagram": "ndir-co2-sensor"
+    }
+   ]
+  },
+  {
+   "id": "870663de-ed77-456a-9ab3-1449113094d4",
+   "title": "Module 3: Measurement science in metric",
+   "lessons": [
+    {
+     "key": "m3l1",
+     "id": "eed0d381-4d4f-4eb0-9342-b71a55f5e833",
+     "title": "Relative humidity, dew point and grams per kilogram",
+     "diagram": "dew-point-and-gkg",
+     "fieldTool": "psychrometric-worksheet.md",
+     "fieldToolLabel": "Psychrometric worksheet"
+    },
+    {
+     "key": "m3l2",
+     "id": "b13967ff-9c9d-4255-964c-5d4cbff9edf7",
+     "title": "Resolution, accuracy, drift and side-by-side checks",
+     "diagram": "temperature-rh-logger",
+     "fieldTool": "psychrometric-worksheet.md",
+     "fieldToolLabel": null
+    },
+    {
+     "key": "m3l3",
+     "id": "20f7184d-45da-4bc3-be28-9544c807d13d",
+     "title": "Worked practice: dew point and g/kg on real jobs",
+     "diagram": "dew-point-and-gkg"
+    }
+   ]
+  },
+  {
+   "id": "bbd0a5d3-db30-419a-bd68-3adc6aaac0cc",
+   "title": "Module 4: Commissioning a monitoring system",
+   "lessons": [
+    {
+     "key": "m4l1",
+     "id": "cddf92e4-9bd6-4df0-aed0-138dfb37f666",
+     "title": "Bench checks and the installation record",
+     "diagram": "temperature-rh-logger",
+     "fieldTool": "commissioning-record.md",
+     "fieldToolLabel": "Commissioning record"
+    },
+    {
+     "key": "m4l2",
+     "id": "1c2bcdb3-26f1-4f8b-9bf4-9e14b527ceda",
+     "title": "Clocks, gaps, backfill, security and privacy",
+     "diagram": "data-path",
+     "fieldTool": "commissioning-record.md",
+     "fieldToolLabel": null
+    },
+    {
+     "key": "m4l3",
+     "id": "b1c3fba3-e4bc-4b92-94d7-ce69087fe0ba",
+     "title": "Handover: alerts, responsibilities and the first-week check",
+     "diagram": "gateway"
+    }
+   ]
+  },
+  {
+   "id": "b8c60221-9634-4045-89ab-fbe9e9582404",
+   "title": "Module 5: Representative placement",
+   "lessons": [
+    {
+     "key": "m5l1",
+     "id": "9629acc7-fe27-42d1-9a96-f9b919056ea2",
+     "title": "Representative and targeted locations",
+     "diagram": "floor-plan-placement",
+     "fieldTool": "placement-plan-worksheet.md",
+     "fieldToolLabel": "Placement plan worksheet"
+    },
+    {
+     "key": "m5l2",
+     "id": "f38ae6d6-6336-4979-9a9f-ef236a2cc36b",
+     "title": "Mapping a site: the floor-plan exercise",
+     "diagram": "floor-plan-placement",
+     "fieldTool": "placement-plan-worksheet.md",
+     "fieldToolLabel": null
+    },
+    {
+     "key": "m5l3",
+     "id": "6f1d4c95-2e31-459b-a939-f6339e860d70",
+     "title": "Placement mistakes and how to correct them",
+     "diagram": "floor-plan-placement"
+    }
+   ]
+  },
+  {
+   "id": "d56345fa-2850-4635-a8ed-9e4f90a18077",
+   "title": "Module 6: Reading graphs and finding faults",
+   "lessons": [
+    {
+     "key": "m6l1",
+     "id": "c1061106-b5c7-4f9b-8c37-92abb26fc8bc",
+     "title": "Reading a trend honestly: gaps, completeness and units",
+     "diagram": "data-gaps-chart",
+     "fieldTool": "data-completeness-worksheet.md",
+     "fieldToolLabel": "Data completeness worksheet"
+    },
+    {
+     "key": "m6l2",
+     "id": "0ffafbb8-31bf-4215-ae4f-32305debd9d5",
+     "title": "Fault-finding: flat lines, spikes and reversed signs",
+     "diagram": "ndir-co2-sensor",
+     "fieldTool": "data-completeness-worksheet.md",
+     "fieldToolLabel": null
+    },
+    {
+     "key": "m6l3",
+     "id": "88b14d72-eba2-4da9-9a8a-e1567fdc3122",
+     "title": "Writing observations from a dataset",
+     "diagram": "data-gaps-chart"
+    }
+   ]
+  },
+  {
+   "id": "50794aef-18cf-4fee-a3b9-fed467aa3ee9",
+   "title": "Module 7: Selling monitoring ethically",
+   "lessons": [
+    {
+     "key": "m7l1",
+     "id": "4e6c4f9e-498a-48bd-8cd7-ae7e868f4964",
+     "title": "Scoping and pricing a monitoring service",
+     "diagram": "monitoring-chain",
+     "fieldTool": "client-scope-template.md",
+     "fieldToolLabel": "Client scope template"
+    },
+    {
+     "key": "m7l2",
+     "id": "661e8d38-4c1e-4b53-8366-77896f118b04",
+     "title": "Explaining results without overclaiming",
+     "diagram": "data-gaps-chart",
+     "fieldTool": "client-scope-template.md",
+     "fieldToolLabel": null
+    },
+    {
+     "key": "m7l3",
+     "id": "093261d5-f246-4bcb-9fe7-5d578f261780",
+     "title": "Running the service: reviews, renewals and closing a job",
+     "diagram": "monitoring-chain"
+    }
+   ]
+  },
+  {
+   "id": "e518a6e9-d132-4bfa-8be4-27e9026f2de4",
+   "title": "Module 8: Practical task and final assessment",
+   "lessons": [
+    {
+     "key": "m8l1",
+     "id": "91551e70-e007-476b-a625-36e45b2a83a1",
+     "title": "The practical task: commission, map and explain",
+     "diagram": "material-moisture-logger",
+     "fieldTool": "practical-evidence-sheet.md",
+     "fieldToolLabel": "Practical evidence sheet"
+    },
+    {
+     "key": "m8l2",
+     "id": "554d90c2-1d15-456c-82cb-4d74e6ba2a8c",
+     "title": "Capstone review: from sensor to service",
+     "diagram": "gateway",
+     "fieldTool": "practical-evidence-sheet.md",
+     "fieldToolLabel": null
+    }
+   ]
+  }
+ ]
+}

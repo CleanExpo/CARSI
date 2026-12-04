@@ -1,0 +1,44 @@
+<h2>On the job</h2>
+<p>Scenario (invented): a family in a Hobart rental asks why the bedroom window runs wet overnight. Your logger shows the room at 24 °C and 65 %RH, and a colleague says that is "only 65, so it is fine". At 6 am the glass is dripping. The reading was real; the reading was not read against the window. Nobody had worked out the dew point or checked how cold the glass was.</p>
+<h2>The idea</h2>
+<p>Relative humidity (RH) is a ratio. It compares the water vapour actually in the air with the amount that would be there if the air were saturated at the same temperature and pressure. Because the denominator changes with temperature, RH alone cannot tell you how much water is in the air. Warm the same air and RH falls. Cool it and RH rises, even though no water has been added or removed.</p>
+<p>Two other quantities fix this. Dew point is the temperature at which condensation forms as you cool the air. It tells you how cold a surface must be before it gets wet. Humidity ratio, in grams of water vapour per kilogram of dry air (g/kg), counts the water itself. It does not change when you only heat or cool the air, so it is the number to compare when you ask whether a room has been dried.</p>
+<p>All three come from one value, the vapour pressure e. This course uses the equation published by the National Physical Laboratory (NPL) for saturation vapour pressure over water, with constants 611.2 Pa, 17.62 and 243.12. NPL states an uncertainty under 0.6 % of value from -45 to +60 °C. The steps are:</p>
+<ol>
+<li>Saturation pressure: es = 611.2 × exp(17.62 × T / (243.12 + T)) Pa, with T in °C.</li>
+<li>Vapour pressure: e = RH / 100 × es.</li>
+<li>g = ln(e / 611.2), then dew point Td = 243.12 × g / (17.62 - g) °C.</li>
+<li>Humidity ratio: w = 621.98 × e / (P - e) g/kg dry air, with P in Pa.</li>
+</ol>
+<p>Pressure P changes the humidity ratio, so write down the value you assumed. This course uses 101.325 kPa (101 325 Pa) unless stated. Your site is rarely exactly at that pressure. At 0 %RH there is no finite dew point, and at 100 %RH the dew point equals the air temperature. Flag a reading outside 0 to 100 %RH as invalid; do not clamp it.</p>
+<p>These values are calculated from a reading, not measured. A sensor result supports an investigation; it does not prove why a surface is wet.</p>
+<h2>See it</h2>
+<figure><img src="/courses/wireless-environmental-monitoring-sensor-to-service/diagrams/dew-point-and-gkg.svg" alt="Chart linking air temperature and relative humidity to vapour pressure, dew point and grams of water per kilogram of dry air" loading="lazy" /><figcaption>One air state, three ways to describe it: RH, dew point and g/kg.</figcaption></figure>
+<p>Find the air temperature and RH point first. Follow it across to the dew point, then compare that temperature with your surface reading. Notice that g/kg stays the same when you slide along a line of constant vapour pressure.</p>
+<h2>Do it in metric</h2>
+<p>All numbers are illustrative; pressure assumed 101.325 kPa. Room air at 24 °C and 65 %RH:</p>
+<ol>
+<li>es = 611.2 × exp(17.62 × 24 / 267.12) = 2 976.59 Pa.</li>
+<li>e = 0.65 × 2 976.59 = 1 934.78 Pa.</li>
+<li>g = ln(1 934.78 / 611.2) = 1.1523; Td = 243.12 × 1.1523 / (17.62 - 1.1523) = 17.01 °C.</li>
+<li>w = 621.98 × 1 934.78 / (101 325 - 1 934.78) = 12.11 g/kg.</li>
+</ol>
+<p>A window surface at 15 °C is 2.01 °C below the 17.01 °C dew point, so condensation is possible there. A surface at 18 °C is about 1 °C above it, which is close enough that sensor error matters.</p>
+<p>Now heating without drying. Air at 20 °C and 80 %RH has e = 1 866.08 Pa, Td = 16.44 °C and w = 11.67 g/kg. Heat it to 28 °C and it reads 50 %RH: e = 1 885.57 Pa, Td = 16.61 °C and w = 11.79 g/kg. RH fell by 30 points while g/kg moved by 0.12, which is inside normal field uncertainty. The heater changed RH. It did not remove water.</p>
+<h2>Field download</h2>
+<p>The psychrometric worksheet walks you through the four steps with two worked rows and blank rows. Print it for any job where you need a dew point or a g/kg comparison, and write the assumed pressure on every sheet.</p>
+<h2>Check yourself</h2>
+<ol>
+<li>A room is heated from 20 to 28 °C and RH drops from 80 to 50 %RH. Has the air been dried?
+<details><summary>Answer</summary><p>No. The humidity ratio is about 11.7 and 11.8 g/kg, so the water content is unchanged. RH fell because warmer air can hold more vapour. Check g/kg before reporting a drying result.</p></details></li>
+<li>Air is 24 °C and 65 %RH. A wall surface reads 15 °C. What does the dew point say?
+<details><summary>Answer</summary><p>The dew point is 17.01 °C, so the surface is below it and condensation is possible at that spot. Record the surface reading method and treat it as supporting an inspection, not proving a cause.</p></details></li>
+<li>Why must you state the pressure you assumed?
+<details><summary>Answer</summary><p>Humidity ratio depends on P. The same vapour pressure gives a different g/kg at a different site pressure. Writing the assumption lets the next reader reproduce or correct your figure.</p></details></li>
+</ol>
+<h2>Takeaway</h2>
+<p>RH depends on temperature; dew point and g/kg describe the water itself. Compare surface temperature with dew point, and compare g/kg to judge drying. Next: Resolution, accuracy, drift and side-by-side checks.</p>
+<h3>Sources for this lesson</h3>
+<ul>
+<li><a href="https://www.npl.co.uk/resources/q-a/dew-point-and-relative-humidity">National Physical Laboratory (UK), How do I convert between dew point and relative humidity?</a> (accessed 4 December 2026)</li>
+</ul>

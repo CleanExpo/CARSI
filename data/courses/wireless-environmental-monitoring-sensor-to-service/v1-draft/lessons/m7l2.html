@@ -1,0 +1,47 @@
+<h2>On the job</h2>
+<p>Scenario (invented): Tama installed loggers in a rental house in Hamilton, NZ, for a landlord who wants to know whether the bedroom "is damp". The week's chart shows relative humidity falling from 80% to 50% on Thursday, and the landlord reads it as "fixed". Tama knows the room was also heated that day, and the gateway lost power for six hours overnight. The landlord wants one sentence for the tenant.</p>
+
+<h2>The idea</h2>
+<p>The report is the product. A client cannot read a logger file, so they rely on your words, and the most common failure is saying more than the data supports. This lesson gives you a structure that keeps the claim inside the evidence.</p>
+<p>Separate four things in every report. First, what was measured: the readings, with units, times and locations. Second, what was calculated: dew point or g/kg, with the pressure you assumed. Third, what the data cannot show: the gaps, the locations you did not measure, and the limits of the instrument. Fourth, what you suggest next. Keep these in separate paragraphs so the client can see where evidence ends and judgement begins.</p>
+<p>Name the limits of the instrument. For example, readings from low-cost particle sensors are a guide only, and the same plain wording suits any logger: the record supports a conclusion about the sampled point at the sampled times, not about the whole building at all times.</p>
+<p>Mark gaps as gaps. A missing sample is unknown, never zero and never "normal". If an outage covered the night, say that the night is not covered, and do not draw a line across it. An alert that stayed silent during an outage tells the client nothing about conditions.</p>
+<p>Relative humidity changes with temperature even when the amount of water in the air has not. A fall in relative humidity on a heated day is not proof that moisture has gone. Compare g/kg of dry air, which tracks the water in the air, before you describe drying. Even then, air readings do not tell you the condition of materials. Use a material check for that, and remember that a reading from a wood-equivalent scale on another material is not a moisture percentage.</p>
+<p>Do not state or imply a diagnosis. Say what the record shows and recommend a proportionate next step, such as an inspection of the suspected source. In New Zealand, the healthy homes standards set minimums for heating, insulation, ventilation, moisture ingress and drainage. A logger record can inform a conversation, but you do not decide whether a property meets them. Never say a monitoring record guarantees an insurance outcome, and never say it proves the home is safe or unsafe.</p>
+<p>When the client wants a verdict you cannot give, say what you can say. Offer to repeat a measurement, extend the recording, or refer them to a suitably qualified person.</p>
+
+<h2>See it</h2>
+<figure><img src="/courses/wireless-environmental-monitoring-sensor-to-service/diagrams/data-gaps-chart.svg" alt="Line chart of relative humidity over several days with a visible break in the line where the logger recorded no data" loading="lazy" /><figcaption>A humidity trace with a gap. The break is drawn as a break, not as a flat line or a zero.</figcaption></figure>
+<p>Look at the break in the line and at what happens either side of it. Ask what you can claim about the hours inside the gap (nothing) and whether the change after it is real or caused by a change in the room.</p>
+
+<h2>Do it in metric</h2>
+<p>Illustrative figures, calculated with the NPL equation (611.2 Pa, 17.62, 243.12) at an assumed 101.325 kPa.</p>
+<ol>
+<li>Wednesday: 20 degrees C and 80%RH. Vapour pressure e = 0.80 x 2.3326 kPa = 1.866 kPa.</li>
+<li>Humidity ratio w = 621.98 x 1.866 / (101.325 - 1.866) = 11.67 g/kg dry air.</li>
+<li>Thursday: 28 degrees C and 50%RH. Saturation pressure 3.771 kPa, so e = 1.886 kPa and w = 11.79 g/kg.</li>
+<li>Relative humidity fell by 30 points. The water in the air changed by 0.12 g/kg, a difference too small to rely on without knowing your sensor uncertainty.</li>
+</ol>
+<p>Client sentence: "Relative humidity fell because the room was warmer. The amount of water in the air was about the same, so this record does not show drying. We have no data for the six hours the gateway was off."</p>
+
+<h2>Field download</h2>
+<p>The client scope template carries the sections that keep your explanation honest: the stated exclusions, the outage procedure, and the agreed alert settings. Use it at handover to point the client back to what was agreed.</p>
+
+<h2>Check yourself</h2>
+<ol>
+<li>Relative humidity fell from 80% to 50% as the room warmed. Can you say the room dried?
+<details><summary>Answer</summary><p>No. Compare g/kg: if the water in the air is unchanged, only the temperature changed. Even a real fall in air moisture does not describe the materials.</p></details></li>
+<li>The gateway was off for six hours. What do you write for that period?
+<details><summary>Answer</summary><p>State that no data was recorded or received, and mark the gap. Do not infer conditions, and do not treat the lack of an alert as a clear result.</p></details></li>
+<li>The client asks whether the home complies with the healthy homes standards. What do you say?
+<details><summary>Answer</summary><p>Say you cannot determine compliance from a logger record. Explain what the record shows and refer them to the right assessor or the official tenancy guidance.</p></details></li>
+</ol>
+
+<h2>Takeaway</h2>
+<p>Keep measured, calculated, unknown and suggested in separate paragraphs, and never say more than the record supports. Next: Running the service: reviews, renewals and closing a job.</p>
+
+<h3>Sources for this lesson</h3>
+<ul>
+<li><a href="https://www.epa.vic.gov.au/particle-sensors">EPA Victoria, Particle sensors</a> (accessed 4 December 2026)</li>
+<li><a href="https://www.tenancy.govt.nz/healthy-homes/">Tenancy Services (NZ), Healthy homes</a> (accessed 4 December 2026)</li>
+</ul>

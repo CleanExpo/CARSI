@@ -1,0 +1,38 @@
+<h2>On the job</h2>
+<p>Scenario (invented): a Brisbane client's dashboard shows no data for most of a Sunday. The router had been switched off at the wall. Two loggers kept sampling, but one had no memory for offline readings, so its values for those hours are missing. The weekly report averaged the remaining samples and presented the result as the whole weekend.</p>
+<h2>The idea</h2>
+<p>Data is only as useful as its timestamps, its gaps and its access control. This lesson covers four habits.</p>
+<p>First, clocks. Record the time zone and the UTC offset for each device, and where possible store timestamps in UTC and show the local offset on reports. The Northern Territory, Queensland and Western Australia do not observe daylight saving, so a logger in one of those states keeps the same offset all year. Other states and territories may change their offset, so check the current dates for the site. New Zealand has its own offset. Check the current rules for the site before you set the clock, and check the first sample against a trusted clock. Do not rewrite stored times without recording why.</p>
+<p>Second, sampling and upload are different. A device may sample every five minutes and upload every thirty. Sensors may send data to a cloud interface by several technologies, such as cellular, Wi-Fi or LoRa. If the link drops, the device may hold samples and send them later (backfill), or it may lose them. Test which one you have before you rely on it. Mark any sample that never arrived as missing, not as zero. A missing value is unknown.</p>
+<p>Third, alerts. A stale-data alert fires when no new sample has arrived for a set time. It tells you the data path is broken, not that conditions are fine. Choose a time that suits the interval, send a test alert and confirm who receives it.</p>
+<p>Fourth, access and privacy. Give each device and account its own credentials, never a shared or default one, and keep supported firmware on the device. Never write a password on the record. Sensor data can show when people are home, so share it only with the people the client has agreed. In New Zealand, privacy principles govern how organisations collect, store, use and share personal information. For Australia, check the Office of the Australian Information Commissioner (OAIC) site for the current rules. For any smart-device security requirements, check the Department of Home Affairs site for what applies to your products.</p>
+<h2>See it</h2>
+<figure><img src="/courses/wireless-environmental-monitoring-sensor-to-service/diagrams/data-path.svg" alt="Data path from logger memory through gateway and network to cloud storage and report, with an offline gap and backfill route" loading="lazy" /><figcaption>Sample, store, send, receive, report; a break at any link can leave a gap.</figcaption></figure>
+<p>Follow one sample from the logger to the report. Mark the links where data waits (device memory, gateway) and the link where it can be lost. A stale-data alert watches the last link, so it is the first place to look.</p>
+<h2>Do it in metric</h2>
+<p>Numbers are illustrative. Two loggers sample every 5 minutes over four slots, and the router is off during slots 2 and 3.</p>
+<ol>
+<li>Logger A stores samples offline and sends all four when the router returns: 4 of 4 samples, 100%, delivered late.</li>
+<li>Logger B has no offline memory. Received: slots 1 and 4. 2 of 4 = 50%.</li>
+<li>Over 12 expected slots with 2 missing: 10 / 12 = 83.3% completeness. The 2 missing values stay blank.</li>
+</ol>
+<p>Time offset: a sample of 21.4 °C and 58 %RH stamped 14:00 UTC, shown with a +10:00 offset, reads 00:00 the next day. Local time = UTC + offset. Use the real offset for the site, and write it on the record.</p>
+<h2>Field download</h2>
+<p>Use the same commissioning record. Its time zone, offline test, alert test and access sections are the ones to complete for this lesson. Run the offline test only on a training or approved network, never on a client's operating or safety-related system.</p>
+<h2>Check yourself</h2>
+<ol>
+<li>Logger B was offline for two of four slots and kept nothing. How do you record those values?
+<details><summary>Answer</summary><p>As missing, not zero. Report 2 of 4 received (50%) and say conditions during the gap are unknown.</p></details></li>
+<li>A site in Queensland sets its logger clock once in winter. Will the offset change in summer?
+<details><summary>Answer</summary><p>No, because Queensland does not observe daylight saving. Still record the offset, because a dashboard or reports in another state may use a different one.</p></details></li>
+<li>Why is a shared default password a problem on a logger?
+<details><summary>Answer</summary><p>Anyone who knows it can change settings or read data. Give each device and account its own credentials, keep them in an approved store, and keep firmware supported.</p></details></li>
+</ol>
+<h2>Takeaway</h2>
+<p>Record the time zone and offset, test what happens offline, mark missing data as missing, and give every device its own credentials. Next: Handover: alerts, responsibilities and the first-week check.</p>
+<h3>Sources for this lesson</h3>
+<ul>
+<li><a href="https://www.epa.gov/air-sensor-toolbox/guide-siting-and-installing-air-sensors">US EPA, A Guide to Siting and Installing Air Sensors</a> (accessed 4 December 2026)</li>
+<li><a href="https://www.rba.gov.au/schedules-events/daylight-saving.html">Reserve Bank of Australia, Daylight Saving</a> (accessed 4 December 2026)</li>
+<li><a href="https://www.privacy.org.nz/privacy-act-2020/privacy-principles/">Office of the Privacy Commissioner (NZ), Privacy principles</a> (accessed 4 December 2026)</li>
+</ul>

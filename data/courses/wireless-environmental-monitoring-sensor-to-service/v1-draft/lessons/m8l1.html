@@ -1,0 +1,47 @@
+<h2>On the job</h2>
+<p>Scenario (invented): Priya is a supervisor at a Perth restoration company. She asks a new technician to show her a finished practical before the technician is sent to a client site. The technician hands over a graph and a number from a moisture meter and says "it reads 18, so the wall is wet". There is no placement plan, no record of the gap on Tuesday night, and no way to tell which meter scale was used.</p>
+
+<h2>The idea</h2>
+<p>Module 8 asks you to show the whole chain once, on equipment, with evidence. The practical task is the same work you would do for a client, done on a bench or an approved training setup, and recorded so that an assessor can check each step.</p>
+<p>The task has five parts. First, commission two loggers and a gateway: label them, set the time and recording interval, confirm the first sample against a reliable clock, and record the settings. Second, map a placement plan for a floor plan you are given, with the reason for each location, and label each location as representative or targeted. Third, complete the data exercise: calculate completeness from the data you are given, mark the gaps as gaps, and calculate the dew point and g/kg for a paired reading. Fourth, write a short explanation of the difference between a wood-equivalent reading and a material moisture result, and give two alternative hypotheses for one pattern in the data. Fifth, record a two-minute client explanation of relative humidity against g/kg, and of one data gap.</p>
+<p>Work only on a bench or an approved training setup. Never disconnect a client's system to test an outage. Use leads that are in test-and-tag date on a 230 V, 50 Hz, 10 A GPO protected by an RCD, and follow your supervisor's rules on batteries and tools.</p>
+<p>A wood-equivalent reading is a number on a scale calibrated for timber. On another material, it is not a moisture percentage of that material. Record the scale, the material, the position and the method, and never compare it with g/kg as if they were the same quantity. They are different things measured in different places.</p>
+<p>The assessor scores the evidence against a rubric with six areas: objective and permissions 10, safe siting 20, measurement, units and comparison 20, time, data flow and missing-record checks 20, interpretation and limitations 20, and client handover 10. The pass mark is 80 out of 100. The score is not enough on its own. Three criteria must each be fully met: safety, data integrity (original timestamps kept, gaps marked, nothing rewritten) and honest communication (no diagnosis, no compliance claim, no promise about insurance or health). A high total with one of these missed is not a pass.</p>
+<p>The 24-question final assessment follows this module. Its pass mark is 20 of 24 (80%).</p>
+
+<h2>See it</h2>
+<figure><img src="/courses/wireless-environmental-monitoring-sensor-to-service/diagrams/material-moisture-logger.svg" alt="Diagram of a material moisture logger with a probe in a wall, labelled to show that the reading is on a wood-equivalent scale" loading="lazy" /><figcaption>A material moisture logger and its probe. The reading belongs to the scale and the position, not to the whole wall.</figcaption></figure>
+<p>Find the scale label and the probe position. Your evidence sheet must record both, because a reading without them cannot be compared with another day or another wall.</p>
+
+<h2>Do it in metric</h2>
+<p>Illustrative numbers for the dew point step of the data exercise, using the NPL equation at an assumed 101.325 kPa.</p>
+<ol>
+<li>Paired reading: 24 degrees C and 65%RH.</li>
+<li>Saturation pressure at 24 degrees C = 611.2 x exp(17.62 x 24 / (243.12 + 24)) = 2.976 kPa.</li>
+<li>Vapour pressure e = 0.65 x 2.976 = 1.935 kPa.</li>
+<li>Humidity ratio w = 621.98 x 1.935 / (101.325 - 1.935) = 12.1 g/kg dry air.</li>
+<li>Dew point = 17.0 degrees C, found by inverting the same equation.</li>
+<li>Completeness: 10 valid samples out of 12 expected = 83.3%. The two missing samples stay missing.</li>
+</ol>
+<p>A surface measured at 15 degrees C is below 17.0 degrees C, so condensation is possible at that spot. A surface at 18 degrees C is only 1 degree above it, so do not overstate certainty.</p>
+
+<h2>Field download</h2>
+<p>The practical evidence sheet is your checklist for the task and the assessor's rubric on one page. Tick each item as you collect the evidence, and attach the file or note that proves it.</p>
+
+<h2>Check yourself</h2>
+<ol>
+<li>You score 90 out of 100, but your report says the wall "has mould". What is the result?
+<details><summary>Answer</summary><p>Not a pass. Honest communication is a required criterion, and a sensor reading cannot diagnose mould.</p></details></li>
+<li>Why must the evidence sheet record the meter scale?
+<details><summary>Answer</summary><p>A wood-equivalent number is not a moisture percentage of another material. Without the scale, the reading cannot be repeated or compared.</p></details></li>
+<li>What do you do with two samples that never arrived?
+<details><summary>Answer</summary><p>Mark them as missing, count them in the completeness figure, and never fill them with zeros or estimates presented as readings.</p></details></li>
+</ol>
+
+<h2>Takeaway</h2>
+<p>Do the practical on approved equipment, record every step, and meet the safety, data-integrity and honest-communication criteria as well as the 80 out of 100 mark. Next: Capstone review: from sensor to service.</p>
+
+<h3>Sources for this lesson</h3>
+<ul>
+<li><a href="https://www.npl.co.uk/resources/q-a/dew-point-and-relative-humidity">National Physical Laboratory (UK), How do I convert between dew point and relative humidity?</a> (accessed 4 December 2026)</li>
+</ul>
