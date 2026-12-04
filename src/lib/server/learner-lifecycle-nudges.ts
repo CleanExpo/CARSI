@@ -3,7 +3,10 @@
  * In-app always (idempotent dedupe); branded email when CARSI_LEARNER_LIFECYCLE_EMAILS_ENABLED=true.
  */
 
-import { isEnrollmentCompleted } from '@/lib/lms/enrollment-completion';
+import {
+  COMPLETED_ENROLLMENT_STATUS_LIST,
+  isEnrollmentCompleted,
+} from '@/lib/lms/enrollment-completion';
 import {
   COMPLETE_LOOKBACK_DAYS,
   MS_PER_DAY,
@@ -154,11 +157,11 @@ export async function notifyEnrollmentCourseComplete(enrollmentId: string): Prom
           isActive: true,
         },
       },
-      course: { select: { title: true, isPublished: true } },
+      course: { select: { title: true, status: true } },
     },
   });
   if (!enr || !enr.student.isActive || !enr.student.isVerified) return false;
-  if (!courseIsPublishedForNudge(enr.course.isPublished)) return false;
+  if (!courseIsPublishedForNudge(enr.course.status)) return false;
   if (!isEnrollmentCompleted(enr.status)) return false;
 
   const name = enr.student.fullName?.trim() || enr.student.email?.split('@')[0] || 'Learner';
@@ -217,7 +220,7 @@ export async function runLearnerLifecycleNudges(
       student: {
         select: { email: true, fullName: true, resumeReminderOptIn: true, isVerified: true },
       },
-      course: { select: { slug: true, title: true, isPublished: true } },
+      course: { select: { slug: true, title: true, status: true } },
     },
   });
 
@@ -225,7 +228,7 @@ export async function runLearnerLifecycleNudges(
   let stalledCandidates = 0;
 
   for (const enr of activeEnrollments) {
-    if (!courseIsPublishedForNudge(enr.course.isPublished)) continue;
+    if (!courseIsPublishedForNudge(enr.course.status)) continue;
     if (!enr.student.isVerified) continue;
 
     try {
@@ -299,7 +302,7 @@ export async function runLearnerLifecycleNudges(
 
   const completions = await prisma.lmsEnrollment.findMany({
     where: {
-      status: { in: ['completed', 'complete'] },
+      status: { in: [...COMPLETED_ENROLLMENT_STATUS_LIST] },
       OR: [
         { firstCompletedAt: { gte: lookback } },
         { firstCompletedAt: null, completedAt: { gte: lookback } },
@@ -312,12 +315,12 @@ export async function runLearnerLifecycleNudges(
       student: {
         select: { email: true, fullName: true, resumeReminderOptIn: true, isVerified: true },
       },
-      course: { select: { title: true, slug: true, isPublished: true } },
+      course: { select: { title: true, slug: true, status: true } },
     },
   });
 
   for (const enr of completions) {
-    if (!courseIsPublishedForNudge(enr.course.isPublished)) continue;
+    if (!courseIsPublishedForNudge(enr.course.status)) continue;
     if (!enr.student.isVerified) continue;
     try {
       const name = enr.student.fullName?.trim() || enr.student.email?.split('@')[0] || 'Learner';

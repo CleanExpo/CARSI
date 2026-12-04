@@ -1,5 +1,6 @@
 import type { LearnerPathwayStep } from '@/types/learner-learning-journey';
 
+import { isPublishedCourseStatus } from '@/lib/courses/course-status';
 import { prisma } from '@/lib/prisma';
 
 export async function resolveDbPathwayNext(args: {
@@ -17,7 +18,7 @@ export async function resolveDbPathwayNext(args: {
       courses: {
         orderBy: { orderIndex: 'asc' },
         select: {
-          course: { select: { slug: true, title: true, isPublished: true, status: true } },
+          course: { select: { slug: true, title: true, status: true } },
         },
       },
     },
@@ -47,7 +48,8 @@ export async function resolveDbPathwayNext(args: {
 
   for (const link of best.pathway.courses) {
     const course = link.course;
-    const published = course.isPublished || course.status === 'published';
+    // #137: `status` is canonical; the legacy `isPublished` column is not consulted.
+    const published = isPublishedCourseStatus(course.status);
     if (!published) continue;
     if (args.enrolledSlugs.has(course.slug) || args.completedSlugs.has(course.slug)) continue;
     return {
