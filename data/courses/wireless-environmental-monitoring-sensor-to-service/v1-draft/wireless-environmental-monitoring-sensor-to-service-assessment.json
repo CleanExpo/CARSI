@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "courseSlug": "wireless-environmental-monitoring-sensor-to-service",
+  "status": "draft",
+  "note": "DRAFT v1 practical task for the Wireless Environmental Monitoring course. Instructor-graded against the rubric. Original CARSI task for Australian and New Zealand conditions. SME review and sign-off required before it is published. Criteria marked MUST PASS (safety, data integrity, honest communication) must each be met in full regardless of total score.",
+  "assessment": {
+    "id": "ad914854-a708-4f12-90f3-9c91fb6b63e1",
+    "title": "Wireless Environmental Monitoring — Practical task: commission, map and explain",
+    "passThreshold": 80,
+    "isPublished": false,
+    "instructions": "## Practical task\n\nCommission a small wireless monitoring set-up, plan its placement and explain the results to a client. Work on a bench or an approved training set-up with two loggers and a gateway. **Never use a live client system and never disrupt containment, drying equipment or an occupied space.** If you cannot get loggers, ask your supervisor for an approved training set-up.\n\n**Supplied case (invented, for training only):** a single-storey brick house in Toowoomba, Queensland, with a kitchen, living room, three bedrooms, one bathroom and a laundry. The owner reports a damp smell in the main bedroom after rain and asks whether the house has a moisture problem. You are scoped to measure air temperature and humidity in the house and outdoors for two weeks. New Zealand learners may move the case to a Dunedin rental and apply the New Zealand positions taught in the course.\n\nSubmit one PDF, or a set of documents and photos, containing:\n\n1. **Objective and permissions.** The written monitoring question, the decision it supports, who owns that decision, what permission you hold and what the client agreed about the data collected, who sees it and how long you keep it.\n2. **Placement plan.** A marked-up floor plan for the supplied house showing each logger, the gateway and an outdoor reference. Label each location representative or targeted, give the height in metres, and say why each spot is clear of doors, windows and duct outlets or why you accept the compromise.\n3. **Commissioning and data exercise.** Commission the two loggers and gateway on the bench. Record the time zone and daylight-saving setting, the check against a second reading, and the measured time and arrival time of a fresh reading on the dashboard. Then complete the supplied data exercise: mark every gap as missing (never zero), calculate completeness for each hour, and note any reading you would not trust.\n4. **Calculations.** Calculate dew point and grams per kilogram for 25 degrees C and 60 %RH using the method taught, showing each step, and state whether a 15 degrees C surface is above or below the dew point.\n5. **Explanation.** In 150 to 250 words, explain the difference between a wood-equivalent meter reading and a moisture percentage of a material, give two alternative hypotheses for one pattern in the supplied data with the evidence that would separate them, and say what the data in this case can and cannot show.\n6. **Client handover.** Record a two-minute spoken explanation for the owner, in plain English, covering what was measured, relative humidity against g/kg, one data gap, what it cannot show and the next step.\n\nUse Australian English and metric units throughout. Do not promise health outcomes, compliance, insurance cover or payment. For any law or rate (privacy, consumer law, GST), say which official site you would check rather than quoting from memory.",
+    "criteria": [
+      {
+        "label": "Objective and permissions",
+        "description": "Monitoring question, decision, owner and permissions written down; data collection, sharing and retention agreed with the client; no live client system used.",
+        "maxPoints": 10
+      },
+      {
+        "label": "Safe siting (must pass)",
+        "description": "Every location labelled representative or targeted, with height in metres and distance from doors, windows and duct outlets; outdoor reference included; no disruption of containment or occupied space. MUST PASS: safety.",
+        "maxPoints": 20,
+        "critical": true
+      },
+      {
+        "label": "Measurement, units and comparison",
+        "description": "Units correct throughout; dew point about 16.7 degrees C and grams per kilogram shown with working; 15 degrees C surface correctly judged below dew point; side-by-side check described as a comparison, not a calibration.",
+        "maxPoints": 20
+      },
+      {
+        "label": "Time, data flow and missing-record checks (must pass)",
+        "description": "Time zone and daylight-saving setting recorded; end-to-end check from logger to dashboard; gaps marked missing and never zero; completeness calculated correctly (for example 10 of 12 is 83.3%). MUST PASS: data integrity.",
+        "maxPoints": 20,
+        "critical": true
+      },
+      {
+        "label": "Interpretation and limitations (must pass)",
+        "description": "Wood-equivalent reading explained correctly; high humidity or a particle spike treated as a lead, not proof of cause; limits of the data stated. MUST PASS: honest communication.",
+        "maxPoints": 20,
+        "critical": true
+      },
+      {
+        "label": "Client handover",
+        "description": "Two-minute explanation in plain English covering what was measured, what it suggests, what it cannot show and the next step; no health, compliance, insurance or payment promises.",
+        "maxPoints": 10
+      }
+    ]
+  }
+}

@@ -1,0 +1,305 @@
+{
+  "version": 1,
+  "courseSlug": "wireless-environmental-monitoring-sensor-to-service",
+  "status": "draft",
+  "note": "DRAFT final assessment of 24 questions, three per module. Original CARSI questions written for Australian and New Zealand conditions. SME review and sign-off required before seeding.",
+  "quizzes": [
+    {
+      "quizId": "a4840fc1-1c1b-4310-8560-7d8e329699a0",
+      "lessonTitle": "Final assessment",
+      "title": "Wireless Environmental Monitoring — Final assessment",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "A client says: put loggers in and tell me if there is a problem. What do you do first?",
+          "options": [
+            "Buy the cheapest loggers first",
+            "Place one logger per room",
+            "Write the question and owner",
+            "Pick a cloud platform first"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "Choose instruments only after the monitoring question, the decision it supports and who owns that decision are written down. Without them no placement or logger choice can be judged right or wrong."
+        },
+        {
+          "questionText": "The logger display shows readings but the cloud dashboard stays blank. Which path do you check first?",
+          "options": [
+            "The sending path",
+            "The sensing element",
+            "The stored samples",
+            "The reading's meaning"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "A reading on the display shows the sensor is measuring, but it does not prove samples are being stored. A blank dashboard points first to the sending path, such as the cellular, Wi-Fi or LoRa link, the gateway or the cloud upload. Check that path first, then confirm the logger is storing samples."
+        },
+        {
+          "questionText": "The dashboard is live with a strong signal. What does that tell you about accuracy?",
+          "options": [
+            "The readings are accurate",
+            "The sensor was calibrated",
+            "The placement is representative",
+            "Nothing about reading accuracy"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "A connection shows that data is being delivered, not that it is right. Accuracy and placement need their own checks, such as a side-by-side comparison and a written location record."
+        },
+        {
+          "questionText": "How should you describe a low-cost particle sensor reading to a client?",
+          "options": [
+            "An exact value",
+            "A guide only",
+            "A lab result",
+            "A health verdict"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "These sensors estimate particle concentration from scattered light, and readings should be taken as a guide. A peer-reviewed test found most low-cost monitors under-reported reference values by up to 50%."
+        },
+        {
+          "questionText": "A moisture meter in wood-equivalent mode reads 18 on plasterboard. How do you report it?",
+          "options": [
+            "The wall holds 18% moisture",
+            "A reading, not moisture content",
+            "The wall is 18% saturated",
+            "Eighteen percent of wall mass"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "On a non-timber material a wood-equivalent reading is a relative number, not a moisture percentage of that material. Report the scale, the material and the position."
+        },
+        {
+          "questionText": "Two runs in the same room, with nothing else changed, read -5 Pa and then +5 Pa. What explains it?",
+          "options": [
+            "The room changed pressure twice",
+            "The logger clock was wrong",
+            "The humidity overwhelmed the sensor",
+            "Swapped ports reverse the sign"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "A differential pressure reading depends on which port is high and which is low. Swapping the ports reverses the sign, so write the ports, reference points and sign down at installation."
+        },
+        {
+          "questionText": "At approximately constant air pressure, air is heated with no moisture added or removed. Which value changes?",
+          "options": [
+            "Relative humidity falls",
+            "Dew point decreases",
+            "Dew point increases",
+            "Moisture content rises"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "Relative humidity compares the water in the air with what the air could hold at that temperature, so it falls as air warms. Dew point and grams per kilogram stay the same because no water was added or removed and air pressure is approximately constant."
+        },
+        {
+          "questionText": "Air is 25 °C and 60 %RH (illustrative) and a wall surface reads 15 °C. What is the situation?",
+          "options": [
+            "Surface is above dew point",
+            "Surface equals the dew point",
+            "Surface is below dew point",
+            "Dew point cannot be calculated"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "The dew point of 25 °C and 60 %RH is about 16.7 °C using the NPL equation at 101.325 kPa. A 15 °C surface is below it, so condensation can form on that surface."
+        },
+        {
+          "questionText": "Two loggers side by side agree within 0.3 °C (illustrative). What does that show?",
+          "options": [
+            "Both are traceably accurate",
+            "Neither sensor will drift",
+            "The placement is representative",
+            "They give comparable readings"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "Placing a sensor beside a reference or a second logger shows whether the readings are comparable. It is a check on agreement, not a calibration, and it says nothing about drift or location."
+        },
+        {
+          "questionText": "A Brisbane logger keeps the same UTC offset all year. Why?",
+          "options": [
+            "Humidity shifts every logger clock",
+            "Queensland skips daylight saving time",
+            "Gateways always add an hour",
+            "Cloud servers reverse time zones"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Queensland, the Northern Territory and Western Australia do not observe daylight saving, so a logger there keeps one offset all year. Record the time zone and daylight-saving setting for every logger."
+        },
+        {
+          "questionText": "A client gives you their Wi-Fi password to commission a logger. What do you do afterwards?",
+          "options": [
+            "Remove it from your notes",
+            "Email it to the office",
+            "Write it on the logger",
+            "Share it with the team"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "Use the credential only for commissioning and record that access was granted, not the password itself. The network belongs to the client, and a stored password is a security exposure."
+        },
+        {
+          "questionText": "Loggers will record in an occupied New Zealand home. What happens before installation?",
+          "options": [
+            "Install first and explain later",
+            "Keep the purpose from occupants",
+            "Agree collection, use and sharing",
+            "Skip consent for temperature data"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "New Zealand privacy principles govern how organisations collect, store, use and share personal information. Agree what is collected and who sees it, and check the OAIC site for the Australian rule."
+        },
+        {
+          "questionText": "Which position best represents average air in a living room?",
+          "options": [
+            "Mid-room, 1.2 m high",
+            "Beside the supply vent",
+            "Behind the front door",
+            "On a window sill"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "Place indoor sensors near breathing-zone height, about 0.9 to 1.8 m. Air near doors, windows and duct inlets or outlets may not represent average indoor conditions."
+        },
+        {
+          "questionText": "A logger sits at a bathroom ceiling corner because of staining. How do you record it?",
+          "options": [
+            "Representative of the house",
+            "Average of all rooms",
+            "Targeted, labelled as such",
+            "An outdoor reference point"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "A logger chosen for a suspected problem answers a narrow question. Label targeted and representative locations separately so nobody reads a damp-corner trace as the condition of the whole house."
+        },
+        {
+          "questionText": "You have two loggers for a house with a bathroom moisture complaint. What is the best use?",
+          "options": [
+            "Both in the bathroom",
+            "Both in the hallway",
+            "Both beside the door",
+            "One targeted, one representative"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "Where a sensor goes depends on what you want to learn. One targeted logger tests the complaint, and one representative logger gives the comparison that makes the targeted trace meaningful."
+        },
+        {
+          "questionText": "An hour of 5-minute logging has 12 expected samples and 10 valid ones. What is completeness?",
+          "options": [
+            "120.0 %",
+            "83.3 %",
+            "16.7 %",
+            "10.0 %"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Completeness is valid samples divided by expected samples, so 10 of 12 gives 83.3%. The 16.7% figure is the share missing, which is a different number."
+        },
+        {
+          "questionText": "A particle trace spikes during a hot shower while humidity is very high. Best interpretation?",
+          "options": [
+            "Proof of airborne dust sources",
+            "Possibly humidity affecting the sensor",
+            "Evidence that mould is growing",
+            "Particles from the extraction fan"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Particle sensors are sensitive to high relative humidity, so a spike at high RH may be the sensor, not the air. Compare with humidity and treat the spike as a lead, not proof of cause."
+        },
+        {
+          "questionText": "The logger was offline overnight and the export shows no values. How do you show it?",
+          "options": [
+            "Fill the gap with zeros",
+            "Copy the previous reading forward",
+            "Average the readings either side",
+            "Mark the gap as missing"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "Missing data is never zero. A zero reads as a real measurement, so mark the gap, report completeness, and state the limitation in the record."
+        },
+        {
+          "questionText": "A client wants the quote to say the data will prove a leak caused mould. What do you write?",
+          "options": [
+            "Data proves cause and compliance",
+            "Data secures the insurance claim",
+            "Data supports, not proves cause",
+            "Data certifies a healthy home"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "A sensor supports an investigation and does not prove cause. Never promise health outcomes, compliance, insurance cover or payment, and list what the data cannot show as scope exclusions."
+        },
+        {
+          "questionText": "A Christchurch client's service quote includes GST. Which rate applies?",
+          "options": [
+            "15 %",
+            "12 %",
+            "18 %",
+            "20 %"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "New Zealand GST is 15%. For an Australian client, apply GST at the current ATO rate and show labour, equipment, data costs, margin and GST as separate lines."
+        },
+        {
+          "questionText": "RH stayed above 70% for three days (illustrative). How do you explain it to the client?",
+          "options": [
+            "Readings prove mould is growing",
+            "Readings show the house failed",
+            "Elevated RH recorded; cause unconfirmed",
+            "Readings confirm a leaking roof"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "State what the data shows and what it cannot show. High humidity is a finding to investigate, and cause needs further observation and measurement before you name it."
+        },
+        {
+          "questionText": "The client asks you to remove gaps and limits from the final report. What do you do?",
+          "options": [
+            "Keep gaps and limits visible",
+            "Remove them from the summary",
+            "Move them to small print",
+            "Delete them, keep raw data"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "Honest reporting keeps missing data, completeness and limitations where the reader will see them. Hiding them makes a weaker record look stronger and exposes you if the report is relied on."
+        },
+        {
+          "questionText": "Before leaving a commissioned system, what best shows it works end to end?",
+          "options": [
+            "The logger lights flash green",
+            "Fresh reading appears on dashboard",
+            "The gateway is plugged in",
+            "The battery was charged earlier"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Lights and power show only part of the chain. A fresh reading on the dashboard shows the chain worked for that sample. Compare its measured time with the time it arrived, and record both in the installation record."
+        },
+        {
+          "questionText": "A client wants a logger moved away from a damp wall to look better. What first?",
+          "options": [
+            "Move it without telling anyone",
+            "Delete earlier readings from there",
+            "Relabel old readings as representative",
+            "Log the move and reason"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "A moved logger changes what the trace means. Record the move, the time and the reason so the earlier data stays labelled for its original location and the new data starts a new location record."
+        }
+      ]
+    }
+  ]
+}
