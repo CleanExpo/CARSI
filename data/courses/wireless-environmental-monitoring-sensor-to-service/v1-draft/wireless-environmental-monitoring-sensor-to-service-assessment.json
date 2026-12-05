@@ -18,7 +18,8 @@
       {
         "label": "Safe siting (must pass)",
         "description": "Every location labelled representative or targeted, with height in metres and distance from doors, windows and duct outlets; outdoor reference included; no disruption of containment or occupied space. MUST PASS: safety.",
-        "maxPoints": 20
+        "maxPoints": 20,
+        "critical": true
       },
       {
         "label": "Measurement, units and comparison",
@@ -28,12 +29,14 @@
       {
         "label": "Time, data flow and missing-record checks (must pass)",
         "description": "Time zone and daylight-saving setting recorded; end-to-end check from logger to dashboard; gaps marked missing and never zero; completeness calculated correctly (for example 10 of 12 is 83.3%). MUST PASS: data integrity.",
-        "maxPoints": 20
+        "maxPoints": 20,
+        "critical": true
       },
       {
         "label": "Interpretation and limitations (must pass)",
         "description": "Wood-equivalent reading explained correctly; high humidity or a particle spike treated as a lead, not proof of cause; limits of the data stated. MUST PASS: honest communication.",
-        "maxPoints": 20
+        "maxPoints": 20,
+        "critical": true
       },
       {
         "label": "Client handover",

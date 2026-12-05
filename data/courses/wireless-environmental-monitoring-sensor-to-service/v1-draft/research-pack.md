@@ -3,7 +3,9 @@
 Internal note for reviewers. Not learner copy.
 
 ## Evidence ledger gaps (not stated anywhere in the course)
-Ledger rows WEM-026 to WEM-030 are GAP. No learner copy, question or assessment states them. Where a topic touches them, the course points to the official site instead.
+Owner review, 5 December 2026: WEM-026 to WEM-030 are now CUT from this course scope, not VERIFIED. No learner copy, question or assessment states their specific assertions. Their original GAP rows and access denials remain in ledger history. The PC evidence packet and owner decision record are retained in evidence/. No new learner claim or citation was added. Reintroduction requires fresh source/version checks and independent TRD/SME approval.
+
+The table below records the original research gaps, not current source-access findings. See evidence/owner-evidence-review-20261205.json for the current disposition.
 
 | Row | Topic | Why it is open |
 | --- | --- | --- |

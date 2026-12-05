@@ -84,7 +84,7 @@
           "explanation": "A differential pressure reading depends on which port is high and which is low. Swapping the ports reverses the sign, so write the ports, reference points and sign down at installation."
         },
         {
-          "questionText": "Warm air is heated further with no moisture added. Which value changes?",
+          "questionText": "At approximately constant air pressure, air is heated with no moisture added or removed. Which value changes?",
           "options": [
             "Relative humidity falls",
             "Dew point decreases",
@@ -93,7 +93,7 @@
           ],
           "correctIndex": 0,
           "points": 1,
-          "explanation": "Relative humidity compares the water in the air with what the air could hold at that temperature, so it falls as air warms. Dew point and grams per kilogram stay the same because no water was added."
+          "explanation": "Relative humidity compares the water in the air with what the air could hold at that temperature, so it falls as air warms. Dew point and grams per kilogram stay the same because no water was added or removed and air pressure is approximately constant."
         },
         {
           "questionText": "Air is 25 °C and 60 %RH (illustrative) and a wall surface reads 15 °C. What is the situation?",
@@ -256,7 +256,7 @@
           "options": [
             "Readings prove mould is growing",
             "Readings show the house failed",
-            "Conditions were damp; cause unconfirmed",
+            "Elevated RH recorded; cause unconfirmed",
             "Readings confirm a leaking roof"
           ],
           "correctIndex": 2,

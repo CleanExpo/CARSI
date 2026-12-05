@@ -7,7 +7,7 @@ this file. Course slug: `wireless-environmental-monitoring-sensor-to-service` (b
 ## What the course is
 Self-paced CARSI course for Australian and New Zealand restoration technicians and supervisors who
 install wireless environmental loggers and sell monitoring as a service. AUD 55 inc GST, 150-minute
-target. 8 modules, 2 teaching lessons each (16), then one 24-question final assessment. Not
+target. 8 modules containing 23 teaching lessons, then one 24-question final assessment. Not
 CEC-approved: the course names no IICRC body, no S-standard, no CEC, no certification, no
 accreditation, anywhere. No designation. No manufacturer or product names in learner copy.
 

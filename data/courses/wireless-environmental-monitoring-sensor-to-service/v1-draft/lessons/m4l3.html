@@ -17,7 +17,7 @@
 <h2>Do it in metric</h2>
 <p>Illustrative numbers. A bedroom logger samples every 5 minutes and uploads every 15. The tenant's alert is "above 70 %RH for 6 hours". The logger sits 12 m from the gateway.</p>
 <ol>
-<li>Alert duration in samples: 6 hours x 12 per hour = 72 consecutive samples above 70 %RH.</li>
+<li>For instantaneous readings every 5 minutes, 73 consecutive readings above 70 %RH span 6 hours (72 intervals). Check timestamps for continuity; gaps, duplicate timestamps and readings at or below the threshold do not prove continuous exceedance. A platform using complete interval windows may instead count 72 five-minute windows; confirm its documented semantics. Point readings do not prove conditions between samples.</li>
 <li>Stale-data time: 3 upload cycles of 15 minutes = 45 minutes with no new sample. Set the stale alert at 45 minutes and test it.</li>
 <li>Dashboard check at 09:00: Last seen 08:55, Last measured 07:40. The gap is 75 minutes, so about 15 samples are buffered or missing. Look at the link before you read the trend.</li>
 <li>First-week review: expected 288 x 7 = 2,016 samples. Received 1,932. Missing 84, which is 84 x 5 = 420 minutes, or 7 hours.</li>

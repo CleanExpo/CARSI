@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-05",
+  "packet_sha256": "b3c362fb5157def792637aecbcc5237361ad6639d50a74b1a6349eb08d2e31b6",
+  "decisions": {
+    "WEM-017": "Retain existing narrow claim and source quote; independently opened Lignomat, Protimeter and ASHRAE. Supplementary context added, no invented independent attestation.",
+    "WEM-026 through WEM-030": "CUT from course research scope, not VERIFIED. Original GAP rows and candidate proposals retained. No learner sources added because no new claim introduced."
+  },
+  "limits": [
+    "WEM-029 proposed_claim conflicts with later narrower proposed_ledger_changes: NZ s9 was not opened. Do not adopt broad proposal.",
+    "WEM-029 Australian statute supplied is 2024 compilation; current-law assertion not independently established.",
+    "WEM-030 NASA publication metadata remains unverified in packet; NIST PDF inaccessible in Mini web tool. No repeat or bypass attempted.",
+    "WEM-026/027/028 legal applicability and current-version approval not inferred.",
+    "SME, Claude/JEV, trusted TRD release gate NOT_RUN."
+  ],
+  "release_status": "HOLD"
+}

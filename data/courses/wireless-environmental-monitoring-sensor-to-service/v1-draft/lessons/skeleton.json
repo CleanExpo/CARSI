@@ -22,13 +22,15 @@
      "title": "Measure, record, send, interpret: the four layers",
      "diagram": "data-path",
      "fieldTool": "monitoring-question-card.md",
-     "fieldToolLabel": null
+     "fieldToolLabel": "Monitoring question card"
     },
     {
      "key": "m1l3",
      "id": "12cf2aec-616a-48d5-8f0d-e3ce45dab13b",
      "title": "Writing the monitoring plan: duration, interval and a stop rule",
-     "diagram": "monitoring-chain"
+     "diagram": "monitoring-chain",
+     "fieldTool": "monitoring-question-card.md",
+     "fieldToolLabel": "Monitoring question card"
     }
    ]
   },
@@ -50,13 +52,15 @@
      "title": "Pressure, material moisture and the gateway",
      "diagram": "differential-pressure",
      "fieldTool": "instrument-signal-chain-card.md",
-     "fieldToolLabel": null
+     "fieldToolLabel": "Instrument signal-chain card"
     },
     {
      "key": "m2l3",
      "id": "093d2115-418e-4e57-8297-7060acfbe950",
      "title": "Choosing the instrument for the question",
-     "diagram": "ndir-co2-sensor"
+     "diagram": "ndir-co2-sensor",
+     "fieldTool": "instrument-signal-chain-card.md",
+     "fieldToolLabel": "Instrument signal-chain card"
     }
    ]
   },
@@ -78,13 +82,15 @@
      "title": "Resolution, accuracy, drift and side-by-side checks",
      "diagram": "temperature-rh-logger",
      "fieldTool": "psychrometric-worksheet.md",
-     "fieldToolLabel": null
+     "fieldToolLabel": "Psychrometric worksheet"
     },
     {
      "key": "m3l3",
      "id": "20f7184d-45da-4bc3-be28-9544c807d13d",
      "title": "Worked practice: dew point and g/kg on real jobs",
-     "diagram": "dew-point-and-gkg"
+     "diagram": "dew-point-and-gkg",
+     "fieldTool": "psychrometric-worksheet.md",
+     "fieldToolLabel": "Psychrometric worksheet"
     }
    ]
   },
@@ -106,13 +112,15 @@
      "title": "Clocks, gaps, backfill, security and privacy",
      "diagram": "data-path",
      "fieldTool": "commissioning-record.md",
-     "fieldToolLabel": null
+     "fieldToolLabel": "Commissioning record"
     },
     {
      "key": "m4l3",
      "id": "b1c3fba3-e4bc-4b92-94d7-ce69087fe0ba",
      "title": "Handover: alerts, responsibilities and the first-week check",
-     "diagram": "gateway"
+     "diagram": "gateway",
+     "fieldTool": "commissioning-record.md",
+     "fieldToolLabel": "Commissioning record"
     }
    ]
   },
@@ -134,13 +142,15 @@
      "title": "Mapping a site: the floor-plan exercise",
      "diagram": "floor-plan-placement",
      "fieldTool": "placement-plan-worksheet.md",
-     "fieldToolLabel": null
+     "fieldToolLabel": "Placement plan worksheet"
     },
     {
      "key": "m5l3",
      "id": "6f1d4c95-2e31-459b-a939-f6339e860d70",
      "title": "Placement mistakes and how to correct them",
-     "diagram": "floor-plan-placement"
+     "diagram": "floor-plan-placement",
+     "fieldTool": "placement-plan-worksheet.md",
+     "fieldToolLabel": "Placement plan worksheet"
     }
    ]
   },
@@ -162,13 +172,15 @@
      "title": "Fault-finding: flat lines, spikes and reversed signs",
      "diagram": "ndir-co2-sensor",
      "fieldTool": "data-completeness-worksheet.md",
-     "fieldToolLabel": null
+     "fieldToolLabel": "Data completeness worksheet"
     },
     {
      "key": "m6l3",
      "id": "88b14d72-eba2-4da9-9a8a-e1567fdc3122",
      "title": "Writing observations from a dataset",
-     "diagram": "data-gaps-chart"
+     "diagram": "data-gaps-chart",
+     "fieldTool": "data-completeness-worksheet.md",
+     "fieldToolLabel": "Data completeness worksheet"
     }
    ]
   },
@@ -190,13 +202,15 @@
      "title": "Explaining results without overclaiming",
      "diagram": "data-gaps-chart",
      "fieldTool": "client-scope-template.md",
-     "fieldToolLabel": null
+     "fieldToolLabel": "Client scope template"
     },
     {
      "key": "m7l3",
      "id": "093261d5-f246-4bcb-9fe7-5d578f261780",
      "title": "Running the service: reviews, renewals and closing a job",
-     "diagram": "monitoring-chain"
+     "diagram": "monitoring-chain",
+     "fieldTool": "client-scope-template.md",
+     "fieldToolLabel": "Client scope template"
     }
    ]
   },
@@ -218,7 +232,7 @@
      "title": "Capstone review: from sensor to service",
      "diagram": "gateway",
      "fieldTool": "practical-evidence-sheet.md",
-     "fieldToolLabel": null
+     "fieldToolLabel": "Practical evidence sheet"
     }
    ]
   }
