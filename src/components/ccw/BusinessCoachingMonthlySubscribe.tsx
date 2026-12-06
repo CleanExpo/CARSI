@@ -9,6 +9,7 @@ import {
   carsiCoachingMonthlyPath,
   carsiCoachingMonthlyPriceLabel,
 } from '@/lib/marketing/carsi-coaching-monthly';
+import { COACHING_CTA_EVENT } from '@/lib/analytics/carsi-events';
 import { registerPathWithNext } from '@/lib/membership-signup-path';
 
 type CheckoutResponse = { url?: string; checkout_url?: string };
@@ -76,6 +77,8 @@ export function BusinessCoachingMonthlySubscribe({
         variant="gradient"
         className="w-full rounded-xl text-base font-semibold shadow-lg"
         disabled={loading}
+        data-carsi-event={COACHING_CTA_EVENT}
+        data-carsi-context="ccw-training:subscribe"
         onClick={() => void startCheckout()}
       >
         {loading ? (

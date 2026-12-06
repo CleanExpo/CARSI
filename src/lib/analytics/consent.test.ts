@@ -498,6 +498,16 @@ describe('personal data never reaches analytics, whatever shape it takes (GP-731
       true
     );
     expect(isValidCarsiContext('catalogue:floor-care-onboarding-operational-readiness')).toBe(true);
+    expect(isValidCarsiContext('learner-journey:interactive:next-l1')).toBe(true);
+    expect(isValidCarsiContext('learner-journey:skill-gap:gap-quiz-1-72')).toBe(true);
+    expect(isValidCarsiContext('learner-journey:pathway:amrt')).toBe(true);
+    expect(isValidCarsiContext('interactive-hub:open-dashboard')).toBe(true);
+    expect(isValidCarsiContext('interactive-hub:course:water-damage-restoration-fundamentals')).toBe(
+      true
+    );
+    expect(isValidCarsiContext('home:hero')).toBe(true);
+    expect(isValidCarsiContext('nav:training-menu')).toBe(true);
+    expect(isValidCarsiContext('ccw-training:subscribe')).toBe(true);
     expect(isAllowedTextParam('carsi_context', 'jane@example.com')).toBe(false);
     expect(isAllowedTextParam('link_path', '/courses/:slug')).toBe(true);
     expect(isAllowedTextParam('link_path', '/dashboard')).toBe(false);

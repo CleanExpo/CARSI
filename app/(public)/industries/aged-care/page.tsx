@@ -131,7 +131,7 @@ const whyCards = [
 
 export default async function AgedCareIndustryPage() {
   return (
-    <IndustryPageLayout>
+    <IndustryPageLayout slug="aged-care">
       <FAQSchema questions={faqs} />
       <IndustryHero
         icon={HeartPulse}

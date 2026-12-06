@@ -1,6 +1,6 @@
 'use client';
 
-import { AlertCircle, BookOpen, Compass, Sparkles, Target } from 'lucide-react';
+import { AlertCircle, Award, BookOpen, Compass, Sparkles, Target } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
@@ -8,14 +8,17 @@ import { apiClient } from '@/lib/api/client';
 import { COURSE_CTA_EVENT } from '@/lib/analytics/carsi-events';
 import { dash } from '@/lib/dashboard-light-ui';
 import { hasLearnerJourneyContent } from '@/lib/lms/learner-journey-content';
+import { CARSi_LEARNER_CARD_LINK } from '@/lib/interaction-tokens';
 import { cn } from '@/lib/utils';
 import type { LearnerLearningJourneyPayload } from '@/types/learner-learning-journey';
 
 const sidebarLinkClass =
   'group block rounded-lg border border-slate-200/80 bg-white/80 px-3 py-2.5 transition hover:border-sky-300 hover:bg-sky-50/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500';
 
-const dashboardLinkClass =
-  'learner-home-inset group flex h-full flex-col rounded-xl px-5 py-5 transition hover:border-sky-300/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300';
+const dashboardLinkClass = cn(
+  'learner-home-inset group flex h-full flex-col rounded-xl px-5 py-5',
+  CARSi_LEARNER_CARD_LINK
+);
 
 type Props = {
   courseSlug?: string;
@@ -139,6 +142,33 @@ export function LearnerLearningJourneyPanel({
         </div>
       </div>
 
+      {journey.milestones.length > 0 ? (
+        <section className="mt-4" aria-labelledby="journey-milestones-heading">
+          <h3 id="journey-milestones-heading" className={sectionHeadingClass}>
+            Recent milestones
+          </h3>
+          <ul className={cn('mt-2', isDashboard ? 'grid gap-3 sm:grid-cols-2' : 'space-y-2')}>
+            {journey.milestones.map((m) => (
+              <li key={m.id}>
+                <Link href={m.href} className={linkClass}>
+                  <p className={cn('flex items-center gap-1.5', titleClass)}>
+                    <Award
+                      className={cn(
+                        'h-3.5 w-3.5 shrink-0',
+                        isDashboard ? 'text-emerald-300' : 'text-emerald-600'
+                      )}
+                      aria-hidden
+                    />
+                    {m.title} · {m.course_title}
+                  </p>
+                  <p className={reasonClass}>{m.reason}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
       {journey.activity_nudges.length > 0 ? (
         <section className="mt-4" aria-labelledby="journey-activities-heading">
           <h3 id="journey-activities-heading" className={sectionHeadingClass}>
@@ -164,7 +194,12 @@ export function LearnerLearningJourneyPanel({
                     </p>
                   ) : null}
                   <p className={cn('flex items-center gap-1.5', titleClass, isDashboard && 'mt-2')}>
-                    {n.kind === 'interactive' ? (
+                    {n.id.startsWith('resume-') ? (
+                      <Compass
+                        className={cn('h-3.5 w-3.5 shrink-0', isDashboard ? 'text-sky-300' : 'text-sky-600')}
+                        aria-hidden
+                      />
+                    ) : n.kind === 'interactive' ? (
                       <Target
                         className={cn('h-3.5 w-3.5 shrink-0', isDashboard ? 'text-sky-300' : 'text-sky-600')}
                         aria-hidden
@@ -271,18 +306,35 @@ export function LearnerLearningJourneyPanel({
         </section>
       ) : null}
 
-      {variant === 'sidebar' && journey.course_recommendations[0] ? (
-        <section className="mt-4 border-t border-slate-200/80 pt-4">
-          <p className="text-xs font-semibold text-slate-500 uppercase">Also consider</p>
-          <Link
-            href={courseCatalogHref(journey.course_recommendations[0].slug)}
-            className="mt-2 block text-sm font-semibold text-slate-900 hover:text-[#146fc2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
-          >
-            {journey.course_recommendations[0].title}
-          </Link>
-          <p className="mt-1 text-xs leading-snug text-slate-600">
-            {journey.course_recommendations[0].reason}
-          </p>
+      {journey.course_recommendations.length > 0 ? (
+        <section
+          className={cn(
+            'mt-4 border-t pt-4',
+            isDashboard ? 'border-white/10' : 'border-slate-200/80'
+          )}
+        >
+          <p className={sectionHeadingClass}>Also consider</p>
+          <ul className={cn('mt-2', isDashboard ? 'grid gap-3 sm:grid-cols-2' : 'space-y-3')}>
+            {journey.course_recommendations.slice(0, isDashboard ? 2 : 1).map((c) => (
+              <li key={c.slug}>
+                <Link
+                  href={courseCatalogHref(c.slug)}
+                  data-carsi-event={COURSE_CTA_EVENT}
+                  data-carsi-context={`learner-journey:recommendation:${c.slug}`}
+                  className={
+                    isDashboard
+                      ? dashboardLinkClass
+                      : 'block text-sm font-semibold text-slate-900 hover:text-[#146fc2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500'
+                  }
+                >
+                  <p className={isDashboard ? titleClass : undefined}>{c.title}</p>
+                  <p className={isDashboard ? reasonClass : 'mt-1 text-xs leading-snug text-slate-600'}>
+                    {c.reason}
+                  </p>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
       ) : null}
     </aside>

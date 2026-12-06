@@ -30,11 +30,25 @@ export type LearnerPathwayStep = {
   source?: 'database' | 'heuristic';
 };
 
+/** Factual milestone from enrolment records — never invented achievements. */
+export type LearnerMilestone = {
+  id: string;
+  kind: 'certificate' | 'course_complete';
+  title: string;
+  course_slug: string;
+  course_title: string;
+  /** ISO timestamp from the database (certificate or completion). */
+  occurred_at: string;
+  reason: string;
+  href: string;
+};
+
 export interface LearnerLearningJourneyPayload {
   course_recommendations: RenewalCourseSuggestion[];
   activity_nudges: LearnerActivityNudge[];
   skill_gaps: LearnerSkillGapInsight[];
   pathway_next: LearnerPathwayStep | null;
+  milestones: LearnerMilestone[];
   /** Human-readable summary for the learner home rail. */
   headline: string | null;
 }
@@ -44,5 +58,6 @@ export const EMPTY_LEARNER_LEARNING_JOURNEY: LearnerLearningJourneyPayload = {
   activity_nudges: [],
   skill_gaps: [],
   pathway_next: null,
+  milestones: [],
   headline: null,
 };

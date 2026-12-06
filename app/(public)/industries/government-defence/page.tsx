@@ -93,7 +93,7 @@ const whyCards = [
 
 export default async function GovernmentDefenceIndustryPage() {
   return (
-    <IndustryPageLayout>
+    <IndustryPageLayout slug="government-defence">
       <FAQSchema questions={faqs} />
       <IndustryHero
         icon={Building2}

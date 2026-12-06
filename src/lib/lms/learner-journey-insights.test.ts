@@ -52,6 +52,11 @@ describe('learner-journey-insights', () => {
           iicrc_discipline: 'WRT',
           completion_percentage: 40,
           last_lesson_id: null,
+          last_lesson_title: null,
+          last_activity_at: null,
+          enrollment_status: 'active',
+          completed_at: null,
+          certificate_issued_at: null,
           all_lessons_complete: false,
         },
       ],
@@ -93,6 +98,11 @@ describe('learner-journey-insights', () => {
           iicrc_discipline: 'WRT',
           completion_percentage: 40,
           last_lesson_id: null,
+          last_lesson_title: null,
+          last_activity_at: null,
+          enrollment_status: 'active',
+          completed_at: null,
+          certificate_issued_at: null,
           all_lessons_complete: false,
         },
       ],
@@ -130,6 +140,7 @@ describe('learner-journey-insights', () => {
         },
       ],
       pathwayNext: null,
+      milestones: [],
     });
     expect(payload.headline).toMatch(/Strengthen/);
     expect(journeyHeadline({ skillGaps: payload.skill_gaps, activityNudges: [], pathway: null })).toMatch(

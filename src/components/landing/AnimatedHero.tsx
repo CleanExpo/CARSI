@@ -2,9 +2,10 @@
 
 import { HeroTrainingInfographic } from '@/components/landing/HeroTrainingInfographic';
 import { PUBLIC_SHELL_INNER_CLASS } from '@/components/landing/public-shell-width';
+import { COACHING_CTA_EVENT } from '@/lib/analytics/carsi-events';
+import { carsiCoachingMonthlyPath } from '@/lib/marketing/carsi-coaching-monthly';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, BadgeCheck, Check, GraduationCap, TrendingUp } from 'lucide-react';
-import { carsiCoachingMonthlyPath } from '@/lib/marketing/carsi-coaching-monthly';
 import Link from 'next/link';
 import { useRef, type ReactNode } from 'react';
 
@@ -239,6 +240,8 @@ export function AnimatedHero({ benefits: _benefits }: AnimatedHeroProps) {
             </Link>
             <Link
               href={carsiCoachingMonthlyPath}
+              data-carsi-event={COACHING_CTA_EVENT}
+              data-carsi-context="home:hero"
               className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#146fc2]/35 bg-white/90 px-7 text-sm font-semibold text-[#0f5fa8] shadow-[0_12px_32px_-20px_rgba(20,111,194,0.55)] backdrop-blur-sm transition hover:border-[#2490ed]/55 hover:bg-white focus-visible:ring-2 focus-visible:ring-[#2490ed]/35 focus-visible:outline-none motion-safe:hover:-translate-y-0.5"
             >
               <TrendingUp className="h-4 w-4 text-[#2490ed]" aria-hidden />

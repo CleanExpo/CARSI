@@ -4,11 +4,14 @@ import { parseInteractiveProgressDocument } from '@/lib/lms/interactive-progress
 import {
   assembleLearnerJourney,
   buildActivityNudges,
+  buildLearnerMilestones,
   buildPathwayNext,
   buildSkillGaps,
+  pickReturningFocus,
   type EnrollmentProgressRow,
   type NextLessonRow,
   type QuizGapRow,
+  type ResumeLessonRow,
 } from '@/lib/lms/learner-journey-insights';
 import { resolveFocusCourseSlug } from '@/lib/lms/learner-journey-query';
 import { isInteractiveLessonResource, parseLessonResources } from '@/lib/lms/lesson-resources';
@@ -29,6 +32,7 @@ type CurriculumSnapshot = {
   progressRows: EnrollmentProgressRow[];
   nextLessons: NextLessonRow[];
   enrolledSlugs: Set<string>;
+  resume: ResumeLessonRow | null;
 };
 
 async function loadCurriculumSnapshot(userId: string): Promise<CurriculumSnapshot> {
@@ -39,6 +43,9 @@ async function loadCurriculumSnapshot(userId: string): Promise<CurriculumSnapsho
     },
     select: {
       id: true,
+      status: true,
+      completedAt: true,
+      certificateIssuedAt: true,
       lastAccessedLessonId: true,
       course: {
         select: {
@@ -75,14 +82,17 @@ async function loadCurriculumSnapshot(userId: string): Promise<CurriculumSnapsho
     lessonIds.length > 0
       ? await prisma.lmsLessonProgress.findMany({
           where: { studentId: userId, lessonId: { in: lessonIds } },
-          select: { lessonId: true, completed: true },
+          select: { lessonId: true, completed: true, lastAccessedAt: true },
         })
       : [];
   const completedSet = new Set(progressRows.filter((p) => p.completed).map((p) => p.lessonId));
+  const lastAccessByLesson = new Map(progressRows.map((p) => [p.lessonId, p.lastAccessedAt]));
 
   const progressOut: EnrollmentProgressRow[] = [];
   const nextLessons: NextLessonRow[] = [];
   const enrolledSlugs = new Set<string>();
+  let resume: ResumeLessonRow | null = null;
+  let resumeActivity: Date | null = null;
 
   for (const e of enrollments) {
     enrolledSlugs.add(e.course.slug);
@@ -116,18 +126,56 @@ async function loadCurriculumSnapshot(userId: string): Promise<CurriculumSnapsho
     const completionPercentage =
       total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 0;
 
+    const lessonTitleById = new Map<string, string>();
+    for (const m of e.course.modules) {
+      for (const l of m.lessons) lessonTitleById.set(l.id, l.title);
+    }
+
+    let lastActivity: Date | null = null;
+    for (const m of e.course.modules) {
+      for (const l of m.lessons) {
+        const at = lastAccessByLesson.get(l.id);
+        if (at && (!lastActivity || at > lastActivity)) lastActivity = at;
+      }
+    }
+
+    const lastId =
+      e.lastAccessedLessonId && lessonTitleById.has(e.lastAccessedLessonId)
+        ? e.lastAccessedLessonId
+        : null;
+    const lastTitle = lastId ? (lessonTitleById.get(lastId) ?? null) : null;
+
+    if (lastId && !completedSet.has(lastId) && lastTitle) {
+      const at = lastAccessByLesson.get(lastId) ?? lastActivity;
+      if (at && (!resumeActivity || at > resumeActivity)) {
+        resumeActivity = at;
+        resume = {
+          course_slug: e.course.slug,
+          course_title: e.course.title,
+          lesson_id: lastId,
+          lesson_title: lastTitle,
+          last_activity_at: at.toISOString(),
+        };
+      }
+    }
+
     progressOut.push({
       id: e.id,
       course_slug: e.course.slug,
       course_title: e.course.title,
       iicrc_discipline: e.course.iicrcDiscipline,
       completion_percentage: completionPercentage,
-      last_lesson_id: e.lastAccessedLessonId,
+      last_lesson_id: lastId,
+      last_lesson_title: lastTitle,
+      last_activity_at: lastActivity?.toISOString() ?? null,
+      enrollment_status: e.status,
+      completed_at: e.completedAt?.toISOString() ?? null,
+      certificate_issued_at: e.certificateIssuedAt?.toISOString() ?? null,
       all_lessons_complete: allLessonsComplete,
     });
   }
 
-  return { progressRows: progressOut, nextLessons, enrolledSlugs };
+  return { progressRows: progressOut, nextLessons, enrolledSlugs, resume };
 }
 
 async function loadQuizGaps(userId: string): Promise<QuizGapRow[]> {
@@ -255,21 +303,28 @@ export async function getLearnerLearningJourney(
         courseBySlug,
       });
 
+    const returning = pickReturningFocus(snapshot.progressRows, snapshot.resume);
+
     const activityNudges = buildActivityNudges({
       enrollments: snapshot.progressRows,
       nextLessons: snapshot.nextLessons,
       liveOffers: getLiveInteractiveLearningOffers(),
       focusCourseSlug: focus,
+      resume: snapshot.resume,
+      returning,
       interactiveProgressByLessonId: interactiveProgressByLesson,
     });
 
     const skillGaps = buildSkillGaps(quizGaps);
+    const milestones = buildLearnerMilestones(snapshot.progressRows);
 
     return assembleLearnerJourney({
       courseRecommendations,
       activityNudges,
       skillGaps,
       pathwayNext,
+      milestones,
+      returning,
     });
   } catch (err) {
     console.error('[learner-learning-journey]', err);
