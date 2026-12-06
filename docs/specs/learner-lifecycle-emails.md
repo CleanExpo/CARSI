@@ -14,6 +14,8 @@
 
 - `CARSI_LEARNER_LIFECYCLE_NUDGES_ENABLED` — default on; set `false` to no-op cron body.
 - `CARSI_LEARNER_LIFECYCLE_EMAILS_ENABLED` — must be `true` to send mail (after dry-run in staging).
+- `CARSI_LEARNER_LIFECYCLE_MAX_ENROLLMENT_DAYS` — default **120**; not-started and stalled nudges skip older enrollments (Phill UNI-3476, before re-enabling the GitHub workflow).
+- `CARSI_LEARNER_LIFECYCLE_PER_RUN_CAP` — default **50** per milestone per run for not-started and stalled (separate counters).
 
 ## Opt-in
 
