@@ -51,8 +51,9 @@ describe('learner-lifecycle', () => {
     expect(enrollmentHasStarted(null, false)).toBe(false);
     expect(enrollmentHasStarted('lesson-1', false)).toBe(true);
     expect(enrollmentHasStarted(null, true)).toBe(true);
-    expect(courseIsPublishedForNudge(null)).toBe(true);
-    expect(courseIsPublishedForNudge(false)).toBe(false);
+    expect(courseIsPublishedForNudge({ status: 'draft' })).toBe(false);
+    expect(courseIsPublishedForNudge({ status: 'published' })).toBe(true);
+    expect(courseIsPublishedForNudge({ status: 'Published' })).toBe(true);
   });
 
   it('builds certificate API path', () => {

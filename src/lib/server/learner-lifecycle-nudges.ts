@@ -158,11 +158,11 @@ export async function notifyEnrollmentCourseComplete(enrollmentId: string): Prom
           isActive: true,
         },
       },
-      course: { select: { title: true, isPublished: true } },
+      course: { select: { title: true, status: true } },
     },
   });
   if (!enr || !enr.student.isActive || !enr.student.isVerified) return false;
-  if (!courseIsPublishedForNudge(enr.course.isPublished)) return false;
+  if (!courseIsPublishedForNudge(enr.course)) return false;
   if (!isEnrollmentCompleted(enr.status)) return false;
 
   const name = enr.student.fullName?.trim() || enr.student.email?.split('@')[0] || 'Learner';
@@ -221,7 +221,7 @@ export async function runLearnerLifecycleNudges(
       student: {
         select: { email: true, fullName: true, resumeReminderOptIn: true, isVerified: true },
       },
-      course: { select: { slug: true, title: true, isPublished: true } },
+      course: { select: { slug: true, title: true, status: true } },
     },
   });
 
@@ -232,7 +232,7 @@ export async function runLearnerLifecycleNudges(
   let stalledDispatchedThisRun = 0;
 
   for (const enr of activeEnrollments) {
-    if (!courseIsPublishedForNudge(enr.course.isPublished)) continue;
+    if (!courseIsPublishedForNudge(enr.course)) continue;
     if (!enr.student.isVerified) continue;
 
     try {
@@ -333,12 +333,12 @@ export async function runLearnerLifecycleNudges(
       student: {
         select: { email: true, fullName: true, resumeReminderOptIn: true, isVerified: true },
       },
-      course: { select: { title: true, slug: true, isPublished: true } },
+      course: { select: { title: true, slug: true, status: true } },
     },
   });
 
   for (const enr of completions) {
-    if (!courseIsPublishedForNudge(enr.course.isPublished)) continue;
+    if (!courseIsPublishedForNudge(enr.course)) continue;
     if (!enr.student.isVerified) continue;
     try {
       const name = enr.student.fullName?.trim() || enr.student.email?.split('@')[0] || 'Learner';

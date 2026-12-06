@@ -3,6 +3,8 @@
  * Cron in `learner-lifecycle-nudges.ts` uses these; unit-tested without a database.
  */
 
+import { isPublishedCourseStatus } from '@/lib/courses/course-status';
+
 export const MS_PER_DAY = 86_400_000;
 /** Minimum hours after enroll before "not started" (avoid clashing with welcome email). */
 export const NOT_STARTED_MIN_HOURS = 48;
@@ -61,8 +63,9 @@ export function enrollmentHasStarted(
   return lastAccessedLessonId !== null || hasLessonProgress;
 }
 
-export function courseIsPublishedForNudge(isPublished: boolean | null | undefined): boolean {
-  return isPublished !== false;
+/** Published visibility for lifecycle nudges — `status` only (#137). */
+export function courseIsPublishedForNudge(course: { status?: string | null }): boolean {
+  return isPublishedCourseStatus(course.status);
 }
 
 export function lifecycleNotificationContent(
