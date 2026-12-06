@@ -2,6 +2,7 @@
 // Run: node --test scripts/course-doctor.test.mjs
 // The fitting spellings below are written out literally on purpose: the test must not import the
 // matcher's own list, or a shared mistake would pass both sides.
+import './fixtures/course-doctor/spaced-tmp.mjs';
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -11,12 +12,21 @@ import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import * as doctor from './course-doctor.mjs';
+import { shArg, nodeRequireOption } from './lib/shell-quote.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, '..');
 // COURSE_DOCTOR_UNDER_TEST points the CLI tests at another copy of the doctor: how a test is watched red against an earlier version.
 const DOCTOR = process.env.COURSE_DOCTOR_UNDER_TEST ? path.resolve(process.env.COURSE_DOCTOR_UNDER_TEST) : path.join(HERE, 'course-doctor.mjs');
 const CI_YML = path.join(REPO, '.github/workflows/ci.yml');
+// The doctor's code is course-doctor.mjs plus what it imports: a copy without its helper cannot load.
+const DOCTOR_CODE = ['course-doctor.mjs', path.join('lib', 'shell-quote.mjs'), path.join('lib', 'is-entry-point.mjs')];
+function installDoctor(root) {
+  for (const rel of DOCTOR_CODE) {
+    fs.mkdirSync(path.dirname(path.join(root, 'scripts', rel)), { recursive: true });
+    fs.copyFileSync(path.join(HERE, rel), path.join(root, 'scripts', rel));
+  }
+}
 const EXCLUSIONS = JSON.parse(fs.readFileSync(path.join(HERE, 'course-doctor.exclusions.json'), 'utf8'));
 
 // A real draft course that is green on every check today (it is on the CI quiz-balance list).
@@ -733,7 +743,7 @@ test('receipt: a course change during the run prints "course changed during run"
   const plant = path.join(root, 'data', 'courses', GOOD, 'zz-k4-plant.txt');
   try {
     rmrf(plant);
-    const cmd = `node -e "require('fs').writeFileSync(process.argv[1], 'x')" ${plant.replace(/\\/g, '/')}`;
+    const cmd = `node -e "require('fs').writeFileSync(process.argv[1], 'x')" ${shArg(plant.replace(/\\/g, '/'))}`;
     const { ci, ex } = miniPlan(dir, [cmd, 'npm run test:course-tools']);
     const r = await runIn(root, [GOOD, '--ci-yml', ci, '--exclusions', ex, '--receipt-dir', dir]);
     assert.notEqual(r.status, 0, r.out.slice(-1500));
@@ -784,7 +794,7 @@ fs.rmSync = function (p, ...rest) {
 };
 `);
     const { ci, ex } = miniPlan(dir, ['node -e "process.exit(0)"', 'npm run test:course-tools']);
-    const r = await runDoctorAsync([GOOD, '--ci-yml', ci, '--exclusions', ex, '--receipt-dir', dir], { ...tempEnv(work), NODE_OPTIONS: `--require ${hook.replace(/\\/g, '/')}` });
+    const r = await runDoctorAsync([GOOD, '--ci-yml', ci, '--exclusions', ex, '--receipt-dir', dir], { ...tempEnv(work), NODE_OPTIONS: nodeRequireOption(hook) });
     assert.match(r.out, /warn: sandbox not removed: .*course-doctor-.*: .*planted removal failure/);
   } finally {
     rmrf(dir);
@@ -815,7 +825,7 @@ test('receipt lifecycle: a full run records RUNNING before any check runs, and e
     const rcFile = path.join(dir, `${GOOD}.json`);
     fs.writeFileSync(rcFile, JSON.stringify({ result: 'PASS', note: 'stale receipt from an earlier run' }));
     // The check reads the receipt while it runs: it exits 0 only if the receipt says RUNNING.
-    const probe = `node -e "const r=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'));process.exit(r.result==='RUNNING'&&r.started_at&&r.ci_sha256&&r.exclusions_sha256?0:1)" ${rcFile.replace(/\\/g, '/')}`;
+    const probe = `node -e "const r=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'));process.exit(r.result==='RUNNING'&&r.started_at&&r.ci_sha256&&r.exclusions_sha256?0:1)" ${shArg(rcFile.replace(/\\/g, '/'))}`;
     const { ci, ex } = miniPlan(dir, [probe, 'npm run test:course-tools']);
     const r = await runDoctorAsync([GOOD, '--ci-yml', ci, '--exclusions', ex, '--receipt-dir', dir]);
     assert.equal(r.status, 0, r.out.slice(-1500));
@@ -917,7 +927,7 @@ test('receipt: a rewrite under public/courses/<slug> during the run is a course 
   try {
     fs.mkdirSync(path.dirname(plant), { recursive: true });
     fs.writeFileSync(plant, 'before');
-    const cmd = `node -e "require('fs').writeFileSync(process.argv[1], 'after')" ${plant.replace(/\\/g, '/')}`;
+    const cmd = `node -e "require('fs').writeFileSync(process.argv[1], 'after')" ${shArg(plant.replace(/\\/g, '/'))}`;
     const { ci, ex } = miniPlan(dir, [cmd, 'npm run test:course-tools']);
     const r = await runIn(root, [GOOD, '--ci-yml', ci, '--exclusions', ex, '--receipt-dir', dir]);
     assert.notEqual(r.status, 0, r.out.slice(-1500));
@@ -965,6 +975,7 @@ test('tools hash: the real plan hashes the real check scripts', () => {
   const cmds = plan.run.map((c) => doctor.expandCheck(c, GOOD, scripts, '', doctor.unitTestFilesFor(REPO, GOOD)));
   const files = doctor.toolFiles(cmds);
   assert.ok(files.includes('scripts/course-doctor.mjs'));
+  assert.ok(files.includes('scripts/lib/shell-quote.mjs'), 'the quoting helper is doctor code: it is in the tools hash');
   assert.ok(files.filter((f) => /scripts\/(check|audit)-/.test(f)).length >= 5, files.join(','));
   for (const f of files) assert.ok(fs.existsSync(path.join(REPO, f)), `${f} is named by the plan but missing`);
 });
@@ -974,7 +985,7 @@ test('receiptPath: throws when git cannot name the common dir, and the CLI write
   try {
     assert.throws(() => doctor.receiptPath(root, 'zz'), /git/i);
     fs.mkdirSync(path.join(root, 'scripts', 'lib'), { recursive: true });
-    fs.copyFileSync(path.join(HERE, 'course-doctor.mjs'), path.join(root, 'scripts', 'course-doctor.mjs'));
+    installDoctor(root);
     fs.copyFileSync(path.join(HERE, 'lib', 'is-entry-point.mjs'), path.join(root, 'scripts', 'lib', 'is-entry-point.mjs'));
     fs.writeFileSync(path.join(root, 'package.json'), JSON.stringify({ scripts: {} }));
     fs.mkdirSync(path.join(root, 'data', 'courses', 'zz'), { recursive: true });
@@ -996,7 +1007,7 @@ test('receipt: names the head, the worktree and the tools; two worktrees of one 
     const main = path.join(base, 'main');
     const second = path.join(base, 'second');
     fs.mkdirSync(path.join(main, 'scripts', 'lib'), { recursive: true });
-    fs.copyFileSync(path.join(HERE, 'course-doctor.mjs'), path.join(main, 'scripts', 'course-doctor.mjs'));
+    installDoctor(main);
     fs.copyFileSync(path.join(HERE, 'lib', 'is-entry-point.mjs'), path.join(main, 'scripts', 'lib', 'is-entry-point.mjs'));
     fs.writeFileSync(path.join(main, 'package.json'), JSON.stringify({ scripts: {} }));
     fs.writeFileSync(path.join(main, 'package-lock.json'), '{}');
@@ -1088,7 +1099,7 @@ test('receiptProvenance: equals the provenance fields of a full run, and only to
   try {
     const main = path.join(base, 'main');
     fs.mkdirSync(path.join(main, 'scripts', 'lib'), { recursive: true });
-    fs.copyFileSync(path.join(HERE, 'course-doctor.mjs'), path.join(main, 'scripts', 'course-doctor.mjs'));
+    installDoctor(main);
     fs.copyFileSync(path.join(HERE, 'lib', 'is-entry-point.mjs'), path.join(main, 'scripts', 'lib', 'is-entry-point.mjs'));
     fs.writeFileSync(path.join(main, 'scripts', 'check-zz.mjs'), '// v1\nprocess.exit(0);\n');
     fs.writeFileSync(path.join(main, 'package.json'), JSON.stringify({ scripts: {} }));
@@ -1138,7 +1149,7 @@ const waitFor = async (fn, ms) => {
   return null;
 };
 // A two-command body: the shell cannot exec the second-to-last command, so node is a grandchild.
-const sleeperBody = (pidFile) => `node -e "require('fs').writeFileSync(process.argv[1], String(process.pid)); setTimeout(() => {}, 120000)" ${pidFile.replace(/\\/g, '/')} && true`;
+const sleeperBody = (pidFile) => `node -e "require('fs').writeFileSync(process.argv[1], String(process.pid)); setTimeout(() => {}, 120000)" ${shArg(pidFile.replace(/\\/g, '/'))} && true`;
 
 test('killTree: a timed-out check takes its grandchild with it and doctor exits promptly', async () => {
   const dir = tmp('doctor-d3');
@@ -1181,5 +1192,29 @@ test('killTree: SIGTERM to doctor kills every live check before it exits (POSIX 
   } finally {
     if (pid && alive(pid)) process.kill(pid, 'SIGKILL');
     rmrf(dir);
+  }
+});
+
+// One owner for quoting (scripts/lib/shell-quote.mjs). The whole file runs under a temp folder with a
+// space (fixtures/course-doctor/spaced-tmp.mjs), so any path pasted unquoted into a command fails here,
+// on every machine, not only on the Mac Mini's "/Volumes/Mini Mini 2T Storage".
+test('quoting: the temp folder has a space, and a quoted path survives bash and NODE_OPTIONS as one value', () => {
+  assert.ok(os.tmpdir().includes(' '), `spaced-tmp is not active: ${os.tmpdir()}`);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "it's spaced "));
+  try {
+    const target = path.join(dir, 'out file.txt').replace(/\\/g, '/');
+    const bash = process.platform === 'win32' && fs.existsSync('C:/Program Files/Git/bin/bash.exe') ? 'C:/Program Files/Git/bin/bash.exe' : 'bash';
+    const r = spawnSync(bash, ['-c', `node -e "require('fs').writeFileSync(process.argv[1], 'ok')" ${shArg(target)}`], { encoding: 'utf8' });
+    assert.equal(r.status, 0, r.stderr);
+    assert.equal(fs.readFileSync(target, 'utf8'), 'ok');
+    // Windows forbids " in a file name; POSIX (the Mini, CI) also proves the escaped quote.
+    const hook = path.join(dir, process.platform === 'win32' ? 'hook q.cjs' : 'hook "q".cjs');
+    fs.writeFileSync(hook, "process.env.HOOK_RAN = '1'; require('fs').writeFileSync(process.env.HOOK_OUT, 'hooked');");
+    const out = path.join(dir, 'hooked.txt');
+    const n = spawnSync(process.execPath, ['-e', ''], { encoding: 'utf8', env: { ...process.env, NODE_OPTIONS: nodeRequireOption(hook), HOOK_OUT: out } });
+    assert.equal(n.status, 0, n.stderr);
+    assert.equal(fs.readFileSync(out, 'utf8'), 'hooked');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
   }
 });

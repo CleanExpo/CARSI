@@ -1,6 +1,7 @@
 // node --test scripts/course-lock.test.mjs
 // Red legs are kept alive by one mutation table (bottom of this file): each row damages a temp
 // copy of course-lock.mjs and names the tests that MUST fail against it.
+import './fixtures/course-doctor/spaced-tmp.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -8,6 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { nodeRequireOption } from './lib/shell-quote.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 // COURSE_LOCK_UNDER_TEST points the whole file at another copy of the module: how a test is
@@ -374,7 +376,7 @@ fs.linkSync = function (a, b) { const r = link.call(this, a, b); if (inLock(b)) 
   const locks = path.join(dir, 'locks');
   const r = spawnSync(process.execPath, [CLI, 'claim', 'k4', '--holder', 'alpha'], {
     encoding: 'utf8',
-    env: { ...process.env, COURSE_LOCK_DIR: locks, NODE_OPTIONS: `--require ${hook.replace(/\\/g, '/')}` },
+    env: { ...process.env, COURSE_LOCK_DIR: locks, NODE_OPTIONS: nodeRequireOption(hook) },
   });
   assert.equal(r.status, 9, `the hook must have killed the claim: ${r.stderr}`);
   const f = lockFile(locks, 'k4');

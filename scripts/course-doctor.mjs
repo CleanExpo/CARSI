@@ -8,6 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawn, spawnSync } from 'node:child_process';
+import { shArg, nodeRequireOption } from './lib/shell-quote.mjs';
 import { fileURLToPath } from 'node:url';
 import { isEntryPoint } from './lib/is-entry-point.mjs';
 
@@ -274,7 +275,7 @@ export function receiptProvenance(repo, slug, o = {}) {
 
 /** Script files named in the commands a plan runs, plus the doctor itself. */
 export function toolFiles(commands) {
-  const found = new Set(['scripts/course-doctor.mjs']);
+  const found = new Set(['scripts/course-doctor.mjs', 'scripts/lib/shell-quote.mjs', 'scripts/lib/is-entry-point.mjs']);
   for (const c of commands) for (const m of c.matchAll(/(?:^|[\s"'=])(?:\.\/)?(scripts\/[A-Za-z0-9_.\/-]+\.mjs|src\/[A-Za-z0-9_.\/-]+\.test\.tsx?|config\/vitest\.config\.ts)/g)) found.add(m[1]);
   return [...found].sort();
 }
@@ -549,9 +550,10 @@ export function expandCheck(check, slug, scripts, baseline, testFiles = []) {
     if (check.override.command === '@vitest-course') {
       if (!testFiles.length) throw new Error('no src unit test reads data/courses without naming another course; test:unit cannot be scoped');
       // The generated Prisma client is not in the sandbox; generating it needs no network or database.
-      return `DATABASE_URL=postgresql://doctor:doctor@localhost:5432/doctor node node_modules/prisma/build/index.js generate && node node_modules/vitest/vitest.mjs run --config config/vitest.config.ts ${testFiles.join(' ')}`;
+      return `DATABASE_URL=postgresql://doctor:doctor@localhost:5432/doctor node node_modules/prisma/build/index.js generate && node node_modules/vitest/vitest.mjs run --config config/vitest.config.ts ${testFiles.map(shArg).join(' ')}`;
     }
-    cmd = check.override.command.replace(/\{slug\}/g, slug).replace(/\{baseline\}/g, baseline.split(path.sep).join('/'));
+    // Substituted values are quoted words: a sandbox under a folder with a space must stay one argument.
+    cmd = check.override.command.replace(/\{slug\}/g, () => shArg(slug)).replace(/\{baseline\}/g, () => shArg(baseline.split(path.sep).join('/')));
   }
   const m = cmd.match(/^npm run ([^ ]+)(?: -- (.*))?$/);
   if (m && scripts[m[1]] != null) return scripts[m[1]] + (m[2] ? ' ' + m[2] : '');
@@ -593,7 +595,7 @@ function makeProbe(sandbox, slug) {
   fs.writeFileSync(hook, READ_HOOK);
   const real = fs.realpathSync.native(sandbox);
   const watch = [sandbox, real].flatMap((b) => [path.join(b, 'data', 'courses', slug), path.join(b, 'public', 'courses', slug)]).join(';');
-  return { log: path.join(dir, 'reads.log'), env: { NODE_OPTIONS: `--require ${hook.replace(/\\/g, '/')}`, DOCTOR_WATCH: watch, DOCTOR_LOG: path.join(dir, 'reads.log') } };
+  return { log: path.join(dir, 'reads.log'), env: { NODE_OPTIONS: nodeRequireOption(hook), DOCTOR_WATCH: watch, DOCTOR_LOG: path.join(dir, 'reads.log') } };
 }
 
 const liveChildren = new Set();
