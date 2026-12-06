@@ -97,7 +97,7 @@ const whyCards = [
 
 export default async function CommercialCleaningIndustryPage() {
   return (
-    <IndustryPageLayout>
+    <IndustryPageLayout slug="commercial-cleaning">
       <FAQSchema questions={faqs} />
       <IndustryHero
         icon={Sparkles}

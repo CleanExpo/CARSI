@@ -11,5 +11,9 @@ Stable `data-carsi-event` names. Clicks are collected app-wide by `CarsiProductE
 | `role_guide_start`     | Role-guides hub page view (once per mount) | `hub` — `RoleGuideHubViewTracker` on `/role-guides` |
 | `marketing_pack_build` | Pack build button                 | `coaching-marketing`                                 |
 | `employer_trust_cta`   | Employer / manager trust card     | `role-guide:nsw-builders:employer-2`                 |
+| `coaching_cta`         | Homepage hero, Training menu, **Start coaching** on `/ccw-training` | `home:hero`, `nav:training-menu`, `ccw-training:subscribe` |
+| `coaching_cta`         | Role-guides pathfinder card       | `hub:pathfinder:coaching`                            |
+
+**Context allow-list:** `isValidCarsiContext` in `src/lib/analytics/consent.ts` (must match every `data-carsi-context` in the tree).
 
 Constants: `src/lib/analytics/carsi-events.ts`.

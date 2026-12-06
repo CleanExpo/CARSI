@@ -83,7 +83,7 @@ export default async function Home() {
   ];
 
   return (
-    <div id="main-content" className="min-h-screen bg-[#fafbfc] text-slate-900">
+    <main id="main-content" className="min-h-screen bg-[#fafbfc] text-slate-900">
       <FAQSchema questions={faqs} />
       <PublicNavbar tone="light" />
       <AnimatedHero benefits={benefits} />
@@ -113,6 +113,6 @@ export default async function Home() {
 
       <PublicFooter tone="light" />
       <FloatingChatGate />
-    </div>
+    </main>
   );
 }

@@ -15,7 +15,7 @@ export type LearnerNavItem = {
   icon: LucideIcon;
 };
 
-/** Primary learner IA. Contextual tools stay off this list. */
+/** Primary learner IA. Pathway/team entries use {@link LearnerContextualNavBlock} (entitlement + explainers). */
 export const LEARNER_NAV_PRIMARY: LearnerNavItem[] = [
   { href: '/dashboard', label: 'Home', icon: Home },
   { href: '/dashboard/student', label: 'My Learning', icon: GraduationCap },

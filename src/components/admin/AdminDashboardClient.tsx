@@ -25,6 +25,7 @@ import {
   YAxis,
 } from 'recharts';
 
+import { AdminOpsQueue } from '@/components/admin/AdminOpsQueue';
 import { AdminPagination } from '@/components/admin/AdminPagination';
 import { formatAdminDate } from '@/components/admin/admin-learner-ui';
 import { useAdminListPaging } from '@/components/admin/use-admin-list-paging';
@@ -195,6 +196,8 @@ export function AdminDashboardClient({ data }: { data: AdminDashboardClientData 
           ))}
         </div>
       </header>
+
+      <AdminOpsQueue />
 
       <section className="relative mb-8 grid gap-4 xl:grid-cols-12">
         <div className="overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#1a1408] via-[#0c1018] to-[#0a1220] p-6 xl:col-span-7">

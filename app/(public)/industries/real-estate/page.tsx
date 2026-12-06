@@ -99,7 +99,7 @@ const whyCards = [
 
 export default async function RealEstateIndustryPage() {
   return (
-    <IndustryPageLayout>
+    <IndustryPageLayout slug="real-estate">
       <FAQSchema questions={faqs} />
       <IndustryHero
         icon={Home}

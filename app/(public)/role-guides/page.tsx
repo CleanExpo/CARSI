@@ -2,6 +2,7 @@ import { RoleGuideHubViewTracker } from '@/components/analytics/RoleGuideHubView
 import { PlatformContextualNext } from '@/components/marketing/platform/PlatformPagePattern';
 import { RoleGuidesHubPathfinder } from '@/components/marketing/RoleGuidesHubPathfinder';
 import { RoleGuidesHubGrid, RoleGuidesHubHero } from '@/components/marketing/RoleGuidesHub';
+import { RoleGuidesHubIndustriesBridge } from '@/components/marketing/RoleGuidesHubIndustriesBridge';
 import { StaticMarketingClosingCta } from '@/components/marketing/StaticMarketingClosingCta';
 import { getPublicSiteUrl } from '@/lib/env/public-url';
 import { ROLE_GUIDES_HUB_PATH } from '@/lib/marketing/role-guides-path';
@@ -34,6 +35,7 @@ export default function ForRoleGuidesHubPage() {
       <RoleGuidesHubHero />
       <RoleGuidesHubPathfinder />
       <RoleGuidesHubGrid />
+      <RoleGuidesHubIndustriesBridge />
       <PlatformContextualNext current={ROLE_GUIDES_HUB_PATH} />
       <StaticMarketingClosingCta />
     </>

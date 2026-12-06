@@ -72,7 +72,7 @@ const whyCards = [
 
 export default async function ChildcareIndustryPage() {
   return (
-    <IndustryPageLayout>
+    <IndustryPageLayout slug="childcare">
       <IndustryHero
         icon={Baby}
         industryName="Childcare Industry"

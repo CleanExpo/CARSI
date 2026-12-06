@@ -10,26 +10,26 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          'bg-primary text-primary-foreground shadow-sm hover:bg-primary/90 active:scale-[0.98] transition-transform',
+          'bg-primary text-primary-foreground shadow-sm hover:bg-primary/90 motion-safe:active:scale-[0.98] motion-reduce:active:scale-100 transition-transform',
         destructive:
-          'bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90 active:scale-[0.98]',
+          'bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90 motion-safe:active:scale-[0.98] motion-reduce:active:scale-100',
         outline:
-          'border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground active:scale-[0.98]',
+          'border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground motion-safe:active:scale-[0.98] motion-reduce:active:scale-100',
         secondary:
-          'bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80 active:scale-[0.98]',
-        ghost: 'hover:bg-accent hover:text-accent-foreground active:scale-[0.98]',
+          'bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80 motion-safe:active:scale-[0.98] motion-reduce:active:scale-100',
+        ghost: 'hover:bg-accent hover:text-accent-foreground motion-safe:active:scale-[0.98] motion-reduce:active:scale-100',
         link: 'text-primary underline-offset-4 hover:underline',
         // New enhanced variants
         gradient:
-          'bg-gradient-brand text-white shadow-md hover:shadow-lg hover:shadow-brand-primary/25 active:scale-[0.98] transition-all duration-normal',
-        glow: 'bg-primary text-primary-foreground shadow-glow hover:shadow-[0_0_30px_-5px_hsl(var(--brand-primary)/0.6)] active:scale-[0.98] transition-all duration-normal',
+          'bg-gradient-brand text-white shadow-md hover:shadow-lg hover:shadow-brand-primary/25 motion-safe:active:scale-[0.98] motion-reduce:active:scale-100 transition-all duration-normal',
+        glow: 'bg-primary text-primary-foreground shadow-glow hover:shadow-[0_0_30px_-5px_hsl(var(--brand-primary)/0.6)] motion-safe:active:scale-[0.98] motion-reduce:active:scale-100 transition-all duration-normal',
         'glow-accent':
-          'bg-accent text-accent-foreground shadow-glow-accent hover:shadow-[0_0_30px_-5px_hsl(var(--brand-accent)/0.6)] active:scale-[0.98] transition-all duration-normal',
+          'bg-accent text-accent-foreground shadow-glow-accent hover:shadow-[0_0_30px_-5px_hsl(var(--brand-accent)/0.6)] motion-safe:active:scale-[0.98] motion-reduce:active:scale-100 transition-all duration-normal',
         success:
-          'bg-success text-success-foreground shadow-sm hover:bg-success/90 active:scale-[0.98]',
+          'bg-success text-success-foreground shadow-sm hover:bg-success/90 motion-safe:active:scale-[0.98] motion-reduce:active:scale-100',
         warning:
-          'bg-warning text-warning-foreground shadow-sm hover:bg-warning/90 active:scale-[0.98]',
-        info: 'bg-info text-info-foreground shadow-sm hover:bg-info/90 active:scale-[0.98]',
+          'bg-warning text-warning-foreground shadow-sm hover:bg-warning/90 motion-safe:active:scale-[0.98] motion-reduce:active:scale-100',
+        info: 'bg-info text-info-foreground shadow-sm hover:bg-info/90 motion-safe:active:scale-[0.98] motion-reduce:active:scale-100',
       },
       size: {
         default: 'h-10 px-4 py-2',

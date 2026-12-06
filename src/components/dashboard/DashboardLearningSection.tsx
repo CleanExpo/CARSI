@@ -11,6 +11,7 @@ import type { OnboardingProgramRow } from '@/lib/server/onboarding-programs';
 import { CecRenewalFigure, CecRenewalStatus } from '@/components/lms/CecRenewalStatus';
 import { renewalProgress } from '@/lib/renewal-progress';
 import { isEnrollmentCompleted } from '@/lib/lms/enrollment-completion';
+import { LearnerJourneyEmptyGuidance } from '@/components/lms/LearnerJourneyEmptyGuidance';
 import { LearnerLearningJourneyPanel } from '@/components/lms/LearnerLearningJourneyPanel';
 import { hasLearnerJourneyContent } from '@/lib/lms/learner-journey-content';
 import type { LearnerLearningJourneyPayload } from '@/types/learner-learning-journey';
@@ -511,6 +512,8 @@ export function DashboardLearningSection({
             className="border-0 bg-transparent p-0 shadow-none ring-0"
           />
         </section>
+      ) : dbConfigured && enrollments.length === 0 ? (
+        <LearnerJourneyEmptyGuidance />
       ) : null}
 
       {recommended.length > 0 ? (

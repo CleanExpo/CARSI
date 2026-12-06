@@ -2,7 +2,9 @@
 
 **Linear:** [UNI-3476](https://linear.app/unite-group/issue/UNI-3476/improve-carsi-product-experience-coaching-conversion-release-quality) · **Traceability:** `docs/product/UNI-3476-delivery-traceability.md`
 
-**When:** After deploy to staging or production, or before a founder/partner demo.
+**Full release process (PX-P1-04):** `docs/runbooks/release-verification.md` · **Evidence template:** `docs/templates/release-verification-record.md` · **Pre-deploy bundle:** `npm run verify:release-candidate`
+
+**When:** After deploy to staging or production, or before a founder/partner demo. This smoke is **one part** of release verification — not sufficient alone for `release_ready`.
 
 ## Automated gate (local or CI-shaped)
 
@@ -20,7 +22,7 @@ This runs unit tests on conversion/coaching summary helpers, coaching visual she
 
 1. **Free course stranger** — register from a free course CTA → complete confirm flow if shown → land on lesson 1 (`confirmFreeEnrolment` path).
 2. **Paid course stranger** — catalogue → checkout → open lesson 1 (covered by `paid-course-buy-walk` PG test on CI when DB available).
-3. **Membership / coaching** — `/ccw-training` shows checkout or honest disabled state; portal locked home matches.
+3. **Membership / coaching** — header **Training & pricing** → Pricing & membership or Business Coaching; `/ccw-training` shows checkout or honest disabled state; portal locked home matches.
 
 ### Role guides (GP-661)
 
@@ -41,4 +43,5 @@ This runs unit tests on conversion/coaching summary helpers, coaching visual she
 
 ### Record
 
+- File `docs/templates/release-verification-record.md` → `docs/evidence/release-records/YYYY-MM-DD-<sha>.md`
 - Note pass/fail + environment URL in Linear or weekly digest template (`docs/product/weekly-founder-digest-template.md`).

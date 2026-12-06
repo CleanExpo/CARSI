@@ -99,7 +99,7 @@ const whyCards = [
 
 export default async function EmergencyManagementIndustryPage() {
   return (
-    <IndustryPageLayout>
+    <IndustryPageLayout slug="emergency-management">
       <FAQSchema questions={faqs} />
       <IndustryHero
         icon={AlertTriangle}

@@ -545,9 +545,23 @@ const FIXED_PARAM_VALUES: ReadonlyMap<string, ReadonlySet<string>> = new Map([
   ['checkout_enabled', new Set(['true', 'false', '1', '0'])],
 ]);
 const SLUG_VALUE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-/** Product-excellence contexts: hub, coaching-marketing, catalogue:slug, role-guide:slug, role-guide:slug:start-N. */
-const CARSi_CONTEXT_VALUE =
-  /^(?:hub(?::[a-z0-9-]+){0,2}|coaching-marketing|catalogue:[a-z0-9-]+|role-guide:[a-z0-9-]+(?::(?:start-[1-3]|employer-[1-9]|catalogue-fallback))?)$/;
+const CTX_SEG = '[a-z0-9]+(?:-[a-z0-9]+)*';
+/** Product-excellence contexts — must match `data-carsi-context` in UI and docs/product/analytics-events.md. */
+const CARSi_CONTEXT_VALUE = new RegExp(
+  '^' +
+    '(?:' +
+    [
+      `hub(?::${CTX_SEG}){0,2}`,
+      'coaching-marketing',
+      `catalogue:${CTX_SEG}`,
+      `role-guide:${CTX_SEG}(?::(?:start-[1-3]|employer-[1-9]|catalogue-fallback))?`,
+      `learner-journey:(?:lesson|quiz|interactive|skill-gap|pathway|recommendation):${CTX_SEG}`,
+      `interactive-hub:(?:open-dashboard|start:${CTX_SEG}|course:${CTX_SEG})`,
+      `(?:home|nav):${CTX_SEG}`,
+      'ccw-training:subscribe',
+    ].join('|') +
+    ')$'
+);
 
 /** Rejects forged or mistyped `data-carsi-context` before anything is sent (GP-731). */
 export function isValidCarsiContext(value: string): boolean {
