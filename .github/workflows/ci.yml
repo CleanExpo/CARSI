@@ -381,6 +381,30 @@ jobs:
       - name: Type check
         run: npm run type-check
 
+  # Course tooling (course-doctor, course-lock). Its own job: the suite builds a sandbox per
+  # planted fault and runs for many minutes, so it must not share frontend-tests' time budget.
+  # The doctor excludes this command from its own run (class doctor-self-test).
+  course-tools-tests:
+    name: Course Tools Tests
+    needs: [dependency-verification]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Course tools tests
+        run: npm run test:course-tools
+
   unit-tests:
     name: Unit Tests
     needs: [dependency-verification]
