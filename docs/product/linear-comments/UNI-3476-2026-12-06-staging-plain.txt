@@ -1,7 +1,7 @@
 Engineering Update — UNI-3476 product excellence bundle — 6 Dec 2026
 
 Status: Pushed to GitHub staging branch for Phill review (not production deploy)
-Base: main at GP-536 merge (7522ffb2) plus product excellence delivery
+Commit: da1e39e3 on staging branch (main at 7522ffb2 plus product excellence delivery)
 Engineering focus: Release quality, learner UX, conversion navigation, analytics reliability, coaching journey hardening
 
 1. Overall outcome

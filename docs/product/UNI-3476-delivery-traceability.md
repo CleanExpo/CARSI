@@ -49,6 +49,6 @@ npm run verify:release-candidate
 | Date       | SHA (local `main`, pre-push) | `verify:product-excellence` | Notes |
 | ---------- | ---------------------------- | --------------------------- | ----- |
 | 2026-11-29 | `4833028b` (local `main`)    | PASS                        | LMS journey UI polish, Phase 5 CTA contexts, `hasLearnerJourneyContent` in smoke |
-| 2026-12-06 | `staging` branch (pre-push) | PASS (local)                | PX-P1/P2/P3 product excellence bundle; analytics context allow-list; release verification runbook |
+| 2026-12-06 | `da1e39e3` (`staging`)      | PASS (local)                | PX-P1/P2/P3 product excellence bundle; analytics context allow-list; release verification runbook |
 
 Record date, branch SHA, and pass/fail in Linear when closing UNI-3476.
