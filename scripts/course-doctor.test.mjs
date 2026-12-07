@@ -13,6 +13,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import * as doctor from './course-doctor.mjs';
 import { shArg, nodeRequireOption } from './lib/shell-quote.mjs';
+import { makeRepo as makeCourseRepo } from './fixtures/course-status/make-repo.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, '..');
@@ -1217,4 +1218,83 @@ test('quoting: the temp folder has a space, and a quoted path survives bash and 
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+// ---------------------------------------------------------------- environment error (a tool that is not installed)
+// GP-809 on the Mac Mini: node_modules was an old install without tsx; check:iicrc-compliance printed
+// "Cannot find package 'tsx'" and the doctor reported a content FAIL for every raw CEC line in the repository.
+// A missing tool is an environment error with its own exit code (3), never a content FAIL.
+
+function envFixture(t, { installed = [], declared = ['tsx', 'vitest'], checkSource = 'process.exit(0);\n' } = {}) {
+  const f = makeCourseRepo({ statusScript: null });
+  t.after(f.cleanup);
+  fs.writeFileSync(path.join(f.repo, 'package.json'), JSON.stringify({ scripts: { 'test:course-tools': 'true' }, devDependencies: Object.fromEntries(declared.map((n) => [n, '1.0.0'])) }));
+  fs.mkdirSync(path.join(f.repo, 'node_modules', '.bin'), { recursive: true });
+  for (const n of installed) {
+    fs.mkdirSync(path.join(f.repo, 'node_modules', n), { recursive: true });
+    fs.writeFileSync(path.join(f.repo, 'node_modules', n, 'package.json'), JSON.stringify({ name: n, version: '1.0.0' }));
+  }
+  fs.writeFileSync(path.join(f.repo, 'scripts', 'check-zz.mjs'), checkSource);
+  const receipts = path.join(f.base, 'receipts');
+  const run = () => {
+    const r = spawnSync(process.execPath, [path.join(f.repo, 'scripts', 'course-doctor.mjs'), 'zz-course', '--receipt-dir', receipts], { cwd: f.repo, encoding: 'utf8', timeout: 300000, env: { ...process.env, COURSE_DOCTOR_PROCESS_LIST: path.join(f.base, 'ps.txt') } });
+    return { status: r.status, out: `${r.stdout || ''}${r.stderr || ''}`, receipt: fs.existsSync(path.join(receipts, 'zz-course.json')) ? JSON.parse(fs.readFileSync(path.join(receipts, 'zz-course.json'), 'utf8')) : null };
+  };
+  fs.writeFileSync(path.join(f.base, 'ps.txt'), 'node unrelated\n');
+  return { f, run };
+}
+
+test('environment error: missingPackages names a declared package that node_modules does not hold', (t) => {
+  const { f } = envFixture(t, { installed: ['vitest'] });
+  assert.deepEqual(doctor.missingPackages(f.repo), ['tsx']);
+  fs.mkdirSync(path.join(f.repo, 'node_modules', 'tsx'), { recursive: true });
+  fs.writeFileSync(path.join(f.repo, 'node_modules', 'tsx', 'package.json'), '{}');
+  assert.deepEqual(doctor.missingPackages(f.repo), []);
+});
+
+test('environment error: a declared tool that is not installed exits 3 before any check runs, and the receipt says ENVIRONMENT', (t) => {
+  const { f, run } = envFixture(t, { installed: ['vitest'] });
+  const r = run();
+  assert.equal(r.status, 3, r.out);
+  assert.match(r.out, /RESULT ENVIRONMENT-ERROR/);
+  assert.match(r.out, /tsx/);
+  assert.doesNotMatch(r.out, /check-zz/, 'no content check may run when the install is stale');
+  assert.doesNotMatch(r.out, /RESULT (PASS|FAIL)/);
+  assert.equal(r.receipt && r.receipt.result, 'ENVIRONMENT');
+  void f;
+});
+
+test('environment error: green twin with tsx installed reaches a content verdict and exits 0', (t) => {
+  const { run } = envFixture(t, { installed: ['vitest', 'tsx'] });
+  const r = run();
+  assert.equal(r.status, 0, r.out);
+  assert.match(r.out, /RESULT PASS/);
+  assert.equal(r.receipt.result, 'PASS');
+});
+
+test('environment error: a check that cannot load an installed-looking package is an environment error, not a content FAIL', (t) => {
+  const { run } = envFixture(t, {
+    installed: ['vitest', 'tsx'],
+    checkSource: "console.error(\"Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'left-pad' imported from /somewhere/x.mjs\");\nprocess.exit(1);\n",
+  });
+  const r = run();
+  assert.equal(r.status, 3, r.out);
+  assert.match(r.out, /RESULT ENVIRONMENT-ERROR/);
+  assert.match(r.out, /left-pad/);
+  assert.doesNotMatch(r.out, /RESULT FAIL/);
+  assert.equal(r.receipt.result, 'ENVIRONMENT');
+});
+
+test('environment error: an ordinary content failure still exits 1 (the control for the leg above)', (t) => {
+  const { run } = envFixture(t, { installed: ['vitest', 'tsx'], checkSource: "console.error('lesson one has a problem');\nprocess.exit(1);\n" });
+  const r = run();
+  assert.equal(r.status, 1, r.out);
+  assert.match(r.out, /RESULT FAIL/);
+  assert.equal(r.receipt.result, 'FAIL');
+});
+
+test('environment error: a missing relative module in a check is a code bug (exit 1), not a missing tool', (t) => {
+  const { run } = envFixture(t, { installed: ['vitest', 'tsx'], checkSource: "console.error(\"Error [ERR_MODULE_NOT_FOUND]: Cannot find module './helper.mjs' imported from /somewhere/x.mjs\");\nprocess.exit(1);\n" });
+  const r = run();
+  assert.equal(r.status, 1, r.out);
 });

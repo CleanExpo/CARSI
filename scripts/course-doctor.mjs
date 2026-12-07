@@ -2,7 +2,8 @@
 // course-doctor: run every course-relevant ci.yml step against a sandbox holding one course.
 // Usage: node scripts/course-doctor.mjs <slug> [--holder <id>] [--only <check>]... [--overlay <dir>]
 //        [--ci-yml <file>] [--exclusions <file>] [--receipt-dir <dir>]
-// Exit: 0 only with no FAIL and at least one PASS; 1 on any FAIL; 2 on a usage error.
+// Exit: 0 only with no FAIL and at least one PASS; 1 on any FAIL; 2 on a usage error; 3 on an environment error
+// (a package named in package.json is not installed, or a check could not load one): no content verdict was reached.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -12,6 +13,7 @@ import { shArg, nodeRequireOption } from './lib/shell-quote.mjs';
 import { fileURLToPath } from 'node:url';
 import { isEntryPoint } from './lib/is-entry-point.mjs';
 
+export const EXIT_ENVIRONMENT = 3; // the doctor could not run checks: a tool or install is missing
 export const PER_CHECK_TIMEOUT_MS = 900000; // COURSE_DOCTOR_TIMEOUT_MS overrides it per run
 export const STORAGE_UNIT_UUID = '26197317-E479-4856-A823-11F9999EC1CD';
 
@@ -140,6 +142,16 @@ export function statusFromExit(code) {
   return code === 0 ? 'PASS' : 'FAIL';
 }
 
+/**
+ * The bare package a failed check could not load ("Cannot find package 'tsx' imported from ..."), or null.
+ * Relative and absolute specifiers are code bugs in the repository, not a missing tool, so they stay a FAIL.
+ */
+export function missingToolIn(output) {
+  const m = String(output).match(/(?:ERR_MODULE_NOT_FOUND|MODULE_NOT_FOUND)[^\n]*?Cannot find (?:package|module) '([^'\n]+)'|Cannot find (?:package|module) '([^'\n]+)'[^\n]*?imported from/);
+  const name = m && (m[1] || m[2]);
+  return name && !name.startsWith('.') && !name.startsWith('/') && !/^[A-Za-z]:[\\/]/.test(name) ? name : null;
+}
+
 const EXCLUSION_CLASSES = new Set(['setup-or-checker-self-test', 'not-course-content', 'unproven', 'needs-database', 'needs-network', 'doctor-self-test']);
 // How a not-course-content claim is proved: 'probe' = the read probe saw zero reads under the course folders
 // (checked by a test that runs every such entry with --probe-reads); 'fault' = a planted fault the check opens.
@@ -172,9 +184,11 @@ export function summarise(results, { partial = false } = {}) {
   const n = (s) => results.filter((r) => r.status === s).length;
   const failed = n('FAIL');
   const passed = n('PASS');
+  const env = n('ENV');
   const ciPassed = results.filter((r) => r.status === 'PASS' && r.ci).length;
   return {
-    result: failed === 0 && (partial ? passed >= 1 : ciPassed >= 1) ? 'PASS' : 'FAIL',
+    result: env > 0 ? 'ENVIRONMENT' : failed === 0 && (partial ? passed >= 1 : ciPassed >= 1) ? 'PASS' : 'FAIL',
+    environment: env,
     checks: results.length,
     passed,
     failed,
@@ -383,10 +397,36 @@ function psList() {
   return { text: r.stdout };
 }
 
+/**
+ * Packages named in package.json (dependencies and devDependencies) that node_modules does not hold.
+ * A tool that is declared but not installed (tsx, vitest, eslint ...) is an environment fault: a check
+ * that needs it cannot say anything about the course. Returns [] when package.json cannot be read, so the
+ * caller's own plan-loading error is the one that is reported.
+ */
+export function missingPackages(repo) {
+  let pkg;
+  try {
+    pkg = JSON.parse(fs.readFileSync(path.join(repo, 'package.json'), 'utf8'));
+  } catch {
+    return [];
+  }
+  const names = Object.keys({ ...pkg.dependencies, ...pkg.devDependencies });
+  return names.filter((n) => !fs.existsSync(path.join(repo, 'node_modules', ...n.split('/'), 'package.json'))).sort();
+}
+
+/** The text one stale-install problem shows. */
+export function stalePackagesMessage(repo, missing) {
+  return `node_modules in ${repo} is stale: ${missing.length} package(s) named in package.json are not installed (${missing.slice(0, 6).join(', ')}${missing.length > 6 ? ', ...' : ''}); run npm ci in this worktree, then retry`;
+}
+
 /** Returns a list of problem strings; empty means the environment is ready. */
 export function checkEnvironment(repo) {
   const problems = [];
   if (!fs.existsSync(path.join(repo, 'node_modules', '.bin'))) problems.push(`node_modules is missing or incomplete in ${repo}; run npm ci once, then retry`);
+  else {
+    const missing = missingPackages(repo);
+    if (missing.length) problems.push(stalePackagesMessage(repo, missing));
+  }
   const ps = psList();
   if (ps.error) problems.push(ps.error);
   else {
@@ -748,6 +788,18 @@ export async function runCli(argv, repo = path.resolve(path.dirname(fileURLToPat
     const probs = checkEnvironment(repo);
     record('environment', probs.length ? 'FAIL' : 'PASS', (Date.now() - e0) / 1000, probs.map((p) => `    ${p}`).join('\n'));
   }
+  // A declared tool that is not installed is an environment error, never a content FAIL: stop before any
+  // check runs (whether or not the environment step was asked for) and exit 3.
+  if (!o.forceRun) {
+    const missing = missingPackages(repo);
+    if (missing.length) {
+      const why = stalePackagesMessage(repo, missing);
+      if (!want('environment')) console.log(`environment FAIL 0.0s\n    ${why}`);
+      console.log(`course-doctor: RESULT ENVIRONMENT-ERROR checks_run=0 reason=${why}`);
+      writeReceipt({ result: 'ENVIRONMENT', reason: why, ...provenance, ran_at: new Date().toISOString(), host: os.hostname() });
+      return EXIT_ENVIRONMENT;
+    }
+  }
   const parsedMin = config.minParsedSteps ?? 0;
   const runMin = config.minRunSteps ?? 0;
   if (steps.length < parsedMin || plan.run.length < runMin) record('ci-plan', 'FAIL', 0, `    parsed ${steps.length} run steps, expected >= ${parsedMin}; plan runs ${plan.run.length}, expected >= ${runMin}; ci.yml layout or the exclusions file has drifted`);
@@ -768,6 +820,7 @@ export async function runCli(argv, repo = path.resolve(path.dirname(fileURLToPat
     }
   };
   let snapshotHash = null;
+  const envReasons = [];
   const onSig = () => {
     for (const c of liveChildren) killTree(c);
     cleanup();
@@ -830,7 +883,16 @@ export async function runCli(argv, repo = path.resolve(path.dirname(fileURLToPat
         }
       };
       await Promise.all(Array.from({ length: Math.min(4, runnable.length) }, worker));
-      runnable.forEach((c, i) => record(c.name, statusFromExit(settled[i].code), settled[i].secs, `    command: ${c.command}\n${tail(settled[i].out, 60)}`, true));
+      runnable.forEach((c, i) => {
+        let status = statusFromExit(settled[i].code);
+        const tool = status === 'FAIL' ? missingToolIn(settled[i].out) : null;
+        if (tool) {
+          status = 'ENV';
+          envReasons.push(`${c.name} could not load package '${tool}'; the install in ${repo} is missing it. Run npm ci in this worktree, then retry`);
+        }
+        record(c.name, status, settled[i].secs, `    command: ${c.command}\n${tail(settled[i].out, 60)}`, true);
+        if (status === 'ENV') console.log(`    environment error: ${envReasons[envReasons.length - 1]}`);
+      });
       runnable.forEach((c, i) => {
         if (!probes[i]) return;
         const hits = fs.existsSync(probes[i].log) ? fs.readFileSync(probes[i].log, 'utf8').split('\n').filter(Boolean) : [];
@@ -866,8 +928,8 @@ export async function runCli(argv, repo = path.resolve(path.dirname(fileURLToPat
     if (!partial) {
       writeReceipt({ result: sum.result, per_check: results, ...provenance, course_tree_hash: snapshotHash, ran_at: new Date().toISOString(), host: os.hostname() });
     }
-    console.log(`course-doctor: RESULT ${sum.result} checks=${sum.checks} passed=${sum.passed} failed=${sum.failed} skipped=${sum.skipped} ci_steps_parsed=${provenance.ci_steps_parsed} ci_checks_run=${provenance.ci_checks_run} excluded=${provenance.excluded} ci_sha256=${provenance.ci_sha256.slice(0, 12)} exclusions_sha256=${provenance.exclusions_sha256.slice(0, 12)} total_seconds=${total.toFixed(1)}`);
-    return sum.result === 'PASS' ? 0 : 1;
+    console.log(`course-doctor: RESULT ${sum.result === 'ENVIRONMENT' ? 'ENVIRONMENT-ERROR' : sum.result} checks=${sum.checks} passed=${sum.passed} failed=${sum.failed} skipped=${sum.skipped} ci_steps_parsed=${provenance.ci_steps_parsed} ci_checks_run=${provenance.ci_checks_run} excluded=${provenance.excluded} ci_sha256=${provenance.ci_sha256.slice(0, 12)} exclusions_sha256=${provenance.exclusions_sha256.slice(0, 12)} total_seconds=${total.toFixed(1)}`);
+    return sum.result === 'PASS' ? 0 : sum.result === 'ENVIRONMENT' ? EXIT_ENVIRONMENT : 1;
   } finally {
     cleanup();
     process.off('SIGINT', onSig);
