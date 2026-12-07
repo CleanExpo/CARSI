@@ -129,6 +129,7 @@ function stepInputs(repo, slug) {
   try {
     files = courseInputs(repo, slug);
   } catch (e) {
+    if (e.code === 'DELETED_COURSE_INPUT') return step(3, 'FAIL', `course-inputs dirty: ${firstLine(e)}`);
     return step(3, 'UNKNOWN', firstLine(e));
   }
   if (!files.length) return step(3, 'UNKNOWN', 'empty course input list');

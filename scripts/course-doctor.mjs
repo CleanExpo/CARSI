@@ -218,19 +218,37 @@ function walk(dir, base, out) {
  */
 export function courseInputs(root, slug) {
   if (!fs.existsSync(path.join(root, '.git'))) throw new Error(`courseInputs needs a git work tree; ${root} has no .git`);
-  const r = spawnSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z', '--', `data/courses/${slug}`, `public/courses/${slug}`], { cwd: root, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
-  if (r.status !== 0) throw new Error(`git ls-files failed in ${root}: ${r.stderr}`);
-  // Only ENOENT (listed but deleted) means "not a file". Any other stat error must not drop a file silently.
+  const ls = (...a) => {
+    const r = spawnSync('git', ['ls-files', ...a, '-z', '--', `data/courses/${slug}`, `public/courses/${slug}`], { cwd: root, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
+    if (r.status !== 0) throw new Error(`git ls-files failed in ${root}: ${r.stderr}`);
+    return r.stdout.split('\0').filter(Boolean);
+  };
+  const tracked = new Set(ls('--cached'));
+  const listed = new Set([...tracked, ...ls('--others', '--exclude-standard')]);
+  // This is the one owner of "the course's inputs", so every caller (doctor run, sandbox, receipt hash, course-status)
+  // inherits this rule: a committed file missing from the worktree is an error, never a smaller course.
+  // Only an untracked file that vanished after listing is simply not an input. Any other stat error must not drop a file silently.
+  const deleted = [];
   const isFile = (rel) => {
     const p = path.join(root, rel);
     try {
       return fs.statSync(p).isFile();
     } catch (e) {
-      if (e.code === 'ENOENT') return false;
+      if (e.code === 'ENOENT') {
+        if (tracked.has(rel)) deleted.push(rel);
+        return false;
+      }
       throw new Error(`cannot stat course input ${p}: ${e.code || ''} ${e.message}`);
     }
   };
-  const files = [...new Set(r.stdout.split('\0').filter(Boolean))].filter(isFile).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+  const files = [...listed].filter(isFile).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+  if (deleted.length) {
+    deleted.sort();
+    const e = new Error(`committed course input deleted from the worktree: ${deleted.slice(0, 6).join(', ')}${deleted.length > 6 ? `, and ${deleted.length - 6} more` : ''}`);
+    e.code = 'DELETED_COURSE_INPUT';
+    e.deleted = deleted;
+    throw e;
+  }
   if (files.length === 0) {
     const e = new Error(`no course inputs for ${slug} (data/courses/${slug}, public/courses/${slug})`);
     e.code = 'NO_COURSE_INPUTS';
@@ -481,6 +499,11 @@ export function buildSandbox({ repo, slug, overlay, dir = makeSandboxDir() }) {
     const m = rel.match(/^(?:data|public)\/courses\/([^/]+)\//);
     return !!m && others.has(m[1]);
   };
+  try {
+    courseInputs(repo, slug); // refuses a course with a committed file deleted from the worktree
+  } catch (e) {
+    if (e.code !== 'NO_COURSE_INPUTS') throw e; // an overlay-only course has nothing in the repo
+  }
   for (const rel of listFiles(repo)) {
     if (dropped(rel) || rel.startsWith('node_modules/')) continue;
     const src = path.join(repo, rel);

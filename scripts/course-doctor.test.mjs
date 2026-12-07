@@ -1065,6 +1065,39 @@ test('receipt: names the head, the worktree and the tools; two worktrees of one 
   }
 });
 
+test('courseInputs: a committed course file deleted from the worktree fails the doctor, naming it; restored, it passes', async () => {
+  const base = tmp('doctor-deleted');
+  try {
+    const main = path.join(base, 'main');
+    fs.mkdirSync(path.join(main, 'scripts', 'lib'), { recursive: true });
+    installDoctor(main);
+    fs.copyFileSync(path.join(HERE, 'lib', 'is-entry-point.mjs'), path.join(main, 'scripts', 'lib', 'is-entry-point.mjs'));
+    fs.writeFileSync(path.join(main, 'package.json'), JSON.stringify({ scripts: {} }));
+    fs.writeFileSync(path.join(main, 'package-lock.json'), '{}');
+    fs.writeFileSync(path.join(main, '.gitignore'), 'node_modules\n');
+    fs.mkdirSync(path.join(main, 'data', 'courses', 'zz'), { recursive: true });
+    fs.writeFileSync(path.join(main, 'data', 'courses', 'zz', 'a.txt'), 'x');
+    fs.writeFileSync(path.join(main, 'data', 'courses', 'zz', 'b.txt'), 'y');
+    const g = (...a) => assert.equal(spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', ...a], { cwd: main, encoding: 'utf8' }).status, 0, a.join(' '));
+    g('init', '-q');
+    g('add', '-A');
+    g('commit', '-q', '-m', 'one');
+    fs.mkdirSync(path.join(main, 'node_modules', '.bin'), { recursive: true });
+    const { ci, ex } = miniPlan(base, ['node -e "process.exit(0)"', 'npm run test:course-tools']);
+    fs.rmSync(path.join(main, 'data', 'courses', 'zz', 'b.txt'));
+    assert.throws(() => doctor.courseInputs(main, 'zz'), (e) => e.code === 'DELETED_COURSE_INPUT' && /data\/courses\/zz\/b\.txt/.test(e.message));
+    const red = await runIn(main, ['zz', '--ci-yml', ci, '--exclusions', ex, '--receipt-dir', path.join(base, 'rc')]);
+    assert.notEqual(red.status, 0, red.out.slice(-1500));
+    assert.match(red.out, /data\/courses\/zz\/b\.txt/);
+    assert.doesNotMatch(red.out, /RESULT PASS/);
+    g('checkout', '--', 'data/courses/zz/b.txt');
+    const green = await runIn(main, ['zz', '--ci-yml', ci, '--exclusions', ex, '--receipt-dir', path.join(base, 'rc')]);
+    assert.equal(green.status, 0, green.out.slice(-1500));
+  } finally {
+    rmrf(base);
+  }
+});
+
 // ---------------------------------------------------------------- D1 addenda: a failed read must not look clean
 
 test('courseInputs: a stat error other than ENOENT throws naming the path; ENOENT means not a file', () => {
