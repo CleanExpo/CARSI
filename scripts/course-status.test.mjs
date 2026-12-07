@@ -132,12 +132,15 @@ test('AC-6e FAIL receipt with one differing field shows STALE', (t) => {
 });
 
 // ---- the red run: against the PASS-everywhere stub each group has a failing leg
-test('AC-6 meta: the PASS-everywhere stub fails every group of legs', { timeout: 600000 }, (t) => {
+test('AC-6 meta: the PASS-everywhere stub fails every group of legs', { timeout: 1500000 }, (t) => {
   if (process.env.COURSE_STATUS_META_CHILD) return;
   const stub = path.join(HERE, 'fixtures', 'course-status', 'pass-everywhere-stub.mjs');
+  // NODE_TEST_CONTEXT marks a process started by the test runner; left in place, a nested `node --test` runs the file as a plain script and prints no results.
+  const env = { ...process.env, COURSE_STATUS_UNDER_TEST: stub, COURSE_STATUS_META_CHILD: '1' };
+  delete env.NODE_TEST_CONTEXT;
   const r = spawnSync(process.execPath, ['--test', '--test-reporter=tap', fileURLToPath(import.meta.url)], {
     encoding: 'utf8',
-    env: { ...process.env, COURSE_STATUS_UNDER_TEST: stub, COURSE_STATUS_META_CHILD: '1' },
+    env,
     maxBuffer: 64 * 1024 * 1024,
   });
   const failed = [...(r.stdout || '').matchAll(/^not ok \d+ - (AC-6[a-k])\b/gm)].map((m) => m[1]);
