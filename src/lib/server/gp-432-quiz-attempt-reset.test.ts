@@ -209,6 +209,7 @@ describe('GP-432 path 5: every attempt counter ignores voided attempts', () => {
     [join('src', 'lib', 'server', 'lesson-checkpoint.ts'), 'reads the passed attempt only'],
     [join('app', 'api', 'lms', 'quizzes', '[quizId]', 'attempt', 'route.ts'), 'inserts attempts; counts via the helper'],
     [join('src', 'lib', 'lms', 'quiz-seed.ts'), 'mentions the table in a comment only'],
+    [join('src', 'lib', 'server', 'learner-learning-journey.ts'), 'lists recent attempts with voidedAt: null for quiz gaps; never counts them'],
   ]);
   const COUNTER = join('src', 'lib', 'server', 'quiz-attempt-count.ts');
 

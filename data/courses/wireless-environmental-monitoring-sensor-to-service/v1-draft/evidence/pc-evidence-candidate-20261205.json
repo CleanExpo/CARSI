@@ -1,0 +1,296 @@
+{
+  "packet_type": "reference-only evidence candidate; not an approved ledger update",
+  "course": "GP-809 Wireless Environmental Monitoring: Sensor to Service",
+  "review_date_local": "05/12/2026 Australia/Brisbane (AEST)",
+  "source_capture_method": "Public web search results and opened official/technical webpages; no paid research route used.",
+  "authoritative_review_status": "UNVERIFIED/HOLD: candidate prepared by one research agent; no Claude/JEV isolated reviews, deterministic TRD gate, or SME attestation recorded.",
+  "restrictions": [
+    "Do not edit source ledger or claim statuses from this candidate.",
+    "Do not delete GAP history; owner may integrate a proposal while retaining prior GAP reason/history.",
+    "No paid API, credits, or research-model calls used.",
+    "No IICRC standards text used."
+  ],
+  "candidates": [
+    {
+      "claim_id": "WEM026",
+      "existing_gap": "Australia mandatory security standards for consumer-grade smart devices commenced 4 March 2026; scope/date/requirements unconfirmed.",
+      "evidence_class": "DOCUMENTED",
+      "status_recommendation": "Evidence supports an owner-proposed update to the narrow statutory commencement/scope fact: the official register says in force, with one as-made version and no listed amendment interactions at access. Do not infer that a specific device is covered; product-level applicability still requires checking the Rules/Act and SME review.",
+      "proposed_claim": "From 4 March 2026, Part 2 and Schedule 1 of the Cyber Security (Security Standards for Smart Devices) Rules 2025 commenced. The Rules prescribe standards for relevant connectable products intended or likely for personal, domestic or household use, with listed exclusions, when acquired in Australia by a consumer. Requirements include password, security-issue reporting and security-update support-period duties. Product-by-product applicability must be checked against the Rules and Act.",
+      "sources": [
+        {
+          "publisher": "Federal Register of Legislation / Commonwealth of Australia",
+          "title": "Cyber Security (Security Standards for Smart Devices) Rules 2025",
+          "jurisdiction": "Australia (Commonwealth)",
+          "version": "F2025L00276, made 27/02/2025; latest record says in force. Part 2 and Schedule 1 commencement as originally made: 04/03/2026.",
+          "accessed": "05/12/2026 AEST",
+          "url": "https://www.legislation.gov.au/F2025L00276/asmade/2025-03-04/text/original/epub/OEBPS/document_1/document_1.html",
+          "locator": "s 2 (commencement); ss 5, 8; Schedule 1 Part 1 cls 2-4",
+          "observed_excerpt": "4 March 2026",
+          "supports": "Commencement date; class and acquisition circumstances; exceptions; summarized security duties.",
+          "limits": "The as-made text supplies the commencement and rule provisions; the latest register at access separately says in force, lists one as-made version and shows zero amendment interactions. It does not make every smart device subject to the standard."
+        },
+        {
+          "publisher": "Federal Register of Legislation / Commonwealth of Australia",
+          "title": "Cyber Security (Security Standards for Smart Devices) Rules 2025 — Versions and Interactions register",
+          "jurisdiction": "Australia (Commonwealth)",
+          "version": "Register accessed 05/12/2026; status In force; one as-made version (F2025L00276, effective 04/03/2025); 0 amendment interactions displayed.",
+          "accessed": "05/12/2026 AEST",
+          "url": "https://www.legislation.gov.au/F2025L00276/latest/versions",
+          "locator": "All versions; Interaction register",
+          "observed_excerpt": "In force",
+          "supports": "Latest official record status and listed amendment/interactions state as of access.",
+          "limits": "Versions register displayed one as-made version and zero amendment interactions at access. These are register-interface results, not quoted legislative text. Register results are point-in-time; it does not determine whether a particular sensor/device meets the statutory definitions or acquisition conditions."
+        }
+      ],
+      "conflicts_or_limits": "Earlier Home Affairs research/direct fetch denial (403) remains recorded; it was not bypassed. The official register at access lists the instrument in force with no amendment interactions. Product-specific applicability remains unverified."
+    },
+    {
+      "claim_id": "WEM027",
+      "existing_gap": "Australian GST rate is 10%; lessons state a current ATO rate.",
+      "evidence_class": "DOCUMENTED",
+      "status_recommendation": "Candidate supports the rate statement only; retain caveat that the statutory rate applies to taxable supplies, not every supply. SME review remains required for training use.",
+      "proposed_claim": "Australia's GST rate on taxable supplies is 10%; GST-free and other special rules mean it is not charged on every supply.",
+      "sources": [
+        {
+          "publisher": "Australian Taxation Office",
+          "title": "How GST works",
+          "jurisdiction": "Australia",
+          "version": "Page states last updated 14/09/2026.",
+          "accessed": "05/12/2026 AEST",
+          "url": "https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/how-gst-works?page_id=5739",
+          "locator": "What is GST",
+          "observed_excerpt": "Goods and services tax (GST) is a broad-based tax of 10% on most goods, services and other items sold or consumed in Australia.",
+          "supports": "Official-domain search result only; use as a lead, not as direct proof. The accessible primary GST Act text proves the 10% taxable-supply rate.",
+          "limits": "Search result on the official ATO domain returned the exact page excerpt, but direct open returned inaccessible via the web tool (prior attempt also reported 403). The independently accessible primary GST Act text confirms 10% for taxable supplies. Do not retry or bypass the blocked ATO fetch."
+        },
+        {
+          "publisher": "Federal Register of Legislation / Commonwealth of Australia",
+          "title": "A New Tax System (Goods and Services Tax) Act 1999",
+          "jurisdiction": "Australia (Commonwealth)",
+          "version": "Compilation No. 96, compilation date 01/01/2026; C2026C00081.",
+          "accessed": "05/12/2026 AEST",
+          "url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/pdf/1#page=56",
+          "locator": "s 9-70; adjacent s 9-75",
+          "observed_excerpt": "The amount of GST on a taxable supply is 10% of the value of the taxable supply.",
+          "supports": "Statutory 10% rate for taxable supplies.",
+          "limits": "This is not a rule that every transaction is taxable; scope and exemptions depend on the Act."
+        }
+      ],
+      "conflicts_or_limits": "The ATO page was not directly opened (prior attempt reported 403; this web tool also returned inaccessible). The official-domain search excerpt is a lead only. The directly accessible primary GST Act s 9-70 supports 10% for taxable supplies. No blocked fetch was bypassed. No financial or payment advice is provided."
+    },
+    {
+      "claim_id": "WEM028",
+      "existing_gap": "Privacy Act 1988 (Cth) personal information definition is identified or reasonably identifiable individual; prior OAIC fetch was denied.",
+      "evidence_class": "DOCUMENTED",
+      "status_recommendation": "Evidence supports an owner-proposed update limited to the statutory definition reproduced below. The Privacy Act itself is the controlling primary source for what its definition says; supplementary origins cannot override statutory text. Do not infer organisation coverage or operational duties from the definition alone.",
+      "proposed_claim": "Section 6 of the Privacy Act 1988 (Cth) defines personal information as information or an opinion about an identified individual, or an individual who is reasonably identifiable, whether true or recorded in material form or not.",
+      "sources": [
+        {
+          "publisher": "Federal Register of Legislation / Commonwealth of Australia",
+          "title": "Privacy Act 1988",
+          "jurisdiction": "Australia (Commonwealth)",
+          "version": "Latest record at access: compilation C2026C00227, No. 104, compilation date 04/06/2026; includes amendments Act No. 75, 2025.",
+          "accessed": "05/12/2026 AEST",
+          "url": "https://www.legislation.gov.au/C2004A03712/2026-06-04/2026-06-04/text/original/epub/OEBPS/document_1/document_1.html",
+          "locator": "s 6, definition of personal information (around line 1657 in opened page)",
+          "observed_excerpt": "personal information means information or an opinion about an identified individual, or an individual who is reasonably identifiable:",
+          "supports": "The statutory definition, including that truth and material recording do not determine inclusion.",
+          "limits": "Does not establish whether a particular organisation, activity, data item, or exception is covered; the Act contains scope and exception provisions."
+        }
+      ],
+      "conflicts_or_limits": "A freely accessible primary Act compilation replaces the previously denied OAIC fetch for this definition; no denial was bypassed. Compilation date is 04/06/2026, so recheck for a newer compilation before publication."
+    },
+    {
+      "claim_id": "WEM029",
+      "existing_gap": "Australian Consumer Law misleading/deceptive conduct and NZ Fair Trading Act 1986 same; ACCC/ComCom not opened.",
+      "evidence_class": "DOCUMENTED",
+      "status_recommendation": "The Australian statutory wording is directly supported by ACL s 18 and may be proposed. For New Zealand, narrow current proposed wording to the directly opened Commerce Commission guidance on advertising and overall impression; the Fair Trading Act s 9 search-result-only wording remains HOLD until the owner directly opens the official section.",
+      "proposed_claim": "In Australia, ACL s 18 prohibits conduct in trade or commerce that is misleading or deceptive, or likely to mislead or deceive. In New Zealand, Fair Trading Act 1986 s 9 prohibits conduct in trade with that character. Whether particular advertising or other conduct breaches either provision depends on its context and the applicable law.",
+      "sources": [
+        {
+          "publisher": "Federal Register of Legislation / Commonwealth of Australia",
+          "title": "Competition and Consumer Act 2010, Schedule 2 (Australian Consumer Law)",
+          "jurisdiction": "Australia (Commonwealth)",
+          "version": "Compilation No. 150, compilation date 01/04/2024; C2024C00142.",
+          "accessed": "05/12/2026 AEST",
+          "url": "https://www.legislation.gov.au/C2004A00109/2024-04-01/2024-04-01/text/original/pdf/4#page=112",
+          "locator": "Schedule 2, s 18(1)",
+          "observed_excerpt": "A person must not, in trade or commerce, engage in conduct that is misleading or deceptive or is likely to mislead or deceive.",
+          "supports": "Exact operative Australian prohibition.",
+          "limits": "A 2024 compilation; verify latest compilation before publication. Fact-specific legal application is outside this provision alone."
+        },
+        {
+          "publisher": "New Zealand Legislation / Parliamentary Counsel Office",
+          "title": "Fair Trading Act 1986, s 9",
+          "jurisdiction": "New Zealand",
+          "version": "Latest version as at 01/07/2026 (site record).",
+          "accessed": "05/12/2026 AEST",
+          "url": "https://www.legislation.govt.nz/act/public/1986/121/en/latest/sections/DLM96903/",
+          "locator": "Part 1, s 9",
+          "observed_excerpt": null,
+          "supports": "Not used as support for the proposed New Zealand wording until the owner directly opens and checks the official section.",
+          "limits": "Official section search result returned the exact operative wording and version metadata, but direct open returned inaccessible via the web tool. Confirm the linked official text manually before publication; no alternate route was used to bypass this response.",
+          "access_status": "Direct open inaccessible via the web tool; the official search result was not treated as verified opened statutory text."
+        },
+        {
+          "publisher": "Australian Competition and Consumer Commission",
+          "title": "Advertising and selling guide: A guide for business (July 2021)",
+          "jurisdiction": "Australia",
+          "version": "Official ACCC business guide, July 2021.",
+          "accessed": "05/12/2026 AEST",
+          "url": "https://www.accc.gov.au/system/files/Advertising%20and%20selling%20guide%20-%20July%202021.pdf#page=8",
+          "locator": "PDF p. 4, 'Misleading or deceptive conduct' and 'Impressions'",
+          "observed_excerpt": "overall impression created by your conduct",
+          "supports": "Official regulator explanation of why context/overall impression matters for advertising and selling.",
+          "limits": "Guidance, not legislation or legal advice; check for newer regulator guidance."
+        },
+        {
+          "publisher": "New Zealand Commerce Commission",
+          "title": "Fine print",
+          "jurisdiction": "New Zealand",
+          "version": "Current public guidance page at access; no dated edition displayed in returned page.",
+          "accessed": "05/12/2026 AEST",
+          "url": "https://www.comcom.govt.nz/business/dealing-with-typical-situations/advertising-your-product-or-service/fine-print/",
+          "locator": "Main guidance, overall impression and fine print",
+          "observed_excerpt": "If the overall impression given by an advertisement is misleading, it will breach the Fair Trading Act no matter what information is provided in fine print.",
+          "supports": "Official regulator guidance that fine print cannot cure a misleading overall impression.",
+          "limits": "Guidance, not legal advice; application depends on facts and latest law."
+        }
+      ],
+      "conflicts_or_limits": "Directly opened Australian ACL text and both regulator guidance pages support the narrow proposed claim. New Zealand Fair Trading Act s 9 was not directly opened; do not present its indexed search excerpt as verified. Do not state the statutes have identical scope or that all advertising is unlawful."
+    },
+    {
+      "claim_id": "WEM030",
+      "existing_gap": "NDIR CO2 absorption near 4.26 micrometres; no primary source previously opened.",
+      "evidence_class": "DOCUMENTED",
+      "status_recommendation": "Three genuinely distinct research origins now support the narrow band claim: an NBS experimental spectrum (1955), a separate 2009 AGU NDIR paper, and a separate NASA sensor application study (2012). Owner may propose clearing the narrow factual claim with these sources. Do not claim all sensors use an exact 4.26 micrometre centre or infer device accuracy. SME review remains advisable for course context.",
+      "proposed_claim": "NDIR CO2 sensors commonly use infrared absorption around 4.26 μm (2349 cm−1), a CO2 fundamental absorption band; the exact band/filter response depends on the instrument.",
+      "sources": [
+        {
+          "publisher": "NASA Technical Reports Server; authors of NASA report",
+          "title": "Application of Commercial Non-Dispersive Infrared Spectroscopy Sensors for Sub-ambient Carbon Dioxide Detection",
+          "jurisdiction": "United States; technical research report",
+          "version": "NASA record/citation 20110023136; publication metadata to verify from PDF title page before final course citation.",
+          "accessed": "05/12/2026 AEST",
+          "url": "https://ntrs.nasa.gov/api/citations/20110023136/downloads/20110023136.pdf#page=1",
+          "locator": "Abstract, PDF first page",
+          "observed_excerpt": "Carbon dioxide uniquely absorbs light at wavelengths of 3.95 μm and 4.26 μm.",
+          "supports": "CO2 absorption at 4.26 μm and NDIR use for atmospheric CO2 quantification.",
+          "limits": "Research concerns sub-ambient detection context; not all device-specific filters or sensor designs."
+        },
+        {
+          "publisher": "Journal of Geophysical Research: Atmospheres (American Geophysical Union/Wiley); Tohjima et al.",
+          "title": "Theoretical and experimental evaluation of the isotope effect of NDIR analyzer on atmospheric CO2 measurement",
+          "jurisdiction": "International peer-reviewed research",
+          "version": "2009 journal article, DOI 10.1029/2009JD011734.",
+          "accessed": "05/12/2026 AEST",
+          "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2009jd011734",
+          "locator": "Introduction, paragraph 4 / line 196 in opened page",
+          "observed_excerpt": "at 2349 cm−1 (4.26 μm) to the detector.",
+          "supports": "NDIR filter transmission aligned to a CO2 fundamental band at 4.26 μm.",
+          "limits": "Explains filter/analyzer design and isotopologue effects; does not imply an exact universal sensor center wavelength."
+        },
+        {
+          "publisher": "Journal of Research of the National Bureau of Standards; Earle K. Plyler, Lamdin R. Blaine, and Eugene D. Tidwell",
+          "title": "Infrared Absorption and Emission Spectra of Carbon Monoxide in the Region from 4 to 6 Microns",
+          "jurisdiction": "United States; original experimental spectroscopy",
+          "version": "Vol. 55, No. 4, Research Paper 2617, October 1955.",
+          "accessed": "05/12/2026 AEST",
+          "url": "https://nvlpubs.nist.gov/nistpubs/jres/55/jresv55n4p183_A1b.pdf#page=1",
+          "locator": "Abstract and section 3, experimental results, first page / PDF page 1",
+          "observed_excerpt": "In figure 1 is shown the 4.26 μ absorption band of CO₂ present in 6 m of laboratory air.",
+          "supports": "Original NBS experimental measurement; section 3 also identifies the observed 4.26 micrometre CO2 absorption band in laboratory air.",
+          "limits": "Historical lab spectroscopy and not an NDIR sensor specification. This research has different authors and experimental work from the 2009 AGU paper and 2012 NASA sensor paper."
+        }
+      ],
+      "conflicts_or_limits": "Three distinct research origins support the narrow band claim: NBS experimental spectroscopy (1955), an AGU NDIR paper (2009), and a NASA sensor application study (2012). Do not infer every sensor uses an exact centre/filter or has a particular accuracy."
+    },
+    {
+      "claim_id": "WEM017",
+      "existing_gap": "Existing grade C2 source: Lignomat states 'Keep in mind, that the number is not a moisture percentage.' Claim: a non-timber WME reading is not the actual moisture percentage of that material.",
+      "evidence_class": "DOCUMENTED",
+      "status_recommendation": "Candidate supports retaining the claim with narrowed wording. It does not validate any specific meter output, accuracy, or moisture condition; SME review remains required.",
+      "proposed_claim": "A wood-moisture-equivalent (WME) reading taken on a non-wood building material is an equivalent wood-calibrated indication, not that material's gravimetric moisture-content percentage. Interpret it as an indicator, with the meter model and scale stated.",
+      "sources": [
+        {
+          "publisher": "Lignomat USA Ltd.",
+          "title": "Other Materials / moisture-meter guidance",
+          "jurisdiction": "United States; manufacturer guidance",
+          "version": "Public webpage; no version date displayed.",
+          "accessed": "05/12/2026 AEST",
+          "url": "https://lignomatusa.com/other-materials-2/",
+          "locator": "Page text, WME note (existing ledger source)",
+          "observed_excerpt": "Keep in mind, that the number is not a moisture percentage.",
+          "supports": "Existing source explicitly warns that the non-wood reading is not the material's moisture percentage.",
+          "limits": "Manufacturer source; no independent SME validation or specific model performance evidence."
+        },
+        {
+          "publisher": "Protimeter (manufacturer technical application note)",
+          "title": "Application Notes — Wood Moisture Equivalent",
+          "jurisdiction": "United Kingdom / international manufacturer guidance",
+          "version": "Public webpage; no edition date displayed.",
+          "accessed": "05/12/2026 AEST",
+          "url": "https://www.protimeter.com/application-notes",
+          "locator": "Heading 'Wood Moisture Equivalent', lines 78-93 in opened page",
+          "observed_excerpt": "Indeed, the instrument measures moisture in wood and wood moisture equivalent (WME) in building materials other than wood.",
+          "supports": "Distinguishes wood moisture measurement from WME in non-wood building materials; defines WME by wood-equivalent relation.",
+          "limits": "Manufacturer guidance; its own practical interpretation thresholds are not adopted here."
+        },
+        {
+          "publisher": "ASHRAE",
+          "title": "ASHRAE Handbook—HVAC Applications, Chapter 64: Avoiding Moisture and Mold Problems",
+          "jurisdiction": "International technical handbook",
+          "version": "2023 edition (A23 chapter URL).",
+          "accessed": "05/12/2026 AEST",
+          "url": "https://handbook.ashrae.org/Handbooks/A23/IP/A23_Ch64/a23_ch64_ip.aspx",
+          "locator": "Chapter 64, section on moisture meters; lines 431 and 438-439 in opened page",
+          "observed_excerpt": "they measure electrical resistivity, which is then converted to an equivalent reading on the gauge.",
+          "supports": "Independent technical basis that many material moisture meters infer a scale reading from electrical properties and are scale/material dependent.",
+          "limits": "The passage does not use WME terminology and discusses gypsum/building-material meters generally; supplemental technical context, not a standalone WME definition."
+        }
+      ],
+      "conflicts_or_limits": "Two manufacturers agree on the WME distinction; ASHRAE supplies independent measurement-principle context. Avoid stronger statements that all non-wood meters measure the same thing or that WME directly quantifies absolute water content."
+    }
+  ],
+  "remaining_gates": [
+    "Do not integrate automatically: owner is responsible for ledger edits and claim-status decisions; minimal proposed text is listed below.",
+    "For WEM026, check product-specific definitions and circumstances before saying a particular sensor/device is in scope; the proposed course claim reports the rule scope only.",
+    "Have a qualified CARSI/SME review course context and applied wording. The legal/sensor facts are primary-source supported; review is still needed for fit to the course and domain application.",
+    "Recheck legal source versions and technical source relevance if the course is published after the 05/12/2026 access date.",
+    "Isolated Claude/JEV review on an immutable evidence packet: NOT RUN. Paid-model cross-check: NOT RUN.",
+    "Project deterministic TRD gate: NOT RUN."
+  ],
+  "proposed_ledger_changes": [
+    {
+      "claim_id": "WEM-026",
+      "action": "Replace existing GAP claim text with narrow rule fact; retain prior GAP reason in history.",
+      "proposed_text": "Part 2 and Schedule 1 of the Cyber Security (Security Standards for Smart Devices) Rules 2025 commenced 4 March 2026. They prescribe standards for defined relevant connectable products intended or likely for personal, domestic or household use, subject to listed exclusions, where acquired in Australia by a consumer. This does not determine whether a particular sensor/device is in scope."
+    },
+    {
+      "claim_id": "WEM-027",
+      "action": "Replace/qualify existing claim with statutory scope.",
+      "proposed_text": "The amount of GST on a taxable supply in Australia is 10% of its value; GST-free and special rules apply."
+    },
+    {
+      "claim_id": "WEM-028",
+      "action": "Replace GAP wording with exact Act definition, limited to what s 6 says.",
+      "proposed_text": "Under s 6 of the Privacy Act 1988 (Cth), personal information means information or an opinion about an identified individual, or an individual who is reasonably identifiable, whether true or recorded in material form or not."
+    },
+    {
+      "claim_id": "WEM-029",
+      "action": "Replace equivalence claim with jurisdiction-specific provisions and context limitation.",
+      "proposed_text": "Australia: ACL s 18 prohibits misleading or deceptive conduct, or conduct likely to mislead or deceive, in trade or commerce. ACCC guidance says advertising assessment considers the overall impression. New Zealand: Commerce Commission guidance states that advertising may breach the Fair Trading Act if its overall impression is misleading. Application depends on circumstances; this proposal does not state the un-opened text of NZ s 9."
+    },
+    {
+      "claim_id": "WEM-030",
+      "action": "Replace broad/GAP claim with supported band fact and keep sensor caveat.",
+      "proposed_text": "CO2 has a fundamental absorption band centred near 2349 cm-1 (about 4.26 micrometres). NDIR CO2 instruments commonly use that absorption region; an individual sensor/filter response is device-specific."
+    },
+    {
+      "claim_id": "WEM-017",
+      "action": "Retain claim with exact WME terminology and narrow scope.",
+      "proposed_text": "A WME reading on a non-wood building material is a wood-equivalent meter indication, not that material's gravimetric moisture-content percentage. Identify the meter model/scale and interpret readings as material-dependent indicators."
+    }
+  ]
+}

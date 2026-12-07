@@ -126,7 +126,8 @@ vi.mock('@/lib/prisma', () => {
           where.id === LESSON.id ? LESSON : null
         ),
       },
-      lmsLessonProgress: { upsert: vi.fn(async () => ({})) },
+      // The lesson GET reads saved interactive practice (82a8699e); none is saved in these tests.
+      lmsLessonProgress: { upsert: vi.fn(async () => ({})), findUnique: vi.fn(async () => null) },
       lmsEnrollment: {
         findUnique: vi.fn(
           async ({

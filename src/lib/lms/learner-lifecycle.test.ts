@@ -51,6 +51,7 @@ describe('learner-lifecycle', () => {
     expect(enrollmentHasStarted(null, false)).toBe(false);
     expect(enrollmentHasStarted('lesson-1', false)).toBe(true);
     expect(enrollmentHasStarted(null, true)).toBe(true);
+    // #137: course `status` is canonical; unknown or missing status fails closed (no nudge).
     expect(courseIsPublishedForNudge('published')).toBe(true);
     expect(courseIsPublishedForNudge('Published')).toBe(true);
     expect(courseIsPublishedForNudge('draft')).toBe(false);

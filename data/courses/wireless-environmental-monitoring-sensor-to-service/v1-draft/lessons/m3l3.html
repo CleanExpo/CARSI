@@ -1,0 +1,43 @@
+<h2>On the job</h2>
+<p>Scenario (invented): a supervisor in Darwin sends a trainee a spreadsheet of logger readings and asks for the dew point at each time. The trainee types the formula, gets numbers that look sensible, and pastes them into the report. Nobody checks one row by hand, nobody states the pressure used, and one row has an RH of 104%, which the sheet turned into a dew point without a warning.</p>
+
+<h2>The idea</h2>
+<p>You now have the method: saturation pressure, vapour pressure, dew point and humidity ratio, from the NPL equation. This lesson is practice. Three habits make the practice trustworthy on a real job.</p>
+<p><strong>Work one row by hand first.</strong> Before you trust a spreadsheet or an app, calculate one reading with a calculator and compare. If the two disagree, find out why before you use either. Dew point is the temperature at which condensation forms as air is cooled, so your result should always be lower than or equal to the air temperature. A dew point above the air temperature means an error.</p>
+<p><strong>State the inputs.</strong> Every result carries the air temperature, the RH, the time stamp, the logger ID and the pressure you assumed. This course uses 101.325 kPa unless stated. A reader should be able to repeat your arithmetic from the inputs.</p>
+<p><strong>Respect the sensor, not only the equation.</strong> The NPL equation has an uncertainty under 0.6% of value from -45 to +60 °C, so the equation is rarely your biggest error. The logger is. At 16 °C and 75 %RH, an RH error of 3 points moves the dew point by about 0.6 °C either way, as the first case below shows. A surface that sits inside that spread is too close to call until a side-by-side check settles which logger is closer. Say so in the report, and give the spread beside the result.</p>
+<p>Two other habits come with these. Compare g/kg, not RH, when you ask whether air has been dried, because heating lowers RH without removing water. And write that the result supports an investigation and does not prove why a surface is wet.</p>
+<p>The three cases below use the same steps in three places, with illustrative inputs. Each case gives vapour pressure e, dew point Td and humidity ratio w, then compares a surface with Td.</p>
+
+<h2>See it</h2>
+<figure><img src="/courses/wireless-environmental-monitoring-sensor-to-service/diagrams/dew-point-and-gkg.svg" alt="Worked example of one air state at 24 °C and 65 %RH, showing vapour pressure, dew point and humidity ratio in four steps, and a scale where a 15 °C window surface sits below the 17.0 °C dew point" loading="lazy" /><figcaption>The worked example from module 3 places air, dew point and surface on one temperature scale.</figcaption></figure>
+<p>For each case below, picture the same scale with new numbers. Put the air temperature at the right, the dew point to its left and the surface where it falls. A surface to the left of the dew point is a surface where condensation is possible.</p>
+
+<h2>Do it in metric</h2>
+<p>All numbers are illustrative, with pressure 101.325 kPa (101,325 Pa). Computed with es = 611.2 x exp(17.62 T / (243.12 + T)), e = RH/100 x es, g = ln(e / 611.2), Td = 243.12 g / (17.62 - g) and w = 621.98 e / (101,325 - e).</p>
+<ol>
+<li><strong>Hobart bedroom, winter, 16 °C and 75 %RH.</strong> es = 1,814.23 Pa; e = 1,360.67 Pa; Td = 11.57 °C; w = 8.47 g/kg. A cold external wall corner reads 11 °C, which is 0.57 °C below Td. Check the spread: at 72 %RH, Td is 10.95 °C, and at 78 %RH it is 12.16 °C. At 72 %RH the corner is above Td. The result depends on the logger, so check the logger before you report.</li>
+<li><strong>Darwin unit, wet season, 29 °C and 85 %RH.</strong> es = 3,996.60 Pa; e = 3,397.11 Pa; Td = 26.22 °C; w = 21.58 g/kg. A chilled supply grille surface reads 24 °C, which is 2.22 °C below Td, so condensation is possible on it.</li>
+<li><strong>Christchurch room next to a subfloor, 12 °C and 85 %RH.</strong> es = 1,399.98 Pa; e = 1,189.98 Pa; Td = 9.55 °C; w = 7.39 g/kg. A skirting surface reads 9 °C, 0.55 °C below Td. Now heat the room to 20 °C with no change in water content: es = 2,332.60 Pa, so RH falls to 1,189.98 / 2,332.60 = 51.0 %RH, while Td stays 9.55 °C and w stays 7.39 g/kg. The air has not been dried.</li>
+</ol>
+
+<h2>Field download</h2>
+<p>Use the Psychrometric worksheet. Copy each case into a blank row, calculate by hand, and compare with the worked rows. Use the surface comparison section for the wall, grille and skirting readings, and write the assumed pressure on every sheet.</p>
+
+<h2>Check yourself</h2>
+<ol>
+<li>A calculation returns a dew point of 26 °C for air at 24 °C. What do you do?
+<details><summary>Answer</summary><p>Treat it as an error. Dew point cannot exceed air temperature, so recheck the inputs, units and any RH above 100%, and do not report it.</p></details></li>
+<li>In the Darwin case, the grille is 24 °C and Td is 26.22 °C. What is the margin, and which way does it point?
+<details><summary>Answer</summary><p>26.22 - 24 = 2.22 °C, with the surface below dew point, so condensation is possible there. It supports an investigation and does not prove a cause.</p></details></li>
+<li>A heater takes a room from 12 to 20 °C and RH falls from 85 to 51.0 %RH. Is the air drier?
+<details><summary>Answer</summary><p>No. The water content stayed at 7.39 g/kg. Compare g/kg, not RH, to judge drying.</p></details></li>
+</ol>
+
+<h2>Takeaway</h2>
+<p>Check one row by hand, state the inputs and the pressure, and treat a surface inside the spread of likely sensor error as too close to call until the logger is checked. Dew point and g/kg describe the water, and they support an investigation only. Next: Bench checks and the installation record.</p>
+
+<h3>Sources for this lesson</h3>
+<ul>
+<li><a href="https://www.npl.co.uk/resources/q-a/dew-point-and-relative-humidity">National Physical Laboratory (UK), How do I convert between dew point and relative humidity?</a> (accessed 4 December 2026)</li>
+</ul>

@@ -52,10 +52,25 @@ describe('isReviewAskEligible — one predicate for every surface (D5)', () => {
 
   it('LearnCourseShell mounts ReviewAsk only through that decision, never gated on lesson state (structural)', () => {
     const shell = readFileSync(join(process.cwd(), 'src/components/lms/LearnCourseShell.tsx'), 'utf8');
-    const mounts = shell.split('\n').filter((line) => line.includes('<ReviewAsk'));
-    expect(mounts).toHaveLength(1);
-    expect(mounts[0]).toContain('shouldMountPlayerReviewAsk({ isOnboardingProgram })');
-    expect(mounts[0]).not.toMatch(/allLessonsComplete|completed|percent|progress/i);
+    expect(shell.split('<ReviewAsk')).toHaveLength(2);
+    // Every JSX expression container that ENCLOSES the mount, from the JSX `return (` down to it:
+    // a `{` opened before the mount and not yet closed. Reading lines near the mount is not
+    // enough: an outer `{allLessonsComplete && (...)}` a hundred lines up would gate it unseen.
+    const mountPos = shell.indexOf('<ReviewAsk');
+    const jsxStart = shell.lastIndexOf('return (', mountPos);
+    expect(jsxStart).toBeGreaterThan(-1);
+    const open: number[] = [];
+    for (let i = jsxStart; i < mountPos; i++) {
+      if (shell[i] === '{') open.push(i);
+      else if (shell[i] === '}') open.pop();
+    }
+    const enclosing = open.map((at) => shell.slice(at, mountPos));
+    // Exactly one container gates the mount, and it is the shared predicate, so a lesson-state
+    // gate added anywhere around it (or inside its condition) fails here.
+    expect(enclosing).toHaveLength(1);
+    const condition = enclosing[0].slice(0, enclosing[0].indexOf('?') + 1).replace(/\s+/g, ' ');
+    expect(condition).toBe('{shouldMountPlayerReviewAsk({ isOnboardingProgram }) ?');
+    expect(enclosing[0]).not.toMatch(/allLessonsComplete|completed|percent|progress/i);
   });
 
   it('asks once: never after a review exists', () => {

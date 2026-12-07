@@ -9,7 +9,15 @@
  *
  * Pure and client-safe. It reads the stored status only and never decides or issues anything.
  */
+
+/**
+ * The stored statuses that mean "completed": `completed`, plus the legacy `complete` token older
+ * rows may still carry. Array form for a Prisma `where: { status: { in } }`; the predicate below
+ * is the in-memory form. One list, so a query and a screen cannot disagree (GP-787).
+ */
+export const COMPLETED_ENROLLMENT_STATUS_LIST = ['completed', 'complete'] as const;
+
 export function isEnrollmentCompleted(status: string | null | undefined): boolean {
   const s = (status ?? '').toLowerCase().trim();
-  return s === 'completed' || s === 'complete';
+  return (COMPLETED_ENROLLMENT_STATUS_LIST as readonly string[]).includes(s);
 }

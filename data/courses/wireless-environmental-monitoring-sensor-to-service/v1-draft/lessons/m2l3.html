@@ -1,0 +1,54 @@
+<h2>On the job</h2>
+<p>Scenario (invented): a facilities manager in Adelaide wants one device for a 14 m² meeting room that "gets stuffy and smells off". The supplier offers a low-cost particle monitor with built-in Wi-Fi. It is bought on the strength of its connectivity. It cannot answer the question about stuffiness, because nobody matched the instrument to what the manager wants to know, and the first month of data is of no use to the decision.</p>
+
+<h2>The idea</h2>
+<p>Choose the instrument from the question, not from the catalogue. Module 2 covered six instrument types. This lesson matches each type of question to the family that can inform it, and to what that family cannot tell you.</p>
+<table>
+<tr><th>Question type</th><th>Instrument family</th><th>What it cannot tell you</th></tr>
+<tr><td>Is the air humid, or is a surface near dew point?</td><td>Temperature and humidity logger</td><td>Why the air is humid; whether mould is present</td></tr>
+<tr><td>Are airborne particles rising or falling?</td><td>Optical particle sensor</td><td>What the particles are; an exact concentration</td></tr>
+<tr><td>Is the room ventilated enough for its use?</td><td>CO2 sensor</td><td>Other pollutants; low CO2 does not exclude them</td></tr>
+<tr><td>Which way does air move between two spaces?</td><td>Differential pressure logger</td><td>Whether a barrier works, from one reading</td></tr>
+<tr><td>Is a material wet or drying?</td><td>Material moisture logger</td><td>A moisture percentage, on a non-timber material in wood-equivalent mode</td></tr>
+<tr><td>Will the data reach me?</td><td>Gateway</td><td>Whether the sensor was measuring</td></tr>
+</table>
+<p><strong>Particle sensors need extra care.</strong> Low-cost particle sensors estimate concentration by light scattering, and readings from them should only be taken as a guide. Use one to see a trend or a difference between places. Do not use one to state a concentration as a result.</p>
+<p><strong>Connectivity is a separate choice.</strong> Sensors can send data to a cloud interface by several technologies, such as cellular, Wi-Fi or LoRa. The link decides whether and when the number reaches you. It does not decide whether the number is right. A logger that reads 1.2 °C high against a checked reference reads 1.2 °C high on any link. So pick the instrument for the question, then pick the link for the site: what network exists, where power is, and what the client allows on its network.</p>
+<p><strong>One question can need two instruments.</strong> "Stuffy" is about ventilation, so a CO2 sensor suits it, with a temperature and humidity logger beside it. A single multi-sensor device is fine if each sensor on it suits a question on your card, and you still record what each reading cannot tell you.</p>
+<p>Finally, write down the instruments you left out and why. A client who asked for particles and received a note that the question needed a CO2 sensor has been told something useful.</p>
+
+<h2>See it</h2>
+<figure><img src="/courses/wireless-environmental-monitoring-sensor-to-service/diagrams/ndir-co2-sensor.svg" alt="Schematic of an infrared CO2 sensor with an air entry, a light source, a gas path, a detector and a processing stage" loading="lazy" /><figcaption>An infrared CO2 sensor measures CO2 and nothing else.</figcaption></figure>
+<p>Follow the light from the source along the gas path to the detector. The caption under the diagram says it measures CO2 only, which is the reason it suits the ventilation question and does not suit the particle question.</p>
+
+<h2>Do it in metric</h2>
+<p>Illustrative numbers. The meeting room is 3.5 m x 4.0 m = 14.0 m². The manager's question: is it stuffy because of ventilation, and does it stay humid overnight?</p>
+<ol>
+<li>Split the question in two: ventilation, and overnight humidity.</li>
+<li>Ventilation: a CO2 sensor, mounted 1.2 m above the floor and away from the door. Humidity: a temperature and humidity logger beside it.</li>
+<li>Particles: leave out. Nothing in the question asks about dust or smoke. Note this on the card.</li>
+<li>Comparison: 1 outdoor reference logger. Devices so far: 3.</li>
+<li>Link: the gateway is 12 m away through 2 walls. Choose the link for that site. It does not alter accuracy. The logger that reads 24.0 °C against a reference at 22.8 °C is still 24.0 - 22.8 = 1.2 °C high.</li>
+</ol>
+
+<h2>Field download</h2>
+<p>The Instrument signal-chain card has a row for each instrument family. Fill in only the rows you chose, and write against each row's "cannot tell you" line the question it was chosen for. Keep it with the job record and give a copy to the client.</p>
+
+<h2>Check yourself</h2>
+<ol>
+<li>A client asks whether a bedroom is ventilated enough at night. Which family suits the question?
+<details><summary>Answer</summary><p>A CO2 sensor, usually with a temperature and humidity logger. The reading supports a ventilation investigation in context; it says nothing about other pollutants.</p></details></li>
+<li>A supplier says its logger is more accurate because it uses cellular rather than Wi-Fi. Is that right?
+<details><summary>Answer</summary><p>No. The link decides how and when data arrives, and accuracy is a property of the sensor and its placement. Check the sensor against a reference.</p></details></li>
+<li>What is the proper use of a low-cost particle reading?
+<details><summary>Answer</summary><p>As a guide to a trend or a difference between places, not as a stated concentration.</p></details></li>
+</ol>
+
+<h2>Takeaway</h2>
+<p>Pick the instrument family from the question, write down what it cannot tell you, and treat connectivity as a separate choice that does not change accuracy. Low-cost particle readings stay a guide only. Next: Relative humidity, dew point and grams per kilogram.</p>
+
+<h3>Sources for this lesson</h3>
+<ul>
+<li><a href="https://www.epa.vic.gov.au/particle-sensors">EPA Victoria, Particle sensors</a> (accessed 4 December 2026)</li>
+<li><a href="https://www.epa.gov/air-sensor-toolbox/guide-siting-and-installing-air-sensors">US EPA, A Guide to Siting and Installing Air Sensors</a> (accessed 4 December 2026)</li>
+</ul>

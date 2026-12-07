@@ -3,7 +3,10 @@
  * In-app always (idempotent dedupe); branded email when CARSI_LEARNER_LIFECYCLE_EMAILS_ENABLED=true.
  */
 
-import { isEnrollmentCompleted } from '@/lib/lms/enrollment-completion';
+import {
+  COMPLETED_ENROLLMENT_STATUS_LIST,
+  isEnrollmentCompleted,
+} from '@/lib/lms/enrollment-completion';
 import {
   COMPLETE_LOOKBACK_DAYS,
   MS_PER_DAY,
@@ -320,7 +323,7 @@ export async function runLearnerLifecycleNudges(
 
   const completions = await prisma.lmsEnrollment.findMany({
     where: {
-      status: { in: ['completed', 'complete'] },
+      status: { in: [...COMPLETED_ENROLLMENT_STATUS_LIST] },
       OR: [
         { firstCompletedAt: { gte: lookback } },
         { firstCompletedAt: null, completedAt: { gte: lookback } },
