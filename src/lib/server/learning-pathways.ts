@@ -18,7 +18,7 @@ export async function resolveDbPathwayNext(args: {
       courses: {
         orderBy: { orderIndex: 'asc' },
         select: {
-          course: { select: { slug: true, title: true, isPublished: true, status: true } },
+          course: { select: { slug: true, title: true, status: true } },
         },
       },
     },
@@ -48,6 +48,7 @@ export async function resolveDbPathwayNext(args: {
 
   for (const link of best.pathway.courses) {
     const course = link.course;
+    // #137: `status` is canonical; the legacy `isPublished` column is not consulted.
     if (!isPublishedCourseStatus(course.status)) continue;
     if (args.enrolledSlugs.has(course.slug) || args.completedSlugs.has(course.slug)) continue;
     return {

@@ -162,7 +162,7 @@ export async function notifyEnrollmentCourseComplete(enrollmentId: string): Prom
     },
   });
   if (!enr || !enr.student.isActive || !enr.student.isVerified) return false;
-  if (!courseIsPublishedForNudge(enr.course)) return false;
+  if (!courseIsPublishedForNudge(enr.course.status)) return false;
   if (!isEnrollmentCompleted(enr.status)) return false;
 
   const name = enr.student.fullName?.trim() || enr.student.email?.split('@')[0] || 'Learner';
@@ -232,7 +232,7 @@ export async function runLearnerLifecycleNudges(
   let stalledDispatchedThisRun = 0;
 
   for (const enr of activeEnrollments) {
-    if (!courseIsPublishedForNudge(enr.course)) continue;
+    if (!courseIsPublishedForNudge(enr.course.status)) continue;
     if (!enr.student.isVerified) continue;
 
     try {
@@ -338,7 +338,7 @@ export async function runLearnerLifecycleNudges(
   });
 
   for (const enr of completions) {
-    if (!courseIsPublishedForNudge(enr.course)) continue;
+    if (!courseIsPublishedForNudge(enr.course.status)) continue;
     if (!enr.student.isVerified) continue;
     try {
       const name = enr.student.fullName?.trim() || enr.student.email?.split('@')[0] || 'Learner';

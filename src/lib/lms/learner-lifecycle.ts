@@ -63,9 +63,12 @@ export function enrollmentHasStarted(
   return lastAccessedLessonId !== null || hasLessonProgress;
 }
 
-/** Published visibility for lifecycle nudges — `status` only (#137). */
-export function courseIsPublishedForNudge(course: { status?: string | null }): boolean {
-  return isPublishedCourseStatus(course.status);
+/**
+ * Nudge only about a published course. `status` decides (#137); the legacy `isPublished` column
+ * is not read, so a course published by status is never skipped and a draft is never nudged.
+ */
+export function courseIsPublishedForNudge(status: string | null | undefined): boolean {
+  return isPublishedCourseStatus(status);
 }
 
 export function lifecycleNotificationContent(
