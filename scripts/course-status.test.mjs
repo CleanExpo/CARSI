@@ -11,7 +11,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { fixture, run, writeReceipt, prov, PROV_FIELDS, SLUG, doctor, git } from './fixtures/course-status/harness.mjs';
+import { fixture, run, writeReceipt, prov, PROV_FIELDS, SLUG, doctor } from './fixtures/course-status/harness.mjs';
 import { exactlyOneField } from './fixtures/course-status/legs-release.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -132,7 +132,7 @@ test('AC-6e FAIL receipt with one differing field shows STALE', (t) => {
 });
 
 // ---- the red run: against the PASS-everywhere stub each group has a failing leg
-test('AC-6 meta: the PASS-everywhere stub fails every group of legs', { timeout: 1500000 }, (t) => {
+test('AC-6 meta: the PASS-everywhere stub fails every group of legs', { timeout: 1500000 }, () => {
   if (process.env.COURSE_STATUS_META_CHILD) return;
   const stub = path.join(HERE, 'fixtures', 'course-status', 'pass-everywhere-stub.mjs');
   // NODE_TEST_CONTEXT marks a process started by the test runner; left in place, a nested `node --test` runs the file as a plain script and prints no results.
