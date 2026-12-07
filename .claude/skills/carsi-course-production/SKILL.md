@@ -117,8 +117,9 @@ A course that misses any item below is not ready to launch or to sell. Make a to
 on every course build or upgrade. The same list is in `docs/content/COURSE_STANDARD.md` §4.1.
 
 1. **Cover image.** Generate it for the course with the OpenAI image model (`gpt_image_2_6` on the
-   Higgsfield plan, or `gpt-image-1` through `.github/workflows/generate-course-media.yml`), and
-   set it as `thumbnailUrl`. No stock images. Never let the model draw words or logos.
+   Higgsfield plan, or `npm run db:thumbnails:generate -- --slug=<slug>`, which runs the official
+   Codex CLI signed in with ChatGPT on DR4 or the Mini; there are no API credits and it cannot
+   run in GitHub Actions), and set it as `thumbnailUrl`. No stock images. Never let the model draw words or logos.
 2. **A lesson-specific OpenAI image in every teaching lesson.** Write each prompt from that
    lesson's own job, material or technique, set on an Australian or New Zealand site, so no two
    lessons share a generic scene. Store the image as webp in `public/courses/<slug>/images/`, and

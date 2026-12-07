@@ -24,12 +24,12 @@ export const MODELS = {
     haiku: 'claude-haiku-4-5-20251001',
   },
   google: {
-    pro: 'gemini-2.0-flash-exp',
+    pro: 'gemini-3.6-flash',
   },
   openrouter: {
     opus: 'anthropic/claude-opus-5',
     sonnet: 'anthropic/claude-sonnet-5',
-    pro: 'google/gemini-2.0-flash-exp',
+    pro: 'google/gemini-3.6-flash',
   },
 } as const;
 
