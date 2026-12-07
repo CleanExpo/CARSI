@@ -17,7 +17,7 @@ import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { isEntryPoint } from './lib/is-entry-point.mjs';
 
 export const DEFAULT_TTL_SECONDS = 2 * 60 * 60;
 export const REMOTE_NOTE = "Locks held on another machine's clone are not visible here.";
@@ -381,6 +381,9 @@ export function main(argv) {
   return res.code;
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// isEntryPoint compares real paths. The old idiom (path.resolve(argv[1]) === fileURLToPath(import.meta.url))
+// was false when the script was reached through a symlink (/tmp -> /private/tmp on macOS), so a claim
+// exited 0 having written no lock.
+if (isEntryPoint(import.meta.url)) {
   process.exitCode = main(process.argv.slice(2));
 }

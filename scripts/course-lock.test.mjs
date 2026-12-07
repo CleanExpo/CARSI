@@ -174,6 +174,26 @@ test('default store resolves under the git common dir', (t) => {
   assert.ok(fs.existsSync(path.join(repo, '.git', 'course-locks', 'x10.json')));
 });
 
+test('CLI reached through a symlinked folder still claims (macOS /tmp -> /private/tmp)', (t) => {
+  // A copy of the module and its lib folder, run through a link to that copy. With the old
+  // entry-point idiom the claim exited 0, printed nothing and wrote no lock.
+  const work = tmpDir(t);
+  const realScripts = path.join(work, 'real', 'scripts');
+  fs.mkdirSync(realScripts, { recursive: true });
+  fs.copyFileSync(CLI, path.join(realScripts, 'course-lock.mjs'));
+  fs.cpSync(path.join(HERE, 'lib'), path.join(realScripts, 'lib'), { recursive: true });
+  const linked = path.join(work, 'linked');
+  fs.symlinkSync(path.join(work, 'real'), linked, 'junction');
+  const dir = path.join(work, 'locks');
+  const r = spawnSync(process.execPath, [path.join(linked, 'scripts', 'course-lock.mjs'), 'claim', 'x11', '--holder', 'alpha'], {
+    encoding: 'utf8',
+    env: { ...process.env, COURSE_LOCK_DIR: dir, COURSE_LOCK_TOKEN_DIR: path.join(dir, '.tokens-default') },
+  });
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /claimed x11 for alpha/);
+  assert.ok(fs.existsSync(lockFile(dir, 'x11')), 'no lock file written');
+});
+
 // ---------------------------------------------------------------- K3: token identity, mutex, no empty lock
 
 test('token: claim prints one; renew and release need it; the same name without it is refused', (t) => {
@@ -460,6 +480,7 @@ export function release(slug, holder, o = {}) {
 
 test('mutations: every row changes the module and makes its named tests fail', { skip: process.env.COURSE_LOCK_UNDER_TEST ? 'already running against a mutated module' : false }, (t) => {
   const work = tmpDir(t);
+  fs.cpSync(path.join(HERE, 'lib'), path.join(work, 'lib'), { recursive: true }); // the module imports ./lib/is-entry-point.mjs
   const source = fs.readFileSync(path.join(HERE, 'course-lock.mjs'), 'utf8');
   const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   MUTATIONS.forEach((row, i) => {
