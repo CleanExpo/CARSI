@@ -186,13 +186,16 @@ export function summarise(results, { partial = false } = {}) {
   const passed = n('PASS');
   const env = n('ENV');
   const ciPassed = results.filter((r) => r.status === 'PASS' && r.ci).length;
+  // A SKIP is a check that did not run, so it never leaves a run green. A check that does not apply records N/A with its reason.
+  const skipped = n('SKIP');
   return {
-    result: env > 0 ? 'ENVIRONMENT' : failed === 0 && (partial ? passed >= 1 : ciPassed >= 1) ? 'PASS' : 'FAIL',
+    result: env > 0 ? 'ENVIRONMENT' : failed === 0 && skipped === 0 && (partial ? passed >= 1 : ciPassed >= 1) ? 'PASS' : 'FAIL',
     environment: env,
     checks: results.length,
     passed,
     failed,
-    skipped: n('SKIP'),
+    skipped,
+    not_applicable: n('N/A'),
     excluded: n('EXCLUDED'),
   };
 }
@@ -453,18 +456,11 @@ function listFiles(repo) {
   return r.stdout.split('\0').filter(Boolean);
 }
 
-function copyOne(src, dst, mayLink = true) {
+// Every sandbox file is its own copy (a copy-on-write clone where the drive supports it).
+// A hard link shares the file with the worktree, so a check that writes it would change the real file.
+function copyOne(src, dst) {
   fs.mkdirSync(path.dirname(dst), { recursive: true });
   if (fs.existsSync(dst)) fs.unlinkSync(dst);
-  const big = mayLink && fs.statSync(src).size > 100 * 1024 && !/\.(?:json|md|txt|html|svg|mjs|ts|tsx|js)$/i.test(src);
-  if (big) {
-    try {
-      fs.linkSync(src, dst);
-      return;
-    } catch {
-      /* fall through to copy */
-    }
-  }
   fs.copyFileSync(src, dst, fs.constants.COPYFILE_FICLONE);
 }
 
@@ -485,22 +481,16 @@ export function buildSandbox({ repo, slug, overlay, dir = makeSandboxDir() }) {
     const m = rel.match(/^(?:data|public)\/courses\/([^/]+)\//);
     return !!m && others.has(m[1]);
   };
-  let inputs = new Set(); // the course is copied, never linked
-  try {
-    inputs = new Set(courseInputs(repo, slug));
-  } catch (e) {
-    if (e.code !== 'NO_COURSE_INPUTS') throw e; // an overlay-only course has nothing in the repo
-  }
   for (const rel of listFiles(repo)) {
     if (dropped(rel) || rel.startsWith('node_modules/')) continue;
     const src = path.join(repo, rel);
     if (!fs.existsSync(src) || !fs.statSync(src).isFile()) continue;
-    copyOne(src, path.join(dir, rel), !inputs.has(rel));
+    copyOne(src, path.join(dir, rel));
   }
   if (overlay) {
     const files = [];
     walk(overlay, overlay, files);
-    for (const rel of files) if (!dropped(rel)) copyOne(path.join(overlay, rel), path.join(dir, rel), false);
+    for (const rel of files) if (!dropped(rel)) copyOne(path.join(overlay, rel), path.join(dir, rel));
   }
   // The visuals baseline is a cross-course input: keep seed-course entries and the target's, drop the rest.
   const bpath = path.join(dir, 'scripts', 'course-visuals-baseline.json');
@@ -747,7 +737,7 @@ export async function runCli(argv, repo = path.resolve(path.dirname(fileURLToPat
   const record = (name, status, secs, detail, ci = false) => {
     results.push({ name, status, seconds: secs, ci });
     line(name, status, secs);
-    if (detail && status === 'FAIL') console.log(detail);
+    if (detail && (status === 'FAIL' || status === 'N/A')) console.log(detail);
   };
   const want = (name) => o.only.length === 0 || o.only.includes(name);
 
@@ -864,7 +854,7 @@ export async function runCli(argv, repo = path.resolve(path.dirname(fileURLToPat
         const rel0 = path.join('data', 'courses', slug, 'images.prompts.json');
         const f = sandbox ? path.join(sandbox, rel0) : overlay && fs.existsSync(path.join(overlay, rel0)) ? path.join(overlay, rel0) : path.join(repo, rel0);
         const s0 = Date.now();
-        if (!fs.existsSync(f)) record('image-prompt', 'SKIP', 0);
+        if (!fs.existsSync(f)) record('image-prompt', 'N/A', 0, `    not applicable: the course has no images.prompts.json (data/courses/${slug}/images.prompts.json)`);
         else {
           const rel = `data/courses/${slug}/images.prompts.json`;
           const r = checkImagePromptsText(fs.readFileSync(f, 'utf8'));
@@ -928,7 +918,7 @@ export async function runCli(argv, repo = path.resolve(path.dirname(fileURLToPat
     if (!partial) {
       writeReceipt({ result: sum.result, per_check: results, ...provenance, course_tree_hash: snapshotHash, ran_at: new Date().toISOString(), host: os.hostname() });
     }
-    console.log(`course-doctor: RESULT ${sum.result === 'ENVIRONMENT' ? 'ENVIRONMENT-ERROR' : sum.result} checks=${sum.checks} passed=${sum.passed} failed=${sum.failed} skipped=${sum.skipped} ci_steps_parsed=${provenance.ci_steps_parsed} ci_checks_run=${provenance.ci_checks_run} excluded=${provenance.excluded} ci_sha256=${provenance.ci_sha256.slice(0, 12)} exclusions_sha256=${provenance.exclusions_sha256.slice(0, 12)} total_seconds=${total.toFixed(1)}`);
+    console.log(`course-doctor: RESULT ${sum.result === 'ENVIRONMENT' ? 'ENVIRONMENT-ERROR' : sum.result} checks=${sum.checks} passed=${sum.passed} failed=${sum.failed} skipped=${sum.skipped} not_applicable=${sum.not_applicable} ci_steps_parsed=${provenance.ci_steps_parsed} ci_checks_run=${provenance.ci_checks_run} excluded=${provenance.excluded} ci_sha256=${provenance.ci_sha256.slice(0, 12)} exclusions_sha256=${provenance.exclusions_sha256.slice(0, 12)} total_seconds=${total.toFixed(1)}`);
     return sum.result === 'PASS' ? 0 : sum.result === 'ENVIRONMENT' ? EXIT_ENVIRONMENT : 1;
   } finally {
     cleanup();

@@ -132,12 +132,12 @@ function stepInputs(repo, slug) {
     return step(3, 'UNKNOWN', firstLine(e));
   }
   if (!files.length) return step(3, 'UNKNOWN', 'empty course input list');
-  const lines = [];
-  for (let i = 0; i < files.length; i += 100) {
-    const r = spawnSync('git', ['status', '--porcelain', '--', ...files.slice(i, i + 100).map((f) => `:(literal)${f}`)], { cwd: repo, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-    if (r.status !== 0) return step(3, 'UNKNOWN', `git status failed: ${firstLine(r.stderr)}`);
-    lines.push(...r.stdout.split(/\r?\n/).filter(Boolean));
-  }
+  // Ask git about the course folders, not the files on disk: a committed file that was deleted is not on disk,
+  // so a list built from disk never asks about it.
+  const dirs = [`data/courses/${slug}`, `public/courses/${slug}`].map((d) => `:(literal)${d}`);
+  const r = spawnSync('git', ['status', '--porcelain', '--untracked-files=all', '--', ...dirs], { cwd: repo, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  if (r.status !== 0) return step(3, 'UNKNOWN', `git status failed: ${firstLine(r.stderr)}`);
+  const lines = r.stdout.split(/\r?\n/).filter(Boolean);
   if (!lines.length) return step(3, 'PASS', `${files.length} course files committed`);
   const shown = lines.slice(0, 6).map((l) => l.slice(3));
   return step(3, 'FAIL', `course-inputs dirty: ${shown.join(', ')}${lines.length > 6 ? `, and ${lines.length - 6} more` : ''}`);

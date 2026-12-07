@@ -118,6 +118,18 @@ test('AC-6d green twin: one course file gives step 3 PASS', (t) => {
   const f = fixture(t);
   assert.equal(run(f).steps[3].state, 'PASS');
 });
+test('AC-6d a committed course file that was deleted makes step 3 FAIL, naming it', (t) => {
+  const f = fixture(t);
+  const rel = `data/courses/${SLUG}/lost.json`;
+  fs.writeFileSync(path.join(f.repo, rel), '{}\n');
+  const g = (...a) => spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', ...a], { cwd: f.repo, encoding: 'utf8' });
+  assert.equal(g('add', '--', rel).status, 0);
+  assert.equal(g('commit', '-q', '-m', 'add lost.json').status, 0);
+  fs.rmSync(path.join(f.repo, rel));
+  const s = run(f).steps[3];
+  assert.equal(s.state, 'FAIL', s.line);
+  assert.match(s.detail, /lost\.json/);
+});
 
 // ---- AC-6e: FAIL receipt
 test('AC-6e FAIL receipt with matching fields shows FAIL', (t) => {

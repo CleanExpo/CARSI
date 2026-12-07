@@ -227,7 +227,10 @@ test('parity: a step added to ci.yml with no exclusion is run, so a missing scri
 test('parity: exit 0 needs a PASS; a plan that runs nothing cannot pass', () => {
   assert.equal(doctor.summarise([{ name: 'a', status: 'EXCLUDED' }]).result, 'FAIL');
   assert.equal(doctor.summarise([{ name: 'a', status: 'SKIP' }]).result, 'FAIL');
-  assert.equal(doctor.summarise([{ name: 'a', status: 'PASS', ci: true }, { name: 'b', status: 'SKIP' }]).result, 'PASS');
+  // A SKIP is a check that did not run: it fails a full run. N/A (the check does not apply, with a reason) does not.
+  assert.equal(doctor.summarise([{ name: 'a', status: 'PASS', ci: true }, { name: 'b', status: 'SKIP' }]).result, 'FAIL');
+  assert.equal(doctor.summarise([{ name: 'a', status: 'PASS', ci: true }, { name: 'b', status: 'N/A' }]).result, 'PASS');
+  assert.equal(doctor.summarise([{ name: 'b', status: 'N/A' }], { partial: true }).result, 'FAIL');
   assert.equal(doctor.summarise([{ name: 'a', status: 'PASS', ci: true }, { name: 'b', status: 'FAIL' }]).result, 'FAIL');
 });
 
@@ -419,7 +422,7 @@ test('planted fault: an unknown slug is a usage error and a run that executed no
 
 // ---------------------------------------------------------------- image-prompt through the CLI
 
-test('image-prompt: doctor names the file, line and item, and SKIPs only when the file is absent', () => {
+test('image-prompt: doctor names the file, line and item, and is N/A (with the reason) only when the file is absent', () => {
   const file = D(GOOD, 'images.prompts.json');
   const bad = JSON.stringify({ version: 1, items: [{ id: 'cover', prompt: 'A logger beside an Australian 3-pin power point.' }] }, null, 2);
   const overlay = writeOverlay({ [file]: bad });
@@ -431,8 +434,10 @@ test('image-prompt: doctor names the file, line and item, and SKIPs only when th
     assert.ok(norm(r.out).includes(`${file}:6`), r.out);
     assert.ok(r.out.includes('"cover"'));
     const skip = runDoctor([GOOD, '--only', 'image-prompt', '--receipt-dir', rc]);
-    assert.match(skip.out, /image-prompt SKIP/);
-    assert.notEqual(skip.status, 0, 'all-skipped must exit non-zero');
+    assert.match(skip.out, /image-prompt N\/A/);
+    assert.match(skip.out, /no images\.prompts\.json/);
+    assert.doesNotMatch(skip.out, /image-prompt SKIP/);
+    assert.notEqual(skip.status, 0, 'a run where nothing applies must exit non-zero');
   } finally {
     rmrf(overlay);
     rmrf(rc);
@@ -915,6 +920,26 @@ test('courseInputs: sandbox copies of the course are real copies, never hard lin
     assert.ok(fs.existsSync(copy));
     assert.equal(fs.statSync(copy).nlink, 1, 'a course file must be copied, not linked');
     assert.equal(fs.statSync(big).nlink, 1);
+  } finally {
+    rmrf(big);
+    if (sb) doctor.removeSandbox(sb);
+  }
+});
+
+test('sandbox: no file is hard-linked, so a write in the sandbox never reaches the worktree (non-course file)', () => {
+  const root = cloneOnce();
+  const big = path.join(root, 'public', 'zz-other-big.bin');
+  fs.writeFileSync(big, Buffer.alloc(200 * 1024, 7)); // outside the course, over the old 100 KB link threshold
+  let sb = null;
+  try {
+    sb = doctor.buildSandbox({ repo: root, slug: GOOD });
+    const copy = path.join(sb, 'public', 'zz-other-big.bin');
+    assert.ok(fs.existsSync(copy));
+    assert.equal(fs.statSync(copy).nlink, 1, 'a non-course file must be copied, not linked');
+    const fd = fs.openSync(copy, 'r+');
+    fs.writeSync(fd, Buffer.from([66]), 0, 1, 65);
+    fs.closeSync(fd);
+    assert.equal(fs.readFileSync(big)[65], 7, 'a write in the sandbox changed the worktree file');
   } finally {
     rmrf(big);
     if (sb) doctor.removeSandbox(sb);
