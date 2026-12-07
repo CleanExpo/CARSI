@@ -7,10 +7,18 @@ import {
   symlinkSync,
   writeFileSync,
 } from 'node:fs';
+import { readdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { deflateSync } from 'node:zlib';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+
+// readdir passes through to the real one. One test changes only the ORDER it lists files in,
+// so the second-file test does not depend on the file system's listing order (review of 6ab01782).
+vi.mock('node:fs/promises', async (importOriginal) => {
+  const real = await importOriginal<typeof import('node:fs/promises')>();
+  return { ...real, readdir: vi.fn(real.readdir) };
+});
 
 import {
   MIN_IMAGE_BYTES,
@@ -213,15 +221,39 @@ describe('generateImageViaCodex', () => {
     ).rejects.toThrow(/Expected only thumbnail.png/);
   });
 
-  it('fails when a second file of another type sits beside the PNG (review of d08d9442, P1)', async () => {
-    await expect(
-      generateImageViaCodex('p', {
-        run: execRunner((cwd) => {
-          writeFileSync(join(cwd, 'thumbnail.png'), pngOfSize(MIN_IMAGE_BYTES + 1));
-          writeFileSync(join(cwd, 'other.webp'), Buffer.from('RIFF0000WEBP'));
-        }),
-      })
-    ).rejects.toThrow(/Expected only thumbnail.png/);
+  // The extra file is named to sort before and after thumbnail.png (review of d08d9442, P1).
+  it.each(['a-other.webp', 'z-other.webp'])(
+    'fails when a second file of another type (%s) sits beside the PNG',
+    async (extra) => {
+      await expect(
+        generateImageViaCodex('p', {
+          run: execRunner((cwd) => {
+            writeFileSync(join(cwd, 'thumbnail.png'), pngOfSize(MIN_IMAGE_BYTES + 1));
+            writeFileSync(join(cwd, extra), Buffer.from('RIFF0000WEBP'));
+          }),
+        })
+      ).rejects.toThrow(/Expected only thumbnail.png/);
+    }
+  );
+
+  // Only the count check can refuse this folder: the listing puts thumbnail.png first, so the
+  // name check passes. Removing `entries.length !== 1` must turn this red (review of 6ab01782, P0).
+  it('fails on a second file even when the folder lists thumbnail.png first', async () => {
+    const real = await vi.importActual<typeof import('node:fs/promises')>('node:fs/promises');
+    const dir = mkdtempSync(join(tmpdir(), 'codex-order-'));
+    try {
+      writeFileSync(join(dir, 'thumbnail.png'), pngOfSize(MIN_IMAGE_BYTES + 1));
+      writeFileSync(join(dir, 'other.webp'), Buffer.from('RIFF0000WEBP'));
+      vi.mocked(readdir).mockImplementation((async (path: string) => {
+        const names = (await real.readdir(path)) as string[];
+        return [...names].sort((x, y) => (x === 'thumbnail.png' ? -1 : y === 'thumbnail.png' ? 1 : 0));
+      }) as unknown as typeof readdir);
+      await expect(validateGeneratedImage(dir)).rejects.toThrow(/Expected only thumbnail.png/);
+      expect(vi.mocked(readdir)).toHaveBeenCalled();
+    } finally {
+      vi.mocked(readdir).mockImplementation(real.readdir);
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   it('fails when the one image has another name than the one Codex was told to use', async () => {
