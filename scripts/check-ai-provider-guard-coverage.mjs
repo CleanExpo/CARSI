@@ -10,10 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { isEntryPoint } from './lib/is-entry-point.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const ALLOWED = new Set([
-  'src/lib/openrouter/client.ts',
-  'src/lib/server/frontdesk/stream.ts',
-]);
+const ALLOWED = new Set(['src/lib/openrouter/client.ts', 'src/lib/server/frontdesk/stream.ts']);
 
 function listTrackedTs() {
   const out = execSync('git ls-files "src/**/*.ts" "src/**/*.tsx" "app/**/*.ts"', {
@@ -52,7 +49,9 @@ if (scanned === 0) {
 }
 
 if (violations.length > 0) {
-  console.error('GP-536 guard coverage violations:\n' + violations.map((v) => `  - ${v}`).join('\n'));
+  console.error(
+    'GP-536 guard coverage violations:\n' + violations.map((v) => `  - ${v}`).join('\n')
+  );
   process.exit(1);
 }
 

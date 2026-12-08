@@ -98,7 +98,7 @@ const whyCards = [
 
 export default async function PlumbingTradesIndustryPage() {
   return (
-    <IndustryPageLayout>
+    <IndustryPageLayout slug="plumbing-trades">
       <FAQSchema questions={faqs} />
       <IndustryHero
         icon={Wrench}

@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { AuthNavLinks } from '@/components/landing/AuthNavLinks';
 import { ResourcesMenu } from '@/components/landing/ResourcesMenu';
+import { TrainingMenu } from '@/components/landing/TrainingMenu';
 import { PUBLIC_PRIMARY_NAV } from '@/lib/navigation/public-nav';
 
 const smoothEase: [number, number, number, number] = [0.4, 0, 0.2, 1];
@@ -159,6 +160,9 @@ export default function MobileNav({
                       </Link>
                     </motion.li>
                   ))}
+                  <li>
+                    <TrainingMenu variant="mobile" onNavigate={() => setIsOpen(false)} />
+                  </li>
                   <li>
                     <ResourcesMenu variant="mobile" onNavigate={() => setIsOpen(false)} />
                   </li>

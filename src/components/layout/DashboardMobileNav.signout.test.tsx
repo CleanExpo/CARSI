@@ -17,8 +17,18 @@ vi.mock('@/components/auth/auth-provider', () => ({
 }));
 vi.mock('next/navigation', () => ({ usePathname: () => '/dashboard/student' }));
 vi.mock('@/components/layout/ViewModeToggle', () => ({ ViewModeToggle: () => null }));
+vi.mock('@/lib/api/client', () => ({
+  apiClient: {
+    get: vi.fn(async (path: string) => {
+      if (path === '/api/lms/teams/me') return { team: null };
+      if (path === '/api/lms/pathways/me/progress') return { pathways: [] };
+      throw new Error(`unexpected ${path}`);
+    }),
+  },
+}));
 
 import { DashboardMobileNav } from './DashboardMobileNav';
+import { LearnerContextualNavProvider } from './LearnerContextualNavProvider';
 
 const realLocation = window.location;
 let assigned: string[];
@@ -51,7 +61,11 @@ describe('GP-745 mobile sign-out redirect', () => {
   it('signs out, then navigates to /login on the same origin', async () => {
     let finishSignOut: () => void = () => {};
     signOut.mockReturnValue(new Promise<void>((r) => (finishSignOut = r)));
-    act(() => root.render(createElement(DashboardMobileNav)));
+    act(() =>
+      root.render(
+        createElement(LearnerContextualNavProvider, null, createElement(DashboardMobileNav))
+      )
+    );
 
     // Open the menu, then press Sign out.
     const menuButton = [...container.querySelectorAll('button')].find((b) =>

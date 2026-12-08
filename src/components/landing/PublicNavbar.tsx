@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { AuthNavLinks } from '@/components/landing/AuthNavLinks';
 import { PublicLogo } from '@/components/landing/PublicLogo';
 import { ResourcesMenu } from '@/components/landing/ResourcesMenu';
+import { TrainingMenu } from '@/components/landing/TrainingMenu';
 import {
   PUBLIC_CHROME_LINK_CLASS,
   PUBLIC_CHROME_NAV_CLASS,
@@ -53,6 +54,7 @@ export function PublicNavbar({ tone = 'chrome' }: { tone?: 'chrome' | 'light' })
                 {item.label}
               </Link>
             ))}
+            <TrainingMenu variant="desktop" tone={isLight ? 'light' : 'chrome'} />
             <ResourcesMenu variant="desktop" tone={isLight ? 'light' : 'chrome'} />
           </div>
 

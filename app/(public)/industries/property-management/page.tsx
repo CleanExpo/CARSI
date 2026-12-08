@@ -73,7 +73,7 @@ const whyCards = [
 
 export default async function PropertyManagementIndustryPage() {
   return (
-    <IndustryPageLayout>
+    <IndustryPageLayout slug="property-management">
       <IndustryHero
         icon={Building}
         industryName="Property Management"

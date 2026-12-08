@@ -48,6 +48,7 @@ import {
   type AuthorityIcon,
   type AuthorityPageEntry,
 } from '@/lib/marketing/authority-pages';
+import { RoleGuideIndustryLinks } from '@/components/marketing/RoleGuidesHubIndustriesBridge';
 import { ROLE_GUIDES_HUB_PATH, roleGuidePagePath } from '@/lib/marketing/role-guides-path';
 import type { IndustryCourseItem } from '@/lib/server/industry-courses';
 
@@ -185,6 +186,18 @@ export function AuthorityPageView({
       />
 
       <RoleGuideStartHereSection entry={entry} liveSlugs={liveSlugs} />
+
+      <section className="border-t border-slate-200/70 bg-white py-10 md:py-12">
+        <div className={PUBLIC_SHELL_INNER_CLASS}>
+          <p className={LANDING_EYEBROW_CLASS}>Related industry sectors</p>
+          <h2 className={`mt-2 ${LANDING_DISPLAY_H2_CLASS}`}>Sector context for this role</h2>
+          <p className={`mt-3 max-w-2xl text-sm text-slate-600`}>
+            When you are scoping teams across buildings or contracts, these sector pages complement
+            this guide.
+          </p>
+          <RoleGuideIndustryLinks roleGuideSlug={entry.slug} />
+        </div>
+      </section>
 
       <IndustryCourseSection
         industryName={entry.shortAudience}

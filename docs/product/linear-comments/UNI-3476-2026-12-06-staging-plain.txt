@@ -1,0 +1,44 @@
+Engineering Update — UNI-3476 product excellence bundle — 6 Dec 2026
+
+Status: Pushed to GitHub staging branch for Phill review (not production deploy)
+Base: main at GP-536 merge (7522ffb2) plus product excellence delivery
+Engineering focus: Release quality, learner UX, conversion navigation, analytics reliability, coaching journey hardening
+
+1. Overall outcome
+
+This update lands the Phase 1 follow-through work on the staging branch: commercial training menu, learner contextual navigation, campus design tokens, industry page bridges, admin ops navigation, coaching booking fail-safes, analytics event allow-list fix, and release verification tooling aligned to UNI-3476 traceability.
+
+Engineering evidence only until staging env checklist and Phill release approval in docs/product/UNI-3476-delivery-traceability.md are complete.
+
+2. What was implemented
+
+- Analytics: extended consent-gated CarsiProductEventCollector context allow-list so learner-journey, interactive-hub, home hero, and training menu clicks are not dropped silently.
+- Public conversion: Training menu on desktop and mobile surfaces pricing, coaching, pathways, and certifications without adding noisy top-level nav links.
+- Learner UX: contextual nav for pathways and team with loading and empty states; LMS-QA-003 copy when lessons are done but assessments still required.
+- Coaching: booking CTAs always resolve to CARSI_COACHING_BOOKING_URL or mailto fallback; portal copy clarifies external scheduler vs portal session rows.
+- Release: npm run verify:release-candidate, docs/runbooks/release-verification.md, and evidence template under docs/evidence/release-records/.
+- CEC support for Phill (29 Nov): scripts/print-cec-renewal-sql.mjs prints read-only prod queries from rana-request.md for batch A and batch B discovery.
+
+3. Phil feedback addressed in this branch (repository evidence, not Linear thread)
+
+- DECISIONS 56 to 58 and rana-request.md were already on main via Phill PR 1371; engineering adds SQL helper script only. Results still require Rana read-only prod run and return to Phill.
+- UNI-3476 handover gates unchanged: CARSI_COACHING_BOOKING_URL, GA or PostHog keys, prisma migrate deploy for interactive_progress on shared DBs, manual smoke, written Phill deploy approval.
+
+4. Verification (local staging branch)
+
+- npm run verify:product-excellence — PASS
+- npm run type-check — PASS
+- npm run build — run before Phill staging deploy
+
+Manual M-04 through M-12 and coaching M-11 not executed in this session.
+
+5. Remaining before close
+
+- Phill: release verification record sign-off and staging or prod deploy decision
+- Rana or ops: DO env keys, CEC SQL results back to Phill, filled release record on candidate SHA
+- Optional: draft PR from staging when Phill is ready
+
+6. Links
+
+- Traceability: docs/product/UNI-3476-delivery-traceability.md
+- Smoke: docs/runbooks/product-excellence-smoke.md

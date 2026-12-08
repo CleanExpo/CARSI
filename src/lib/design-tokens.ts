@@ -2,7 +2,8 @@
  * Design Tokens - CARSI Campus
  * Centralised constants for the design system
  *
- * @see docs/DESIGN_SYSTEM.md for full documentation
+ * @see docs/specs/px-p1-02-carsi-unified-experience.md for customer-facing UI
+ * @see docs/DESIGN_SYSTEM.md for legacy council/admin patterns only
  */
 
 // =============================================================================

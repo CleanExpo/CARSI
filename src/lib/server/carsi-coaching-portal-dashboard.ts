@@ -1,5 +1,6 @@
 import type { SessionClaims } from '@/lib/auth/session-jwt';
 import { resolveCoachingMemberCoach } from '@/lib/coaching-portal/coach-routing';
+import { resolveCoachingBookingDestination } from '@/lib/coaching-portal/coaching-booking-destination';
 import type { CoachingChapterCurrency } from '@/lib/coaching-portal/coaching-chapters';
 import { coachingPortalPath } from '@/lib/coaching-portal/coaching-portal-paths';
 import { MARKETING_ACTION_GOAL_PREFIX } from '@/lib/coaching-portal/marketing-pack/proposed-actions';
@@ -94,7 +95,9 @@ export type CoachingPortalDashboard = {
     } | null;
     hasBookedAny: boolean;
   };
+  /** @deprecated Prefer `booking.href` — kept for older portal code. */
   bookingUrl: string | null;
+  booking: ReturnType<typeof resolveCoachingBookingDestination>;
   /** Same switch as /ccw-training — hide Stripe checkout when monthly coaching is off. */
   checkoutEnabled: boolean;
   features: CoachingPortalFeatures;
@@ -229,9 +232,7 @@ export async function loadCoachingPortalDashboard(
     welcomeMessage = 'Your assessment is with Phill. Here is what happens next.';
   }
 
-  const bookingUrl =
-    process.env.CARSI_COACHING_BOOKING_URL?.trim() ||
-    `mailto:support@carsi.com.au?subject=${encodeURIComponent('Book my Business Coaching session')}`;
+  const booking = resolveCoachingBookingDestination(process.env);
 
   const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
   // GP-634: proposed (awaiting coach) and declined actions are not on the member's list yet.
@@ -275,7 +276,8 @@ export async function loadCoachingPortalDashboard(
     {
       id: 'session' as const,
       title: 'Book your first coaching session',
-      description: 'Choose a suitable time for your first 60-minute consultation.',
+      description:
+        'Book via Sessions (scheduling link or email). This step completes when your consultation appears here — Phill may add it after you book externally.',
       complete: hasBookedAny,
       href: coachingPortalPath('/sessions'),
     },
@@ -371,7 +373,8 @@ export async function loadCoachingPortalDashboard(
         : null,
       hasBookedAny,
     },
-    bookingUrl,
+    bookingUrl: booking.href,
+    booking,
     checkoutEnabled: isCarsiCoachingMonthlyEnabled(),
     features: { accountability: isCarsiCoachingAccountabilityEnabled() },
     marketing: {

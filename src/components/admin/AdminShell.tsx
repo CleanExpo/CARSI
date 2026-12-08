@@ -1,29 +1,6 @@
 'use client';
 
-import {
-  BadgeCheck,
-  BarChart3,
-  BookOpen,
-  Building2,
-  CalendarDays,
-  ClipboardCheck,
-  GraduationCap,
-  Library,
-  LineChart,
-  LogOut,
-  Mail,
-  Megaphone,
-  Menu,
-  MessageCircleQuestion,
-  NotebookPen,
-  Percent,
-  ReceiptText,
-  Route,
-  Send,
-  UserCog,
-  Users,
-  UsersRound,
-} from 'lucide-react';
+import { LogOut, Menu, Users } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
@@ -31,6 +8,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '@/components/auth/auth-provider';
 import { ViewModeToggle } from '@/components/layout/ViewModeToggle';
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { adminNavItemsByGroup, isAdminNavItemActive } from '@/lib/admin/admin-nav';
+import { iconForAdminNavItem } from '@/lib/admin/admin-nav-icons';
 
 function NavButton({
   href,
@@ -95,34 +74,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     desktop.addEventListener('change', closeOnDesktop);
     return () => desktop.removeEventListener('change', closeOnDesktop);
   }, []);
-  const overviewActive = pathname === '/admin';
-  const usersActive = pathname.startsWith('/admin/users');
-  // The Facility course has its own quick-access tab below; don't light the
-  // generic Courses tab as well when we're on it.
-  const facilityCourseId = '6011d465-1981-487b-84e3-a53b10a2bd07';
-  const coursesActive =
-    pathname.startsWith('/admin/courses') &&
-    !pathname.startsWith(`/admin/courses/${facilityCourseId}`);
-  const facilityCourseActive = pathname.startsWith(`/admin/courses/${facilityCourseId}`);
-  const discountsActive = pathname.startsWith('/admin/discounts');
-  const contactsActive = pathname.startsWith('/admin/contacts');
-  const marketingActive = pathname.startsWith('/admin/marketing');
-  const businessCoachingAdminActive = pathname.startsWith('/admin/business-coaching');
-  const coachingChaptersActive = pathname.startsWith('/admin/coaching-chapters');
-  const coachingMembersActive = pathname.startsWith('/admin/coaching-members');
-  const coachingActionsActive = pathname.startsWith('/admin/coaching-actions');
-  const learningPathsActive = pathname.startsWith('/admin/coaching-learning-paths');
-  const monthlyReviewActive = pathname.startsWith('/admin/coaching-monthly-review');
-  const coachQuestionsActive = pathname.startsWith('/admin/coaching-questions');
-  const coachKnowledgeActive = pathname.startsWith('/admin/coaching-knowledge');
-  const accountabilityActive = pathname.startsWith('/admin/coaching-accountability');
-  const analyticsActive = pathname.startsWith('/admin/analytics');
-  const retentionActive = pathname.startsWith('/admin/retention');
-  const yearlyMembershipActive = pathname.startsWith('/admin/yearly-membership');
-  const unfulfilledPaymentsActive = pathname.startsWith('/admin/unfulfilled-payments');
-  const iicrcCecActive = pathname.startsWith('/admin/iicrc-cec');
-  const assessmentsActive = pathname.startsWith('/admin/practical-assessments');
-  const ccwRoadshowActive = pathname.startsWith('/admin/ccw-roadshow');
+
+  const navGroups = adminNavItemsByGroup();
 
   async function handleSignOut() {
     await signOut();
@@ -151,128 +104,28 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           if ((event.target as HTMLElement).closest('a')) setOpen(false);
         }}
       >
-        <NavButton href="/admin" label="Overview" icon={BarChart3} active={overviewActive} />
-        <NavButton href="/admin/users" label="Users" icon={Users} active={usersActive} />
-        <NavButton href="/admin/courses" label="Courses" icon={BookOpen} active={coursesActive} />
-        <NavButton
-          href={`/admin/courses/${facilityCourseId}`}
-          label="Facility"
-          icon={Building2}
-          active={facilityCourseActive}
-        />
-        <NavButton
-          href="/ccw-training"
-          label="Business Coaching"
-          icon={GraduationCap}
-          // Public marketing page, not an /admin route,
-          // so it never lights an active state and opens in a new tab.
-          active={false}
-          newTab
-        />
-        <NavButton
-          href="/admin/discounts"
-          label="Discounts"
-          icon={Percent}
-          active={discountsActive}
-        />
-        <NavButton
-          href="/admin/yearly-membership"
-          label="Yearly Membership"
-          icon={BadgeCheck}
-          active={yearlyMembershipActive}
-        />
-        <NavButton
-          href="/admin/unfulfilled-payments"
-          label="Unfulfilled Payments"
-          icon={ReceiptText}
-          active={unfulfilledPaymentsActive}
-        />
-        <NavButton href="/admin/iicrc-cec" label="IICRC CEC" icon={Send} active={iicrcCecActive} />
-        <NavButton
-          href="/admin/practical-assessments"
-          label="Assessments"
-          icon={ClipboardCheck}
-          active={assessmentsActive}
-        />
-        <NavButton href="/admin/contacts" label="Contacts" icon={Mail} active={contactsActive} />
-        <NavButton
-          href="/admin/marketing"
-          label="Marketing"
-          icon={Megaphone}
-          active={marketingActive}
-        />
-        <NavButton
-          href="/admin/business-coaching"
-          label="Owner Circle"
-          icon={Users}
-          active={businessCoachingAdminActive}
-        />
-        <NavButton
-          href="/admin/coaching-chapters"
-          label="Coach chapters"
-          icon={UsersRound}
-          active={coachingChaptersActive}
-        />
-        <NavButton
-          href="/admin/coaching-members"
-          label="Coaching members"
-          icon={UserCog}
-          active={coachingMembersActive}
-        />
-        <NavButton
-          href="/admin/coaching-actions"
-          label="Coaching approvals"
-          icon={ClipboardCheck}
-          active={coachingActionsActive}
-        />
-        <NavButton
-          href="/admin/coaching-learning-paths"
-          label="Learning paths"
-          icon={Route}
-          active={learningPathsActive}
-        />
-        <NavButton
-          href="/admin/coaching-monthly-review"
-          label="Monthly reviews"
-          icon={NotebookPen}
-          active={monthlyReviewActive}
-        />
-        <NavButton
-          href="/admin/coaching-questions"
-          label="Coach questions"
-          icon={MessageCircleQuestion}
-          active={coachQuestionsActive}
-        />
-        <NavButton
-          href="/admin/coaching-knowledge"
-          label="Coach knowledge base"
-          icon={Library}
-          active={coachKnowledgeActive}
-        />
-        <NavButton
-          href="/admin/coaching-accountability"
-          label="Member accountability"
-          icon={LineChart}
-          active={accountabilityActive}
-        />
-        <NavButton
-          href="/admin/ccw-roadshow"
-          label="CCW Roadshow"
-          icon={CalendarDays}
-          active={ccwRoadshowActive}
-        />
-        <NavButton
-          href="/admin/analytics"
-          label="Analytics"
-          icon={BarChart3}
-          active={analyticsActive}
-        />
-        <NavButton
-          href="/admin/retention"
-          label="Retention"
-          icon={LineChart}
-          active={retentionActive}
-        />
+        {navGroups.map(({ group, items }) => (
+          <div key={group.id} className="mb-3 last:mb-0">
+            <p
+              className="px-3 pb-1 text-[10px] font-semibold tracking-[0.14em] uppercase"
+              style={{ color: 'rgba(255, 255, 255, 0.28)' }}
+            >
+              {group.label}
+            </p>
+            <div className="flex flex-col gap-0.5">
+              {items.map((item) => (
+                <NavButton
+                  key={item.href + item.label}
+                  href={item.href}
+                  label={item.label}
+                  icon={iconForAdminNavItem(item)}
+                  active={isAdminNavItemActive(pathname, item)}
+                  newTab={item.newTab}
+                />
+              ))}
+            </div>
+          </div>
+        ))}
       </nav>
 
       <div className="mt-auto border-t border-white/6 px-2 py-1 md:py-3 md:pb-6">

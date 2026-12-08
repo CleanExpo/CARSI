@@ -40,6 +40,7 @@ const STEPS = [
       'src/lib/lms/learner-journey-insights.test.ts',
       'src/lib/lms/learner-journey-query.test.ts',
       'src/lib/lms/learner-journey-content.test.ts',
+      'src/lib/lms/learner-journey-personas.test.ts',
       'src/lib/lms/learner-lifecycle.test.ts',
       'src/lib/server/learner-lifecycle-flag.test.ts',
       'src/lib/lms/interactive-progress-store.test.ts',
@@ -92,6 +93,7 @@ const STEPS = [
       'src/lib/coaching-portal/partner-demo-page.test.tsx',
       'src/lib/coaching-portal/onboarding-coach-brief.test.ts',
       'src/lib/coaching-portal/trade-hall-passport.test.ts',
+      'src/lib/coaching-portal/coaching-booking-destination.test.ts',
       'src/lib/coaching-portal/coaching-chapters.test.ts',
       'src/lib/coaching-portal/trade-hall-seminar.test.ts',
       'src/components/admin/AdminCoachingChaptersClient.test.tsx',
@@ -110,12 +112,21 @@ const STEPS = [
       'src/lib/lms/confirm-free-enrolment.test.ts',
       'src/lib/auth/email-verify-token.test.ts',
       'src/lib/server/auth-verify-email-route.test.ts',
+      'src/components/landing/TrainingMenu.test.tsx',
+      'src/components/landing/ResourcesMenu.test.tsx',
+      'src/lib/campus-shell.test.ts',
+      'src/lib/learner-contextual-nav.test.ts',
     ],
   },
   {
     label: 'live buy-path guard',
     cmd: 'npm',
     args: ['run', 'test:live-buy-path'],
+  },
+  {
+    label: 'release-candidate wiring',
+    cmd: 'npm',
+    args: ['run', 'test:release-candidate'],
   },
 ];
 

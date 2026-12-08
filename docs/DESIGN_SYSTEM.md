@@ -1,5 +1,7 @@
 # Design System - Scientific Luxury Tier
 
+> **CARSI product UI:** use **`docs/specs/px-p1-02-carsi-unified-experience.md`** and **`app/globals.css`** (Campus light theme). This file describes a legacy admin/council aesthetic and must not drive public marketing or learner surfaces.
+
 > **Visual DNA for NodeJS-Starter-V1 Framework**
 > Version 2.0.1 | Australian English (en-AU)
 

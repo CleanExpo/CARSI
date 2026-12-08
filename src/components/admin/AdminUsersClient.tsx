@@ -39,8 +39,9 @@ export function AdminUsersClient({ users }: { users: AdminDashboardUserEntry[] }
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
-  const [segment, setSegment] = useState<AdminUserSegment>(() =>
-    parseAdminUserSegment(searchParams.get('segment'))
+  const segment = useMemo(
+    () => parseAdminUserSegment(searchParams.get('segment')),
+    [searchParams]
   );
   const [query, setQuery] = useState('');
   const now = useMemo(() => new Date(), []);
@@ -62,7 +63,6 @@ export function AdminUsersClient({ users }: { users: AdminDashboardUserEntry[] }
   const { page: safePage, pageCount, pageRows, start: pageStart, setPage } = paging;
 
   function goToSegment(next: AdminUserSegment) {
-    setSegment(next);
     const params = new URLSearchParams(searchParams.toString());
     if (next === 'all') params.delete('segment');
     else params.set('segment', next);

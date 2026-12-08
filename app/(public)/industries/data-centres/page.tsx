@@ -11,22 +11,23 @@ import {
 import { IndustryRecommendedCourses } from '@/components/industries/IndustryRecommendedCourses';
 import { FAQSchema } from '@/components/seo/JsonLd';
 import { industryBundlePriceLabel } from '@/lib/lms/pricing-tiers';
+import { buildIndustryMetadata } from '@/lib/marketing/industry-metadata';
 
 import { IICRC_APPROVED_CEC_PROVIDER } from '@/lib/iicrc/approved-wording';
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
-  title: 'Data Centre Restoration Training',
-  description:
-    'Restoration courses for Australian data centres. Water damage restoration, structural drying and fire & smoke restoration courses for water damage prevention, climate control recovery, and fire suppression system response.',
-  keywords: [
+export const metadata: Metadata = buildIndustryMetadata(
+  'data-centres',
+  'Data Centre Restoration Training',
+  'Restoration courses for Australian data centres. Water damage restoration, structural drying and fire & smoke restoration courses for water damage prevention, climate control recovery, and fire suppression system response.',
+  [
     'data centre restoration training Australia',
     'water damage prevention data centre',
     'data centre water damage restoration',
     'server room structural drying',
     'data centre fire suppression clean-up',
-  ],
-};
+  ]
+);
 
 // ---------------------------------------------------------------------------
 // Page Configuration
@@ -98,7 +99,7 @@ const whyCards = [
 
 export default async function DataCentresIndustryPage() {
   return (
-    <IndustryPageLayout>
+    <IndustryPageLayout slug="data-centres">
       <FAQSchema questions={faqs} />
       <IndustryHero
         icon={Server}

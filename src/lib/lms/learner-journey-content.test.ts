@@ -8,6 +8,26 @@ describe('hasLearnerJourneyContent', () => {
     expect(hasLearnerJourneyContent(EMPTY_LEARNER_LEARNING_JOURNEY)).toBe(false);
   });
 
+  it('is true when milestones exist', () => {
+    expect(
+      hasLearnerJourneyContent({
+        ...EMPTY_LEARNER_LEARNING_JOURNEY,
+        milestones: [
+          {
+            id: 'm1',
+            kind: 'certificate',
+            title: 'Certificate on record',
+            course_slug: 'a',
+            course_title: 'A',
+            occurred_at: new Date().toISOString(),
+            reason: 'Stored on your record.',
+            href: '/dashboard/student/credentials',
+          },
+        ],
+      })
+    ).toBe(true);
+  });
+
   it('is true when only pathway or recommendations exist', () => {
     expect(
       hasLearnerJourneyContent({

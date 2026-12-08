@@ -73,7 +73,7 @@ const whyCards = [
 
 export default async function StrataIndustryPage() {
   return (
-    <IndustryPageLayout>
+    <IndustryPageLayout slug="strata">
       <IndustryHero
         icon={Building2}
         industryName="Strata & Body Corporate"

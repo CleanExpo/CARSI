@@ -10,16 +10,18 @@ import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
 import { APPROVED_FOR_IICRC_CECS_LABEL } from '@/lib/iicrc/approved-wording';
+import {
+  CARSi_LEARNER_BTN_GHOST,
+  CARSi_LEARNER_BTN_PRIMARY,
+  CARSi_PROGRESS_TRACK,
+} from '@/lib/interaction-tokens';
+
 const surface = 'learner-home-surface learner-home-card overflow-hidden rounded-[1.25rem]';
 const inset = 'learner-home-inset';
 const kicker =
   'bg-gradient-to-r from-sky-200 via-cyan-200 to-indigo-200 bg-clip-text text-[11px] font-semibold tracking-[0.2em] text-transparent uppercase';
 const heading = 'font-semibold tracking-[-0.02em] text-white';
 const muted = 'text-slate-300/80';
-const btn =
-  'inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-white via-sky-50 to-white px-4 py-2 text-[13px] font-semibold text-slate-950 shadow-[0_10px_28px_-10px_rgba(56,189,248,0.8)] transition hover:from-sky-50 hover:to-white';
-const btnGhost =
-  'inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-[13px] font-semibold text-sky-100 transition hover:border-sky-200/40 hover:bg-white/10';
 
 export interface EnrollmentListItem {
   id: string;
@@ -88,6 +90,14 @@ export function EnrolledCourseList({ enrollments }: EnrolledCourseListProps) {
           : enr.completion_percentage <= 0
             ? 'Start course'
             : 'Continue';
+        const assessmentPending = !done && enr.all_lessons_complete === true;
+        const progressSummary = done
+          ? completedLabel
+            ? `Completed ${completedLabel}`
+            : 'Completed'
+          : assessmentPending
+            ? 'Lessons complete — finish required assessments to complete the course'
+            : `${pct}% complete`;
 
         return (
           <li key={enr.id} className={surface}>
@@ -146,20 +156,21 @@ export function EnrolledCourseList({ enrollments }: EnrolledCourseListProps) {
                   <div
                     className={`mb-2 flex flex-wrap items-center justify-between gap-2 text-[12px] ${muted}`}
                   >
-                    <span>
-                      {done
-                        ? completedLabel
-                          ? `Completed ${completedLabel}`
-                          : 'Completed'
-                        : `${pct}% complete`}
-                    </span>
+                    <span>{progressSummary}</span>
                     {enr.last_lesson_title && !done ? (
                       <span className="min-w-0 truncate text-white">
                         Next: {enr.last_lesson_title}
                       </span>
                     ) : null}
                   </div>
-                  <div className="learner-home-bar h-2 overflow-hidden rounded-full bg-white/10">
+                  <div
+                    className={CARSi_PROGRESS_TRACK}
+                    role="progressbar"
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={pct}
+                    aria-label={`${enr.course_title} progress`}
+                  >
                     <i
                       className="rounded-full bg-gradient-to-r from-sky-300 to-[#2490ed]"
                       style={{ width: `${pct}%` }}
@@ -177,28 +188,28 @@ export function EnrolledCourseList({ enrollments }: EnrolledCourseListProps) {
                     ) : null}
                   </div>
                   <div className="mt-5 flex flex-wrap gap-2">
-                    <Link href={continueHref} className={btn}>
+                    <Link href={continueHref} className={CARSi_LEARNER_BTN_PRIMARY}>
                       {primaryLabel}
                       <ArrowRight className="h-4 w-4" aria-hidden />
                     </Link>
                     {onboarding ? (
-                      <Link href={hubHref} className={btnGhost}>
+                      <Link href={hubHref} className={CARSi_LEARNER_BTN_GHOST}>
                         Program hub
                       </Link>
                     ) : null}
                     {done ? (
                       <>
-                        <Link href="/dashboard/student/credentials" className={btnGhost}>
+                        <Link href="/dashboard/student/credentials" className={CARSi_LEARNER_BTN_GHOST}>
                           View certificate
                         </Link>
-                        <a href={certificateHref(enr.id)} className={btnGhost} download>
+                        <a href={certificateHref(enr.id)} className={CARSi_LEARNER_BTN_GHOST} download>
                           Download
                         </a>
                       </>
                     ) : (
                       <Link
                         href={`/dashboard/courses/${encodeURIComponent(enr.course_slug)}`}
-                        className={btnGhost}
+                        className={CARSi_LEARNER_BTN_GHOST}
                       >
                         Course details
                       </Link>
