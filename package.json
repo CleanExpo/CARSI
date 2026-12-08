@@ -205,7 +205,12 @@
     "test:entry-point": "node scripts/lib/is-entry-point.test.mjs",
     "test:main-rewrite": "node --test scripts/ci/check-main-rewrite.test.mjs",
     "test:sources": "node scripts/check-source-citations.test.mjs",
-    "test:course-completeness": "node scripts/check-course-completeness.test.mjs && node --test scripts/check-course-completeness-cli.test.mjs"
+    "test:course-completeness": "node scripts/check-course-completeness.test.mjs && node --test scripts/check-course-completeness-cli.test.mjs",
+    "course:doctor": "node scripts/course-doctor.mjs",
+    "course:lock": "node scripts/course-lock.mjs",
+    "course:status": "node scripts/course-status.mjs",
+    "course:preflight": "bash scripts/course-preflight.sh",
+    "test:course-tools": "node --test scripts/course-doctor.test.mjs scripts/course-doctor.history.test.mjs scripts/course-lock.test.mjs scripts/course-status.test.mjs scripts/course-runbook.test.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

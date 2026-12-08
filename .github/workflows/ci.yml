@@ -381,6 +381,56 @@ jobs:
       - name: Type check
         run: npm run type-check
 
+  # Course tooling (course-doctor, course-lock). Its own job: the suite builds a sandbox per
+  # planted fault and runs for many minutes, so it must not share frontend-tests' time budget.
+  # The doctor excludes this command from its own run (class doctor-self-test).
+  course-tools-tests:
+    name: Course Tools Tests
+    needs: [dependency-verification]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      # course-doctor runs check:course-diagrams, which renders with Playwright's Chromium.
+      # Same browser install as the E2E job, so the planted-fault and GP-809 history tests can run.
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-
+
+      - name: Remove broken Microsoft apt sources
+        run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list \
+                     /etc/apt/sources.list.d/microsoft-prod.sources \
+                     /etc/apt/sources.list.d/azure-cli.list \
+                     /etc/apt/sources.list.d/azure-cli.sources || true
+
+      - name: Install Playwright browsers
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+
+      - name: Install Playwright system dependencies
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+
+      - name: Course tools tests
+        run: npm run test:course-tools
+
   unit-tests:
     name: Unit Tests
     needs: [dependency-verification]

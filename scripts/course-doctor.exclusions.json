@@ -1,0 +1,389 @@
+{
+  "comment": "Every ci.yml run step that course-doctor does not run, with a reason class. Anything not listed here is run. not-course-content entries need a plant: the test writes it into the target course folder and requires the check to stay green.",
+  "minParsedSteps": 80,
+  "minRunSteps": 10,
+  "exclusions": [
+    {
+      "command": "test -f package-lock.json || { echo \"::error::package-lock.json missing\"; exit 1; } echo \"Lockfile present\"",
+      "class": "setup-or-checker-self-test",
+      "reason": "Installs or verifies dependencies; reads no course content."
+    },
+    {
+      "command": "npm ci",
+      "class": "setup-or-checker-self-test",
+      "reason": "Installs or verifies dependencies; reads no course content. Doctor links node_modules and must never run an install."
+    },
+    {
+      "command": "npm ls --omit=dev --depth=0 > verify-output.log",
+      "class": "setup-or-checker-self-test",
+      "reason": "Installs or verifies dependencies; reads no course content."
+    },
+    {
+      "command": "npm run test:au-english",
+      "class": "setup-or-checker-self-test",
+      "reason": "Checker self-test on fixtures; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."
+    },
+    {
+      "command": "npm run test:seed-guards",
+      "class": "setup-or-checker-self-test",
+      "reason": "Checker self-test on fixtures; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."
+    },
+    {
+      "command": "npm run test:node-modules-untracked",
+      "class": "setup-or-checker-self-test",
+      "reason": "Checker self-test on fixtures; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."
+    },
+    {
+      "command": "npm run test:model-currency",
+      "class": "setup-or-checker-self-test",
+      "reason": "Checker self-test on fixtures; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."
+    },
+    {
+      "command": "npm run test:course-visibility",
+      "class": "setup-or-checker-self-test",
+      "reason": "Checker self-test on fixtures; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."
+    },
+    {
+      "command": "npm run test:app-origin",
+      "class": "setup-or-checker-self-test",
+      "reason": "Checker self-test on fixtures; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."
+    },
+    {
+      "command": "npm run test:iicrc-terminology",
+      "class": "setup-or-checker-self-test",
+      "reason": "Checker self-test on fixtures; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."
+    },
+    {
+      "command": "npm run test:reticle-build-leak",
+      "class": "setup-or-checker-self-test",
+      "reason": "Checker self-test on fixtures; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."
+    },
+    {
+      "command": "npm run test:entry-point",
+      "class": "setup-or-checker-self-test",
+      "reason": "Checker self-test on fixtures; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."
+    },
+    {
+      "command": "npm run test:main-rewrite",
+      "class": "setup-or-checker-self-test",
+      "reason": "Checker self-test on fixtures; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."
+    },
+    {
+      "command": "npm run test:sources",
+      "class": "setup-or-checker-self-test",
+      "reason": "Checker self-test on fixtures; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."
+    },
+    {
+      "command": "npm run test:course-completeness",
+      "class": "setup-or-checker-self-test",
+      "reason": "Checker self-test on fixtures; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."
+    },
+    {
+      "command": "npm run test:quiz-balance",
+      "class": "setup-or-checker-self-test",
+      "reason": "Checker self-test on fixtures; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."
+    },
+    {
+      "command": "npm run test:migrations",
+      "class": "setup-or-checker-self-test",
+      "reason": "Checker self-test on fixtures; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."
+    },
+    {
+      "command": "npm run test:seed-wp-licence",
+      "class": "setup-or-checker-self-test",
+      "reason": "Checker self-test on fixtures; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."
+    },
+    {
+      "command": "npm run test:iicrc-compliance",
+      "class": "setup-or-checker-self-test",
+      "reason": "Checker self-test on fixtures; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."
+    },
+    {
+      "command": "npm run test:live-buy-path",
+      "class": "setup-or-checker-self-test",
+      "reason": "Checker self-test on fixtures; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."
+    },
+    {
+      "command": "npm run test:agent-doc-paths",
+      "class": "setup-or-checker-self-test",
+      "reason": "Checker self-test on fixtures; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."
+    },
+    {
+      "command": "npm run test:founder-merge-hook",
+      "class": "setup-or-checker-self-test",
+      "reason": "Checker self-test on fixtures; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."
+    },
+    {
+      "command": "npm run test:consent-proof",
+      "class": "setup-or-checker-self-test",
+      "reason": "Checker self-test on fixtures; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."
+    },
+    {
+      "command": "npm run test:cec-surfaces",
+      "class": "setup-or-checker-self-test",
+      "reason": "Checker self-test on fixtures; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."
+    },
+    {
+      "command": "npm run test:cec",
+      "class": "setup-or-checker-self-test",
+      "reason": "Checker self-test on fixtures; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."
+    },
+    {
+      "command": "npm run test:standards-claims",
+      "class": "setup-or-checker-self-test",
+      "reason": "Checker self-test on fixtures; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."
+    },
+    {
+      "command": "npm run test:evidence-ledgers",
+      "class": "setup-or-checker-self-test",
+      "reason": "Checker self-test on fixtures; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."
+    },
+    {
+      "command": "npm run test:ledger-mutants",
+      "class": "setup-or-checker-self-test",
+      "reason": "Checker self-test on fixtures; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."
+    },
+    {
+      "command": "npm run test:evidence-ledger",
+      "class": "not-course-content",
+      "reason": "Self-test of the ledger rules on fixtures.",
+      "proof": "probe"
+    },
+    {
+      "command": "npm run test:ledger-quotes",
+      "class": "not-course-content",
+      "reason": "Self-test of the quote matcher on fixtures.",
+      "proof": "probe"
+    },
+    {
+      "command": "npm run test:course-depth",
+      "class": "setup-or-checker-self-test",
+      "reason": "Checker self-test on fixtures; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."
+    },
+    {
+      "command": "npm run test:iicrc-scope",
+      "class": "unproven",
+      "reason": "The read probe shows it reads the target course folder (statSync of v1-draft), and it fails on a single-course sandbox even with no fault planted, so doctor cannot run it green. Unproven; runs in CI on the full tree.",
+      "limit_id": "NL-3"
+    },
+    {
+      "command": "npm run check:designations",
+      "class": "not-course-content",
+      "reason": "Validates data/seed designation registry against the catalogue; no course folder is read.",
+      "proof": "probe"
+    },
+    {
+      "command": "npm run check:course-visibility",
+      "class": "not-course-content",
+      "reason": "Scans src for the isPublished predicate; data/ is not in scope.",
+      "proof": "probe"
+    },
+    {
+      "command": "npm run check:app-origin",
+      "class": "not-course-content",
+      "reason": "Scans src for hand-built origins; data/ is not in scope.",
+      "proof": "probe"
+    },
+    {
+      "command": "npm run check:migrations",
+      "class": "not-course-content",
+      "reason": "Checks prisma/migrations only.",
+      "proof": "probe"
+    },
+    {
+      "command": "npm run check:cec-surfaces",
+      "class": "not-course-content",
+      "reason": "Scans app/ and src/ for raw CEC reads.",
+      "proof": "probe"
+    },
+    {
+      "command": "npm run check:cec",
+      "class": "not-course-content",
+      "reason": "Validates data/seed/cec-approvals.json only.",
+      "proof": "probe"
+    },
+    {
+      "command": "npm run check:course-completeness",
+      "class": "not-course-content",
+      "reason": "Advisory scorecard: exits 0 whatever the course holds, so it cannot gate one course.",
+      "proof": "probe"
+    },
+    {
+      "command": "npm run check:reticle-build-leak",
+      "class": "unproven",
+      "reason": "It scans .next output, which a sandbox does not have, so the read probe has nothing to observe. Unproven.",
+      "limit_id": "NL-2"
+    },
+    {
+      "command": "npm run build",
+      "class": "unproven",
+      "reason": "The build cannot run offline in a single-course sandbox: Turbopack rejects the linked node_modules, so the read probe never reached a course read (probe run failed before reading). Unproven.",
+      "limit_id": "NL-1"
+    },
+    {
+      "command": "npx prisma migrate deploy",
+      "class": "needs-database",
+      "reason": "Needs a running Postgres database, which the doctor never opens."
+    },
+    {
+      "command": "npx prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --exit-code",
+      "class": "needs-database",
+      "reason": "Needs a running Postgres database, which the doctor never opens."
+    },
+    {
+      "command": "npm run test:pg",
+      "class": "needs-database",
+      "reason": "Needs a running Postgres database, which the doctor never opens."
+    },
+    {
+      "command": "npm run verify:membership-guard",
+      "class": "needs-database",
+      "reason": "Needs a running Postgres database, which the doctor never opens."
+    },
+    {
+      "command": "node --import tsx --test scripts/test-margot-conversation-ownership.ts",
+      "class": "needs-database",
+      "reason": "Needs a running Postgres database, which the doctor never opens."
+    },
+    {
+      "command": "npm run db:seed-courses -- --all --apply",
+      "class": "needs-database",
+      "reason": "Needs a running Postgres database, which the doctor never opens."
+    },
+    {
+      "command": "npx tsx scripts/seed-e2e-user.ts",
+      "class": "needs-database",
+      "reason": "Needs a running Postgres database, which the doctor never opens."
+    },
+    {
+      "command": "npm run test:e2e",
+      "class": "needs-database",
+      "reason": "Needs a running Postgres database, which the doctor never opens."
+    },
+    {
+      "command": "bash scripts/ci-db-suite.sh test:import-course-bootstrap",
+      "class": "needs-database",
+      "reason": "Needs a running Postgres database, which the doctor never opens."
+    },
+    {
+      "command": "bash scripts/ci-db-suite.sh test:import-course",
+      "class": "needs-database",
+      "reason": "Needs a running Postgres database, which the doctor never opens."
+    },
+    {
+      "command": "bash scripts/ci-db-suite.sh test:import-course-locks",
+      "class": "needs-database",
+      "reason": "Needs a running Postgres database, which the doctor never opens."
+    },
+    {
+      "command": "bash scripts/ci-db-suite.sh test:import-course-race",
+      "class": "needs-database",
+      "reason": "Needs a running Postgres database, which the doctor never opens."
+    },
+    {
+      "command": "bash scripts/ci-db-suite.sh test:empty-curriculum-guard",
+      "class": "needs-database",
+      "reason": "Needs a running Postgres database, which the doctor never opens."
+    },
+    {
+      "command": "sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources /etc/apt/sources.list.d/azure-cli.list /etc/apt/sources.list.d/azure-cli.sources || true",
+      "class": "needs-network",
+      "reason": "Edits apt sources on a CI runner; never run locally."
+    },
+    {
+      "command": "npx playwright install --with-deps chromium",
+      "class": "needs-network",
+      "reason": "Downloads a browser from the network."
+    },
+    {
+      "command": "npx playwright install-deps chromium",
+      "class": "needs-network",
+      "reason": "Installs system packages from the network."
+    },
+    {
+      "command": "psql --version || (sudo apt-get update && sudo apt-get install -y postgresql-client)",
+      "class": "needs-network",
+      "reason": "Installs a package from the network."
+    },
+    {
+      "command": "npm run test:course-visuals",
+      "class": "unproven",
+      "reason": "The read probe shows it reads the target v1-draft/courses-catalog.json, and it fails on a single-course sandbox even with no fault planted, so doctor cannot run it green. Unproven; runs in CI on the full tree.",
+      "limit_id": "NL-4"
+    },
+    {
+      "command": "npm run test:wire-water-diagrams",
+      "class": "not-course-content",
+      "reason": "Self-test of the water course diagram wiring on fixtures.",
+      "proof": "probe"
+    },
+    {
+      "command": "npm run check:course-standard",
+      "class": "not-course-content",
+      "reason": "Audits the promoted catalogue in data/seed; draft folders are not read.",
+      "proof": "probe"
+    },
+    {
+      "command": "npm run check:model-currency",
+      "class": "not-course-content",
+      "reason": "Scans source files for hardcoded model ids against a registry; it is a repository-wide check, not a course check.",
+      "proof": "probe"
+    },
+    {
+      "command": "npm run test:course-tools",
+      "class": "doctor-self-test",
+      "reason": "The doctor and lock test suites run in their own CI step; running them inside a doctor run would recurse. Valid for this one command only."
+    },
+    {
+      "command": "npm run test:cec-course-brand",
+      "class": "unproven",
+      "reason": "The read probe shows it reads the target course files, but no planted fault (unparseable catalogue or ledger, CCW text in a catalogue) turned it red, so doctor running it would prove nothing. Unproven; runs in CI on the full tree.",
+      "limit_id": "NL-5"
+    },
+    {
+      "command": "npm run test:guard-enumeration",
+      "class": "unproven",
+      "reason": "The read probe shows it reads the target course files, but no planted fault (unparseable catalogue or ledger, CCW text in a catalogue) turned it red, so doctor running it would prove nothing. Unproven; runs in CI on the full tree.",
+      "limit_id": "NL-6"
+    },
+    {
+      "command": "npm run check:cec-course-brand",
+      "class": "unproven",
+      "reason": "The read probe shows it reads the target course files, but no planted fault (unparseable catalogue or ledger, CCW text in a catalogue) turned it red, so doctor running it would prove nothing. Unproven; runs in CI on the full tree.",
+      "limit_id": "NL-7"
+    },
+    {
+      "command": "npm run report:evidence-ledger",
+      "class": "unproven",
+      "reason": "The read probe shows it reads the target course files, but no planted fault (unparseable catalogue or ledger, CCW text in a catalogue) turned it red, so doctor running it would prove nothing. Unproven; runs in CI on the full tree.",
+      "limit_id": "NL-8"
+    }
+  ],
+  "overrides": [
+    {
+      "script": "check:quiz-balance",
+      "command": "npm run check:quiz-balance -- --enforce={slug}",
+      "note": "CI enforces two other slugs; doctor enforces the target."
+    },
+    {
+      "script": "check:course-visuals",
+      "command": "npm run check:course-visuals -- --baseline={baseline}",
+      "note": "Baseline is the sandbox copy filtered to the target and seed slugs."
+    },
+    {
+      "script": "lint",
+      "command": "node node_modules/eslint/bin/eslint.js --no-error-on-unmatched-pattern data/courses/{slug} public/courses/{slug}",
+      "note": "Course-scoped eslint."
+    },
+    {
+      "script": "type-check",
+      "command": "@tsc",
+      "note": "Course-scoped tsc via a temp tsconfig in the sandbox."
+    },
+    {
+      "script": "test:unit",
+      "command": "@vitest-course",
+      "note": "Runs only the src unit tests that read data/courses and name no other course; the list is derived from the worktree at plan time (see courseTestFiles)."
+    }
+  ]
+}
