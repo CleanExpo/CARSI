@@ -117,7 +117,7 @@ check "RED preclean-removes-and-prints-old-container" "$okc" "exit $orc, still t
 
 # ---- GP-809 ruled round (08/12/2026): a container removal that is not proven is a failure, never exit 0.
 # Both legs make `docker rm` fail through the wrapper; the test then removes what was left with the real docker.
-own_container() { sed -n 's/^PASS 15 .*container \(carsi-preflight-pg-[0-9]*\),.*//p' "$1"; }
+own_container() { sed -n 's/^PASS 15 .*container \(carsi-preflight-pg-[0-9]*\),.*/\1/p' "$1"; }
 drop() { local id; for id in "$@"; do [ -n "$id" ] && docker rm -f "$id" >/dev/null 2>&1; done; }
 CARSI_PREFLIGHT_MAX_AGE=86400 CARSI_PF_DOCKER="$STUBS/dockerwrap" WRAP_FAIL=rm bash "$PF" >"$TMP/rmfail.out" 2>&1
 rrc=$?
