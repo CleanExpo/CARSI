@@ -4,10 +4,13 @@ name: Generate course media
 #
 # Runs the cost-bearing authoring scripts on GitHub's runners, which hold the API
 # credentials (GitHub Actions repo secrets) that a local shell may lack:
-#   - db:thumbnails:generate  → OpenAI gpt-image-1 background → Cloudinary → writes
-#     thumbnailUrl into data/seed/courses-catalog.json
 #   - voice:generate          → ElevenLabs TTS → Cloudinary → writes the audio URL
 #     into each lesson's resources in the same catalogue
+#   - db:thumbnails:*         → plan and dry-run only here. REAL thumbnail generation
+#     uses the OpenAI image tool through the Codex CLI signed in with ChatGPT (the company
+#     has no API credits). That sign-in cannot and must not live in GitHub Actions, so
+#     mode=generate for thumbnails REFUSES here; run it on a signed-in machine (DR4 or the
+#     Mini): `npm run db:thumbnails:generate -- --slug=<slug>`.
 # Both default to --persist=seed (catalogue JSON only, NO database needed — Prisma is
 # lazy-loaded) and are idempotent (skip slugs/lessons already 'done' in their results
 # manifest). The job commits the updated catalogue + manifests and opens a PR.
@@ -20,7 +23,7 @@ name: Generate course media
 # CARSI is hosted on DigitalOcean — CI credentials are GitHub Actions repo secrets
 # (Settings → Secrets and variables → Actions), NOT pulled from Vercel. Required secrets:
 # CLOUDINARY_CLOUD_NAME (= dmaulkthb), CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET,
-# OPENAI_API_KEY (thumbnails), ELEVENLABS_API_KEY + ELEVENLABS_VOICE_ID (voice).
+# ELEVENLABS_API_KEY + ELEVENLABS_VOICE_ID (voice). No OpenAI secret is used or needed.
 
 on:
   workflow_dispatch:
@@ -55,7 +58,6 @@ env:
   CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
   CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
   CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
-  OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
   ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
   ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
 
@@ -64,6 +66,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
+      # FIRST step on purpose: this refusal must be the first relevant failure, so a missing
+      # Cloudinary secret or a bad input can never mask the DR4/Mini guidance. Guarded by
+      # scripts/media-workflow-args.test.mjs (order test).
+      - name: Refuse real thumbnail generation in CI
+        if: ${{ inputs.mode == 'generate' && (inputs.media == 'thumbnails' || inputs.media == 'both') }}
+        run: |
+          echo "::error::Thumbnails are generated with the OpenAI image tool through the Codex CLI signed in with ChatGPT. That sign-in cannot and must not live in GitHub Actions."
+          echo "::error::Run it on a signed-in machine (DR4 or the Mini): npm run db:thumbnails:generate -- --slug=<slug>"
+          echo "::error::To generate only voiceovers here, re-run with media=voice."
+          exit 1
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -85,9 +98,9 @@ jobs:
           need CLOUDINARY_API_SECRET
 
           case "${{ inputs.media }}" in
-            thumbnails) need OPENAI_API_KEY ;;
+            thumbnails) ;;
             voice)      need ELEVENLABS_API_KEY; need ELEVENLABS_VOICE_ID ;;
-            both)       need OPENAI_API_KEY; need ELEVENLABS_API_KEY; need ELEVENLABS_VOICE_ID ;;
+            both)       need ELEVENLABS_API_KEY; need ELEVENLABS_VOICE_ID ;;
           esac
 
           if [ -n "$MISSING" ]; then
@@ -109,7 +122,7 @@ jobs:
         run: bash scripts/media-workflow-args.sh
 
       - name: Generate thumbnails
-        if: ${{ inputs.media == 'thumbnails' || inputs.media == 'both' }}
+        if: ${{ inputs.mode != 'generate' && (inputs.media == 'thumbnails' || inputs.media == 'both') }}
         env:
           PHASE: ${{ steps.args.outputs.phase }}
           EXTRA: ${{ steps.args.outputs.extra }}

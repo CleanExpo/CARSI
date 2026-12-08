@@ -4,7 +4,8 @@
  * Claude authors one creative brief per course in
  * `data/thumbnails/course-thumbnail-briefs.json` (the part that needs to understand the
  * course). This script does the mechanical, cost-bearing work: build a prompt from each
- * brief, call OpenAI `gpt-image-1` for a TEXT-FREE background, upload to Cloudinary, and
+ * brief, generate a TEXT-FREE background with the OpenAI image tool through the official
+ * Codex CLI signed in with ChatGPT (no API key, no API credits), upload to Cloudinary, and
  * write the URL into the course catalogue.
  *
  * Phases:
@@ -14,7 +15,10 @@
  *               persist. Idempotent (skips slugs already `done` in the results manifest).
  *
  * Modifiers:
- *   --dry-run             With --generate: print the assembled prompt(s); no API/Cloudinary/DB.
+ *   --dry-run             With --generate: print the assembled prompt(s); no image/Cloudinary/DB.
+ *   --no-upload           With --generate: really generate, save the image(s) to --out-dir
+ *                         (default: <OS temp>/carsi-thumbnail-previews), and stop. No Cloudinary,
+ *                         no DB, no seed edit, no results-manifest entry.
  *   --slug=<slug>         Restrict to one course.
  *   --limit=N             Cap how many courses are generated this run.
  *   --force               Re-scaffold authored briefs (--plan) / re-generate done slugs (--generate).
@@ -23,13 +27,15 @@
  *   --yes                 Skip the interactive spend confirmation (for non-interactive runs).
  *
  * Run via: `npm run db:thumbnails:plan` / `npm run db:thumbnails:generate -- --slug=… --dry-run`.
- * This is an authoring tool: run manually, never in CI or the app runtime (it spends money).
+ * This is an authoring tool: run manually on a machine signed in to ChatGPT in the Codex CLI
+ * (DR4 or the Mini), never in CI or the app runtime. It uses the ChatGPT plan, not API credits.
  */
 import 'dotenv/config';
 
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { createInterface } from 'node:readline/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -45,21 +51,29 @@ import {
   type CourseThumbnailBrief,
   type ThumbnailBriefsFile,
 } from '../src/lib/thumbnails/course-thumbnail-briefs-types';
+import { assertChatGptLogin, generateImageViaCodex } from '../src/lib/thumbnails/codex-image-provider';
+import {
+  PreviewPathRegistry,
+  exitCodeFor,
+  parseLimit,
+  parsePositiveIntEnv,
+  selectQueue,
+  validateBriefSet,
+  type ValidatedBriefs,
+} from '../src/lib/thumbnails/run-guards';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CATALOG_PATH = join(__dirname, '..', 'data', 'seed', 'courses-catalog.json');
 const BRIEFS_PATH = join(__dirname, '..', 'data', 'thumbnails', 'course-thumbnail-briefs.json');
 const RESULTS_PATH = join(__dirname, '..', 'data', 'thumbnails', 'course-thumbnail-results.json');
 
-const OPENAI_IMAGES_URL = 'https://api.openai.com/v1/images/generations';
-const MODEL = process.env.OPENAI_IMAGE_MODEL?.trim() || 'gpt-image-1';
-// gpt-image-1 landscape size closest to the app's 16:10 card; the app crops via object-cover.
-const IMAGE_SIZE = '1536x1024';
-const HARD_CAP = Number(process.env.THUMBNAIL_MAX_GENERATIONS ?? 25);
+// The Codex image tool picks the model and the size (it returned ~1586x992 landscape in
+// testing); the app crops via object-cover. The prompt asks for a wide 3:2 landscape.
+const HARD_CAP = parsePositiveIntEnv(process.env.THUMBNAIL_MAX_GENERATIONS, 25, 'THUMBNAIL_MAX_GENERATIONS');
 
 const DISCIPLINE_CODES = ['WRT', 'CRT', 'ASD', 'OCT', 'CCT', 'FSRT', 'AMRT'] as const;
 
-/** Discipline accent translated to colour WORDS (gpt-image-1 follows prose better than hex). */
+/** Discipline accent translated to colour WORDS (image models follow prose better than hex). */
 const DISCIPLINE_PALETTE_WORDS: Record<string, string> = {
   WRT: 'cool corporate blues and clean water tones (#146fc2 family)',
   CRT: 'fresh teal and soft restorative green tones',
@@ -270,6 +284,7 @@ function emptyBrief(course: CourseLite): CourseThumbnailBrief {
   };
 }
 
+/** Raw read, used by --plan (which rewrites the file and must be able to repair a bad one). */
 async function loadBriefs(): Promise<ThumbnailBriefsFile | null> {
   try {
     const raw = await readFile(BRIEFS_PATH, 'utf8');
@@ -282,6 +297,16 @@ async function loadBriefs(): Promise<ThumbnailBriefsFile | null> {
     if ((err as NodeJS.ErrnoException).code === 'ENOENT') return null;
     throw err;
   }
+}
+
+/**
+ * The generate phase's loader: validates the WHOLE brief set here, at load time, before any
+ * filter, done-skip or --limit slice can drop an entry. The result is a `ValidatedBriefs`,
+ * the only thing `selectQueue` accepts.
+ */
+async function loadValidatedBriefs(): Promise<ValidatedBriefs<CourseThumbnailBrief> | null> {
+  const file = await loadBriefs();
+  return file ? validateBriefSet(file.briefs) : null;
 }
 
 async function writeJson(path: string, data: unknown): Promise<void> {
@@ -356,28 +381,13 @@ function buildPrompt(brief: CourseThumbnailBrief): string {
 }
 
 // ---------------------------------------------------------------------------
-// OpenAI image generation (raw fetch, mirrors app/api/lms/public/chat/route.ts)
+// Image generation: official Codex CLI signed in with ChatGPT
+// (src/lib/thumbnails/codex-image-provider.ts; see its header for the rules)
 // ---------------------------------------------------------------------------
 
-async function generateImage(
-  apiKey: string,
-  prompt: string
-): Promise<{ buffer: Buffer; mime: string }> {
-  const res = await fetch(OPENAI_IMAGES_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-    body: JSON.stringify({ model: MODEL, prompt, size: IMAGE_SIZE, n: 1 }),
-  });
-  const data = (await res.json()) as {
-    data?: Array<{ b64_json?: string }>;
-    error?: { message?: string };
-  };
-  if (!res.ok) {
-    throw new Error(`OpenAI images API ${res.status}: ${data.error?.message ?? 'unknown error'}`);
-  }
-  const b64 = data.data?.[0]?.b64_json;
-  if (!b64) throw new Error('OpenAI images API returned no b64_json image data.');
-  return { buffer: Buffer.from(b64, 'base64'), mime: 'image/png' };
+async function generateImage(prompt: string): Promise<{ buffer: Buffer; mime: string }> {
+  const { buffer, mime } = await generateImageViaCodex(prompt);
+  return { buffer, mime };
 }
 
 // ---------------------------------------------------------------------------
@@ -435,9 +445,12 @@ async function persistToDb(slug: string, url: string): Promise<void> {
 
 async function confirmSpend(count: number): Promise<boolean> {
   console.log(
-    `\nAbout to generate ${count} image(s) with ${MODEL} at ${IMAGE_SIZE} and upload to Cloudinary.`
+    `\nAbout to generate ${count} image(s) with the OpenAI image tool via the Codex CLI (ChatGPT plan)` +
+      (hasFlag('no-upload') ? ' and save them locally (no upload).' : ' and upload to Cloudinary.')
   );
-  console.log('This spends real OpenAI credits. Re-runs skip already-done courses.');
+  console.log(
+    'This uses ChatGPT plan usage (about a minute per image), not API credits. Re-runs skip already-done courses.'
+  );
   if (hasFlag('yes')) return true;
   if (!process.stdin.isTTY) {
     console.error('Non-interactive shell: pass --yes to confirm the spend. Aborting.');
@@ -455,28 +468,35 @@ async function confirmSpend(count: number): Promise<boolean> {
 
 async function generate(timestamp: string): Promise<void> {
   const dryRun = hasFlag('dry-run');
+  const noUpload = hasFlag('no-upload');
   const force = hasFlag('force');
   const onlySlug = argValue('slug');
-  const limit = argValue('limit') ? Number(argValue('limit')) : Infinity;
+  const limit = parseLimit(argValue('limit'));
   const persist = (argValue('persist') as PersistMode | undefined) ?? 'seed';
   if (!['seed', 'db', 'both'].includes(persist)) {
     throw new Error(`--persist must be seed|db|both (got "${persist}").`);
   }
 
-  const briefsFile = await loadBriefs();
-  if (!briefsFile) {
+  // The whole set is validated here, at load time, before any filter or slice sees it.
+  const allBriefs = await loadValidatedBriefs();
+  if (!allBriefs) {
     throw new Error(`No briefs file at ${BRIEFS_PATH}. Run with --plan first, then author briefs.`);
   }
   const results = await loadResults();
   const done = new Set(results.items.filter((i) => i.status === 'done').map((i) => i.slug));
 
-  // Decide the work list.
-  let queue = briefsFile.briefs.filter((b) => (onlySlug ? b.slug === onlySlug : true));
-  if (onlySlug && queue.length === 0) {
+  // Decide the work list (selectQueue accepts only a validated set).
+  if (onlySlug && !allBriefs.some((b) => b.slug === onlySlug)) {
     throw new Error(`No brief found for --slug=${onlySlug}.`);
   }
-
-  const incomplete = queue.filter((b) => !isBriefComplete(b));
+  const { queue, incomplete } = selectQueue(allBriefs, {
+    onlySlug,
+    done,
+    force,
+    noUpload,
+    limit,
+    isComplete: isBriefComplete,
+  });
   if (incomplete.length) {
     console.warn(
       `⚠ ${incomplete.length} brief(s) not authored yet (run the course-thumbnails skill): ${incomplete
@@ -484,9 +504,6 @@ async function generate(timestamp: string): Promise<void> {
         .join(', ')}`
     );
   }
-  queue = queue.filter(isBriefComplete);
-  if (!force) queue = queue.filter((b) => !done.has(b.slug));
-  if (queue.length > limit) queue = queue.slice(0, limit);
 
   if (queue.length === 0) {
     console.log('Nothing to generate (all briefs done/incomplete or filtered out).');
@@ -503,22 +520,48 @@ async function generate(timestamp: string): Promise<void> {
       console.log(`\n── ${brief.slug} (${brief.discipline ?? 'no discipline'}) ──`);
       console.log(buildPrompt(brief));
     }
-    console.log(`\n[dry-run] ${queue.length} prompt(s) shown. No API calls, no spend.`);
+    console.log(`\n[dry-run] ${queue.length} prompt(s) shown. No image generated, no usage.`);
     return;
   }
 
-  // Real run: preflight config, then confirm spend.
-  const apiKey = process.env.OPENAI_API_KEY?.trim();
-  if (!apiKey) throw new Error('OPENAI_API_KEY is not set (required for image generation).');
-  if (!isCloudinaryConfigured()) {
-    throw new Error(
-      'Cloudinary is not configured (set CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET).'
-    );
-  }
-  if (persist !== 'seed' && !process.env.DATABASE_URL?.trim()) {
-    throw new Error(`--persist=${persist} requires DATABASE_URL.`);
+  // Real run: preflight the ChatGPT sign-in (never an API key), then confirm.
+  await assertChatGptLogin();
+  if (!noUpload) {
+    if (!isCloudinaryConfigured()) {
+      throw new Error(
+        'Cloudinary is not configured (set CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET).'
+      );
+    }
+    if (persist !== 'seed' && !process.env.DATABASE_URL?.trim()) {
+      throw new Error(`--persist=${persist} requires DATABASE_URL.`);
+    }
   }
   if (!(await confirmSpend(queue.length))) return;
+
+  if (noUpload) {
+    // Local preview: save the image(s), touch nothing else (no Cloudinary, DB, seed, manifest).
+    const outDir = argValue('out-dir') ?? join(tmpdir(), 'carsi-thumbnail-previews');
+    await mkdir(outDir, { recursive: true });
+    const paths = new PreviewPathRegistry(outDir); // the only slug -> write-path function
+    let saved = 0;
+    for (const brief of queue) {
+      try {
+        const { buffer, mime } = await generateImage(buildPrompt(brief));
+        const file = paths.pathFor(brief.slug, mime === 'image/webp' ? 'webp' : 'png');
+        // Exclusive create: never follows or overwrites an existing file/symlink, unless --force
+        // removes the old entry first.
+        if (force) await rm(file, { force: true });
+        await writeFile(file, buffer, { flag: 'wx' });
+        saved += 1;
+        console.log(`✓ ${brief.slug} → ${file} (${buffer.length} bytes)`);
+      } catch (err) {
+        console.error(`✗ ${brief.slug}: ${err instanceof Error ? err.message : String(err)}`);
+      }
+    }
+    console.log(`\nDone. ${saved}/${queue.length} saved locally. Nothing uploaded or persisted.`);
+    process.exitCode = exitCodeFor(saved, queue.length);
+    return;
+  }
 
   const seedUpdates = new Map<string, string>();
   const upsertResult = (item: ResultItem) => {
@@ -532,7 +575,7 @@ async function generate(timestamp: string): Promise<void> {
     try {
       const prompt = buildPrompt(brief);
       const promptHash = createHash('sha256').update(prompt).digest('hex').slice(0, 12);
-      const { buffer, mime } = await generateImage(apiKey, prompt);
+      const { buffer, mime } = await generateImage(prompt);
       const { url, publicId } = await uploadCourseThumbnailToCloudinary(buffer, mime);
 
       if (persist === 'db' || persist === 'both') await persistToDb(brief.slug, url);
@@ -565,6 +608,7 @@ async function generate(timestamp: string): Promise<void> {
     );
   }
   console.log(`\nDone. ${ok}/${queue.length} generated.`);
+  process.exitCode = exitCodeFor(ok, queue.length); // any failed image is a failed run
 }
 
 // ---------------------------------------------------------------------------
@@ -580,7 +624,7 @@ async function main(): Promise<void> {
     return;
   }
   console.log(
-    'Usage: tsx scripts/generate-course-thumbnails.ts (--plan | --generate) [--dry-run] [--slug=<slug>] [--limit=N] [--force] [--from-db] [--persist=seed|db|both] [--yes]'
+    'Usage: tsx scripts/generate-course-thumbnails.ts (--plan | --generate) [--dry-run] [--slug=<slug>] [--limit=N] [--force] [--from-db] [--persist=seed|db|both] [--no-upload [--out-dir=<dir>]] [--yes]'
   );
 }
 
