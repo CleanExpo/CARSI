@@ -1,11 +1,11 @@
 <h2>On the job</h2>
-<p>Scenario (invented): in a Hobart office, two particle monitors sit on desks three metres apart. One reads 18 and the other reads 31 on the same afternoon. The office manager wants to know which is "right". Neither was checked against anything, one sits beside a humidifier, and the manager is about to book a cleaning contractor on the strength of the higher number.</p>
+<p>Scenario (invented): in a Hobart office, two particle monitors sit on desks three metres apart. The two monitors report estimated PM2.5 concentrations of 18 and 31 µg/m³ over the same one-hour period. The office manager wants to know which is "right". Neither was checked against anything, one sits beside a humidifier, and the manager is about to book a cleaning contractor on the strength of the higher number.</p>
 
 <h2>The idea</h2>
 <p>Every reading is the end of a signal chain. Something senses, the electronics convert, firmware may correct, and a radio reports a number. At each step something can push the number away from the truth. Learn the chain and you can ask the right question when a value looks odd. Designs vary between devices, so treat what follows as functional blocks, not a teardown of any one product.</p>
 <p><strong>Temperature and humidity logger.</strong> A temperature element and a humidity element respond to the air around them. The circuit converts their signals to values, and firmware may apply corrections. Vents let air reach the elements. Heat from the logger's own electronics, sun on the housing and wetting can bias the values. It reports the conditions at the probe, which is not the same as the whole room.</p>
 <p><strong>Optical particle sensor.</strong> Low-cost particle sensors estimate particle concentration by light scattering. Air passes through a chamber, light meets the particles, a detector registers the scattered light, and software estimates a concentration. The estimate rests on assumptions about the particles. Readings are affected by high relative humidity, and the sensor cannot tell you what the particles are. Treat the readings as a guide only. One peer-reviewed test found that most low-cost monitors under-reported reference particle measurements by up to 50%. A blocked inlet or a failing fan can bias the result as well.</p>
-<p><strong>NDIR CO2 sensor.</strong> Infrared light crosses a small gas path, and CO2 absorbs infrared light in a way specific to that gas. A detector and processing turn the absorption into a concentration in ppm. It measures CO2, and nothing else. A CO2 trend can support an investigation of ventilation in context. It does not tell you about other pollutants, and low CO2 does not exclude them. Follow the setup instructions supplied with your device.</p>
+<p><strong>NDIR CO2 sensor.</strong> Infrared light crosses a small gas path, and CO2 absorbs infrared light in a way specific to that gas. A detector and processing turn the absorption into a concentration in ppm. It estimates CO2 concentration, not the concentration of other pollutants. Humidity and other environmental factors can bias the reading depending on sensor design and compensation; check the device specifications. A CO2 trend can support an investigation of ventilation in context. It does not tell you about other pollutants, and low CO2 does not exclude them. Follow the setup instructions supplied with your device.</p>
 <p>For each of the three, you can ask the same three questions. What is the sensing element, and what else can it respond to? What happens between the element and the reported number? What does this reading not tell me? The signal-chain card at the end of this lesson makes you write those answers down.</p>
 <p>When two sensors of the same type disagree, do not pick a winner. Compare their position, their age, the humidity near them and their airflow, and check them side by side before you rely on either.</p>
 
@@ -20,7 +20,7 @@
 <li>Actual vapour pressure: e = 0.60 x 2,406 = 1,443 Pa.</li>
 <li>At 22.0 °C: e_s = 611.2 x exp(17.62 x 22.0 / 265.12), about 2,637 Pa.</li>
 <li>Reported RH if the sensor sees the warmed air: 1,443 / 2,637 = 54.7%.</li>
-<li>A 1.5 °C warm bias makes the humidity read about 5 %RH low.</li>
+<li>A 1.5 °C warm bias makes the humidity read about 5 percentage points low in this example.</li>
 </ol>
 <p>Particle example: if a reference reads 40 µg/m3 and a sensor under-reports by 50%, it shows 20 µg/m3.</p>
 
@@ -44,4 +44,5 @@
 <ul>
 <li><a href="https://www.epa.vic.gov.au/particle-sensors">EPA Victoria, Particle sensors</a> (accessed 4 December 2026)</li>
 <li><a href="https://infoscience.epfl.ch/record/282137">Demanega et al., Performance assessment of low-cost environmental monitors and single sensors under variable indoor air quality and thermal conditions, Building and Environment (2021), doi:10.1016/j.buildenv.2020.107415</a> (accessed 4 December 2026)</li>
+<li><a href="https://acp.copernicus.org/articles/25/2781/2025/acp-25-2781-2025.html">The ZiCOS-M CO2 sensor network: measurement performance and CO2 variability across Zurich (Atmospheric Chemistry and Physics, 2025), sections 2.3.2 and 2.3.4</a> (accessed 7 December 2026)</li>
 </ul>
