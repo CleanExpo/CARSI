@@ -21,7 +21,7 @@ Checks: RH must be above 0 and not more than 100; e must be below P. At 100 %RH,
 | A | 20 | 80 | 2332.60 | 1866.08 | 1.1162 | 16.44 | 11.67 |
 | B | 28 | 50 | 3771.15 | 1885.57 | 1.1266 | 16.61 | 11.79 |
 
-Compare: row B reads 30 %RH lower than row A, yet w differs by only 0.12 g/kg. Heating without drying lowers RH and leaves g/kg close.
+Compare: row B reads 30 percentage points lower than row A, yet w differs by only 0.12 g/kg. This is a rounded example; at constant pressure and without moisture transfer, exact heating from 20 °C/80% RH to 28 °C gives about 49.48% RH and unchanged humidity ratio.
 Surface check (same method, 24 deg C and 65 %RH: es 2976.59 Pa, e 1934.78 Pa, g 1.1523, w 12.11 g/kg): the dew point is 17.01 deg C. A surface at 15 deg C is 2.01 deg C below it, so condensation is possible at that spot.
 
 ## Blank rows
