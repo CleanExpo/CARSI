@@ -82,7 +82,9 @@ const step = (n, state, detail) => ({ n, name: STEP_NAMES[n - 1], state, detail 
 
 function stepLock(repo, slug) {
   const s = lockStateFor(repo, slug);
-  if (s.state === 'held-by-me') return step(1, 'PASS', `held by me${s.expired ? ' (expired; renew it)' : ''}`);
+  // An expired lock can be stolen by another builder, so only an unexpired one proves the course is mine.
+  if (s.state === 'held-by-me' && s.expired) return step(1, 'STALE', `held by me but expired, so another builder may take it over; renew it: node scripts/course-lock.mjs renew ${slug} --holder <you>`);
+  if (s.state === 'held-by-me') return step(1, 'PASS', 'held by me');
   if (s.state === 'held-by-other') return step(1, 'FAIL', `held by other: ${s.holder} on ${s.host}${s.expired ? ' (expired)' : ''}`);
   if (s.state === 'none') return step(1, 'NOT RUN', 'no lock claimed');
   return step(1, 'UNKNOWN', s.reason || 'lock state unreadable');

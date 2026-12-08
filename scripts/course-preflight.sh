@@ -5,6 +5,7 @@
 # Conditions run in order; the first failure exits with that condition's code:
 #   11 Storage Unit mounted   12 Playwright browsers + Chromium   13 Docker answers
 #   14 Postgres image pulled  15 throwaway Postgres ready         16 no npm ci in this worktree
+# A run whose conditions all held still exits 17 when the removal of its own container is not proven.
 # External programs are reached through CARSI_PF_* variables that default to the real program; the
 # tests point them at stubs. Nothing else changes with the environment.
 set -u
@@ -25,7 +26,7 @@ NOT_CHECKED=""
 FINAL_RC=0
 
 bound_of() { case $1 in 11) echo 10 ;; 12) echo 60 ;; 13) echo 30 ;; 14) echo 300 ;; 15) echo 60 ;; 16) echo 10 ;; esac; }
-name_of() { case $1 in 11) echo "Storage Unit" ;; 12) echo "Playwright and Chromium" ;; 13) echo "Docker" ;; 14) echo "Postgres image" ;; 15) echo "Throwaway Postgres" ;; 16) echo "npm ci in this worktree" ;; esac; }
+name_of() { case $1 in 11) echo "Storage Unit" ;; 12) echo "Playwright and Chromium" ;; 13) echo "Docker" ;; 14) echo "Postgres image" ;; 15) echo "Throwaway Postgres" ;; 16) echo "npm ci in this worktree" ;; 17) echo "Container cleanup" ;; esac; }
 
 # bounded <seconds> <cmd...>: run the child in its own process group with a watchdog (TERM, then KILL).
 # Output lands in BOUNDED_OUT; returns the child's status, or 124 on a timeout (BOUNDED_TIMED_OUT=1).
@@ -101,15 +102,34 @@ iso_epoch() { # 2026-12-07T04:17:44.123Z -> epoch seconds, empty on failure
   date -u -d "${t}Z" +%s 2>/dev/null || date -u -j -f '%Y-%m-%dT%H:%M:%S' "$t" +%s 2>/dev/null
 }
 
+# remove_container <id>: returns 0 only when a fresh listing shows the container gone. A failed rm whose
+# container has already gone (another preflight removed it) is fine; a listing that fails proves nothing.
+remove_container() {
+  local left
+  "$DOCKER" rm -f "$1" >/dev/null 2>&1
+  left=$("$DOCKER" ps -aq --no-trunc --filter "id=$1" 2>/dev/null) || return 1
+  [ -z "$left" ]
+}
+
 cleanup() {
-  local rc=$? c out id
+  local rc=$? c out id unproven=""
   [ "$FINAL_RC" -ne 0 ] && rc=$FINAL_RC
   for c in $CHILD_PIDS; do kill -TERM -- "-$c" 2>/dev/null; done
   if [ -n "$PGNAME" ] && command -v "$DOCKER" >/dev/null 2>&1; then
-    out=$("$DOCKER" ps -aq --filter "name=^${PGNAME}\$" 2>/dev/null)
-    for id in $out; do
-      "$DOCKER" rm -f "$id" >/dev/null 2>&1 || echo "course-preflight: could not remove container $id" >&2
-    done
+    if out=$("$DOCKER" ps -aq --filter "name=^${PGNAME}\$" 2>/dev/null); then
+      for id in $out; do
+        remove_container "$id" || unproven="could not remove container $id ($PGNAME)"
+      done
+    else
+      unproven="could not list containers named $PGNAME, so their removal is not proven"
+    fi
+  fi
+  if [ -n "$unproven" ]; then
+    echo "course-preflight: $unproven" >&2
+    if [ "$rc" -eq 0 ]; then
+      rc=17
+      echo "FAIL 17 $(name_of 17): $unproven; remove it with: $DOCKER rm -f $PGNAME"
+    fi
   fi
   if [ "$rc" -ne 0 ]; then echo "not checked: ${NOT_CHECKED:-none}"; fi
   exit "$rc"
@@ -163,12 +183,15 @@ probe "$(bound_of 15)" "$DOCKER" ps -aq --filter label=carsi.preflight=1
 [ "$PROBE_RESULT" != failed ] || fail 15 "could not list preflight containers: $(why 15)"
 for id in $PROBE_OUT; do
   probe "$(bound_of 15)" "$DOCKER" inspect -f '{{.Created}}' "$id"
-  [ "$PROBE_RESULT" = present ] || continue
-  born=$(iso_epoch "$(printf '%s' "$PROBE_OUT" | head -n 1)")
-  [ -n "$born" ] || continue
+  [ "$PROBE_RESULT" = absent ] && continue # removed by someone else since the listing
+  [ "$PROBE_RESULT" = present ] || fail 15 "could not read the age of preflight container $id: $(why 15)"
+  created=$(printf '%s' "$PROBE_OUT" | head -n 1)
+  born=$(iso_epoch "$created")
+  [ -n "$born" ] || fail 15 "could not read the age of preflight container $id: created '$created'"
   age=$((now - born))
   if [ "$age" -gt "$MAX_AGE" ]; then
-    if "$DOCKER" rm -f "$id" >/dev/null 2>&1; then echo "pre-clean: removed container $id, age ${age} s"; else echo "pre-clean: could not remove container $id, age ${age} s" >&2; fi
+    remove_container "$id" || fail 15 "could not remove old preflight container $id, age ${age} s; remove it with: $DOCKER rm -f $id"
+    echo "pre-clean: removed container $id, age ${age} s"
   fi
 done
 PASSWORD=$(LC_ALL=C tr -dc 'a-f0-9' </dev/urandom 2>/dev/null | head -c 24)

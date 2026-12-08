@@ -1,8 +1,8 @@
-// Tests for scripts/course-status.mjs (Course Build v2, piece B, AC-6a-k).
+// Tests for scripts/course-status.mjs (Course Build v2, piece B, AC-6a-l).
 // Run: node --test scripts/course-status.test.mjs
 // COURSE_STATUS_UNDER_TEST points the suite at another script: the red run uses
 // fixtures/course-status/pass-everywhere-stub.mjs. The last leg proves each group has a leg that
-// fails against it. Legs f-k are in fixtures/course-status/legs-release.mjs (same TAP run).
+// fails against it. Legs f-l are in fixtures/course-status/legs-release.mjs (same TAP run).
 import './fixtures/course-doctor/spaced-tmp.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -155,7 +155,7 @@ test('AC-6 meta: the PASS-everywhere stub fails every group of legs', { timeout:
     env,
     maxBuffer: 64 * 1024 * 1024,
   });
-  const failed = [...(r.stdout || '').matchAll(/^not ok \d+ - (AC-6[a-k])\b/gm)].map((m) => m[1]);
+  const failed = [...(r.stdout || '').matchAll(/^not ok \d+ - (AC-6[a-l])\b/gm)].map((m) => m[1]);
   assert.notEqual(r.status, 0, 'the suite passed against a stub that prints PASS everywhere');
-  for (const g of 'abcdefghijk') assert.ok(failed.includes(`AC-6${g}`), `no leg of group AC-6${g} failed against the stub; failed groups: ${[...new Set(failed)].join(' ')}`);
+  for (const g of 'abcdefghijkl') assert.ok(failed.includes(`AC-6${g}`), `no leg of group AC-6${g} failed against the stub; failed groups: ${[...new Set(failed)].join(' ')}`);
 });

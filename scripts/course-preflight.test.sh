@@ -115,6 +115,30 @@ gone=$(docker ps -aq --filter "id=$old")
 okc=1; [ "$orc" -eq 0 ] && [ -z "$gone" ] && grep -q "^pre-clean: removed container ${old:0:12}" "$TMP/old.out" && okc=0
 check "RED preclean-removes-and-prints-old-container" "$okc" "exit $orc, still there='$gone', output: $(grep pre-clean "$TMP/old.out")"
 
+# ---- GP-809 ruled round (08/12/2026): a container removal that is not proven is a failure, never exit 0.
+# Both legs make `docker rm` fail through the wrapper; the test then removes what was left with the real docker.
+own_container() { sed -n 's/^PASS 15 .*container \(carsi-preflight-pg-[0-9]*\),.*//p' "$1"; }
+drop() { local id; for id in "$@"; do [ -n "$id" ] && docker rm -f "$id" >/dev/null 2>&1; done; }
+CARSI_PREFLIGHT_MAX_AGE=86400 CARSI_PF_DOCKER="$STUBS/dockerwrap" WRAP_FAIL=rm bash "$PF" >"$TMP/rmfail.out" 2>&1
+rrc=$?
+rname=$(own_container "$TMP/rmfail.out")
+rleft=""; [ -n "$rname" ] && rleft=$(docker ps -aq --filter "name=^${rname}\$")
+LEFTOVERS="$LEFTOVERS $rleft"
+okc=1; [ "$rrc" -eq 17 ] && [ -n "$rleft" ] && grep -q "^FAIL 17 " "$TMP/rmfail.out" && okc=0
+check "RED exit-cleanup-not-proven exits 17" "$okc" "exit $rrc, container '$rname' left '$rleft': $(tail -n 4 "$TMP/rmfail.out")"
+drop $rleft
+old2=$(docker run -d --name "carsi-preflight-pg-old2-$$" --label carsi.preflight=1 -e POSTGRES_PASSWORD=unused "$IMAGE")
+LEFTOVERS="$LEFTOVERS $old2"
+sleep 2
+CARSI_PREFLIGHT_MAX_AGE=0 CARSI_PF_DOCKER="$STUBS/dockerwrap" WRAP_FAIL=rm bash "$PF" >"$TMP/precleanfail.out" 2>&1
+prc=$?
+still=$(docker ps -aq --filter "id=$old2")
+pname=$(own_container "$TMP/precleanfail.out")
+[ -n "$pname" ] && drop $(docker ps -aq --filter "name=^${pname}\$")
+okc=1; [ "$prc" -eq 15 ] && [ -n "$still" ] && grep -q "^FAIL 15 .*could not remove" "$TMP/precleanfail.out" && okc=0
+check "RED preclean-not-proven exits 15" "$okc" "exit $prc, old container still there '$still': $(tail -n 4 "$TMP/precleanfail.out")"
+drop $old2
+
 # ---- AC-10c: condition 16 against a fake npm
 ( cd /tmp && exec bash "$STUBS/npm" ci ) &
 NPM_OTHER=$!

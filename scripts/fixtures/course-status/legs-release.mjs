@@ -202,3 +202,27 @@ test('AC-6k the token written by a real course:lock claim never appears in statu
     assert.match(r.steps[1].detail, /held by me/);
   }
 });
+
+// ---- AC-6l: an expired lock I still hold is not PASS (GP-809 ruled round, 08/12/2026)
+// An expired lock can be stolen by another builder (course-lock.mjs steal), so it does not prove the course is mine.
+test('AC-6l an expired lock that I still hold shows STALE, never PASS, and the gate refuses it', (t) => {
+  const f = fixture(t);
+  claim(f);
+  const file = path.join(lock.lockDir(f.repo), `${SLUG}.json`);
+  const rec = JSON.parse(fs.readFileSync(file, 'utf8'));
+  assert.ok(Date.parse(rec.expires_at) > Date.now(), 'a fresh claim must start unexpired or the leg proves nothing');
+  writeReceipt(f);
+  const noGh = { COURSE_STATUS_GH: 'no-such-gh-binary-zz' };
+  let r = run(f, [SLUG], noGh);
+  assert.equal(r.steps[1].state, 'PASS', 'an unexpired lock I hold is PASS');
+  assert.equal(run(f, [SLUG, '--gate'], noGh).status, 0, 'the gate must pass before expiry or its refusal below proves nothing');
+  rec.expires_at = ago(60000);
+  fs.writeFileSync(file, JSON.stringify(rec));
+  assert.equal(lock.lockStateFor(f.repo, SLUG).state, 'held-by-me', 'the token still matches, so the lock is still mine');
+  r = run(f, [SLUG], noGh);
+  assert.equal(r.steps[1].state, 'STALE', `expired lock reported as: ${r.steps[1].line}`);
+  assert.match(r.steps[1].detail, /expired/);
+  assert.match(r.steps[1].detail, /renew/);
+  const g = run(f, [SLUG, '--gate'], noGh);
+  assert.notEqual(g.status, 0, `the gate passed with an expired lock: ${g.out}`);
+});
