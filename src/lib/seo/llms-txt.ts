@@ -229,7 +229,7 @@ export function buildLlmsTxt(facts: LlmsFacts, opts: LlmsBuildOptions = {}): str
     '- /mcp-server — What the CARSI MCP server is, and when to use it',
     '- /developers — The same guide, linked from the public site for assistants',
     '- /.well-known/mcp/server-card.json — MCP server card for that server',
-    '- /registrant-hub — Free hub for IICRC registrants in Australia and New Zealand: CEC renewal planner (IICRC rules linked to iicrc.org), current IICRC standard editions including AS-IICRC S500:2025, and how to check Certified Firms',
+    '- /registrant-hub — Free hub for IICRC registrants in Australia and New Zealand: CEC renewal planner (IICRC rules linked to iicrc.org), current IICRC standard editions including the Australian adoption of the water damage standard, and how to check Certified Firms',
     '- /pricing — Per-course pricing, team seats per course, and yearly membership',
     '- /pathways — Guided learning pathways across CARSI courses',
     '- /industries — Industry-specific training pages (aged care, healthcare, construction and more)',
