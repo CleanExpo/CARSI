@@ -74,6 +74,7 @@ export const PUBLIC_ROUTES: readonly string[] = [
   '/programs/owner-circle',
   '/programs/owner-circle/success',
   '/refund-policy',
+  '/registrant-hub',
   '/research',
   '/research/[slug]',
   '/resources',
