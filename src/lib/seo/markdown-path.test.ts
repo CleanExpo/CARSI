@@ -44,7 +44,7 @@ describe('classifyMarkdownPath', () => {
     expect(markdownFileRewrite('/courses.md')).toBe('/md/courses');
     expect(markdownFileRewrite('/courses/Water-Damage.md')).toBe('/md/courses/water-damage');
     expect(markdownFileRewrite('/courses/water-damage/enrol.md')).toBe('/md/enrol/water-damage');
-    expect(markdownFileRewrite('/agents/carsi-catalogue.md')).toBeNull();
+    expect(markdownFileRewrite('/.well-known/agent-skills/carsi-catalogue.md')).toBeNull();
     expect(markdownFileRewrite('/carsi-ai-citation-pack.md')).toBeNull();
     expect(markdownAlternatePath('/')).toBe('/index.md');
     expect(markdownAlternatePath('/pricing')).toBe('/pricing.md');

@@ -5,7 +5,7 @@
       "name": "carsi-catalogue",
       "description": "Read the public CARSI course catalogue, prices, enrolment links and answers. Read-only. No learner data.",
       "type": "skill-md",
-      "url": "https://carsi.com.au/agents/carsi-catalogue.md",
+      "url": "https://carsi.com.au/.well-known/agent-skills/carsi-catalogue.md",
       "digest": "sha256:540944bf4ea024050af68e63c3324f17f6b9838b3936508e323033be5d03b130"
     }
   ]
