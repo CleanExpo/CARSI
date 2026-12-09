@@ -38,7 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const facts = await getPublicCatalogueFacts();
   return {
     description: catalogueMetaDescription(facts),
-    alternates: { types: { 'text/markdown': '/index.md' } },
+    alternates: { canonical: './', types: { 'text/markdown': '/index.md' } },
   };
 }
 

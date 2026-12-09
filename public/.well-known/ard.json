@@ -3,7 +3,7 @@
     {
       "identifier": "urn:air:carsi.com.au:server:catalogue",
       "displayName": "CARSI catalogue",
-      "type": "application/mcp-server+json",
+      "type": "application/mcp-server-card+json",
       "url": "https://carsi.com.au/.well-known/mcp/server-card.json",
       "capabilities": ["list_courses", "get_course", "get_enrol_link", "list_faqs"],
       "description": "Public read-only catalogue of CARSI courses, prices, enrolment links and frequently asked questions. No learner data.",

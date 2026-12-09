@@ -19,6 +19,16 @@ import { lookupCourseSlugInDatabase, renamedCourseRedirect } from '@/lib/seo/ren
 const courseFileLookup = cachedCourseSlugLookup(lookupCourseSlugInDatabase);
 
 export async function proxy(request: NextRequest) {
+  // A catalogue twin such as /courses/<slug>/enrol.md is not a file in public/courses.
+  // It has to be rewritten before the course-file check, which would otherwise treat
+  // the address as a course asset and skip the markdown document.
+  const mdFile = markdownFileRewrite(request.nextUrl.pathname);
+  if (mdFile) {
+    const url = request.nextUrl.clone();
+    url.pathname = mdFile;
+    return finish(request, NextResponse.rewrite(url));
+  }
+
   // GP-730: files under public/courses/<folder>/ are public only for a published course (the same
   // database rule as the course page). A draft's field tools and diagrams are served to staff
   // only; everyone else gets the same 404 as an address that never existed.
@@ -50,21 +60,14 @@ export async function proxy(request: NextRequest) {
     return finish(request, renamed);
   }
 
-  // /index.md, /pricing.md and the other twins are markdown even when the
-  // client does not send Accept: text/markdown. A .md file that is not one of
-  // those pages (the citation pack) falls through and is served as a file.
-  const mdFile = markdownFileRewrite(request.nextUrl.pathname);
-  if (mdFile) {
-    const url = request.nextUrl.clone();
-    url.pathname = mdFile;
-    return finish(request, NextResponse.rewrite(url));
-  }
-
   // An agent that asks for markdown gets a markdown document for the pages it is
   // told to read, and a markdown 404 for a path that is not a page. A browser
   // Accept list that prefers HTML is unchanged. The rewrite is handled again by
   // this proxy as /md/*, which is a passthrough, so session cookies still run.
-  if (prefersMarkdown(request.headers.get('accept'))) {
+  // A .md path that was not a catalogue twin is a real file (the citation pack,
+  // the agent skill). Negotiating it would 404 before that file is served.
+  const path = normalizePathname(request.nextUrl.pathname);
+  if (!path.endsWith('.md') && prefersMarkdown(request.headers.get('accept'))) {
     const decision = classifyMarkdownPath(request.nextUrl.pathname);
     if (decision.kind === 'not-found') {
       return new NextResponse(markdownNotFoundBody(decision.path), {
