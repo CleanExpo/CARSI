@@ -8,7 +8,7 @@
  */
 'use client';
 
-import posthog, { type CaptureResult } from 'posthog-js';
+import type { CaptureResult } from 'posthog-js';
 
 import {
   isAllowedTextParam,
@@ -31,7 +31,10 @@ import type {
 const posthogKey = process.env.NEXT_PUBLIC_POSTHOG_KEY?.trim();
 const posthogHost = process.env.NEXT_PUBLIC_POSTHOG_HOST?.trim() || 'https://us.i.posthog.com';
 
-let initialised = false;
+type PostHogClient = typeof import('posthog-js').default;
+
+let client: PostHogClient | null = null;
+let loading: Promise<PostHogClient | null> | null = null;
 let optedOut = false;
 
 /**
@@ -120,40 +123,51 @@ export function scrubPostHogEvent(event: CaptureResult | null): CaptureResult | 
   return scrubbed;
 }
 
-function ensureInitialised(): boolean {
-  if (!posthogKey) return false;
-  if (typeof window === 'undefined') return false;
-  // Nothing loads or is sent without a stored yes (GP-731).
-  if (getAnalyticsChoice() !== 'granted') return false;
-  if (initialised) {
+/**
+ * The library is fetched only after a stored yes. A no, or no choice yet, never
+ * starts the download. The check is synchronous so the page bundle does not
+ * include the library.
+ */
+function loadClient(): Promise<PostHogClient | null> {
+  if (!posthogKey || typeof window === 'undefined') return Promise.resolve(null);
+  if (getAnalyticsChoice() !== 'granted') return Promise.resolve(null);
+  if (client) return Promise.resolve(client);
+  loading ??= import('posthog-js').then((mod) => {
+    if (getAnalyticsChoice() !== 'granted') {
+      loading = null;
+      return null;
+    }
+    const posthog = mod.default;
+    posthog.init(posthogKey, {
+      api_host: posthogHost,
+      person_profiles: 'identified_only',
+      capture_pageview: false,
+      autocapture: false,
+      // Campaign tags and the referrer are not stored on the visitor's person record (GP-731).
+      save_campaign_params: false,
+      save_referrer: false,
+      before_send: scrubPostHogEvent,
+    });
+    client = posthog;
+    onAnalyticsWithdrawn(() => {
+      posthog.opt_out_capturing();
+      optedOut = true;
+    });
+    return posthog;
+  });
+  return loading;
+}
+
+function capture(event: string, properties: Record<string, unknown>): void {
+  if (getAnalyticsChoice() !== 'granted') return;
+  void loadClient().then((posthog) => {
+    if (!posthog || getAnalyticsChoice() !== 'granted') return;
     if (optedOut) {
       posthog.opt_in_capturing();
       optedOut = false;
     }
-    return true;
-  }
-
-  posthog.init(posthogKey, {
-    api_host: posthogHost,
-    person_profiles: 'identified_only',
-    capture_pageview: false,
-    autocapture: false,
-    // Campaign tags and the referrer are not stored on the visitor's person record (GP-731).
-    save_campaign_params: false,
-    save_referrer: false,
-    before_send: scrubPostHogEvent,
+    posthog.capture(event, properties);
   });
-  initialised = true;
-  onAnalyticsWithdrawn(() => {
-    posthog.opt_out_capturing();
-    optedOut = true;
-  });
-  return true;
-}
-
-function capture(event: string, properties: Record<string, unknown>): void {
-  if (!ensureInitialised()) return;
-  posthog.capture(event, properties);
 }
 
 export function isPostHogEnabled(): boolean {
