@@ -10,6 +10,9 @@ import {
 import { isAttributionCaptureEnabled } from '@/lib/server/attribution-capture-flag';
 import { withFirstTouchCookie } from '@/lib/server/first-touch-capture';
 import { withPartnerRefCookie } from '@/lib/server/partner-referral-cookie';
+import { MARKDOWN_CONTENT_TYPE, markdownNotFoundBody } from '@/lib/seo/agent-markdown';
+import { prefersMarkdown } from '@/lib/seo/accept-markdown';
+import { classifyMarkdownPath } from '@/lib/seo/markdown-path';
 import { lookupCourseSlugInDatabase, renamedCourseRedirect } from '@/lib/seo/renamed-course-slugs';
 
 /** Course publication state for course files. Only closed answers are cached (see the module). */
@@ -43,12 +46,44 @@ export async function proxy(request: NextRequest) {
   if (courseAsset === 'serve') return NextResponse.next();
 
   const renamed = await renamedCourseRedirect(request, lookupCourseSlugInDatabase);
+  if (renamed) {
+    return finish(request, renamed);
+  }
+
+  // An agent that asks for markdown gets a markdown document for the pages it is
+  // told to read, and a markdown 404 for a path that is not a page. A browser
+  // Accept list that prefers HTML is unchanged. The rewrite is handled again by
+  // this proxy as /md/*, which is a passthrough, so session cookies still run.
+  if (prefersMarkdown(request.headers.get('accept'))) {
+    const decision = classifyMarkdownPath(request.nextUrl.pathname);
+    if (decision.kind === 'not-found') {
+      return new NextResponse(markdownNotFoundBody(decision.path), {
+        status: 404,
+        headers: {
+          'Content-Type': MARKDOWN_CONTENT_TYPE,
+          Vary: 'Accept',
+          'Cache-Control': 'no-store',
+          'X-Content-Type-Options': 'nosniff',
+        },
+      });
+    }
+    if (decision.kind === 'rewrite') {
+      const url = request.nextUrl.clone();
+      url.pathname = decision.pathname;
+      return NextResponse.rewrite(url);
+    }
+  }
+
+  return finish(request, await updateSession(request));
+}
+
+function finish(request: NextRequest, response: NextResponse): NextResponse {
   // GP-767: a partner link (`?ref=ccw`) records the partner for 30 days. Always on: it credits a
   // partner for a sale, and an unknown ref does nothing.
-  const response = withPartnerRefCookie(request, renamed ?? (await updateSession(request)));
+  const withPartner = withPartnerRefCookie(request, response);
   // First-touch attribution (dark unless ATTRIBUTION_CAPTURE_ENABLED). Read per request, so it
   // also covers prerendered pages, whose render-time flag reads are frozen at build.
-  return isAttributionCaptureEnabled() ? withFirstTouchCookie(request, response) : response;
+  return isAttributionCaptureEnabled() ? withFirstTouchCookie(request, withPartner) : withPartner;
 }
 
 export const config = {

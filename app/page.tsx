@@ -83,9 +83,12 @@ export default async function Home() {
   ];
 
   return (
-    <div id="main-content" className="min-h-screen bg-[#fafbfc] text-slate-900">
+    <div className="min-h-screen bg-[#fafbfc] text-slate-900">
       <FAQSchema questions={faqs} />
-      <PublicNavbar tone="light" />
+      <header>
+        <PublicNavbar tone="light" />
+      </header>
+      <main id="main-content">
       <AnimatedHero benefits={benefits} />
       <HomeTrustStrip stats={stats} />
       <HomeStorySection />
@@ -110,6 +113,7 @@ export default async function Home() {
       <HomeFaqSection faqs={faqs} />
       <HomeIndustriesSection />
       <HomeFinalCtaSection />
+      </main>
 
       <PublicFooter tone="light" />
       <FloatingChatGate />

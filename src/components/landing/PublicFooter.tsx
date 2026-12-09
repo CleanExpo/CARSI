@@ -330,13 +330,6 @@ export function PublicFooter({ tone = 'chrome' }: { tone?: 'chrome' | 'light' } 
             </Link>
             {' · '}
             <CookieSettingsButton className="cursor-pointer font-medium text-white/65 underline-offset-2 transition-colors hover:text-white hover:underline" />
-            {' · '}
-            <Link
-              href="/admin"
-              className="font-medium text-white/65 underline-offset-2 transition-colors hover:text-white hover:underline"
-            >
-              Staff login
-            </Link>
           </p>
           <p className="max-w-xl text-[11px] leading-relaxed text-white/60 sm:text-right">
             <AcronymTooltip term="IICRC" />
@@ -612,13 +605,6 @@ function LightFooter() {
             </Link>
             {' · '}
             <CookieSettingsButton className="cursor-pointer font-medium text-slate-600 underline-offset-2 transition-colors hover:text-[#146fc2] hover:underline" />
-            {' · '}
-            <Link
-              href="/admin"
-              className="font-medium text-slate-600 underline-offset-2 transition-colors hover:text-[#146fc2] hover:underline"
-            >
-              Staff login
-            </Link>
           </p>
           <p className="max-w-xl text-[11px] leading-relaxed text-slate-500 sm:text-right">
             <AcronymTooltip term="IICRC" />

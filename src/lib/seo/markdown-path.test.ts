@@ -1,0 +1,46 @@
+import { describe, expect, it } from 'vitest';
+
+import { classifyMarkdownPath } from './markdown-path';
+
+describe('classifyMarkdownPath', () => {
+  it('rewrites the pages an assistant is asked to read', () => {
+    expect(classifyMarkdownPath('/')).toEqual({ kind: 'rewrite', pathname: '/md/home' });
+    expect(classifyMarkdownPath('/courses')).toEqual({ kind: 'rewrite', pathname: '/md/courses' });
+    expect(classifyMarkdownPath('/courses/Water-Damage')).toEqual({
+      kind: 'rewrite',
+      pathname: '/md/courses/water-damage',
+    });
+    expect(classifyMarkdownPath('/courses/water-damage/enrol')).toEqual({
+      kind: 'rewrite',
+      pathname: '/md/enrol/water-damage',
+    });
+    expect(classifyMarkdownPath('/pricing')).toEqual({ kind: 'rewrite', pathname: '/md/membership' });
+    expect(classifyMarkdownPath('/subscribe')).toEqual({ kind: 'rewrite', pathname: '/md/membership' });
+    expect(classifyMarkdownPath('/membership/enrol')).toEqual({
+      kind: 'rewrite',
+      pathname: '/md/membership',
+    });
+    expect(classifyMarkdownPath('/iicrc-cec-courses')).toEqual({ kind: 'rewrite', pathname: '/md/cec' });
+    expect(classifyMarkdownPath('/iicrc-cec-hours-online-australia')).toEqual({
+      kind: 'rewrite',
+      pathname: '/md/cec',
+    });
+  });
+
+  it('leaves real pages, course files and the markdown routes themselves as HTML', () => {
+    expect(classifyMarkdownPath('/contact')).toEqual({ kind: 'passthrough' });
+    expect(classifyMarkdownPath('/courses/water-damage/payment-success')).toEqual({
+      kind: 'passthrough',
+    });
+    expect(classifyMarkdownPath('/md/home')).toEqual({ kind: 'passthrough' });
+    expect(classifyMarkdownPath('/mcp')).toEqual({ kind: 'passthrough' });
+    expect(classifyMarkdownPath('/admin/courses')).toEqual({ kind: 'passthrough' });
+  });
+
+  it('treats an unknown path as a markdown 404', () => {
+    expect(classifyMarkdownPath('/__ora-404-probe-b3ug025l')).toEqual({
+      kind: 'not-found',
+      path: '/__ora-404-probe-b3ug025l',
+    });
+  });
+});

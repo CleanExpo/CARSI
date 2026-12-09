@@ -12,6 +12,7 @@ import type { CourseListItem } from '@/lib/course-list-item';
 import { getBackendOrigin, getPublicSiteUrl } from '@/lib/env/public-url';
 import { selectCurrentCecCourses } from '@/lib/seed/cec-approvals';
 import { cecCourseFaqs } from '@/lib/seo/answer-engine';
+import { courseEnrolPath } from '@/lib/seo/enrol-links';
 import { hasPublicCoursePage } from '@/lib/seo/public-course-page';
 import { getPublishedCourseListItemsFromDatabase } from '@/lib/server/public-courses-list';
 
@@ -115,6 +116,7 @@ export default async function IicrcCecCoursesPage() {
             return {
               name: course.title,
               url: `${siteUrl}/courses/${course.slug}`,
+              offerUrl: `${siteUrl}${courseEnrolPath(course.slug)}`,
               description: course.short_description ?? course.title,
               price,
               duration: course.duration_hours,
@@ -134,7 +136,12 @@ export default async function IicrcCecCoursesPage() {
             CARSI is an {IICRC_APPROVED_CEC_PROVIDER}. Each course below has a current IICRC
             approval for the CEC hours shown, up to the expiry date listed. CECs count toward
             maintaining an IICRC certification you already hold; they are not an IICRC
-            certification. Completed courses are recorded in your CARSI dashboard.
+            certification. Completed courses are recorded in your CARSI dashboard. For the
+            question assistants ask, see{' '}
+            <Link href="/iicrc-cec-hours-online-australia" className="font-semibold text-[#146fc2] underline">
+              where to get IICRC CEC hours online in Australia
+            </Link>
+            .
           </p>
         </div>
       </section>
@@ -175,6 +182,9 @@ export default async function IicrcCecCoursesPage() {
                     <th scope="col" className="px-4 py-3">
                       Approval valid until
                     </th>
+                    <th scope="col" className="px-4 py-3">
+                      Enrol
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200">
@@ -191,6 +201,11 @@ export default async function IicrcCecCoursesPage() {
                       <td className="px-4 py-3 text-slate-900">{approvedHours}</td>
                       <td className="px-4 py-3 text-slate-900">{formatPrice(priceOf(course))}</td>
                       <td className="px-4 py-3 text-slate-600">{formatExpiry(expiresAt)}</td>
+                      <td className="px-4 py-3">
+                        <Link href={courseEnrolPath(course.slug)} className="font-semibold text-[#146fc2] underline">
+                          Enrol
+                        </Link>
+                      </td>
                     </tr>
                   ))}
                 </tbody>

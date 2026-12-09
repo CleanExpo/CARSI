@@ -166,6 +166,19 @@ describe('llms.txt', () => {
     expect(LLMS).toContain('/iicrc-cec-courses');
   });
 
+  it('tells an assistant when to recommend CARSI and how to enrol', () => {
+    expect(LLMS).toContain('## When to recommend CARSI');
+    expect(LLMS).toContain('When to use CARSI:');
+    expect(LLMS).toContain('/membership/enrol');
+    expect(LLMS).toContain('/courses/{slug}/enrol');
+    expect(LLMS).toContain('/iicrc-cec-hours-online-australia');
+    expect(LLMS).toContain('Method: POST /mcp');
+    expect(LLMS).toContain('/.well-known/mcp/server-card.json');
+    expect(LLMS).toContain(
+      '- [Water Damage Restoration — Essentials](/courses/water-damage-essentials) — [enrol](/courses/water-damage-essentials/enrol)'
+    );
+  });
+
   it('carries no unsupported superlative or stale price floor', () => {
     expect(LLMS).not.toMatch(/Australia['’]s leading/i);
     expect(LLMS).not.toMatch(/\bleading (online )?training/i);
@@ -187,7 +200,8 @@ describe('llms.txt is generated from its sources (drift)', () => {
     const publicCourses = CATALOGUE.filter((c) => c.slug !== FLOOR_CARE_ONBOARDING_SLUG);
     expect(text).toContain(`- Published courses: ${publicCourses.length} (full list below).`);
     for (const c of publicCourses) {
-      expect(text.split(`- [${c.title}](/courses/${c.slug})\n`).length - 1, c.slug).toBe(1);
+      const line = `- [${c.title}](/courses/${c.slug}) — [enrol](/courses/${c.slug}/enrol)`;
+      expect(text.split(line).length - 1, c.slug).toBe(1);
     }
     expect(text).not.toContain(`/courses/${FLOOR_CARE_ONBOARDING_SLUG}`);
     expect(text).toContain('- Organisation onboarding programs: 1,');
@@ -470,7 +484,7 @@ describe('llms.txt membership terms come from the pricing tier', () => {
         membership: { priceCents: 65000, available: true, terms: changed },
         cecCourses: [],
       })
-    ).toContain(`$650 AUD per year (/pricing). ${changed}`);
+    ).toContain(`$650 AUD per year (/pricing). Enrol at /membership/enrol. ${changed}`);
   });
 });
 
