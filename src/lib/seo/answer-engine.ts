@@ -1,4 +1,4 @@
-import { IICRC_APPROVED_CEC_PROVIDER } from '@/lib/iicrc/approved-wording';
+import { CARSI_PROVIDER_STATUS, IICRC_APPROVED_CEC_PROVIDER } from '@/lib/iicrc/approved-wording';
 /**
  * Short question-and-answer copy for the pages buyers and answer engines ask about. Each page
  * renders these visibly (HomeFaqSection / its own list) AND emits FAQPage JSON-LD from the same
@@ -183,4 +183,25 @@ export function cecCourseFaqs(f: {
     });
   }
   return faqs;
+}
+
+/**
+ * The question buyers and assistants ask. The count is the number of published
+ * courses with an approval in force; this function does not look up hours.
+ */
+export function cecHoursAustraliaFaqs(f: {
+  available: boolean;
+  approvedCount: number;
+  earliestExpiry: string | null;
+  latestExpiry: string | null;
+}): Faq[] {
+  const where: Faq = {
+    question: 'Where can I get IICRC CEC hours online in Australia?',
+    answer: !f.available
+      ? UNAVAILABLE
+      : f.approvedCount > 0
+        ? `From CARSI, an ${IICRC_APPROVED_CEC_PROVIDER} in Australia. ${f.approvedCount} published ${f.approvedCount === 1 ? 'course currently holds' : 'courses currently hold'} an IICRC CEC approval. Each is self-paced and online, and the published list shows its CEC hours, price and approval expiry. Hours apply only until that expiry. CARSI does not award IICRC certification.`
+        : `${CARSI_PROVIDER_STATUS} No published CARSI course has an IICRC CEC approval in force right now, so none can be offered for CEC hours today.`,
+  };
+  return [where, ...cecCourseFaqs(f)];
 }

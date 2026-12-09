@@ -1,0 +1,15 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "au.com.carsi/catalogue",
+  "title": "CARSI",
+  "description": "Public read-only catalogue of CARSI courses, enrolment links and frequently asked questions. No learner accounts or personal data.",
+  "version": "1.0.0",
+  "websiteUrl": "https://carsi.com.au/mcp-server",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://carsi.com.au/mcp",
+      "supportedProtocolVersions": ["2025-11-25", "2025-06-18", "2025-03-26"]
+    }
+  ]
+}

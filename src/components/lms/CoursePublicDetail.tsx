@@ -284,10 +284,18 @@ export function CoursePublicDetail({
                     isFree={course.is_free}
                     prerequisites={course.prerequisites}
                   />
+                  <p className="mt-3 text-center text-sm">
+                    <Link
+                      href={`/courses/${course.slug}/enrol`}
+                      className="font-semibold text-[#146fc2] underline"
+                    >
+                      Enrol in this course
+                    </Link>
+                  </p>
                 </div>
                 <p className="mt-4 text-center text-xs text-slate-500">
                   or included with{' '}
-                  <Link href="/subscribe" className="font-semibold text-[#146fc2]">
+                  <Link href="/membership/enrol" className="font-semibold text-[#146fc2]">
                     Yearly membership
                   </Link>{' '}
                   — $795/yr, GST included

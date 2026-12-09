@@ -12,13 +12,13 @@ import {
  * V6 — membership checkout journeys against a server with the yearly membership switched on.
  * Runs only in the `membership-checkout` Playwright project: in CI that is a second process
  * serving the same production build with SUBSCRIPTIONS_ENABLED=true (playwright.config.ts), so
- * these journeys are part of the normal gate. A missing "Start membership" button is a failure.
+ * these journeys are part of the normal gate. A missing "Start membership" link is a failure.
  *
  * No request reaches Stripe: checkout responses and the Stripe page are answered locally. The
  * guest journey registers a fresh, uniquely named account in the test database.
  */
 test.describe('membership checkout events (membership switched on)', () => {
-  test('a CTA checkout sends membership_checkout_started once, with the price only', async ({
+  test('a logged-out Start membership control is a link into register and does not check out', async ({
     page,
   }) => {
     await acceptAnalytics(page);
@@ -31,20 +31,17 @@ test.describe('membership checkout events (membership switched on)', () => {
     await stubStripe(page);
 
     await page.goto('/subscribe');
-    const cta = page.getByRole('button', { name: /Start membership/ });
+    const cta = page.getByRole('link', { name: /Start membership/ });
     await expect(cta).toBeVisible();
+    await expect(cta).toHaveAttribute('href', '/register?next=%2Fsubscribe');
     await expect.poll(() => events(calls, 'membership_view').length).toBe(1);
     expect(events(calls, 'membership_view')[0].params).toEqual({ checkout_enabled: true });
     expect(events(calls, 'membership_checkout_started')).toHaveLength(0);
 
     await cta.click();
-    await expect(page).toHaveURL(STRIPE_URL);
-    expect(checkoutCalls).toBe(1);
-    expect(events(calls, 'membership_checkout_started')).toHaveLength(1);
-    expect(events(calls, 'membership_checkout_started')[0].params).toEqual({
-      value: 795,
-      currency: 'AUD',
-    });
+    await expect(page).toHaveURL(/\/register\?next=%2Fsubscribe$/);
+    expect(checkoutCalls).toBe(0);
+    expect(events(calls, 'membership_checkout_started')).toHaveLength(0);
   });
 
   // Review r1 P1-V6-GUEST-CHECKOUT-UNTRACKED: the real guest path, through /register.
@@ -59,25 +56,19 @@ test.describe('membership checkout events (membership switched on)', () => {
     const calls = await recordGtag(page);
     const statuses: number[] = [];
     await page.route('**/api/lms/subscription/checkout', async (route) => {
-      if (statuses.length === 0) {
-        // The guest's first click reaches the real server: no session, so 401.
-        const res = await route.fetch();
-        statuses.push(res.status());
-        await route.fulfill({ response: res });
-        return;
-      }
-      // After registering, the new session's checkout is answered locally (no Stripe call).
+      // The guest opens register by link. Checkout runs only after the account exists,
+      // and is answered here so the test never calls Stripe.
       statuses.push(200);
       await route.fulfill({ json: { url: STRIPE_URL } });
     });
     await stubStripe(page);
 
     await page.goto('/subscribe');
-    const cta = page.getByRole('button', { name: /Start membership/ });
+    const cta = page.getByRole('link', { name: /Start membership/ });
     await expect(cta).toBeVisible();
     await cta.click();
     await expect(page).toHaveURL(/\/register\?next=%2Fsubscribe$/);
-    expect(statuses).toEqual([401]);
+    expect(statuses).toEqual([]);
     expect(events(calls, 'membership_checkout_started')).toHaveLength(0);
 
     const email = `e2e-guest-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@example.com`;
@@ -112,7 +103,7 @@ test.describe('membership checkout events (membership switched on)', () => {
     ).toBe(200);
 
     await expect(page).toHaveURL(STRIPE_URL, { timeout: 20_000 });
-    expect(statuses).toEqual([401, 200]);
+    expect(statuses).toEqual([200]);
     expect(events(calls, 'membership_checkout_started')).toHaveLength(0);
   });
 });

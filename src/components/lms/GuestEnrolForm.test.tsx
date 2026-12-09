@@ -40,6 +40,15 @@ function shownText(html: string): string {
     .trim();
 }
 
+/** The id of the input with this autocomplete, which its label must point at. */
+function labelledFieldId(html: string, autocomplete: string): string {
+  const input = html.match(new RegExp(`<input\\b[^>]*\\bautocomplete="${autocomplete}"[^>]*>`, 'i'));
+  const id = input?.[0].match(/\sid="([^"]+)"/)?.[1];
+  expect(id, autocomplete).toBeTruthy();
+  expect(html).toContain(`for="${id}"`);
+  return id ?? '';
+}
+
 function render(props: {
   slug: string;
   priceAud: number;
@@ -61,13 +70,15 @@ describe('GuestEnrolForm: the promise, the fields and the button all match what 
     expect(text).toMatch(/sign in there if you already have one/i);
     expect(text).toContain('Continue to pay — $20 AUD');
     expect(text).not.toContain(FREE_BUTTON);
-    expect(html).toContain('id="guest-email"');
-    expect(html).toContain('id="guest-full-name"');
+    expect(html).toMatch(/autocomplete="email"/i);
+    expect(html).toMatch(/autocomplete="name"/i);
+    expect(labelledFieldId(html, 'name')).toBeTruthy();
+    expect(labelledFieldId(html, 'email')).toBeTruthy();
   });
 
   it('free: keeps the password field, the one-step promise and the free button, which the free endpoint honours', () => {
     const html = render({ slug: 'using-air-scrubbers-and-afds', priceAud: 0, isFree: true });
-    expect(html).toContain('id="guest-password"');
+    expect(html).toContain('type="password"');
     expect(html).toContain('minLength="8"');
     const text = shownText(html);
     expect(text).toContain(FREE_PROMISE);
@@ -78,7 +89,7 @@ describe('GuestEnrolForm: the promise, the fields and the button all match what 
 
   it('a zero-price course is the free path everywhere, even when the flag is off: copy, field, button and options agree', () => {
     const html = render({ slug: 'zero-priced', priceAud: 0, isFree: false, showTeamOption: true });
-    expect(html).toContain('id="guest-password"');
+    expect(html).toContain('type="password"');
     const text = shownText(html);
     expect(text).toContain(FREE_PROMISE);
     expect(text).toContain(FREE_BUTTON);
@@ -102,6 +113,19 @@ describe('GuestEnrolForm: the promise, the fields and the button all match what 
     expect(guestEnrolEmailIsUsable('not-an-email')).toBe(false);
     expect(guestEnrolEmailIsUsable('a b@carsi.com.au')).toBe(false);
     expect(guestEnrolEmailIsUsable('buyer@carsi.com.au')).toBe(true);
+  });
+
+  it('two buy forms on one page keep their own field names', () => {
+    const html = renderToStaticMarkup(
+      <>
+        <GuestEnrolForm slug="water" priceAud={20} isFree={false} />
+        <GuestEnrolForm slug="fire" priceAud={20} isFree={false} />
+      </>
+    );
+    expect(html.match(/autocomplete="name"/gi)).toHaveLength(2);
+    expect(html.match(/autocomplete="email"/gi)).toHaveLength(2);
+    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 
   it('positive control: the pre-fix paid copy fails the paid checks', () => {

@@ -4,6 +4,7 @@ import { publishableAuthorityPaths } from '@/lib/server/authority-page-data';
 import { ccwRoadshowPath } from '@/lib/marketing/ccw-roadshow';
 import { ROLE_GUIDES_HUB_PATH } from '@/lib/marketing/role-guides-path';
 import { startSmartBasePath, startSmartPages } from '@/lib/marketing/start-smart';
+import { courseEnrolPath } from '@/lib/seo/enrol-links';
 import { hasPublicCoursePage } from '@/lib/seo/public-course-page';
 import { isBuildPhase } from '@/lib/server/build-phase';
 import { getProfessionalDirectoryStatus } from '@/lib/server/professional-directory';
@@ -28,6 +29,9 @@ const staticPages = [
   { path: '/', priority: 1.0, changeFreq: 'weekly' as const },
   { path: '/courses', priority: 0.9, changeFreq: 'daily' as const },
   { path: '/iicrc-cec-courses', priority: 0.85, changeFreq: 'weekly' as const },
+  { path: '/iicrc-cec-hours-online-australia', priority: 0.85, changeFreq: 'weekly' as const },
+  { path: '/membership/enrol', priority: 0.8, changeFreq: 'monthly' as const },
+  { path: '/mcp-server', priority: 0.4, changeFreq: 'monthly' as const },
   { path: '/avian-influenza-readiness', priority: 0.92, changeFreq: 'daily' as const },
   { path: '/pathways', priority: 0.8, changeFreq: 'weekly' as const },
   { path: '/industries', priority: 0.8, changeFreq: 'monthly' as const },
@@ -176,13 +180,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const courses = (dbCourses.length > 0 ? dbCourses : await getCourses()).filter(
     hasPublicCoursePage
   );
-  const courseEntries: MetadataRoute.Sitemap = courses.map((course) => ({
-    url: `${baseUrl}/courses/${course.slug}`,
-    lastModified:
-      'updated_at' in course && course.updated_at ? new Date(course.updated_at) : STATIC_LASTMOD,
-    changeFrequency: 'weekly' as const,
-    priority: 0.8,
-  }));
+  const courseEntries: MetadataRoute.Sitemap = courses.flatMap((course) => {
+    const lastModified =
+      'updated_at' in course && course.updated_at ? new Date(course.updated_at) : STATIC_LASTMOD;
+    return [
+      {
+        url: `${baseUrl}/courses/${course.slug}`,
+        lastModified,
+        changeFrequency: 'weekly' as const,
+        priority: 0.8,
+      },
+      {
+        url: `${baseUrl}${courseEnrolPath(course.slug)}`,
+        lastModified,
+        changeFrequency: 'weekly' as const,
+        priority: 0.6,
+      },
+    ];
+  });
 
   // Dynamic pathway pages
   const pathways = await getPathways();

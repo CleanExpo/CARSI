@@ -271,6 +271,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
         name={course.title}
         description={course.description ?? course.short_description ?? course.title}
         url={`${siteUrl}/courses/${slug}`}
+        offerUrl={`${siteUrl}/courses/${slug}/enrol`}
         price={priceNum}
         duration={course.duration_hours ?? undefined}
         educationalLevel={course.level ?? undefined}
