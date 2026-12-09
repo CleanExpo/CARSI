@@ -56,12 +56,20 @@ function toolText(value: unknown, isError = false): unknown {
   };
 }
 
+const READ_ONLY = {
+  readOnlyHint: true,
+  destructiveHint: false,
+  idempotentHint: true,
+  openWorldHint: false,
+} as const;
+
 export const MCP_TOOLS = [
   {
     name: 'list_courses',
     description:
       'List published CARSI courses with price in AUD and IICRC CEC hours. Hours are present only while an approval is in force. No learner data.',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+    annotations: READ_ONLY,
   },
   {
     name: 'get_course',
@@ -72,6 +80,7 @@ export const MCP_TOOLS = [
       required: ['slug'],
       additionalProperties: false,
     },
+    annotations: READ_ONLY,
   },
   {
     name: 'get_enrol_link',
@@ -86,12 +95,14 @@ export const MCP_TOOLS = [
       required: ['target'],
       additionalProperties: false,
     },
+    annotations: READ_ONLY,
   },
   {
     name: 'list_faqs',
     description:
       'Public answers about CARSI courses, price, yearly membership and where to get IICRC CEC hours online in Australia. Built from the live catalogue.',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+    annotations: READ_ONLY,
   },
 ] as const;
 
@@ -287,6 +298,9 @@ export async function handleMcpMessage(
     const args = (params as { arguments?: unknown }).arguments ?? {};
     if (typeof name !== 'string' || !args || typeof args !== 'object' || Array.isArray(args)) {
       return rpcError(id, -32602, 'Invalid params');
+    }
+    if (!MCP_TOOLS.some((tool) => tool.name === name)) {
+      return rpcError(id, -32602, 'Unknown tool');
     }
     const called = await callTool(name, args as Record<string, unknown>, origin, load);
     if (called.body && typeof called.body === 'object' && 'result' in (called.body as object)) {

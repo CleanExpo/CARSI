@@ -31,6 +31,7 @@ export const PUBLIC_ROUTES: readonly string[] = [
   '/courses/water-damage-restoration-fundamentals/interactive-pilot',
   '/designations',
   '/designations/[slug]',
+  '/developers',
   '/events/ccw-roadshow',
   '/events/ccw-roadshow/success',
   '/ideas',

@@ -53,7 +53,10 @@ export async function generateMetadata(): Promise<Metadata> {
       type: 'website',
       url: 'https://carsi.com.au/pricing',
     },
-    alternates: { canonical: 'https://carsi.com.au/pricing' },
+    alternates: {
+      canonical: 'https://carsi.com.au/pricing',
+      types: { 'text/markdown': '/pricing.md' },
+    },
   };
 }
 

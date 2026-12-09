@@ -227,6 +227,7 @@ export function buildLlmsTxt(facts: LlmsFacts, opts: LlmsBuildOptions = {}): str
     '- /membership/enrol — Yearly membership enrolment',
     '- /mcp — Public read-only MCP server (Streamable HTTP) for the course catalogue, enrolment links and frequently asked questions',
     '- /mcp-server — What the CARSI MCP server is, and when to use it',
+    '- /developers — The same guide, linked from the public site for assistants',
     '- /.well-known/mcp/server-card.json — MCP server card for that server',
     '- /pricing — Per-course pricing, team seats per course, and yearly membership',
     '- /pathways — Guided learning pathways across CARSI courses',

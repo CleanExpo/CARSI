@@ -270,6 +270,37 @@ describe('course pages and odd addresses', () => {
     expect(courseAssetFolder('/other/hard-floor-care/x.md')).toBeNull();
   });
 
+  it('rewrites an enrolment markdown address instead of looking for a course file', async () => {
+    const slug = courseSlugForAssetFolder(publishedFiles[0].split('/')[2]);
+    const res = await proxy(
+      new NextRequest(`https://carsi.com.au/courses/${slug}/enrol.md`, {
+        headers: { accept: 'text/html' },
+      })
+    );
+    expect(res.headers.get('x-middleware-rewrite')).toContain(`/md/enrol/${slug}`);
+    expect(mocks.updateSession).not.toHaveBeenCalled();
+  });
+
+  it('serves a static markdown file when the client asks for markdown', async () => {
+    const res = await proxy(
+      new NextRequest('https://carsi.com.au/carsi-ai-citation-pack.md', {
+        headers: { accept: 'text/markdown' },
+      })
+    );
+    expect(res.status).toBe(200);
+    expect(mocks.updateSession).toHaveBeenCalledTimes(1);
+  });
+
+  it('still refuses a draft course file when the client asks for markdown', async () => {
+    const res = await proxy(
+      new NextRequest(`https://carsi.com.au${DRAFT_FIELD_TOOL}`, {
+        headers: { accept: 'text/markdown' },
+      })
+    );
+    expect(res.status).toBe(404);
+    expect(res.headers.get('x-middleware-rewrite')).toBeNull();
+  });
+
   it('a draft course page still goes through the session flow', async () => {
     const res = await proxy(new NextRequest('https://carsi.com.au/courses/hard-floor-care'));
     expect(res.status).toBe(200);

@@ -51,6 +51,27 @@ export function normalizePathname(pathname: string): string {
   return path || '/';
 }
 
+/**
+ * A `.md` URL is the same document as its HTML page, whatever Accept says.
+ * `/index.md` and `/llms.md` are the homepage. Anything else that is not a
+ * markdown page (a citation pack, for example) returns null so the file can
+ * be served as-is.
+ */
+export function markdownFileRewrite(pathname: string): string | null {
+  const path = normalizePathname(pathname);
+  if (!path.endsWith('.md')) return null;
+  const bare = path === '/index.md' || path === '/llms.md' ? '/' : path.slice(0, -3) || '/';
+  const decision = classifyMarkdownPath(bare);
+  return decision.kind === 'rewrite' ? decision.pathname : null;
+}
+
+/** The `.md` twin of a page that has a markdown document, or null. */
+export function markdownAlternatePath(pathname: string): string | null {
+  const path = normalizePathname(pathname);
+  if (classifyMarkdownPath(path).kind !== 'rewrite') return null;
+  return path === '/' ? '/index.md' : `${path}.md`;
+}
+
 export function classifyMarkdownPath(
   pathname: string,
   patterns: readonly string[] = SITE_PAGE_PATTERNS

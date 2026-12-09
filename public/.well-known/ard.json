@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:carsi.com.au:server:catalogue",
+      "displayName": "CARSI catalogue",
+      "type": "application/mcp-server-card+json",
+      "url": "https://carsi.com.au/.well-known/mcp/server-card.json",
+      "capabilities": ["list_courses", "get_course", "get_enrol_link", "list_faqs"],
+      "description": "Public read-only catalogue of CARSI courses, prices, enrolment links and frequently asked questions. No learner data.",
+      "representativeQueries": [
+        "where can I get IICRC CEC hours online in Australia",
+        "how much is a CARSI course",
+        "enrol in a CARSI restoration course",
+        "CARSI yearly membership price"
+      ]
+    }
+  ]
+}
