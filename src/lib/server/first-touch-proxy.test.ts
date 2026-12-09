@@ -55,7 +55,9 @@ afterEach(() => {
 describe('flag off (ships dark)', () => {
   it('returns the session response untouched: no carsi_ft cookie, same headers', async () => {
     delete process.env[KEY];
-    const req = pageRequest('/courses/moisture?utm_source=x', { referer: 'https://www.google.com/' });
+    // /contact does not negotiate markdown, so the discovery headers are not
+    // part of this comparison. The pin is that a dark first-touch flag adds nothing.
+    const req = pageRequest('/contact?utm_source=x', { referer: 'https://www.google.com/' });
     const baseline = await mocks.updateSession(req);
     const res = await proxy(req);
     expect(firstTouchSetCookie(res)).toBeUndefined();
