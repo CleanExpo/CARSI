@@ -102,7 +102,7 @@ function coursePayload(origin: string, course: AgentCourse) {
     summary: course.summary,
     priceAud: course.priceAud,
     isFree: course.isFree,
-    cecHours: course.cecHours,
+    resolvedCecHours: course.resolvedCecHours,
     cecExpiresOn: course.cecExpiresOn,
     url: absoluteUrl(origin, `/courses/${course.slug}`),
     enrolUrl: absoluteUrl(origin, courseEnrolPath(course.slug)),
@@ -110,7 +110,7 @@ function coursePayload(origin: string, course: AgentCourse) {
 }
 
 function faqsFor(catalogue: AgentCatalogue) {
-  const approved = catalogue.courses.filter((c) => c.cecHours != null);
+  const approved = catalogue.courses.filter((c) => c.resolvedCecHours != null);
   const expiries = catalogue.courses
     .map((c) => c.cecExpiresOn)
     .filter((d): d is string => Boolean(d))

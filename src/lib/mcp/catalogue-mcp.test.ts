@@ -18,7 +18,7 @@ const catalogue: AgentCatalogue = {
       summary: 'A public summary',
       priceAud: 49,
       isFree: false,
-      cecHours: 4,
+      resolvedCecHours: 4,
       cecExpiresOn: '2027-01-01',
     },
   ],
@@ -56,9 +56,10 @@ describe('public catalogue MCP', () => {
 
   it('lists courses, refuses an unknown slug, and returns enrol links', async () => {
     const listed = await call('tools/call', { name: 'list_courses', arguments: {} });
-    const result = (listed.body as { result: { structuredContent: { courses: { cecHours: number }[] } } })
-      .result.structuredContent;
-    expect(result.courses[0]?.cecHours).toBe(4);
+    const result = (listed.body as {
+      result: { structuredContent: { courses: { resolvedCecHours: number }[] } };
+    }).result.structuredContent;
+    expect(result.courses[0]?.resolvedCecHours).toBe(4);
     const text = JSON.stringify(listed.body);
     expect(text).toContain('water-damage');
     expect(text).not.toMatch(/syllabus|contentBody|email|enrollment/i);

@@ -40,7 +40,7 @@ const catalogue: AgentCatalogue = {
       summary: 'Summary',
       priceAud: 49,
       isFree: false,
-      cecHours: approved.approvedHours,
+      resolvedCecHours: approved.approvedHours,
       cecExpiresOn: approved.expiresAt.slice(0, 10),
     },
     {
@@ -49,7 +49,7 @@ const catalogue: AgentCatalogue = {
       summary: 'Summary',
       priceAud: 20,
       isFree: false,
-      cecHours: null,
+      resolvedCecHours: null,
       cecExpiresOn: null,
     },
   ],
@@ -94,9 +94,9 @@ describe('catalogue for agents', () => {
     );
     const withHours = built.courses.find((c) => c.slug === approved.slug);
     const plain = built.courses.find((c) => c.slug === 'plain-course');
-    expect(withHours?.cecHours).toBe(approved.approvedHours);
+    expect(withHours?.resolvedCecHours).toBe(approved.approvedHours);
     expect(withHours?.cecExpiresOn).toBe(approved.expiresAt.slice(0, 10));
-    expect(plain?.cecHours).toBeNull();
+    expect(plain?.resolvedCecHours).toBeNull();
     expect(plain?.summary).toBe('A public summary.');
   });
 

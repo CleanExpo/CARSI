@@ -64,7 +64,7 @@ export function catalogueFromItems(
       summary: plainText(course.short_description) || course.title,
       priceAud: price,
       isFree: Boolean(course.is_free) || price === 0,
-      cecHours: approval?.hours ?? null,
+      resolvedCecHours: approval?.hours ?? null,
       cecExpiresOn: approval?.expiresOn ?? null,
     };
   });

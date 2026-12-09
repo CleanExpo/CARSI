@@ -111,7 +111,7 @@ describe('course page SEO truth integration', () => {
     expect(schema.coursePrerequisites).toBe('None — open entry');
     expect(schema.inLanguage).toBe('en-AU');
     expect(schema.offers).toMatchObject({
-      url: `https://carsi.com.au/courses/${slug}`,
+      url: `https://carsi.com.au/courses/${slug}/enrol`,
       price: 29,
       priceCurrency: 'AUD',
       availability: 'https://schema.org/InStock',

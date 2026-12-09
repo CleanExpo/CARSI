@@ -13,8 +13,8 @@ export type AgentCourse = {
   summary: string;
   priceAud: number | null;
   isFree: boolean;
-  /** Set only for an IICRC CEC approval in force. Absent means no CEC hours. */
-  cecHours: number | null;
+  /** Registry hours for an approval in force. Named apart from the raw course column. */
+  resolvedCecHours: number | null;
   /** ISO date (YYYY-MM-DD) of that approval's expiry. */
   cecExpiresOn: string | null;
 };
@@ -58,9 +58,9 @@ function priceLabel(course: AgentCourse): string {
 }
 
 function cecLabel(course: AgentCourse): string | null {
-  if (course.cecHours == null || !course.cecExpiresOn) return null;
-  const hours = course.cecHours === 1 ? 'hour' : 'hours';
-  return `${course.cecHours} IICRC CEC ${hours}, approval expires ${course.cecExpiresOn}`;
+  if (course.resolvedCecHours == null || !course.cecExpiresOn) return null;
+  const hours = course.resolvedCecHours === 1 ? 'hour' : 'hours';
+  return `${course.resolvedCecHours} IICRC CEC ${hours}, approval expires ${course.cecExpiresOn}`;
 }
 
 export function courseLine(origin: string, course: AgentCourse): string {
@@ -201,7 +201,7 @@ export function cecMarkdown(origin: string, catalogue: AgentCatalogue): string {
   if (!catalogue.available) {
     body = 'The course list is not available right now, so this cannot be answered at the moment. Please try again shortly.';
   } else {
-    const approved = catalogue.courses.filter((c) => c.cecHours != null && c.cecExpiresOn);
+    const approved = catalogue.courses.filter((c) => c.resolvedCecHours != null && c.cecExpiresOn);
     body = approved.length
       ? approved.map((c) => courseLine(origin, c)).join('\n')
       : 'No published CARSI course has an IICRC CEC approval in force right now.';
