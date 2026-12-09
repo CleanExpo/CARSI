@@ -34,15 +34,29 @@ export type AgentCatalogue = {
 
 export const MARKDOWN_CONTENT_TYPE = 'text/markdown; charset=utf-8';
 
-export function markdownResponse(body: string, status = 200): Response {
+/** Shared-cache lifetime for a markdown page that names current CEC approvals. */
+export function agentCacheSeconds(now: Date, catalogue: AgentCatalogue): number {
+  let seconds = 300;
+  for (const course of catalogue.courses) {
+    if (!course.cecExpiresOn) continue;
+    const end = Date.parse(`${course.cecExpiresOn}T23:59:59.000Z`);
+    if (!Number.isFinite(end)) continue;
+    seconds = Math.min(seconds, Math.floor((end - now.getTime()) / 1000) - 1);
+  }
+  return seconds;
+}
+
+export function markdownResponse(body: string, status = 200, cacheSeconds = 300): Response {
   const text = body.endsWith('\n') ? body : `${body}\n`;
+  const seconds = Math.floor(cacheSeconds);
+  const fresh = status === 200 && seconds >= 1;
   return new Response(text, {
     status,
     headers: {
       'Content-Type': MARKDOWN_CONTENT_TYPE,
       Vary: 'Accept',
       'X-Content-Type-Options': 'nosniff',
-      'Cache-Control': status === 200 ? 'public, max-age=0, s-maxage=300' : 'no-store',
+      'Cache-Control': fresh ? `public, max-age=0, s-maxage=${Math.min(300, seconds)}` : 'no-store',
     },
   });
 }

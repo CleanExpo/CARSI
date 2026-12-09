@@ -6,7 +6,7 @@ import type { CourseListItem } from '@/lib/course-list-item';
 import { INDIVIDUAL_MEMBERSHIP, membershipAmountAud } from '@/lib/lms/membership-prices';
 import { INDIVIDUAL_TIERS } from '@/lib/lms/pricing-tiers';
 import { selectCurrentCecCourses } from '@/lib/seed/cec-approvals';
-import type { AgentCatalogue, AgentCourse } from '@/lib/seo/agent-markdown';
+import { agentCacheSeconds, type AgentCatalogue, type AgentCourse } from '@/lib/seo/agent-markdown';
 import { hasPublicCoursePage } from '@/lib/seo/public-course-page';
 import { getPublishedCourseListItemsFromDatabase } from '@/lib/server/public-courses-list';
 import { subscriptionsEnabled } from '@/lib/server/subscriptions-flag';
@@ -87,7 +87,13 @@ export type CatalogueDeps = {
 export async function loadAgentCatalogue(deps: CatalogueDeps = {}): Promise<AgentCatalogue> {
   const now = deps.now ?? new Date();
   const subscriptionsOn = (deps.subscriptionsOn ?? subscriptionsEnabled)();
-  if (!deps.fresh && !deps.readItems && cache && Date.now() - cache.at < CACHE_MS) {
+  if (
+    !deps.fresh &&
+    !deps.readItems &&
+    cache &&
+    now.getTime() - cache.at < CACHE_MS &&
+    agentCacheSeconds(now, cache.value) >= 1
+  ) {
     return cache.value;
   }
   let items: CourseListItem[] | null;

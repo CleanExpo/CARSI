@@ -1,6 +1,7 @@
 import { loadAgentCatalogue } from '@/lib/agents/public-catalogue';
 import { getPublicSiteUrl } from '@/lib/env/public-url';
 import {
+  agentCacheSeconds,
   cecMarkdown,
   courseMarkdown,
   coursesMarkdown,
@@ -19,14 +20,19 @@ async function catalogue(): Promise<{ origin: string; catalogue: AgentCatalogue 
   return { origin: getPublicSiteUrl(), catalogue: await loadAgentCatalogue() };
 }
 
+function pageResponse(body: string, facts: AgentCatalogue): Response {
+  if (!facts.available) return markdownResponse(body, 503);
+  return markdownResponse(body, 200, agentCacheSeconds(new Date(), facts));
+}
+
 export async function homeMarkdownResponse(): Promise<Response> {
   const { origin, catalogue: facts } = await catalogue();
-  return markdownResponse(homeMarkdown(origin, facts));
+  return pageResponse(homeMarkdown(origin, facts), facts);
 }
 
 export async function coursesMarkdownResponse(): Promise<Response> {
   const { origin, catalogue: facts } = await catalogue();
-  return markdownResponse(coursesMarkdown(origin, facts));
+  return pageResponse(coursesMarkdown(origin, facts), facts);
 }
 
 export async function membershipMarkdownResponse(): Promise<Response> {
@@ -36,7 +42,7 @@ export async function membershipMarkdownResponse(): Promise<Response> {
 
 export async function cecMarkdownResponse(): Promise<Response> {
   const { origin, catalogue: facts } = await catalogue();
-  return markdownResponse(cecMarkdown(origin, facts));
+  return pageResponse(cecMarkdown(origin, facts), facts);
 }
 
 export async function courseMarkdownResponse(slug: string, enrol: boolean): Promise<Response> {
@@ -49,5 +55,6 @@ export async function courseMarkdownResponse(slug: string, enrol: boolean): Prom
   }
   const course = facts.courses.find((item) => item.slug === slug.toLowerCase());
   if (!course) return markdownResponse(markdownNotFoundBody(`/courses/${slug}`), 404);
-  return markdownResponse(enrol ? enrolMarkdown(origin, course) : courseMarkdown(origin, course));
+  const body = enrol ? enrolMarkdown(origin, course) : courseMarkdown(origin, course);
+  return markdownResponse(body, 200, agentCacheSeconds(new Date(), facts));
 }

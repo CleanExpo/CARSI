@@ -70,7 +70,8 @@ export async function proxy(request: NextRequest) {
     if (decision.kind === 'rewrite') {
       const url = request.nextUrl.clone();
       url.pathname = decision.pathname;
-      return NextResponse.rewrite(url);
+      // Same partner-cookie path as an HTML response. A rewrite is still a response.
+      return finish(request, NextResponse.rewrite(url));
     }
   }
 

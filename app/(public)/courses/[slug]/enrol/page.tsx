@@ -64,7 +64,7 @@ export default async function CourseEnrolPage({
   const siteUrl = getPublicSiteUrl();
   const enrolUrl = `${siteUrl}${courseEnrolPath(course.slug)}`;
   const courseUrl = `${siteUrl}/courses/${course.slug}`;
-  const price = Number(course.price_aud);
+  const price = course.is_free ? 0 : Number(course.price_aud);
   const approval = getCurrentCecApproval(course.slug);
   const offer = {
     '@context': 'https://schema.org',

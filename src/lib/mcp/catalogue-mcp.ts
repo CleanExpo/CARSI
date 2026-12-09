@@ -260,7 +260,8 @@ export async function handleMcpMessage(
   if (rpc.jsonrpc !== '2.0' || typeof rpc.method !== 'string') {
     return rpcError(id, -32600, 'Invalid Request');
   }
-  if (rpc.method === 'notifications/initialized' || rpc.method === 'notifications/cancelled') {
+  // A JSON-RPC notification has no id. The server must not answer it with a result.
+  if (rpc.id === undefined) {
     return { status: 202, body: null };
   }
   if (rpc.method === 'initialize') {

@@ -74,6 +74,10 @@ export async function POST(request: Request): Promise<Response> {
     return json(406, { error: 'Accept must include application/json or text/event-stream.' });
   }
 
+  const declared = Number(request.headers.get('content-length'));
+  if (Number.isFinite(declared) && declared > MAX_BODY) {
+    return json(413, { error: 'Request body is too large.' });
+  }
   const raw = await request.text();
   if (raw.length > MAX_BODY) {
     return json(413, { error: 'Request body is too large.' });
