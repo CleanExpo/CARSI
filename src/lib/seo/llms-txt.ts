@@ -214,6 +214,7 @@ export function buildLlmsTxt(facts: LlmsFacts, opts: LlmsBuildOptions = {}): str
     '- /courses — Full course catalogue with topic filtering',
     '- /courses/{slug} — Individual course details with pricing and enrolment; where the lessons cite sources, a References section',
     '- /iicrc-cec-courses — Every published course with a current IICRC CEC approval: CEC hours, price and approval expiry',
+    '- /registrant-hub — Free hub for IICRC registrants in Australia and New Zealand: CEC renewal planner (IICRC rules linked to iicrc.org), current IICRC standard editions including AS-IICRC S500:2025, and how to check Certified Firms',
     '- /pricing — Per-course pricing, team seats per course, and yearly membership',
     '- /pathways — Guided learning pathways across CARSI courses',
     '- /industries — Industry-specific training pages (aged care, healthcare, construction and more)',
