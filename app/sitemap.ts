@@ -32,6 +32,7 @@ const staticPages = [
   { path: '/iicrc-cec-hours-online-australia', priority: 0.85, changeFreq: 'weekly' as const },
   { path: '/membership/enrol', priority: 0.8, changeFreq: 'monthly' as const },
   { path: '/mcp-server', priority: 0.4, changeFreq: 'monthly' as const },
+  { path: '/developers', priority: 0.4, changeFreq: 'monthly' as const },
   { path: '/avian-influenza-readiness', priority: 0.92, changeFreq: 'daily' as const },
   { path: '/pathways', priority: 0.8, changeFreq: 'weekly' as const },
   { path: '/industries', priority: 0.8, changeFreq: 'monthly' as const },

@@ -38,6 +38,7 @@ const platformLinks = [
   { label: 'About', href: '/about' },
   { label: 'Testimonials', href: '/testimonials' },
   { label: 'Podcast', href: '/podcast' },
+  { label: 'For assistants', href: '/developers' },
 ];
 
 const communityLinks = [

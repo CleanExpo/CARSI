@@ -57,6 +57,10 @@ export function markdownResponse(body: string, status = 200, cacheSeconds = 300)
       Vary: 'Accept',
       'X-Content-Type-Options': 'nosniff',
       'Cache-Control': fresh ? `public, max-age=0, s-maxage=${Math.min(300, seconds)}` : 'no-store',
+      // Cloudflare caches by URL and does not split on Vary: Accept, so a cached
+      // HTML page would be served to an agent. Keep the negotiated document off
+      // that cache. The origin still chooses HTML or markdown per request.
+      'CDN-Cache-Control': 'no-store',
     },
   });
 }

@@ -51,6 +51,20 @@ describe('public catalogue MCP', () => {
       (tool) => tool.name
     );
     expect(tools).toEqual(['list_courses', 'get_course', 'get_enrol_link', 'list_faqs']);
+    const annotated = (
+      listed.body as { result: { tools: { annotations?: { readOnlyHint?: boolean; destructiveHint?: boolean } }[] } }
+    ).result.tools;
+    expect(annotated.every((tool) => tool.annotations?.readOnlyHint === true)).toBe(true);
+    expect(annotated.every((tool) => tool.annotations?.destructiveHint === false)).toBe(true);
+    expect(load).not.toHaveBeenCalled();
+  });
+
+  it('rejects an unknown tool as invalid params', async () => {
+    load.mockClear();
+    const res = await call('tools/call', { name: 'delete_course', arguments: {} });
+    const body = res.body as { error: { code: number; message: string } };
+    expect(body.error.code).toBe(-32602);
+    expect(body.error.message).toContain('Unknown tool');
     expect(load).not.toHaveBeenCalled();
   });
 

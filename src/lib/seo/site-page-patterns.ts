@@ -101,6 +101,7 @@ export const SITE_PAGE_PATTERNS: readonly string[] = [
   "/dashboard/team/records",
   "/designations",
   "/designations/[slug]",
+  "/developers",
   "/events/ccw-roadshow",
   "/events/ccw-roadshow/checkin",
   "/events/ccw-roadshow/success",

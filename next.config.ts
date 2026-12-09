@@ -193,6 +193,11 @@ const nextConfig: NextConfig = {
         headers: buildApiCorsHeaders(process.env.NEXT_PUBLIC_FRONTEND_URL),
       },
       {
+        // Discovery files are fetched by agents on other origins.
+        source: '/.well-known/:path*',
+        headers: [{ key: 'Access-Control-Allow-Origin', value: '*' }],
+      },
+      {
         source: '/:path*',
         headers: [
           {

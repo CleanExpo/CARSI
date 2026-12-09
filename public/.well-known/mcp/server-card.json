@@ -5,6 +5,12 @@
   "description": "Public read-only catalogue of CARSI courses, enrolment links and frequently asked questions. No learner accounts or personal data.",
   "version": "1.0.0",
   "websiteUrl": "https://carsi.com.au/mcp-server",
+  "icons": [
+    {
+      "src": "https://carsi.com.au/logo/favicon.png",
+      "mimeType": "image/png"
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",

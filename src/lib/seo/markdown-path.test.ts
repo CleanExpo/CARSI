@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { classifyMarkdownPath } from './markdown-path';
+import { classifyMarkdownPath, markdownAlternatePath, markdownFileRewrite } from './markdown-path';
 
 describe('classifyMarkdownPath', () => {
   it('rewrites the pages an assistant is asked to read', () => {
@@ -35,6 +35,18 @@ describe('classifyMarkdownPath', () => {
     expect(classifyMarkdownPath('/md/home')).toEqual({ kind: 'passthrough' });
     expect(classifyMarkdownPath('/mcp')).toEqual({ kind: 'passthrough' });
     expect(classifyMarkdownPath('/admin/courses')).toEqual({ kind: 'passthrough' });
+  });
+
+  it('serves a .md address as the same markdown document', () => {
+    expect(markdownFileRewrite('/index.md')).toBe('/md/home');
+    expect(markdownFileRewrite('/llms.md')).toBe('/md/home');
+    expect(markdownFileRewrite('/pricing.md')).toBe('/md/membership');
+    expect(markdownFileRewrite('/courses.md')).toBe('/md/courses');
+    expect(markdownFileRewrite('/courses/Water-Damage.md')).toBe('/md/courses/water-damage');
+    expect(markdownFileRewrite('/carsi-ai-citation-pack.md')).toBeNull();
+    expect(markdownAlternatePath('/')).toBe('/index.md');
+    expect(markdownAlternatePath('/pricing')).toBe('/pricing.md');
+    expect(markdownAlternatePath('/contact')).toBeNull();
   });
 
   it('treats an unknown path as a markdown 404', () => {
