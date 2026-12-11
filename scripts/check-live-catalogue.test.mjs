@@ -620,6 +620,60 @@ check('a registry TITLE does not exempt a different slug', () => {
   assert.ok(hits.some((h) => h.rule === 'designation-phrase'));
 });
 
+// GP-826: PR #1427 put /courses/<slug>/enrol pages in the sitemap. slugOf used to return the LAST
+// path segment ("enrol"), so the approved-class exemption (keyed on the registry slug) never
+// matched and the guard went red on two approved classes. The slug of any course sub-page is the
+// segment right after /courses/, and the enrol page's own title wording is exempt for approved
+// classes only.
+check('the enrol page of an approved CEC class is clean (GP-826)', () => {
+  for (const [slug, title] of [
+    ['introduction-to-applied-microbial-remediation', 'Introduction to Applied Microbial Remediation'],
+    ['introduction-to-applied-structural-drying', 'Introduction to Applied Structural Drying'],
+  ]) {
+    assert.deepEqual(
+      scanCourse({
+        slug: slugOf(`https://www.carsi.com.au/courses/${slug}/enrol`),
+        title: `Enrol in ${title} | CARSI`,
+      }),
+      [],
+    );
+  }
+});
+
+check('a banned slug under a course sub-page is still read, not hidden behind "enrol" (GP-826)', () => {
+  const hits = scanCourse({
+    slug: slugOf('https://www.carsi.com.au/courses/wrt-essentials/enrol'),
+    title: 'Enrol in Essentials | CARSI',
+  });
+  assert.ok(hits.some((h) => h.rule === 'slug-acronym' && h.detail === 'WRT'), JSON.stringify(hits));
+});
+
+check('only the exact "Enrol in <registry title>" wrapper is exempt (GP-826)', () => {
+  const slug = 'introduction-to-applied-structural-drying';
+  const t = 'Introduction to Applied Structural Drying';
+  for (const title of [
+    `Enrol in ${t} Masterclass | CARSI`,
+    `Book ${t} | CARSI`,
+    `Enrol now in ${t} | CARSI`,
+    `Enrol in ${t} | CARSI Masterclass`,
+    `Please Enrol in ${t} | CARSI`,
+  ]) {
+    const hits = scanCourse({ slug, title });
+    assert.ok(hits.some((h) => h.rule === 'designation-phrase'), `${title} -> ${JSON.stringify(hits)}`);
+  }
+});
+
+check('the enrol wrapper does not exempt a non-registry slug or title (GP-826)', () => {
+  const t = 'Introduction to Applied Structural Drying';
+  const otherSlug = scanCourse({ slug: 'some-other-course', title: `Enrol in ${t} | CARSI` });
+  assert.ok(otherSlug.some((h) => h.rule === 'designation-phrase'), JSON.stringify(otherSlug));
+  const otherTitle = scanCourse({
+    slug: 'introduction-to-applied-structural-drying',
+    title: 'Enrol in Applied Structural Drying Masterclass | CARSI',
+  });
+  assert.ok(otherTitle.some((h) => h.rule === 'designation-phrase'), JSON.stringify(otherTitle));
+});
+
 check('fires on "Odour Control Technician" spelled out', () => {
   const hits = scanCourse({ slug: 'o', title: 'Odour Control Technician Training | CARSI' });
   assert.ok(hits.some((h) => h.rule === 'designation-phrase'));
@@ -1562,6 +1616,18 @@ check('slugOf still handles the ordinary forms after normalising', () => {
   assert.equal(slugOf('http://x/courses/wrt?utm=1'), 'wrt');
   assert.equal(slugOf('http://x/courses/wrt#top'), 'wrt');
   assert.equal(slugOf('http://x/courses/100%-clean'), '100%-clean');
+});
+
+check('slugOf reads the segment right after /courses/, not the last one (GP-826)', () => {
+  assert.equal(slugOf('http://x/courses/wrt-essentials/enrol'), 'wrt-essentials');
+  assert.equal(slugOf('http://x/courses/wrt-essentials/enrol/'), 'wrt-essentials');
+  assert.equal(slugOf('http://x/courses/w%72t-essentials/enrol?utm=1#top'), 'wrt-essentials');
+  assert.equal(slugOf('http://x/courses/sub/../wrt/enrol'), 'wrt');
+});
+
+check('slugOf keeps last-segment behaviour when the path has no /courses/ segment (GP-826)', () => {
+  assert.equal(slugOf('http://x/other/wrt'), 'wrt');
+  assert.equal(slugOf('http://x/wrt/enrol'), 'enrol');
 });
 
 check('slugOf falls back rather than throwing on an unparseable URL', () => {
