@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-smoke-and-soot-damage-restoration",
+  "disclaimer": "Educational assessment. This is a CARSI course and a CARSI credential, written as original Australian training.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026). Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "71966b3f-5ae1-4cb5-bb4c-f1ea0824b186",
+      "lessonTitle": "Course knowledge check",
+      "title": "Introduction to Smoke and Soot Damage Restoration — Knowledge Check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "After a small stove fire, the homeowner says there is almost nothing visible on the walls, so it cannot be that bad. What should the technician understand about this kind of fire?",
+          "options": [
+            "Protein residue is invisible yet widespread, so the job is large",
+            "With no visible soot, only the odour needs treating, not surfaces",
+            "A small fire leaves a light dry residue that wipes away",
+            "Protein fires stay in the kitchen, so assessing there is enough"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M1 — Module 1: Fire Dynamics",
+          "sourceQuote": "That is your cue to explain that protein residue is one of the most difficult smoke damage types to remediate precisely because it is invisible and widespread.",
+          "explanation": "Protein residue from cooking fires is hard to see but coats every surface the air reached, so a small visible fire can still mean a large job."
+        },
+        {
+          "questionText": "Where should a smoke damage assessment stop?",
+          "options": [
+            "At the room of origin, where the fire actually burned",
+            "At the doorway, checking adjacent rooms only if occupants complain",
+            "At the point where visible soot ends on the walls",
+            "Wherever smoke had a path, including roof cavities and wardrobes"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M1 — Module 1: Fire Dynamics",
+          "sourceQuote": "On a practical level, this means your assessment cannot stop at the room of origin.",
+          "explanation": "Smoke travels through gaps and cavities, so the whole structure has to be walked, not just the room where the fire started."
+        },
+        {
+          "questionText": "A switchboard looks switched off when the team arrives at a fire-damaged home. What must happen before anyone works inside?",
+          "options": [
+            "A licensed electrician confirms the electrical isolation",
+            "The lead technician visually confirms the isolation",
+            "The occupant confirms the power was off",
+            "The team starts and watches for sparks"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M2 — Module 2: Assessment",
+          "sourceQuote": "Electrical isolation must be confirmed by a licensed electrician, not assumed because the switchboard looks switched off.",
+          "explanation": "Isolation has to be confirmed by a licensed electrician and never assumed from how the switchboard looks."
+        },
+        {
+          "questionText": "Why does the lesson tell technicians to photograph every surface before touching anything?",
+          "options": [
+            "Photographs are only needed where the damage looks severe",
+            "A dated photo record settles disputes about pre-existing damage",
+            "Photographs replace the need to record any instrument readings",
+            "Photographs are taken after cleaning to show the results"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M2 — Module 2: Assessment",
+          "sourceQuote": "Before you touch anything, photograph every surface in every room from the same reference position, and include a metre ruler or scale reference in each shot.",
+          "explanation": "Photos taken before any work, from the same position and with a scale, are the evidence that settles disputes later."
+        },
+        {
+          "questionText": "A technician makes a single stroke with a dry chemical sponge on an inconspicuous area and the residue smears across the surface. What is the right next step?",
+          "options": [
+            "Carry on with the dry sponge using much more pressure",
+            "Stop using the dry sponge and switch to wet cleaning",
+            "Seal the surface straight away so the smear cannot spread",
+            "Leave the residue to dry and retest the next day"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M3 — Module 3: Smoke Particulates",
+          "sourceQuote": "If the stroke smears the residue across the surface, stop, put the dry sponge away, and switch to a wet cleaning approach with an appropriate degreaser.",
+          "explanation": "Smearing shows the residue is wet smoke, which a dry sponge only spreads, so a degreaser is needed."
+        },
+        {
+          "questionText": "When should the HEPA air scrubbers be running on a smoke job?",
+          "options": [
+            "Only while the technicians are actively vacuuming the soot",
+            "Only during the final clearance readings at job end",
+            "Continuously from the start, as ultrafine particles stay airborne",
+            "Whenever dust becomes visible in the air during work"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M3 — Module 3: Smoke Particulates",
+          "sourceQuote": "Ultrafine particles below 0.1 micron stay airborne for hours after the fire is out, which is exactly why you run HEPA air scrubbers continuously from the moment you start working, not just when the dust gets bad.",
+          "explanation": "Ultrafine particles are invisible and stay airborne, so scrubbers run for the whole job and not just when dust is seen."
+        },
+        {
+          "questionText": "Which cleaning sequence does the lesson describe?",
+          "options": [
+            "Bottom to top, front to back, heavy before light",
+            "Top to bottom, back to exit, light before heavy",
+            "Heavy areas first, so the worst damage ends early",
+            "Room by room in any order, with floors last"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M4 — Module 4: Cleaning Challenges",
+          "sourceQuote": "The sequence exists for a reason: top to bottom, back of the structure to the exit, lightly soiled areas before heavily soiled ones.",
+          "explanation": "Working top down, back to exit and light before heavy stops loosened soot and contamination being dragged over finished surfaces."
+        },
+        {
+          "questionText": "A heavily contaminated painted drywall wall looks clean after surface cleaning, but the smell returns two weeks later. What does the lesson say is the honest next conversation?",
+          "options": [
+            "Sealing or replacement, because the odour source is in the substrate",
+            "Another full pass over the surface with a stronger cleaning product",
+            "A much longer dwell time on the same cleaning product again",
+            "Waiting for the odour to fade as the wall dries out"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M4 — Module 4: Cleaning Challenges",
+          "sourceQuote": "On those surfaces, the honest conversation with the assessor or the insurer is about sealing or replacement, not about trying another pass with a stronger product.",
+          "explanation": "Smoke that has penetrated porous material is beyond the reach of surface products, so sealing or replacement is the defensible option."
+        },
+        {
+          "questionText": "An assessor says the bedrooms look fine and asks whether the crew can just fog them and close the job. What is the problem with going straight to fogging or ozone?",
+          "options": [
+            "Fogging cannot be used in a bedroom under any circumstances",
+            "The deodoriser would need to be applied twice to work",
+            "Contaminated material left in place keeps off-gassing, so odour returns",
+            "Fogging should only be done before any cleaning has started"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M5 — Module 5: Odour Control Methods",
+          "sourceQuote": "If you leave heavily contaminated drywall, insulation, or soft furnishings in the structure and go straight to fogging or ozone, you are masking odour that will return within weeks.",
+          "explanation": "Source removal has to come first, otherwise deodorising only masks an odour that keeps coming back."
+        },
+        {
+          "questionText": "What does the lesson set as the minimum standard for odour clearance sign-off?",
+          "options": [
+            "The lead technician's own nose assessment at day end",
+            "A confirmed absence of visible soot on all surfaces",
+            "The client saying the property smells acceptable at handover",
+            "A PID baseline comparison plus an independent nose assessment"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M5 — Module 5: Odour Control Methods",
+          "sourceQuote": "A PID baseline comparison combined with an independent nose assessment, someone who has not been on site all day, is your minimum standard for sign-off.",
+          "explanation": "Olfactory fatigue misleads the crew, so clearance needs instrument comparison and a fresh nose."
+        },
+        {
+          "questionText": "A customer asks whether the crew can save their family photographs. According to the lesson, how should this be handled?",
+          "options": [
+            "Clean them on site using a mild degreaser and soft cloth",
+            "Tell the customer they are non-restorable and discard them straight away",
+            "Refer them to a specialist, after documenting and packing them carefully",
+            "Place them in the contents boxes with other items for cleaning"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M6 — Module 6: Contents Restoration",
+          "sourceQuote": "For documents and photographs, ultrasonic cleaning and specialist freeze-drying facilities exist, and some items genuinely can be recovered through those channels, but that is a referral, not a field cleaning task.",
+          "explanation": "Photographs and documents need specialist recovery, so the crew documents, packs and refers them rather than cleaning them in the field."
+        },
+        {
+          "questionText": "An air scrubber is running inside a containment zone, but negative pressure has not been established. What is the result?",
+          "options": [
+            "The zone is pressurised, pushing dirty air out through gaps",
+            "The scrubber filters twice as well in a sealed zone",
+            "Nothing changes, as the sheeting alone stops dirty air escaping",
+            "The clean zone is protected, as the scrubber exhausts outside"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M7 — Module 7: Containment and Site Management",
+          "sourceQuote": "If you are running an air scrubber inside the containment and you do not have negative pressure established, you are pressurising the dirty zone and pushing contaminated air out through every gap in your sheeting.",
+          "explanation": "Without negative pressure the dirty zone is pressurised and contamination leaks into clean areas, so it must be checked at the seams."
+        }
+      ]
+    }
+  ]
+}

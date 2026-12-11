@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-structural-drying-concepts",
+  "disclaimer": "Educational assessment. This is a CARSI course and a CARSI credential, written as original Australian training.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026). Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "289149e1-ef7e-45f9-adcb-65f46445bda8",
+      "lessonTitle": "Course knowledge check",
+      "title": "Introduction to Structural Drying Concepts — Knowledge Check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Why should you not pack up a job on surface moisture readings alone?",
+          "options": [
+            "Surface meters cannot be used on plasterboard walls at all",
+            "Plasterboard faces always read wetter than the timber wall framing",
+            "The bottom plate behind a dry-reading board may stay saturated",
+            "Insurers do not accept any readings taken on plasterboard faces"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M1 — Building Science",
+          "sourceQuote": "The plasterboard face can read dry on a surface moisture meter while the bottom plate sitting behind it is still saturated.",
+          "explanation": "Different materials in a wall dry at different rates, so a dry face does not prove the framing behind it is dry."
+        },
+        {
+          "questionText": "On a wall that was only ankle-deep in water, you find wet plasterboard about a metre above the flood line. What best explains this?",
+          "options": [
+            "Capillary action drawing liquid water up through the porous board",
+            "Air movers blowing water vapour straight up the wall face",
+            "The board was already damp before the water loss occurred",
+            "Vapour diffusion pushing moisture only down into the concrete floor"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M1 — Building Science",
+          "sourceQuote": "Capillary action pulls liquid water through porous materials along fine channels, which explains why you find wet plasterboard a metre above the flood line on a wall that was only ankle-deep in water.",
+          "explanation": "Capillary action moves liquid water through porous materials, so wet board can sit well above the visible flood line."
+        },
+        {
+          "questionText": "On a day-two check the dehumidifier and air movers are running but readings have barely moved, and a door to an unaffected area is open. What should you do first?",
+          "options": [
+            "Add a second dehumidifier before changing anything else",
+            "Check the containment before you adjust the equipment",
+            "Raise the room temperature as high as possible",
+            "Switch off the air movers until conditions settle"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M2 — Drying Dynamics",
+          "sourceQuote": "This is the first habit to build: before you adjust equipment, check your containment.",
+          "explanation": "An uncontrolled variable such as an open door can undo the work of the equipment, so containment comes first."
+        },
+        {
+          "questionText": "Why should air movers be angled to run across and into the wet surface rather than circulate air around the room?",
+          "options": [
+            "To circulate warm air evenly through the entire room space",
+            "To cool the whole room so the dehumidifier works harder",
+            "To push all heat up into the ceiling space overhead",
+            "To strip the humid boundary layer and bring drier air"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M2 — Drying Dynamics",
+          "sourceQuote": "Moving air strips that boundary layer away and replaces it with drier air, which maintains the vapour pressure differential and keeps moisture moving.",
+          "explanation": "Airflow across the wet surface removes the humid layer that would otherwise slow evaporation."
+        },
+        {
+          "questionText": "You are reading particleboard with a pin-type meter. What must you do for the reading to be reliable?",
+          "options": [
+            "Apply the correction factor, as pin meters default to softwood",
+            "Read at the surface only, because deeper readings overstate moisture",
+            "Use the softwood setting, since all boards read the same",
+            "Log the pinless meter reading instead of the pin reading"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M3 — Monitoring Structural Drying",
+          "sourceQuote": "The critical thing most newer techs miss is that pin meters are calibrated for softwood timber by default.",
+          "explanation": "A pin meter is calibrated for softwood, so other materials need their own correction factor or the numbers mislead."
+        },
+        {
+          "questionText": "What should you dry affected materials towards on a job?",
+          "options": [
+            "A single fixed moisture percentage remembered from earlier classroom training",
+            "The figure shown on the dehumidifier display at each visit",
+            "The reference readings from unaffected material in the same building",
+            "The target reading the assessor suggests when they first arrive"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M3 — Monitoring Structural Drying",
+          "sourceQuote": "You are drying to the reference standard for that specific building, not to a memorised figure.",
+          "explanation": "The target is the reference reading of the same material in the same building, which reflects its normal condition."
+        },
+        {
+          "questionText": "On a visit the dehumidifier compressor is running and sounds normal, but relative humidity is not falling. What should you check first?",
+          "options": [
+            "Whether the air movers match the dehumidifier brand exactly",
+            "Whether the drain is clear and the tank empty",
+            "Whether the thermo-hygrometer has been placed near a window",
+            "Whether the dehumidifier was hired at the correct rating"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M4 — Drying Systems",
+          "sourceQuote": "A blocked drain line or a full collection tank means the machine has stopped extracting entirely.",
+          "explanation": "A machine can run and sound fine while a blocked drain or full tank means no moisture is leaving the building."
+        },
+        {
+          "questionText": "You are drying an unheated cold-store in winter and a refrigerant dehumidifier is struggling. Which tool suits these conditions?",
+          "options": [
+            "A second refrigerant unit, since more coils help",
+            "More air movers alone, as humidity is irrelevant",
+            "A larger refrigerant unit with greater capacity ratings",
+            "A desiccant dehumidifier, which works regardless of temperature"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M4 — Drying Systems",
+          "sourceQuote": "Below roughly 15 degrees Celsius, the evaporator coil in a refrigerant dehumidifier can ice over and efficiency drops sharply.",
+          "explanation": "In cold conditions a refrigerant coil can ice over, while a desiccant removes moisture whatever the temperature."
+        },
+        {
+          "questionText": "A homeowner says the carpet feels dry and asks to pack up. What is the correct explanation?",
+          "options": [
+            "Dry standard means affected readings match unaffected reference readings",
+            "Dry standard arrives once equipment has run several days",
+            "Dry standard comes when the dehumidifier tank stops filling",
+            "Dry standard is what the homeowner feels by touch"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M5 — Restorative Drying Standards",
+          "sourceQuote": "But feeling dry and being at dry standard are two completely different things",
+          "explanation": "Dry standard is a measured result compared with reference readings, not a sensation."
+        },
+        {
+          "questionText": "Across successive visits your readings stop falling and then plateau. How should you treat this?",
+          "options": [
+            "Wait another week before taking any more readings",
+            "Stop logging until readings begin to fall again",
+            "As diagnostic information to check equipment and airflow",
+            "Move monitoring points to drier spots for progress"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M5 — Restorative Drying Standards",
+          "sourceQuote": "A plateau is not just an inconvenience. It is diagnostic information, and your monitoring record is the tool that surfaces it.",
+          "explanation": "A plateau tells you something is wrong, such as equipment placement, airflow or an unfound moisture source."
+        },
+        {
+          "questionText": "A clean-water supply pipe burst and went undetected for several days in warm weather. How should you decide the water category?",
+          "options": [
+            "Keep it Category 1 as the source was clean",
+            "Assess it on the conditions found at first inspection",
+            "Treat anything over one day old as Category 3",
+            "Record the source category at the first call only"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M7 — Water Damage Classification and Categories",
+          "sourceQuote": "A Category 1 burst pipe that went undetected for several days in a warm climate is not a Category 1 situation by the time you walk through the door.",
+          "explanation": "Category can change over time, so it is based on current conditions and not only on the original source."
+        },
+        {
+          "questionText": "An owner asks you to put a couple of fans in a wet kitchen and come back in a few days. What is the right explanation?",
+          "options": [
+            "Fans alone are enough once carpet is lifted",
+            "A dehumidifier is needed only if fans fail",
+            "Fans and dehumidifier are alternatives, so one suffices",
+            "Fans and dehumidifier form a system, not alternatives"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M9 — Equipment Selection and Job-Site Setup",
+          "sourceQuote": "You need to explain that the fans and the dehumidifier are a system, not alternatives.",
+          "explanation": "Fans without dehumidification only raise humidity in the space and slow further evaporation from wet materials."
+        }
+      ]
+    }
+  ]
+}
