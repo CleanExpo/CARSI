@@ -167,18 +167,18 @@
           "explanation": "Photographs and documents need specialist recovery, so the crew documents, packs and refers them rather than cleaning them in the field."
         },
         {
-          "questionText": "An air scrubber is running inside a containment zone, but negative pressure has not been established. What is the result?",
+          "questionText": "Before relying on a containment zone with an air scrubber running, what must be confirmed so contaminated air cannot leak out through gaps?",
           "options": [
-            "The zone is pressurised, pushing dirty air out through gaps",
-            "The scrubber filters twice as well in a sealed zone",
-            "Nothing changes, as the sheeting alone stops dirty air escaping",
-            "The clean zone is protected, as the scrubber exhausts outside"
+            "Negative pressure is established inside the dirty zone",
+            "The scrubber filter has been replaced that morning",
+            "Sheeting is clear so the work stays visible",
+            "Fans are pointed at the containment zone doorway"
           ],
           "correctIndex": 0,
           "points": 1,
           "sourceRef": "M7 — Module 7: Containment and Site Management",
           "sourceQuote": "If you are running an air scrubber inside the containment and you do not have negative pressure established, you are pressurising the dirty zone and pushing contaminated air out through every gap in your sheeting.",
-          "explanation": "Without negative pressure the dirty zone is pressurised and contamination leaks into clean areas, so it must be checked at the seams."
+          "explanation": "Without negative pressure the dirty zone can push contaminated air out through every gap in the sheeting, so it is confirmed before the containment is relied on."
         }
       ]
     }

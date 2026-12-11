@@ -53,8 +53,11 @@ describe.runIf(RUNNABLE)('GP-827 knowledge check (real PostgreSQL)', () => {
   let prisma: typeof import('@/lib/prisma').prisma;
   let service: typeof import('@/lib/server/enrollment-service');
   let kc: typeof import('./knowledge-check');
+  let gate: typeof import('@/lib/admin/course-publish-gate');
+  let curriculum: typeof import('@/lib/server/course-catalog-sync').courseWithCurriculum;
   const db = new pg.Client({ connectionString: DB_URL });
   let ids: { learner: string; instructor: string; enrolment: string; lessons: string[] };
+  let real: import('./knowledge-check').KnowledgeCheckTarget;
   let target: import('./knowledge-check').KnowledgeCheckTarget;
   let file: QuizzesFile;
 
@@ -63,9 +66,11 @@ describe.runIf(RUNNABLE)('GP-827 knowledge check (real PostgreSQL)', () => {
     ({ prisma } = await import('@/lib/prisma'));
     service = await import('@/lib/server/enrollment-service');
     kc = await import('./knowledge-check');
-    target = kc.KNOWLEDGE_CHECK_TARGETS.find((t) => t.slug === 'introduction-to-structural-drying-concepts')!;
+    gate = await import('@/lib/admin/course-publish-gate');
+    ({ courseWithCurriculum: curriculum } = await import('@/lib/server/course-catalog-sync'));
+    real = kc.KNOWLEDGE_CHECK_TARGETS.find((t) => t.slug === 'introduction-to-structural-drying-concepts')!;
     file = JSON.parse(
-      readFileSync(join(process.cwd(), 'data', 'seed', kc.knowledgeCheckFileName(target.slug)), 'utf8')
+      readFileSync(join(process.cwd(), 'data', 'seed', kc.knowledgeCheckFileName(real.slug)), 'utf8')
     ) as QuizzesFile;
   });
 
@@ -79,7 +84,12 @@ describe.runIf(RUNNABLE)('GP-827 knowledge check (real PostgreSQL)', () => {
       learner: randomUUID(),
       instructor: randomUUID(),
       enrolment: randomUUID(),
-      lessons: Array.from({ length: target.expectedLessonCount }, () => randomUUID()),
+      lessons: Array.from({ length: real.expectedLessonCount }, () => randomUUID()),
+    };
+    // The real target, with its text fingerprint swapped for this synthetic course's text.
+    target = {
+      ...real,
+      expectedLessonContentSha256: kc.lessonContentSha256(ids.lessons.map((id) => ({ id, contentBody: 'Body' }))),
     };
     await db.query(
       "INSERT INTO lms_users (id, email, hashed_password, role) VALUES ($1, $2, 'x', NULL), ($3, $4, 'x', NULL)",
@@ -131,6 +141,11 @@ describe.runIf(RUNNABLE)('GP-827 knowledge check (real PostgreSQL)', () => {
       "INSERT INTO lms_quiz_attempts (id, quiz_id, student_id, score_percent, passed, answers) VALUES ($1, $2, $3, $4, $5, '{}'::jsonb)",
       [randomUUID(), target.quizId, ids.learner, passed ? 100 : 25, passed]
     );
+  // The publish gate's rule, on the course as stored (what scripts/check-cec-courses-completable.ts reads).
+  const notCompletable = async () =>
+    gate.assessmentBlockers(
+      (await prisma.lmsCourse.findUnique({ where: { id: target.courseId }, include: curriculum }))!
+    ).length;
   const markQuizLesson = () =>
     service.patchLessonProgress({
       studentId: ids.learner,
@@ -143,8 +158,10 @@ describe.runIf(RUNNABLE)('GP-827 knowledge check (real PostgreSQL)', () => {
   it('a stuck learner stays active, then completes only after passing the loaded quiz and its lesson', async () => {
     await service.syncEnrollmentCompletion(ids.enrolment, ids.learner, target.courseId);
     expect(await status()).toBe('active');
+    expect(await notCompletable()).toBe(1);
 
     const plan = await load();
+    expect(await notCompletable()).toBe(0);
     expect(plan.module.orderIndex).toBe(target.expectedLessonCount);
     expect(await count('SELECT count(*) AS n FROM lms_quizzes WHERE course_id = $1')).toBe(1);
     expect(
@@ -176,6 +193,22 @@ describe.runIf(RUNNABLE)('GP-827 knowledge check (real PostgreSQL)', () => {
 
     await markQuizLesson();
     expect(await status()).toBe('completed');
+  });
+
+  it('refuses and writes nothing when a lesson text was edited with the count unchanged', async () => {
+    await db.query("UPDATE lms_lessons SET content_body = 'Rewritten' WHERE id = $1", [ids.lessons[2]]);
+    await expect(load()).rejects.toThrow(/lesson text differs/);
+    expect(await count('SELECT count(*) AS n FROM lms_quizzes WHERE course_id = $1')).toBe(0);
+    expect(await count('SELECT count(*) AS n FROM lms_modules WHERE course_id = $1')).toBe(target.expectedLessonCount);
+  });
+
+  it('the real pinned fingerprint refuses this synthetic course (the pin is enforced)', async () => {
+    await expect(
+      prisma.$transaction((tx) =>
+        kc.applyKnowledgeCheck(tx as unknown as import('./knowledge-check').KnowledgeCheckWriteDb, real, file)
+      )
+    ).rejects.toThrow(/lesson text differs/);
+    expect(await count('SELECT count(*) AS n FROM lms_quizzes WHERE course_id = $1')).toBe(0);
   });
 
   it('refuses and writes nothing when the course lesson count has drifted', async () => {

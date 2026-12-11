@@ -5,7 +5,7 @@
  * Dry run by default: reads the course and prints what would be written, or why it refuses.
  * It never opens a write transaction. `--apply` writes every selected course in ONE transaction
  * (all or nothing) and reads the result back. Running `--apply` is the founder's approval of the
- * quiz content; an agent never runs it against production.
+ * quiz content; it is run against production only with the founder's go-ahead.
  *
  * The database is taken from DATABASE_URL in the environment only. This script deliberately does
  * not load `.env` (the CARSI `.env` defines DATABASE_URL twice). Use a dedicated env file:
@@ -99,7 +99,8 @@ async function main(): Promise<number> {
     });
     committed = true;
 
-    for (const target of targets) {
+    for (const [i, target] of targets.entries()) {
+      const expectedQuestions = files[i]!.quizzes[0]!.questions.length;
       const quiz = await prisma.lmsQuiz.findUnique({
         where: { id: target.quizId },
         select: { courseId: true, _count: { select: { questions: true } } },
@@ -110,11 +111,12 @@ async function main(): Promise<number> {
       });
       const ok =
         quiz?.courseId === target.courseId &&
+        quiz._count.questions === expectedQuestions &&
         lesson?.contentType === 'quiz' &&
         lesson.contentBody === target.quizId &&
         lesson.module.courseId === target.courseId;
       console.log(
-        `${ok ? 'WRITTEN' : 'READBACK MISMATCH'} ${target.slug}: quiz with ${quiz?._count.questions ?? 0} questions, ` +
+        `${ok ? 'WRITTEN' : 'READBACK MISMATCH'} ${target.slug}: quiz with ${quiz?._count.questions ?? 0} of ${expectedQuestions} questions, ` +
           `lesson ${lesson ? 'present' : 'missing'}`
       );
       if (!ok) return 1;
