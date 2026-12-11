@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-water-damage-restoration",
+  "disclaimer": "Educational assessment. This is a CARSI course and a CARSI credential, written as original Australian training.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026). Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "8a37395f-8688-419b-a124-aa13dcf057bd",
+      "lessonTitle": "Course knowledge check",
+      "title": "Introduction to Water Damage Restoration — Knowledge Check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Under the Model WHS Act, who carries the primary duty to keep everyone on a water damage site safe?",
+          "options": [
+            "The insurer's loss adjuster",
+            "The client or tenant",
+            "The business, as PCBU",
+            "The state WHS regulator"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M1 — Module 1: Health and Safety",
+          "sourceQuote": "carries a primary duty to make sure workers and anyone else on site are not exposed to health and safety risks.",
+          "explanation": "The PCBU, usually the owner-operator or employer in a small restoration business, carries the primary duty to make sure workers and others on site are not exposed to health and safety risks."
+        },
+        {
+          "questionText": "A supervisor asks you to enter a subfloor to place a hose. What do you need first?",
+          "options": [
+            "A safe work method statement",
+            "Verbal approval from the owner",
+            "An approved quote from insurer",
+            "A photograph of the entry"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M1 — Module 1: Health and Safety",
+          "sourceQuote": "Safe work method statements are required for high-risk activities that come up regularly in water damage work: confined space entry such as a subfloor or roof void, work at heights when you are accessing a roof cavity to assess or dry structural material, and any work where asbestos is present or suspected.",
+          "explanation": "Confined space entry is a high-risk activity that needs a safe work method statement before work starts."
+        },
+        {
+          "questionText": "What must you confirm before beginning extraction or drying?",
+          "options": [
+            "That the owner has signed authority",
+            "That the insurer has approved scope",
+            "That all contents are packed out",
+            "That the water source is stopped"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M2 — Module 2: Inspecting Water Damage",
+          "sourceQuote": "Confirm with the owner or the attending plumber that the source is stopped before you begin restoration work.",
+          "explanation": "Confirm with the owner or attending plumber that the source is stopped before restoration starts. Drying against an active source achieves nothing."
+        },
+        {
+          "questionText": "A storm has opened a hole in the roof. What must happen before interior drying makes sense?",
+          "options": [
+            "Extracting water from saturated carpet",
+            "Tarping the damaged roof section",
+            "Placing air movers in rooms",
+            "Stripping the wet ceiling lining"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M3 — Module 3: Controlling Moisture Sources",
+          "sourceQuote": "Temporary weatherproofing, a tarp over the damaged section, temporary sealing around failed flashings, has to happen before interior drying makes any sense.",
+          "explanation": "Temporary weatherproofing must happen before interior drying. Drying a building with an open hole in the roof is like bailing a boat without plugging the leak."
+        },
+        {
+          "questionText": "Readings are elevated but you find no intrusion pathway. What next?",
+          "options": [
+            "Scope it as Category 1 anyway",
+            "Assess ventilation and the vapour barrier",
+            "Assume a plumbing failure and proceed",
+            "Ignore the readings and finish up"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M3 — Module 3: Controlling Moisture Sources",
+          "sourceQuote": "If your moisture readings are elevated but you cannot find a plumbing failure, a roof leak, or any other intrusion pathway, stop and assess the ventilation conditions and vapour barrier before you commit to a full water damage scope.",
+          "explanation": "Condensation is often misread as an intrusion event, so check ventilation and the vapour barrier first."
+        },
+        {
+          "questionText": "How do you know free water has practically been extracted from carpet?",
+          "options": [
+            "The carpet surface feels completely dry underfoot",
+            "The extractor tank has been emptied once",
+            "The homeowner confirms the floor looks dry",
+            "Two consecutive passes return noticeably less water"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M4 — Module 4: Water Extraction Methods",
+          "sourceQuote": "Run your weighted wand over the carpet in passes, and keep going until two consecutive passes produce noticeably reduced water return.",
+          "explanation": "When passes return much less water, the remaining moisture is bound and becomes the drying system's job."
+        },
+        {
+          "questionText": "When do you take the baseline moisture readings for the drying phase?",
+          "options": [
+            "Straight after extraction, before drying equipment runs",
+            "On day two after the equipment settles",
+            "At the final visit before client sign-off",
+            "After the dehumidifier has run overnight once"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M4 — Module 4: Water Extraction Methods",
+          "sourceQuote": "Then take moisture readings in the materials right now, before any drying equipment runs.",
+          "explanation": "Post-extraction readings are the baseline that every later reading is compared against to show progress."
+        },
+        {
+          "questionText": "What is the standard technique for placing an air mover to dry a floor?",
+          "options": [
+            "Upright in the room centre",
+            "Pointed straight up at ceiling",
+            "On its side along wall",
+            "Facing the wet carpet centre"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M5 — Module 5: Drying Equipment and Set Up",
+          "sourceQuote": "You lay the air mover on its side with the discharge aimed along the base of the wall, low and tight.",
+          "explanation": "The wall-floor interface method lays the air mover on its side with the discharge low along the base of the wall, creating a vortex that sweeps across the floor surface."
+        },
+        {
+          "questionText": "How is the drying goal for a material set?",
+          "options": [
+            "The meter's built-in factory material setting",
+            "The reading the insurer's assessor suggests",
+            "The final reading from similar jobs",
+            "Dry reading from unaffected same material"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M6 — Module 6: Monitoring, Drying Goals & Documentation",
+          "sourceQuote": "Find a material of the same type in an unaffected area of the building, measure it with a calibrated meter, and record that number.",
+          "explanation": "Take a dry reference reading from the same material in an unaffected area with a calibrated meter. That site-specific figure becomes the drying goal."
+        },
+        {
+          "questionText": "When is drying finished?",
+          "options": [
+            "When every material meets its goal",
+            "When room humidity reaches its target",
+            "When the agreed drying days elapse",
+            "When daily readings stop falling further"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M6 — Module 6: Monitoring, Drying Goals & Documentation",
+          "sourceQuote": "Drying is finished when every affected material meets its drying goal, full stop.",
+          "explanation": "Drying is finished when every affected material meets its drying goal, not when a number of days has passed or surfaces feel dry."
+        },
+        {
+          "questionText": "Why is foam carpet underlay usually removed rather than dried in place?",
+          "options": [
+            "It cannot be read by meters",
+            "It always becomes Category 3 water",
+            "It holds water and dries slowly",
+            "It reacts with the antimicrobial used"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M7 — Module 7: Water Categories and Material Assessment",
+          "sourceQuote": "Carpet underlay, particularly foam underlay, holds water like a sponge and dries very slowly under standard airflow",
+          "explanation": "Foam underlay holds water like a sponge and dries very slowly under standard airflow, so removal and replacement is usually the more practical and cost-effective call."
+        },
+        {
+          "questionText": "How do you confirm a dehumidifier is correctly sized for the drying zone?",
+          "options": [
+            "Its tank fills within one hour",
+            "The air leaving is much drier",
+            "The room feels cooler to occupants",
+            "Air mover count can be reduced"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M8 — Module 8: Drying Calculations and Equipment Sizing",
+          "sourceQuote": "A dehumidifier that is correctly sized for the drying zone will produce a meaningful grain depression, meaning the air leaving the dehumidifier is substantially drier than the air entering it.",
+          "explanation": "A correctly sized dehumidifier produces a meaningful grain depression: the air leaving the unit is substantially drier than the air entering it."
+        }
+      ]
+    }
+  ]
+}

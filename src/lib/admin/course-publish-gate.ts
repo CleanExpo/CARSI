@@ -17,6 +17,11 @@
  *   compliance  the IICRC banned-phrase scan and the copied-standard-text scan used for course
  *               content (src/lib/course-kit), plus the GP-748 rule: a course that is not on the
  *               IICRC CEC approvals register carries no IICRC or CEC wording at all.
+ *   assessment  a course on the IICRC CEC approvals register has a quiz that a learner can reach
+ *               (a quiz lesson linking it). Completion of such a course needs a passed assessment
+ *               (GP-432, enrollment-service requiredAssessmentsPassed), so without one no learner
+ *               can ever finish it or get a certificate (GP-827: three paid learners stuck).
+ *               The CEC test is the completion rule's own, resolveLmsCourseCecHours.
  *   approval    a named admin recorded an approval of exactly the current content
  *               (`courseContentSha256`). Any content change after the approval needs a new one.
  *
@@ -39,9 +44,11 @@ import { htmlToText } from '@/lib/course-kit/html-extract';
 import { scanCourseForBannedPhrases, scanCourseForStandardExcerpts } from '@/lib/course-kit/scaffold';
 import type { KitCourse } from '@/lib/course-kit/types';
 import { isPublishedCourseStatus } from '@/lib/courses/course-status';
+import { extractQuizIdFromLesson } from '@/lib/lms/quiz-from-lesson';
 import { getCurrentCecApproval } from '@/lib/seed/cec-approvals';
+import { resolveLmsCourseCecHours } from '@/lib/server/course-cec-hours';
 
-export type PublishGateCheck = 'workflow' | 'evidence' | 'visuals' | 'compliance' | 'approval';
+export type PublishGateCheck = 'workflow' | 'evidence' | 'visuals' | 'compliance' | 'assessment' | 'approval';
 
 export type PublishBlocker = { check: PublishGateCheck; message: string };
 
@@ -400,6 +407,40 @@ function complianceBlockers(course: PublishGateCourse): PublishBlocker[] {
   return out;
 }
 
+/**
+ * GP-827: a course whose completion needs a passed assessment (the GP-432 rule) must give the
+ * learner one. The question "does this course need an assessment" is answered by the same
+ * function the completion rule uses, so the two cannot disagree. Completion needs a pass on
+ * EVERY quiz of the course, so every quiz must have questions and be linked by a lesson; one
+ * unreachable or empty quiz strands learners as surely as no quiz at all.
+ */
+export function assessmentBlockers(course: PublishGateCourse): PublishBlocker[] {
+  if (resolveLmsCourseCecHours({ slug: course.slug }) == null) return [];
+  const linked = new Set<string>();
+  for (const m of course.modules) {
+    for (const l of m.lessons) {
+      const id = extractQuizIdFromLesson(
+        l.contentType,
+        l.contentBody,
+        Array.isArray(l.resources) ? (l.resources as { url?: string }[]) : []
+      );
+      if (id != null) linked.add(id);
+    }
+  }
+  const prefix = 'This course is on the IICRC CEC approvals register, so a learner completes it only by passing every quiz on it';
+  if (course.quizzes.length === 0) {
+    return [{ check: 'assessment', message: `${prefix}, and it has none. Add a quiz with questions and a quiz lesson that links it.` }];
+  }
+  const broken = course.quizzes.filter((q) => q.questions.length === 0 || !linked.has(q.id)).map((q) => q.title);
+  if (broken.length === 0) return [];
+  return [
+    {
+      check: 'assessment',
+      message: `${prefix}, and ${broken.length === 1 ? 'this quiz has' : 'these quizzes have'} no questions or no lesson linking ${broken.length === 1 ? 'it' : 'them'} (${sample(broken)}). Give each quiz questions and a quiz lesson, or remove it.`,
+    },
+  ];
+}
+
 function approvalBlockers(course: PublishGateCourse, approval: RecordedApproval | null): PublishBlocker[] {
   if (!approval) {
     return [
@@ -439,6 +480,7 @@ export function evaluatePublishGate(
     ...evidenceBlockers(course.slug, root),
     ...visualsBlockers(course, root),
     ...complianceBlockers(course),
+    ...assessmentBlockers(course),
     ...approvalBlockers(course, approval),
   ];
 }

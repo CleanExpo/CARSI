@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-air-quality-fundamentals",
+  "disclaimer": "Educational assessment. This is a CARSI course and a CARSI credential, written as original Australian training.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026). Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "970911d3-e884-45ca-9117-51fbbe5dc18f",
+      "lessonTitle": "Course knowledge check",
+      "title": "Introduction to Air Quality Fundamentals — Knowledge Check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "You are about to start a mould remediation in a house that has ducted air conditioning. What should you do with the ducted system?",
+          "options": [
+            "Run it on recirculate so it dries the affected rooms",
+            "Isolate it so it cannot carry contamination through the ducts",
+            "Leave it running as normal to keep the occupants comfortable",
+            "Rely on its standard filter to catch the mould spores"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M1 — Understanding Indoor Air Quality (IAQ)",
+          "sourceQuote": "without isolating it can distribute contamination throughout the entire duct network",
+          "explanation": "Running the ducted system without isolating it spreads contamination through the whole duct network, which is a bigger problem than the original job."
+        },
+        {
+          "questionText": "You arrive at a wet job where the materials look dry and there is no strong smell. What is the correct default position on biological contamination?",
+          "options": [
+            "Assume it has gone because the surfaces look dry",
+            "Assume it is absent unless the occupants report symptoms",
+            "Treat it as present until there is evidence otherwise",
+            "Treat it as present only where mould is visible"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M2 — Common Indoor Air Contaminants in Restoration and Cleaning",
+          "sourceQuote": "Treat biological contamination as present until you have actual evidence otherwise.",
+          "explanation": "You cannot see or smell all biological hazards, so the safe default is to treat them as present until evidence shows otherwise."
+        },
+        {
+          "questionText": "A technician plans to spray a solvent-based antimicrobial in a tight, poorly ventilated subfloor and says a P2 respirator will cover everything. What is wrong with that plan?",
+          "options": [
+            "A P2 respirator protects against particulates but not solvent vapours",
+            "A P2 respirator is only needed when ventilation is absent",
+            "A P2 respirator is too heavy for any confined space",
+            "A P2 respirator blocks solvent vapours but not mould spores"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M2 — Common Indoor Air Contaminants in Restoration and Cleaning",
+          "sourceQuote": "A P2 respirator is the right tool for particulates. It does not protect you from solvent vapours.",
+          "explanation": "Particulates and solvent vapours are different hazards, so the respiratory protection must match the specific chemical hazard."
+        },
+        {
+          "questionText": "How do you calculate the air changes per hour (ACH) for a work zone?",
+          "options": [
+            "Divide the room volume by the hourly equipment airflow rate",
+            "Multiply the airflow by the room volume in cubic metres",
+            "Divide airflow by the room floor area in square metres",
+            "Divide airflow in cubic metres per hour by room volume"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M3 — Ventilation and Air Exchange Principles",
+          "sourceQuote": "take the total airflow your equipment delivers in cubic metres per hour and divide it by the room volume in cubic metres",
+          "explanation": "ACH is the equipment airflow in cubic metres per hour divided by the room volume in cubic metres."
+        },
+        {
+          "questionText": "You hold a tissue near a seam of your containment and it flutters away from the seam. What does this tell you?",
+          "options": [
+            "Containment is working, so air is moving inward",
+            "Air is escaping outward, so pressure is positive",
+            "The tissue is too light to be reliable",
+            "The seam is sealed and needs no checks"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M3 — Ventilation and Air Exchange Principles",
+          "sourceQuote": "A tissue held near a seam should draw toward the containment, not flutter away from it.",
+          "explanation": "A tissue that flutters away shows air is moving outward, which is the opposite of the negative pressure a contaminated zone needs."
+        },
+        {
+          "questionText": "Your pin-type meter gives an elevated reading on a skirting board. How do you judge whether the reading is really elevated?",
+          "options": [
+            "Compare it with a dry reference reading from the same material",
+            "Compare it with the reading from the nearest painted plasterboard wall",
+            "Compare it with the manufacturer's maximum reading for brand new timber",
+            "Compare it with the humidity reading taken from the room air"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M4 — Air Quality Monitoring and Assessment Tools",
+          "sourceQuote": "compare it against a dry reference reading from the same material in an unaffected area of the room",
+          "explanation": "A reading only means something when it is compared with a dry reference reading from the same material."
+        },
+        {
+          "questionText": "After your air scrubber has run for a full shift, the particle counts are still elevated. What should you do next?",
+          "options": [
+            "Remove the equipment because the shift is now complete",
+            "Record the counts and return the space to occupants",
+            "Find the source still releasing material before removing equipment",
+            "Switch off the counter as it is probably wrong"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M4 — Air Quality Monitoring and Assessment Tools",
+          "sourceQuote": "If counts are still elevated after you have had your air scrubber running for a full shift, something is still disturbing or releasing material into the air",
+          "explanation": "Counts that stay high mean something is still disturbing or releasing material, so the source must be found before equipment comes out."
+        },
+        {
+          "questionText": "You need to reduce the dust you release when disturbing a contaminated surface. What is the first practical step?",
+          "options": [
+            "Brush the surface dry and vacuum afterwards",
+            "Open every window to dilute the dust",
+            "Sweep the surface so the dust settles",
+            "Mist or damp wipe the surface first"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M5 — Strategies to Improve and Maintain Air Quality",
+          "sourceQuote": "Misting a surface before you disturb it, or damp wiping rather than dry brushing, dramatically reduces the particulate load you put into the air.",
+          "explanation": "Wet methods suppress particulate at the source, which is the most practical first move."
+        },
+        {
+          "questionText": "In a poorly ventilated space, which chemical cleaning agents should you reach for where the job allows?",
+          "options": [
+            "Low-VOC cleaning products",
+            "High-solvent degreasing products",
+            "Scented deodorising products",
+            "Strongest available products"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M5 — Strategies to Improve and Maintain Air Quality",
+          "sourceQuote": "When you are selecting chemical cleaning agents, reach for low-VOC products wherever the job allows.",
+          "explanation": "High-VOC products in a poorly ventilated space spike air quality readings and create a health risk, so low-VOC products are preferred."
+        },
+        {
+          "questionText": "When should you replace the cartridges on a respirator?",
+          "options": [
+            "When you begin to smell the contaminant through them",
+            "Only when the respirator no longer fits your face",
+            "According to the replacement schedule set by the manufacturer",
+            "At the end of every week whatever the work"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M6 — Personal Protective Equipment and Worker Safety for IAQ",
+          "sourceQuote": "Cartridges have a service life and must be replaced according to the manufacturer's schedule, not when they start to smell.",
+          "explanation": "By the time you can smell a vapour through a saturated cartridge you have already been exposed, so replacement follows the manufacturer's schedule."
+        },
+        {
+          "questionText": "Before you pull down containment barriers at the end of the job, what do you do to the sheeting?",
+          "options": [
+            "Remove the negative air machine first",
+            "Cut it down and bag it",
+            "Mist it lightly, working bottom up",
+            "Wipe or HEPA-vacuum it, top down"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M7 — Containment, Clearance and Handover Procedures",
+          "sourceQuote": "Before you pull down barriers, wipe or HEPA-vacuum the surfaces of the sheeting, working from the top down.",
+          "explanation": "Cleaning the sheeting from the top down before it comes down stops settled contamination being released as the barrier is removed."
+        },
+        {
+          "questionText": "A mould remediation included laboratory sampling in its scope. When can you issue a clearance statement?",
+          "options": [
+            "As soon as the space looks clean enough",
+            "Once the results are back from the laboratory",
+            "After the client has inspected and is satisfied",
+            "When the final moisture readings are all recorded"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M9 — Documentation, Compliance and Client Communication for IAQ",
+          "sourceQuote": "those results need to be back from the accredited lab before you issue any clearance statement",
+          "explanation": "A clearance statement must reflect what was actually measured, so laboratory results come first when sampling was part of the scope."
+        }
+      ]
+    }
+  ]
+}

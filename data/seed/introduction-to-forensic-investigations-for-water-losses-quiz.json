@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-forensic-investigations-for-water-losses",
+  "disclaimer": "Educational assessment. This is a CARSI course and a CARSI credential, written as original Australian training.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026). Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "b6b86f88-814c-4f62-86b1-fe37b777aae3",
+      "lessonTitle": "Course knowledge check",
+      "title": "Introduction to Forensic Investigations for Water Losses — Knowledge Check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "A building owner alleges your drying was incomplete and the remediation itself was the problem. Which type of investigation is this?",
+          "options": [
+            "Insurer subrogation recovery",
+            "Insurance coverage dispute",
+            "Pre-litigation evidence capture",
+            "Contractor negligence claim"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M1 — Module 1: Reasons for Investigations",
+          "sourceQuote": "Contractor negligence claims arise when a building owner or their insurer alleges that the remediation itself was the problem.",
+          "explanation": "A contractor negligence claim measures your work against the applicable standard and the agreed scope, so your drying logs and final readings become the defence."
+        },
+        {
+          "questionText": "You find old mould staining behind a vanity, well beyond what one flexi-hose failure would cause. What should you do?",
+          "options": [
+            "Remove the stained plasterboard and discard it",
+            "Document it all, then flag before cutting",
+            "Record only damage from the new leak",
+            "Decide whether the body corporate is liable"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M1 — Module 1: Reasons for Investigations",
+          "sourceQuote": "It is to document everything you can see, record your moisture readings with exact locations and timestamps, photograph the old staining separately from the fresh damage, and flag the complexity to your supervisor or the assigning insurer before you start cutting anything out.",
+          "explanation": "You are often the first qualified person on site, so you capture evidence and flag the complexity rather than making legal determinations or removing material."
+        },
+        {
+          "questionText": "A tide mark sits one metre up a wall. How should it be recorded in your notes?",
+          "options": [
+            "A current moisture reading for that wall",
+            "Proof the wall remains actively wet today",
+            "A historical record of where water sat",
+            "A defect caused by the original builder"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M2 — Module 2: Methods",
+          "sourceQuote": "A tide mark one metre up a wall is not a current moisture reading, it is a historical record of where the water sat.",
+          "explanation": "Keep historical evidence separate from current observations in your notes, because mixing them in one sentence undermines your report."
+        },
+        {
+          "questionText": "Which sources can independently establish the timing and intensity of a storm or flood event?",
+          "options": [
+            "Bureau of Meteorology and council flood mapping",
+            "The owner's recollection and neighbours' informal comments",
+            "The restoration company's own invoices and notes",
+            "The insurer's own internal claim assessment guidelines"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M2 — Module 2: Methods",
+          "sourceQuote": "For losses involving flooding or storm events, third-party data from the Bureau of Meteorology, council flood mapping, and satellite or aerial imagery can establish the timing and intensity of the event independently of what any party is claiming.",
+          "explanation": "Third-party data is objective and publicly accessible, so it can corroborate or contradict what any party tells you on site."
+        },
+        {
+          "questionText": "A flexi hose shows staining below its connection point. What does this indicate?",
+          "options": [
+            "The failure was developing before it failed",
+            "The hose failed suddenly and was unforeseeable",
+            "The installer used the wrong sealing tape",
+            "The water pressure was far too low"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M3 — Module 3: Failure Analysis",
+          "sourceQuote": "A hose that shows staining below the connection point did not fail without warning.",
+          "explanation": "Staining is evidence that the failure was developing, which is a very different finding from a clean braid that ruptured without warning."
+        },
+        {
+          "questionText": "A flexi hose is eighteen months old, with no staining or abrasion and clean braid except at the rupture. What opinion do the findings support?",
+          "options": [
+            "The failure was age related deterioration",
+            "The failure resulted from owner neglect",
+            "The failure appears sudden and unforeseeable",
+            "The failure proves defective installation work"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M3 — Module 3: Failure Analysis",
+          "sourceQuote": "If you found a hose that was eighteen months old, showed no staining, no abrasion, and clean braid everywhere except at the point of rupture, your opinion is that the failure appears sudden and unforeseeable based on the available evidence.",
+          "explanation": "A causation opinion must be anchored to specific documented findings, and these findings show no prior indicators of a developing failure."
+        },
+        {
+          "questionText": "In a forensic report, how do findings differ from conclusions?",
+          "options": [
+            "Findings explain meaning; conclusions record what was measured",
+            "Findings are observations; conclusions explain what they mean",
+            "Findings and conclusions should be blended into one",
+            "Findings go to insurers; conclusions go to lawyers"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M4 — Module 4: Presenting Findings",
+          "sourceQuote": "Findings are what you observed and measured. Conclusions are what those observations mean.",
+          "explanation": "Keeping findings and conclusions separate and clearly labelled lets a non-technical reader follow the chain from evidence to reasoning to conclusion."
+        },
+        {
+          "questionText": "Under cross-examination you are asked if you are certain the leak began at the fitting. Which answer is most defensible?",
+          "options": [
+            "Yes, the fitting is definitely the source",
+            "Probably so, though I have not verified",
+            "That is a question for the plumber",
+            "The evidence is consistent with that origin"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M4 — Module 4: Presenting Findings",
+          "sourceQuote": "Forensic investigation almost never produces an absolute answer, and a well-qualified opinion delivered with appropriate confidence will hold up far better than an overconfident claim that falls apart the moment someone pushes back.",
+          "explanation": "A proportionate opinion delivered with appropriate confidence holds up far better than a claim of absolute certainty."
+        },
+        {
+          "questionText": "A direct cost cannot be backed by an invoice, work order, equipment log or time sheet. How is it treated in a forensic context?",
+          "options": [
+            "It is accepted with a declaration",
+            "It cannot be claimed without records",
+            "It is paid at average rates",
+            "It stands if the insurer agrees"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M5 — Module 5: Establishing Cost of Loss",
+          "sourceQuote": "If you cannot produce the document, the cost does not exist in a forensic context.",
+          "explanation": "Every direct cost line item needs a supporting document, because any gap will be used to challenge the whole report."
+        },
+        {
+          "questionText": "A café owner asks you to put a figure on three weeks of lost revenue. What is the correct response?",
+          "options": [
+            "Refer it to an accountant or forensic economist",
+            "Calculate it from the café's average weekly takings",
+            "Add it as a line within remediation costings",
+            "Ask the insurer's loss adjuster to decide it"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M5 — Module 5: Establishing Cost of Loss",
+          "sourceQuote": "That figure comes from the business's financial records and is typically quantified by an accountant or forensic economist, not by a restoration technician.",
+          "explanation": "Business interruption comes from financial records and sits outside a restoration technician's scope, so you document your direct costs and say where your scope ends."
+        },
+        {
+          "questionText": "In a subrogation investigation, what is your role regarding the question of negligence?",
+          "options": [
+            "Decide whether the upstairs unit owner was negligent",
+            "Advocate firmly for the insurer who engaged you",
+            "Assign a share of blame to each party",
+            "Provide the factual foundation for others to decide"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M6 — Module 6: Working with Legal and Insurance Stakeholders",
+          "sourceQuote": "You do not decide the legal question of negligence. You provide the factual foundation that allows others to do that.",
+          "explanation": "You are not an advocate for any party; you document the physical evidence, reference records and state your causation opinion clearly."
+        },
+        {
+          "questionText": "When you are first on scene, what must you do with physical evidence before anything else?",
+          "options": [
+            "Bag and seal it carefully",
+            "Enter it in your log",
+            "Photograph it where it lies",
+            "Move it somewhere safe first"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M7 — Module 7: Evidence Preservation and Chain of Custody",
+          "sourceQuote": "When you are first on scene, photograph every piece of physical evidence in place before anything is moved.",
+          "explanation": "Photographing evidence in place, with the date, time and location in your site log, preserves its condition and supports chain of custody."
+        }
+      ]
+    }
+  ]
+}

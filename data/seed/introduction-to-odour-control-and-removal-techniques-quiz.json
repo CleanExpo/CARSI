@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-odour-control-and-removal-techniques",
+  "disclaimer": "Educational assessment. This is a CARSI course and a CARSI credential, written as original Australian training.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026). Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "61e24fdc-ef54-4939-beb1-00427602e8c7",
+      "lessonTitle": "Course knowledge check",
+      "title": "Introduction to Odour Control and Removal Techniques — Knowledge Check",
+      "description": "Twelve questions checking you can find an odour source, contain it, treat it and prove it is cleared.",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "You arrive at a house where the owner has sprayed deodoriser daily. How long before olfactory fatigue dulls your first assessment?",
+          "options": [
+            "Two to three hours",
+            "15 to 20 minutes",
+            "Forty to sixty minutes",
+            "Four to six hours"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M1 — Module 1: Odour Basics",
+          "sourceQuote": "Walk in, do your odour assessment immediately, and do it fast, because you have roughly fifteen to twenty minutes before olfactory fatigue sets in and you stop noticing what the nose picked up on entry.",
+          "explanation": "Your nose adapts within about fifteen to twenty minutes, so the initial walk-through is your best diagnostic window."
+        },
+        {
+          "questionText": "Why does the lesson have you screen with a PID meter as well as scoring odour on the zero to ten scale?",
+          "options": [
+            "It replaces the fresh-nose check at clearance",
+            "It identifies which product was sprayed earlier",
+            "It shows how strongly occupants perceive odour",
+            "It gives an objective number for comparison"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M1 — Module 1: Odour Basics",
+          "sourceQuote": "A PID gives you a number you can write in your report and compare at re-inspection.",
+          "explanation": "The nose is not objective and tires quickly, so a PID gives a number you can record in your report and compare at re-inspection."
+        },
+        {
+          "questionText": "While you set up containment for a fire or sewage job, which building system do you shut down first because it would spread contaminated air through the whole property?",
+          "options": [
+            "The HVAC system",
+            "Bathroom exhaust fans",
+            "Subfloor vent grilles",
+            "Roof turbine vents"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M2 — Module 2: Containment Strategies",
+          "sourceQuote": "While you are setting that up, shut down the HVAC system before you do anything else.",
+          "explanation": "A running air handler pulls contaminated air from the source zone and pushes it through the duct network within minutes, so the HVAC system is shut down before anything else."
+        },
+        {
+          "questionText": "You are moving in and out of a sewage containment zone. What stops odour-laden air being pushed into the clean areas?",
+          "options": [
+            "A closed bedroom door",
+            "A single zipper doorway",
+            "A two-stage poly airlock",
+            "A sealer-based barrier coat"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M2 — Module 2: Containment Strategies",
+          "sourceQuote": "Every time you walk in and out of a containment zone without a two-stage entry and exit system, you are pushing odour-laden air into the clean areas of the building.",
+          "explanation": "A closed door is not a containment barrier. A two-stage airlock of overlapping poly lets the tech exit without pushing odour into clean areas."
+        },
+        {
+          "questionText": "The tenants cannot leave and the odour is widespread but moderate. Which equipment can run in an occupied building at manufacturer settings?",
+          "options": [
+            "Ozone generators",
+            "Thermal foggers",
+            "Solvent-based foggers",
+            "Hydroxyl generators"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M3 — Module 3: Air Purification Methods",
+          "sourceQuote": "They produce hydroxyl radicals that oxidise VOC molecules in the air and on surfaces, and because they are safe at manufacturer-specified settings, you can run them in an occupied building.",
+          "explanation": "Hydroxyl generators are safe to run occupied at manufacturer settings. Ozone needs the building fully unoccupied."
+        },
+        {
+          "questionText": "What is the Safe Work Australia workplace exposure standard for ozone that you verify with a calibrated meter?",
+          "options": [
+            "0.25 ppm TWA",
+            "0.1 ppm TWA",
+            "1 ppm TWA",
+            "10 ppm TWA"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M3 — Module 3: Air Purification Methods",
+          "sourceQuote": "The Safe Work Australia workplace exposure standard for ozone is 0.1 ppm as an eight-hour time-weighted average.",
+          "explanation": "The standard is 0.1 ppm as an eight-hour average, and you confirm it with a meter, not your nose."
+        },
+        {
+          "questionText": "An assessor asks you to fog a smoke-damaged kitchen today and leave the cleaning for later. What do you say?",
+          "options": [
+            "We clean first, then fog",
+            "We fog now, clean later",
+            "We ventilate overnight, then fog",
+            "We fog today, then recheck"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M4 — Module 4: Odour Counteractants",
+          "sourceQuote": "Both methods are effective in the right context, but thermal fogging must always come after physical cleaning, never as a first response to a fire loss.",
+          "explanation": "Fogging before cleaning only competes with the contamination, so the odour returns."
+        },
+        {
+          "questionText": "The SDS for your counteractant lists a three-hour exclusion period after fogging. When may occupants re-enter?",
+          "options": [
+            "After the standard two hours",
+            "Once the fogged surfaces dry",
+            "After three hours, per SDS",
+            "After one hour of ventilation"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M4 — Module 4: Odour Counteractants",
+          "sourceQuote": "Minimum two-hour exclusion period after fogging before anyone re-enters, and if the SDS specifies longer, that longer period is what you follow, not the two-hour minimum.",
+          "explanation": "The general minimum is two hours, but where the SDS specifies a longer period, that longer period is what you follow."
+        },
+        {
+          "questionText": "What is the clearance standard for a treated carpet or other porous material?",
+          "options": [
+            "Technician's nose at one metre, PID within 10%",
+            "Independent nose at one metre, PID within 10%",
+            "Independent nose at two metres, PID within 10%",
+            "Independent nose at one metre, PID within 25%"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M5 — Module 5: Surface Treatments",
+          "sourceQuote": "The clearance standard is an independent nose at one metre from the previously affected material, with PID readings back to pre-damage baseline within ten percent either way.",
+          "explanation": "Clearance needs an independent nose at one metre from the previously affected material and PID readings back to the pre-damage baseline within ten percent."
+        },
+        {
+          "questionText": "Who should carry out the clearance assessment after treatment?",
+          "options": [
+            "The technician who applied product",
+            "The apprentice who ran fogging",
+            "The supervisor who oversaw treatment",
+            "A colleague absent from treatment"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M7 — Module 7: Odour Documentation and Clearance",
+          "sourceQuote": "Clearance assessment must be done by someone who was not present during the treatment, standing at approximately one metre from the previously affected material, in normal ventilation conditions.",
+          "explanation": "Olfactory fatigue makes the treating team's noses unreliable, so clearance is done by someone who was not present during treatment."
+        },
+        {
+          "questionText": "After a house fire, the living area smells fine until the air conditioning runs, then the smell returns. What does this tell you?",
+          "options": [
+            "The living room needs one more fogging round",
+            "The air conditioner filter just needs replacing today",
+            "The duct system is a separate source zone",
+            "Soot residue remains on the living room walls"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M8 — Module 8: Special Odour Scenarios",
+          "sourceQuote": "That is your confirmation that the duct system was not addressed and needs to be treated as a separate source zone.",
+          "explanation": "A smell that returns whenever the system runs confirms the duct network was not addressed and must be treated as a separate source zone."
+        },
+        {
+          "questionText": "Which odour category does the course describe as the most chemically aggressive you will face on a job?",
+          "options": [
+            "Protein decomposition from sewage or remains",
+            "Combustion residue from a smouldering fire",
+            "Microbial growth from long-standing hidden mould",
+            "Solvent off-gassing from freshly applied coatings"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M7 — Module 7: Special Odour Scenarios",
+          "sourceQuote": "Protein decomposition odour, which includes sewage, biological material, and unattended death scenarios, is the most chemically aggressive category you will face.",
+          "explanation": "Protein decomposition odour from sewage, biological material and unattended deaths is the most chemically aggressive category: its breakdown compounds penetrate deep into porous materials and keep off-gassing after the source is removed."
+        }
+      ]
+    }
+  ]
+}

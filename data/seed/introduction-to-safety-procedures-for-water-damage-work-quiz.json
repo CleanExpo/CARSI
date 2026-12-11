@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-safety-procedures-for-water-damage-work",
+  "disclaimer": "Educational assessment. This is a CARSI course and a CARSI credential, written as original Australian training.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026). Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "8f05827b-f869-4ad4-94ab-ec2a55868311",
+      "lessonTitle": "Course knowledge check",
+      "title": "Introduction to Safety Procedures for Water Damage Work — Knowledge Check",
+      "description": "Twelve questions checking you can assess hazards, protect yourself and respond safely on a water damage job.",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "At a flooded unit the owner says they turned the power off at the switchboard. What confirms electrical isolation?",
+          "options": [
+            "Homeowner's switchboard assurance",
+            "Insurer's telephone confirmation",
+            "Dry-looking power points",
+            "Electrician's written sign-off"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M1 — Module 1: Assessing Hazards",
+          "sourceQuote": "In a flooded zone, every circuit, every power point, every light fitting is live until a licensed electrician has confirmed isolation in writing.",
+          "explanation": "Everything in a flooded zone is treated as live until a licensed electrician confirms isolation in writing."
+        },
+        {
+          "questionText": "Before anyone goes into a flooded subfloor space, what must happen first?",
+          "options": [
+            "Pump out all the standing water",
+            "A competent person tests the air",
+            "Run air movers through the void",
+            "Probe the bearers for structural damage"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M1 — Module 1: Assessing Hazards",
+          "sourceQuote": "Any subfloor space that has been flooded must be treated as a confined space until a competent person with calibrated gas detection equipment has tested the atmosphere.",
+          "explanation": "A flooded subfloor is a confined space until a competent person with calibrated gas detection has tested the atmosphere. Oxygen depletion and toxic gas cannot be seen or smelled in time."
+        },
+        {
+          "questionText": "A splash of Category 3 water hits your face while you are working. What does the lesson say to do first?",
+          "options": [
+            "Stop work and apply first aid",
+            "Wipe it clean and keep working",
+            "Finish the room, then seek help",
+            "Log it once the job finishes"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M2 — Module 2: Use of PPE",
+          "sourceQuote": "If you take a splash to the face, eyes, or an open wound from Category 3 water, stop work, apply first aid immediately, and get a medical assessment the same day.",
+          "explanation": "Stop work, apply first aid straight away, get a medical assessment the same day, then document and report it. It is dealt with now, not at the end of the job."
+        },
+        {
+          "questionText": "The owner says the toilet only overflowed a little and they have mopped most of it up. What is the correct response?",
+          "options": [
+            "Walk in for a look, then decide on PPE",
+            "Wear gloves only because most has been mopped up",
+            "Ask them to step back, then suit up fully",
+            "Put PPE on only if the water smells bad"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M2 — Module 2: Use of PPE",
+          "sourceQuote": "That is a Category 3 environment regardless of how much mopping has happened.",
+          "explanation": "How much has been mopped up does not change the hazard. Ask the owner to step back to a clean area and suit up fully before going in, never after a look around."
+        },
+        {
+          "questionText": "Visible mould is found at first inspection of a flooded house. What must be established before any extraction or drying starts?",
+          "options": [
+            "Positive pressure ventilation",
+            "Negative pressure containment",
+            "Biocide fogging throughout",
+            "Dehumidifiers running overnight"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M3 — Module 3: Exposure Control",
+          "sourceQuote": "Visible mould at first inspection triggers its own response: negative pressure containment must be established before you start any extraction or drying work.",
+          "explanation": "Running extractors or air movers in a mould-affected space without containment turns a localised problem into a whole-house problem within about twenty minutes."
+        },
+        {
+          "questionText": "When should hearing protection go on when you work with a truck-mounted extractor?",
+          "options": [
+            "Once it feels loud",
+            "After the extractor primes",
+            "When you start extracting",
+            "From engine start onwards"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M3 — Module 3: Exposure Control",
+          "sourceQuote": "Hearing protection goes on from engine start, not from when you think it gets loud enough to matter.",
+          "explanation": "Truck-mounted extractors and industrial air movers both exceed 85 decibels, so hearing protection goes on from engine start, not when the noise seems loud enough to matter."
+        },
+        {
+          "questionText": "Before plugging in an air mover or dehumidifier, what do you do with the RCD?",
+          "options": [
+            "Check it carries a current tag",
+            "Inspect the lead for cracked insulation",
+            "Test that it trips and resets",
+            "Reset it once, then plug in"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M4 — Module 4: Equipment Safety",
+          "sourceQuote": "Before you plug in a single air mover or dehumidifier, you press the test button on that RCD and confirm it trips and resets correctly.",
+          "explanation": "Press the test button and confirm the RCD trips and resets correctly before any equipment is plugged in. If it does not trip, it does not go on the job."
+        },
+        {
+          "questionText": "How do you position a truck-mounted extractor vehicle at a job?",
+          "options": [
+            "Exhaust facing away from the building",
+            "Parked in the garage, door open",
+            "Parked beside entry, keeping hoses short",
+            "Parked under carport, out of rain"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M4 — Module 4: Equipment Safety",
+          "sourceQuote": "Position the vehicle so the exhaust outlet faces away from any building entry point, open window, or HVAC intake.",
+          "explanation": "Exhaust carries colourless, odourless carbon monoxide. Face the outlet away from entry points, open windows and HVAC intakes, or move the vehicle."
+        },
+        {
+          "questionText": "You find a domestic fan's lead sitting in a puddle at a GPO after a Category 2 loss. What is the correct move?",
+          "options": [
+            "Immediately unplug the domestic fan",
+            "Wear rubber gloves, then unplug",
+            "Switch the RCD off, unplug",
+            "Stop, back off, confirm isolation"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M5 — Module 5: Working Safely Around Water and Electricity",
+          "sourceQuote": "The correct move is to stop, ask the owner to step back, and not touch the lead or the GPO until you have confirmed the circuit is isolated.",
+          "explanation": "Do not assume the fan running or the RCD tripping means the circuit is safe. Confirm isolation first."
+        },
+        {
+          "questionText": "A plumber arrives to repair the water source. What must they be told?",
+          "options": [
+            "Drying targets, equipment layout, monitoring times",
+            "Water category, PPE needed, clean boundary",
+            "Water category, claim number, access hours",
+            "Repair scope, cost estimate, completion date"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M6 — Module 6: Communicating Hazards on Site",
+          "sourceQuote": "If a plumber arrives on site to repair the source, they need to be told the water category, the PPE requirements for the zone, and where the clean boundary is.",
+          "explanation": "A plumber entering the zone needs the water category, the PPE required and where the clean boundary is, ideally shown on a visible hazard notice."
+        },
+        {
+          "questionText": "Your offsider feels dizzy in a flooded subfloor and his legs are going. What is the correct response?",
+          "options": [
+            "Keep him talking, call emergency services",
+            "Climb down and carry him out",
+            "Wait ten minutes and watch him",
+            "Shout instructions, then resume extraction work"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M7 — Module 7: Emergency Response and Incident Reporting",
+          "sourceQuote": "The correct response is to call out to him, keep him talking, get fresh air moving into the space immediately if you can do so safely from outside, and call emergency services.",
+          "explanation": "Going in without a tested atmosphere turns one casualty into two, so you stay out and call for help."
+        },
+        {
+          "questionText": "At the end of a job, what should happen to contaminated PPE?",
+          "options": [
+            "Washed at home, reused",
+            "Bagged, left in van",
+            "Bagged and disposed of",
+            "Hosed down, reused tomorrow"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M8 — Module 8: What you learnt",
+          "sourceQuote": "Is contaminated PPE bagged and disposed of correctly, not left in the back of the van?",
+          "explanation": "Contaminated PPE is bagged and disposed of correctly. Leaving it in the back of the van carries contamination to the next job."
+        }
+      ]
+    }
+  ]
+}
