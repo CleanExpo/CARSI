@@ -24,43 +24,45 @@ export const customerJourneyLoopStages: JourneyLoopStage[] = [
   {
     id: 'discover',
     title: 'Discover',
-    description: 'Name the learner goal, trade problem, team need, or CEC deadline.',
+    description:
+      'Tell us your goal, the job in front of you, your team’s needs or your CEC deadline.',
     icon: Compass,
   },
   {
     id: 'choose',
     title: 'Choose',
-    description: 'Recommend the shortest credible course or pathway.',
+    description: 'Get the shortest course or pathway that fits.',
     icon: Route,
   },
   {
     id: 'enrol',
     title: 'Enrol',
-    description: 'Make individual and team access clear before checkout.',
+    description: 'See individual and team access options before you pay.',
     icon: ClipboardCheck,
   },
   {
     id: 'start',
     title: 'Start',
-    description: 'Push the learner straight to the first useful lesson.',
+    description: 'Go straight to the first useful lesson.',
     icon: BookOpenCheck,
   },
   {
     id: 'return',
     title: 'Return',
-    description: 'Use reminders, resume links, and progress cues to pull them back.',
+    description: 'Your dashboard takes you back to the first lesson you have not finished.',
     icon: RefreshCw,
   },
   {
     id: 'credential',
     title: 'Credential',
-    description: 'Issue verifiable certificates and CEC evidence when complete.',
+    description:
+      'Get a verifiable certificate, with CEC evidence where the course holds an IICRC approval.',
     icon: Award,
   },
   {
     id: 'next',
     title: 'Next',
-    description: 'Recommend the next course, team rollout, or renewal action.',
+    description: 'See the next course, team rollout or renewal step.',
     icon: BadgeCheck,
   },
 ];
@@ -74,7 +76,7 @@ export type PathwayAdvisorOption = {
   bestFor: string[];
   recommendedDisciplines: string[];
   firstAction: string;
-  retentionCue: string;
+  nextStep: string;
   primaryHref: string;
   primaryLabel: string;
   secondaryHref: string;
@@ -98,8 +100,7 @@ export const pathwayAdvisorOptions: PathwayAdvisorOption[] = [
     recommendedDisciplines: ['CCT', 'WRT', 'OCT'],
     firstAction:
       'Read the Start Smart guide, then enrol in the first carpet cleaning or water-risk course.',
-    retentionCue:
-      'Send a day-3 reminder to complete the first lesson and choose a first service niche.',
+    nextStep: 'Finish the first lesson within a few days, then choose your first service niche.',
     primaryHref: '/start-carpet-cleaning-business',
     primaryLabel: 'Start Smart guide',
     secondaryHref: '/courses?discipline=CCT',
@@ -121,8 +122,8 @@ export const pathwayAdvisorOptions: PathwayAdvisorOption[] = [
     recommendedDisciplines: ['WRT', 'ASD', 'AMRT', 'FSRT', 'OCT', 'CRT', 'CCT'],
     firstAction:
       'Pick a course with a current IICRC CEC approval, enrol, complete the required modules, then download certificate evidence.',
-    retentionCue:
-      'Use progress nudges at 25%, 50%, and 80%, then send completion/certificate prompts.',
+    nextStep:
+      'Work through the required modules at your own pace, then download your certificate as renewal evidence.',
     primaryHref: '/iicrc-cec-courses',
     primaryLabel: 'See courses with a CEC approval',
     secondaryHref: '/pricing',
@@ -140,8 +141,8 @@ export const pathwayAdvisorOptions: PathwayAdvisorOption[] = [
     recommendedDisciplines: ['WRT', 'ASD', 'AMRT'],
     firstAction:
       'Start with water damage fundamentals, then add structural drying and microbial risk awareness.',
-    retentionCue:
-      'Recommend structural drying or microbial remediation content once the water damage fundamentals are complete.',
+    nextStep:
+      'Once the water damage fundamentals are done, move on to structural drying and mould remediation.',
     primaryHref: '/courses?discipline=WRT',
     primaryLabel: 'Browse water damage courses',
     secondaryHref: '/courses?discipline=ASD',
@@ -158,8 +159,7 @@ export const pathwayAdvisorOptions: PathwayAdvisorOption[] = [
     bestFor: ['Restoration companies', 'Commercial cleaning teams', 'Multi-site operators'],
     recommendedDisciplines: ['WRT', 'CCT', 'OCT', 'AMRT'],
     firstAction: 'Choose team access, assign the first course, and review progress weekly.',
-    retentionCue:
-      'Send owner summaries showing seats used, course starts, completions, and stalled learners.',
+    nextStep: 'Each week, check seats used, courses started and courses finished across the team.',
     primaryHref: '/pricing',
     primaryLabel: 'Compare team access',
     secondaryHref: '/contact?subject=team-training-pathway',
@@ -177,8 +177,8 @@ export const pathwayAdvisorOptions: PathwayAdvisorOption[] = [
     recommendedDisciplines: ['WRT', 'AMRT', 'OCT', 'CRT'],
     firstAction:
       'Choose the industry risk, then enrol the team in the matching first-response course set.',
-    retentionCue:
-      'After first completion, prompt managers to assign the same baseline to remaining staff.',
+    nextStep:
+      'When the first staff member finishes, assign the same first course to the rest of the team.',
     primaryHref: '/industries',
     primaryLabel: 'Explore industries',
     secondaryHref: '/courses?discipline=WRT',
