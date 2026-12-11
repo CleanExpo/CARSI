@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-water-damage-in-commercial-buildings",
+  "disclaimer": "Educational assessment. This is a CARSI course and a CARSI credential, written as original Australian training.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026). Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "afed4ff0-b8ec-4120-acc9-7c2c71a64e6f",
+      "lessonTitle": "Course knowledge check",
+      "title": "Introduction to Water Damage in Commercial Buildings — Knowledge Check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "The facilities manager says the leak is always in the same corner when it rains. What does the lesson say that almost always points to?",
+          "options": [
+            "A random failure across the membrane",
+            "A failed hot water pressure valve",
+            "A failed flashing or blocked drain",
+            "A burst copper water supply pipe"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M1 — Module 1: Common Causes",
+          "sourceQuote": "A recurring leak in the same location after rain almost always points to a failed flashing or a blocked drain causing ponding, not a random membrane failure.",
+          "explanation": "A recurring leak in the same spot after rain usually means a failed flashing or a blocked drain causing ponding. Check the drains and penetration flashings and photograph them before the roofer arrives."
+        },
+        {
+          "questionText": "A flexi hose fails in a level four bathroom. Why can tenancies several floors below be affected?",
+          "options": [
+            "Water tracks through slab penetrations",
+            "Concrete slabs soak water upwards",
+            "Basement pumps push water upward",
+            "Ceiling tiles draw moisture downward"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M1 — Module 1: Common Causes",
+          "sourceQuote": "Every pipe, conduit, and cable that passes through a concrete floor is a potential pathway for water, and once water gets into that void space it spreads horizontally before it drops again.",
+          "explanation": "Pipes, conduits and cables through the slab give water a path to lower floors, so you walk every floor below the source."
+        },
+        {
+          "questionText": "Where should you probe and lift panels on a commercial loss?",
+          "options": [
+            "Only after something visibly looks wet",
+            "Only when the tenant reports leaks",
+            "Once drying equipment is already running",
+            "In affected zones and surrounding zones"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M2 — Module 2: Major System Vulnerabilities",
+          "sourceQuote": "On a commercial loss, you probe above the ceiling line and you lift access floor tiles in the affected zone and in the zones around it.",
+          "explanation": "Water hides in ceiling cavities and access floor voids, so you check the affected zone and the zones around it."
+        },
+        {
+          "questionText": "Why ask the facilities manager for building management system data?",
+          "options": [
+            "It names which tenant caused it",
+            "It shows when the event started",
+            "It pinpoints the exact failed joint",
+            "It replaces your own moisture mapping"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M2 — Module 2: Major System Vulnerabilities",
+          "sourceQuote": "That data can tell you when the event actually started, what the ambient conditions were in the affected zones before the water arrived, and whether the air handling units were running and potentially distributing moisture through the ductwork.",
+          "explanation": "BMS logs can show when the event actually started, the conditions before the water arrived and whether air handling units were spreading moisture."
+        },
+        {
+          "questionText": "What usually drives the total cost of a commercial claim?",
+          "options": [
+            "Wet carpet replacement across the floor",
+            "Business that cannot trade while closed",
+            "Number of air movers placed onsite",
+            "Cost of disposing damaged ceiling tiles"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M3 — Module 3: Loss Impacts",
+          "sourceQuote": "What drives the total claim cost is the business that cannot open its doors while you sort it out.",
+          "explanation": "Business interruption is usually the biggest number, which is why your drying plan is also a financial argument."
+        },
+        {
+          "questionText": "A cafe owner asks when they can reopen once the kitchen is dry. What should you flag from day one?",
+          "options": [
+            "Reopening occurs automatically when drying is complete",
+            "Compliance sign-off is the insurer's responsibility alone",
+            "Regulatory approval always takes exactly four days",
+            "Drying and compliance clearance are separate timelines"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M3 — Module 3: Loss Impacts",
+          "sourceQuote": "The answer is that drying and regulatory clearance are two different timelines, and the smarter move is to flag that distinction on day one.",
+          "explanation": "Food businesses need regulatory clearance as well as a dry building, so promising only a drying date sets a false expectation."
+        },
+        {
+          "questionText": "A client refuses access to a ceiling cavity during business hours. What do you do?",
+          "options": [
+            "Document it and tell the insurer",
+            "Work around it, absorb extra days",
+            "Ask the tenant for a waiver",
+            "Dry from below, skip the cavity"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M4 — Module 4: Drying Considerations",
+          "sourceQuote": "Critically, if the client imposes restrictions that limit your drying efficiency, such as refusing access to a ceiling cavity during business hours, you document those restrictions and disclose them to the insurer.",
+          "explanation": "Restrictions that limit drying efficiency affect the projected timeline, so you document them and disclose them to the insurer in writing."
+        },
+        {
+          "questionText": "Before relying on the building's HVAC to help dry, who should assess it?",
+          "options": [
+            "Facilities manager or building owner",
+            "Loss adjuster or insurer representative",
+            "Mechanical engineer or HVAC technician",
+            "Licensed electrician or plumber onsite"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M4 — Module 4: Drying Considerations",
+          "sourceQuote": "Engage a mechanical engineer or HVAC technician to assess what the system is actually doing and what role it should play during the drying phase.",
+          "explanation": "You cannot judge the system from the thermostat. A mechanical engineer or HVAC technician assesses what it is doing and what role it should play in drying."
+        },
+        {
+          "questionText": "Reconstruction goes beyond like-for-like replacement. Which code applies to the work?",
+          "options": [
+            "Whichever code the tenant prefers",
+            "The code at original construction",
+            "No code, only insurer specifications",
+            "The current National Construction Code"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M5 — Module 5: Reconstruction Factors",
+          "sourceQuote": "Here is the part that catches a lot of techs off guard: when reconstruction is required, the work generally has to meet the current NCC, not the version that was in force when the building was originally built.",
+          "explanation": "Current code applies once scope goes beyond like-for-like, which can add cost on older commercial buildings."
+        },
+        {
+          "questionText": "A building manager asks how long the job will take before you have mapped moisture. What is the best answer?",
+          "options": [
+            "Commit to a written timeline",
+            "Give a firm number now",
+            "Quote the last job's timeline",
+            "Offer a broad range now"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M6 — Module 6: Stakeholder Communication and Documentation",
+          "sourceQuote": "I'll complete my moisture mapping assessment across all affected levels today, and I'll have a written drying timeline and scope to you and the insurer by end of business.",
+          "explanation": "Commit to completing the moisture mapping and delivering a written timeline and scope, rather than inventing a number on the spot. This manages expectations and creates a paper trail."
+        },
+        {
+          "questionText": "You lift a ceiling tile and find standing water on a cable tray carrying power. What next?",
+          "options": [
+            "Switch off that breaker, keep working",
+            "Isolate the circuit yourself, carry on",
+            "Stop, secure it, call an electrician",
+            "Use RCD protected leads and continue"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M7 — Module 7: Safety and Compliance on Commercial Sites",
+          "sourceQuote": "The right call in that situation is to stop, secure the area, and get a licensed electrician on site before anyone goes back into that ceiling void.",
+          "explanation": "Stop, secure the area and get a licensed electrician on site before anyone returns to the ceiling void. One breaker off does not mean a circuit is isolated, and RCDs are no substitute."
+        },
+        {
+          "questionText": "What should you do the day before starting on a large commercial site?",
+          "options": [
+            "Pre-position drying equipment in the lobby overnight",
+            "Confirm site inductions with the facilities manager",
+            "Get the insurer's written approval to start",
+            "Send an advance crew to start drying"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M7 — Module 7: Safety and Compliance on Commercial Sites",
+          "sourceQuote": "Contact the facilities manager the day before and confirm what induction requirements apply, whether a permit to work in confined spaces or at height is needed, and what the site's emergency evacuation procedure is.",
+          "explanation": "Contact the facilities manager the day before to confirm induction requirements, any permits to work and the emergency evacuation procedure."
+        }
+      ]
+    }
+  ]
+}

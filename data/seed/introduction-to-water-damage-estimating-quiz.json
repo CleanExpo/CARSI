@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-water-damage-estimating",
+  "disclaimer": "Educational assessment. This is a CARSI course and a CARSI credential, written as original Australian training.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026). Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "ff83777e-8b5a-4738-baeb-8ef6c9570514",
+      "lessonTitle": "Course knowledge check",
+      "title": "Introduction to Water Damage Estimating — Knowledge Check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Why photograph a tape measure held against the wall as you measure?",
+          "options": [
+            "It replaces the moisture readings you would otherwise take",
+            "It lets you skip sketching the floor plan later",
+            "It backs the quantity if an auditor queries it",
+            "It proves that the tape measure was calibrated recently"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M1 — Module 1: Assessment",
+          "sourceQuote": "A tape measure held against a wall with a readable number visible is worth more than a written note when an insurer's auditor questions a quantity six weeks after the job is done.",
+          "explanation": "A photo of the measurement is evidence you can produce when an insurer questions a quantity weeks after the job."
+        },
+        {
+          "questionText": "When should you sort what you find into cost categories?",
+          "options": [
+            "During the walk-through, as you find them",
+            "Afterwards at the desk using your photos",
+            "Only once the insurer approves the scope",
+            "After the drying equipment has been installed"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M1 — Module 1: Assessment",
+          "sourceQuote": "Doing this categorisation during the walk-through, not afterwards at the desk, means nothing falls into a gap between trades.",
+          "explanation": "Categorising in real time during the walk-through stops items falling between trades."
+        },
+        {
+          "questionText": "Which three things must every scope item describe?",
+          "options": [
+            "Room name, technician name, and arrival time",
+            "Insurer name, policy number, and claim date",
+            "Equipment used, hours worked, and invoice total",
+            "Material affected, severity of damage, work required"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M2 — Module 2: Scope Development",
+          "sourceQuote": "Every item in that scope needs to describe three things: what material is affected, how badly it is damaged, and what work is required to fix it.",
+          "explanation": "A scope item must name the material, the extent of damage and the work needed so the insurer can verify it."
+        },
+        {
+          "questionText": "A customer's unit is unliveable for two weeks and the lounge furniture must go to storage. How do you make sure accommodation and storage can be paid?",
+          "options": [
+            "Let the customer claim them separately later",
+            "Include them in the first scope submission",
+            "Bill them after the job is finished",
+            "Add them as a supplement after approval"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M2 — Module 2: Scope Development",
+          "sourceQuote": "Identify every applicable supplement item during your initial scope build and include it in the first submission, not as an afterthought two weeks into the job.",
+          "explanation": "Temporary accommodation and storage are claimable under many policies, but they only get paid if they are in the scope. Include them in the first submission rather than as an afterthought."
+        },
+        {
+          "questionText": "Water has wicked 900 millimetres up a plasterboard wall. How do you calculate the wall area?",
+          "options": [
+            "Room perimeter multiplied by ceiling height",
+            "Room perimeter multiplied by 0.9 metres",
+            "Floor area multiplied by 0.9 metres",
+            "Ceiling area multiplied by 0.9 metres"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M3 — Module 3: Quantification",
+          "sourceQuote": "If water has wicked 900 millimetres up a plasterboard wall, you are not replacing the full wall height, you are replacing a strip, so your wall area calculation is the room perimeter multiplied by 0.9 metres, not the full ceiling height.",
+          "explanation": "For partial-height damage you price a strip, so use the perimeter multiplied by the height of the damage."
+        },
+        {
+          "questionText": "Why apply a waste factor to carpet and plasterboard quantities?",
+          "options": [
+            "Suppliers always charge extra for delivery",
+            "Insurers automatically deduct a waste allowance",
+            "Moisture makes materials swell during drying",
+            "Cuts and joins produce unusable offcuts"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M3 — Module 3: Quantification",
+          "sourceQuote": "Carpet comes in 3.66-metre rolls, plasterboard comes in standard sheet dimensions, and every cut-and-join situation produces offcuts you cannot use elsewhere.",
+          "explanation": "Sheet and roll materials leave offcuts, so quantities without a waste factor will be short."
+        },
+        {
+          "questionText": "Demolition reveals wet insulation that could not be seen earlier. What supports the supplement?",
+          "options": [
+            "Readings, photographs, and a written explanation",
+            "Telephone confirmation from your project supervisor",
+            "The original estimate submitted before demolition",
+            "A revised pricing schedule without explanation"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M4 — Module 4: Insurance Estimating",
+          "sourceQuote": "Every additional scope item you add after the initial submission needs to be backed by documentation: moisture readings taken at the newly exposed area, photographs showing the condition, and a written explanation of why the damage was not visible or measurable at the time of the original inspection.",
+          "explanation": "A supplement is approved quickly when it carries readings, photographs and an explanation of why the damage was concealed."
+        },
+        {
+          "questionText": "An insurer queries one of your line items. What is the best response?",
+          "options": [
+            "Withdraw the questioned line item",
+            "Escalate the dispute to management",
+            "Reply with facts and evidence",
+            "Offer an immediate price discount"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M4 — Module 4: Insurance Estimating",
+          "sourceQuote": "When a line item gets queried, do not get defensive and do not just delete it to keep the peace.",
+          "explanation": "Do not get defensive and do not delete the item to keep the peace. Respond with facts: readings, photographs and product specifications that show why the work is needed."
+        },
+        {
+          "questionText": "One contractor priced a single line item far below the others in your bid matrix. What should you check?",
+          "options": [
+            "Whether they offer a longer warranty",
+            "Whether their total is the lowest",
+            "Whether they have shorter programme times",
+            "Whether they missed or underestimated it"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M5 — Module 5: Bid Analysis",
+          "sourceQuote": "Where one contractor has priced an item significantly lower than the others, do not assume they are simply more efficient.",
+          "explanation": "A much lower line price may reflect an incomplete understanding of the scope, which becomes an expensive variation once the job is under way."
+        },
+        {
+          "questionText": "Occupied tenancies restrict your working hours on a tendered job. How should your bid treat this?",
+          "options": [
+            "Allow a realistic amount for it",
+            "Leave it out to stay competitive",
+            "Price it later as a variation",
+            "Cover it from your own margin"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M5 — Module 5: Bid Analysis",
+          "sourceQuote": "Every one of those site-specific challenges needs a realistic allowance in your bid.",
+          "explanation": "Site-specific challenges need a realistic allowance in the bid. Leaving them out to sharpen the price leads to months of variation requests."
+        },
+        {
+          "questionText": "Demolition exposes a wet wall cavity that was not in the scope. What is your first step?",
+          "options": [
+            "Remove the wet insulation, then photograph",
+            "Phone the insurer before taking photographs",
+            "Stop, then photograph and log readings",
+            "Finish the wall, then document everything"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M6 — Module 6: Documentation and Dispute Resolution",
+          "sourceQuote": "The practical rule is simple: before you remove anything that reveals concealed damage, stop and document what you found.",
+          "explanation": "Before you remove anything that reveals concealed damage, stop and document it with photographs and readings so a supplement can be approved."
+        },
+        {
+          "questionText": "On top of direct costs, what must your price also recover?",
+          "options": [
+            "The excess the customer must pay",
+            "Overheads such as vehicles and licensing",
+            "GST collected for the tax office",
+            "The assessor's inspection and review fees"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M7 — Module 7: Pricing Strategy and Profitability",
+          "sourceQuote": "On top of direct costs sit your overheads: vehicle running costs, insurance, licensing, software subscriptions, administration time, and the cost of estimating jobs you do not win.",
+          "explanation": "Overheads such as vehicle running costs, insurance, licensing, software and administration time sit on top of direct costs and must be recovered before margin."
+        }
+      ]
+    }
+  ]
+}

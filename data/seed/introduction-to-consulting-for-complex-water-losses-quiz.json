@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-consulting-for-complex-water-losses",
+  "disclaimer": "Educational assessment. This is a CARSI course and a CARSI credential, written as original Australian training.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026). Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "6268bb98-87c1-44c5-8dfd-8f815974a788",
+      "lessonTitle": "Course knowledge check",
+      "title": "Introduction to Consulting for Complex Water Losses knowledge check",
+      "description": "Twelve questions drawn from the lessons of Introduction to Consulting for Complex Water Losses. Score 80 percent or more to pass; you have three attempts.",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "What must happen before you set foot on site to assess a complex water loss?",
+          "options": [
+            "A scoping meeting with key stakeholders",
+            "A signed insurer payment authority issued",
+            "Equipment mobilised to every affected floor",
+            "Moisture readings taken in every tenancy"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M1 \u2014 Module 1: Loss Assessment",
+          "sourceQuote": "Before you set foot on site to assess, you need a scoping meeting with the key stakeholders.",
+          "explanation": "The meeting establishes authorisation thresholds, reporting format, owner priorities and access restrictions."
+        },
+        {
+          "questionText": "Who must approve the Scope of Works and Drying Strategy before significant resources are mobilised?",
+          "options": [
+            "The insurer and the building owner",
+            "The insurer and the equipment supplier",
+            "The owner and the lead technician",
+            "The council and the building owner"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M1 \u2014 Module 1: Loss Assessment",
+          "sourceQuote": "That document has to be approved by the insurer and the building owner before you mobilise significant resources.",
+          "explanation": "Mobilising without approval creates scope disputes and authorisation problems."
+        },
+        {
+          "questionText": "Which zones come first in the drying sequence on a complex loss?",
+          "options": [
+            "The most severely damaged zones first",
+            "Zones closest to the plant room",
+            "Areas the tenants complain about most",
+            "Areas posing health and safety risks"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M2 \u2014 Module 2: Strategic Drying Plans",
+          "sourceQuote": "You prioritise areas that create health and safety risks to anyone still in the building first, full stop.",
+          "explanation": "After health and safety, business needs set the order, and then the time since wetting."
+        },
+        {
+          "questionText": "An assessor asks why you are drying the server room before the flooded basement. What is your answer?",
+          "options": [
+            "Equipment there is the most expensive",
+            "Downtime can cost more than repairs",
+            "Server rooms dry quicker than basements",
+            "The basement is already structurally safe"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M2 \u2014 Module 2: Strategic Drying Plans",
+          "sourceQuote": "Business interruption costs can dwarf the physical repair bill, and your drying plan needs to reflect that reality.",
+          "explanation": "Critical business areas go near the top of the list even when they are not the most damaged, and the reasoning is documented in writing first."
+        },
+        {
+          "questionText": "What equipment may a chemical storage area require?",
+          "options": [
+            "Extra-long power extension leads",
+            "Heated propane space heaters",
+            "Open-element radiant heating dryers",
+            "Explosion-proof rated drying kit"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M3 \u2014 Module 3: Specifying Resources",
+          "sourceQuote": "A commercial kitchen or chemical storage area may require explosion-proof equipment rated for hazardous atmospheres.",
+          "explanation": "Site-specific constraints are layered onto the standard equipment list for each drying zone."
+        },
+        {
+          "questionText": "What should be confirmed before you close a drying zone?",
+          "options": [
+            "Equipment hire invoices are fully paid",
+            "The pipe fix confirmed in writing",
+            "Every tenant has left the building",
+            "The loss adjuster has visited again"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M4 \u2014 Module 4: Coordinating Trades",
+          "sourceQuote": "Get the repair confirmed in writing before you close that zone.",
+          "explanation": "Drying a zone with an active moisture source burns power and achieves nothing."
+        },
+        {
+          "questionText": "A licensed electrician arrives on site. Do they need your site induction?",
+          "options": [
+            "Yes, every trade needs a site induction",
+            "No, their licence covers site hazards already",
+            "Only when working inside the affected zone",
+            "Only if the job runs several days"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M4 \u2014 Module 4: Coordinating Trades",
+          "sourceQuote": "Do not assume a licensed plumber or a qualified electrician already knows your site hazards.",
+          "explanation": "Trades know their own hazards, not your contamination zones or compromised structure; keep attendance records as evidence."
+        },
+        {
+          "questionText": "A subcontractor finds wet framing that was not in the original scope. What should happen?",
+          "options": [
+            "Treat it now and invoice later",
+            "Proceed verbally, then update the log",
+            "Document it and get approval first",
+            "Raise it at next weekly meeting"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M5 \u2014 Module 5: Developing Documentation",
+          "sourceQuote": "Every change, no matter how obvious it seems in the moment, needs to go through the formal change process: document it, photograph it, get written approval, then proceed.",
+          "explanation": "Work done without written approval may be an unpaid invoice, because the insurer did not authorise it."
+        },
+        {
+          "questionText": "When should the shared cloud project folder be set up?",
+          "options": [
+            "After the first insurer invoice arrives",
+            "On day one, before anyone uploads",
+            "At project closeout with the report",
+            "When the loss adjuster first asks"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M5 \u2014 Module 5: Developing Documentation",
+          "sourceQuote": "Set the shared folder up on day one, agree on a naming and filing structure before anyone starts uploading, and make sure the right people have the right level of access from the start.",
+          "explanation": "A shared folder lets the adjuster review logs and photos without calling you, which keeps claim decisions moving."
+        },
+        {
+          "questionText": "What does a loss adjuster mainly need from your reports?",
+          "options": [
+            "Every grain reading from each room",
+            "Equipment brand details and serial numbers",
+            "Daily invoices for each hired machine",
+            "Trajectory, scope changes and claim risks"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M7 \u2014 Module 7: Stakeholder Communication and Reporting",
+          "sourceQuote": "They need to know whether the project is on trajectory, whether there are scope changes requiring authorisation, and whether there are any emerging risks to the claim.",
+          "explanation": "You translate technical progress into the information each stakeholder actually needs to act on."
+        },
+        {
+          "questionText": "Water is tracking six metres further along the framing than the initial assessment showed. What should you do?",
+          "options": [
+            "Pause, document it, then seek approval",
+            "Extend work now, sort paperwork afterwards",
+            "Disclose it in the final report",
+            "Ask the plumber to decide alone"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M7 \u2014 Module 7: Stakeholder Communication and Reporting",
+          "sourceQuote": "Do not implement significant scope changes without formal approval.",
+          "explanation": "Document the change, reason, cost and timeline impact, and submit a scope supplement for sign-off before extending the work."
+        },
+        {
+          "questionText": "An adjuster tells a technician to hold off on the upper floors, which conflicts with the owner. What should happen?",
+          "options": [
+            "Technician decides alone that same day",
+            "Follow whichever stakeholder spoke most recently",
+            "Escalate to the project manager immediately",
+            "Follow the adjuster since they pay"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M8 \u2014 Module 8: Risk Management for Complex Losses",
+          "sourceQuote": "That is a stakeholder conflict arriving at field level, and it needs to go back to the project manager immediately, not be resolved by the technician on the day.",
+          "explanation": "Document the instruction and the escalation, and do not proceed until the conflict is resolved in writing."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-using-personal-protective-equipment",
+  "disclaimer": "Educational assessment. This is a CARSI course and a CARSI credential, written as original Australian training.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026). Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "980ede8e-70cb-4505-a406-2659c0ba1bd1",
+      "lessonTitle": "Course knowledge check",
+      "title": "Introduction to Using Personal Protective Equipment — Knowledge Check",
+      "description": "Twelve questions checking you can select, fit, layer and care for PPE on a restoration job.",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "During the positive pressure check you cover the exhalation valve and exhale gently. What should the mask do?",
+          "options": [
+            "Collapse inward and stay",
+            "Balloon slightly and hold",
+            "Leak slightly at edges",
+            "Stay flat against face"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M1 — Module 1: Respiratory Protection",
+          "sourceQuote": "Then do a positive pressure check: cover the exhalation valve and exhale gently. The mask should balloon slightly and hold.",
+          "explanation": "A mask that balloons slightly and holds has a good seal. Air escaping at the edges means the seal is broken and the straps need adjusting. Collapsing inward is the result you want in the negative pressure check."
+        },
+        {
+          "questionText": "Why does the lesson tell you to keep a small supply of spare respirators in your kit?",
+          "options": [
+            "So workers can swap them between each job",
+            "So customers can borrow one when they enter",
+            "So every room gets a brand new one",
+            "So nobody pushes on with a spent respirator"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M1 — Module 1: Respiratory Protection",
+          "sourceQuote": "Keep a small supply of spares in your kit so you are never in the position of pushing on with a spent respirator because you ran out.",
+          "explanation": "A clogged or saturated respirator is not filtering at its rated level and gives false confidence. Spares mean you can replace it the moment it is spent."
+        },
+        {
+          "questionText": "You are applying a concentrated disinfectant above eye level. Which eye protection does the lesson require?",
+          "options": [
+            "Indirect-vented splash goggles",
+            "Direct-vented chemical goggles",
+            "Side-shield safety glasses",
+            "Standalone face shield"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M2 — Module 2: Eye and Face Protection",
+          "sourceQuote": "Direct-vented goggles look similar but they have small openings that allow liquid to track straight in, always use indirect-vented goggles for chemical work.",
+          "explanation": "Direct vents let liquid track straight in. A face shield alone does not seal around the eye either."
+        },
+        {
+          "questionText": "A chemical splashes into a colleague's eye. For how long should you irrigate with clean running water?",
+          "options": [
+            "Two minutes only",
+            "Until stinging stops",
+            "15 minutes minimum",
+            "One minute rinse"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M2 — Module 2: Eye and Face Protection",
+          "sourceQuote": "Remove contact lenses immediately if worn, then irrigate with clean running water for a minimum of 15 minutes.",
+          "explanation": "Irrigation runs for at least 15 minutes and does not stop early because it seems to be improving."
+        },
+        {
+          "questionText": "You are going into a pit with tight lateral clearances. Which helmet does the lesson say you need?",
+          "options": [
+            "A hard-hat with chinstrap",
+            "A lightweight bump cap",
+            "A Type 1 helmet",
+            "A Type 2 helmet"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M3 — Module 3: Head Protection",
+          "sourceQuote": "If you are going into a confined space, a pit, or anywhere with tight lateral clearances where you could clip your head on a fixed structure from the side, you need a Type 2, which adds lateral impact protection.",
+          "explanation": "A Type 2 helmet adds lateral impact protection, which matters in confined spaces, pits and tight clearances where you could clip your head from the side."
+        },
+        {
+          "questionText": "After inserting a rolled foam earplug, how long should you hold it in place while it expands and seals?",
+          "options": [
+            "30 to 60 seconds",
+            "10 to 20 seconds",
+            "Two to three minutes",
+            "Five to ten minutes"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M4 — Module 4: Hearing Protection",
+          "sourceQuote": "Insert the rolled plug fully so the end sits flush with or just inside the canal entrance, then hold it there for 30 to 60 seconds while the foam expands and seals.",
+          "explanation": "Hold the plug in place for 30 to 60 seconds while the foam expands and seals, then cup your hands over your ears to check the seal."
+        },
+        {
+          "questionText": "At what averaged noise level over eight hours is hearing protection a legal requirement under the Australian WHS exposure standard?",
+          "options": [
+            "75 dB(A)",
+            "95 dB(A)",
+            "85 dB(A)",
+            "105 dB(A)"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M4 — Module 4: Hearing Protection",
+          "sourceQuote": "Add an angle grinder or a demo saw and you are well above the Australian WHS exposure standard of 85 dB(A) averaged over eight hours.",
+          "explanation": "At or above 85 dB(A) averaged over eight hours, protection must actually bring exposure below the standard."
+        },
+        {
+          "questionText": "You will spend two hours applying and agitating a concentrated alkaline cleaner. Which gloves suit that task?",
+          "options": [
+            "Single-use nitrile gloves",
+            "Thick neoprene gloves",
+            "Disposable vinyl gloves",
+            "Double-layer latex gloves"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M5 — Module 5: Body Protection",
+          "sourceQuote": "When you are working with concentrated chemicals, acids, alkalis, or solvents, step up to thicker chemical-resistant nitrile or neoprene gloves.",
+          "explanation": "For concentrated chemicals and longer contact time, step up to thicker chemical-resistant nitrile or neoprene gloves rather than single-use gloves."
+        },
+        {
+          "questionText": "Which footwear does the lesson choose for sewage and Category 3 water work?",
+          "options": [
+            "Chemical rubber boots",
+            "Steel-capped safety boots",
+            "Slip-resistant fabric boots",
+            "Disposable boot covers"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M5 — Module 5: Body Protection",
+          "sourceQuote": "For sewage and Category 3 water work, chemical-resistant rubber boots are the correct choice because you can actually decontaminate them between zones.",
+          "explanation": "Chemical-resistant rubber boots can be decontaminated between zones. A fabric boot soaks up contaminated water and cannot be cleaned properly."
+        },
+        {
+          "questionText": "When donning a full set of PPE for a high-hazard task, where does the goggle strap sit?",
+          "options": [
+            "Below the respirator straps",
+            "Over the respirator valve",
+            "Above the respirator straps",
+            "Beneath the respirator facepiece"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M6 — Module 6: PPE Compatibility and Layering",
+          "sourceQuote": "As a general sequence for a high-hazard task: safety boots first, then coverall over the top with legs over the boot, then respirator fitted and fit-checked on a bare face before anything else goes near it, then goggles positioned so their strap sits above the respirator straps, then hood pulled forward over the goggle strap to hold everything in place, then gloves pulled on last with the cuff over the coverall sleeve.",
+          "explanation": "A goggle strap over the respirator strap can push the respirator seal away from your cheek."
+        },
+        {
+          "questionText": "Your half-face respirator smells of chemicals and a cartridge is discoloured. A colleague says twenty minutes under the house is fine. What do you do before going in?",
+          "options": [
+            "Fit-check, then proceed",
+            "Replace the cartridges",
+            "Wipe the facepiece",
+            "Limit entry time"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M7 — Module 7: PPE Inspection, Maintenance, and Storage",
+          "sourceQuote": "Chemical breakthrough odour means the cartridge has reached or exceeded its service life.",
+          "explanation": "Chemical breakthrough odour means the cartridge has reached or exceeded its service life. Replace it before entry, however short the task is."
+        },
+        {
+          "questionText": "Where does the lesson say you should store a respirator between jobs?",
+          "options": [
+            "Loose in the open van toolbox",
+            "Hung on the dashboard for airflow",
+            "Next to the chemical stock shelf",
+            "In a sealed bag or case"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M7 — Module 7: PPE Inspection, Maintenance, and Storage",
+          "sourceQuote": "Store respirators in a sealed bag or a hard case, away from direct sunlight and away from chemicals.",
+          "explanation": "A sealed bag or hard case keeps the respirator clean, uncompressed and out of UV and chemical vapours, which degrade the facepiece over time."
+        }
+      ]
+    }
+  ]
+}

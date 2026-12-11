@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-improving-indoor-air-quality-after-water-damage",
+  "disclaimer": "Educational assessment. This is a CARSI course and a CARSI credential, written as original Australian training.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026). Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "f707673b-a073-4a15-b46e-a0137857abcf",
+      "lessonTitle": "Course knowledge check",
+      "title": "Introduction to Improving Indoor Air Quality After Water Damage \u2014 Knowledge Check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "How soon can mould growth begin on saturated porous materials under the right conditions?",
+          "options": [
+            "Within 10 to 14 days",
+            "Within 24 to 48 hours",
+            "Within 6 to 10 weeks",
+            "Within 12 to 18 months"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M1 \u2014 Module 1: The Impact of Water Damage on Indoor Air Quality",
+          "sourceQuote": "Mould growth can begin on saturated porous materials within 24 to 48 hours under the right temperature and humidity conditions, and the spores are airborne before you can see a single spot of visible growth.",
+          "explanation": "Spores can be airborne before any visible growth appears, so a surface that looks dry does not mean the air is clean."
+        },
+        {
+          "questionText": "What determines the contamination profile on a water loss?",
+          "options": [
+            "The water source involved",
+            "The building's construction year",
+            "The drying equipment selected",
+            "The weather that week"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M1 \u2014 Module 1: The Impact of Water Damage on Indoor Air Quality",
+          "sourceQuote": "The water source determines the contamination profile, and the contamination profile determines how you work.",
+          "explanation": "The water source shapes the contamination profile, which in turn drives your PPE, containment approach and what you tell occupants."
+        },
+        {
+          "questionText": "What does an ATP meter give you on a surface after a water loss?",
+          "options": [
+            "The precise bacterial species identification",
+            "The surface moisture content percentage",
+            "The airborne spore count result",
+            "A quick biological contamination reading"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M2 \u2014 Module 2: Identifying Common Contaminants After Water Damage",
+          "sourceQuote": "An ATP meter measures adenosine triphosphate, the energy molecule present in all living biological material, and gives you a rapid contamination reading on surfaces like benchtops, flooring, and soft furnishings.",
+          "explanation": "ATP testing is a rapid screening tool; it does not identify specific bacteria, so formal sampling by a hygienist may still be needed."
+        },
+        {
+          "questionText": "Which field instrument measures VOC concentrations in real time?",
+          "options": [
+            "A thermal camera",
+            "A pinless meter",
+            "A PID instrument",
+            "A smoke pencil"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M2 \u2014 Module 2: Identifying Common Contaminants After Water Damage",
+          "sourceQuote": "A photoionisation detector, or PID, is your field instrument for measuring VOC concentrations in real time.",
+          "explanation": "A photoionisation detector is portable and tells you whether ventilation alone is enough or access to part of the building should be restricted."
+        },
+        {
+          "questionText": "When should you capture baseline readings and photographs on a water damage job?",
+          "options": [
+            "After the first drying day",
+            "Once equipment removal has started",
+            "At the final clearance visit",
+            "Before any equipment is placed"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M5 \u2014 Module 5: Documenting and Reporting Air Quality Improvements",
+          "sourceQuote": "Before you pick up a single piece of equipment on a water damage job, your documentation file needs to be open and your baseline needs to be captured.",
+          "explanation": "The baseline is the starting point every later claim about your work is measured against, so it is recorded before any equipment goes in."
+        },
+        {
+          "questionText": "A thermal camera shows a cold patch on a wall. What should you do before scoping demolition?",
+          "options": [
+            "Confirm it with a moisture meter reading",
+            "Scope demolition of the entire wall section",
+            "Assume it is a missing insulation batt",
+            "Rescan it again with the same camera"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M3 \u2014 Module 3: Tools and Techniques for Assessing Indoor Air Quality",
+          "sourceQuote": "Validate every thermal anomaly with a physical reading before you commit to demolition.",
+          "explanation": "The camera detects surface temperature differences, not water directly, so a cold patch could be a wet stud or missing insulation."
+        },
+        {
+          "questionText": "What is done to the outside of each sealed waste bag before it leaves the containment zone?",
+          "options": [
+            "Misted with fungicidal spray first",
+            "Dusted off with a brush",
+            "Wiped with a damp cloth",
+            "Re-bagged inside a clean sack"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M4 \u2014 Module 4: Remediation Techniques for Improving Indoor Air Quality",
+          "sourceQuote": "Wipe the outside of each bag with a damp cloth before it leaves the zone.",
+          "explanation": "A damp wipe removes spores clinging to the bag surface without throwing them back into the air as dry brushing would."
+        },
+        {
+          "questionText": "When can a mould-resistant encapsulant go onto treated timber framing?",
+          "options": [
+            "Immediately after demolition regardless of moisture",
+            "Once substrate moisture is confirmed acceptable",
+            "Before any cleaning, sealing contamination inside",
+            "Only following written insurer cost approval"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M4 \u2014 Module 4: Remediation Techniques for Improving Indoor Air Quality",
+          "sourceQuote": "After cleaning, a mould-resistant encapsulant can go onto treated timber framing or concrete, but only after you have confirmed the substrate moisture content is within acceptable limits.",
+          "explanation": "Applying encapsulant over wet timber is one of the most reliable ways to guarantee a callback, so check moisture readings first."
+        },
+        {
+          "questionText": "When is a follow-up re-inspection typically scheduled after equipment removal?",
+          "options": [
+            "On the final day before equipment removal",
+            "Six months after the file is closed",
+            "Five to seven days after equipment removal",
+            "Whenever the client next rings with concerns"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M5 \u2014 Module 5: Documenting and Reporting Air Quality Improvements",
+          "sourceQuote": "Schedule a re-inspection at an agreed interval, typically five to seven days after equipment removal, and re-test the same locations you logged throughout the job.",
+          "explanation": "Moisture can redistribute after drying, so you re-test the same locations to confirm the structure is stable before closing the file."
+        },
+        {
+          "questionText": "A flood-affected site has no fixed RCD at the switchboard. What should you use between the power point and your lead?",
+          "options": [
+            "A surge-protected power board plugged in at the wall",
+            "A heavy-duty extension lead run from another nearby circuit",
+            "Isolating the supply first so no protection is needed",
+            "A portable RCD tested and tagged to AS/NZS 3760"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M6 \u2014 Module 6: Health and Safety Practices for Technicians Working in Contaminated Environments",
+          "sourceQuote": "If the site does not have a fixed RCD installed at the switchboard, use a portable RCD adaptor rated to AS/NZS 3760 between the GPO and your lead.",
+          "explanation": "Isolating power does not make a flooded installation safe, so a tested portable RCD goes in before your first lead."
+        },
+        {
+          "questionText": "How should documentation for an insurer's assessor be written?",
+          "options": [
+            "Precise, sequential and specific enough to stand alone",
+            "Brief and general so the file stays short",
+            "Summarised verbally with the written file as backup",
+            "Written in technical language for other restoration contractors"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M7 \u2014 Module 7: Communicating Air Quality Findings to Clients and Insurers",
+          "sourceQuote": "For the insurer's assessor, the documentation needs to be precise, sequential, and specific enough to stand on its own without you in the room to explain it.",
+          "explanation": "Vague language is where scopes get cut and disputes start, so the report must say exactly what was done and why."
+        },
+        {
+          "questionText": "A hygienist is about to sample a mould-affected ceiling cavity. What should you do beforehand?",
+          "options": [
+            "Remove the visibly affected material to help them",
+            "Leave the area alone until they sample first",
+            "Clean all the surfaces so samples look better",
+            "Seal the cavity so spores stay inside it"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M9 \u2014 Module 9: Working with Hygienists, Assessors, and Other Specialists",
+          "sourceQuote": "That means not disturbing the affected area before they sample, keeping your containment barriers in place if they are already set up, providing them with your moisture logs and any air sampling you have already done, and being available to walk them through the site.",
+          "explanation": "Disturbing the area first removes the hygienist's ability to establish a meaningful baseline."
+        }
+      ]
+    }
+  ]
+}

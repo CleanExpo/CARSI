@@ -72,6 +72,12 @@ describe('GP-827 publish gate: a CEC course must have a quiz a learner can reach
     expect(assessmentBlockers(course(CEC_SLUG, { quiz: true, lesson: 'resource' }))).toEqual([]);
   });
 
+  it('refuses a CEC course with a second quiz no lesson links (completion needs every quiz passed)', () => {
+    const c = course(CEC_SLUG, { quiz: true, lesson: 'body' });
+    c.quizzes.push({ ...c.quizzes[0]!, id: '99999999-2222-4333-8444-555555555555', title: 'Orphan' });
+    expect(assessmentBlockers(c)).toEqual([expect.objectContaining({ check: 'assessment', message: expect.stringMatching(/Orphan/) })]);
+  });
+
   it('does not hold a course without CEC approval to it (it completes on lessons)', () => {
     expect(assessmentBlockers(course(NON_CEC_SLUG))).toEqual([]);
   });

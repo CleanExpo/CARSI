@@ -8,7 +8,7 @@
     {
       "quizId": "289149e1-ef7e-45f9-adcb-65f46445bda8",
       "lessonTitle": "Course knowledge check",
-      "title": "Introduction to Structural Drying Concepts — Knowledge Check",
+      "title": "Introduction to Structural Drying Concepts \u2014 Knowledge Check",
       "passPercentage": 80,
       "attemptsAllowed": 3,
       "questions": [
@@ -22,7 +22,7 @@
           ],
           "correctIndex": 2,
           "points": 1,
-          "sourceRef": "M1 — Building Science",
+          "sourceRef": "M1 \u2014 Building Science",
           "sourceQuote": "The plasterboard face can read dry on a surface moisture meter while the bottom plate sitting behind it is still saturated.",
           "explanation": "Different materials in a wall dry at different rates, so a dry face does not prove the framing behind it is dry."
         },
@@ -36,7 +36,7 @@
           ],
           "correctIndex": 0,
           "points": 1,
-          "sourceRef": "M1 — Building Science",
+          "sourceRef": "M1 \u2014 Building Science",
           "sourceQuote": "Capillary action pulls liquid water through porous materials along fine channels, which explains why you find wet plasterboard a metre above the flood line on a wall that was only ankle-deep in water.",
           "explanation": "Capillary action moves liquid water through porous materials, so wet board can sit well above the visible flood line."
         },
@@ -50,7 +50,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "sourceRef": "M2 — Drying Dynamics",
+          "sourceRef": "M2 \u2014 Drying Dynamics",
           "sourceQuote": "This is the first habit to build: before you adjust equipment, check your containment.",
           "explanation": "An uncontrolled variable such as an open door can undo the work of the equipment, so containment comes first."
         },
@@ -64,7 +64,7 @@
           ],
           "correctIndex": 3,
           "points": 1,
-          "sourceRef": "M2 — Drying Dynamics",
+          "sourceRef": "M2 \u2014 Drying Dynamics",
           "sourceQuote": "Moving air strips that boundary layer away and replaces it with drier air, which maintains the vapour pressure differential and keeps moisture moving.",
           "explanation": "Airflow across the wet surface removes the humid layer that would otherwise slow evaporation."
         },
@@ -78,7 +78,7 @@
           ],
           "correctIndex": 0,
           "points": 1,
-          "sourceRef": "M3 — Monitoring Structural Drying",
+          "sourceRef": "M3 \u2014 Monitoring Structural Drying",
           "sourceQuote": "The critical thing most newer techs miss is that pin meters are calibrated for softwood timber by default.",
           "explanation": "A pin meter is calibrated for softwood, so other materials need their own correction factor or the numbers mislead."
         },
@@ -92,7 +92,7 @@
           ],
           "correctIndex": 2,
           "points": 1,
-          "sourceRef": "M3 — Monitoring Structural Drying",
+          "sourceRef": "M3 \u2014 Monitoring Structural Drying",
           "sourceQuote": "You are drying to the reference standard for that specific building, not to a memorised figure.",
           "explanation": "The target is the reference reading of the same material in the same building, which reflects its normal condition."
         },
@@ -106,7 +106,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "sourceRef": "M4 — Drying Systems",
+          "sourceRef": "M4 \u2014 Drying Systems",
           "sourceQuote": "A blocked drain line or a full collection tank means the machine has stopped extracting entirely.",
           "explanation": "A machine can run and sound fine while a blocked drain or full tank means no moisture is leaving the building."
         },
@@ -120,7 +120,7 @@
           ],
           "correctIndex": 3,
           "points": 1,
-          "sourceRef": "M4 — Drying Systems",
+          "sourceRef": "M4 \u2014 Drying Systems",
           "sourceQuote": "Below roughly 15 degrees Celsius, the evaporator coil in a refrigerant dehumidifier can ice over and efficiency drops sharply.",
           "explanation": "In cold conditions a refrigerant coil can ice over, while a desiccant removes moisture whatever the temperature."
         },
@@ -134,7 +134,7 @@
           ],
           "correctIndex": 0,
           "points": 1,
-          "sourceRef": "M5 — Restorative Drying Standards",
+          "sourceRef": "M5 \u2014 Restorative Drying Standards",
           "sourceQuote": "But feeling dry and being at dry standard are two completely different things",
           "explanation": "Dry standard is a measured result compared with reference readings, not a sensation."
         },
@@ -148,23 +148,23 @@
           ],
           "correctIndex": 2,
           "points": 1,
-          "sourceRef": "M5 — Restorative Drying Standards",
+          "sourceRef": "M5 \u2014 Restorative Drying Standards",
           "sourceQuote": "A plateau is not just an inconvenience. It is diagnostic information, and your monitoring record is the tool that surfaces it.",
           "explanation": "A plateau tells you something is wrong, such as equipment placement, airflow or an unfound moisture source."
         },
         {
-          "questionText": "A clean-water supply pipe burst and went undetected for several days in warm weather. How should you decide the water category?",
+          "questionText": "What does the class of damage mainly determine on a job?",
           "options": [
-            "Keep it Category 1 as the source was clean",
-            "Assess it on the conditions found at first inspection",
-            "Treat anything over one day old as Category 3",
-            "Record the source category at the first call only"
+            "Containment and waste disposal duties",
+            "Contamination status of the source",
+            "Who bears liability for loss",
+            "Equipment loading and drying time"
           ],
-          "correctIndex": 1,
+          "correctIndex": 3,
           "points": 1,
-          "sourceRef": "M7 — Water Damage Classification and Categories",
-          "sourceQuote": "A Category 1 burst pipe that went undetected for several days in a warm climate is not a Category 1 situation by the time you walk through the door.",
-          "explanation": "Category can change over time, so it is based on current conditions and not only on the original source."
+          "sourceRef": "M7 \u2014 Water Damage Classification and Categories",
+          "sourceQuote": "Class determines your equipment loading: how many air movers, what dehumidifier capacity, and how long you should be planning for.",
+          "explanation": "Class describes how much moisture has travelled and absorbed, so it sets how much equipment you load and how long to plan for."
         },
         {
           "questionText": "An owner asks you to put a couple of fans in a wet kitchen and come back in a few days. What is the right explanation?",
@@ -176,7 +176,7 @@
           ],
           "correctIndex": 3,
           "points": 1,
-          "sourceRef": "M9 — Equipment Selection and Job-Site Setup",
+          "sourceRef": "M9 \u2014 Equipment Selection and Job-Site Setup",
           "sourceQuote": "You need to explain that the fans and the dehumidifier are a system, not alternatives.",
           "explanation": "Fans without dehumidification only raise humidity in the space and slow further evaporation from wet materials."
         }

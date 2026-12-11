@@ -410,27 +410,33 @@ function complianceBlockers(course: PublishGateCourse): PublishBlocker[] {
 /**
  * GP-827: a course whose completion needs a passed assessment (the GP-432 rule) must give the
  * learner one. The question "does this course need an assessment" is answered by the same
- * function the completion rule uses, so the two cannot disagree.
+ * function the completion rule uses, so the two cannot disagree. Completion needs a pass on
+ * EVERY quiz of the course, so every quiz must have questions and be linked by a lesson; one
+ * unreachable or empty quiz strands learners as surely as no quiz at all.
  */
 export function assessmentBlockers(course: PublishGateCourse): PublishBlocker[] {
   if (resolveLmsCourseCecHours({ slug: course.slug }) == null) return [];
-  const quizIds = new Set(course.quizzes.filter((q) => q.questions.length > 0).map((q) => q.id));
-  const reachable = course.modules.some((m) =>
-    m.lessons.some((l) => {
+  const linked = new Set<string>();
+  for (const m of course.modules) {
+    for (const l of m.lessons) {
       const id = extractQuizIdFromLesson(
         l.contentType,
         l.contentBody,
         Array.isArray(l.resources) ? (l.resources as { url?: string }[]) : []
       );
-      return id != null && quizIds.has(id);
-    })
-  );
-  if (reachable) return [];
+      if (id != null) linked.add(id);
+    }
+  }
+  const prefix = 'This course is on the IICRC CEC approvals register, so a learner completes it only by passing every quiz on it';
+  if (course.quizzes.length === 0) {
+    return [{ check: 'assessment', message: `${prefix}, and it has none. Add a quiz with questions and a quiz lesson that links it.` }];
+  }
+  const broken = course.quizzes.filter((q) => q.questions.length === 0 || !linked.has(q.id)).map((q) => q.title);
+  if (broken.length === 0) return [];
   return [
     {
       check: 'assessment',
-      message:
-        'This course is on the IICRC CEC approvals register, so a learner completes it only by passing an assessment, and it has no quiz a learner can reach. Add a quiz with questions and a quiz lesson that links it.',
+      message: `${prefix}, and ${broken.length === 1 ? 'this quiz has' : 'these quizzes have'} no questions or no lesson linking ${broken.length === 1 ? 'it' : 'them'} (${sample(broken)}). Give each quiz questions and a quiz lesson, or remove it.`,
     },
   ];
 }

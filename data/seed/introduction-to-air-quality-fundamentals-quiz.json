@@ -8,7 +8,7 @@
     {
       "quizId": "970911d3-e884-45ca-9117-51fbbe5dc18f",
       "lessonTitle": "Course knowledge check",
-      "title": "Introduction to Air Quality Fundamentals — Knowledge Check",
+      "title": "Introduction to Air Quality Fundamentals \u2014 Knowledge Check",
       "passPercentage": 80,
       "attemptsAllowed": 3,
       "questions": [
@@ -22,7 +22,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "sourceRef": "M1 — Understanding Indoor Air Quality (IAQ)",
+          "sourceRef": "M1 \u2014 Understanding Indoor Air Quality (IAQ)",
           "sourceQuote": "without isolating it can distribute contamination throughout the entire duct network",
           "explanation": "Running the ducted system without isolating it spreads contamination through the whole duct network, which is a bigger problem than the original job."
         },
@@ -36,7 +36,7 @@
           ],
           "correctIndex": 2,
           "points": 1,
-          "sourceRef": "M2 — Common Indoor Air Contaminants in Restoration and Cleaning",
+          "sourceRef": "M2 \u2014 Common Indoor Air Contaminants in Restoration and Cleaning",
           "sourceQuote": "Treat biological contamination as present until you have actual evidence otherwise.",
           "explanation": "You cannot see or smell all biological hazards, so the safe default is to treat them as present until evidence shows otherwise."
         },
@@ -50,7 +50,7 @@
           ],
           "correctIndex": 0,
           "points": 1,
-          "sourceRef": "M2 — Common Indoor Air Contaminants in Restoration and Cleaning",
+          "sourceRef": "M2 \u2014 Common Indoor Air Contaminants in Restoration and Cleaning",
           "sourceQuote": "A P2 respirator is the right tool for particulates. It does not protect you from solvent vapours.",
           "explanation": "Particulates and solvent vapours are different hazards, so the respiratory protection must match the specific chemical hazard."
         },
@@ -64,7 +64,7 @@
           ],
           "correctIndex": 3,
           "points": 1,
-          "sourceRef": "M3 — Ventilation and Air Exchange Principles",
+          "sourceRef": "M3 \u2014 Ventilation and Air Exchange Principles",
           "sourceQuote": "take the total airflow your equipment delivers in cubic metres per hour and divide it by the room volume in cubic metres",
           "explanation": "ACH is the equipment airflow in cubic metres per hour divided by the room volume in cubic metres."
         },
@@ -78,7 +78,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "sourceRef": "M3 — Ventilation and Air Exchange Principles",
+          "sourceRef": "M3 \u2014 Ventilation and Air Exchange Principles",
           "sourceQuote": "A tissue held near a seam should draw toward the containment, not flutter away from it.",
           "explanation": "A tissue that flutters away shows air is moving outward, which is the opposite of the negative pressure a contaminated zone needs."
         },
@@ -92,7 +92,7 @@
           ],
           "correctIndex": 0,
           "points": 1,
-          "sourceRef": "M4 — Air Quality Monitoring and Assessment Tools",
+          "sourceRef": "M4 \u2014 Air Quality Monitoring and Assessment Tools",
           "sourceQuote": "compare it against a dry reference reading from the same material in an unaffected area of the room",
           "explanation": "A reading only means something when it is compared with a dry reference reading from the same material."
         },
@@ -106,7 +106,7 @@
           ],
           "correctIndex": 2,
           "points": 1,
-          "sourceRef": "M4 — Air Quality Monitoring and Assessment Tools",
+          "sourceRef": "M4 \u2014 Air Quality Monitoring and Assessment Tools",
           "sourceQuote": "If counts are still elevated after you have had your air scrubber running for a full shift, something is still disturbing or releasing material into the air",
           "explanation": "Counts that stay high mean something is still disturbing or releasing material, so the source must be found before equipment comes out."
         },
@@ -120,23 +120,23 @@
           ],
           "correctIndex": 3,
           "points": 1,
-          "sourceRef": "M5 — Strategies to Improve and Maintain Air Quality",
+          "sourceRef": "M5 \u2014 Strategies to Improve and Maintain Air Quality",
           "sourceQuote": "Misting a surface before you disturb it, or damp wiping rather than dry brushing, dramatically reduces the particulate load you put into the air.",
           "explanation": "Wet methods suppress particulate at the source, which is the most practical first move."
         },
         {
-          "questionText": "At the end of a job your calibrated hygrometer reads above 60 percent relative humidity. What should you do before you leave?",
+          "questionText": "In a poorly ventilated space, which chemical cleaning agents should you reach for where the job allows?",
           "options": [
-            "Run a dehumidifier until the space is stable",
-            "Leave the space because the work is finished",
-            "Close the windows so the humidity cannot escape",
-            "Advise the client to run the air conditioning"
+            "Low-VOC cleaning products",
+            "High-solvent degreasing products",
+            "Scented deodorising products",
+            "Strongest available products"
           ],
           "correctIndex": 0,
           "points": 1,
-          "sourceRef": "M5 — Strategies to Improve and Maintain Air Quality",
-          "sourceQuote": "Check relative humidity with a calibrated hygrometer before you leave. If the reading is above 60 percent, run a dehumidifier until the space is stable",
-          "explanation": "Handing over a damp space hands over a mould problem that will come back, so humidity must be brought down first."
+          "sourceRef": "M5 \u2014 Strategies to Improve and Maintain Air Quality",
+          "sourceQuote": "When you are selecting chemical cleaning agents, reach for low-VOC products wherever the job allows.",
+          "explanation": "High-VOC products in a poorly ventilated space spike air quality readings and create a health risk, so low-VOC products are preferred."
         },
         {
           "questionText": "When should you replace the cartridges on a respirator?",
@@ -148,7 +148,7 @@
           ],
           "correctIndex": 2,
           "points": 1,
-          "sourceRef": "M6 — Personal Protective Equipment and Worker Safety for IAQ",
+          "sourceRef": "M6 \u2014 Personal Protective Equipment and Worker Safety for IAQ",
           "sourceQuote": "Cartridges have a service life and must be replaced according to the manufacturer's schedule, not when they start to smell.",
           "explanation": "By the time you can smell a vapour through a saturated cartridge you have already been exposed, so replacement follows the manufacturer's schedule."
         },
@@ -162,7 +162,7 @@
           ],
           "correctIndex": 3,
           "points": 1,
-          "sourceRef": "M7 — Containment, Clearance and Handover Procedures",
+          "sourceRef": "M7 \u2014 Containment, Clearance and Handover Procedures",
           "sourceQuote": "turn everything off and leave containment in place before you collect samples",
           "explanation": "Running equipment redistributes contaminants and can dilute airborne counts, giving a result that does not reflect real conditions."
         },
@@ -176,7 +176,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "sourceRef": "M9 — Documentation, Compliance and Client Communication for IAQ",
+          "sourceRef": "M9 \u2014 Documentation, Compliance and Client Communication for IAQ",
           "sourceQuote": "those results need to be back from the accredited lab before you issue any clearance statement",
           "explanation": "A clearance statement must reflect what was actually measured, so laboratory results come first when sampling was part of the scope."
         }

@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-monitoring-air-quality-on-the-job-site",
+  "disclaimer": "Educational assessment. This is a CARSI course and a CARSI credential, written as original Australian training.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026). Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "d3da3b01-a1f6-4f56-8231-eba1be0d8389",
+      "lessonTitle": "Course knowledge check",
+      "title": "Introduction to Monitoring Air Quality on the Job Site — Knowledge Check",
+      "description": "Twelve questions checking you can choose, use and document air quality monitoring on a restoration job.",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "A homeowner at the containment barrier says they can smell something strange. Which reply fits the lesson?",
+          "options": [
+            "That smell is normal during mould work",
+            "The assessor has already signed off scope",
+            "Our containment is fully sealed, nothing escapes",
+            "We are monitoring air inside and outside"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M1 — Module 1: Understanding Air Quality and Its Importance in Restoration",
+          "sourceQuote": "A good answer is, \"We are monitoring the air inside and outside the containment right now, and if anything crosses outside the work zone our equipment will flag it.\"",
+          "explanation": "A good reply points to live monitoring inside and outside the containment, which turns anxiety into confidence. Dismissing the smell or promising nothing escapes is not backed by data."
+        },
+        {
+          "questionText": "Before you break containment or start demolition, which readings do you establish first?",
+          "options": [
+            "Ambient readings outside the work zone",
+            "Spore trap results from inside containment",
+            "Post-remediation readings at the egress point",
+            "Dust readings beside the demolition area"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M1 — Module 1: Understanding Air Quality and Its Importance in Restoration",
+          "sourceQuote": "Before you break containment or start any demolition, establish your baseline air readings outside the work zone.",
+          "explanation": "Baseline readings are taken outside the work zone before containment is broken, so later readings have something to be compared against."
+        },
+        {
+          "questionText": "On a 1970s home, the owner says the plumber already ripped out the old pipe lagging. What is your first move?",
+          "options": [
+            "Bag the lagging, continue demolition",
+            "Stop work, book asbestos assessment",
+            "Start drying, assess asbestos later",
+            "Remove wet gyprock, test afterwards"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M2 — Module 2: Common Contaminants Found on Job Sites",
+          "sourceQuote": "Your first move is to stop, communicate clearly with the owner that you need an asbestos assessment before any further material removal, and document that conversation.",
+          "explanation": "Disturbed lagging in a 1970s home makes the asbestos risk more urgent, so you stop and get an assessment first."
+        },
+        {
+          "questionText": "A sewage loss has flooded a subfloor void. Which hazards does the lesson say sewage losses bring into the picture?",
+          "options": [
+            "Carbon monoxide and organic vapours",
+            "Low oxygen and carbon monoxide",
+            "Hydrogen sulfide gas and ammonia",
+            "Silica dust and lead dust"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M2 — Module 2: Common Contaminants Found on Job Sites",
+          "sourceQuote": "Sewage losses bring hydrogen sulfide and ammonia into the picture, particularly in confined spaces like subfloor voids or basement pump pits.",
+          "explanation": "Sewage losses bring hydrogen sulfide and ammonia into play, particularly in confined spaces such as subfloor voids, so a calibrated multi-gas meter is needed before entry."
+        },
+        {
+          "questionText": "You need to characterise a mould situation for a hygienist's report. Which instrument do you reach for?",
+          "options": [
+            "Air sampling pump",
+            "Particle counter unit",
+            "Four-gas monitor kit",
+            "Photoionisation detector unit"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M3 — Module 3: Tools and Equipment for Monitoring Air Quality",
+          "sourceQuote": "Your air sampling pump with spore trap cassettes is what you reach for when you need to actually characterise a mould situation for a report or a hygienist.",
+          "explanation": "A particle counter cannot identify particles. The pump with spore trap cassettes is what characterises mould."
+        },
+        {
+          "questionText": "How often should a four-gas monitor be calibrated with certified gas for confined space work?",
+          "options": [
+            "Whenever the display looks faulty",
+            "Once weekly on Monday morning",
+            "At the end of shift",
+            "Before each confined space entry"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M3 — Module 3: Tools and Equipment for Monitoring Air Quality",
+          "sourceQuote": "Your 4-gas monitor needs to be calibrated with certified calibration gas before every confined space entry, not once a week, not when you remember.",
+          "explanation": "The lesson is firm that calibration happens before every entry, not on a weekly or as-remembered basis."
+        },
+        {
+          "questionText": "A petrol generator is running inside an enclosed space and VOC readings are spiking. What is the first move?",
+          "options": [
+            "Issue respirators and carry on",
+            "Rotate workers every ten minutes",
+            "Shut off the source, ventilate",
+            "Add more air movers inside"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M4 — Module 4: Safety Measures and Protocols for Handling Poor Air Quality",
+          "sourceQuote": "If a client has been running a petrol-powered generator inside an enclosed space and VOC levels are spiking on your meter, the first move is to kill the source and ventilate, not to hand everyone a respirator and carry on.",
+          "explanation": "The hierarchy of controls puts removing the source first and PPE last."
+        },
+        {
+          "questionText": "None of your crew has been formally fit-tested for respirators. What does the lesson say should happen?",
+          "options": [
+            "Skip fit-testing when the masks are disposable",
+            "Get everyone fit-tested before the next job",
+            "Fit-test crews only after an exposure incident",
+            "Fit-test only the workers wearing full-face respirators"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M4 — Module 4: Safety Measures and Protocols for Handling Poor Air Quality",
+          "sourceQuote": "If your crew has not been formally fit-tested, that is a gap worth closing before the next job, not after.",
+          "explanation": "Fit-testing is not optional. A respirator that sits loosely on the wearer's face is not protecting anyone, so the gap is closed before the next job."
+        },
+        {
+          "questionText": "According to the lesson, what does a digital platform like Encircle or iAuditor give you that a site diary does not?",
+          "options": [
+            "GPS timestamps and photo attachment",
+            "Automatic clearance pass or fail",
+            "Live readings streamed from monitors",
+            "Built-in chain of custody forms"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M5 — Module 5: Documenting and Reporting Air Quality on Site",
+          "sourceQuote": "A site diary works, but a digital platform like Encircle or iAuditor gives you GPS timestamps and photo attachment in the same record, which is increasingly what insurers and project managers expect in Australia.",
+          "explanation": "A digital platform puts GPS timestamps and photos in the same record as the reading, which insurers and project managers increasingly expect."
+        },
+        {
+          "questionText": "Mid-job, a lab spore trap result comes back significantly above your outdoor baseline. What does the lesson say to do?",
+          "options": [
+            "Upgrade respirators and keep drying",
+            "Discuss it with homeowner first",
+            "Add air movers and continue",
+            "Notify insurer and record finding"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M6 — Module 6: Interpreting Monitoring Results and Making On-Site Decisions",
+          "sourceQuote": "If a spore trap result comes back from the lab showing counts significantly elevated above your outdoor baseline, that is not a paperwork problem, that is a scope change.",
+          "explanation": "An elevated lab result is a scope change, not a paperwork problem. You contact the insurer, document the finding and do not carry on with standard drying as though nothing happened."
+        },
+        {
+          "questionText": "A parent says her daughter has asthma and asks if the air is truly safe. After you explain your results plainly, what is the last step?",
+          "options": [
+            "Reassure her it will not trigger asthma",
+            "Point health questions back to their GP",
+            "Explain what the spore counts mean medically",
+            "Recommend an air purifier for her daughter"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M7 — Module 7: Communicating Air Quality Findings to Clients and Assessors",
+          "sourceQuote": "Then you follow up by pointing them back to their GP or specialist for any health questions, because that is not your lane.",
+          "explanation": "Explain the data in plain language, then send health questions back to the person's GP or specialist. Medical advice is outside a restoration technician's role."
+        },
+        {
+          "questionText": "Is a paper-based air monitoring log acceptable in Australia?",
+          "options": [
+            "No, digital records are mandatory",
+            "Yes, if countersigned by assessor",
+            "Yes, if complete and consistent",
+            "Yes, but only for homes"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M8 — Module 8: What you learnt",
+          "sourceQuote": "Cloud-based platforms with GPS timestamps are increasingly expected in the Australian market, but a thorough paper-based log is still legally acceptable if it is complete and consistent.",
+          "explanation": "Cloud platforms are increasingly expected, but a thorough paper log is still legally acceptable provided it is complete and consistent."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-applied-structural-drying",
+  "disclaimer": "Educational assessment. This is a CARSI course and a CARSI credential, written as original Australian training.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026). Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "df77f4c3-a9e4-4dcd-8393-21d6bb68d8e3",
+      "lessonTitle": "Course knowledge check",
+      "title": "Structural drying on the job knowledge check",
+      "description": "Twelve questions drawn from the lessons of Introduction to Applied Structural Drying. Score 80 percent or more to pass; you have three attempts.",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Air movers have run against a plasterboard wall for two days with little change in readings. What opens the cavity to airflow?",
+          "options": [
+            "Cut holes at the wall base",
+            "Add three more air movers outside",
+            "Turn the dehumidifier up to maximum",
+            "Run the air movers harder overnight"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M1 \u2014 Module 1: Building Components",
+          "sourceQuote": "You need to score the paper face or cut holes at the base of the wall to get airflow moving through the cavity.",
+          "explanation": "Pointing air at the face only dries the surface; the bottom plate can stay saturated until an airflow path is created."
+        },
+        {
+          "questionText": "How do you confirm a concrete slab is ready before floor coverings are reinstated?",
+          "options": [
+            "Surface feel and a visual colour check",
+            "A single pin reading on the surface",
+            "Calcium chloride dome tests or RH probes",
+            "Waiting exactly one week after the event"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M1 \u2014 Module 1: Building Components",
+          "sourceQuote": "If you or the builder are planning to reinstate floor coverings, you need to verify the slab is ready using calcium chloride dome tests or electronic relative humidity probes.",
+          "explanation": "A slab can keep releasing moisture vapour for weeks after it looks dry, so it is tested before new flooring is laid."
+        },
+        {
+          "questionText": "What moves water upward through wall linings during a flood event or rising damp?",
+          "options": [
+            "Hydrostatic pressure from soil",
+            "Capillary action in linings",
+            "Convection inside the cavity",
+            "Evaporation from the surface"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M2 \u2014 Module 2: Drying Dynamics",
+          "sourceQuote": "Conversely, a flood event or rising damp works in the opposite direction, wicking upward through wall linings by capillary action.",
+          "explanation": "Reading the pattern of moisture shows where water came from and where to place equipment."
+        },
+        {
+          "questionText": "Water has dropped into a subfloor void beneath particleboard decking. What is the most effective approach?",
+          "options": [
+            "Stack more air movers above floor",
+            "Seal the void and leave it",
+            "Raise room temperature, ignore the void",
+            "Get under and push dry air"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M2 \u2014 Module 2: Drying Dynamics",
+          "sourceQuote": "The underside of that deck and the tops of the joists sit in a damp, poorly ventilated space that you simply cannot reach effectively from above, no matter how many air movers you stack on the floor above.",
+          "explanation": "The void must be treated directly; if access is impossible, document that for the assessor and adjust expectations."
+        },
+        {
+          "questionText": "Why must the drain hose be connected and routed to a drain before you leave a dehumidifier overnight?",
+          "options": [
+            "The compressor overheats without a hose",
+            "Standing water slowly corrodes the coils",
+            "A full tank stops the unit",
+            "Insurers require hoses on every unit"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M3 \u2014 Module 3: Drying Equipment",
+          "sourceQuote": "Make sure the drain hose is connected and routed to an appropriate drain before you leave site, because a dehumidifier that fills its tank and shuts off overnight has just wasted eight hours of drying time.",
+          "explanation": "A full tank switches the machine off, so the room stops drying for hours; a connected drain lets it run all night."
+        },
+        {
+          "questionText": "In a typical room with wet walls and a wet floor, how are air movers positioned?",
+          "options": [
+            "Around the perimeter, aimed at wall bases",
+            "Clustered in the room centre pointing upward",
+            "Stacked in one corner facing the ceiling",
+            "Aimed straight at the middle wall face"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M3 \u2014 Module 3: Drying Equipment",
+          "sourceQuote": "In a typical residential room with wet walls and floor, run the air movers around the perimeter with each unit aimed at the adjacent wall base.",
+          "explanation": "This creates a vortex effect that speeds evaporation from the floor and the wall face at the same time."
+        },
+        {
+          "questionText": "At what height should a flood cut be made in saturated plasterboard?",
+          "options": [
+            "50 to 100 mm below waterline",
+            "Exactly level with the visible waterline",
+            "Always at standard skirting board height",
+            "300 to 400 mm above waterline"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M4 \u2014 Module 4: Drying Techniques",
+          "sourceQuote": "The rule is straightforward: cut horizontally at 300 to 400 mm above the visible waterline, and cut to stud centres wherever you can.",
+          "explanation": "Cutting above the visible waterline removes all wet material, and cutting to stud centres makes reinstatement easier."
+        },
+        {
+          "questionText": "Why should you resist blasting heat and airflow at a cupping glued-down hardwood surface?",
+          "options": [
+            "Surface stress splits the boards",
+            "Heat damages the concrete slab",
+            "Boards absorb moisture from airflow",
+            "Airflow cools the room excessively"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M4 \u2014 Module 4: Drying Techniques",
+          "sourceQuote": "Over-drying the surface while moisture is still trapped beneath creates differential drying stress that can split boards or cause permanent distortion.",
+          "explanation": "Drying mats draw moisture from beneath in a controlled way, and daily cup and bow measurements confirm progress."
+        },
+        {
+          "questionText": "When should monitoring readings be written into the job record?",
+          "options": [
+            "Back at the office that evening",
+            "At the end of each week",
+            "Only when the insurer requests them",
+            "Right when each reading is taken"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M5 \u2014 Module 5: Monitoring and Documenting",
+          "sourceQuote": "If you were on site Tuesday at 10 am and took readings, you write them down Tuesday at 10 am.",
+          "explanation": "Readings cannot be reconstructed from memory and called a professional record."
+        },
+        {
+          "questionText": "Room RH is 68 per cent at 17 degrees Celsius although collection volume is reasonable. What is the likely fix?",
+          "options": [
+            "Open the windows for fresh air",
+            "Remove the dehumidifier from the room",
+            "Warm the room using a heater",
+            "Switch off equipment overnight to cool"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M7 \u2014 Module 7: Psychrometrics in Practice",
+          "sourceQuote": "What you are looking at is a drying environment where the temperature is too low to drive effective evaporation.",
+          "explanation": "Warm air holds more moisture, so raising the temperature toward 24 to 26 degrees Celsius lets materials release moisture faster."
+        },
+        {
+          "questionText": "Why is the carpet restorability decision deferred until after extraction and inspection?",
+          "options": [
+            "Cleaning chemicals cannot be applied sooner",
+            "The owner decides before extraction starts",
+            "Wet carpet cannot be assessed accurately",
+            "Insurers prefer decisions after the drying"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M8 \u2014 Module 8: Assessing Restorability and Scope",
+          "sourceQuote": "The carpet restorability decision gets deferred to extraction and inspection, which is the correct call because you cannot assess a wet, compressed carpet accurately in-situ.",
+          "explanation": "The swollen particleboard is recommended for replacement now, but carpet can only be judged once it is extracted and cleaned."
+        },
+        {
+          "questionText": "Mould is visible on timber framing during assessment. What does this do to the scope?",
+          "options": [
+            "Standard drying alone remains enough regardless",
+            "Treat contamination before closing the cavity",
+            "All framing must be fully replaced",
+            "The scope stays exactly as written"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M8 \u2014 Module 8: Assessing Restorability and Scope",
+          "sourceQuote": "You now have a contamination issue that needs to be addressed before the cavity is closed.",
+          "explanation": "Visible mould means the job is no longer a straight structural dry, so the scope changes."
+        }
+      ]
+    }
+  ]
+}
