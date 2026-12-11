@@ -170,10 +170,10 @@
         {
           "questionText": "Which datalogger mistake does the lesson warn you about?",
           "options": [
-            "Mounting the logger at ceiling height",
+            "Logging every five minutes, not hourly",
             "Setting the wrong date or time",
-            "Placing the logger beside a window",
-            "Covering the sensor with a cloth"
+            "Downloading the data before each visit",
+            "Leaving the logger on site overnight"
           ],
           "correctIndex": 1,
           "points": 1,
