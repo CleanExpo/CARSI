@@ -92,11 +92,18 @@ async function main(): Promise<number> {
       return 0;
     }
 
-    await prisma.$transaction(async (tx) => {
-      for (const [i, target] of targets.entries()) {
-        await applyKnowledgeCheck(tx as unknown as KnowledgeCheckWriteDb, target, files[i]!);
-      }
-    });
+    // One transaction for every target, so a refusal or failure on any course writes nothing.
+    // Prisma's default interactive-transaction timeout is 5 s; --all runs about 30 awaited
+    // statements per course (~800 in all), so the default would roll back over a remote link.
+    // 5 minutes covers ~350 ms per statement; maxWait covers pool contention at the start.
+    await prisma.$transaction(
+      async (tx) => {
+        for (const [i, target] of targets.entries()) {
+          await applyKnowledgeCheck(tx as unknown as KnowledgeCheckWriteDb, target, files[i]!);
+        }
+      },
+      { maxWait: 15_000, timeout: 300_000 }
+    );
     committed = true;
 
     for (const [i, target] of targets.entries()) {
