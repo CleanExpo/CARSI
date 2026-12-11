@@ -141,10 +141,10 @@
         {
           "questionText": "A building manager asks how long the job will take before you have mapped moisture. What is the best answer?",
           "options": [
-            "Commit to a written timeline",
-            "Give a firm number now",
-            "Quote the last job's timeline",
-            "Offer a broad range now"
+            "Promise a written timeline once mapping is done",
+            "Give a firm completion date before mapping starts",
+            "Quote the timeline from your last similar job",
+            "Estimate from floor area and revise it later"
           ],
           "correctIndex": 0,
           "points": 1,

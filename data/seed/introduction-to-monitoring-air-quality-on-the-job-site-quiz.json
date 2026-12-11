@@ -84,18 +84,18 @@
           "explanation": "A particle counter cannot identify particles. The pump with spore trap cassettes is what characterises mould."
         },
         {
-          "questionText": "How often should a four-gas monitor be calibrated with certified gas for confined space work?",
+          "questionText": "What must you verify on your air sampling pump against the manufacturer's specification before you use it?",
           "options": [
-            "Whenever the display looks faulty",
-            "Once weekly on Monday morning",
-            "At the end of shift",
-            "Before each confined space entry"
+            "Its battery runtime",
+            "Its cassette type",
+            "Its sampling height",
+            "Its flow rate"
           ],
           "correctIndex": 3,
           "points": 1,
           "sourceRef": "M3 — Module 3: Tools and Equipment for Monitoring Air Quality",
-          "sourceQuote": "Your 4-gas monitor needs to be calibrated with certified calibration gas before every confined space entry, not once a week, not when you remember.",
-          "explanation": "The lesson is firm that calibration happens before every entry, not on a weekly or as-remembered basis."
+          "sourceQuote": "Your air sampling pump needs its flow rate verified against the manufacturer's specification before you use it, because a pump running outside its rated flow produces a sample that is not valid.",
+          "explanation": "A pump running outside its rated flow produces an invalid sample, so the lab's spore count per cubic metre would be wrong."
         },
         {
           "questionText": "A petrol generator is running inside an enclosed space and VOC readings are spiking. What is the first move?",

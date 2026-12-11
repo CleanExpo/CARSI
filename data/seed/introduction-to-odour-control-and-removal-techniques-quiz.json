@@ -56,10 +56,10 @@
           "explanation": "A running air handler pulls contaminated air from the source zone and pushes it through the duct network within minutes, so the HVAC system is shut down before anything else."
         },
         {
-          "questionText": "You are moving in and out of a sewage containment zone. Which feature stops odour-laden air being pushed into the clean areas?",
+          "questionText": "You are moving in and out of a sewage containment zone. What stops odour-laden air being pushed into the clean areas?",
           "options": [
             "A closed bedroom door",
-            "A single poly flap",
+            "A single zipper doorway",
             "A two-stage poly airlock",
             "A sealer-based barrier coat"
           ],
@@ -102,8 +102,8 @@
           "options": [
             "We clean first, then fog",
             "We fog now, clean later",
-            "We fog twice, skip cleaning",
-            "We fog once, then wait"
+            "We ventilate overnight, then fog",
+            "We fog today, then recheck"
           ],
           "correctIndex": 0,
           "points": 1,

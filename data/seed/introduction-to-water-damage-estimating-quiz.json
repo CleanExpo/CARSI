@@ -113,10 +113,10 @@
         {
           "questionText": "An insurer queries one of your line items. What is the best response?",
           "options": [
-            "Withdraw the questioned line item",
-            "Escalate the dispute to management",
+            "Drop it to keep peace",
+            "Merge it into another line",
             "Reply with facts and evidence",
-            "Offer an immediate price discount"
+            "Halve the quantity to compromise"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -141,10 +141,10 @@
         {
           "questionText": "Occupied tenancies restrict your working hours on a tendered job. How should your bid treat this?",
           "options": [
-            "Allow a realistic amount for it",
-            "Leave it out to stay competitive",
-            "Price it later as a variation",
-            "Cover it from your own margin"
+            "Price in a specific allowance for it",
+            "Leave it out and absorb the cost",
+            "Raise it later as a variation claim",
+            "Negotiate the hours after winning the job"
           ],
           "correctIndex": 0,
           "points": 1,
@@ -167,12 +167,12 @@
           "explanation": "Before you remove anything that reveals concealed damage, stop and document it with photographs and readings so a supplement can be approved."
         },
         {
-          "questionText": "On top of direct costs, what must your price also recover?",
+          "questionText": "Which cost sits on top of your direct costs in a price build-up?",
           "options": [
-            "The excess the customer must pay",
-            "Overheads such as vehicles and licensing",
-            "GST collected for the tax office",
-            "The assessor's inspection and review fees"
+            "Labour at the applicable award rate",
+            "Overheads such as insurance and admin",
+            "Materials at the quoted supplier price",
+            "Equipment hire or depreciation if owned"
           ],
           "correctIndex": 1,
           "points": 1,

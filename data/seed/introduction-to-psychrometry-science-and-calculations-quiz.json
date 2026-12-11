@@ -140,12 +140,12 @@
           "explanation": "Outdoor dew point above indoor means ventilation loads the zone with moisture. The building stays closed and the dehumidifiers carry the full evaporative load."
         },
         {
-          "questionText": "A subfloor in a Melbourne winter sits below 15 degrees Celsius. Which dehumidifier outperforms the other there?",
+          "questionText": "A subfloor in a Melbourne winter sits below 15 degrees Celsius. Which dehumidifier type holds its performance there?",
           "options": [
             "Desiccant unit",
             "Refrigerant unit",
-            "Air movers",
-            "Ventilation fans"
+            "Condensing unit",
+            "Heat-pump unit"
           ],
           "correctIndex": 0,
           "points": 1,
@@ -168,12 +168,12 @@
           "explanation": "Calling a job dry because the air feels dry or the dehumidifier collects little water is not documentation."
         },
         {
-          "questionText": "What goes wrong when a datalogger is deployed with the wrong date or time set?",
+          "questionText": "Which datalogger mistake does the lesson warn you about?",
           "options": [
-            "The logger overwrites its earlier readings",
-            "Timestamps do not match visit records",
-            "The battery drains within an hour",
-            "The meter calibration quietly expires early"
+            "Mounting the logger at ceiling height",
+            "Setting the wrong date or time",
+            "Placing the logger beside a window",
+            "Covering the sensor with a cloth"
           ],
           "correctIndex": 1,
           "points": 1,

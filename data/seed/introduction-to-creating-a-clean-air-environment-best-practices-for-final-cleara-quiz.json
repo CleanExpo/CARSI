@@ -8,7 +8,7 @@
     {
       "quizId": "0ad7c2e3-09d5-45b1-9433-7945c1648929",
       "lessonTitle": "Course knowledge check",
-      "title": "Introduction to Creating a Clean Air Environment: Best Practices for Final Clearance and Handover \u2014 Knowledge Check",
+      "title": "Introduction to Creating a Clean Air Environment: Best Practices for Final Clearance and Handover — Knowledge Check",
       "passPercentage": 80,
       "attemptsAllowed": 3,
       "questions": [
@@ -17,28 +17,28 @@
           "options": [
             "A visual check is enough once equipment leaves",
             "Spores have no smell so sampling is required",
-            "Smell is a reliable guide for low concentrations",
+            "Sampling is needed only when odour returns later",
             "Moisture readings alone prove the air is clean"
           ],
           "correctIndex": 1,
           "points": 1,
-          "sourceRef": "M1 \u2014 Module 1: The Importance of Final Clearance in Air Quality Remediation",
+          "sourceRef": "M1 — Module 1: The Importance of Final Clearance in Air Quality Remediation",
           "sourceQuote": "The right answer is to explain, calmly and plainly, that visible clearance is not enough, that airborne mould spores at low concentrations have no smell and no visible presence, and that you need sampling results to confirm the space is genuinely safe.",
           "explanation": "Low concentrations of airborne spores have no smell and no visible presence, so only sampling results confirm the space is safe."
         },
         {
-          "questionText": "Why must clearance samples be taken only after containment is down and negative air machines are off?",
+          "questionText": "Which sample locations does the lesson say a clearance needs?",
           "options": [
-            "Pumps cannot operate near negative air machines",
-            "Laboratories reject any samples from containment areas",
-            "Insurers prohibit sampling before the third day",
-            "Results would not reflect normal occupied conditions"
+            "A single central hallway sample",
+            "Samples taken only inside containment",
+            "Only the remediated room itself",
+            "Affected, adjacent and occupied zones"
           ],
           "correctIndex": 3,
           "points": 1,
-          "sourceRef": "M2 \u2014 Module 2: The Role of Air Quality Testing in Final Clearance",
-          "sourceQuote": "The conditions at the time of testing have to reflect how the building will actually be used once the occupants move back in.",
-          "explanation": "You are testing the air the occupants will breathe, not the air that exists while remediation equipment is still doing the work."
+          "sourceRef": "M2 — Module 2: The Role of Air Quality Testing in Final Clearance",
+          "sourceQuote": "You need samples from the areas that were directly affected, from adjacent spaces where cross-contamination was a realistic risk, and from the critical zones where occupants spend the most time, bedrooms, living areas, and return air plenums.",
+          "explanation": "A single hallway sample is not a clearance. You sample the affected areas, adjacent spaces and the zones where occupants spend the most time."
         },
         {
           "questionText": "What does Condition 1 mean for mould clearance sampling?",
@@ -50,21 +50,21 @@
           ],
           "correctIndex": 0,
           "points": 1,
-          "sourceRef": "M2 \u2014 Module 2: The Role of Air Quality Testing in Final Clearance",
+          "sourceRef": "M2 — Module 2: The Role of Air Quality Testing in Final Clearance",
           "sourceQuote": "For mould jobs, the target is what the industry refers to as Condition 1, meaning indoor spore types and concentrations are similar to or lower than the outdoor reference, with no unusual species present indoors.",
           "explanation": "Condition 1 compares indoor spore types and concentrations against the outdoor reference, with no unusual species present indoors."
         },
         {
-          "questionText": "A corner looks dry to the eye but your moisture meter reads elevated. What should you do?",
+          "questionText": "Your moisture meter reads elevated in a corner that looks dry. What do you do before sign-off?",
           "options": [
-            "Trust the visual inspection",
-            "Wait another full week",
-            "Trust the meter reading",
-            "Mark the corner dry"
+            "Average it with nearby readings",
+            "Sign off with a note",
+            "Trust the meter, not appearance",
+            "Repeat the visual check closer"
           ],
           "correctIndex": 2,
           "points": 1,
-          "sourceRef": "M3 \u2014 Module 3: Visual Inspections and Documentation for Final Handover",
+          "sourceRef": "M3 — Module 3: Visual Inspections and Documentation for Final Handover",
           "sourceQuote": "If your moisture meter is still reading elevated in a corner that looks dry to the eye, trust the meter.",
           "explanation": "A surface can look fine and still be damp enough to restart a mould problem, so the visual and instrumental data must line up before sign-off."
         },
@@ -74,11 +74,11 @@
             "Assume the client already understands the exclusion",
             "Mention it verbally to the occupant only",
             "Record in writing that it was excluded",
-            "Clean the ducts without telling the client"
+            "Rely on the signed work order alone"
           ],
           "correctIndex": 2,
           "points": 1,
-          "sourceRef": "M3 \u2014 Module 3: Visual Inspections and Documentation for Final Handover",
+          "sourceRef": "M3 — Module 3: Visual Inspections and Documentation for Final Handover",
           "sourceQuote": "If the HVAC was outside the agreed scope, that is fine, but write it down explicitly.",
           "explanation": "A written statement that the HVAC system was not included in the scope prevents a harder conversation if the smell returns later."
         },
@@ -92,7 +92,7 @@
           ],
           "correctIndex": 0,
           "points": 1,
-          "sourceRef": "M4 \u2014 Module 4: Final Clearance Equipment and Tools",
+          "sourceRef": "M4 — Module 4: Final Clearance Equipment and Tools",
           "sourceQuote": "The sequence is non-negotiable: vacuum before you wipe, and work from ceiling to floor.",
           "explanation": "Working from ceiling to floor captures dislodged dust on the way down so it does not land on surfaces you have already cleaned."
         },
@@ -106,7 +106,7 @@
           ],
           "correctIndex": 3,
           "points": 1,
-          "sourceRef": "M4 \u2014 Module 4: Final Clearance Equipment and Tools",
+          "sourceRef": "M4 — Module 4: Final Clearance Equipment and Tools",
           "sourceQuote": "Every affected material needs to be checked and compared against a reference reading from an unaffected area in the same building.",
           "explanation": "Only a reference reading from unaffected material in the same building shows what dry looks like for that material and climate."
         },
@@ -115,12 +115,12 @@
           "options": [
             "Confirming the client accepts the final invoice amount today",
             "Making sure the client understands the work and results",
-            "Collecting the keys and returning the site to occupants",
-            "Explaining how the equipment was priced and hired out"
+            "Reassuring the client that the job went perfectly well",
+            "Securing a positive review and referrals for future work"
           ],
           "correctIndex": 1,
           "points": 1,
-          "sourceRef": "M5 \u2014 Module 5: Best Practices for Handover and Client Communication",
+          "sourceRef": "M5 — Module 5: Best Practices for Handover and Client Communication",
           "sourceQuote": "It is to make sure they genuinely understand what was done, what the results mean, and what they need to do going forward.",
           "explanation": "Handover is about informing the client of what was done, what the results mean and what they need to do next, not about selling the job."
         },
@@ -134,7 +134,7 @@
           ],
           "correctIndex": 0,
           "points": 1,
-          "sourceRef": "M6 \u2014 Module 6: Understanding Contaminants and Their Impact on Indoor Air Quality",
+          "sourceRef": "M6 — Module 6: Understanding Contaminants and Their Impact on Indoor Air Quality",
           "sourceQuote": "The three main categories you will deal with on restoration jobs are particulate matter, biological contaminants, and chemical contaminants.",
           "explanation": "Each category has a different source, behaviour in the air and detection method, so you match your testing to the contaminants relevant to the job."
         },
@@ -148,7 +148,7 @@
           ],
           "correctIndex": 2,
           "points": 1,
-          "sourceRef": "M7 \u2014 Module 7: Containment, Ventilation and Negative Pressure During Remediation",
+          "sourceRef": "M7 — Module 7: Containment, Ventilation and Negative Pressure During Remediation",
           "sourceQuote": "The rule is simple: fresh air enters on the opposite side of the containment from your exhaust point.",
           "explanation": "Placing the entry opposite the exhaust makes incoming air sweep across the whole work zone, so there are no dead spots."
         },
@@ -162,7 +162,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "sourceRef": "M7 \u2014 Module 7: Containment, Ventilation and Negative Pressure During Remediation",
+          "sourceRef": "M7 — Module 7: Containment, Ventilation and Negative Pressure During Remediation",
           "sourceQuote": "run your negative air machines and air scrubbers for a settling period, a minimum of four hours as a general guide",
           "explanation": "The settling period lets particles disturbed in the final clean be captured before samples are pulled, aligned with any practitioner specification."
         },
@@ -176,7 +176,7 @@
           ],
           "correctIndex": 3,
           "points": 1,
-          "sourceRef": "M9 \u2014 Module 9: Regulatory Obligations and Duty of Care in Air Quality Remediation",
+          "sourceRef": "M9 — Module 9: Regulatory Obligations and Duty of Care in Air Quality Remediation",
           "sourceQuote": "You document what you found with photographs, you notify the client and the insurer in writing, and you do not proceed until a licensed asbestos assessor has attended.",
           "explanation": "Work in that area stops immediately until a licensed asbestos assessor has attended; this is both a legal obligation and a professional responsibility."
         }

@@ -30,9 +30,9 @@
         {
           "questionText": "Why does the lesson tell you to keep a small supply of spare respirators in your kit?",
           "options": [
-            "So workers can swap them between each job",
-            "So customers can borrow one when they enter",
-            "So every room gets a brand new one",
+            "So visitors on site can be protected too",
+            "So every job starts with a new one",
+            "So fit testing can be done on site",
             "So nobody pushes on with a spent respirator"
           ],
           "correctIndex": 3,
@@ -70,18 +70,18 @@
           "explanation": "Irrigation runs for at least 15 minutes and does not stop early because it seems to be improving."
         },
         {
-          "questionText": "You are going into a pit with tight lateral clearances. Which helmet does the lesson say you need?",
+          "questionText": "A helmet has taken a significant knock but shows no visible damage. What does the lesson say to do?",
           "options": [
-            "A hard-hat with chinstrap",
-            "A lightweight bump cap",
-            "A Type 1 helmet",
-            "A Type 2 helmet"
+            "Keep it if shell looks intact",
+            "Replace only the harness and fittings",
+            "Downgrade it to indoor light work",
+            "Replace it despite no visible damage"
           ],
           "correctIndex": 3,
           "points": 1,
           "sourceRef": "M3 — Module 3: Head Protection",
-          "sourceQuote": "If you are going into a confined space, a pit, or anywhere with tight lateral clearances where you could clip your head on a fixed structure from the side, you need a Type 2, which adds lateral impact protection.",
-          "explanation": "A Type 2 helmet adds lateral impact protection, which matters in confined spaces, pits and tight clearances where you could clip your head from the side."
+          "sourceQuote": "If a helmet has taken a significant knock, even if you cannot see any damage, replace it.",
+          "explanation": "An impact can fracture the internal structure without leaving a visible mark on the outside, so a helmet that has taken a significant knock is replaced."
         },
         {
           "questionText": "After inserting a rolled foam earplug, how long should you hold it in place while it expands and seals?",
@@ -170,10 +170,10 @@
         {
           "questionText": "Where does the lesson say you should store a respirator between jobs?",
           "options": [
-            "Loose in the open van toolbox",
-            "Hung on the dashboard for airflow",
-            "Next to the chemical stock shelf",
-            "In a sealed bag or case"
+            "Hung on a hook inside the cab",
+            "Loose in a drawer with spare filters",
+            "In a toolbox beside the cleaning chemicals",
+            "In a sealed bag or hard case"
           ],
           "correctIndex": 3,
           "points": 1,

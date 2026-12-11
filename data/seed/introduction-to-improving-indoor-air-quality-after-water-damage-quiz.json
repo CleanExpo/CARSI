@@ -8,23 +8,23 @@
     {
       "quizId": "f707673b-a073-4a15-b46e-a0137857abcf",
       "lessonTitle": "Course knowledge check",
-      "title": "Introduction to Improving Indoor Air Quality After Water Damage \u2014 Knowledge Check",
+      "title": "Introduction to Improving Indoor Air Quality After Water Damage — Knowledge Check",
       "passPercentage": 80,
       "attemptsAllowed": 3,
       "questions": [
         {
-          "questionText": "How soon can mould growth begin on saturated porous materials under the right conditions?",
+          "questionText": "Particleboard, MDF and flooring adhesive are stable when dry. What can they begin to release if held wet for an extended period?",
           "options": [
-            "Within 10 to 14 days",
-            "Within 24 to 48 hours",
-            "Within 6 to 10 weeks",
-            "Within 12 to 18 months"
+            "Carbon monoxide gas",
+            "Volatile organic compounds",
+            "Silica dust particles",
+            "Hydrogen sulphide gas"
           ],
           "correctIndex": 1,
           "points": 1,
-          "sourceRef": "M1 \u2014 Module 1: The Impact of Water Damage on Indoor Air Quality",
-          "sourceQuote": "Mould growth can begin on saturated porous materials within 24 to 48 hours under the right temperature and humidity conditions, and the spores are airborne before you can see a single spot of visible growth.",
-          "explanation": "Spores can be airborne before any visible growth appears, so a surface that looks dry does not mean the air is clean."
+          "sourceRef": "M1 — Module 1: The Impact of Water Damage on Indoor Air Quality",
+          "sourceQuote": "Wet them and hold them at elevated moisture content for an extended period, and they can begin off-gassing VOCs as the moisture breaks down their chemical structure.",
+          "explanation": "Wet building materials can off-gas volatile organic compounds, so VOC release sits alongside mould and bacterial risk in your assessment."
         },
         {
           "questionText": "What determines the contamination profile on a water loss?",
@@ -36,7 +36,7 @@
           ],
           "correctIndex": 0,
           "points": 1,
-          "sourceRef": "M1 \u2014 Module 1: The Impact of Water Damage on Indoor Air Quality",
+          "sourceRef": "M1 — Module 1: The Impact of Water Damage on Indoor Air Quality",
           "sourceQuote": "The water source determines the contamination profile, and the contamination profile determines how you work.",
           "explanation": "The water source shapes the contamination profile, which in turn drives your PPE, containment approach and what you tell occupants."
         },
@@ -50,7 +50,7 @@
           ],
           "correctIndex": 3,
           "points": 1,
-          "sourceRef": "M2 \u2014 Module 2: Identifying Common Contaminants After Water Damage",
+          "sourceRef": "M2 — Module 2: Identifying Common Contaminants After Water Damage",
           "sourceQuote": "An ATP meter measures adenosine triphosphate, the energy molecule present in all living biological material, and gives you a rapid contamination reading on surfaces like benchtops, flooring, and soft furnishings.",
           "explanation": "ATP testing is a rapid screening tool; it does not identify specific bacteria, so formal sampling by a hygienist may still be needed."
         },
@@ -64,7 +64,7 @@
           ],
           "correctIndex": 2,
           "points": 1,
-          "sourceRef": "M2 \u2014 Module 2: Identifying Common Contaminants After Water Damage",
+          "sourceRef": "M2 — Module 2: Identifying Common Contaminants After Water Damage",
           "sourceQuote": "A photoionisation detector, or PID, is your field instrument for measuring VOC concentrations in real time.",
           "explanation": "A photoionisation detector is portable and tells you whether ventilation alone is enough or access to part of the building should be restricted."
         },
@@ -78,7 +78,7 @@
           ],
           "correctIndex": 3,
           "points": 1,
-          "sourceRef": "M5 \u2014 Module 5: Documenting and Reporting Air Quality Improvements",
+          "sourceRef": "M5 — Module 5: Documenting and Reporting Air Quality Improvements",
           "sourceQuote": "Before you pick up a single piece of equipment on a water damage job, your documentation file needs to be open and your baseline needs to be captured.",
           "explanation": "The baseline is the starting point every later claim about your work is measured against, so it is recorded before any equipment goes in."
         },
@@ -92,7 +92,7 @@
           ],
           "correctIndex": 0,
           "points": 1,
-          "sourceRef": "M3 \u2014 Module 3: Tools and Techniques for Assessing Indoor Air Quality",
+          "sourceRef": "M3 — Module 3: Tools and Techniques for Assessing Indoor Air Quality",
           "sourceQuote": "Validate every thermal anomaly with a physical reading before you commit to demolition.",
           "explanation": "The camera detects surface temperature differences, not water directly, so a cold patch could be a wet stud or missing insulation."
         },
@@ -102,11 +102,11 @@
             "Misted with fungicidal spray first",
             "Dusted off with a brush",
             "Wiped with a damp cloth",
-            "Re-bagged inside a clean sack"
+            "Left as is once sealed"
           ],
           "correctIndex": 2,
           "points": 1,
-          "sourceRef": "M4 \u2014 Module 4: Remediation Techniques for Improving Indoor Air Quality",
+          "sourceRef": "M4 — Module 4: Remediation Techniques for Improving Indoor Air Quality",
           "sourceQuote": "Wipe the outside of each bag with a damp cloth before it leaves the zone.",
           "explanation": "A damp wipe removes spores clinging to the bag surface without throwing them back into the air as dry brushing would."
         },
@@ -120,7 +120,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "sourceRef": "M4 \u2014 Module 4: Remediation Techniques for Improving Indoor Air Quality",
+          "sourceRef": "M4 — Module 4: Remediation Techniques for Improving Indoor Air Quality",
           "sourceQuote": "After cleaning, a mould-resistant encapsulant can go onto treated timber framing or concrete, but only after you have confirmed the substrate moisture content is within acceptable limits.",
           "explanation": "Applying encapsulant over wet timber is one of the most reliable ways to guarantee a callback, so check moisture readings first."
         },
@@ -134,7 +134,7 @@
           ],
           "correctIndex": 2,
           "points": 1,
-          "sourceRef": "M5 \u2014 Module 5: Documenting and Reporting Air Quality Improvements",
+          "sourceRef": "M5 — Module 5: Documenting and Reporting Air Quality Improvements",
           "sourceQuote": "Schedule a re-inspection at an agreed interval, typically five to seven days after equipment removal, and re-test the same locations you logged throughout the job.",
           "explanation": "Moisture can redistribute after drying, so you re-test the same locations to confirm the structure is stable before closing the file."
         },
@@ -148,7 +148,7 @@
           ],
           "correctIndex": 3,
           "points": 1,
-          "sourceRef": "M6 \u2014 Module 6: Health and Safety Practices for Technicians Working in Contaminated Environments",
+          "sourceRef": "M6 — Module 6: Health and Safety Practices for Technicians Working in Contaminated Environments",
           "sourceQuote": "If the site does not have a fixed RCD installed at the switchboard, use a portable RCD adaptor rated to AS/NZS 3760 between the GPO and your lead.",
           "explanation": "Isolating power does not make a flooded installation safe, so a tested portable RCD goes in before your first lead."
         },
@@ -162,7 +162,7 @@
           ],
           "correctIndex": 0,
           "points": 1,
-          "sourceRef": "M7 \u2014 Module 7: Communicating Air Quality Findings to Clients and Insurers",
+          "sourceRef": "M7 — Module 7: Communicating Air Quality Findings to Clients and Insurers",
           "sourceQuote": "For the insurer's assessor, the documentation needs to be precise, sequential, and specific enough to stand on its own without you in the room to explain it.",
           "explanation": "Vague language is where scopes get cut and disputes start, so the report must say exactly what was done and why."
         },
@@ -176,7 +176,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "sourceRef": "M9 \u2014 Module 9: Working with Hygienists, Assessors, and Other Specialists",
+          "sourceRef": "M9 — Module 9: Working with Hygienists, Assessors, and Other Specialists",
           "sourceQuote": "That means not disturbing the affected area before they sample, keeping your containment barriers in place if they are already set up, providing them with your moisture logs and any air sampling you have already done, and being available to walk them through the site.",
           "explanation": "Disturbing the area first removes the hygienist's ability to establish a meaningful baseline."
         }

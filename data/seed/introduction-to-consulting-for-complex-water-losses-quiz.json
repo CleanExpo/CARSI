@@ -14,7 +14,7 @@
       "attemptsAllowed": 3,
       "questions": [
         {
-          "questionText": "What must happen before you set foot on site to assess a complex water loss?",
+          "questionText": "What must happen before you begin the assessment of a complex water loss?",
           "options": [
             "A scoping meeting with key stakeholders",
             "A signed insurer payment authority issued",
@@ -23,7 +23,7 @@
           ],
           "correctIndex": 0,
           "points": 1,
-          "sourceRef": "M1 \u2014 Module 1: Loss Assessment",
+          "sourceRef": "M1 — Module 1: Loss Assessment",
           "sourceQuote": "Before you set foot on site to assess, you need a scoping meeting with the key stakeholders.",
           "explanation": "The meeting establishes authorisation thresholds, reporting format, owner priorities and access restrictions."
         },
@@ -37,7 +37,7 @@
           ],
           "correctIndex": 0,
           "points": 1,
-          "sourceRef": "M1 \u2014 Module 1: Loss Assessment",
+          "sourceRef": "M1 — Module 1: Loss Assessment",
           "sourceQuote": "That document has to be approved by the insurer and the building owner before you mobilise significant resources.",
           "explanation": "Mobilising without approval creates scope disputes and authorisation problems."
         },
@@ -51,7 +51,7 @@
           ],
           "correctIndex": 3,
           "points": 1,
-          "sourceRef": "M2 \u2014 Module 2: Strategic Drying Plans",
+          "sourceRef": "M2 — Module 2: Strategic Drying Plans",
           "sourceQuote": "You prioritise areas that create health and safety risks to anyone still in the building first, full stop.",
           "explanation": "After health and safety, business needs set the order, and then the time since wetting."
         },
@@ -65,7 +65,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "sourceRef": "M2 \u2014 Module 2: Strategic Drying Plans",
+          "sourceRef": "M2 — Module 2: Strategic Drying Plans",
           "sourceQuote": "Business interruption costs can dwarf the physical repair bill, and your drying plan needs to reflect that reality.",
           "explanation": "Critical business areas go near the top of the list even when they are not the most damaged, and the reasoning is documented in writing first."
         },
@@ -79,7 +79,7 @@
           ],
           "correctIndex": 3,
           "points": 1,
-          "sourceRef": "M3 \u2014 Module 3: Specifying Resources",
+          "sourceRef": "M3 — Module 3: Specifying Resources",
           "sourceQuote": "A commercial kitchen or chemical storage area may require explosion-proof equipment rated for hazardous atmospheres.",
           "explanation": "Site-specific constraints are layered onto the standard equipment list for each drying zone."
         },
@@ -93,7 +93,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "sourceRef": "M4 \u2014 Module 4: Coordinating Trades",
+          "sourceRef": "M4 — Module 4: Coordinating Trades",
           "sourceQuote": "Get the repair confirmed in writing before you close that zone.",
           "explanation": "Drying a zone with an active moisture source burns power and achieves nothing."
         },
@@ -107,7 +107,7 @@
           ],
           "correctIndex": 0,
           "points": 1,
-          "sourceRef": "M4 \u2014 Module 4: Coordinating Trades",
+          "sourceRef": "M4 — Module 4: Coordinating Trades",
           "sourceQuote": "Do not assume a licensed plumber or a qualified electrician already knows your site hazards.",
           "explanation": "Trades know their own hazards, not your contamination zones or compromised structure; keep attendance records as evidence."
         },
@@ -121,7 +121,7 @@
           ],
           "correctIndex": 2,
           "points": 1,
-          "sourceRef": "M5 \u2014 Module 5: Developing Documentation",
+          "sourceRef": "M5 — Module 5: Developing Documentation",
           "sourceQuote": "Every change, no matter how obvious it seems in the moment, needs to go through the formal change process: document it, photograph it, get written approval, then proceed.",
           "explanation": "Work done without written approval may be an unpaid invoice, because the insurer did not authorise it."
         },
@@ -135,7 +135,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "sourceRef": "M5 \u2014 Module 5: Developing Documentation",
+          "sourceRef": "M5 — Module 5: Developing Documentation",
           "sourceQuote": "Set the shared folder up on day one, agree on a naming and filing structure before anyone starts uploading, and make sure the right people have the right level of access from the start.",
           "explanation": "A shared folder lets the adjuster review logs and photos without calling you, which keeps claim decisions moving."
         },
@@ -149,7 +149,7 @@
           ],
           "correctIndex": 3,
           "points": 1,
-          "sourceRef": "M7 \u2014 Module 7: Stakeholder Communication and Reporting",
+          "sourceRef": "M7 — Module 7: Stakeholder Communication and Reporting",
           "sourceQuote": "They need to know whether the project is on trajectory, whether there are scope changes requiring authorisation, and whether there are any emerging risks to the claim.",
           "explanation": "You translate technical progress into the information each stakeholder actually needs to act on."
         },
@@ -163,7 +163,7 @@
           ],
           "correctIndex": 0,
           "points": 1,
-          "sourceRef": "M7 \u2014 Module 7: Stakeholder Communication and Reporting",
+          "sourceRef": "M7 — Module 7: Stakeholder Communication and Reporting",
           "sourceQuote": "Do not implement significant scope changes without formal approval.",
           "explanation": "Document the change, reason, cost and timeline impact, and submit a scope supplement for sign-off before extending the work."
         },
@@ -177,7 +177,7 @@
           ],
           "correctIndex": 2,
           "points": 1,
-          "sourceRef": "M8 \u2014 Module 8: Risk Management for Complex Losses",
+          "sourceRef": "M8 — Module 8: Risk Management for Complex Losses",
           "sourceQuote": "That is a stakeholder conflict arriving at field level, and it needs to go back to the project manager immediately, not be resolved by the technician on the day.",
           "explanation": "Document the instruction and the escalation, and do not proceed until the conflict is resolved in writing."
         }
