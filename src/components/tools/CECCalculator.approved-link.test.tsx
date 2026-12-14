@@ -11,9 +11,11 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
+// The mock forwards every prop, so an aria-label on the real Link reaches the markup and the
+// accessible-name test below can see it (an earlier mock dropped it and that test checked nothing).
 vi.mock('next/link', () => ({
-  default: ({ href, children }: { href: string; children: React.ReactNode }) =>
-    createElement('a', { href }, children),
+  default: ({ children, ...props }: { href: string; children: React.ReactNode }) =>
+    createElement('a', props, children),
 }));
 
 import {
@@ -90,13 +92,21 @@ describe('CEC calculator: the actions under an in-progress result', () => {
     expect(body).not.toContain('<ApprovedCecCoursesLink');
   });
 
-  it('each accessible name starts with the visible link text', async () => {
+  it('each link is named for screen readers by its visible text first', async () => {
     const { CecResultActions } = await load();
     const html = renderToStaticMarkup(
       createElement(CecResultActions, { disciplineCode: 'WRT', approvedCourses: 1 })
     );
-    for (const m of html.matchAll(/aria-label="([^"]*)"/g)) {
-      expect(m[1].startsWith('Browse related CARSI courses')).toBe(true);
+    const anchors = [...html.matchAll(/<a ([^>]*)>(.*?)<\/a>/g)].map((m) => ({
+      href: /href="([^"]*)"/.exec(m[1])?.[1],
+      label: /aria-label="([^"]*)"/.exec(m[1])?.[1],
+      text: m[2].replace(/<[^>]*>/g, '').trim(),
+    }));
+    expect(anchors.map((a) => a.href)).toEqual(['/iicrc-cec-courses', '/courses?discipline=WRT']);
+    for (const a of anchors) {
+      expect(a.text.length).toBeGreaterThan(0);
+      // Accessible name = aria-label when present, else the text itself.
+      expect((a.label ?? a.text).startsWith(a.text)).toBe(true);
     }
   });
 });
