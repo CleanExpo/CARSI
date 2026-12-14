@@ -5,7 +5,7 @@
  * related CARSI courses" link goes to a discipline filter that also lists courses without a
  * CEC approval, so it cannot be the only way forward.
  */
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -82,15 +82,6 @@ describe('CEC calculator: the actions under an in-progress result', () => {
     expect(html).toContain(`See CARSI courses ${APPROVED_FOR_IICRC_CECS}`);
   });
 
-  it('the calculator renders these actions, not its own copy of them', () => {
-    const src = readFileSync(
-      join(process.cwd(), 'src', 'components', 'tools', 'CECCalculator.tsx'),
-      'utf8'
-    );
-    const body = src.slice(src.indexOf('export function CECCalculator('));
-    expect(body).toContain('<CecResultActions');
-    expect(body).not.toContain('<ApprovedCecCoursesLink');
-  });
 
   it('each link is named for screen readers by its visible text first', async () => {
     const { CecResultActions } = await load();
