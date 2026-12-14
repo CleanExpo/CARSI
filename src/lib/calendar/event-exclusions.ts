@@ -7,8 +7,11 @@
  * `filterExcludedEvents` first.
  */
 
+import brandExclusions from '../../../data/brand-exclusions.json';
+
 /**
- * Names/brands that must never surface on the calendar. Lower-case, matched as substrings.
+ * Names/brands that must never surface on the calendar. Lower-case, matched as substrings. Read from the one owned list, data/brand-exclusions.json
+ * (founder rule: CARSI names no other training business).
  *
  * Exported so other calendar modules and their tests can assert against the exclusion rule
  * WITHOUT repeating the brand literal. This file and its test are the only two paths the
@@ -16,7 +19,7 @@
  * anywhere else in the tree is a guard failure — correctly, since the rule is that the brand
  * appears nowhere except the chokepoint that removes it.
  */
-export const EXCLUDED_TERMS = ['coach8', 'coach 8'];
+export const EXCLUDED_TERMS: readonly string[] = brandExclusions.rivals.flatMap((r) => r.terms);
 
 type ExcludableEvent = {
   title?: string | null;

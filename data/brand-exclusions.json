@@ -1,0 +1,10 @@
+{
+  "rule": "Founder rule (Phill, 09/07/2026 for COACH8; widened 15/12/2026): CARSI names no other training business in its pages, course content, marketing or events calendar. We are CARSI. This file is the one owner of the list: scripts/check-iicrc-terminology.mjs, src/lib/course-kit/iicrc-phrases.ts and src/lib/calendar/event-exclusions.ts all read it, and the guard exempts only this file and those three owners.",
+  "not_listed": "Equipment suppliers and products taught in course content (for example truckmount makers) and businesses named as prospects in campaign targeting are not rivals and are not listed. Add a rival here, never in a copy of this list.",
+  "rivals": [
+    { "name": "COACH8", "pattern": "\\bCOACH[\\s-]?8\\b", "terms": ["coach8", "coach 8"] },
+    { "name": "Corestone Training", "pattern": "\\bCorestone\\b", "terms": ["corestone"] },
+    { "name": "The Restoration Group", "pattern": "\\bThe[\\s-]+Restoration[\\s-]+Group\\b|restorationgroup\\.co\\.nz", "terms": ["the restoration group", "restorationgroup.co.nz"] },
+    { "name": "LearnToRestore", "pattern": "\\bLearnToRestore\\b", "terms": ["learntorestore"] }
+  ]
+}
