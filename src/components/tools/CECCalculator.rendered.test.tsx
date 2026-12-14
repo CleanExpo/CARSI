@@ -67,7 +67,16 @@ function resultLinks() {
     href: a.getAttribute('href'),
     text: (a.textContent ?? '').trim(),
     label: a.getAttribute('aria-label'),
+    classes: (a.getAttribute('class') ?? '').split(/\s+/),
   }));
+}
+
+// Each link must wrap on a narrow phone with large text: no fixed height, no nowrap.
+function expectWraps(links: ReturnType<typeof resultLinks>) {
+  for (const l of links) {
+    expect(l.classes).toEqual(expect.arrayContaining(['whitespace-normal', 'h-auto', 'max-w-full']));
+    expect(l.classes).not.toContain('whitespace-nowrap');
+  }
 }
 
 afterEach(() => {
@@ -83,7 +92,11 @@ describe('CEC calculator, used the way a person uses it', () => {
     pick('technician');
     const links = resultLinks();
     expect(links.map((l) => l.href)).toEqual(['/iicrc-cec-courses', '/courses?discipline=WRT']);
-    expect(links[0].text).toBe(`See CARSI courses ${WORDING_SENTINEL}`);
+    expect(links.map((l) => l.text)).toEqual([
+      `See CARSI courses ${WORDING_SENTINEL}`,
+      'Browse related CARSI courses',
+    ]);
+    expectWraps(links);
   });
 
   it('with no current approvals it offers only the related courses, never an empty approved list', async () => {
@@ -111,6 +124,8 @@ describe('CEC calculator, used the way a person uses it', () => {
     pick('none');
     const links = resultLinks();
     expect(links.map((l) => l.href)).toEqual(['/courses?discipline=WRT']);
+    expect(links[0].text).toBe('Browse related CARSI courses');
     expect((links[0].label ?? links[0].text).startsWith(links[0].text)).toBe(true);
+    expectWraps(links);
   });
 });

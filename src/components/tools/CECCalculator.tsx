@@ -130,6 +130,12 @@ export function approvedCoursesNeeded(
 }
 
 /** Public list of CARSI courses with a current IICRC CEC approval; each row links to enrolment. */
+/**
+ * Every link under a result wraps instead of overflowing: no fixed height, no nowrap, never
+ * wider than the result. One owner, so a new link cannot miss it (narrow phones, large text).
+ */
+export const WRAPPING_LINK = 'h-auto min-w-0 max-w-full whitespace-normal py-2 text-left';
+
 export const APPROVED_CEC_COURSES_HREF = '/iicrc-cec-courses';
 
 /** Takes a learner from "how many CECs I still need" straight to the courses that count. */
@@ -139,7 +145,7 @@ export function ApprovedCecCoursesLink() {
       asChild
       variant="glow"
       size="sm"
-      className="h-auto min-w-0 max-w-full whitespace-normal bg-[#0f5fa8] py-2 text-left text-white hover:bg-[#0b4e88]"
+      className={`${WRAPPING_LINK} bg-[#0f5fa8] text-white hover:bg-[#0b4e88]`}
     >
       <Link href={APPROVED_CEC_COURSES_HREF}>
         See CARSI courses {APPROVED_FOR_IICRC_CECS}
@@ -192,7 +198,7 @@ export function CecResultActions({
   return (
     <div className="flex flex-wrap gap-2">
       {approvedCourses > 0 ? <ApprovedCecCoursesLink /> : null}
-      <Button asChild variant="outline" size="sm" className="text-slate-800">
+      <Button asChild variant="outline" size="sm" className={`${WRAPPING_LINK} text-slate-800`}>
         <Link
           href={`/courses?discipline=${disciplineCode}`}
           aria-label="Browse related CARSI courses (CEC hours apply only to courses the IICRC has approved)"
@@ -340,7 +346,7 @@ export function CECCalculator() {
                 asChild
                 variant="glow"
                 size="sm"
-                className="bg-[#0f5fa8] text-white hover:bg-[#0b4e88]"
+                className={`${WRAPPING_LINK} bg-[#0f5fa8] text-white hover:bg-[#0b4e88]`}
               >
                 <Link
                   href={`/courses?discipline=${result.discipline.code}`}
