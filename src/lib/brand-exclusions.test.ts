@@ -15,6 +15,76 @@ describe('CARSI names no other training business', () => {
     expect(rivals.length).toBeGreaterThanOrEqual(4);
   });
 
+  const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+  it('every entry is well formed and no business is listed twice', () => {
+    expect(new Set(rivals.map((r) => norm(r.name))).size).toBe(rivals.length);
+    for (const r of rivals) {
+      expect(r.name.trim()).not.toBe('');
+      expect(r.pattern.trim()).not.toBe('');
+      const re = new RegExp(r.pattern, r.flags);
+      expect(re.test('')).toBe(false);
+      expect(re.test('CARSI')).toBe(false);
+      expect(re.test(r.name)).toBe(true);
+    }
+  });
+
+  it('the businesses the founder named stay on the list', () => {
+    const listed = rivals.map((r) => norm(r.name));
+    for (const id of ['coach8', 'corestonetraining', 'therestorationgroup', 'learntorestore']) {
+      expect(listed).toContain(id);
+    }
+  });
+
+  const VARIANTS = [
+    'COACH-8',
+    'Coach\u00a08',
+    'CorestoneTraining',
+    'https://corestonetraining.example/events',
+    'The-Restoration-Group',
+    'THE  RESTORATION GROUP',
+    'The\u00a0Restoration Group',
+    'TheRestorationGroup',
+    'https://restorationgroup.co.nz/course',
+    'Learn-To-Restore',
+    'https://learntorestore.com',
+  ];
+
+  for (const v of VARIANTS) {
+    it(`a spelling variant is caught everywhere: ${JSON.stringify(v)}`, () => {
+      expect(scanText(`Training by ${v} this month.`).length).toBeGreaterThan(0);
+      expect(isExcludedEvent({ title: `Workshop with ${v}` })).toBe(true);
+      expect(isExcludedEvent({ location_name: v })).toBe(true);
+      expect(isExcludedEvent({ description: `Hosted by ${v}` })).toBe(true);
+    });
+  }
+
+  it('a name hidden in an encoded event link is caught', () => {
+    expect(isExcludedEvent({ event_url: 'https://example.org/The%20Restoration%20Group' })).toBe(true);
+  });
+
+  const ORDINARY = [
+    'the restoration group met to discuss the job',
+    'The restoration group was made up of four technicians.',
+    'a corestone in weathered granite',
+    'Scorestone flooring workshop',
+    'Coach 80 participants through the drying set-up',
+    'Meet the restoration groups in your region',
+    'Learn to restore a flooded carpet',
+  ];
+
+  for (const copy of ORDINARY) {
+    it(`ordinary words are not treated as a business name: ${JSON.stringify(copy)}`, () => {
+      expect(scanText(copy)).toEqual([]);
+      expect(isExcludedEvent({ title: copy })).toBe(false);
+    });
+  }
+
+  it('two fields never combine into a business name', () => {
+    // Joined, these two fields would read "Book with The Restoration Group Services".
+    expect(isExcludedEvent({ title: 'Book with The', organiser_name: 'Restoration Group Services' })).toBe(false);
+  });
+
   for (const r of rivals) {
     it(`course content naming ${r.name} is flagged`, () => {
       const hits = scanText(`Book the next workshop with ${r.name} this month.`);

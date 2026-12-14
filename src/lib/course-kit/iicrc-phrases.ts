@@ -85,7 +85,7 @@ export const BANNED_PHRASE_RULES: BannedPhraseRule[] = [
   // Founder rule: CARSI names no other training business. One owner of the list:
   // data/brand-exclusions.json (the terminology guard and the calendar read it too).
   ...brandExclusions.rivals.map((r) => ({
-    re: new RegExp(r.pattern, 'i'),
+    re: new RegExp(r.pattern, r.flags),
     allow: null,
     message: `${r.name} is another training business. CARSI names no other training business on any surface (founder rule) — remove it.`,
   })),

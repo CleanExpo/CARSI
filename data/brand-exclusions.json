@@ -1,10 +1,27 @@
 {
-  "rule": "Founder rule (Phill, 09/07/2026 for COACH8; widened 15/12/2026): CARSI names no other training business in its pages, course content, marketing or events calendar. We are CARSI. This file is the one owner of the list: scripts/check-iicrc-terminology.mjs, src/lib/course-kit/iicrc-phrases.ts and src/lib/calendar/event-exclusions.ts all read it, and the guard exempts only this file and those three owners.",
+  "rule": "Founder rule (Phill, 09/07/2026 for COACH8; widened 15/12/2026): CARSI names no other training business in its pages, course content, marketing or events calendar. We are CARSI. This file is the one owner of the list: scripts/check-iicrc-terminology.mjs, src/lib/course-kit/iicrc-phrases.ts and src/lib/calendar/event-exclusions.ts all read it, and each checks the same patterns.",
   "not_listed": "Equipment suppliers and products taught in course content (for example truckmount makers) and businesses named as prospects in campaign targeting are not rivals and are not listed. Add a rival here, never in a copy of this list.",
   "rivals": [
-    { "name": "COACH8", "pattern": "\\bCOACH[\\s-]?8\\b", "terms": ["coach8", "coach 8"] },
-    { "name": "Corestone Training", "pattern": "\\bCorestone\\b", "terms": ["corestone"] },
-    { "name": "The Restoration Group", "pattern": "\\bThe[\\s-]+Restoration[\\s-]+Group\\b|restorationgroup\\.co\\.nz", "terms": ["the restoration group", "restorationgroup.co.nz"] },
-    { "name": "LearnToRestore", "pattern": "\\bLearnToRestore\\b", "terms": ["learntorestore"] }
-  ]
+    {
+      "name": "COACH8",
+      "flags": "i",
+      "pattern": "\\bCOACH[\\s\\u00a0-]*8\\b"
+    },
+    {
+      "name": "Corestone Training",
+      "flags": "i",
+      "pattern": "\\bCorestone[\\s\\u00a0-]*Training\\b"
+    },
+    {
+      "name": "The Restoration Group",
+      "flags": "",
+      "pattern": "\\bThe[\\s\\u00a0-]*Restoration[\\s\\u00a0-]*Group\\b|\\bTHE[\\s\\u00a0-]*RESTORATION[\\s\\u00a0-]*GROUP\\b|\\b[Rr]estoration[Gg]roup\\.co\\.nz\\b"
+    },
+    {
+      "name": "LearnToRestore",
+      "flags": "",
+      "pattern": "\\bLearn[\\s\\u00a0-]*To[\\s\\u00a0-]*Restore\\b|\\bLEARN[\\s\\u00a0-]*TO[\\s\\u00a0-]*RESTORE\\b|\\blearntorestore\\b"
+    }
+  ],
+  "matching": "Each pattern is matched against each text field on its own, with the flags given. Patterns are case-sensitive where the name is also an ordinary phrase (\"the restoration group met on site\" and \"Learn to restore\" stay allowed); separators may be spaces, non-breaking spaces or hyphens, or none."
 }

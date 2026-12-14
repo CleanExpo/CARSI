@@ -671,7 +671,7 @@ export function bannedRules(CODES = IICRC_CODE_ALT) {
     // Founder rule: CARSI names no other training business. The list has one owner,
     // data/brand-exclusions.json; the course-kit scan and the calendar read the same file.
     ...RIVALS.map((r) => ({
-      re: new RegExp(r.pattern, 'i'),
+      re: new RegExp(r.pattern, r.flags),
       allow: null,
       message: `${r.name} is another training business. CARSI names no other training business on any surface (founder rule) — remove it.`,
     })),
@@ -742,12 +742,12 @@ const EXEMPT = [
   'src/lib/course-kit/iicrc-phrases.ts',
   'src/lib/course-kit/iicrc-phrases.test.ts',
   'src/lib/course-kit/scaffold.test.ts',
-  // The one owner of the rival-business list names them by definition.
-  'data/brand-exclusions.json',
   // The calendar exclusion module + test enforce the COACH8 brand-exclusion rule and
   // legitimately name the excluded brand (same rationale as the phrase catalogue above).
   'src/lib/calendar/event-exclusions.ts',
   'src/lib/calendar/event-exclusions.test.ts',
+  // Its test names every rival on purpose: spelling variants, and the founder's required list.
+  'src/lib/brand-exclusions.test.ts',
 ];
 
 function isExempt(file) {
