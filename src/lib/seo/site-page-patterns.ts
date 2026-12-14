@@ -159,6 +159,7 @@ export const SITE_PAGE_PATTERNS: readonly string[] = [
   "/programs/owner-circle/success",
   "/refund-policy",
   "/register",
+  "/registrant-hub",
   "/research",
   "/research/[slug]",
   "/reset-password",
