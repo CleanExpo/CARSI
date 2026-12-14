@@ -19,6 +19,7 @@ import {
   REGISTRANT_HUB_FAQS,
   REGISTRANT_HUB_PATH,
   RENEWAL_STEPS,
+  RENEWAL_STEP_SOURCES,
   hubStandardRows,
 } from '@/lib/marketing/registrant-hub';
 import { OG_LOCALE_FIELDS } from '@/lib/seo/locale';
@@ -73,7 +74,7 @@ const AUDIENCE_CARDS = [
   {
     Icon: Building2,
     who: 'Firm owners',
-    what: 'Certified Firms cannot renew while a technician’s CEC requirement is overdue. Keep your team on track.',
+    what: 'A Certified Firm can renew only when its Certified Technicians are current. Keep your team on track.',
     href: '/pricing',
     cta: 'Team and membership options',
   },
@@ -216,12 +217,21 @@ export default function RegistrantHubPage() {
           <p className="mt-3 text-sm text-slate-500">
             Steps from the{' '}
             <a
-              href={IICRC_SOURCES.australiaFaq}
+              href={RENEWAL_STEP_SOURCES.technician}
               target="_blank"
               rel="noopener noreferrer"
               className="underline"
             >
               IICRC Australian FAQ
+            </a>
+            ; the step for Certified Firms is from the{' '}
+            <a
+              href={RENEWAL_STEP_SOURCES.firmRenewal}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline"
+            >
+              IICRC FAQ
             </a>
             .
           </p>

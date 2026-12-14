@@ -2,15 +2,21 @@
 
 import { CalendarClock, CheckCircle2, CircleAlert, Clock3 } from 'lucide-react';
 import Link from 'next/link';
-import { useId, useMemo, useState } from 'react';
+import { useId, useState } from 'react';
 
 import { APPROVED_FOR_IICRC_CECS } from '@/lib/iicrc/approved-wording';
 import {
   CEC_REQUIREMENTS,
   IICRC_RENEWALS_EMAIL,
+  RENEWAL_MAX_HOURS,
+  RENEWAL_MAX_YEAR,
+  RENEWAL_MIN_YEAR,
   formatAuDate,
+  isCertificationLevel,
   planRenewal,
+  renewalProblem,
   type CertificationLevel,
+  type RenewalProblem,
 } from '@/lib/marketing/registrant-hub';
 
 function localIsoToday(): string {
@@ -18,6 +24,28 @@ function localIsoToday(): string {
   const month = String(now.getMonth() + 1).padStart(2, '0');
   const day = String(now.getDate()).padStart(2, '0');
   return `${now.getFullYear()}-${month}-${day}`;
+}
+
+function daysPhrase(days: number): string {
+  return `${days} ${days === 1 ? 'day' : 'days'}`;
+}
+
+/** One message per reason `planRenewal` refuses, so the reader is told which field to fix. */
+function problemMessage(problem: RenewalProblem | null, cycleStart: string): string {
+  switch (problem) {
+    case 'cycle-start':
+      return cycleStart
+        ? `That cycle start date cannot be used. Enter a date between the years ${RENEWAL_MIN_YEAR} and ${RENEWAL_MAX_YEAR}.`
+        : 'Enter the date your current cycle started to see what is due and by when.';
+    case 'cycle-start-future':
+      return 'Your cycle start date is in the future. Enter the date your current cycle started.';
+    case 'hours-missing':
+      return 'Enter the CEC hours you have completed this cycle (0 if none).';
+    case 'hours':
+      return `CEC hours must be a number, 0 or more, and no more than ${RENEWAL_MAX_HOURS}.`;
+    default:
+      return 'The planner could not read your entries. Reload the page and try again.';
+  }
 }
 
 const STATUS_COPY = {
@@ -53,10 +81,16 @@ export function CecRenewalPlanner() {
   const [cycleStart, setCycleStart] = useState('');
   const [logged, setLogged] = useState('0');
 
-  const plan = useMemo(() => {
-    if (!cycleStart) return null;
-    return planRenewal({ level, cycleStart, logged: Number(logged), today: localIsoToday() });
-  }, [level, cycleStart, logged]);
+  // Read on every render and not memoised: a page left open past midnight must not keep
+  // showing yesterday's countdown. The calculation is a few date sums.
+  const input = {
+    level,
+    cycleStart,
+    logged: logged.trim() === '' ? null : Number(logged),
+    today: localIsoToday(),
+  };
+  const plan = planRenewal(input);
+  const problem = plan ? null : renewalProblem(input);
 
   const rule = CEC_REQUIREMENTS[level];
   const status = plan ? STATUS_COPY[plan.status] : null;
@@ -75,7 +109,9 @@ export function CecRenewalPlanner() {
           <select
             id={`${ids}-level`}
             value={level}
-            onChange={(e) => setLevel(e.target.value as CertificationLevel)}
+            onChange={(e) => {
+              if (isCertificationLevel(e.target.value)) setLevel(e.target.value);
+            }}
             className="mt-2 block min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3 text-base text-slate-900 focus:border-[#2490ed] focus:ring-2 focus:ring-[#2490ed]/30 focus:outline-none"
           >
             {(Object.keys(CEC_REQUIREMENTS) as CertificationLevel[]).map((key) => (
@@ -106,8 +142,8 @@ export function CecRenewalPlanner() {
             className="mt-2 block min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3 text-base text-slate-900 focus:border-[#2490ed] focus:ring-2 focus:ring-[#2490ed]/30 focus:outline-none"
           />
           <p className="mt-2 text-xs text-slate-500">
-            Usually your certification date or your last CEC renewal. Your IICRC renewal notice
-            shows your CEC status.
+            Usually your certification date or your last CEC renewal. The IICRC says your CEC status
+            is in your online profile at iicrc.org; it is not printed on your invoice.
           </p>
         </div>
 
@@ -151,16 +187,22 @@ export function CecRenewalPlanner() {
                 <dd className="text-lg font-semibold">{formatAuDate(plan.dueDate)}</dd>
                 <dd className="text-sm tabular-nums">
                   {plan.daysLeft >= 0
-                    ? `${plan.daysLeft} days away`
-                    : `${Math.abs(plan.daysLeft)} days ago`}
+                    ? `${daysPhrase(plan.daysLeft)} away`
+                    : `${daysPhrase(Math.abs(plan.daysLeft))} ago`}
                 </dd>
               </div>
             </dl>
             {plan.status === 'on-track' || plan.status === 'due-soon' ? (
-              <p className="mt-4 text-sm">
-                That is about <strong className="tabular-nums">{plan.perMonth}</strong> CEC hours a
-                month from today.
-              </p>
+              plan.perMonth === null ? (
+                <p className="mt-4 text-sm">
+                  Less than a month is left. Complete the remaining hours before your cycle ends.
+                </p>
+              ) : (
+                <p className="mt-4 text-sm">
+                  That is about <strong className="tabular-nums">{plan.perMonth}</strong> CEC hours
+                  a month from today.
+                </p>
+              )
             ) : null}
             {plan.status === 'overdue' ? (
               <p className="mt-4 text-sm">
@@ -171,7 +213,7 @@ export function CecRenewalPlanner() {
           </div>
         ) : (
           <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-5 text-sm text-slate-600">
-            Enter the date your current cycle started to see what is due and by when.
+            {problemMessage(problem, cycleStart)}
           </div>
         )}
 

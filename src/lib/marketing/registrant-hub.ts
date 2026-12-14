@@ -64,21 +64,86 @@ export const CEC_REQUIREMENTS: Record<
 export type RenewalPlan = {
   level: CertificationLevel;
   required: number;
+  /** Hours entered, rounded DOWN to 0.1, so a partial hour never counts as complete. */
   logged: number;
   remaining: number;
   /** ISO date (YYYY-MM-DD) the current CEC cycle ends. */
   dueDate: string;
   /** Whole days from `today` to the due date; negative once it has passed. */
   daysLeft: number;
-  /** CEC hours a month needed from today to finish on time (0 when already met). */
-  perMonth: number;
+  /** CEC hours a month needed from today to finish on time: 0 when already met, null when
+   *  less than a month is left (a monthly pace would mislead). */
+  perMonth: number | null;
   status: 'met' | 'on-track' | 'due-soon' | 'overdue';
 };
 
-function parseIsoDate(iso: string): Date | null {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+/** Why `planRenewal` refused an input; the planner shows a message for each. */
+export type RenewalProblem =
+  'level' | 'today' | 'cycle-start' | 'cycle-start-future' | 'hours-missing' | 'hours';
+
+/** Years the planner accepts, so every date it prints stays in YYYY-MM-DD. */
+export const RENEWAL_MIN_YEAR = 1900;
+export const RENEWAL_MAX_YEAR = 2999;
+/** Largest hours figure accepted: far above any real cycle, far below overflow. */
+export const RENEWAL_MAX_HOURS = 1000;
+
+export function isCertificationLevel(value: unknown): value is CertificationLevel {
+  return typeof value === 'string' && Object.prototype.hasOwnProperty.call(CEC_REQUIREMENTS, value);
+}
+
+function parseIsoDate(iso: unknown): Date | null {
+  if (typeof iso !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
   const date = new Date(`${iso}T00:00:00Z`);
-  return Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== iso ? null : date;
+  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== iso) return null;
+  const year = date.getUTCFullYear();
+  return year < RENEWAL_MIN_YEAR || year > RENEWAL_MAX_YEAR ? null : date;
+}
+
+/** Last day of the month is kept when the target month is shorter (31 Aug + 6 months = 28 Feb). */
+function addMonthsUtc(date: Date, months: number): Date {
+  const out = new Date(date);
+  const day = out.getUTCDate();
+  out.setUTCDate(1);
+  out.setUTCMonth(out.getUTCMonth() + months);
+  const lastDay = new Date(Date.UTC(out.getUTCFullYear(), out.getUTCMonth() + 1, 0)).getUTCDate();
+  out.setUTCDate(Math.min(day, lastDay));
+  return out;
+}
+
+type CheckedInput = { level: CertificationLevel; start: Date; today: Date; logged: number };
+
+/**
+ * The one place every renewal input is validated. Each of the checks returns a reason, never
+ * throws, and takes `unknown`, so a caller outside TypeScript cannot get past it.
+ */
+function checkRenewalInput(
+  input: unknown
+): { problem: RenewalProblem } | { checked: CheckedInput } {
+  if (input === null || typeof input !== 'object') return { problem: 'level' };
+  const raw = input as Record<string, unknown>;
+  if (!isCertificationLevel(raw.level)) return { problem: 'level' };
+  const today = parseIsoDate(raw.today);
+  if (!today) return { problem: 'today' };
+  const start = parseIsoDate(raw.cycleStart);
+  if (!start) return { problem: 'cycle-start' };
+  if (start.getTime() > today.getTime()) return { problem: 'cycle-start-future' };
+  const logged = raw.logged;
+  if (logged === null || logged === undefined || logged === '') return { problem: 'hours-missing' };
+  if (
+    typeof logged !== 'number' ||
+    !Number.isFinite(logged) ||
+    logged < 0 ||
+    logged > RENEWAL_MAX_HOURS
+  ) {
+    return { problem: 'hours' };
+  }
+  return { checked: { level: raw.level, start, today, logged } };
+}
+
+/** The reason an input is refused, or null when `planRenewal` will plan it. */
+export function renewalProblem(input: unknown): RenewalProblem | null {
+  const result = checkRenewalInput(input);
+  return 'problem' in result ? result.problem : null;
 }
 
 /**
@@ -88,14 +153,13 @@ function parseIsoDate(iso: string): Date | null {
 export function planRenewal(input: {
   level: CertificationLevel;
   cycleStart: string;
-  logged: number;
+  logged: number | null;
   today: string;
 }): RenewalPlan | null {
-  const rule = CEC_REQUIREMENTS[input.level];
-  const start = parseIsoDate(input.cycleStart);
-  const today = parseIsoDate(input.today);
-  if (!rule || !start || !today) return null;
-  if (!Number.isFinite(input.logged) || input.logged < 0) return null;
+  const result = checkRenewalInput(input);
+  if ('problem' in result) return null;
+  const { level, start, today } = result.checked;
+  const rule = CEC_REQUIREMENTS[level];
 
   const due = new Date(start);
   due.setUTCFullYear(due.getUTCFullYear() + rule.years);
@@ -104,25 +168,23 @@ export function planRenewal(input: {
 
   const dayMs = 24 * 60 * 60 * 1000;
   const daysLeft = Math.round((due.getTime() - today.getTime()) / dayMs);
-  const logged = Math.round(input.logged * 10) / 10;
+  // Round hours DOWN (the small addend absorbs binary noise such as 1.1 * 10): 13.95 hours
+  // must never read as the full 14.
+  const logged = Math.floor(result.checked.logged * 10 + 1e-9) / 10;
   const remaining = Math.max(0, Math.round((rule.cecs - logged) * 10) / 10);
   const monthsLeft = daysLeft / (365.25 / 12);
 
   let status: RenewalPlan['status'];
   if (remaining === 0) status = 'met';
   else if (daysLeft < 0) status = 'overdue';
-  else if (daysLeft <= 180) status = 'due-soon';
+  else if (due.getTime() <= addMonthsUtc(today, 6).getTime()) status = 'due-soon';
   else status = 'on-track';
 
   const perMonth =
-    remaining === 0
-      ? 0
-      : monthsLeft <= 1
-        ? remaining
-        : Math.ceil((remaining / monthsLeft) * 10) / 10;
+    remaining === 0 ? 0 : monthsLeft < 1 ? null : Math.ceil((remaining / monthsLeft) * 10) / 10;
 
   return {
-    level: input.level,
+    level,
     required: rule.cecs,
     logged,
     remaining,
@@ -133,13 +195,19 @@ export function planRenewal(input: {
   };
 }
 
-/** Steps a registrant takes to renew, each stated by the IICRC itself (australiaFaq). */
+/** Steps a registrant takes to renew, each stated by the IICRC itself (see RENEWAL_STEP_SOURCES). */
 export const RENEWAL_STEPS = [
   'Pay your IICRC renewal fee each year.',
   'Complete CEC hours through approved courses or events before your cycle ends.',
   `Email each Certificate of Completion to ${IICRC_RENEWALS_EMAIL} yourself. The IICRC places that responsibility on the technician, so CARSI does not send it for you.`,
-  'Certified Firms cannot renew while a technician’s CEC requirement is overdue, so tell your employer once you are current.',
+  'A Certified Firm can renew only when its Certified Technicians are current, so tell your employer once your CEC requirement is met.',
 ] as const;
+
+/** Where each step is stated. Steps 1 to 3 are in the Australian FAQ; the firm step is in the general FAQ. */
+export const RENEWAL_STEP_SOURCES = {
+  technician: IICRC_SOURCES.australiaFaq,
+  firmRenewal: IICRC_SOURCES.generalFaq,
+} as const;
 
 /** Standards rows for the page: ANSI editions plus Australian adoptions. */
 export type HubStandardRow = {
