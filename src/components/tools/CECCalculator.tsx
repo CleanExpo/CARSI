@@ -6,6 +6,7 @@ import Link from 'next/link';
 
 import { IICRC_DISCIPLINE_LONG } from '@/lib/iicrc-discipline-display';
 import { getCecApprovalEntries, isCecApprovalCurrent } from '@/lib/seed/cec-approvals';
+import { APPROVED_FOR_IICRC_CECS } from '@/lib/iicrc/approved-wording';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -138,13 +139,69 @@ export function ApprovedCecCoursesLink() {
       asChild
       variant="glow"
       size="sm"
-      className="bg-[#0f5fa8] text-white hover:bg-[#0b4e88]"
+      className="h-auto min-w-0 max-w-full whitespace-normal bg-[#0f5fa8] py-2 text-left text-white hover:bg-[#0b4e88]"
     >
       <Link href={APPROVED_CEC_COURSES_HREF}>
-        See CARSI courses approved for IICRC CECs
+        See CARSI courses {APPROVED_FOR_IICRC_CECS}
         <ChevronRight className="h-4 w-4" aria-hidden="true" />
       </Link>
     </Button>
+  );
+}
+
+/** The calculator's result for one set of inputs, or null until both selects are chosen. */
+export function computeCecResult(
+  discipline: Discipline | '',
+  certLevel: CertLevel | '',
+  cecsEarned: number,
+  now: Date = new Date()
+) {
+  if (!discipline || !certLevel) return null;
+
+  const disc = DISCIPLINES.find((d) => d.code === discipline);
+  if (!disc) return null;
+
+  const required = disc.cecsPerCycle[certLevel];
+  const remaining = Math.max(0, required - cecsEarned);
+  const approved = approvedCoursesNeeded(remaining, now);
+
+  return {
+    discipline: disc,
+    required,
+    remaining,
+    coursesNeeded: approved.courses,
+    enoughApproved: approved.enough,
+    approvedCourses: approved.approvedCourses,
+    isComplete: remaining === 0 && certLevel !== 'none',
+    progress: required > 0 ? Math.min(100, Math.round((cecsEarned / required) * 100)) : 0,
+  };
+}
+
+/**
+ * The actions under an in-progress result. The approved-courses link leads, but only while at
+ * least one CARSI course has a current IICRC approval: with none it would open an empty list.
+ * The discipline browse link always follows. Each accessible name starts with the visible text.
+ */
+export function CecResultActions({
+  disciplineCode,
+  approvedCourses,
+}: {
+  disciplineCode: Discipline;
+  approvedCourses: number;
+}) {
+  return (
+    <div className="flex flex-wrap gap-2">
+      {approvedCourses > 0 ? <ApprovedCecCoursesLink /> : null}
+      <Button asChild variant="outline" size="sm" className="text-slate-800">
+        <Link
+          href={`/courses?discipline=${disciplineCode}`}
+          aria-label="Browse related CARSI courses (CEC hours apply only to courses the IICRC has approved)"
+        >
+          Browse related CARSI courses
+          <ChevronRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
+      </Button>
+    </div>
   );
 }
 
@@ -153,27 +210,10 @@ export function CECCalculator() {
   const [certLevel, setCertLevel] = useState<CertLevel | ''>('');
   const [cecsEarned, setCecsEarned] = useState<number>(0);
 
-  const result = useMemo(() => {
-    if (!discipline || !certLevel) return null;
-
-    const disc = DISCIPLINES.find((d) => d.code === discipline);
-    if (!disc) return null;
-
-    const required = disc.cecsPerCycle[certLevel];
-    const remaining = Math.max(0, required - cecsEarned);
-    const approved = approvedCoursesNeeded(remaining);
-
-    return {
-      discipline: disc,
-      required,
-      remaining,
-      coursesNeeded: approved.courses,
-      enoughApproved: approved.enough,
-      approvedCourses: approved.approvedCourses,
-      isComplete: remaining === 0 && certLevel !== 'none',
-      progress: required > 0 ? Math.min(100, Math.round((cecsEarned / required) * 100)) : 0,
-    };
-  }, [discipline, certLevel, cecsEarned]);
+  const result = useMemo(
+    () => computeCecResult(discipline, certLevel, cecsEarned),
+    [discipline, certLevel, cecsEarned]
+  );
 
   return (
     <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
@@ -304,7 +344,7 @@ export function CECCalculator() {
               >
                 <Link
                   href={`/courses?discipline=${result.discipline.code}`}
-                  aria-label={`Browse CARSI courses related to ${result.discipline.name}`}
+                  aria-label={`Browse related CARSI courses: ${result.discipline.name}`}
                 >
                   Browse related CARSI courses
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -388,18 +428,10 @@ export function CECCalculator() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-2">
-                <ApprovedCecCoursesLink />
-                <Button asChild variant="outline" size="sm" className="text-slate-800">
-                  <Link
-                    href={`/courses?discipline=${result.discipline.code}`}
-                    aria-label={`Browse CARSI courses; CEC hours apply only to courses the IICRC has approved`}
-                  >
-                    Browse related CARSI courses
-                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                </Button>
-              </div>
+              <CecResultActions
+                disciplineCode={result.discipline.code}
+                approvedCourses={result.approvedCourses}
+              />
             </div>
           )}
         </div>
