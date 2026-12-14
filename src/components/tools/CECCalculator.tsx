@@ -128,6 +128,26 @@ export function approvedCoursesNeeded(
   return { courses, enough: total >= remaining, approvedCourses: hours.length };
 }
 
+/** Public list of CARSI courses with a current IICRC CEC approval; each row links to enrolment. */
+export const APPROVED_CEC_COURSES_HREF = '/iicrc-cec-courses';
+
+/** Takes a learner from "how many CECs I still need" straight to the courses that count. */
+export function ApprovedCecCoursesLink() {
+  return (
+    <Button
+      asChild
+      variant="glow"
+      size="sm"
+      className="bg-[#0f5fa8] text-white hover:bg-[#0b4e88]"
+    >
+      <Link href={APPROVED_CEC_COURSES_HREF}>
+        See CARSI courses approved for IICRC CECs
+        <ChevronRight className="h-4 w-4" aria-hidden="true" />
+      </Link>
+    </Button>
+  );
+}
+
 export function CECCalculator() {
   const [discipline, setDiscipline] = useState<Discipline | ''>('');
   const [certLevel, setCertLevel] = useState<CertLevel | ''>('');
@@ -368,20 +388,18 @@ export function CECCalculator() {
                 </div>
               </div>
 
-              <Button
-                asChild
-                variant="glow"
-                size="sm"
-                className="bg-[#0f5fa8] text-white hover:bg-[#0b4e88]"
-              >
-                <Link
-                  href={`/courses?discipline=${result.discipline.code}`}
-                  aria-label={`Browse CARSI courses; CEC hours apply only to courses the IICRC has approved`}
-                >
-                  Browse related CARSI courses
-                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </Button>
+              <div className="flex flex-wrap gap-2">
+                <ApprovedCecCoursesLink />
+                <Button asChild variant="outline" size="sm" className="text-slate-800">
+                  <Link
+                    href={`/courses?discipline=${result.discipline.code}`}
+                    aria-label={`Browse CARSI courses; CEC hours apply only to courses the IICRC has approved`}
+                  >
+                    Browse related CARSI courses
+                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </Button>
+              </div>
             </div>
           )}
         </div>
