@@ -2,7 +2,9 @@
 
 import { act, createContext, createElement, useContext, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
+import { CECCalculator } from './CECCalculator';
 
 // These tests drive the real CECCalculator the way a person does: pick a discipline, pick a
 // certification level, read the result. Earlier tests rendered the result actions on their own,
@@ -44,10 +46,10 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 let root: Root;
 let container: HTMLDivElement;
 
+// The calculator reads the clock when it computes a result, so each test sets the date first.
 async function renderAt(isoDate: string) {
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(new Date(isoDate));
-  const { CECCalculator } = await import('./CECCalculator');
   container = document.createElement('div');
   document.body.appendChild(container);
   root = createRoot(container);
@@ -68,13 +70,9 @@ function resultLinks() {
   }));
 }
 
-beforeEach(() => {
-  vi.resetModules();
-});
-
 afterEach(() => {
-  act(() => root.unmount());
-  container.remove();
+  if (root) act(() => root.unmount());
+  container?.remove();
   vi.useRealTimers();
 });
 
