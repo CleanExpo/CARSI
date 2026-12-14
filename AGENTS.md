@@ -16,6 +16,9 @@ Product engineering skills (specialised workflows — not always-on):
 Skill system completion receipt:
 @.agents/SKILLS-COMPLETE.md
 
+Founder rulings of 14/12/2026 (S500 edition, CEC hours, renewals, OH&S manual, toolbox meetings): see the
+"Founder rulings, 14/12/2026" section of `docs/agents/CLAUDE.md`.
+
 ## Merges are Phill's only (ruled 23/11/2026)
 
 Agents never run `gh pr ready` (except `gh pr ready --undo`, back to draft) or `gh pr merge`

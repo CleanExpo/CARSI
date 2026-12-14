@@ -119,6 +119,30 @@ standing fix inverts that to **fail-CLOSED — absent by default, added only by 
   the rule's allow-list, never by disabling the rule.
 - **No CCW brand in a CEC-approved course (founder 19/10/2026).** A course in `cec-approvals.json` carries no CCW name, logo, ccwonline.com.au link or CCW product name on any surface; CCW material belongs in CCW-CARSI training and marketing. Enforced by `npm run check:cec-course-brand`.
 
+## Founder rulings, 14/12/2026 (Phill McGurk; Linear UNI-3996, UNI-3999)
+
+- **Standard edition.** The water damage standard is cited as AS-IICRC S500:2025. Never S500:2021.
+- **Hours and CECs.** One hour of learning earns one CEC. All 16 January 2027-expiry approvals are one-hour, one-CEC
+  courses. Where a page shows 0.5 hours beside one CEC, explain and correct it course by course from evidence (approval
+  record, measured learning time). Never fix it by editing the displayed number. (GP-834)
+- **Renewals.** 12 published approvals expire 18/01/2027 and a pending request does not extend them. Renew those 12
+  separately and first. Hold the 11/12 renewal PDF until the hours are proven. Submitting to the IICRC is Phill's action
+  alone; agents never contact the IICRC. (GP-835, GP-812)
+- **Credit claims.** Never state a credit quantity for a course that is not approved.
+- **OH&S manual.** Written by a qualified training instructor CARSI paid for. It is a reference-only, non-registered,
+  non-sanctioned manual, updated to December 2026, for yearly members only. Never describe it as accredited, approved,
+  certified, endorsed or compliant. Nothing is built until Phill approves the marked draft. (GP-836)
+- **Toolbox meetings.** At least 15, on OH&S regulations only, published after the manual is approved. A toolbox meeting
+  is a workplace safety talk: never call it training, a course, or credit-earning. They sit in the yearly membership,
+  with one open sample. (GP-837)
+- **30-minute courses.** They may also be offered as toolbox meetings, but first establish which truly run 30 minutes
+  (measured, not the displayed figure) and bring Phill the list. No course that carries a CEC goes under toolbox meetings
+  without his say. (GP-838)
+- **Direction.** Add real value to the paid yearly membership first, then advertise it.
+- **Learners.** When paying learners are blocked, check and fix quietly: no learner contact, no names anywhere, fixes
+  through the normal reviewed release path. (GP-827)
+- **Goal.** CARSI becomes the best deliverer of IICRC CEC courses in the world.
+
 ## Standards claims — verify against the licensed source (MUST — 2026-07-15 incident)
 
 A CARSI brand post nearly published "Search the IICRC S520 for the word 'hydroxyl' — it isn't
