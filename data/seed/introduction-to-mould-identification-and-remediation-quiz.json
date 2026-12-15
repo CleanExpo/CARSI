@@ -1,0 +1,651 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-mould-identification-and-remediation",
+  "disclaimer": "Educational assessment. This is a CARSI course, written as original Australian training.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own lessons (built 11/12/2026). Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "64b2addc-5751-46f6-b921-90c6cda1f886",
+      "lessonTitle": "Module 1 check",
+      "title": "Introduction to Mould Identification and Remediation \u2014 Module 1 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "What does enHealth say about an exposure limit for mould?",
+          "options": [
+            "One limit applies to every home",
+            "Each local council sets the limit",
+            "No limit or guideline value exists",
+            "The limit applies to rentals only"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "What mould is and what health agencies say about it",
+          "sourceQuote": "There is no exposure limit or health guideline value for exposure to mould.",
+          "explanation": "enHealth states that there is no exposure limit or health guideline value for mould, so a technician never tells anyone a reading is safe or unsafe."
+        },
+        {
+          "questionText": "A tenant asks whether her son's cough comes from the wall. What should the technician do?",
+          "options": [
+            "Say mould is the likely cause",
+            "Say the cough is not related",
+            "Suggest a doctor and record it",
+            "Offer an opinion after a test"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "What mould is and what health agencies say about it",
+          "sourceQuote": "If you are concerned about any symptoms you are experiencing, seek medical advice.",
+          "explanation": "enHealth advises seeking medical advice for concern about symptoms. A technician cannot diagnose and should not link a symptom to a cause."
+        },
+        {
+          "questionText": "A leak has run from 6 pm Thursday to 7:30 am Monday. About how long has the material been wet?",
+          "options": [
+            "About 85.5 hours",
+            "About 61.5 hours",
+            "About 97.5 hours",
+            "About 73.5 hours"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "What mould is and what health agencies say about it",
+          "sourceQuote": "so the leak has run for 85.5 h",
+          "explanation": "Thursday 6 pm to Monday 6 pm is 96 hours, less the 10.5 hours from 7:30 am to 6 pm, which leaves 85.5 hours."
+        },
+        {
+          "questionText": "According to the Victorian Department of Health, how is indoor mould growth controlled?",
+          "options": [
+            "By removing every airborne spore",
+            "By painting surfaces every year",
+            "By keeping windows closed always",
+            "By controlling the moisture source"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Moisture: why mould grows indoors",
+          "sourceQuote": "the way to control indoor mould growth is to control the source of moisture",
+          "explanation": "The Victorian Department of Health says there is no practical way to eliminate all mould indoors, so the moisture source is controlled."
+        },
+        {
+          "questionText": "What range of water vapour does the ABCB say a family of four could easily generate each day?",
+          "options": [
+            "Between 1 and 3 kg",
+            "Between 7 and 22 kg",
+            "Between 30 and 50 kg",
+            "Between 70 and 100 kg"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Moisture: why mould grows indoors",
+          "sourceQuote": "A family of four could easily generate between 7 and 22 kg of water vapour per day.",
+          "explanation": "The Australian Building Codes Board gives 7 to 22 kg of water vapour a day for a family of four, which is a large load for a small home."
+        },
+        {
+          "questionText": "A household releases 10 kg of water vapour a day. How much is that over 14 days?",
+          "options": [
+            "140 kg",
+            "24 kg",
+            "70 kg",
+            "100 kg"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Moisture: why mould grows indoors",
+          "sourceQuote": "A household releases 10 kg of water vapour a day. How much is that over 14 days?",
+          "explanation": "Multiply 10 kg by 14 days to get 140 kg. The number only describes the load; it is not a measurement of a particular house."
+        }
+      ]
+    },
+    {
+      "quizId": "6c71fd02-4c32-487c-a603-06065b3b83f9",
+      "lessonTitle": "Module 2 check",
+      "title": "Introduction to Mould Identification and Remediation \u2014 Module 2 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Why is a dark patch on a wall only a lead and not a conclusion?",
+          "options": [
+            "Mould is never a dark colour",
+            "Salts and dirt can look similar",
+            "A dark patch is always old",
+            "Mould shows only under a microscope"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Looking for mould: what to see, and how to measure it",
+          "sourceQuote": "Some salts, surface dirt, and stains can look like mould.",
+          "explanation": "WorkSafe Queensland says some salts, surface dirt and stains can look like mould, so a technician records the patch and refers when unsure."
+        },
+        {
+          "questionText": "Three patches measure 0.63 m2, 2.70 m2 and 0.20 m2. What is the total and band?",
+          "options": [
+            "3.53 m2, in the 1 to 10 m2 band",
+            "3.53 m2, in the under 1 m2 small band",
+            "2.70 m2, in the 1 to 10 m2 band",
+            "3.53 m2, in the over 10 m2 large band"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Looking for mould: what to see, and how to measure it",
+          "sourceQuote": "3.53 m\u00b2 is between 1 and 10 m\u00b2, so the job sits in WorkSafe Queensland's medium band",
+          "explanation": "Adding the patches gives 3.53 m2, which is between 1 and 10 m2, the medium band described by WorkSafe Queensland."
+        },
+        {
+          "questionText": "What should a technician avoid while looking for mould?",
+          "options": [
+            "Photographing the patch before touching it",
+            "Measuring the patch with a tape",
+            "Writing down where each patch is",
+            "Disturbing mould, which may spread it"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Looking for mould: what to see, and how to measure it",
+          "sourceQuote": "disturbing mouldy areas may spread mould further throughout the building",
+          "explanation": "SafeWork NSW warns that disturbing mouldy areas may spread mould further, so look, photograph and measure before anything is touched."
+        },
+        {
+          "questionText": "What does enHealth say about testing for mould in general?",
+          "options": [
+            "It recommends testing every home",
+            "It recommends testing in winter",
+            "It does not recommend testing",
+            "It recommends testing after cleaning"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Finding the cause, and when to call an assessor or hygienist",
+          "sourceQuote": "In general, we do not recommend testing for mould at all because there are no health guideline values for which to compare test results to.",
+          "explanation": "enHealth says test results have no health guideline value to be compared with, so finding and fixing the water is the useful work."
+        },
+        {
+          "questionText": "Why does Sione not cut the lining of the 1995 Auckland townhouse?",
+          "options": [
+            "Cutting a lining is never allowed anywhere",
+            "Homes built before 2000 may contain asbestos",
+            "A lining from 1995 is certainly safe",
+            "Asbestos can always be seen on linings"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Finding the cause, and when to call an assessor or hygienist",
+          "sourceQuote": "If your home was built before 1 January 2000, it may contain some asbestos materials.",
+          "explanation": "WorkSafe NZ says a home built before 1 January 2000 may contain asbestos, and you cannot tell by looking, so a competent person checks first."
+        },
+        {
+          "questionText": "Five readings of 66, 72, 75, 69 and 78% RH are logged. What is the mean?",
+          "options": [
+            "75% RH",
+            "72% RH",
+            "69% RH",
+            "78% RH"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Finding the cause, and when to call an assessor or hygienist",
+          "sourceQuote": "Mean: 360 / 5 = 72% RH",
+          "explanation": "The five readings add to 360, and 360 divided by 5 is 72% RH. The 70% figure is a reference point and not a pass mark."
+        }
+      ]
+    },
+    {
+      "quizId": "9f9d1a13-470c-4456-ae0c-6761458fb05d",
+      "lessonTitle": "Module 3 check",
+      "title": "Introduction to Mould Identification and Remediation \u2014 Module 3 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Where does protective equipment sit in the order of controls?",
+          "options": [
+            "On top of other controls",
+            "Ahead of fixing the water",
+            "Instead of limiting the dust",
+            "Only after the job ends"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Protective equipment: what it is for and where it comes in the order of controls",
+          "sourceQuote": "Personal protective equipment (PPE) such as RPE shouldn\u2019t be the first or only control measure you consider.",
+          "explanation": "WorkSafe NZ says PPE should not be the first or only control, so protective equipment is added to the other controls."
+        },
+        {
+          "questionText": "Which risk does WorkSafe Queensland name for people wearing PPE in hot, humid conditions?",
+          "options": [
+            "Cold stress",
+            "Eye strain",
+            "Hearing loss",
+            "Heat stress"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Protective equipment: what it is for and where it comes in the order of controls",
+          "sourceQuote": "Take care to avoid heat stress when wearing PPE, especially when working in hot and humid conditions.",
+          "explanation": "WorkSafe Queensland names heat stress, which is why the plan includes cooler hours, breaks and drinking water."
+        },
+        {
+          "questionText": "Two workers each use two coveralls a day for three days, plus two spares. How many coveralls?",
+          "options": [
+            "14",
+            "12",
+            "16",
+            "10"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Protective equipment: what it is for and where it comes in the order of controls",
+          "sourceQuote": "Add a spare allowance of 2 for tears: 12 + 2 = 14",
+          "explanation": "Two workers times three days times two coveralls is 12, and two spares make 14. The spare allowance is a planning choice."
+        },
+        {
+          "questionText": "What does WorkSafe NZ say facial hair does to a respirator seal?",
+          "options": [
+            "Only a full beard affects the seal",
+            "It has no effect on the fit",
+            "It helps the mask grip the face",
+            "Even stubble almost prevents a good seal"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Respiratory protection: standards, fit testing and fit checking",
+          "sourceQuote": "Facial hair and stubble (even one day\u2019s growth) make it almost impossible to get a good seal between your face and RPE.",
+          "explanation": "WorkSafe NZ says facial hair and stubble, even one day of growth, make a good seal almost impossible."
+        },
+        {
+          "questionText": "What is the difference between a fit test and a fit check?",
+          "options": [
+            "The test is daily, the check yearly",
+            "Test by an expert, check every time",
+            "They are exactly the same thing here",
+            "A fit check replaces the fit test"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Respiratory protection: standards, fit testing and fit checking",
+          "sourceQuote": "Safe Work Australia says workers \u201cshould undertake a fit check every time they use a tight-fitting respirator\u201d, and that a fit check does not replace a fit test.",
+          "explanation": "Safe Work Australia says a tight-fitting respirator is fit-tested by a competent person before use, and the wearer fit checks it every time."
+        },
+        {
+          "questionText": "Six hours of work inside a containment is shared across four people. How long does each spend inside?",
+          "options": [
+            "1.5 hours",
+            "2.0 hours",
+            "1.0 hour",
+            "3.0 hours"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Respiratory protection: standards, fit testing and fit checking",
+          "sourceQuote": "6 / 4 = 1.5 h each",
+          "explanation": "Six hours divided by four people is 1.5 hours, or 90 minutes. The split is a plan and not a limit from any source."
+        }
+      ]
+    },
+    {
+      "quizId": "2b9a7a48-78f2-4c75-84f5-6ad335c349de",
+      "lessonTitle": "Module 4 check",
+      "title": "Introduction to Mould Identification and Remediation \u2014 Module 4 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Why does Rhys confirm the roof repair before planning anything else?",
+          "options": [
+            "The roofer will pay for cleaning",
+            "Mould cannot grow on wet roofs",
+            "Sheeting only works on dry ceilings",
+            "Mould returns without the water fix"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Controlling the work area: moisture, dust and power",
+          "sourceQuote": "fixing the underlying water, excess moisture or ventilation problem facilitating the mould growth is essential",
+          "explanation": "SafeWork NSW says the underlying water, moisture or ventilation problem must be fixed, otherwise the mould problem will return."
+        },
+        {
+          "questionText": "What does WorkSafe Queensland say to avoid because it creates lots of dust?",
+          "options": [
+            "Dry sweeping and compressed air",
+            "Misting the materials with water",
+            "Using an H-class industrial vacuum",
+            "Sealing the supply air vents"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Controlling the work area: moisture, dust and power",
+          "sourceQuote": "Avoid dry sweeping, household vacuums and compressed air as they create lots of dust.",
+          "explanation": "WorkSafe Queensland names dry sweeping, household vacuums and compressed air as high-dust methods to avoid."
+        },
+        {
+          "questionText": "An air scrubber with a 2.0 A plate and a wet vacuum with a 6.0 A plate share one outlet. What is the current?",
+          "options": [
+            "About 4.0 A",
+            "About 8.0 A",
+            "About 12 A",
+            "About 3.0 A"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Controlling the work area: moisture, dust and power",
+          "sourceQuote": "Air scrubber plate 2.0 A plus wet vacuum plate 6.0 A is",
+          "explanation": "The plates add to 2.0 + 6.0 = 8.0 A, under the 10 A rating of a general outlet. The watts alone (1,600 / 230 = 6.96 A) give only the least current."
+        },
+        {
+          "questionText": "Which materials does SafeWork NSW list for discarding?",
+          "options": [
+            "Every item in a mouldy room",
+            "Only hard surfaces such as tiles",
+            "Only items marked by the owner",
+            "Porous items wet over 48 hours"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Removal and cleaning: what goes, what stays and how waste leaves",
+          "sourceQuote": "have been wet for more than 48 hours or have visible mould growth",
+          "explanation": "SafeWork NSW lists porous materials that cannot be readily cleaned, have been wet for more than 48 hours or have visible mould growth."
+        },
+        {
+          "questionText": "Who does SafeWork NSW suggest asking about disposal of contaminated waste?",
+          "options": [
+            "The nearest hardware store staff",
+            "The local council or authority",
+            "A tenant in another unit",
+            "The respirator supplier or hirer"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Removal and cleaning: what goes, what stays and how waste leaves",
+          "sourceQuote": "We recommend seeking further clarification prior to disposal with the appropriate authority (e.g. local council).",
+          "explanation": "SafeWork NSW recommends seeking clarification from the appropriate authority, for example the local council, before disposal."
+        },
+        {
+          "questionText": "Removing 12 m2 of 10 mm plasterboard produces how much lining by volume?",
+          "options": [
+            "1.2 m3",
+            "0.012 m3",
+            "0.12 m3",
+            "12 m3"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Removal and cleaning: what goes, what stays and how waste leaves",
+          "sourceQuote": "Lining volume: 12 m\u00b2 x 0.010 m = 0.12 m\u00b3",
+          "explanation": "Area times thickness gives volume: 12 times 0.010 is 0.12 cubic metres."
+        }
+      ]
+    },
+    {
+      "quizId": "5060c072-64e2-40f2-b0bb-e6f026ad3e40",
+      "lessonTitle": "Module 5 check",
+      "title": "Introduction to Mould Identification and Remediation \u2014 Module 5 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "What does a final clean-up remove, according to SafeWork NSW?",
+          "options": [
+            "Dust settled in the area",
+            "Every spore in the building",
+            "Only the stain you see",
+            "Only the plastic sheeting material"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Final clean-up and checking the work",
+          "sourceQuote": "doing a final clean up to remove any dust that may have settled within the area or nearby.",
+          "explanation": "SafeWork NSW lists a final clean-up to remove any dust that may have settled within the area or nearby."
+        },
+        {
+          "questionText": "If it is unclear whether the work is finished, who should judge?",
+          "options": [
+            "The technician who did it",
+            "The tenant, by smell alone",
+            "A suitably qualified competent person",
+            "A neighbour with a ladder"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Final clean-up and checking the work",
+          "sourceQuote": "it may be necessary to seek professional advice such as a competent person with the appropriate qualifications",
+          "explanation": "SafeWork NSW says professional advice from a competent person with appropriate qualifications may be needed when the result is unclear."
+        },
+        {
+          "questionText": "Humidity falls from 74% to 49% over six intervals. What is the average fall a day?",
+          "options": [
+            "About 4.2 points",
+            "About 2.5 points",
+            "About 6.0 points",
+            "About 8.3 points"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Final clean-up and checking the work",
+          "sourceQuote": "25 / 6 = 4.2 points a day",
+          "explanation": "The fall is 25 percentage points over six intervals, which is about 4.2 points per day. A log shows a trend and is not a pass mark."
+        },
+        {
+          "questionText": "What indoor humidity band does WorkSafe Queensland publish?",
+          "options": [
+            "Between 10 and 20 percent",
+            "Between 30 and 50 percent",
+            "Between 60 and 80 percent",
+            "Between 85 and 100 percent"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Keeping mould from coming back",
+          "sourceQuote": "Keep indoor humidity to between 30 and 50 percent.",
+          "explanation": "WorkSafe Queensland publishes a band of 30 to 50 percent for indoor humidity, which gives a number to log against."
+        },
+        {
+          "questionText": "Who does the Victorian Department of Health say should fix mould caused by faults in gutters or fixtures in a rental?",
+          "options": [
+            "The tenant",
+            "The neighbour",
+            "The owner",
+            "The council"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Keeping mould from coming back",
+          "sourceQuote": "the owner should fix any mould caused by faults in gutters or other fixtures",
+          "explanation": "The Victorian Department of Health says the owner of a rental property should fix mould caused by faults in gutters or other fixtures."
+        },
+        {
+          "questionText": "Six readings of 54, 49, 46, 51, 44 and 41% RH are logged. How many are above 50%?",
+          "options": [
+            "One",
+            "Three",
+            "None",
+            "Two"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Keeping mould from coming back",
+          "sourceQuote": "Readings above 50%: 54 and 51, which is 2 of 6",
+          "explanation": "Only 54 and 51 are above 50%, so two of six readings. The mean of 47.5% hides those peaks, so both are reported."
+        }
+      ]
+    },
+    {
+      "quizId": "1e2ccb62-17f1-4f0c-9871-4ce587b04c8e",
+      "lessonTitle": "Final knowledge check",
+      "title": "Introduction to Mould Identification and Remediation \u2014 Final knowledge check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Which statement matches what NSW Health says about contact with mould?",
+          "options": [
+            "Most people will have no problems",
+            "Everyone becomes ill after any contact",
+            "Only young children are ever affected",
+            "Only people over 65 are affected"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "What mould is and what health agencies say about it",
+          "sourceQuote": "most people will not experience any health problems from coming into contact with mould.",
+          "explanation": "NSW Health says most people will not experience any health problems from contact with mould, and the technician quotes this alongside the statements about higher-risk groups."
+        },
+        {
+          "questionText": "What is the first step when mould keeps returning to a bathroom ceiling?",
+          "options": [
+            "Wipe the ceiling once more",
+            "Paint over the visible stain",
+            "Find the water source first",
+            "Keep the bathroom window closed"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Moisture: why mould grows indoors",
+          "sourceQuote": "The better question is where the water is coming from.",
+          "explanation": "Cleaning without finding the water gives a clean ceiling for a few weeks, so the water source is found first."
+        },
+        {
+          "questionText": "Which area description matches WorkSafe Queensland's medium band?",
+          "options": [
+            "Less than 1 m2 only",
+            "More than 10 m2 only",
+            "Any area in a rental",
+            "Between 1 and 10 m2"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Looking for mould: what to see, and how to measure it",
+          "sourceQuote": "Medium jobs are where the area affected is 1\u201310m",
+          "explanation": "WorkSafe Queensland describes medium jobs as 1 to 10 m2 of affected area and large jobs as more than 10 m2."
+        },
+        {
+          "questionText": "Who is a reasonable person to refer to when the source of suspected mould cannot be found?",
+          "options": [
+            "The nearest paint supplier shop",
+            "The local sports club secretary",
+            "A neighbour with a ladder",
+            "An occupational hygienist or similar"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Finding the cause, and when to call an assessor or hygienist",
+          "sourceQuote": "you could hire an occupational hygienist or environmental health and safety professional",
+          "explanation": "The Victorian Department of Health says an occupational hygienist or environmental health and safety professional can be hired when the source is not found."
+        },
+        {
+          "questionText": "What duty does Safe Work Australia say a PCBU holds?",
+          "options": [
+            "A duty to test workers for mould",
+            "A primary duty of care for workers",
+            "A duty to ban all remediation work",
+            "A duty to supply tools to tenants"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Protective equipment: what it is for and where it comes in the order of controls",
+          "sourceQuote": "has a primary duty of care to ensure the health and safety of workers",
+          "explanation": "Safe Work Australia says a person conducting a business or undertaking has a primary duty of care to ensure the health and safety of workers and others affected by the work."
+        },
+        {
+          "questionText": "Which statement about paper dust masks does the Northern Territory Government make?",
+          "options": [
+            "They filter spores like a respirator does",
+            "They are required for all mould work",
+            "They do not usually filter mould spores",
+            "They never need replacing after any use"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Respiratory protection: standards, fit testing and fit checking",
+          "sourceQuote": "Ordinary paper dust masks and cloths do not usually filter out mould spores.",
+          "explanation": "The Northern Territory Government says ordinary paper dust masks and cloths do not usually filter out mould spores."
+        },
+        {
+          "questionText": "What does Queensland Health say about cleaning mould with a dry brush?",
+          "options": [
+            "It is not recommended; it may release spores",
+            "It is the best first step on surfaces",
+            "It is only a problem for outdoor mould",
+            "It is always required before any wet cleaning"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Controlling the work area: moisture, dust and power",
+          "sourceQuote": "not recommended to abrasively clean mould from a surface, such as with a dry brush, as this could release spores into the air",
+          "explanation": "Queensland Health says abrasive cleaning such as dry brushing could release spores into the air."
+        },
+        {
+          "questionText": "Why is an asbestos check made before cutting an older lining?",
+          "options": [
+            "Asbestos always shows as a stain",
+            "Asbestos cannot be identified by looking",
+            "Asbestos occurs only in new linings",
+            "Cutting is how asbestos is identified"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Removal and cleaning: what goes, what stays and how waste leaves",
+          "sourceQuote": "You can\u2019t tell if something has asbestos just by looking at it.",
+          "explanation": "Safe Work Australia says you cannot tell if something has asbestos just by looking at it, so a competent person checks before cutting."
+        },
+        {
+          "questionText": "Which item is listed by SafeWork NSW as a general sign a clean-up has been completed?",
+          "options": [
+            "The room smells of cleaning products",
+            "The moisture problem has been fixed",
+            "The sheeting has already been removed",
+            "The tenant has already moved back"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Final clean-up and checking the work",
+          "sourceQuote": "the water leak or moisture problem has been fixed",
+          "explanation": "SafeWork NSW lists the fixed moisture problem, no visible mould or mouldy odour and no new damage after inspection as general indications."
+        },
+        {
+          "questionText": "Which everyday action does the Victorian Department of Health call the cheapest and easiest way to reduce humidity?",
+          "options": [
+            "Buying a second large fridge",
+            "Keeping every window shut tight",
+            "Drying clothes inside the house",
+            "Opening a door or window"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Keeping mould from coming back",
+          "sourceQuote": "The cheapest and easiest way of reducing moisture and humidity levels is opening a door or window to ventilate a room.",
+          "explanation": "The Victorian Department of Health says opening a door or window is the cheapest and easiest way of reducing moisture and humidity."
+        },
+        {
+          "questionText": "In the Cairns review, 4.2 m2 of affected lining sits in a 14 m2 room. What share of the floor is that?",
+          "options": [
+            "3%",
+            "42%",
+            "14%",
+            "30%"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Whole-job review: a roof leak in a Cairns unit",
+          "sourceQuote": "4.2 / 14 = 30%",
+          "explanation": "Dividing 4.2 by 14 gives 0.30, or 30%. The ratio describes the size of the job and is not a risk measure."
+        },
+        {
+          "questionText": "Which is the first step of the five-step routine?",
+          "options": [
+            "Test the air",
+            "Find the water",
+            "Buy a respirator",
+            "Paint the wall"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Consolidation: the one-page routine and the common mistakes",
+          "sourceQuote": "One: find the water.",
+          "explanation": "The routine starts by finding the water, because fixing the source is what stops mould returning."
+        }
+      ]
+    }
+  ]
+}

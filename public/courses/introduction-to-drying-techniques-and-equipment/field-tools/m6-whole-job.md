@@ -1,0 +1,15 @@
+# Whole-job summary sheet
+
+**Introduction to Drying Techniques and Equipment, field tool (Module 6)**
+*Australian-produced: metric units, 230 V, 50 Hz.*
+
+| Step | What the file must show |
+| --- | --- |
+| 1 Read the water | Marked grid, dry reference, air C / RH % / g/kg |
+| 2 Set the finish | Figure agreed with builder and lining maker, and who agreed it |
+| 3 Pick equipment | Class chosen from the dew point; plate amps per circuit under 10 A with a margin |
+| 4 Open the structure | Power made safe; asbestos checked if built or renovated before 1990; cut line and area |
+| 5 Sort contents | Photo, tag and group for every item; electrical items unplugged |
+| 6 Log and release | Same points daily; two consecutive readings under the line; date quoted as a range |
+
+Safety: leads tested and tagged (AS/NZS 3760), safety switch tested, heat moderate and one metre clear of anything that burns. New Zealand job: check WorkSafe NZ.

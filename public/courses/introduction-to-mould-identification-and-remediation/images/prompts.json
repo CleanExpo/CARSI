@@ -1,0 +1,54 @@
+{
+  "cover.webp": {
+    "alt": "A restoration technician in plain workwear and a respirator inspects a mould-marked wall in an Australian house with a torch, soft daylight from a window.",
+    "prompt": "Photorealistic documentary photograph, wide cover composition. A restoration technician in plain grey workwear and a half-face respirator inspects a mould-marked bedroom wall in an Australian house with a torch, soft daylight from a window, a tape measure and a clipboard on a chair. Calm, professional mood, room for a title on the left. No text, no logos, no labels, no writing."
+  },
+  "m1-what-mould-is.webp": {
+    "alt": "A restoration technician in plain workwear kneels beside a darkened laundry wall in a Hamilton rental house, holding a torch and a notebook while the tenant stands in the doorway.",
+    "prompt": "Photorealistic documentary photograph. A restoration technician in plain workwear kneels beside a darkened laundry wall in a Hamilton rental house, holding a torch and a notebook while the tenant stands in the doorway. Natural light, realistic Australian or New Zealand setting. No text, no logos, no labels, no writing."
+  },
+  "m1-moisture.webp": {
+    "alt": "A technician stands on a step stool in a small Brisbane townhouse bathroom, holding a torch beside a ceiling fan grille while steam condenses on the mirror and window.",
+    "prompt": "Photorealistic documentary photograph. A technician stands on a step stool in a small Brisbane townhouse bathroom, holding a torch beside a ceiling fan grille while steam condenses on the mirror and window. Natural light, realistic Australian or New Zealand setting. No text, no logos, no labels, no writing."
+  },
+  "m2-looking.webp": {
+    "alt": "A technician in plain workwear measures a dark patch on a bedroom wall below a window with a tape measure in a Fremantle unit, with a torch and clipboard on the bed beside him.",
+    "prompt": "Photorealistic documentary photograph. A technician in plain workwear measures a dark patch on a bedroom wall below a window with a tape measure in a Fremantle unit, with a torch and clipboard on the bed beside him. Natural light, realistic Australian or New Zealand setting. No text, no logos, no labels, no writing."
+  },
+  "m2-cause-referral.webp": {
+    "alt": "A technician stands in an Auckland townhouse bathroom holding a thermo-hygrometer near a mould-marked wall lining while the owner watches from the doorway.",
+    "prompt": "Photorealistic documentary photograph. A technician stands in an Auckland townhouse bathroom holding a thermo-hygrometer near a mould-marked wall lining while the owner watches from the doorway. Natural light, realistic Australian or New Zealand setting. No text, no logos, no labels, no writing."
+  },
+  "m3-ppe-principles.webp": {
+    "alt": "Two restoration technicians in disposable coveralls, non-vented goggles, gloves and boot covers prepare equipment on a drop sheet outside a Townsville house, with a water container and soap on a crate.",
+    "prompt": "Photorealistic documentary photograph. Two restoration technicians in disposable coveralls, non-vented goggles, gloves and boot covers prepare equipment on a drop sheet outside a Townsville house, with a water container and soap on a crate. Natural light, realistic Australian or New Zealand setting. No text, no logos, no labels, no writing."
+  },
+  "m3-respirators.webp": {
+    "alt": "A technician in a Christchurch garage holds a half-face respirator at arm's length beside a fit-testing kit on a bench, while a colleague reads the instructions.",
+    "prompt": "Photorealistic documentary photograph. A technician in a Christchurch garage holds a half-face respirator at arm's length beside a fit-testing kit on a bench, while a colleague reads the instructions. Natural light, realistic Australian or New Zealand setting. No text, no logos, no labels, no writing."
+  },
+  "m4-controlling.webp": {
+    "alt": "A technician in disposable overalls and a respirator tapes plastic sheeting across a hallway of a Hobart weatherboard house, with an air scrubber and a wet vacuum on a clean sheet beside him.",
+    "prompt": "Photorealistic documentary photograph. A technician in disposable overalls and a respirator tapes plastic sheeting across a hallway of a Hobart weatherboard house, with an air scrubber and a wet vacuum on a clean sheet beside him. Natural light, realistic Australian or New Zealand setting. No text, no logos, no labels, no writing."
+  },
+  "m4-removal.webp": {
+    "alt": "A technician in disposable coveralls and a respirator lifts a wrapped section of bathroom wall lining into a heavy plastic sheet on the floor of an Adelaide rental unit while a sprayer mist hangs in the air.",
+    "prompt": "Photorealistic documentary photograph. A technician in disposable coveralls and a respirator lifts a wrapped section of bathroom wall lining into a heavy plastic sheet on the floor of an Adelaide rental unit while a sprayer mist hangs in the air. Natural light, realistic Australian or New Zealand setting. No text, no logos, no labels, no writing."
+  },
+  "m5-final-clean.webp": {
+    "alt": "A supervisor in a Canberra laundry with the sheeting folded back checks the wall frame with a torch while a thermo-hygrometer sits on the clean floor.",
+    "prompt": "Photorealistic documentary photograph. A supervisor in a Canberra laundry with the sheeting folded back checks the wall frame with a torch while a thermo-hygrometer sits on the clean floor. Natural light, realistic Australian or New Zealand setting. No text, no logos, no labels, no writing."
+  },
+  "m5-prevent.webp": {
+    "alt": "A technician checks a bathroom extractor fan with a sheet of paper held against the grille in a Dunedin student flat while a tenant looks on.",
+    "prompt": "Photorealistic documentary photograph. A technician checks a bathroom extractor fan with a sheet of paper held against the grille in a Dunedin student flat while a tenant looks on. Natural light, realistic Australian or New Zealand setting. No text, no logos, no labels, no writing."
+  },
+  "m6-whole-job.webp": {
+    "alt": "A supervisor in a Cairns ground-floor unit checks a clipboard beside an air scrubber and a wet vacuum set in a sheeted bedroom, with a window open to a tropical garden.",
+    "prompt": "Photorealistic documentary photograph. A supervisor in a Cairns ground-floor unit checks a clipboard beside an air scrubber and a wet vacuum set in a sheeted bedroom, with a window open to a tropical garden. Natural light, realistic Australian or New Zealand setting. No text, no logos, no labels, no writing."
+  },
+  "m6-consolidation.webp": {
+    "alt": "A technician in Perth tucks a laminated one-page routine card into the side pocket of a work bag on the tailgate of a ute, with a respirator case and a tape measure beside it.",
+    "prompt": "Photorealistic documentary photograph. A technician in Perth tucks a laminated one-page routine card into the side pocket of a work bag on the tailgate of a ute, with a respirator case and a tape measure beside it. Natural light, realistic Australian or New Zealand setting. No text, no logos, no labels, no writing."
+  }
+}

@@ -1,0 +1,651 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-psychrometry-and-the-drying-process",
+  "disclaimer": "Educational assessment. This is a CARSI course, written as original Australian training.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own lessons (built 11/12/2026). Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "ecdf444c-a78e-44d3-9d64-f1b6eb2b7c12",
+      "lessonTitle": "Module 1 check",
+      "title": "Introduction to Psychrometry and the Drying Process \u2014 Module 1 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "What does the humidity ratio on a psychrometric chart count?",
+          "options": [
+            "Share of saturation at that temperature",
+            "Air temperature shown on a thermometer",
+            "Vapour mass per kilogram dry air",
+            "Air pressure measured at room height"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Reading the psychrometric chart",
+          "sourceQuote": "It is the mass of water vapour carried by each kilogram of dry air, written in g/kg",
+          "explanation": "The humidity ratio counts the actual water in the air in g/kg. Relative humidity is the share of saturation, and temperature is a separate axis."
+        },
+        {
+          "questionText": "Air at 30 \u00b0C and 70% RH is cooled to 25 \u00b0C with no water added or removed. What happens?",
+          "options": [
+            "Moisture unchanged; RH rises to 94%",
+            "Moisture rises; RH stays at 70%",
+            "Moisture halves; RH falls to 35%",
+            "Moisture falls; RH stays at 70%"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Reading the psychrometric chart",
+          "sourceQuote": "The moisture has not changed, only the RH.",
+          "explanation": "Cooling alone does not change the water carried per kilogram of air, but cooler air can hold less, so RH rises. The worked example gives about 94% at 25 \u00b0C."
+        },
+        {
+          "questionText": "Why is relative humidity a weak measure of how much water is in the air?",
+          "options": [
+            "It cannot be read from thermometers",
+            "It only applies to outdoor air",
+            "It uses different units each day",
+            "It changes with the air temperature"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Reading the psychrometric chart",
+          "sourceQuote": "relative humidity is not a measure of the actual amount of moisture, because it depends on the air temperature",
+          "explanation": "The Bureau of Meteorology notes that RH depends on temperature, so the same RH can mean different amounts of moisture at 15 \u00b0C and 25 \u00b0C."
+        },
+        {
+          "questionText": "What is the dew point?",
+          "options": [
+            "Temperature of the coldest room surface found",
+            "Temperature where cooled air reaches full saturation",
+            "Highest air temperature reached during the day",
+            "Temperature read from a wet muslin wick"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Dew point and wet bulb: where condensation starts",
+          "sourceQuote": "the dew point is the temperature at which the RH of the air reaches 100% saturation",
+          "explanation": "At the dew point the air is at 100% RH and water vapour starts to condense, which is why surfaces below it collect water."
+        },
+        {
+          "questionText": "Room air at 20 \u00b0C and 50% RH has a dew point of 9.3 \u00b0C. A window pane is at 6 \u00b0C. What follows?",
+          "options": [
+            "Glass stays dry in warm rooms",
+            "Room RH falls to zero percent",
+            "The glass warms to match air",
+            "Condensation forms on the glass pane"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Dew point and wet bulb: where condensation starts",
+          "sourceQuote": "The window glass measures 6 \u00b0C. At 6 \u00b0C the saturation vapour pressure is lower than 11.7 hPa, so the glass is below the dew point and condensation forms.",
+          "explanation": "Glass at 6 \u00b0C is below the 9.3 \u00b0C dew point, so air touching it reaches 100% RH and deposits water."
+        },
+        {
+          "questionText": "Which surfaces in a room usually show condensation first?",
+          "options": [
+            "Windows and cold outer corners",
+            "Warm walls beside a heater",
+            "Centres of dry ceilings above",
+            "Timber floors beneath loose rugs"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Dew point and wet bulb: where condensation starts",
+          "sourceQuote": "windows tend to have the coldest interior surface temperatures, which is why they show condensation first",
+          "explanation": "The ABCB handbook says windows tend to be the coldest interior surface, and corners and openings are also vulnerable."
+        }
+      ]
+    },
+    {
+      "quizId": "2897cc46-5d57-4e28-9ddf-e6ff7469752a",
+      "lessonTitle": "Module 2 check",
+      "title": "Introduction to Psychrometry and the Drying Process \u2014 Module 2 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Why is RH alone a weak drying goal?",
+          "options": [
+            "RH cannot be measured inside rooms",
+            "RH changes with temperature, not water",
+            "RH only matters above eighty percent",
+            "RH is identical in every room"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Setting drying goals and monitoring conditions",
+          "sourceQuote": "Relative humidity alone is a weak goal, because RH moves with the temperature.",
+          "explanation": "A goal in g/kg and dew point describes the water itself, while RH moves with temperature."
+        },
+        {
+          "questionText": "Room air is 12.6 g/kg and outside air is 14.2 g/kg. What does opening the windows do?",
+          "options": [
+            "It removes water from the room",
+            "It leaves the room water unchanged",
+            "It adds water to the room",
+            "It lowers the room dew point"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Setting drying goals and monitoring conditions",
+          "sourceQuote": "If the room has already been dried to 12.6 g/kg, the same swap adds water.",
+          "explanation": "Moisture moves toward the drier air. Outside at 14.2 g/kg is wetter than the 12.6 g/kg room, so ventilation adds water."
+        },
+        {
+          "questionText": "In the worked example, what room target did Hana set?",
+          "options": [
+            "26 \u00b0C and 60% RH, which is 12.6 g/kg",
+            "26 \u00b0C and 78% RH, which is 16.5 g/kg",
+            "28.2 \u00b0C and 59% RH, which is 14.2 g/kg",
+            "24 \u00b0C and 40% RH, which is 7.4 g/kg"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Setting drying goals and monitoring conditions",
+          "sourceQuote": "Target: hold the room at 26 \u00b0C and 60% RH, which is",
+          "explanation": "The target sits below the outside value of 14.2 g/kg so that the room is drier than the air outside."
+        },
+        {
+          "questionText": "Which figures give the water removed per hour by a dehumidifier?",
+          "options": [
+            "Power rating, plug type and room height",
+            "Coil colour, cable length and filter size",
+            "Outside RH, season and brick wall thickness",
+            "Airflow, air density and the g/kg drop"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Sizing equipment from air moisture and the power budget",
+          "sourceQuote": "So kg of water per hour is the airflow in m\u00b3/h, times 1.2, times the depression in g/kg, divided by 1000.",
+          "explanation": "Water per hour equals airflow times density times the g/kg drop, divided by 1000 to convert grams to kilograms."
+        },
+        {
+          "questionText": "Two 1.2 kW units, each with a 6.0 A plate, run on one 10 A outlet. What is the result?",
+          "options": [
+            "They draw 6.0 A, under the limit",
+            "They draw 3.0 A, under the limit",
+            "They draw 12.0 A, over the limit",
+            "They draw 6.0 A, like one unit"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Sizing equipment from air moisture and the power budget",
+          "sourceQuote": "so two units are over the limit",
+          "explanation": "Each plate shows 6.0 A, so two draw 12.0 A, which is over the 10 A outlet. Even the watts alone give at least 2 \u00d7 1,200 \u00f7 230 = 10.4 A."
+        },
+        {
+          "questionText": "Why does a dehumidifier remove less water on day four than on day one?",
+          "options": [
+            "The unit loses power over several days",
+            "Incoming air carries less water each day",
+            "The coil stops condensing at 22 \u00b0C",
+            "The outlet air gets wetter each day"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Sizing equipment from air moisture and the power budget",
+          "sourceQuote": "As the room dries, the incoming air carries less water, the depression shrinks, and the machine removes less each hour.",
+          "explanation": "It is the physics of a drying room, not a fault, and it is why inlet and outlet readings are worth taking."
+        }
+      ]
+    },
+    {
+      "quizId": "3f652748-83ad-42cf-8f32-8f747a1bcb29",
+      "lessonTitle": "Module 3 check",
+      "title": "Introduction to Psychrometry and the Drying Process \u2014 Module 3 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "What drives evaporation from a wet surface?",
+          "options": [
+            "Colour of the wet building material itself",
+            "Number of people working inside the room",
+            "Vapour pressure gap between surface and air",
+            "Approximate age of the whole building structure"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Evaporation and the first phase of drying",
+          "sourceQuote": "Evaporation is driven by a difference in vapour pressure",
+          "explanation": "The bigger the vapour pressure gap between the wet surface and the air above it, the faster water leaves."
+        },
+        {
+          "questionText": "Which two levers does a technician control in the first phase of drying?",
+          "options": [
+            "Air vapour pressure and air movement",
+            "Material colour and the floor level",
+            "Mains voltage and the cable length",
+            "Outside RH and time of year"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Evaporation and the first phase of drying",
+          "sourceQuote": "A dehumidifier lowers it, widening the gap.",
+          "explanation": "A dehumidifier lowers the air's vapour pressure and airflow carries away the damp layer at the surface, so both are used together."
+        },
+        {
+          "questionText": "Air at 24 \u00b0C is dried from 70% to 40% RH against a 20 \u00b0C wet surface. How does the gap change?",
+          "options": [
+            "From 11.5 hPa down to 2.5",
+            "From 2.5 hPa up to 4.6",
+            "It stays near 2.5 hPa throughout",
+            "From 2.5 hPa up to 11.5"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Evaporation and the first phase of drying",
+          "sourceQuote": "The gap is 4.6 times larger (11.5 \u00f7 2.5), so evaporation is much faster",
+          "explanation": "Drying the air to 40% RH lowers its vapour pressure to 11.9 hPa, widening the gap to 11.5 hPa."
+        },
+        {
+          "questionText": "Why does drying slow down after the first day?",
+          "options": [
+            "Air movers lose power as days pass",
+            "Free water goes first, bound water slowly",
+            "The room temperature always falls every night",
+            "Dehumidifier output stops after the first day"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Hygroscopic materials, the falling rate and trapped moisture",
+          "sourceQuote": "Free water leaves first and fast. Bound water leaves more slowly because it has to move through the material.",
+          "explanation": "After the surface water is gone the rate depends on how fast water moves through the material, so the daily drop shrinks."
+        },
+        {
+          "questionText": "What is the fibre saturation point of timber, on average?",
+          "options": [
+            "About 5% moisture content",
+            "About 60% moisture content",
+            "About 100% moisture content",
+            "About 30% moisture content"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Hygroscopic materials, the falling rate and trapped moisture",
+          "sourceQuote": "averaging about 30% moisture content",
+          "explanation": "Below about 30%, only bound water remains in the cell walls. Free water in the cavities is gone."
+        },
+        {
+          "questionText": "A floor surface reads dry on day three. What is the safest conclusion?",
+          "options": [
+            "Surface is dry; framing may be wet",
+            "Whole floor is dry; remove all equipment",
+            "Floor has reached equilibrium with the room",
+            "Drying rate has stopped mattering by now"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Hygroscopic materials, the falling rate and trapped moisture",
+          "sourceQuote": "A surface reading can fall quickly while the core stays wet, so a surface reading alone proves little.",
+          "explanation": "Moisture changes gradually from the surface inward, so a dry surface can hide wet material beneath."
+        }
+      ]
+    },
+    {
+      "quizId": "112a07e6-e2d1-4106-b698-51ea9e812957",
+      "lessonTitle": "Module 4 check",
+      "title": "Introduction to Psychrometry and the Drying Process \u2014 Module 4 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "What is the reference mass in the moisture content formula?",
+          "options": [
+            "Wet mass of the specimen",
+            "Oven-dry mass of the specimen",
+            "Mass of the room air",
+            "Mass of water removed daily"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Moisture content and the equilibrium finish line",
+          "sourceQuote": "The reference is the dry mass, not the wet mass.",
+          "explanation": "MC is the water mass as a percentage of the oven-dry mass, which is why soaked timber can read above 100%."
+        },
+        {
+          "questionText": "A sample weighs 62.4 g wet and 50.0 g oven-dry. What is its moisture content?",
+          "options": [
+            "19.9%",
+            "12.4%",
+            "24.8%",
+            "80.1%"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Moisture content and the equilibrium finish line",
+          "sourceQuote": "MC = 12.4 \u00f7 50.0 \u00d7 100 =",
+          "explanation": "Water mass is 12.4 g, divided by the 50.0 g oven-dry mass, times 100 gives 24.8%."
+        },
+        {
+          "questionText": "What does the QBCC guide say about re-lining wall framing after a flood?",
+          "options": [
+            "Wait until framing is below 16% and sound",
+            "Re-line as soon as the surface looks dry",
+            "Re-line when the framing reaches about 30% moisture",
+            "Re-line after exactly seven full days of drying"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Moisture content and the equilibrium finish line",
+          "sourceQuote": "re-lining should not be carried out until the moisture content of the timber wall framing has dropped below 16% and the framing presents as sound",
+          "explanation": "The 16% figure is Queensland flood-rebuilding guidance. Other jurisdictions and materials set their own limits."
+        },
+        {
+          "questionText": "How is the daily drop calculated?",
+          "options": [
+            "Today's reading divided by yesterday's",
+            "First reading minus the target",
+            "Air g/kg minus outside g/kg",
+            "Yesterday's reading minus today's reading"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Calculating a drying rate from the daily log",
+          "sourceQuote": "the daily drop: yesterday's reading minus today's reading, in percentage points of moisture content",
+          "explanation": "The daily drop is a simple difference in points of moisture content, and it shows the drying behaviour clearly."
+        },
+        {
+          "questionText": "Why is repeating the latest daily drop an optimistic forecast?",
+          "options": [
+            "Readings are always taken too early now",
+            "The target keeps moving lower each day",
+            "Daily drops shrink as the material dries",
+            "Meters read high on the last day"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Calculating a drying rate from the daily log",
+          "sourceQuote": "A forecast made by repeating the latest drop is optimistic.",
+          "explanation": "Because drops shrink, later days remove less than the latest drop suggests, so the real date is later."
+        },
+        {
+          "questionText": "In the worked log, which day is the reading first below 16%?",
+          "options": [
+            "Day 5",
+            "Day 7",
+            "Day 6",
+            "Day 8"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Calculating a drying rate from the daily log",
+          "sourceQuote": "The reading is below 16% only on day 7.",
+          "explanation": "The pattern forecast gives 16.0% on day 6, which is not below 16%, and 15.5% on day 7."
+        }
+      ]
+    },
+    {
+      "quizId": "1f7ddbe2-e339-4b25-bdb7-8e6713527070",
+      "lessonTitle": "Module 5 check",
+      "title": "Introduction to Psychrometry and the Drying Process \u2014 Module 5 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Why is a cooled, shut room risky after a leak?",
+          "options": [
+            "Cool air always kills mould growth",
+            "Shut rooms hold no moisture inside",
+            "Warm humid air re-wets cool linings",
+            "Cool linings dry faster than warm"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Secondary damage: mould, condensation and distortion",
+          "sourceQuote": "A shut, cooled room with a wet wall on the other side is exactly this case: warm humid air reaches a cooled lining and wets it again.",
+          "explanation": "Your Home notes the condensation risk in air-conditioned buildings in hot humid regions, where cold surfaces are exposed to humid air."
+        },
+        {
+          "questionText": "Room air is 22 \u00b0C and 75% RH, dew point 17.4 \u00b0C. A lining is at 16 \u00b0C. What happens?",
+          "options": [
+            "The lining collects condensation water on it",
+            "The lining stays dry at 16 \u00b0C",
+            "The lining warms to the dew point",
+            "The room air falls to 16 \u00b0C"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Secondary damage: mould, condensation and distortion",
+          "sourceQuote": "The lining at 16 \u00b0C is 1.4 \u00b0C below the dew point, so it collects condensation.",
+          "explanation": "A surface below the dew point cools the air next to it to 100% RH, so water forms on it."
+        },
+        {
+          "questionText": "What should a technician do when mould is visible or suspected?",
+          "options": [
+            "Wipe the patch and keep drying",
+            "Raise the room temperature very high",
+            "Ignore it until readings look dry",
+            "Stop and refer for mould assessment"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Secondary damage: mould, condensation and distortion",
+          "sourceQuote": "Where mould is visible or suspected, stop and refer the job for mould assessment and remediation.",
+          "explanation": "Mould work is outside this course, so the job is referred on and the growth is not disturbed during drying."
+        },
+        {
+          "questionText": "What makes a completion date defensible?",
+          "options": [
+            "Confident verbal promise made to builder",
+            "Logged readings confirmed on consecutive visits",
+            "The calendar date the trades booked",
+            "The date the equipment was delivered"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Scope, schedule and reporting drying progress",
+          "sourceQuote": "A date given without readings behind it is a guess that the next trade will pay for.",
+          "explanation": "A date backed by logged readings and a forecast, confirmed on consecutive visits, can be checked by others."
+        },
+        {
+          "questionText": "Which New Zealand law section sets a PCBU's primary duty of care?",
+          "options": [
+            "Section 3, Building Act 2004 only",
+            "Clause E3 of the Building Code",
+            "Regulation 230 of Electricity Regulations only",
+            "Section 36 of the HSWA 2015"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Scope, schedule and reporting drying progress",
+          "sourceQuote": "the Health and Safety at Work Act 2015 section 36 states that a PCBU must ensure, so far as is reasonably practicable, the health and safety of its workers",
+          "explanation": "Section 36 sets the primary duty of care for a PCBU in New Zealand."
+        },
+        {
+          "questionText": "A dehumidifier with a 6.0 A plate and three air movers with 0.8 A plates share one outlet. What is the total?",
+          "options": [
+            "8.4 A, under the 10 A outlet",
+            "6.8 A, under the 10 A outlet",
+            "18.0 A, over the 10 A outlet",
+            "2.4 A, under the 10 A outlet"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Scope, schedule and reporting drying progress",
+          "sourceQuote": "6.0 + 3 \u00d7 0.8 =",
+          "explanation": "The plates add to 6.0 + 3 × 0.8 = 8.4 A, which is under 10 A with 1.6 A of margin."
+        }
+      ]
+    },
+    {
+      "quizId": "a1a0a6df-fd91-48de-8ad1-2ced01215d8f",
+      "lessonTitle": "Final knowledge check",
+      "title": "Introduction to Psychrometry and the Drying Process \u2014 Final Knowledge Check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Which quantity stays the same when air is simply warmed or cooled?",
+          "options": [
+            "Relative humidity of the air",
+            "The humidity ratio in g/kg",
+            "Dew point margin to surfaces",
+            "Vapour pressure at saturation point"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Reading the psychrometric chart",
+          "sourceQuote": "the humidity ratio stays the same when air is warmed or cooled",
+          "explanation": "The humidity ratio counts water mass per kilogram of dry air, so it only changes when water is added or removed."
+        },
+        {
+          "questionText": "What is the dew point of air at 20 \u00b0C and 50% RH?",
+          "options": [
+            "20.0 \u00b0C",
+            "12.0 \u00b0C",
+            "9.3 \u00b0C",
+            "6.0 \u00b0C"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Dew point and wet bulb: where condensation starts",
+          "sourceQuote": "The air reaches 100% RH when the saturation vapour pressure equals 11.7 hPa.",
+          "explanation": "The air reaches 100% RH when the saturation vapour pressure falls to 11.7 hPa, at 9.3 \u00b0C."
+        },
+        {
+          "questionText": "What is a practical drying target for a room?",
+          "options": [
+            "Room g/kg below outside, dew point below surfaces",
+            "Room RH held exactly at 50% all day",
+            "Room temperature held above 35 \u00b0C all day",
+            "Windows kept open whenever the day is sunny"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Setting drying goals and monitoring conditions",
+          "sourceQuote": "room g/kg below the outside g/kg, the dew point below the temperature of every surface in the room",
+          "explanation": "The target combines the g/kg comparison with outside air and the dew point check so that surfaces stay dry."
+        },
+        {
+          "questionText": "How much power does a 10 A outlet supply at 230 V?",
+          "options": [
+            "1,150 W",
+            "10,000 W",
+            "230 W",
+            "2,300 W"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Sizing equipment from air moisture and the power budget",
+          "sourceQuote": "A 10 A outlet supplies 230 \u00d7 10 = 2,300 W",
+          "explanation": "Power is voltage times current, so 230 V times 10 A gives 2,300 W."
+        },
+        {
+          "questionText": "Why is airflow used together with a dehumidifier?",
+          "options": [
+            "Airflow cools the air to full saturation",
+            "Airflow replaces the need for dry air",
+            "Moving air carries away the damp layer",
+            "Airflow raises the room g/kg every hour"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Evaporation and the first phase of drying",
+          "sourceQuote": "moving air carries it away so the gap does not close",
+          "explanation": "Evaporation leaves a damp layer at the surface, and moving air removes it so the vapour pressure gap stays wide."
+        },
+        {
+          "questionText": "What is the common mistake when a surface reads dry?",
+          "options": [
+            "Reading the framing at some depth",
+            "Stopping because the surface reads dry",
+            "Logging the readings on every day",
+            "Keeping all the equipment running throughout"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Hygroscopic materials, the falling rate and trapped moisture",
+          "sourceQuote": "Stopping early because the surface is dry is the common mistake.",
+          "explanation": "Moisture leaves slowly from inside, so framing and cores can stay wet after the surface reads dry."
+        },
+        {
+          "questionText": "What is equilibrium moisture content?",
+          "options": [
+            "Level where wood is fully saturated",
+            "Level of the oven-dry specimen mass",
+            "Wood neither gains nor loses moisture",
+            "Level read from a surface scan"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Moisture content and the equilibrium finish line",
+          "sourceQuote": "The Wood Handbook defines it as the moisture content at which wood is neither gaining nor losing moisture.",
+          "explanation": "EMC depends on the temperature and RH of the surrounding air and is the finish line nature sets."
+        },
+        {
+          "questionText": "How much water is one point of moisture content in 120 kg of oven-dry framing?",
+          "options": [
+            "1.2 kg",
+            "12 kg",
+            "0.12 kg",
+            "120 kg"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Calculating a drying rate from the daily log",
+          "sourceQuote": "a fall of one point of moisture content is 1% of 120 kg, which is 1.2 kg of water",
+          "explanation": "One percent of 120 kg is 1.2 kg, about 1.2 L of water."
+        },
+        {
+          "questionText": "What does the ABCB handbook say about prolonged RH above about 50%?",
+          "options": [
+            "It causes mould within one day",
+            "It has no effect on timber",
+            "It prevents condensation on cold glass",
+            "It can increase mould growth likelihood"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Secondary damage: mould, condensation and distortion",
+          "sourceQuote": "prolonged RH levels above approximately 50% can increase the likelihood of mould growth",
+          "explanation": "The handbook gives this as design guidance for building life, and it shows why drying aims for air well below saturation."
+        },
+        {
+          "questionText": "How should a supervisor quote a completion date?",
+          "options": [
+            "As fixed dates with no conditions",
+            "As forecast confirmed by later readings",
+            "As the date the trades prefer",
+            "As a range measured in weeks"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Scope, schedule and reporting drying progress",
+          "sourceQuote": "probably day 7, confirmed by readings on days 6 and 7",
+          "explanation": "Drying slows near the end, so a date is a forecast with a range, and later readings confirm it."
+        },
+        {
+          "questionText": "Why do the windows stay shut in the Brisbane whole-job review?",
+          "options": [
+            "Windows are always unsafe in flooded units",
+            "Outside air is colder than the room",
+            "Windows let in too much natural light",
+            "February outside air is wetter than target"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Whole-job review: a flood-affected unit in Brisbane",
+          "sourceQuote": "February is humid, so the windows stay shut.",
+          "explanation": "Outside air at 14.2 g/kg is wetter than the 12.6 g/kg target, so ventilation would add water."
+        },
+        {
+          "questionText": "What does this course not replace?",
+          "options": [
+            "Manufacturer instructions, regulator rules and job specifications",
+            "The thermo-hygrometer readings and daily drying log",
+            "The psychrometric chart and dew point formula",
+            "Every figure in worked examples and cards"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Consolidation: the one-page routine and the common mistakes",
+          "sourceQuote": "It does not replace the manufacturer's instructions, the requirements of the local regulator or the specification for the job.",
+          "explanation": "The course teaches physics and arithmetic. Where instructions or rules differ, follow them and record why."
+        }
+      ]
+    }
+  ]
+}
