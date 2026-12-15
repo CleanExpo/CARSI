@@ -33,7 +33,6 @@
  */
 import { prisma } from '@/lib/prisma';
 import { CHECKOUT_RESERVATION_STATUS, PAST_DUE_GRACE_DAYS } from '@/lib/server/entitlements';
-import { FIRST_PAYMENT_PENDING_STATUS } from '@/lib/server/subscription-access-guard';
 
 export { CHECKOUT_RESERVATION_STATUS };
 
@@ -80,15 +79,10 @@ function isUniqueConstraintViolation(error: unknown): boolean {
  *
  * The insert only fails when a row already exists, and that row is one of three
  * things: a LIVE subscription (never claimable — that is the duplicate we are
- * preventing), another request's FRESH reservation or first payment (not yet
- * claimable), or a row the payer is entitled to buy their way out of — a stale
- * reservation, a cancelled/unpaid/expired membership, an abandoned `incomplete`
- * checkout, or a past-due one beyond its grace window.
- *
- * GP-625: `incomplete` means the buyer submitted a payment that has not confirmed
- * yet, so its Checkout Session can still be paid. It waits out the same TTL as a
- * reservation; claiming it at once would open a second payable checkout and
- * detach the first payment from the row.
+ * preventing), another request's FRESH reservation (not yet claimable), or a
+ * row the payer is entitled to buy their way out of — a stale reservation, a
+ * cancelled/unpaid/expired membership, an abandoned `incomplete` checkout, or a
+ * past-due one beyond its grace window.
  *
  * That last group matters more than it looks: without it a learner whose
  * membership was ever cancelled could NEVER re-subscribe, because their old row
@@ -110,11 +104,10 @@ function claimableWhere(now: Date) {
   return {
     OR: [
       // Another checkout that was started and abandoned long enough ago that its
-      // Stripe session has expired, whether or not a payment was attempted.
+      // Stripe session has expired.
       { status: CHECKOUT_RESERVATION_STATUS, updatedAt: { lt: staleBefore } },
-      { status: FIRST_PAYMENT_PENDING_STATUS, updatedAt: { lt: staleBefore } },
-      // Terminal states.
-      { status: { in: ['canceled', 'unpaid', 'incomplete_expired'] } },
+      // Terminal states, plus a checkout that was never paid for.
+      { status: { in: ['canceled', 'unpaid', 'incomplete_expired', 'incomplete'] } },
       // Past due with no known period end cannot be proven inside grace, and
       // `decideMembershipEntitlement` already treats it as lapsed.
       { status: 'past_due', currentPeriodEnd: null },

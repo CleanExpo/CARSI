@@ -19,10 +19,12 @@ import { runWithSubscriptionInvoiceView } from '@/lib/server/subscription-invoic
  * never overwrites a row that is already linked to a different subscription: the owner has
  * moved on, and cancelling that row would lock out a paying member.
  *
- * GP-625: Stripe uses `incomplete` only before a subscription's first payment confirms, and never
- * goes back to it. An `incomplete` snapshot for a row that already shows this subscription in any
- * other state is therefore an old event delivered late, and is skipped. Event times cannot decide
- * this: they are whole seconds, and "created" and "active" often carry the same one.
+ * GP-625: a subscription whose first payment has not confirmed (`incomplete`), or never did
+ * (`incomplete_expired`), is not a membership, so it never touches the row. Stripe cannot return a
+ * subscription to either status, so nothing paid is ever skipped. The row keeps what it holds: the
+ * checkout reservation, which already blocks a second checkout until the first can no longer be
+ * paid, or a membership the owner has paid for. Event times cannot decide this: they are whole
+ * seconds, and "created, incomplete" and "updated, active" often carry the same one.
  *
  * `seat-state-owner.test.ts` fails if a store writes one of these rows outside this guard.
  */
@@ -38,19 +40,17 @@ import { runWithSubscriptionInvoiceView } from '@/lib/server/subscription-invoic
 export const REVERSED_SUBSCRIPTION_STATUS = 'unpaid';
 export const DELETED_SUBSCRIPTION_STATUS = 'canceled';
 
-/** Stripe's status from creation until the first payment confirms. Never returned to. */
-export const FIRST_PAYMENT_PENDING_STATUS = 'incomplete';
+/** GP-625: Stripe's two statuses for a subscription whose first payment has not been taken. */
+const NEVER_PAID_STATUSES = new Set(['incomplete', 'incomplete_expired']);
 
 export function blockedSubscriptionStatus(block: SubscriptionAccessBlock): string {
   return block === 'payment_reversed' ? REVERSED_SUBSCRIPTION_STATUS : DELETED_SUBSCRIPTION_STATUS;
 }
 
 export type SubscriptionRowLink<T> = {
-  /** The owner's row as it is now: the subscription it is linked to (null: none yet) and its status. */
-  current: (
-    tx: Prisma.TransactionClient,
-  ) => Promise<{ stripeSubscriptionId: string | null; status: string } | null>;
-  /** What the write returns when it is skipped (the row has moved on from this snapshot). */
+  /** The subscription id the owner's row is linked to now (null or absent: none yet). */
+  linkedSubscriptionId: (tx: Prisma.TransactionClient) => Promise<string | null | undefined>;
+  /** What the write returns when it is skipped because the row belongs to another subscription. */
   skipped: T;
 };
 
@@ -60,19 +60,12 @@ export function runGuardedSubscriptionWrite<T>(
   row: SubscriptionRowLink<T>,
   write: (tx: Prisma.TransactionClient, status: string) => Promise<T>,
 ): Promise<T> {
+  if (NEVER_PAID_STATUSES.has(status)) return Promise.resolve(row.skipped);
   return runWithSubscriptionInvoiceView(stripeSubscriptionId, {}, (view) =>
     runSerializable(async (tx) => {
       const block = await subscriptionAccessBlock(tx, stripeSubscriptionId, view);
-      if (!block) {
-        if (status === FIRST_PAYMENT_PENDING_STATUS) {
-          const current = await row.current(tx);
-          if (current?.stripeSubscriptionId === stripeSubscriptionId && current.status !== status) {
-            return row.skipped;
-          }
-        }
-        return write(tx, status);
-      }
-      const linked = (await row.current(tx))?.stripeSubscriptionId;
+      if (!block) return write(tx, status);
+      const linked = await row.linkedSubscriptionId(tx);
       if (linked && linked !== stripeSubscriptionId) return row.skipped;
       return write(tx, blockedSubscriptionStatus(block));
     }),

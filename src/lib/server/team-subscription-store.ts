@@ -49,8 +49,9 @@ export interface TeamSubscriptionUpsertInput {
 /** The team's row link, for `runGuardedSubscriptionWrite`. */
 function linkedTo(teamId: string): SubscriptionRowLink<void> {
   return {
-    current: (tx) =>
-      tx.lmsTeamSubscription.findUnique({ where: { teamId }, select: { stripeSubscriptionId: true, status: true } }),
+    linkedSubscriptionId: async (tx) =>
+      (await tx.lmsTeamSubscription.findUnique({ where: { teamId }, select: { stripeSubscriptionId: true } }))
+        ?.stripeSubscriptionId,
     skipped: undefined,
   };
 }

@@ -161,7 +161,7 @@ describe('updateOrgSubscriptionFromStripe', () => {
       contactEmail: 'ops@acme.example',
       stripeCustomerId: null,
       stripeSubscriptionId: SUB,
-      status: 'incomplete',
+      status: 'checkout_pending',
       currentPeriodEnd: null,
       cancelAtPeriodEnd: false,
     });
@@ -301,7 +301,7 @@ describe('GP-796: the webhook path (updateOrgSubscriptionFromStripe) on current-
   const NEWER_AT = new Date('2026-07-05T09:30:00.000Z');
 
   /** Seed the org row the way provisioning does, linked to `subId`. */
-  async function seed(subId: string, status = 'incomplete') {
+  async function seed(subId: string, status = 'checkout_pending') {
     await upsertOrgSubscription({
       teamId: TEAM,
       organisationName: 'Acme Pty Ltd',

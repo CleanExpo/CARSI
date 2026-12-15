@@ -7,6 +7,7 @@ import type Stripe from 'stripe';
  *  - Stripe sends the events in any order, often with the same one-second timestamp, so a late
  *    "created, incomplete" snapshot must not take access away from a member who has paid;
  *  - a second checkout must not take over the row while the first one can still be paid.
+ * One rule gives both: a subscription whose first payment has not confirmed never touches the row.
  * Driven through the real webhook handler and the real reservation code over one small fake
  * database, for each subscription kind.
  */
@@ -136,8 +137,8 @@ const reserve = {
 };
 const RESERVED_KINDS = Object.keys(reserve) as Array<keyof typeof reserve>;
 
-const subscription = (kind: Kind, status: string) => ({
-  id: SUB,
+const subscription = (kind: Kind, status: string, id = SUB) => ({
+  id,
   status,
   customer: 'cus_gp625',
   cancel_at_period_end: false,
@@ -221,10 +222,15 @@ describe('GP-625: a confirmed first payment keeps access whatever order the even
     expect(track.mock.calls.map(([e]) => e.event)).toEqual(['subscription_started']);
   });
 
-  it.each(ALL)('%s control: a payment that never confirms stays incomplete', async (kind) => {
+  it.each(ALL)('%s: a payment that never confirms leaves the row as it was', async (kind) => {
     await openCheckout(kind);
+    const before = row(kind) ? { ...row(kind) } : undefined;
     await firstPayment(kind).created();
-    expect(row(kind).status).toBe('incomplete');
+    await send('customer.subscription.updated', subscription(kind, 'incomplete_expired'), T0 + 82_800, {
+      status: 'incomplete',
+    });
+    await send('customer.subscription.deleted', subscription(kind, 'incomplete_expired'), T0 + 82_800);
+    expect(row(kind)).toEqual(before);
   });
 
   it.each(ALL)('%s control: a later real lapse still applies', async (kind) => {
@@ -246,9 +252,44 @@ describe('GP-625: a payment still confirming is not replaced by a second checkou
     const at = (ms: number) => new Date(T0 * 1000 + ms);
     expect(await reserve[kind](at(15_000))).toBe('busy');
     expect(await reserve[kind](at(CHECKOUT_SESSION_TTL_MS))).toBe('busy');
-    expect(row(kind).stripeSubscriptionId).toBe(SUB);
+    expect(row(kind).status).toBe('checkout_pending');
 
     // Once the first session can no longer be paid, the buyer can start again.
     expect(await reserve[kind](at(CHECKOUT_RESERVATION_TTL_MS + 1))).toBe('reserved');
+  });
+});
+
+describe('GP-625: an unpaid attempt never touches another subscription or checkout', () => {
+  const expire = async (kind: Kind, id: string, created: number) => {
+    const gone = subscription(kind, 'incomplete_expired', id);
+    await send('customer.subscription.updated', gone, created, { status: 'incomplete' });
+    await send('customer.subscription.deleted', gone, created);
+  };
+
+  it.each(RESERVED_KINDS)('%s: the first attempt expires after its replacement is paid', async (kind) => {
+    await openCheckout(kind);
+    await firstPayment(kind).created();
+    expect(await reserve[kind](new Date(T0 * 1000 + CHECKOUT_RESERVATION_TTL_MS + 1))).toBe('reserved');
+    await send('customer.subscription.updated', subscription(kind, 'active', 'sub_replacement'), T0 + 2_500, {
+      status: 'incomplete',
+    });
+    await expire(kind, SUB, T0 + 82_800);
+    expect(row(kind)).toMatchObject({ stripeSubscriptionId: 'sub_replacement', status: 'active' });
+  });
+
+  it.each(RESERVED_KINDS)('%s: the first attempt expires while its replacement is being paid', async (kind) => {
+    await openCheckout(kind);
+    await firstPayment(kind).created();
+    expect(await reserve[kind](new Date(T0 * 1000 + CHECKOUT_RESERVATION_TTL_MS + 1))).toBe('reserved');
+    await expire(kind, SUB, T0 + 82_800);
+    expect(row(kind).status).toBe('checkout_pending');
+    expect(row(kind).stripeSubscriptionId ?? null).toBeNull();
+  });
+
+  it.each(ALL)('%s: a different pending subscription in the same second', async (kind) => {
+    await openCheckout(kind);
+    await firstPayment(kind).updated();
+    await send('customer.subscription.created', subscription(kind, 'incomplete', 'sub_other'));
+    expect(row(kind)).toMatchObject({ stripeSubscriptionId: SUB, status: 'active' });
   });
 });

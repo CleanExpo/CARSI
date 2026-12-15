@@ -362,7 +362,7 @@ Each landing page must include:
   course
 - Relevant course cards for that vertical
 - Social proof (enrolment count, testimonials)
-- Clear CTA: "Enrol Now" or "Start Free Trial"
+- Clear CTA: "Enrol Now", or "Join for A$795 a year" for the membership
 - FAQ section addressing vertical-specific objections
 
 ---
