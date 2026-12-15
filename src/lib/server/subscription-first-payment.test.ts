@@ -231,6 +231,8 @@ describe('GP-625: a confirmed first payment keeps access whatever order the even
     });
     await send('customer.subscription.deleted', subscription(kind, 'incomplete_expired'), T0 + 82_800);
     expect(row(kind)).toEqual(before);
+    // Nothing started, so nothing lapsed.
+    expect(track).not.toHaveBeenCalled();
   });
 
   it.each(ALL)('%s control: a later real lapse still applies', async (kind) => {

@@ -365,7 +365,8 @@ export async function handleSubscriptionEvent(event: Stripe.Event): Promise<void
 
     case 'customer.subscription.deleted': {
       const subscription = event.data.object as Stripe.Subscription;
-      await trackLapsed(subscription);
+      // GP-625: a subscription whose first payment never confirmed did not start, so it cannot lapse.
+      if (subscription.status !== 'incomplete_expired') await trackLapsed(subscription);
       // Prefer the canonical status; deleted subscriptions are 'canceled'.
       const status = subscription.status || 'canceled';
       const kind = subscriptionKind(subscription);

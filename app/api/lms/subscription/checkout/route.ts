@@ -130,6 +130,10 @@ export async function POST(request: NextRequest) {
     const session = await getStripeClient().checkout.sessions.create(
       {
         mode: 'subscription',
+        // GP-625: card (with Apple Pay and Google Pay) confirms at once. Stripe marks a
+        // subscription active while a bank debit is still processing, which would give access
+        // before the first payment is confirmed.
+        payment_method_types: ['card'],
         line_items: [{ price: priceId, quantity: 1 }],
         // Paired with the reservation TTL — see membership-checkout-reservation.
         expires_at: checkoutSessionExpiresAt(reservedAt),

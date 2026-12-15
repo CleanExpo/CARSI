@@ -164,6 +164,13 @@ describe('a learner with no membership', () => {
     expect(params.subscription_data).not.toHaveProperty('trial_end');
     expect(params.subscription_data).not.toHaveProperty('trial_settings');
   });
+
+  it('takes card only, so access never starts before the money is confirmed (GP-625)', async () => {
+    await POST(request({}));
+
+    // A bank debit takes days to confirm, and Stripe marks the subscription active meanwhile.
+    expect(mocks.sessionsCreate.mock.calls[0][0].payment_method_types).toEqual(['card']);
+  });
 });
 
 describe('the visitor analytics choice (GP-732)', () => {
