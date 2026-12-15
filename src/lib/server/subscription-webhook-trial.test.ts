@@ -2,9 +2,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type Stripe from 'stripe';
 
 /**
- * GP-458 gap: the individual annual membership checkout now creates the Stripe
- * subscription with `trial_period_days: 7` (app/api/lms/subscription/checkout/
- * route.ts), so Stripe sends `customer.subscription.created` with
+ * Existing trial subscriptions. The checkout stopped starting a trial in GP-625; memberships
+ * bought before that were created with `trial_period_days: 7` (GP-458), so Stripe sent `customer.subscription.created` with
  * `status: 'trialing'` before any charge happens. `applySubscriptionSnapshot`
  * (subscription-webhook.ts) has no trial-specific branch — it persists
  * whatever status Stripe reports via the generic `upsertSubscription` path —

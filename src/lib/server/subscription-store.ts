@@ -59,9 +59,8 @@ export interface SubscriptionUpsertInput {
 /** The owner's row link, for `runGuardedSubscriptionWrite`. */
 function linkedTo(userId: string): SubscriptionRowLink<void> {
   return {
-    linkedSubscriptionId: async (tx) =>
-      (await tx.lmsSubscription.findUnique({ where: { userId }, select: { stripeSubscriptionId: true } }))
-        ?.stripeSubscriptionId,
+    current: (tx) =>
+      tx.lmsSubscription.findUnique({ where: { userId }, select: { stripeSubscriptionId: true, status: true } }),
     skipped: undefined,
   };
 }

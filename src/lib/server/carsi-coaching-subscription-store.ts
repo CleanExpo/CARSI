@@ -31,13 +31,11 @@ export interface CoachingSubscriptionUpsertInput {
 /** The member's coaching row link, for `runGuardedSubscriptionWrite`. */
 function linkedTo(userId: string): SubscriptionRowLink<void> {
   return {
-    linkedSubscriptionId: async (tx) =>
-      (
-        await tx.carsiCoachingMonthlySubscription.findUnique({
-          where: { userId },
-          select: { stripeSubscriptionId: true },
-        })
-      )?.stripeSubscriptionId,
+    current: (tx) =>
+      tx.carsiCoachingMonthlySubscription.findUnique({
+        where: { userId },
+        select: { stripeSubscriptionId: true, status: true },
+      }),
     skipped: undefined,
   };
 }

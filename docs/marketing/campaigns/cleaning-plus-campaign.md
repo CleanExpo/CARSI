@@ -179,7 +179,7 @@ CTA: See the restoration pathway →
 | 3   | "I wish I'd done this 5 years ago"                | Case study: cleaning company that added restoration |
 | 7   | The 3 skill areas that unlock restoration revenue | water damage restoration, carpet repair and odour control overview; CEC hours only where the IICRC has approved the course |
 | 14  | How [Company Name] can win insurance panel work   | Insurance requirements, IICRC credential value      |
-| 21  | Your team can start today — no downtime needed    | Subscription offer, 7-day free trial CTA            |
+| 21  | Your team can start today — no downtime needed    | Subscription offer, annual membership CTA           |
 | 30  | Last chance: 15% off annual subscription          | Urgency + discount code (CLEANPLUS15)               |
 
 ---
@@ -204,7 +204,7 @@ CTA: See the restoration pathway →
 | Awareness     | "See the restoration pathway" | `/pathways/wrt`              |
 | Interest      | "Download the free guide"     | Lead gen form → PDF download |
 | Consideration | "Start a free course"         | `/courses` (free tier)       |
-| Decision      | "Start your 7-day free trial" | `/subscribe`                 |
+| Decision      | "Join for A$795 a year"       | `/subscribe`                 |
 | Retention     | "Track your IICRC CECs"       | `/student/credentials`       |
 
 ---

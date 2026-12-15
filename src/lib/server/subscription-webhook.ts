@@ -352,7 +352,12 @@ export async function handleSubscriptionEvent(event: Stripe.Event): Promise<void
     case 'customer.subscription.updated': {
       const subscription = event.data.object as Stripe.Subscription;
       await applySubscriptionSnapshot(subscription, eventTimestamp);
-      if (event.type === 'customer.subscription.created') {
+      // GP-625: a subscription starts when it is created already live, or when its first payment
+      // confirms (Stripe's one move out of `incomplete`).
+      if (
+        event.type === 'customer.subscription.created' ||
+        event.data.previous_attributes?.status === 'incomplete'
+      ) {
         await trackStarted(subscription);
       }
       return;
