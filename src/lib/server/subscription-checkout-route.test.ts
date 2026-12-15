@@ -152,6 +152,18 @@ describe('a learner with no membership', () => {
     // "no further discounts").
     expect(params).not.toHaveProperty('allow_promotion_codes');
   });
+
+  it('charges the A$795 at checkout, with no free trial (GP-625)', async () => {
+    await POST(request({}));
+
+    // Founder decision, 03/11/2026: no trial. The page advertises none, so a
+    // trial here would delay the charge without telling the buyer.
+    const params = mocks.sessionsCreate.mock.calls[0][0];
+    expect(params.subscription_data.metadata.plan).toBe('pro_annual');
+    expect(params.subscription_data).not.toHaveProperty('trial_period_days');
+    expect(params.subscription_data).not.toHaveProperty('trial_end');
+    expect(params.subscription_data).not.toHaveProperty('trial_settings');
+  });
 });
 
 describe('the visitor analytics choice (GP-732)', () => {

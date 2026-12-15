@@ -144,7 +144,6 @@ export async function POST(request: NextRequest) {
           ...consentMetadata,
         },
         subscription_data: {
-          trial_period_days: 7,
           metadata: {
             carsi_user_id: claims.sub,
             plan: 'pro_annual',

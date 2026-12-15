@@ -393,7 +393,7 @@ curl https://api.carsi.com.au/api/lms/drive/status
 - Mode: **TEST** (switch to LIVE before launch)
 - Product: CARSI Pro Annual Subscription
 - Price: $795.00 AUD/year
-- Trial: 7 days
+- Trial: none (the full A$795 is charged at checkout)
 
 ### Switching from Test to Live
 
