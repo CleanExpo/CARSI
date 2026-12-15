@@ -104,10 +104,13 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const Comp = asChild ? Slot : 'button';
     const isDisabled = disabled || loading;
 
-    // If asChild is true, we don't add loading behavior
+    // If asChild is true, we don't add loading behavior. The child (usually a link) is what
+    // renders, so it must be passed through: dropping `children` here rendered nothing at all.
     if (asChild) {
       return (
-        <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />
+        <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props}>
+          {children}
+        </Comp>
       );
     }
 
