@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type Stripe from 'stripe';
 
+import { BUSINESS_OWNER_PLAN, EXTRA_STAFF_SEAT } from '@/lib/lms/membership-prices';
+
 /**
  * GP-625: without a free trial, Stripe starts a membership as `incomplete` and moves it to `active`
  * when the first charge confirms. Two things must hold while that happens:
@@ -8,7 +10,7 @@ import type Stripe from 'stripe';
  *    "created, incomplete" snapshot must not take access away from a member who has paid;
  *  - a second checkout must not take over the row while the first one can still be paid.
  * One rule gives both: a subscription whose first payment has not confirmed never touches the row.
- * Driven through the real webhook handler and the real reservation code over one small fake
+ * Driven through the real webhook handler, reservation code and payment ledger over one small fake
  * database, for each subscription kind.
  */
 
@@ -35,14 +37,6 @@ vi.mock('@/lib/server/event-attribution', () => ({
 }));
 vi.mock('@/lib/server/subscription-analytics', () => ({ trackSubscriptionLifecycleEvent: track }));
 vi.mock('@/lib/server/renewal-reminder', () => ({ sendUpcomingRenewalReminder: vi.fn() }));
-vi.mock('@/lib/server/payment-integrity-ledger', () => ({
-  // No refund, dispute or deletion here: subscription-reversal-before-row.test.ts covers those.
-  subscriptionAccessBlock: async () => null,
-  subscriptionAccessNeedsLatestInvoice: async () => false,
-  StaleSubscriptionInvoiceView: class extends Error {},
-  recordUnfulfilledPayment: async () => false,
-  resolveUnfulfilledPayment: async () => {},
-}));
 
 vi.mock('@/lib/prisma', () => {
   const field = (v: unknown, cond: unknown): boolean => {
@@ -96,6 +90,7 @@ vi.mock('@/lib/prisma', () => {
     'lmsTeamSubscription',
     'lmsOrgSubscription',
     'carsiCoachingMonthlySubscription',
+    'stripeWebhookEvent',
   ];
   const client: Row = Object.fromEntries(names.map((n) => [n, model(n)]));
   client.$transaction = async (fn: (tx: unknown) => Promise<unknown>) => fn(client);
@@ -137,13 +132,33 @@ const reserve = {
 };
 const RESERVED_KINDS = Object.keys(reserve) as Array<keyof typeof reserve>;
 
+/** A yearly Price as Stripe sends it, so the real Teams seat rule reads the items. */
+const price = (amountCents: number) => ({
+  id: `price_${amountCents}`,
+  active: true,
+  currency: 'aud',
+  unit_amount: amountCents,
+  recurring: { interval: 'year', interval_count: 1 },
+  billing_scheme: 'per_unit',
+  transform_quantity: null,
+});
+const period = { current_period_end: T0 + 365 * 86_400 };
+const EXTRA_SEATS = 4;
+const itemsFor = (kind: Kind) =>
+  kind === 'team'
+    ? [
+        { quantity: 1, price: price(BUSINESS_OWNER_PLAN.amountCents), ...period },
+        { quantity: EXTRA_SEATS, price: price(EXTRA_STAFF_SEAT.amountCents), ...period },
+      ]
+    : [{ quantity: 1, ...period }];
+
 const subscription = (kind: Kind, status: string, id = SUB) => ({
   id,
   status,
   customer: 'cus_gp625',
   cancel_at_period_end: false,
   metadata: KINDS[kind].metadata,
-  items: { data: [{ quantity: 5, current_period_end: T0 + 365 * 86_400 }] },
+  items: { data: itemsFor(kind) },
 });
 const send = (type: string, object: unknown, created = T0, previous?: Row) =>
   handleSubscriptionEvent({
@@ -188,8 +203,10 @@ beforeEach(() => {
   track.mockClear();
   db.tables = { lmsUser: [{ id: USER }], lmsTeam: [{ id: TEAM }] };
   for (const kind of ALL) db.tables[KINDS[kind].table] = [];
+  db.tables.stripeWebhookEvent = [];
 });
 afterEach(() => {
+  vi.restoreAllMocks();
   vi.useRealTimers();
 });
 
@@ -206,6 +223,8 @@ describe('GP-625: a confirmed first payment keeps access whatever order the even
 
     expect(row(kind).stripeSubscriptionId).toBe(SUB);
     expect(row(kind).status).toBe('active');
+    // The seats the team paid for: the owner plus the extra staff.
+    if (kind === 'team') expect(row(kind).seatLimit).toBe(1 + EXTRA_SEATS);
   });
 
   it.each(ALL)('%s: the started event is sent once, when the payment confirms', async (kind) => {
@@ -242,6 +261,39 @@ describe('GP-625: a confirmed first payment keeps access whatever order the even
       status: 'active',
     });
     expect(row(kind).status).toBe('past_due');
+  });
+});
+
+describe('GP-625: an unpaid snapshot never closes the record of a payment still owed', () => {
+  const owed = () => db.tables.stripeWebhookEvent.filter((r) => String(r.id).endsWith(`:${SUB}`));
+
+  it.each(ALL)('%s', async (kind) => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const { lmsUser, lmsTeam } = db.tables;
+    const events = firstPayment(kind);
+    // The payment confirms before the membership can be given: no account or team yet, or (org) no
+    // organisation row yet. Team kinds ask Stripe to send it again.
+    db.tables.lmsUser = [];
+    if (kind !== 'org') db.tables.lmsTeam = [];
+    await events.updated().catch((e: Error) => expect(e.message).toBe('SUBSCRIPTION_OWNER_PENDING'));
+    expect(owed()).toHaveLength(1);
+    expect(owed()[0].processedAt ?? null).toBeNull();
+
+    // The owner appears, then the older "created, incomplete" and expiry snapshots arrive late.
+    Object.assign(db.tables, { lmsUser, lmsTeam });
+    await events.created();
+    await send('customer.subscription.updated', subscription(kind, 'incomplete_expired'));
+    await send('customer.subscription.deleted', subscription(kind, 'incomplete_expired'));
+    expect(row(kind)).toBeUndefined();
+    expect(owed()[0].processedAt ?? null).toBeNull();
+
+    // Control: the paid snapshot, sent again, gives the membership and closes the record.
+    await openCheckout(kind);
+    await events.updated();
+    expect(row(kind)).toMatchObject({ stripeSubscriptionId: SUB, status: 'active' });
+    expect(owed()).toHaveLength(1);
+    expect(owed()[0].processedAt).toBeInstanceOf(Date);
   });
 });
 

@@ -43,6 +43,15 @@ export const DELETED_SUBSCRIPTION_STATUS = 'canceled';
 /** GP-625: Stripe's two statuses for a subscription whose first payment has not been taken. */
 const NEVER_PAID_STATUSES = new Set(['incomplete', 'incomplete_expired']);
 
+/**
+ * The webhook asks this before it does anything with a subscription, so an unpaid one changes no
+ * row and closes no record of a payment still owed. The check in `runGuardedSubscriptionWrite`
+ * covers the writers that do not come through the webhook.
+ */
+export function isNeverPaidSubscription(status: string): boolean {
+  return NEVER_PAID_STATUSES.has(status);
+}
+
 export function blockedSubscriptionStatus(block: SubscriptionAccessBlock): string {
   return block === 'payment_reversed' ? REVERSED_SUBSCRIPTION_STATUS : DELETED_SUBSCRIPTION_STATUS;
 }
@@ -60,7 +69,7 @@ export function runGuardedSubscriptionWrite<T>(
   row: SubscriptionRowLink<T>,
   write: (tx: Prisma.TransactionClient, status: string) => Promise<T>,
 ): Promise<T> {
-  if (NEVER_PAID_STATUSES.has(status)) return Promise.resolve(row.skipped);
+  if (isNeverPaidSubscription(status)) return Promise.resolve(row.skipped);
   return runWithSubscriptionInvoiceView(stripeSubscriptionId, {}, (view) =>
     runSerializable(async (tx) => {
       const block = await subscriptionAccessBlock(tx, stripeSubscriptionId, view);

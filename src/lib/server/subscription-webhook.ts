@@ -58,6 +58,7 @@ import {
   resolveUnfulfilledPayment,
   type UnfulfilledPaymentReason,
 } from '@/lib/server/payment-integrity-ledger';
+import { isNeverPaidSubscription } from '@/lib/server/subscription-access-guard';
 import { sendUpcomingRenewalReminder } from '@/lib/server/renewal-reminder';
 import { trackSubscriptionLifecycleEvent } from '@/lib/server/subscription-analytics';
 import { runWithSubscriptionInvoiceView } from '@/lib/server/subscription-invoice-view';
@@ -211,6 +212,8 @@ async function applySubscriptionSnapshot(
   subscription: Stripe.Subscription,
   eventTimestamp: Date | null,
 ): Promise<void> {
+  // GP-625: not a membership yet (or ever), so it writes no row and settles no payment record.
+  if (isNeverPaidSubscription(subscription.status)) return;
   const kind = subscriptionKind(subscription);
 
   if (kind === 'team') {
@@ -366,7 +369,8 @@ export async function handleSubscriptionEvent(event: Stripe.Event): Promise<void
     case 'customer.subscription.deleted': {
       const subscription = event.data.object as Stripe.Subscription;
       // GP-625: a subscription whose first payment never confirmed did not start, so it cannot lapse.
-      if (subscription.status !== 'incomplete_expired') await trackLapsed(subscription);
+      if (isNeverPaidSubscription(subscription.status)) return;
+      await trackLapsed(subscription);
       // Prefer the canonical status; deleted subscriptions are 'canceled'.
       const status = subscription.status || 'canceled';
       const kind = subscriptionKind(subscription);
