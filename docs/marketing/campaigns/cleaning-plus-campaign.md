@@ -193,7 +193,7 @@ CTA: See the restoration pathway →
 | "We don't have the equipment"               | "Start with water damage restoration — the core equipment (extractors, dehumidifiers, air movers) is a $15K–25K investment that pays for itself in 2–3 jobs."                                    |
 | "Insurance work is too hard to get into"    | "Insurers are actively looking for credentialed contractors. Ask each panel which IICRC certifications it expects — IICRC certification is obtained only through IICRC-approved schools and examinations. CARSI courses build verifiable CARSI credentials, and CARSI is an IICRC Approved CEC Provider — CEC hours are shown only on courses the IICRC has approved."          |
 | "Online training isn't as good as hands-on" | "CARSI is an IICRC Approved CEC Provider, and every course issues a verifiable CARSI credential. Plus, your crew gets hands-on experience on real job sites, which no classroom can replicate." |
-| "$795 per year is too expensive"            | "That's $2.18/day for unlimited courses for one person. One restoration job covers the annual cost. Compare that to $2,000–5,000 per person for face-to-face IICRC certification training at approved schools."               |
+| "$795 per year is too expensive"            | "That's $2.18/day for unlimited courses for your entire team. One restoration job covers the annual cost. Compare that to $2,000–5,000 per person for face-to-face IICRC certification training at approved schools."               |
 
 ---
 

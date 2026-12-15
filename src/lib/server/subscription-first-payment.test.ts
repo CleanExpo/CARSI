@@ -98,6 +98,7 @@ vi.mock('@/lib/prisma', () => {
 });
 
 const { handleSubscriptionEvent } = await import('./subscription-webhook');
+const { runGuardedSubscriptionWrite } = await import('./subscription-access-guard');
 const { CARSI_COACHING_MONTHLY_CHECKOUT_SOURCE } =
   await import('./carsi-coaching-monthly-checkout');
 const {
@@ -294,6 +295,23 @@ describe('GP-625: an unpaid snapshot never closes the record of a payment still 
     expect(row(kind)).toMatchObject({ stripeSubscriptionId: SUB, status: 'active' });
     expect(owed()).toHaveLength(1);
     expect(owed()[0].processedAt).toBeInstanceOf(Date);
+  });
+});
+
+describe('GP-625: the store guard holds for a writer that does not come through the webhook', () => {
+  const write = async (status: string) => {
+    const writer = vi.fn(async () => 'written');
+    const link = { linkedSubscriptionId: async () => null, skipped: 'skipped' };
+    const result = await runGuardedSubscriptionWrite(SUB, status, link, writer);
+    return { result, writes: writer.mock.calls.length };
+  };
+
+  it.each(['incomplete', 'incomplete_expired'])('%s: nothing is written', async (status) => {
+    expect(await write(status)).toEqual({ result: 'skipped', writes: 0 });
+  });
+
+  it('control: active is written', async () => {
+    expect(await write('active')).toEqual({ result: 'written', writes: 1 });
   });
 });
 
