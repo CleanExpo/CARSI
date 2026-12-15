@@ -11,6 +11,7 @@
  * REPORTER (it lists hits) and does not replace the guard's release gate.
  */
 import { APPROVED_FOR_IICRC_CECS, IICRC_APPROVED_CEC_PROVIDER } from '@/lib/iicrc/approved-wording';
+import brandExclusions from '../../../data/brand-exclusions.json';
 
 export interface BannedPhraseRule {
   re: RegExp;
@@ -81,13 +82,13 @@ export const BANNED_PHRASE_RULES: BannedPhraseRule[] = [
     allow: null,
     message: 'The IICRC does not promote any particular educational provider — never claim IICRC promotion.',
   },
-  {
-    // Founder brand-exclusion rule (2026-07-09): COACH8 must never appear in any
-    // CARSI course content or marketing surface.
-    re: /\bCOACH[\s-]?8\b/i,
+  // Founder rule: CARSI names no other training business. One owner of the list:
+  // data/brand-exclusions.json (the terminology guard and the calendar read it too).
+  ...brandExclusions.rivals.map((r) => ({
+    re: new RegExp(r.pattern, r.flags),
     allow: null,
-    message: 'COACH8 is excluded from all CARSI surfaces (founder brand-exclusion rule) — remove it.',
-  },
+    message: `${r.name} is another training business. CARSI names no other training business on any surface (founder rule) — remove it.`,
+  })),
 ];
 
 export interface BannedPhraseHit {

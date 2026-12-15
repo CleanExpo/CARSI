@@ -7,27 +7,37 @@
  * `filterExcludedEvents` first.
  */
 
-/**
- * Names/brands that must never surface on the calendar. Lower-case, matched as substrings.
- *
- * Exported so other calendar modules and their tests can assert against the exclusion rule
- * WITHOUT repeating the brand literal. This file and its test are the only two paths the
- * terminology guard exempts (`scripts/check-iicrc-terminology.mjs`), so a literal written
- * anywhere else in the tree is a guard failure — correctly, since the rule is that the brand
- * appears nowhere except the chokepoint that removes it.
- */
-export const EXCLUDED_TERMS = ['coach8', 'coach 8'];
+import brandExclusions from '../../../data/brand-exclusions.json';
+
+/** Rival business names, from the one owned list (founder rule: CARSI names no other training business). */
+export const EXCLUDED_NAMES: readonly string[] = brandExclusions.rivals.map((r) => r.name);
+
+const RIVAL_PATTERNS: readonly RegExp[] = brandExclusions.rivals.map((r) => new RegExp(r.pattern, r.flags));
 
 type ExcludableEvent = {
   title?: string | null;
   organiser_name?: string | null;
   event_url?: string | null;
+  location_name?: string | null;
+  description?: string | null;
 };
 
-/** True if the event references an excluded brand in its title, organiser, or URL. */
+function decoded(value: string): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
+/**
+ * True if any one displayed field names a rival business. Each field is checked on its own, with
+ * the same patterns the course-content guards use, so two fields cannot combine into a name.
+ */
 export function isExcludedEvent(event: ExcludableEvent): boolean {
-  const haystack = `${event.title ?? ''} ${event.organiser_name ?? ''} ${event.event_url ?? ''}`.toLowerCase();
-  return EXCLUDED_TERMS.some((term) => haystack.includes(term));
+  const fields = [event.title, event.organiser_name, event.location_name, event.description, event.event_url];
+  if (event.event_url) fields.push(decoded(event.event_url));
+  return fields.some((f) => !!f && RIVAL_PATTERNS.some((re) => re.test(f)));
 }
 
 /** Remove every excluded event from a list. */

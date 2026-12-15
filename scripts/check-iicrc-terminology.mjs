@@ -42,6 +42,11 @@ import { isEntryPoint } from './lib/is-entry-point.mjs';
 
 import { IICRC_CODE_ALT } from './iicrc-codes.mjs';
 
+/** Rival training businesses CARSI never names. One owner: data/brand-exclusions.json. */
+export const RIVALS = JSON.parse(
+  readFileSync(new URL('../data/brand-exclusions.json', import.meta.url), 'utf8'),
+).rivals;
+
 /**
  * IICRC discipline designations spelled out, as a regex alternation.
  * "Applied Structural Drying" and "Applied Microbial Remediation" carry no trailing
@@ -663,15 +668,13 @@ export function bannedRules(CODES = IICRC_CODE_ALT) {
       message:
         'Do not name a CARSI course with an IICRC discipline designation written out in full (e.g. "Applied Structural Drying", "Carpet Cleaning Technician") — name the topic, or use the CARSI "…Practitioner" designation. Exact IICRC-approved CEC class titles in data/seed/cec-approvals.json are exempt.',
     },
-    {
-      // Founder brand-exclusion rule (2026-07-09): COACH8 must never appear in any CARSI
-      // copy or content surface (see src/lib/calendar/event-exclusions.ts for the calendar
-      // enforcement of the same rule).
-      re: /\bCOACH[\s-]?8\b/i,
+    // Founder rule: CARSI names no other training business. The list has one owner,
+    // data/brand-exclusions.json; the course-kit scan and the calendar read the same file.
+    ...RIVALS.map((r) => ({
+      re: new RegExp(r.pattern, r.flags),
       allow: null,
-      message:
-        'COACH8 is excluded from all CARSI surfaces (founder brand-exclusion rule) — remove it.',
-    },
+      message: `${r.name} is another training business. CARSI names no other training business on any surface (founder rule) — remove it.`,
+    })),
   ];
 }
 
@@ -743,6 +746,8 @@ const EXEMPT = [
   // legitimately name the excluded brand (same rationale as the phrase catalogue above).
   'src/lib/calendar/event-exclusions.ts',
   'src/lib/calendar/event-exclusions.test.ts',
+  // Its test names every rival on purpose: spelling variants, and the founder's required list.
+  'src/lib/brand-exclusions.test.ts',
 ];
 
 function isExempt(file) {

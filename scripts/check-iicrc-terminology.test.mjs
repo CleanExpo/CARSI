@@ -17,6 +17,7 @@ import {
   inScope,
   neutraliseCecExemptions,
   scanFile,
+  RIVALS,
   scanText,
 } from './check-iicrc-terminology.mjs';
 import { IICRC_CODES } from './iicrc-codes.mjs';
@@ -56,7 +57,8 @@ const MUST_BLOCK = [
   ['bare IICRC Accredited', 'CARSI is an IICRC Accredited provider'],
   ['IICRC endorsement', 'CARSI is endorsed by the IICRC'],
   ['IICRC Approved School', 'CARSI is an IICRC Approved School'],
-  ['COACH8 brand exclusion', 'brought to you by COACH8'],
+  // Every rival in data/brand-exclusions.json must be blocked (no name is written here).
+  ...RIVALS.map((r) => [`rival business: ${r.name}`, `Train with ${r.name} instead`]),
   // The `certifications:` allow must not become a bypass. It was briefly written as a bare
   // `\bcertifications\s*:`, which let ANY line carrying that key escape the whole designation
   // rule — including one branding a CARSI course. Both shapes below must stay blocked.
