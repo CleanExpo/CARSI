@@ -33,11 +33,11 @@
  * The design change: the test copies the tree (tracked and untracked files, as the guards see
  * it) into a private temp repository and plants every probe there. A run that is stopped at
  * any point leaves the live worktree byte for byte as it was; the worst it leaves behind is a
- * temp directory (removed by the next run). scripts/check-guard-enumeration.stopped-run.test.mjs
+ * temp directory in tmpdir(). scripts/check-guard-enumeration.stopped-run.test.mjs
  * proves that by stopping this test mid-plant.
  */
 import { execFileSync, execSync } from 'node:child_process';
-import { cpSync, writeFileSync, mkdirSync, mkdtempSync, readdirSync, rmSync, rmdirSync, existsSync, statSync, symlinkSync } from 'node:fs';
+import { cpSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, rmdirSync, existsSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 
@@ -58,20 +58,11 @@ function removeScratch() {
 }
 process.on('exit', removeScratch);
 // No signal handlers on purpose: this script runs synchronously, so a handler would not run until
-// the whole script finished and Ctrl-C would appear to do nothing. A stopped run leaves its temp
-// copy in tmpdir(); the sweep below removes such copies on the next run.
-
-/** Remove copies left by runs that were stopped before they could clean up (older than 6 hours). */
-function sweepStaleScratch() {
-  for (const name of readdirSync(tmpdir())) {
-    if (!name.startsWith('guard-enum-') || name.startsWith('guard-enum-stopped-')) continue;
-    const abs = join(tmpdir(), name);
-    try {
-      if (abs !== SCRATCH && Date.now() - statSync(abs).mtimeMs > 6 * 3600_000) rmSync(abs, { recursive: true, force: true });
-    } catch { /* best effort */ }
-  }
-}
-sweepStaleScratch();
+// the whole script finished and Ctrl-C would appear to do nothing. A stopped run therefore leaves
+// its own temp copy in tmpdir(), outside the repository, for the operating system's temp cleanup.
+// Nothing here deletes any directory other than the one mkdtempSync returned to THIS run: a
+// name-and-age sweep of tmpdir() was tried and removed, because a name prefix cannot prove the
+// directory is ours.
 
 /**
  * Copy the live tree as the guards enumerate it (tracked plus untracked, minus ignored) into

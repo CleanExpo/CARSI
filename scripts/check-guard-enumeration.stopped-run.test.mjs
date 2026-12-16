@@ -22,7 +22,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -101,3 +101,23 @@ for (const signal of ['SIGKILL', 'SIGINT']) {
     assert.equal(after.status, before.status, `a ${signal} run of guard-enumeration changed git status of the live worktree`);
   }));
 }
+
+// The guard test must delete only the temp directory it created. A cleanup keyed on a name prefix
+// and an age (tried in an earlier revision) removed look-alike files that belong to someone else.
+test('look-alike old entries in tmpdir survive a guard-enumeration run', { timeout: 300_000 }, withOwnTmp(async (ownTmp) => {
+  const longAgo = new Date(Date.now() - 7 * 3600_000);
+  const note = join(ownTmp, 'guard-enum-notes.txt');
+  const archive = join(ownTmp, 'guard-enum-archive');
+  writeFileSync(note, 'not ours\n');
+  mkdirSync(archive);
+  writeFileSync(join(archive, 'keep'), 'not ours\n');
+  for (const p of [note, join(archive, 'keep'), archive]) utimesSync(p, longAgo, longAgo);
+
+  const result = await runAndStopAtFirstProbe(ownTmp, (child) => process.kill(-child.pid, 'SIGKILL'));
+  assert.equal(result.planted, true, 'the guard test never planted a probe, so this test proved nothing');
+
+  assert.ok(existsSync(note), 'a guard-enumeration run deleted an unrelated file in tmpdir');
+  assert.ok(existsSync(join(archive, 'keep')), 'a guard-enumeration run deleted an unrelated directory in tmpdir');
+  assert.equal(readFileSync(note, 'utf8'), 'not ours\n');
+  assert.equal(readFileSync(join(archive, 'keep'), 'utf8'), 'not ours\n');
+}));
