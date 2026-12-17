@@ -13,7 +13,11 @@
       "id": "cover",
       "file": "public/courses/wireless-environmental-monitoring-sensor-to-service/images/cover.webp",
       "prompt": "Photoreal documentary photograph, natural light, 16:9. A small unbranded white wireless logger sits on a timber shelf in an Australian living room, a soft-focus small gateway box and an Australian 3-pin power point glowing in the background, calm early morning light through sheer curtains, premium editorial composition, shallow depth of field. No text, no numbers, no logos, no brand names, no watermarks, no readable screens.",
-      "alt": "A small white wireless logger rests on a timber shelf in a calm Australian living room, with a gateway box softly blurred behind it in early morning light."
+      "alt": "A small white wireless logger rests on a timber shelf in a calm Australian living room, with a gateway box softly blurred behind it in early morning light.",
+      "fittingsCheck": {
+        "date": "2026-12-07",
+        "result": "pass: viewed the 1600x900 image and a 4x crop of the wall plate. The free outlet shows the Australian Type I slot pattern (two angled flat-pin slots in a V and one vertical earth slot) and the plate shape is right. A plug sits in the left outlet and is soft-focus. No wall switches are shown on the plate (real Australian plates normally have one per outlet); judged a minor realism gap, not a wrong fitting."
+      }
     },
     {
       "id": "m1l1",
@@ -94,7 +98,11 @@
       "lessonId": "20f7184d-45da-4bc3-be28-9544c807d13d",
       "file": "public/courses/wireless-environmental-monitoring-sensor-to-service/images/m3l3.webp",
       "prompt": "Photoreal documentary photograph, natural light, 16:9. A trainee's hands working through a printed page of readings at a kitchen-bench desk in a Darwin house, a pencil and a basic calculator beside a small unbranded logger, louvre windows with tropical green foliage outside, monsoonal warm light, an Australian 3-pin power point on the wall. No text, no numbers, no logos, no brand names, no watermarks, no readable screens.",
-      "alt": "A trainee works through a printed page of readings with a pencil and calculator beside a small logger at a Darwin house kitchen bench."
+      "alt": "A trainee works through a printed page of readings with a pencil and calculator beside a small logger at a Darwin house kitchen bench.",
+      "fittingsCheck": {
+        "date": "2026-12-07",
+        "result": "pass: viewed the 1600x900 image and a 4x crop of the wall plate. Single outlet with the Australian Type I slot pattern (two angled slots, vertical earth slot), correct plate shape. No wall switch is shown, only two round screw covers; judged a minor realism gap, not a wrong fitting."
+      }
     },
     {
       "id": "m4l1",
@@ -108,7 +116,11 @@
       "lessonId": "1c2bcdb3-26f1-4f8b-9bf4-9e14b527ceda",
       "file": "public/courses/wireless-environmental-monitoring-sensor-to-service/images/m4l2.webp",
       "prompt": "Photoreal documentary photograph, natural light, 16:9. A Brisbane Queenslander house hallway, a small unbranded gateway box on a shelf with its power cable running to an Australian 3-pin wall socket, a technician's hand reaching to the wall switch beside it, a wall clock showing no readable time, warm late afternoon light through timber battens. No text, no numbers, no logos, no brand names, no watermarks, no readable screens.",
-      "alt": "A hand reaches toward the wall switch powering a small gateway box on a shelf in a Brisbane Queenslander hallway in warm afternoon light."
+      "alt": "A hand reaches toward the wall switch powering a small gateway box on a shelf in a Brisbane Queenslander hallway in warm afternoon light.",
+      "fittingsCheck": {
+        "date": "2026-12-07",
+        "result": "pass: viewed the 1600x900 image and a 4x crop of the wall plate. Double outlet plate with a switch above each outlet, the free outlet in its recess shows the Australian Type I slot pattern (two angled slots, vertical earth slot), a round-cap plug is seated in the other outlet, and a separate wall switch plate sits beside it. Correct."
+      }
     },
     {
       "id": "m4l3",
@@ -122,7 +134,11 @@
       "lessonId": "9629acc7-fe27-42d1-9a96-f9b919056ea2",
       "file": "public/courses/wireless-environmental-monitoring-sensor-to-service/images/m5l1.webp",
       "prompt": "Photoreal documentary photograph, natural light, 16:9. A brick-veneer house hallway in Geelong, a small unbranded logger plugged into a wall-mounted Australian 3-pin power point beside a bathroom door, a ducted heating outlet on the wall above it, a technician's hand holding the logger in one possible new position on a nearby bedroom shelf, soft indoor light. No text, no numbers, no logos, no brand names, no watermarks, no readable screens.",
-      "alt": "A hand holds a small logger away from a power point beside a bathroom door in a Geelong brick-veneer hallway, below a ducted heating outlet."
+      "alt": "A hand holds a small logger away from a power point beside a bathroom door in a Geelong brick-veneer hallway, below a ducted heating outlet.",
+      "fittingsCheck": {
+        "date": "2026-12-07",
+        "result": "pass: viewed the 1600x900 image and a 4x crop of the wall plate. The visible outlet recess shows the Australian Type I slot pattern (two angled slots, vertical earth slot) and the plate has a switch. A black plug-pack hides the second outlet, so its pins cannot be checked; nothing visible is non-Australian. The prompt word \"outlet\" here is the ducted-heating vent grille, which is not a mains fitting."
+      }
     },
     {
       "id": "m5l2",
@@ -136,7 +152,11 @@
       "lessonId": "6f1d4c95-2e31-459b-a939-f6339e860d70",
       "file": "public/courses/wireless-environmental-monitoring-sensor-to-service/images/m5l3.webp",
       "prompt": "Photoreal documentary photograph, natural light, 16:9. A lounge room in a Ballarat house, a small unbranded logger on a low shelf beside a window with a ducted heating outlet on the wall just beside it, a technician's hand lifting the logger toward a better position on an interior wall at chest height, low winter evening sun. No text, no numbers, no logos, no brand names, no watermarks, no readable screens.",
-      "alt": "A hand lifts a small logger from a low shelf near a heating outlet and window in a Ballarat lounge room toward a better interior wall position."
+      "alt": "A hand lifts a small logger from a low shelf near a heating outlet and window in a Ballarat lounge room toward a better interior wall position.",
+      "fittingsCheck": {
+        "date": "2026-12-07",
+        "result": "pass: viewed the 1600x900 image. No mains power point, socket or plug is visible. The prompt word \"outlet\" is the ducted-heating vent grille on the wall, which is not a mains fitting."
+      }
     },
     {
       "id": "m6l1",

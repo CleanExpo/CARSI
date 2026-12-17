@@ -1,0 +1,31 @@
+# Contents triage and record sheet
+
+**Introduction to Drying Techniques and Equipment, field tool (Module 5)**
+*Australian-produced: metric units, 230 V, 50 Hz.*
+
+## 1. Before an item moves
+
+- [ ] Photographed.
+- [ ] Tag number written on the item and on the list.
+- [ ] Water source recorded (clean, or contaminated and cannot be cleaned?).
+
+## 2. Group
+
+| Group | Rule |
+| --- | --- |
+| Clean and dry on site | Not saturated by contaminated water; can be cleaned and dried outside or in a set drying area. |
+| Specialist | Papers, photographs, fragile or irreplaceable items. See the next lesson. |
+| Dispose | Absorbent items saturated by contaminated water that cannot be cleaned (QBCC). Photograph and list first; ask the insurer first. |
+
+## 3. Electrical items
+
+- [ ] Never plug in a wet appliance.
+- [ ] Tag "do not use" and hold for an electrician or the maker's service agent (QBCC: individually checked and tagged as safe or disconnected).
+
+## 4. Record
+
+| Tag | Item | Group | Photo taken | Where it went |
+| --- | --- | --- | --- | --- |
+| | | | | |
+
+Time to record = items x minutes each / helpers. Worked example: 86 x 6 = 516 min = 8.6 h; two helpers 4.3 h each.

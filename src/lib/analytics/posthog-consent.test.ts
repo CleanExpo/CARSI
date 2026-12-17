@@ -37,24 +37,26 @@ function event(properties: Record<string, unknown>): CaptureResult {
 }
 
 describe('PostHog waits for the visitor to say yes', () => {
-  it('does not start or capture without a stored choice, or after a no', () => {
+  it('does not start or capture without a stored choice, or after a no', async () => {
     trackCourseView({ name: 'course_view', course_slug: 'water' });
     saveAnalyticsChoice(false);
     trackCourseView({ name: 'course_view', course_slug: 'water' });
+    await Promise.resolve();
     expect(ph.init).not.toHaveBeenCalled();
     expect(ph.capture).not.toHaveBeenCalled();
   });
 
-  it('starts with the scrubber after a yes, and opts out on a later no', () => {
+  it('starts with the scrubber after a yes, and opts out on a later no', async () => {
     saveAnalyticsChoice(true);
     trackCourseView({ name: 'course_view', course_slug: 'water' });
-    expect(ph.init).toHaveBeenCalledTimes(1);
+    await vi.waitFor(() => expect(ph.init).toHaveBeenCalledTimes(1));
     expect(ph.init.mock.calls[0][1]).toMatchObject({ before_send: scrubPostHogEvent });
     expect(ph.capture).toHaveBeenCalledWith('course_view', { course_slug: 'water' });
 
     saveAnalyticsChoice(false);
     expect(ph.opt_out_capturing).toHaveBeenCalledTimes(1);
     trackCourseView({ name: 'course_view', course_slug: 'water' });
+    await Promise.resolve();
     expect(ph.capture).toHaveBeenCalledTimes(1);
   });
 });
@@ -115,9 +117,10 @@ describe('PostHog receives no personal data in any shape (GP-731 round 4)', () =
     expect(scrubbed?.properties.course_slug).toBe('water');
   });
 
-  it('starts with campaign and referrer collection switched off at the source', () => {
+  it('starts with campaign and referrer collection switched off at the source', async () => {
     saveAnalyticsChoice(true);
     trackCourseView({ course_slug: 'water' });
+    await vi.waitFor(() => expect(ph.state.config).toBeDefined());
     const config = ph.state.config;
     expect(config).toBeDefined();
     expect(config?.save_campaign_params).toBe(false);

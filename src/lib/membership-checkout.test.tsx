@@ -75,7 +75,7 @@ afterEach(() => {
   delete (window as unknown as { gtag?: unknown }).gtag;
 });
 
-async function clickStart(reason: 'lapsed' | null = null) {
+async function clickStart(reason: 'lapsed' | 'none' | null = 'none') {
   act(() => root.render(createElement(SubscribeCta, { enabled: true, reason })));
   const button = container.querySelector('button');
   expect(button?.textContent).toMatch(/Start membership|Renew membership/);
@@ -158,10 +158,12 @@ describe('membership_checkout_started — the shared checkout boundary', () => {
   // consent.isCountedPath treats as private, so GA4 now drops it exactly as PostHog's
   // scrubPostHogEvent already did. Counting it again is an owner decision in consent.ts,
   // for both vendors at once, not an exception in one of them.
-  it('a guest: the 401 click fires nothing; the checkout resumed on /register still goes to Stripe but sends no GA4 event', async () => {
-    mocks.post.mockRejectedValueOnce(new ApiClientError('Unauthorized', 401));
-    await clickStart();
-    expect(nav.href).toBe('/register?next=%2Fsubscribe');
+  it('a guest: the link opens register and fires nothing; the checkout resumed on /register still goes to Stripe but sends no GA4 event', async () => {
+    act(() => root.render(createElement(SubscribeCta, { enabled: true, reason: null })));
+    const link = container.querySelector('a');
+    expect(link?.textContent).toContain('Start membership');
+    expect(link?.getAttribute('href')).toBe('/register?next=%2Fsubscribe');
+    expect(mocks.post).not.toHaveBeenCalled();
     expect(checkoutEvents()).toHaveLength(0);
 
     act(() => root.unmount());

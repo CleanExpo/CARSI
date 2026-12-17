@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-iaq-and-mould-understanding-airborne-spread-and-containment",
+  "disclaimer": "Educational assessment. This is a CARSI course and a CARSI credential, written as original Australian training.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026). Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "ddcee881-ebc7-4e74-b00f-1a0211978f1c",
+      "lessonTitle": "Course knowledge check",
+      "title": "Introduction to IAQ and Mould: Understanding Airborne Spread and Containment \u2014 Knowledge Check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "A homeowner says they feel fine living with the mould. When are airborne spore concentrations highest?",
+          "options": [
+            "Once demolition has finished",
+            "During overnight idle periods",
+            "While material is disturbed",
+            "When humidity drops sharply"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M1 \u2014 Module 1: The Impact of Mould on Indoor Air Quality (IAQ)",
+          "sourceQuote": "Explain that airborne spore concentrations are highest during disturbance, meaning the moment you start cutting or pulling material out, you are releasing a concentrated burst of spores into the living space.",
+          "explanation": "Cutting or pulling out contaminated material releases a concentrated burst of spores, so feeling fine now does not mean ongoing exposure is safe."
+        },
+        {
+          "questionText": "What is your first priority before disturbing any contaminated material?",
+          "options": [
+            "Apply a sealant over visible growth",
+            "Remove the visible growth very quickly",
+            "Brief the occupants on likely symptoms",
+            "Limit the spread of airborne spores"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M1 \u2014 Module 1: The Impact of Mould on Indoor Air Quality (IAQ)",
+          "sourceQuote": "Practically, what this means on the job is that your first priority before any disturbance is to limit the spread of airborne spores.",
+          "explanation": "Containment and PPE go in before disturbance because spore release spikes the moment material is disturbed."
+        },
+        {
+          "questionText": "A building manager left the air conditioning running to dry out a mould-affected office. Why is that wrong?",
+          "options": [
+            "It uses the ventilation system to spread spores",
+            "It overheats the ductwork and damages the seals",
+            "It voids the equipment warranty on the unit",
+            "It forces moisture back into the plasterboard walls"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M2 \u2014 Module 2: Understanding the Mechanisms of Mould Spread Through the Air",
+          "sourceQuote": "Leaving the HVAC running in an uncontained mould-affected space is effectively using the building's own ventilation to spread the problem.",
+          "explanation": "The air movement from a running HVAC system distributes spores into adjacent rooms, ceiling cavities and return air ducts."
+        },
+        {
+          "questionText": "A homeowner has scrubbed visible mould with a brush for weeks before calling you. What has the scrubbing done?",
+          "options": [
+            "Releases spores into the air",
+            "Kills the whole colony outright",
+            "Removes the loose spores completely",
+            "Dries the wall surface completely"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M2 \u2014 Module 2: Understanding the Mechanisms of Mould Spread Through the Air",
+          "sourceQuote": "Every time they scrubbed, they released a fresh cloud of spores into the air, and the exhaust fan they ran afterwards pulled those spores through the duct and deposited them somewhere else in the house.",
+          "explanation": "Disturbing a colony releases spores, and the exhaust fan carried them to other parts of the house, so the footprint grew."
+        },
+        {
+          "questionText": "What does negative pressure do inside the containment zone?",
+          "options": [
+            "Air flows inward through gaps, trapping spores",
+            "Air flows outward through gaps, carrying spores",
+            "Air stops moving so spores settle quickly",
+            "Air flows upward through ducts, diluting spores"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M3 \u2014 Module 3: Containment Strategies to Prevent Airborne Mould Spread",
+          "sourceQuote": "Air then flows inward through any gaps rather than outward, so spores stay where you want them.",
+          "explanation": "Pulling air out of the zone drops its pressure below the clean areas, so leakage flows into the containment rather than out of it."
+        },
+        {
+          "questionText": "How should you seal supply and return vents inside a mould containment zone?",
+          "options": [
+            "A cardboard sheet held by magnets",
+            "Switch the system off and leave",
+            "Close the louvre blades by hand",
+            "Poly and tape over each vent"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M3 \u2014 Module 3: Containment Strategies to Prevent Airborne Mould Spread",
+          "sourceQuote": "Use poly and tape, not just a piece of cardboard held up with a magnet.",
+          "explanation": "Vents are the fastest route for spores into the rest of the building, so each one inside containment is sealed properly with poly and tape."
+        },
+        {
+          "questionText": "How do you decide whether contaminated material must be removed rather than cleaned?",
+          "options": [
+            "If it looks noticeably darker than nearby materials",
+            "If it cannot be cleaned to sound substrate",
+            "If the owner no longer likes its look",
+            "If it was installed well before the loss"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M4 \u2014 Module 4: Remediation Techniques for Mould and Airborne Spores",
+          "sourceQuote": "The rule is simple: if you cannot clean it back to bare, sound substrate, it goes in a bag.",
+          "explanation": "Material that cannot be cleaned back to bare, sound substrate is double-bagged and removed."
+        },
+        {
+          "questionText": "A homeowner asks you to spray and seal a blackened wall cavity by the weekend. What is the right explanation?",
+          "options": [
+            "Sealing is acceptable once fungicide is applied",
+            "Sealing is fine if the cavity dries",
+            "Sealing traps spores and the problem returns",
+            "Sealing costs more than removing the material"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M4 \u2014 Module 4: Remediation Techniques for Mould and Airborne Spores",
+          "sourceQuote": "You explain that sealing over active contamination traps spores in the wall cavity, the problem comes back worse, and the insurer will not pay for a second remediation.",
+          "explanation": "Sealing over active contamination traps spores in the cavity, so the problem returns worse and the insurer will not fund a second remediation."
+        },
+        {
+          "questionText": "Why do you collect an outside air sample during post-remediation sampling?",
+          "options": [
+            "To calibrate the sampling pump before use",
+            "To check the laboratory processes samples correctly",
+            "To satisfy the chain of custody rules",
+            "To compare indoor counts against outdoor levels"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M5 \u2014 Module 5: Monitoring and Maintaining IAQ After Mould Remediation",
+          "sourceQuote": "The outside sample matters because it gives you a reference point for what is naturally present in the local environment on that particular day.",
+          "explanation": "The outdoor sample is the baseline for what is naturally present that day; indoor counts above it mean the remediation is not finished."
+        },
+        {
+          "questionText": "What is the single most effective ongoing control for preventing mould recurrence?",
+          "options": [
+            "Repainting all affected walls annually",
+            "Keeping indoor humidity reliably low",
+            "Running the HVAC system continuously",
+            "Sealing every window shut permanently"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M5 \u2014 Module 5: Monitoring and Maintaining IAQ After Mould Remediation",
+          "sourceQuote": "Keeping indoor relative humidity consistently low is the single most effective ongoing control measure for preventing mould recurrence, and the client needs to understand that the sensor is not just a gadget, it is an early warning system.",
+          "explanation": "Humidity brings mould back, which is why sensors in high-risk areas and a number the client can act on matter after handover."
+        },
+        {
+          "questionText": "Visible growth is remediated but the moisture source is left unresolved. What is the likely result?",
+          "options": [
+            "The spores die off without new nutrients",
+            "The surface stays clean until repainting occurs",
+            "The problem returns for the next crew",
+            "The air scrubber alone prevents any regrowth"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M6 \u2014 Module 6: Recognising Mould Risk Conditions on Site",
+          "sourceQuote": "If you remediate the visible growth without addressing the moisture source, you are cleaning up for the next crew, not solving the problem.",
+          "explanation": "Moisture is the engine of mould growth, so cleaning growth while the source persists only sets up the next job."
+        },
+        {
+          "questionText": "The affected area proves larger than the signed scope. What must happen before you proceed?",
+          "options": [
+            "Document it as a variation and obtain agreement",
+            "Continue working and explain the change at handover",
+            "Quietly absorb the extra cost into the quote",
+            "Stop work and resubmit a brand new scope"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M7 \u2014 Module 7: Communication and Documentation in Mould Remediation Projects",
+          "sourceQuote": "Changes to that scope, if the affected area turns out to be larger than initially assessed, need to be documented as a variation and agreed to before you proceed.",
+          "explanation": "A signed scope gives a shared understanding of the job, so any enlargement is documented as a variation and agreed first."
+        }
+      ]
+    }
+  ]
+}

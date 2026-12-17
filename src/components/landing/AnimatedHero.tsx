@@ -18,31 +18,6 @@ const trustItems = [
   'Certificates anyone can verify',
 ];
 
-function HeroWord({
-  children,
-  delay,
-  reduceMotion,
-  className = '',
-}: {
-  children: ReactNode;
-  delay: number;
-  reduceMotion: boolean | null;
-  className?: string;
-}) {
-  return (
-    <motion.span
-      className={`inline-block ${className}`}
-      // Transform only: an opacity/blur entrance kept the LCP headline invisible until
-      // hydration (26.5 s on a throttled phone). See AnimatedHero.ssr.test.tsx.
-      initial={reduceMotion ? false : { y: '0.45em' }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.7, ease: easeOut, delay }}
-    >
-      {children}
-    </motion.span>
-  );
-}
-
 interface AnimatedHeroProps {
   benefits: string[];
 }
@@ -163,52 +138,12 @@ export function AnimatedHero({ benefits: _benefits }: AnimatedHeroProps) {
             </span>
           </motion.div>
 
+          {/* One text block, painted in the server HTML. Split words were each smaller
+              than the consent notice, so the notice became the largest paint. */}
           <h1 className="mt-8 font-[family-name:var(--font-display)] text-[clamp(2.5rem,6.8vw,5.1rem)] leading-[1.1] font-semibold tracking-[-0.03em] text-slate-950">
-            <span className="block">
-              <HeroWord delay={0.1} reduceMotion={reduceMotion}>
-                Become
-              </HeroWord>{' '}
-              <HeroWord delay={0.18} reduceMotion={reduceMotion}>
-                the
-              </HeroWord>{' '}
-              <HeroWord delay={0.26} reduceMotion={reduceMotion}>
-                technician
-              </HeroWord>
-            </span>
-            <span className="mt-[0.06em] block">
-              <HeroWord delay={0.38} reduceMotion={reduceMotion}>
-                every
-              </HeroWord>{' '}
-              <HeroWord delay={0.46} reduceMotion={reduceMotion}>
-                job
-              </HeroWord>{' '}
-              <HeroWord delay={0.54} reduceMotion={reduceMotion}>
-                site
-              </HeroWord>{' '}
-              <HeroWord
-                delay={0.62}
-                reduceMotion={reduceMotion}
-                className="relative bg-gradient-to-r from-[#0f5fa8] via-[#146fc2] to-[#10609f] bg-clip-text text-transparent"
-              >
-                trusts.
-                <motion.svg
-                  viewBox="0 0 160 16"
-                  className="absolute -bottom-[0.14em] left-0 h-[0.18em] w-[88%]"
-                  fill="none"
-                  aria-hidden
-                >
-                  <motion.path
-                    d="M6 11 C 45 3, 105 3, 154 9"
-                    stroke="#2490ed"
-                    strokeWidth="6"
-                    strokeLinecap="round"
-                    initial={{ pathLength: reduceMotion ? 1 : 0, opacity: 0.9 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{ duration: 0.7, ease: easeOut, delay: 1.0 }}
-                  />
-                </motion.svg>
-              </HeroWord>
-            </span>
+            Become the technician
+            <br />
+            every job site trusts.
           </h1>
 
           <motion.p

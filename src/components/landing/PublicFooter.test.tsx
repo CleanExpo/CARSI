@@ -32,6 +32,12 @@ const RESTOREASSIST_EXPLAINER = 'https://restoreassist.app/#overview';
 const TONES = ['chrome', 'light'] as const;
 
 describe('PublicFooter — RestoreAssist cross-sell', () => {
+  it.each(TONES)('the %s footer does not publish a staff login', (tone) => {
+    const html = renderToStaticMarkup(<PublicFooter tone={tone} />);
+    expect(html).not.toContain('Staff login');
+    expect(html).not.toContain('href="/admin"');
+  });
+
   it.each(TONES)('the %s footer links to RestoreAssist', (tone) => {
     const html = renderToStaticMarkup(<PublicFooter tone={tone} />);
     expect(html).toContain(`href="${RESTOREASSIST_HOME}"`);

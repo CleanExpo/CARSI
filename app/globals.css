@@ -907,6 +907,56 @@
   color: #475569;
 }
 
+/* Course article tables and figures (lesson player, course previews). The article layout has no
+   prose plugin, so without these rules a <table> renders as unspaced text ("09:2025 75") and a
+   <figcaption> sits flush against the diagram and the next paragraph. Tables scroll sideways on
+   narrow screens instead of squeezing columns. */
+.course-article-body table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1.5rem 0 2rem;
+  border-collapse: collapse;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.course-article-body :is(th, td) {
+  padding: 0.5rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  text-align: left;
+  vertical-align: top;
+}
+.course-article-body th {
+  font-weight: 650;
+  background: rgba(255, 255, 255, 0.08);
+}
+.course-article-body figure {
+  margin: 1.75rem 0 2rem;
+}
+.course-article-body figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.course-article-body figcaption {
+  margin-top: 0.75rem;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  opacity: 0.8;
+}
+.course-article-body--light :is(th, td) {
+  border-color: #cbd5e1;
+}
+.course-article-body--light th {
+  color: #0f172a;
+  background: #f1f5f9;
+}
+.course-article-body--light tbody tr:nth-child(even) td {
+  background: #f8fafc;
+}
+
 .course-visual-editor:empty:before {
   content: attr(data-placeholder);
   color: rgb(255 255 255 / 0.32);

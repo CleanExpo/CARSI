@@ -112,6 +112,7 @@ export default function RootLayout({
   return (
     <html lang={SITE_LANG} suppressHydrationWarning>
       <head>
+        <link rel="ard" href="/.well-known/ard.json" />
         <OrganizationSchema />
         <WebsiteSchema />
         {/* External ('self') theme bootstrap via next/script (beforeInteractive).

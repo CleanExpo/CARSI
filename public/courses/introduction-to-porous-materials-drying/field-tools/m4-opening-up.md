@@ -1,0 +1,21 @@
+# Opening up and dry-or-replace card
+
+**Introduction to Porous Materials Drying, field tool (Module 4)**
+*Australian-produced: metric units.*
+
+## 1. Steps
+
+- [ ] Find where the water went: wall cavity, ceiling void, subfloor.
+- [ ] Open those spaces: wedge out bottom weatherboards, remove a lining strip, open vents and access doors.
+- [ ] Remove wet insulation and any lining that cannot dry in place.
+- [ ] Ask: is this lining bracing? If unclear, stop and ask the builder or engineer.
+- [ ] Dry the rest with air, dehumidification and moderate heat. Read before closing up.
+
+## 2. Record line
+
+| Space opened | Reason | Lining or timber removed | Bracing checked? | Reading before close |
+| --- | --- | --- | --- | --- |
+| | | | | |
+| | | | | |
+
+Example (CARSI arithmetic): stain line 450 mm + 300 mm = 750 mm strip; 5 m x 0.75 m = 3.75 m2.

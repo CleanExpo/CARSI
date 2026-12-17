@@ -127,6 +127,8 @@ interface CourseSchemaProps {
    * Absent means not approved: fail closed.
    */
   cecApproved?: boolean;
+  /** Checkout URL for the offer. Defaults to the course page. */
+  offerUrl?: string;
 }
 
 /**
@@ -204,6 +206,7 @@ export function CourseSchema({
   credentialAwarded,
   authoredCourseJsonLd,
   cecApproved,
+  offerUrl,
 }: CourseSchemaProps) {
   const authoredDescription = authoredCourseJsonLd?.description;
   const authoredLanguage = authoredCourseJsonLd?.inLanguage;
@@ -227,15 +230,19 @@ export function CourseSchema({
       typeof authoredLanguage === 'string' && authoredLanguage.trim()
         ? authoredLanguage
         : 'en-AU',
-    hasCourseInstance: selfPacedCourseInstance(name, url, duration),
   };
+
+  const offer = courseOffer(offerUrl ?? url, price);
+  if (offer) {
+    schema.offers = offer;
+    schema.hasCourseInstance = { ...selfPacedCourseInstance(name, url, duration), offers: offer };
+  } else {
+    schema.hasCourseInstance = selfPacedCourseInstance(name, url, duration);
+  }
 
   if (typeof authoredPrerequisites === 'string' && authoredPrerequisites.trim()) {
     schema.coursePrerequisites = authoredPrerequisites;
   }
-
-  const offer = courseOffer(url, price);
-  if (offer) schema.offers = offer;
 
   if (price === 0) schema.isAccessibleForFree = true;
 
@@ -354,6 +361,40 @@ interface FAQSchemaProps {
   questions: { question: string; answer: string }[];
 }
 
+export function MembershipOfferSchema({
+  priceAud,
+  url,
+  available,
+  description,
+}: {
+  priceAud: number;
+  url: string;
+  available: boolean;
+  description: string;
+}) {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: 'CARSI yearly membership',
+    description,
+    brand: { '@id': 'https://carsi.com.au/#organization' },
+    offers: {
+      '@type': 'Offer',
+      url,
+      price: priceAud,
+      priceCurrency: 'AUD',
+      availability: available ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
+    },
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }}
+    />
+  );
+}
+
 export function FAQSchema({ questions }: FAQSchemaProps) {
   const schema = {
     '@context': 'https://schema.org',
@@ -382,6 +423,8 @@ interface ItemListSchemaProps {
   items: {
     name: string;
     url: string;
+    /** Checkout URL. The course `url` stays the course page. */
+    offerUrl?: string;
     description?: string;
     price?: number;
     duration?: string | null;
@@ -402,7 +445,7 @@ export function ItemListSchema({
     name,
     description,
     itemListElement: items.map((item, index) => {
-      const offer = courseOffer(item.url, item.price);
+      const offer = courseOffer(item.offerUrl ?? item.url, item.price);
 
       return {
         '@type': 'ListItem',
@@ -416,7 +459,9 @@ export function ItemListSchema({
                 url: item.url,
                 ...(item.isFree !== undefined ? { isAccessibleForFree: item.isFree } : {}),
                 ...(offer ? { offers: offer } : {}),
-                hasCourseInstance: selfPacedCourseInstance(item.name, item.url, item.duration),
+                hasCourseInstance: offer
+                  ? { ...selfPacedCourseInstance(item.name, item.url, item.duration), offers: offer }
+                  : selfPacedCourseInstance(item.name, item.url, item.duration),
                 provider: {
                   '@type': 'EducationalOrganization',
                   '@id': 'https://carsi.com.au/#organization',

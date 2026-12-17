@@ -1,4 +1,7 @@
 import { IndustryCourseSection } from '@/components/industries/IndustryCourseSection';
+import { getPublicSiteUrl } from '@/lib/env/public-url';
+import { buildIndustryCourseListSchema } from '@/lib/schema/industry-course-list';
+import { SchemaMarkup } from '@/lib/schema/shared';
 import { getIndustryCoursesBySlugs, getIndustryCoursesFromDb } from '@/lib/server/industry-courses';
 
 interface IndustryRecommendedCoursesProps {
@@ -9,7 +12,10 @@ interface IndustryRecommendedCoursesProps {
   limitPerDiscipline?: number;
 }
 
-/** Server component — recommended courses from Postgres by slug or topic filter. */
+/**
+ * Server component — recommended courses from Postgres by slug or topic filter, plus the same
+ * courses as schema.org structured data tagged with this industry.
+ */
 export async function IndustryRecommendedCourses({
   industryName,
   disciplineList,
@@ -21,13 +27,22 @@ export async function IndustryRecommendedCourses({
     ? await getIndustryCoursesBySlugs(courseSlugs)
     : await getIndustryCoursesFromDb(disciplines, limitPerDiscipline);
 
+  const courseList = buildIndustryCourseListSchema({
+    industryName,
+    siteUrl: getPublicSiteUrl(),
+    courses,
+  });
+
   return (
-    <IndustryCourseSection
-      industryName={industryName}
-      disciplineList={disciplineList}
-      courses={courses}
-      initialTab={disciplines[0]}
-      courseGridPreset="catalogue"
-    />
+    <>
+      {courseList && <SchemaMarkup schema={courseList} />}
+      <IndustryCourseSection
+        industryName={industryName}
+        disciplineList={disciplineList}
+        courses={courses}
+        initialTab={disciplines[0]}
+        courseGridPreset="catalogue"
+      />
+    </>
   );
 }

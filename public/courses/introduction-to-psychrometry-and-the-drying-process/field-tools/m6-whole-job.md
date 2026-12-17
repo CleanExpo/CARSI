@@ -1,0 +1,15 @@
+# Whole-job summary sheet
+
+**Introduction to Psychrometry and the Drying Process, field tool (Module 6)**
+*Australian-produced: 230 V, 50 Hz, metric units.*
+
+| Step | Number to write down |
+| --- | --- |
+| 1. Air | Room and outside: dry-bulb, RH, g/kg, dew point |
+| 2. Target | Room g/kg below outside; dew point below coldest surface |
+| 3. Equipment | Water per hour; circuit amps at 230 V |
+| 4. Phase | Daily drop and whether it is still shrinking |
+| 5. Log | Reading, drop, pattern forecast |
+| 6. Decision | Release date, confirming readings, builder's limit |
+
+Example (illustration): 16.5 g/kg now, 14.2 outside, 12.6 target; 8.4 A from the plates; 1.41 kg/h; day 7 forecast, day 8 release.

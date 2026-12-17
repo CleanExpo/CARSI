@@ -23,12 +23,80 @@
  *
  * Each case plants that guard's OWN documented blocking fixture, taken from its own
  * non-vacuity test, so a pass cannot come from a fixture the guard was never meant to catch.
+ *
+ * THE PROBES NEVER TOUCH THE LIVE WORKTREE (1PCT-CARSI-GUARD-PROBE-LEFT-IN-WORKTREE-20261208).
+ * The first versions planted `app/__guard_probe__/page.tsx` and the other probes inside the
+ * real checkout and removed them in a `finally`. A `finally` does not run when the process is
+ * stopped (Ctrl-C, SIGTERM from a CI timeout, SIGKILL), so on 07/12/2026 a stopped CI mirror
+ * left `app/__guard_probe__/page.tsx` in the GP-820 worktree; the next release stopped at
+ * "dirty before update". Cleanup code cannot fix that, because it is the code that did not run.
+ * The design change: the test copies the tree (tracked and untracked files, as the guards see
+ * it) into a private temp repository and plants every probe there. A run that is stopped at
+ * any point leaves the live worktree byte for byte as it was; the worst it leaves behind is a
+ * temp directory in tmpdir(). scripts/check-guard-enumeration.stopped-run.test.mjs
+ * proves that by stopping this test mid-plant.
  */
-import { execSync } from 'node:child_process';
-import { writeFileSync, mkdirSync, rmSync, rmdirSync, existsSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { execFileSync, execSync } from 'node:child_process';
+import { cpSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, rmdirSync, existsSync, symlinkSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { basename, dirname, join, resolve } from 'node:path';
 
-const REPO = execSync('git rev-parse --show-toplevel', { encoding: 'utf8' }).trim();
+/** An inherited GIT_DIR / GIT_INDEX_FILE (set inside git hooks) would aim our git calls at the live repo. */
+const CLEAN_ENV = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('GIT_')));
+
+const LIVE = execSync('git rev-parse --show-toplevel', { encoding: 'utf8', env: CLEAN_ENV }).trim();
+
+const SCRATCH = mkdtempSync(join(tmpdir(), 'guard-enum-'));
+/** The only tree this test writes probes into. */
+const REPO = join(SCRATCH, 'repo');
+
+/** Remove the scratch directory, and only a directory this run created with that prefix under tmpdir(). */
+function removeScratch() {
+  const abs = resolve(SCRATCH);
+  if (!abs.startsWith(resolve(tmpdir())) || !basename(abs).startsWith('guard-enum-')) return;
+  try { rmSync(abs, { recursive: true, force: true }); } catch { /* best effort */ }
+}
+process.on('exit', removeScratch);
+// No signal handlers on purpose: this script runs synchronously, so a handler would not run until
+// the whole script finished and Ctrl-C would appear to do nothing. A stopped run therefore leaves
+// its own temp copy in tmpdir(), outside the repository, for the operating system's temp cleanup.
+// Nothing here deletes any directory other than the one mkdtempSync returned to THIS run: a
+// name-and-age sweep of tmpdir() was tried and removed, because a name prefix cannot prove the
+// directory is ours.
+
+/**
+ * Copy the live tree as the guards enumerate it (tracked plus untracked, minus ignored) into
+ * REPO, make REPO a clean committed repository, and link node_modules (ignored, large).
+ * Probes planted afterwards are genuinely untracked, exactly as in the live tree.
+ */
+function buildCopy() {
+  const listing = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], {
+    cwd: LIVE, env: CLEAN_ENV, maxBuffer: 256 * 1024 * 1024,
+  }).toString('utf8').split('\0').filter(Boolean);
+  mkdirSync(REPO, { recursive: true });
+  for (const rel of listing) {
+    const src = join(LIVE, rel);
+    if (!existsSync(src)) continue; // tracked, but deleted in the live worktree
+    const dst = join(REPO, rel);
+    mkdirSync(dirname(dst), { recursive: true });
+    cpSync(src, dst, { verbatimSymlinks: true });
+  }
+  if (existsSync(join(LIVE, 'node_modules'))) symlinkSync(join(LIVE, 'node_modules'), join(REPO, 'node_modules'), 'dir');
+  const git = (...args) => execFileSync('git', [
+    '-c', 'core.hooksPath=/dev/null', '-c', 'commit.gpgsign=false',
+    '-c', 'user.name=guard-enumeration', '-c', 'user.email=guard-enumeration@invalid', ...args,
+  ], { cwd: REPO, env: CLEAN_ENV, stdio: 'pipe', maxBuffer: 256 * 1024 * 1024 });
+  git('init', '-q');
+  git('add', '-A');
+  git('commit', '-q', '-m', 'copy of live tree for guard-enumeration probes');
+}
+
+try {
+  buildCopy();
+} catch (e) {
+  console.error(`FAIL - could not build the temp copy of the tree: ${e.message}`);
+  process.exit(2);
+}
 
 /** Guard script, a probe path INSIDE its scan scope, and content it must reject. */
 const CASES = [
@@ -77,7 +145,7 @@ const failures = [];
 
 function runScript(script) {
   try {
-    execSync(`npm run ${script}`, { cwd: REPO, stdio: 'pipe' });
+    execSync(`npm run ${script}`, { cwd: REPO, stdio: 'pipe', env: CLEAN_ENV });
     return 0;
   } catch (e) {
     return e.status ?? 1;
@@ -145,7 +213,7 @@ for (const c of CASES) {
     writeFileSync(abs, c.content, 'utf8');
 
     // PRECONDITION 3: the probe must actually be UNTRACKED, or this proves nothing.
-    const tracked = execSync(`git ls-files -- ${JSON.stringify(c.probe)}`, { cwd: REPO, encoding: 'utf8' }).trim();
+    const tracked = execSync(`git ls-files -- ${JSON.stringify(c.probe)}`, { cwd: REPO, encoding: 'utf8', env: CLEAN_ENV }).trim();
     if (tracked !== '') {
       failures.push(`${c.script}: probe is TRACKED, so it says nothing about untracked files`);
       cleanup(abs, createdRoot);

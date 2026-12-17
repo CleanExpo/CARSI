@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-water-extraction-methods",
+  "disclaimer": "Educational assessment. This is a CARSI course and a CARSI credential, written as original Australian training.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026). Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "8298b386-793a-44ea-b490-92f09392d353",
+      "lessonTitle": "Course knowledge check",
+      "title": "Introduction to Water Extraction Methods — Knowledge Check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Why does thorough extraction shorten the job?",
+          "options": [
+            "Moisture meters read more accurately afterwards",
+            "Insurers approve fewer drying days automatically",
+            "Less water is left to evaporate",
+            "Dehumidifiers can be switched off early"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M1 — Module 1: Purpose of Extraction",
+          "sourceQuote": "Every litre you pull out with a wand or a weighted extraction tool is a litre your air movers and dehumidifiers never have to process.",
+          "explanation": "Every litre pulled out mechanically is a litre the air movers and dehumidifiers never have to process, which cuts drying days, equipment and cost."
+        },
+        {
+          "questionText": "When should extraction start?",
+          "options": [
+            "When the site is safe and source controlled",
+            "After the assessor has signed off the scope",
+            "Once the job is fully logged in system",
+            "After the insurer has approved the drying plan"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M1 — Module 1: Purpose of Extraction",
+          "sourceQuote": "Extraction starts as soon as the site is confirmed safe to enter and the water source is controlled.",
+          "explanation": "Extraction is emergency response, so you do not wait for sign-off or paperwork once the site is safe and the source is controlled."
+        },
+        {
+          "questionText": "The owner says they turned off all the power points. What do you do?",
+          "options": [
+            "Accept it and begin extraction",
+            "Check the lights are off",
+            "Unplug appliances then start working",
+            "Confirm isolation at the switchboard"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M2 — Module 2: Safety",
+          "sourceQuote": "You need the power isolated at the switchboard, confirmed by someone who actually knows what they are doing.",
+          "explanation": "Standing water and energised circuits are lethal, and an owner's word or switched-off lights prove nothing."
+        },
+        {
+          "questionText": "You press down on a timber subfloor and it moves underfoot. What is the right call?",
+          "options": [
+            "Place sheets and keep going",
+            "Stop for a structural assessment",
+            "Switch to a lighter extractor",
+            "Extract only from the doorway"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M2 — Module 2: Safety",
+          "sourceQuote": "If structural integrity is genuinely in doubt, the call to make is a structural assessment before extraction begins, not after someone goes through the floor.",
+          "explanation": "If structural integrity is in doubt, get a structural assessment before extraction begins rather than after someone goes through the floor."
+        },
+        {
+          "questionText": "Standing water is 30 millimetres deep across the floor. What do you use first?",
+          "options": [
+            "A weighted carpet wand",
+            "A submersible pump unit",
+            "A portable extractor unit",
+            "A truck-mounted extractor unit"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M3 — Module 3: Extraction Equipment",
+          "sourceQuote": "If you are walking into a laundry loss or a burst pipe situation where the water is sitting 25 to 30 millimetres deep or more across the floor, get the submersible pump in first.",
+          "explanation": "Where water is 25 to 30 millimetres deep or more, get the submersible pump in first to remove bulk volume, then follow with wand extraction."
+        },
+        {
+          "questionText": "Why use a weighted tool on carpet instead of skimming with a standard wand?",
+          "options": [
+            "It heats the pile to evaporate water",
+            "It cuts the carpet to release water",
+            "It lowers the vacuum power required overall",
+            "It compresses the pile to draw water"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M3 — Module 3: Extraction Equipment",
+          "sourceQuote": "A weighted carpet wand or glide head uses its own mass to compress the pile on the vacuum stroke, which draws water up from further down.",
+          "explanation": "A standard wand skimming the surface does not reach water trapped deeper in the carpet construction."
+        },
+        {
+          "questionText": "In which direction do you work when extracting a hard surface?",
+          "options": [
+            "Perimeter to centre in overlapping passes",
+            "Centre to perimeter in overlapping passes",
+            "Random spots chasing only the puddles",
+            "Perimeter only, skipping the middle section"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M4 — Module 4: Extraction Techniques",
+          "sourceQuote": "Perimeter to centre, overlapping passes, every time.",
+          "explanation": "Working from the middle outward pushes water back into areas you have already extracted."
+        },
+        {
+          "questionText": "Which loss suits floating carpet extraction?",
+          "options": [
+            "Category 3 floodwater with sound underlay",
+            "Category 2 greywater with sound underlay",
+            "Category 1 water with sound underlay",
+            "Category 3 sewage with collapsed underlay"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M4 — Module 4: Extraction Techniques",
+          "sourceQuote": "It works well on Category 1 losses where in-place drying is the plan and the water source was clean.",
+          "explanation": "Floating extraction suits clean Category 1 losses. Applying it to Category 2 or 3, or failed underlay, causes trouble."
+        },
+        {
+          "questionText": "Where must you never discharge extracted water, even if it looks clean?",
+          "options": [
+            "A laundry drain",
+            "A floor waste",
+            "A sewered downpipe",
+            "A stormwater drain"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M5 — Module 5: Waste Disposal",
+          "sourceQuote": "The critical rule here is that you never discharge to a stormwater drain, regardless of how clean the water looks.",
+          "explanation": "Stormwater goes directly to waterways, so clean-looking water still goes to sewer only."
+        },
+        {
+          "questionText": "A toilet overflow has saturated a hallway. How must the extracted water be disposed of?",
+          "options": [
+            "By a licensed liquid waste contractor",
+            "Down the laundry drain to sewer",
+            "Out through the external sewered downpipe",
+            "Into the nearest floor waste outlet"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M5 — Module 5: Waste Disposal",
+          "sourceQuote": "In most Australian states, Category 3 water must be collected and transported by a licensed liquid waste contractor to an authorised disposal facility.",
+          "explanation": "This is Category 3 water. In most Australian states it must be collected and transported by a licensed liquid waste contractor to an authorised disposal facility."
+        },
+        {
+          "questionText": "Which meter scans large areas quickly to find how far moisture has migrated?",
+          "options": [
+            "A pin-type depth meter",
+            "A laser distance measure",
+            "A non-penetrating pin-less meter",
+            "A handheld psychrometer chart"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M6 — Module 6: Moisture Monitoring During and After Extraction",
+          "sourceQuote": "Use a non-penetrating (pin-less) moisture meter to scan large areas quickly and identify the extent of moisture migration.",
+          "explanation": "Pin-less meters scan quickly, while pin-type meters confirm readings at specific points and depths."
+        },
+        {
+          "questionText": "Moisture readings show a particleboard subfloor is already elevated. What do you do?",
+          "options": [
+            "Remove the subfloor without telling anyone",
+            "Document it and flag the insurer",
+            "Wait until drying is finished first",
+            "Note it only if asked later"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M7 — Module 7: Extraction on Different Floor Systems",
+          "sourceQuote": "If you are extracting from carpet over a particleboard subfloor and your moisture readings show the board is already elevated, document this clearly in your job notes and flag it with the insurer straight away.",
+          "explanation": "Particleboard swells and rarely recovers, so clear records let the assessor make the replacement decision."
+        }
+      ]
+    }
+  ]
+}

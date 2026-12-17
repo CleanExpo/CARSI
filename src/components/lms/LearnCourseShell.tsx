@@ -474,6 +474,13 @@ export function LearnCourseShell({ slug }: { slug: string }) {
           contentVersion: checkpoint.state.response?.contentVersion,
         });
         if (currentScope.current !== scope) return;
+        if (!res.passed) {
+          // GP-829: the server keeps the saved draft after an attempt, so a failed attempt's
+          // answers would come back on "Try again", on leaving and returning, and on reload,
+          // with Submit already enabled. Clear and save it now so the next attempt starts clean.
+          checkpoint.controller?.update({ position: { kind: 'quiz', value: 0 }, answers: {} });
+          void checkpoint.controller?.flush();
+        }
         setQuizResult({
           ...res,
           score_percent: res.score_percent,

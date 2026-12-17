@@ -1,9 +1,9 @@
 <h2>On the job</h2>
 <p>Scenario (invented): a family in a Hobart rental asks why the bedroom window runs wet overnight. Your logger shows the room at 24 °C and 65 %RH, and a colleague says that is "only 65, so it is fine". At 6 am the glass is dripping. The reading was real; the reading was not read against the window. Nobody had worked out the dew point or checked how cold the glass was.</p>
 <h2>The idea</h2>
-<p>Relative humidity (RH) is a ratio. It compares the water vapour actually in the air with the amount that would be there if the air were saturated at the same temperature and pressure. Because the denominator changes with temperature, RH alone cannot tell you how much water is in the air. Warm the same air and RH falls. Cool it and RH rises, even though no water has been added or removed.</p>
-<p>Two other quantities fix this. Dew point is the temperature at which condensation forms as you cool the air. It tells you how cold a surface must be before it gets wet. Humidity ratio, in grams of water vapour per kilogram of dry air (g/kg), counts the water itself. It does not change when you only heat or cool the air, so it is the number to compare when you ask whether a room has been dried.</p>
-<p>All three come from one value, the vapour pressure e. This course uses the equation published by the National Physical Laboratory (NPL) for saturation vapour pressure over water, with constants 611.2 Pa, 17.62 and 243.12. NPL states an uncertainty under 0.6 % of value from -45 to +60 °C. The steps are:</p>
+<p>Relative humidity (RH) is a ratio. It compares the water vapour actually in the air with the amount that would be there if the air were saturated at the same temperature and pressure. Because the denominator changes with temperature, RH alone cannot tell you how much water is in the air. At approximately constant pressure, warming air without moisture transfer lowers RH; sensible cooling without moisture transfer raises RH until saturation.</p>
+<p>Two other quantities fix this. Dew point is the temperature at which condensation forms as you cool the air. It tells you how cold a surface must be before it gets wet. Humidity ratio, in grams of water vapour per kilogram of dry air (g/kg), counts the water itself. At approximately constant pressure, heating or sensible cooling without moisture transfer or condensation leaves humidity ratio unchanged. Cooling below dew point can remove water vapour as condensate. Compare g/kg to assess air moisture, but do not infer that building materials have dried from air readings alone.</p>
+<p>All three come from one value, the vapour pressure e. This course uses the equation published by the National Physical Laboratory (NPL) for saturation vapour pressure over water, with constants 611.2 Pa, 17.62 and 243.12. NPL gives an uncertainty of less than ±0.6% of the calculated saturation vapour pressure over liquid water between -45 and +60 °C at 95% confidence. This is not the uncertainty of the complete sensor reading or derived dew point. Use a separate ice/frost-point treatment where relevant. The steps are:</p>
 <ol>
 <li>Saturation pressure: es = 611.2 × exp(17.62 × T / (243.12 + T)) Pa, with T in °C.</li>
 <li>Vapour pressure: e = RH / 100 × es.</li>
@@ -23,8 +23,8 @@
 <li>g = ln(1 934.78 / 611.2) = 1.1523; Td = 243.12 × 1.1523 / (17.62 - 1.1523) = 17.01 °C.</li>
 <li>w = 621.98 × 1 934.78 / (101 325 - 1 934.78) = 12.11 g/kg.</li>
 </ol>
-<p>A window surface at 15 °C is 2.01 °C below the 17.01 °C dew point, so condensation is possible there. A surface at 18 °C is about 1 °C above it, which is close enough that sensor error matters.</p>
-<p>Now heating without drying. Air at 20 °C and 80 %RH has e = 1 866.08 Pa, Td = 16.44 °C and w = 11.67 g/kg. Heat it to 28 °C with no water added or removed and it reads 49.5 %RH: e stays 1 866.08 Pa, Td stays 16.44 °C and w stays 11.67 g/kg. RH fell by about 30 points while g/kg did not change. The heater changed RH. It did not remove water.</p>
+<p>A window surface at 15 °C is 2.01 °C below the 17.01 °C dew point, so condensation is possible there. A surface at 18 °C is about 1 °C above it, which is close enough that measurement uncertainty matters. If the same air were cooled to 15 °C at constant pressure and condensate removed, saturated air would contain about 10.62 g/kg instead of 12.11 g/kg: a decrease of about 1.48 g/kg dry air.</p>
+<p>Now heating without drying. Air at 20 °C and 80 %RH has e = 1 866.08 Pa, Td = 16.44 °C and w = 11.67 g/kg. Heat it to 28 °C at constant pressure with no water added or removed and it reads 49.5 %RH: e stays 1 866.08 Pa, Td stays 16.44 °C and w stays 11.67 g/kg. RH fell by about 30 points while g/kg did not change. The heater changed RH. It did not remove water.</p>
 <h2>Field download</h2>
 <p>The psychrometric worksheet walks you through the four steps with two worked rows and blank rows. Print it for any job where you need a dew point or a g/kg comparison, and write the assumed pressure on every sheet.</p>
 <h2>Check yourself</h2>
@@ -37,8 +37,9 @@
 <details><summary>Answer</summary><p>Humidity ratio depends on P. The same vapour pressure gives a different g/kg at a different site pressure. Writing the assumption lets the next reader reproduce or correct your figure.</p></details></li>
 </ol>
 <h2>Takeaway</h2>
-<p>RH depends on temperature; dew point and g/kg describe the water itself. Compare surface temperature with dew point, and compare g/kg to judge drying. Next: Resolution, accuracy, drift and side-by-side checks.</p>
+<p>RH depends on temperature; dew point and g/kg describe the water itself. Compare surface temperature with dew point, and compare g/kg to assess air moisture, alongside appropriate material measurements. Next: Resolution, accuracy, drift and side-by-side checks.</p>
 <h3>Sources for this lesson</h3>
 <ul>
 <li><a href="https://www.npl.co.uk/resources/q-a/dew-point-and-relative-humidity">National Physical Laboratory (UK), How do I convert between dew point and relative humidity?</a> (accessed 4 December 2026)</li>
+<li><a href="https://handbook.ashrae.org/Handbooks/F17/IP/f17_ch01/f17_ch01_ip.aspx">ASHRAE Handbook—Fundamentals (2017), chapter 1, Moist Air Cooling and Dehumidification</a> (accessed 7 December 2026)</li>
 </ul>

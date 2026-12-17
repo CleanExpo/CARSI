@@ -12,8 +12,8 @@ Tick each item and name the file, photo or note that proves it.
 | 3 | Bench comparison of the two loggers, with readings at several times | | |
 | 4 | Placement plan on the floor plan, with height, reason and representative or targeted label for each location | | |
 | 5 | Places you would avoid and why (doors, windows, vents, direct sun, heat sources) | | |
-| 6 | Data exercise: original timestamps kept, gaps marked as gaps, completeness calculated (valid / expected) | | |
-| 7 | Dew point and g/kg dry air for the paired reading (25 deg C, 60 %RH), with the pressure assumed and each step shown | | |
+| 6 | Graded data exercise in assessment instructions: original timestamps kept, gaps marked, invalid values flagged, completeness per channel and hour (valid / expected) | | |
+| 7 | Dew point and g/kg dry air for worked practice and separate graded dataset at 09:00; pressure assumed, each step shown and uncertainty stated | | |
 | 8 | Explanation of wood-equivalent reading versus material moisture, with the scale, material and position recorded | | |
 | 9 | Two alternative hypotheses for one pattern, and the evidence that would separate them | | |
 | 10 | Client explanation recorded (about two minutes): what was measured, relative humidity versus g/kg, one data gap and the next step | | |

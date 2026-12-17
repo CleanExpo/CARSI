@@ -57,7 +57,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "These sensors estimate particle concentration from scattered light, and readings should be taken as a guide. A peer-reviewed test found most low-cost monitors under-reported reference values by up to 50%."
+          "explanation": "These sensors estimate particle concentration from scattered light, so treat readings as indicative. In one peer-reviewed evaluation, most of the tested devices under-reported reference particle measurements by up to 50%. This is not a universal error bound or a correction factor."
         },
         {
           "questionText": "A moisture meter in wood-equivalent mode reads 18 on plasterboard. How do you report it?",
@@ -72,7 +72,7 @@
           "explanation": "On a non-timber material a wood-equivalent reading is a relative number, not a moisture percentage of that material. Report the scale, the material and the position."
         },
         {
-          "questionText": "Two runs in the same room, with nothing else changed, read -5 Pa and then +5 Pa. What explains it?",
+          "questionText": "Two runs under apparently unchanged room conditions read -5 Pa and then +5 Pa. Which installation fault could explain the reversal?",
           "options": [
             "The room changed pressure twice",
             "The logger clock was wrong",
@@ -213,7 +213,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "Particle sensors are sensitive to high relative humidity, so a spike at high RH may be the sensor, not the air. Compare with humidity and treat the spike as a lead, not proof of cause."
+          "explanation": "High relative humidity can affect optical particle readings. A coincident spike may reflect a real airborne event, a humidity-related response, or both. Compare the RH trace, other readings and the event log before interpreting the spike. It is a lead, not proof of cause."
         },
         {
           "questionText": "The logger was offline overnight and the export shows no values. How do you show it?",
