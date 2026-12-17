@@ -109,6 +109,11 @@
       "reason": "Checker self-test on fixtures; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."
     },
     {
+      "command": "npm run test:next-agent-rules",
+      "class": "setup-or-checker-self-test",
+      "reason": "Checker self-test on fixtures; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."
+    },
+    {
       "command": "npm run test:founder-merge-hook",
       "class": "setup-or-checker-self-test",
       "reason": "Checker self-test on fixtures; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."

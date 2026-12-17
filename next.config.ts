@@ -138,7 +138,11 @@ const nextConfig: NextConfig = {
   transpilePackages: ['@shared'],
   webpack: (config) => webpackReactAliases(config),
   turbopack: { root: projectRoot },
-  experimental: {},
+  // `next dev` (16.3+) writes managed blocks into the tracked ./AGENTS.md, dirtying the
+  // worktree and blocking the release receipt. Both writers are on by default; keep them off.
+  // scripts/check-next-agent-rules.test.mjs holds this in place.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   images: {
     unoptimized: true,
   },
