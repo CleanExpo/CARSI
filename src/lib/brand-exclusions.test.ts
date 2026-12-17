@@ -235,6 +235,13 @@ describe('CARSI names no other training business', () => {
     });
   }
 
+  it('stays fast on a long unbroken text, such as an image written into a link', () => {
+    const start = performance.now();
+    expect(scanText('A'.repeat(200_000))).toEqual([]);
+    expect(isExcludedEvent({ image_url: `data:image/png;base64,${'A'.repeat(200_000)}` })).toBe(false);
+    expect(performance.now() - start).toBeLessThan(2_000);
+  }, 120_000);
+
   it('ordinary course copy is not flagged', () => {
     const copy = 'Learn to restore water-damaged carpet with a restoration crew, step by step.';
     expect(scanText(copy)).toEqual([]);

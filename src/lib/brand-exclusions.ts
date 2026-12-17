@@ -38,8 +38,9 @@ function readings(text: string): string[] {
   const shown = text.replace(INVISIBLE, '');
   // A space inside an encoded word reads as a hyphen, so ordinary lower-case prose around it
   // ("the restoration group") is never turned into an address.
-  const decoded = shown.replace(/\S*%[0-9a-f]{2}\S*/gi, (word) =>
-    percentDecoded(word).replace(/\s+/g, '-')
+  // Word by word, so a long word with no code in it is read once, not once from every letter.
+  const decoded = shown.replace(/\S+/g, (word) =>
+    /%[0-9a-f]{2}/i.test(word) ? percentDecoded(word).replace(/\s+/g, '-') : word
   );
   return decoded === shown ? [shown] : [shown, decoded];
 }
