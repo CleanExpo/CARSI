@@ -34,6 +34,12 @@ describe('decodeEntities', () => {
   it('leaves unknown entities untouched', () => {
     expect(decodeEntities('&unknownentity;')).toBe('&unknownentity;');
   });
+  it('shows the replacement character for a number that is no character, as a browser does', () => {
+    for (const bad of ['&#99999999;', '&#x110000;', '&#xD800;', '&#0;', `&#${'9'.repeat(400)};`]) {
+      expect(decodeEntities(`a${bad}b`), bad.slice(0, 20)).toBe('a\uFFFDb');
+    }
+    expect(decodeEntities('&#x10FFFF;')).toBe('\u{10FFFF}');
+  });
 });
 
 describe('htmlToText', () => {
@@ -49,6 +55,16 @@ describe('htmlToText', () => {
   });
   it('keeps a space at a line break, a picture and a footnote number', () => {
     expect(htmlToText('one<br/>two<img src="a.png">three<sup>1</sup>')).toBe('one two three 1');
+  });
+  it('reads past a ">" inside a quoted attribute', () => {
+    expect(htmlToText('<p>Wa<span title="a > b">ter</span></p>')).toBe('Water');
+    expect(htmlToText("<p>Wa<span title='a > b'>ter</span></p>")).toBe('Water');
+  });
+  it('leaves a "<" that starts no tag in the text, and drops a doctype', () => {
+    expect(htmlToText('<!doctype html><p>under < 5 and <3 hours</p>')).toBe('under < 5 and <3 hours');
+  });
+  it('keeps the words after a tag that never closes', () => {
+    expect(htmlToText('<p>one</p><a href="x" two')).toBe('one <a href="x" two');
   });
   it('returns empty string for null/empty input', () => {
     expect(htmlToText(null)).toBe('');
@@ -70,11 +86,33 @@ describe('extractAttributes', () => {
     });
     expect(extractAttributes(null)).toEqual({ labels: [], links: [] });
   });
-  it('stays fast on a long broken tag', () => {
-    const start = performance.now();
-    extractAttributes('<a '.repeat(20_000) + '"');
-    expect(performance.now() - start).toBeLessThan(2_000);
+  it('does not read an attribute name inside another attribute', () => {
+    expect(extractAttributes('<a data-x=" title=no " title="yes">x</a>').labels).toEqual(['yes']);
   });
+  it('reads a tag after a stray quote', () => {
+    expect(extractAttributes(`<i '><b title="seen">x</b>`).labels).toEqual(['seen']);
+  });
+  // Ten times the text may take about ten times as long, never a hundred times. A browser-sized
+  // limit in milliseconds failed on a busy machine, so the two sizes are compared instead.
+  it.each(['<a ', '<a x="', "<a x='", '<a x = ', '<a/', '<a x'])(
+    'reads a long run of %j once, not once per tag',
+    (piece) => {
+      for (const read of [extractAttributes, htmlToText]) {
+        const time = (n: number) => {
+          const html = piece.repeat(n) + '"';
+          return Math.min(
+            ...[1, 2, 3].map(() => {
+              const start = performance.now();
+              read(html);
+              return performance.now() - start;
+            })
+          );
+        };
+        time(2_000);
+        expect(time(40_000), read.name).toBeLessThan(Math.max(time(4_000), 1) * 40);
+      }
+    }
+  );
 });
 
 describe('extractListItems', () => {
