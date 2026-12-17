@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   decodeEntities,
+  extractAttributes,
   extractBlockquotes,
   extractBullets,
   extractHeadings,
@@ -42,12 +43,37 @@ describe('htmlToText', () => {
   it('does not glue words across block boundaries', () => {
     expect(htmlToText('<li>one</li><li>two</li>')).toBe('one two');
   });
+  it('keeps a word whole when only styling or a comment splits it', () => {
+    expect(htmlToText('<p>Wa<strong>ter</strong> da<!-- x -->mage</p>')).toBe('Water damage');
+    expect(htmlToText('<a href="/x">car</a><EM>pet</EM>')).toBe('carpet');
+  });
+  it('keeps a space at a line break, a picture and a footnote number', () => {
+    expect(htmlToText('one<br/>two<img src="a.png">three<sup>1</sup>')).toBe('one two three 1');
+  });
   it('returns empty string for null/empty input', () => {
     expect(htmlToText(null)).toBe('');
     expect(htmlToText('')).toBe('');
   });
   it('drops script/style content', () => {
     expect(htmlToText('<p>keep</p><script>alert(1)</script>')).toBe('keep');
+  });
+});
+
+describe('extractAttributes', () => {
+  it('returns labels and link targets, decoded, and nothing else', () => {
+    const html =
+      '<a class="title" data-title="no" title="Open &amp; read" href="/a?b=1&amp;c=2">x</a>' +
+      '<img alt=\'A > B\' src=pic.png><button aria-label="Close">x</button><p>alt="not a tag"</p>';
+    expect(extractAttributes(html)).toEqual({
+      labels: ['Open & read', 'A > B', 'Close'],
+      links: ['/a?b=1&c=2', 'pic.png'],
+    });
+    expect(extractAttributes(null)).toEqual({ labels: [], links: [] });
+  });
+  it('stays fast on a long broken tag', () => {
+    const start = performance.now();
+    extractAttributes('<a '.repeat(20_000) + '"');
+    expect(performance.now() - start).toBeLessThan(2_000);
   });
 });
 

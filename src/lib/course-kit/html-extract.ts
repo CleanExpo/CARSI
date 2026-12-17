@@ -33,15 +33,50 @@ export function decodeEntities(input: string): string {
     .replace(/&([a-zA-Z]+);/g, (whole, name: string) => NAMED_ENTITIES[name] ?? whole);
 }
 
+/**
+ * Tags that only style the words around them: a browser shows `Wa<b>ter</b>` as one word. `sub`
+ * and `sup` are left out, so a footnote number stays apart from the word before it.
+ */
+const INLINE_TAGS = new Set(
+  'a abbr b bdi bdo cite code del dfn em font i ins kbd label mark q s samp small span strong time u var wbr'.split(
+    ' '
+  )
+);
+
 /** Strip all tags, decode entities and collapse whitespace to a single line. */
 export function htmlToText(html: string | null | undefined): string {
   if (!html) return '';
   const withoutTags = html
     // Drop script/style blocks entirely.
     .replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ')
+    // A comment shows nothing, not even a space.
+    .replace(/<!--[\s\S]*?-->/g, '')
     // Turn block boundaries into spaces so words don't glue together.
-    .replace(/<\/?[^>]+>/g, ' ');
+    .replace(/<\/?([^\s/>]+)[^>]*>/g, (_, name: string) =>
+      INLINE_TAGS.has(name.toLowerCase()) ? '' : ' '
+    );
   return decodeEntities(withoutTags).replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * Text a learner meets outside the words on the page: descriptions of pictures (`alt`), hover and
+ * screen-reader labels, and where links and media point.
+ */
+export function extractAttributes(html: string | null | undefined): {
+  labels: string[];
+  links: string[];
+} {
+  const labels: string[] = [];
+  const links: string[] = [];
+  for (const [tag] of (html ?? '').matchAll(/<[a-z](?:"[^"]*"|'[^']*'|[^"'>])*>/gi)) {
+    for (const m of tag.matchAll(
+      /\s(alt|title|aria-label|href|src)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/gi
+    )) {
+      const text = decodeEntities(m[2] ?? m[3] ?? m[4] ?? '').trim();
+      if (text) (/^(?:href|src)$/i.test(m[1]) ? links : labels).push(text);
+    }
+  }
+  return { labels, links };
 }
 
 /** Extract the inner text of every element matching a tag name. */

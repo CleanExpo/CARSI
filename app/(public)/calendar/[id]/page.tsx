@@ -6,6 +6,7 @@ import {
   MarketingPageShell,
   marketingPageInnerNarrowClass,
 } from '@/components/marketing/MarketingPageShell';
+import { isExcludedEvent } from '@/lib/calendar/event-exclusions';
 import { getBackendOrigin } from '@/lib/env/public-url';
 import {
   marketingArticleProse,
@@ -62,7 +63,9 @@ async function getEvent(id: string): Promise<EventDetail | null> {
     });
     clearTimeout(timeoutId);
     if (!res.ok) return null;
-    return res.json();
+    const event = (await res.json()) as EventDetail;
+    // The page, its title and its search data all come through here, so an excluded event is not found.
+    return isExcludedEvent(event) ? null : event;
   } catch {
     return null;
   }
