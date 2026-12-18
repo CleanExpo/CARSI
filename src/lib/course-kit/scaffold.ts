@@ -10,12 +10,13 @@
  */
 
 import {
+  extractAttributes,
   extractBullets,
   extractHeadings,
   extractKeyStatements,
   htmlToText,
 } from './html-extract';
-import { scanText, type BannedPhraseHit } from './iicrc-phrases';
+import { scanBrandNames, scanText, type BannedPhraseHit } from './iicrc-phrases';
 import { scanTextForStandardExcerpt, type StandardExcerptHit } from './standards-excerpt';
 import {
   SCAFFOLD_STATUS,
@@ -157,20 +158,26 @@ export function buildImageBriefsScaffold(course: KitCourse): ImageBriefsScaffold
 
 /**
  * Run the IICRC banned-phrase scanner over ALL text the engine extracts from a
- * course (key statements, bullets, headings, plain body text). Returns every
- * hit, located by lesson id, so a bad phrasing in delivered content surfaces at
- * scaffold time.
+ * course: course, module and lesson titles, key statements, bullets, headings,
+ * plain body text and picture descriptions. Link targets are checked for other
+ * training businesses only. Returns every hit with its place (title or lesson
+ * id), so a bad phrasing in delivered content surfaces at scaffold time.
  */
 export function scanCourseForBannedPhrases(course: KitCourse): BannedPhraseHit[] {
-  const hits: BannedPhraseHit[] = [];
+  const hits: BannedPhraseHit[] = scanText(course.title, 'course title');
   for (const mod of course.modules) {
+    hits.push(...scanText(mod.title, `module title (${mod.title})`));
     for (const lesson of mod.lessons) {
       const where = `${lesson.id} (${lesson.title})`;
+      hits.push(...scanText(lesson.title, `${lesson.id} lesson title`));
+      const { labels, links } = extractAttributes(lesson.contentBody);
+      for (const link of new Set(links)) hits.push(...scanBrandNames(link, where));
       const texts = new Set<string>([
         htmlToText(lesson.contentBody),
         ...extractKeyStatements(lesson.contentBody),
         ...extractBullets(lesson.contentBody, 50),
         ...extractHeadings(lesson.contentBody).map((h) => h.text),
+        ...labels,
       ]);
       for (const text of texts) {
         hits.push(...scanText(text, where));

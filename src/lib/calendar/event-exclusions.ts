@@ -1,46 +1,33 @@
 /**
  * Industry-calendar exclusion guard.
  *
- * Hard rule (founder directive 2026-07-09): COACH8 must NEVER appear anywhere in the events,
- * the calendar, or as evidence. This is the single chokepoint that enforces it regardless of
- * what the backend returns — every event list rendered on the calendar passes through
- * `filterExcludedEvents` first.
+ * Founder rule (2026-07-09 for COACH8, widened 2026-12-15): no other training business appears
+ * anywhere in the events or the calendar. This is the single chokepoint that enforces it
+ * regardless of what the backend returns: the event list, the event page (with its title and
+ * search metadata) and the course cards all ask `isExcludedEvent`.
  */
-
-import brandExclusions from '../../../data/brand-exclusions.json';
+import { RIVALS, rivalsNamedIn } from '@/lib/brand-exclusions';
 
 /** Rival business names, from the one owned list (founder rule: CARSI names no other training business). */
-export const EXCLUDED_NAMES: readonly string[] = brandExclusions.rivals.map((r) => r.name);
+export const EXCLUDED_NAMES: readonly string[] = RIVALS.map((r) => r.name);
 
-const RIVAL_PATTERNS: readonly RegExp[] = brandExclusions.rivals.map((r) => new RegExp(r.pattern, r.flags));
-
-type ExcludableEvent = {
-  title?: string | null;
-  organiser_name?: string | null;
-  event_url?: string | null;
-  location_name?: string | null;
-  description?: string | null;
-};
-
-function decoded(value: string): string {
-  try {
-    return decodeURIComponent(value);
-  } catch {
-    return value;
-  }
+/** Every text anywhere in a record, each on its own. */
+function textsIn(value: unknown): string[] {
+  if (typeof value === 'string') return [value];
+  if (value === null || typeof value !== 'object') return [];
+  return Object.values(value).flatMap(textsIn);
 }
 
 /**
- * True if any one displayed field names a rival business. Each field is checked on its own, with
- * the same patterns the course-content guards use, so two fields cannot combine into a name.
+ * True if any one text in the record names a rival business. The whole record is read, not a list
+ * of fields, so a field the page starts to show later is already covered. Each text is checked on
+ * its own, so two fields cannot combine into a name.
  */
-export function isExcludedEvent(event: ExcludableEvent): boolean {
-  const fields = [event.title, event.organiser_name, event.location_name, event.description, event.event_url];
-  if (event.event_url) fields.push(decoded(event.event_url));
-  return fields.some((f) => !!f && RIVAL_PATTERNS.some((re) => re.test(f)));
+export function isExcludedEvent(event: object): boolean {
+  return textsIn(event).some((text) => rivalsNamedIn(text).length > 0);
 }
 
 /** Remove every excluded event from a list. */
-export function filterExcludedEvents<T extends ExcludableEvent>(events: T[]): T[] {
+export function filterExcludedEvents<T extends object>(events: T[]): T[] {
   return events.filter((e) => !isExcludedEvent(e));
 }

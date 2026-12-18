@@ -1209,6 +1209,56 @@ if (scanFile('data/courses/x/v1-draft/courses-catalog.json', '{"iicrcDiscipline"
   failed++;
 }
 
+// GP-845: a rival name is read as the visitor sees it, not as the source line spells it. Each case is
+// built from the owned list, so no name is written here and a new rival brings its own cases.
+let rivalCases = 0;
+for (const { name } of RIVALS) {
+  const [x, y] = [name.slice(0, 3), name.slice(3)];
+  const code = y.charCodeAt(0);
+  const hex = code.toString(16).padStart(4, '0');
+  const cases = [
+    ['plain (control)', 'app/x.tsx', `export const A = () => <p>${name}</p>;`],
+    ['split by a tag', 'app/x.tsx', `export const A = () => <p>${x}<strong>${y}</strong></p>;`],
+    ['a character code', 'app/x.tsx', `export const A = () => <p>${x}&#${code};${y.slice(1)}</p>;`],
+    ['a string join', 'src/x.ts', `export const a = '${x}' + '${y}';`],
+    ['a JSON escape', 'data/seed/a.json', `{"title": "${x}\\u${hex}${y.slice(1)}"}`],
+    ['HTML inside JSON', 'data/seed/a.json', `{"contentBody": "<p>${x}<b>${y}</b></p>"}`],
+    ['Markdown emphasis', 'docs/marketing/a.md', `Train with ${x}**${y}** now.`],
+    ['after a false start', 'app/x.tsx', `export const A = () => <p>${x} ${x}<b>${y}</b></p>;`],
+  ];
+  if (name.includes(' ')) {
+    const broken = name.replace(/ (?=\S+$)/, '\n');
+    cases.push(
+      ['split over two JSX lines', 'app/x.tsx', `export const A = () => (\n<p>\n${broken}\n</p>\n);`],
+      ['split over two Markdown lines', 'docs/marketing/a.md', `Train with ${broken} now.`],
+      ['split over two text lines', 'public/llms.txt', `Train with ${broken} now.`]
+    );
+  }
+  for (const [label, file, src] of cases) {
+    rivalCases++;
+    if (!scanFile(file, src).some((f) => f.includes(`${name} is another training business`))) {
+      console.error(`✖ MUST BLOCK a rival name, ${label}: ${name}`);
+      failed++;
+    }
+  }
+}
+if (rivalCases < RIVALS.length * 8) {
+  console.error('✖ the rival cases did not run');
+  failed++;
+}
+for (const [label, file, src] of [
+  ['separate paragraphs', 'app/x.tsx', 'export const A = () => <div><p>Meet the</p><p>restoration group</p></div>;'],
+  ['a teaching heading', 'app/x.tsx', 'export const A = () => <h2>Learn To <b>Restore</b> a Carpet</h2>;'],
+  ['ordinary prose over two lines', 'public/llms.txt', 'We met the\nrestoration group on site.'],
+  ['a course address', 'src/x.ts', "export const href = '/courses/learn-to-' + 'restore-carpet';"],
+]) {
+  const found = scanFile(file, src);
+  if (found.length > 0) {
+    console.error(`✖ MUST PASS, ${label}:\n${found.join('\n')}`);
+    failed++;
+  }
+}
+
 if (failed > 0) {
   console.error(`\n✖ IICRC terminology guard self-test failed — ${failed} case(s).`);
   process.exit(1);

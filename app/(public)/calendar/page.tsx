@@ -112,7 +112,9 @@ async function getEvents(eventType?: string, category?: string): Promise<EventLi
     clearTimeout(timeoutId);
     if (!res.ok) return { data: [], total: 0, limit: 50, offset: 0 };
     const json = (await res.json()) as EventListResponse;
-    return { ...json, data: filterExcludedEvents(json.data ?? []) };
+    const data = filterExcludedEvents(json.data ?? []);
+    // Count the rows this page shows. The backend's total includes the events removed above.
+    return { ...json, data, total: data.length };
   } catch {
     return { data: [], total: 0, limit: 50, offset: 0 };
   }
