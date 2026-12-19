@@ -13,6 +13,12 @@ env:
   NODE_VERSION: '22'
   PYTHON_VERSION: '3.12'
 
+# A new push to a PR cancels that PR's older, now-superseded CI run. Pushes to main and
+# manual dispatches get a unique group (the run id), so they are never cancelled.
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   dependency-verification:
     name: Dependency Verification
@@ -55,7 +61,6 @@ jobs:
 
   frontend-tests:
     name: Frontend Tests
-    needs: [dependency-verification]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -70,6 +75,18 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      # Speed (speed/ci-parallel): the guard enumeration self-test takes ~4 min and only reads
+      # the tree, so it starts here in the background and the step "Guard enumeration
+      # self-test" below waits for it and fails the job on any non-zero exit. It runs in its
+      # own worktree of this exact commit (node_modules linked; it is gitignored), so the
+      # other steps in this job cannot change what it copies or scans.
+      - name: Guard enumeration self-test (start in background)
+        run: |
+          GE="$RUNNER_TEMP/guard-enum"
+          git worktree add --detach "$GE/tree" HEAD
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$GE/tree/node_modules"
+          ( set +e; cd "$GE/tree" || { echo 97 > "$GE/rc"; exit; }; npm run test:guard-enumeration > "$GE/log" 2>&1; echo $? > "$GE/rc" ) &
 
       # Licence-critical: block copy that implies CARSI delivers IICRC
       # certification instead of IICRC CEC courses (Linear GP-451).
@@ -249,7 +266,14 @@ jobs:
         run: npm run test:live-buy-path
 
       - name: Guard enumeration self-test
-        run: npm run test:guard-enumeration
+        timeout-minutes: 15
+        run: |
+          GE="$RUNNER_TEMP/guard-enum"
+          while [ ! -s "$GE/rc" ]; do sleep 5; done
+          cat "$GE/log"
+          rc="$(cat "$GE/rc")"
+          echo "guard enumeration self-test exit code: $rc"
+          exit "$rc"
 
       # GP-680: the rule files moved to docs/agents/. Claude Code and Codex only auto-load
       # their own entry points, so .claude/CLAUDE.md and ./AGENTS.md
@@ -392,7 +416,6 @@ jobs:
   # The doctor excludes this command from its own run (class doctor-self-test).
   course-tools-tests:
     name: Course Tools Tests
-    needs: [dependency-verification]
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -439,7 +462,6 @@ jobs:
 
   unit-tests:
     name: Unit Tests
-    needs: [dependency-verification]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -485,7 +507,6 @@ jobs:
     name: Build Check
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    needs: [frontend-tests]
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -521,7 +542,6 @@ jobs:
     name: E2E Tests
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    needs: [frontend-tests]
 
     # Postgres service + DATABASE_URL aligned to CARSI's schema (not the
     # starter_db leftover from the NodeJS Starter V1 template). Without
@@ -719,7 +739,6 @@ jobs:
     name: Learner Data Protection
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    needs: [frontend-tests]
 
     services:
       postgres:
