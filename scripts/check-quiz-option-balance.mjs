@@ -8,8 +8,9 @@
  * same position for every question in a quiz, or whose positions repeat in a fixed cycle
  * (e.g. 0,1,2,3,0,1,2,3…), because a learner can game either pattern.
  *
- * Scans every *-quiz.json and *.quizzes.json file in data/seed and in each
- * data/courses/<slug>/v1-draft (draft courses, GP-718). Also flags duplicate options. Advisory by default (exit 0, like
+ * Scans every *-quiz.json and *.quizzes.json file in data/seed, in data/seed/assessment-drafts
+ * (quizzes under assessment review) and in each data/courses/<slug>/v1-draft (draft courses,
+ * GP-718). Also flags duplicate options. Advisory by default (exit 0, like
  * check-course-completeness) because older quizzes predate the rule. Pass
  * --enforce=<courseSlug,...|all> to exit 1 when a quiz for those courses breaks the rule.
  *
@@ -21,6 +22,8 @@ import { fileURLToPath } from 'node:url';
 
 const SEED_DIR = 'data/seed';
 const DRAFTS_ROOT = 'data/courses';
+/** Quizzes written for courses still in assessment review (Wave 2 and later). */
+const ASSESSMENT_DRAFTS_DIR = 'data/seed/assessment-drafts';
 /** Characters may differ by at most this share of the longest option, or by MIN_CHAR_SLACK. */
 export const CHAR_TOLERANCE = 0.4;
 export const MIN_CHAR_SLACK = 8;
@@ -85,11 +88,14 @@ export function quizProblems(quiz) {
 }
 
 /**
- * Folders to scan: data/seed (promoted courses) plus every data/courses/<slug>/v1-draft, where
- * new courses are built before promotion (GP-718). Draft quizzes used to be skipped silently.
+ * Folders to scan: data/seed (promoted courses), data/seed/assessment-drafts (quizzes under
+ * assessment review; data/seed is read non-recursively, so these were skipped silently until
+ * VERDICT-1490 ruling 5) and every data/courses/<slug>/v1-draft, where new courses are built
+ * before promotion (GP-718). Both kinds of draft count as source 'draft'.
  */
 export function quizDirs() {
   const dirs = [{ dir: SEED_DIR, source: 'seed' }];
+  if (existsSync(ASSESSMENT_DRAFTS_DIR)) dirs.push({ dir: ASSESSMENT_DRAFTS_DIR, source: 'draft' });
   let courses = [];
   try {
     courses = readdirSync(DRAFTS_ROOT, { withFileTypes: true }).filter((d) => d.isDirectory());

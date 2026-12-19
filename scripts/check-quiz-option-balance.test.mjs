@@ -248,4 +248,61 @@ try {
 } finally {
   rmSync(drafts, { recursive: true, force: true });
 }
+// Ruling 5 (VERDICT-1490): Wave 2 quizzes live in data/seed/assessment-drafts/. The guard read
+// data/seed non-recursively, so those quizzes were never scanned and its "0 failing" said nothing
+// about them. A planted unbalanced quiz there must be scanned, named and enforceable.
+const assess = mkdtempSync(join(tmpdir(), 'quiz-balance-assessment-drafts-'));
+try {
+  mkdirSync(join(assess, 'data/seed/assessment-drafts'), { recursive: true });
+  writeFileSync(
+    join(assess, 'data/seed/assessment-drafts/assess-course.quizzes.json'),
+    JSON.stringify({
+      courseSlug: 'assess-course',
+      quizzes: [
+        {
+          title: 'Assessment draft planted',
+          questions: [
+            {
+              options: ['Yes', 'Absolutely yes in every single case', 'No', 'Maybe'],
+              correctIndex: 1,
+            },
+          ],
+        },
+      ],
+    })
+  );
+  const runAssess = (args) => {
+    try {
+      return {
+        status: 0,
+        out: execFileSync(process.execPath, [here, ...args], {
+          cwd: assess,
+          encoding: 'utf8',
+          stdio: 'pipe',
+        }),
+      };
+    } catch (e) {
+      return { status: e.status, out: String(e.stdout) + String(e.stderr) };
+    }
+  };
+  const enforcedAssess = runAssess(['--enforce=assess-course']);
+  assert.equal(
+    enforcedAssess.status,
+    1,
+    'an enforced unbalanced quiz in data/seed/assessment-drafts must exit 1'
+  );
+  assert.match(
+    enforcedAssess.out,
+    /data\/seed\/assessment-drafts\/assess-course\.quizzes\.json/,
+    'the report must name the assessment-drafts file by its path'
+  );
+  assert.match(
+    enforcedAssess.out,
+    /scanned 1 quizzes \(0 seed, 1 draft\)/,
+    'an assessment-drafts quiz counts as a draft'
+  );
+  assert.equal(runAssess([]).status, 0, 'an assessment-drafts quiz is advisory unless enforced');
+} finally {
+  rmSync(assess, { recursive: true, force: true });
+}
 console.log('check-quiz-option-balance: all planted controls rejected, positive control passed');
