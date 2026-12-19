@@ -11,7 +11,7 @@ Job address: ______________________   Date: ____/____/______   Technician: _____
 - [ ] Client told what will not come out: yes; client initials: ____
 - [ ] GPOs to be used are on a safety switch (RCD), or a portable RCD is used: yes
 - [ ] No double adaptors or piggyback plugs: yes
-- [ ] Wastewater point: gully trap / laundry / other approved: ______; stormwater avoided: yes
+- [ ] Wastewater point: gully trap / laundry / other approved: ______; water utility approval and filtering checked: yes; stormwater avoided: yes
 - [ ] Manual handling plan: trolley / stair climber / two-person lift / furniture left in place
 - [ ] Visible mould or past water damage seen: no / yes (stop, Module 7)
 
