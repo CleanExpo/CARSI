@@ -827,37 +827,35 @@ export function CoachingTradeHallPage() {
     month: 'long',
     year: 'numeric',
   });
-  const passportStats = useMemo(
-    () => [
-      {
-        id: 'passport',
-        label: 'Passport',
-        value: passport.passportId,
-        hint: 'Your Trade Hall access id',
-        icon: Ticket,
-      },
-      {
-        id: 'chapter',
-        label: 'Chapter',
-        value: passport.chapterSlug,
-        hint: coach.chapterTitle,
-        icon: MapPin,
-      },
-      {
-        id: 'coach',
-        label: 'Coach',
-        value: passport.coachName,
-        icon: UserRound,
-      },
-      {
-        id: 'since',
-        label: 'Member since',
-        value: memberSince,
-        tone: 'good' as const,
-      },
-    ],
-    [coach.chapterTitle, memberSince, passport.chapterSlug, passport.coachName, passport.passportId]
-  );
+  // Plain value: the React Compiler memoises it (a manual useMemo here is skipped by it).
+  const passportStats = [
+    {
+      id: 'passport',
+      label: 'Passport',
+      value: passport.passportId,
+      hint: 'Your Trade Hall access id',
+      icon: Ticket,
+    },
+    {
+      id: 'chapter',
+      label: 'Chapter',
+      value: passport.chapterSlug,
+      hint: coach.chapterTitle,
+      icon: MapPin,
+    },
+    {
+      id: 'coach',
+      label: 'Coach',
+      value: passport.coachName,
+      icon: UserRound,
+    },
+    {
+      id: 'since',
+      label: 'Member since',
+      value: memberSince,
+      tone: 'good' as const,
+    },
+  ];
 
   return (
     <div className={coachingPage} data-testid="coaching-tradehall-page">

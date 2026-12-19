@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import {
   AdminCoachingEmptyState,
@@ -253,7 +253,8 @@ export function AdminCoachingMemberWorkspaceClient() {
 
   const brief = workspace?.brief;
 
-  const workflowSteps = useMemo((): AdminCoachingWorkflowStep[] | null => {
+  // Plain derived value: the React Compiler memoises it (a manual useMemo here is skipped by it).
+  const workflowSteps = ((): AdminCoachingWorkflowStep[] | null => {
     if (!workspace) return null;
     const chapterSaved =
       workspace.chapterSlug === chapterSlug && workspace.coachUserId === coachUserId;
@@ -297,7 +298,7 @@ export function AdminCoachingMemberWorkspaceClient() {
                 : 'upcoming',
       },
     ];
-  }, [activeChapterMeta?.title, chapterSlug, coachUserId, workspace]);
+  })();
 
   function pickChapter(slug: string) {
     if (!chapter) return;
