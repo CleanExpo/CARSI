@@ -7573,7 +7573,7 @@
     "designationProgram": "CARSI Southern Hemisphere Restoration Designations",
     "designation": "CARSI Fire & Smoke Restoration Practitioner",
     "quizFile": "data/seed/fire-smoke-damage-restoration-fundamentals-quiz.json",
-    "practicalAssessment": "data/courses/fire-smoke-damage-restoration-fundamentals/v1-draft/fire-smoke-damage-restoration-fundamentals-assessment.json",
+    "practicalAssessment": "data/seed/fire-smoke-damage-restoration-fundamentals-assessment.json",
     "evidenceLedger": "data/courses/fire-smoke-damage-restoration-fundamentals/v1-draft/evidence/evidence-ledger.jsonl",
     "draftNote": "DRAFT v1 for Subject-Matter-Expert verification. Scenarios and illustrative numbers are labelled in the lessons; every unverified claim is a GAP row in the evidence ledger for Phill. See research-pack.md.",
     "sources": "Sources listed in data/courses/fire-smoke-damage-restoration-fundamentals/v1-draft/research-pack.md and the evidence ledger \u2014 Safe Work Australia, state and territory WHS regulators, WorkSafe New Zealand, New Zealand legislation, NSW EPA, EPA Victoria, Queensland Health, Health New Zealand, the Australian Department of Health and CDC, MBIE, ACCC, Consumer Protection NZ, and insurance industry codes.",
