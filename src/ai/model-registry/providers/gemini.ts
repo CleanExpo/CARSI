@@ -9,12 +9,10 @@
 import { type ModelConfig, APPROVED_MODELS } from '../index';
 
 export type GeminiModelId =
-  | 'gemini-2.5-flash-image'
+  | 'gemini-3.6-flash'
   | 'gemini-2.5-pro'
   | 'gemini-1.5-pro'
-  | 'gemini-1.5-flash'
-  | 'imagen-4'
-  | 'imagen-3';
+  | 'gemini-1.5-flash';
 
 export interface GeminiModelAudit {
   configured: string;
@@ -25,11 +23,11 @@ export interface GeminiModelAudit {
 
 /**
  * Approved Gemini models by task type.
+ * Image tasks are deliberately absent: images come from the OpenAI image tool via the
+ * Codex CLI (see src/ai/graphics/routing-policy.ts). Imagen was shut down 2026-08-17.
  */
 const GEMINI_ROUTING: Record<string, GeminiModelId> = {
-  'image-generation': 'gemini-2.5-flash-image',
-  'image-editing': 'gemini-2.5-flash-image',
-  'high-fidelity-visual': 'imagen-4',
+  'fast-generation': 'gemini-3.6-flash',
 };
 
 /**

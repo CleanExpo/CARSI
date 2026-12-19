@@ -3,8 +3,16 @@
  * Defines which AI model to use for each type of visual generation task.
  *
  * @see memory.md > Visual Excellence and Model Currency Protocol
- * @see src/ai/model-registry/providers/gemini.ts
+ * @see src/ai/model-registry/index.ts (the openai-codex-image-tool entry)
+ *
+ * All images come from the OpenAI image tool run through the official Codex CLI signed in
+ * with ChatGPT (no API credits). The tool does not report a model id, so none is recorded.
+ * The Gemini/Imagen image routes this file used to name were never called by any code and
+ * Imagen was shut down by Google on 2026-08-17.
  */
+
+export const IMAGE_PROVIDER = 'openai-codex-cli';
+export const IMAGE_TOOL = 'openai-codex-image-tool';
 
 export type VisualTaskType =
   | 'course-thumbnail' // Course card images
@@ -33,8 +41,8 @@ export interface VisualRoutingConfig {
 export const VISUAL_ROUTING_POLICY: VisualRoutingConfig[] = [
   {
     taskType: 'course-thumbnail',
-    model: 'gemini-2.5-flash-image',
-    provider: 'google',
+    model: IMAGE_TOOL,
+    provider: IMAGE_PROVIDER,
     quality: 'fast',
     rationale: 'High volume, consistent quality needed — Flash model appropriate',
     maxDimensions: { width: 800, height: 450 },
@@ -42,8 +50,8 @@ export const VISUAL_ROUTING_POLICY: VisualRoutingConfig[] = [
   },
   {
     taskType: 'hero-background',
-    model: 'imagen-4',
-    provider: 'google',
+    model: IMAGE_TOOL,
+    provider: IMAGE_PROVIDER,
     quality: 'premium',
     rationale: 'Customer-facing hero — must pass visual excellence standard',
     maxDimensions: { width: 1920, height: 1080 },
@@ -51,8 +59,8 @@ export const VISUAL_ROUTING_POLICY: VisualRoutingConfig[] = [
   },
   {
     taskType: 'logo-render',
-    model: 'imagen-4',
-    provider: 'google',
+    model: IMAGE_TOOL,
+    provider: IMAGE_PROVIDER,
     quality: 'premium',
     rationale: 'Brand asset — highest fidelity required',
     maxDimensions: { width: 512, height: 512 },
@@ -60,8 +68,8 @@ export const VISUAL_ROUTING_POLICY: VisualRoutingConfig[] = [
   },
   {
     taskType: 'badge-image',
-    model: 'gemini-2.5-flash-image',
-    provider: 'google',
+    model: IMAGE_TOOL,
+    provider: IMAGE_PROVIDER,
     quality: 'balanced',
     rationale: 'Achievement badges — consistent style, moderate quality',
     maxDimensions: { width: 256, height: 256 },
@@ -69,8 +77,8 @@ export const VISUAL_ROUTING_POLICY: VisualRoutingConfig[] = [
   },
   {
     taskType: 'certificate-background',
-    model: 'imagen-4',
-    provider: 'google',
+    model: IMAGE_TOOL,
+    provider: IMAGE_PROVIDER,
     quality: 'premium',
     rationale: 'Credential document — high fidelity, professional appearance required',
     maxDimensions: { width: 1200, height: 850 },
@@ -78,8 +86,8 @@ export const VISUAL_ROUTING_POLICY: VisualRoutingConfig[] = [
   },
   {
     taskType: 'og-image',
-    model: 'gemini-2.5-flash-image',
-    provider: 'google',
+    model: IMAGE_TOOL,
+    provider: IMAGE_PROVIDER,
     quality: 'balanced',
     rationale: 'Social preview — fast generation, fixed dimensions',
     maxDimensions: { width: 1200, height: 630 },
@@ -87,8 +95,8 @@ export const VISUAL_ROUTING_POLICY: VisualRoutingConfig[] = [
   },
   {
     taskType: 'ui-illustration',
-    model: 'gemini-2.5-flash-image',
-    provider: 'google',
+    model: IMAGE_TOOL,
+    provider: IMAGE_PROVIDER,
     quality: 'balanced',
     rationale: 'In-page illustrations — moderate quality, consistent style',
     maxDimensions: { width: 600, height: 400 },
@@ -96,8 +104,8 @@ export const VISUAL_ROUTING_POLICY: VisualRoutingConfig[] = [
   },
   {
     taskType: 'icon-set',
-    model: 'gemini-2.5-flash-image',
-    provider: 'google',
+    model: IMAGE_TOOL,
+    provider: IMAGE_PROVIDER,
     quality: 'fast',
     rationale: 'Icon generation — fast iteration, SVG preferred where possible',
     maxDimensions: { width: 64, height: 64 },

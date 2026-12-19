@@ -1,0 +1,48 @@
+<h2>On the job</h2>
+<p>Scenario (invented): a supervisor in Christchurch checks a dashboard at 8 am and sees a green "online" icon beside a bedroom logger. She tells the owner all is well. A week later the downloaded record shows the logger had no readings for the whole of one night. The icon showed the gateway was connected, not that the sensor had been measuring.</p>
+
+<h2>The idea</h2>
+<p>Every monitoring system does four jobs, and each job can fail on its own. Measure, record, send, interpret. Keep them apart in your head and in your report.</p>
+<p><strong>Measure.</strong> A physical sensor responds to the air, a surface or a material. This is where accuracy is decided. A device can be measuring well while nothing else works.</p>
+<p><strong>Record.</strong> The logger turns the sensor signal into a value, attaches a timestamp and, in many designs, stores it in its own memory. Storing on the device and uploading to the cloud are two separate things. Designs vary, so find out for each device whether it keeps readings when it cannot send them.</p>
+<p><strong>Send.</strong> The reading travels to a place where you can see it. Sensors can send data to a cloud interface by a variety of technologies, such as cellular, Wi-Fi or LoRa. Each link can drop out, delay or reorder data. A strong signal indicator tells you about the link, not about whether every reading arrived.</p>
+<p><strong>Interpret.</strong> Software and a competent person turn readings into meaning. Software may calculate values such as dew point from the readings. You must label what was measured, what was calculated and what is your opinion. Three kinds of statement, three labels.</p>
+<p>This split explains most dashboard surprises. An "online" icon is a send-layer fact. A recent upload time is not the same as a recent measurement time, so check both. If a link failed overnight and the device stored its readings, the missing data may arrive late, with the original measurement timestamps. If the device does not store readings, the gap stays a gap. Missing readings stay missing; never fill them with zero.</p>
+<p>Each layer also gives you a question to ask during an installation. Measure: is the sensor in the place that answers the question? Record: where is the original data kept, and for how long? Send: what happens during an outage? Interpret: who reviews the data, and how often?</p>
+<p>Finally, the four layers set the limits of your claims. A clean graph shows that the system recorded and sent numbers. It does not show that the sensor was accurate, or that the numbers explain the cause of a problem.</p>
+
+<h2>See it</h2>
+<figure><img src="/courses/wireless-environmental-monitoring-sensor-to-service/diagrams/data-path.svg" alt="Diagram of the data path: a sensor takes a timestamped sample, stores it in local memory, sends it by radio to a gateway, then to cloud storage and a dashboard, with a dashed path for stored samples sent after an outage" loading="lazy" /><figcaption>The four layers: measure, record, send, interpret. Each can fail while the others work.</figcaption></figure>
+<p>Follow one reading along the path. Find the point where an outage would break the send layer, and note which layers still work. Then find where the original timestamp is created.</p>
+
+<h2>Do it in metric</h2>
+<p>Illustrative numbers. A logger samples every 5 minutes and uploads every 15 minutes. The link is down for 40 minutes, and the logger stores readings while offline. The logger is 12 m from the gateway, through two internal walls; write that distance on the record so a later dropout can be traced.</p>
+<ol>
+<li>Samples per upload: 15 / 5 = 3.</li>
+<li>Samples per day: 24 x 12 = 288, so uploads per day: 288 / 3 = 96.</li>
+<li>Samples taken during the outage: 40 / 5 = 8.</li>
+<li>The device stores the 8 samples and sends them on reconnection, with their original timestamps.</li>
+<li>Dashboard check: the last upload time is later than the last measurement time. Both belong in the record.</li>
+<li>If the device does not store readings, those 8 samples are missing. Completeness for the day is (288 - 8) / 288 = 97.2%.</li>
+</ol>
+
+<h2>Field download</h2>
+<p>Use the Monitoring question card again. Its section 7, the four layers, has a place for each layer, so you can note where the original data lives and what happens in an outage. Complete it before the install and update it after the first review.</p>
+
+<h2>Check yourself</h2>
+<ol>
+<li>A dashboard shows "online". What does that tell you?
+<details><summary>Answer</summary><p>It tells you about the send layer only. It does not show that the sensor is measuring, that readings are accurate or that no readings are missing.</p></details></li>
+<li>What is the difference between the last upload time and the last measurement time?
+<details><summary>Answer</summary><p>Upload is when data reached the cloud; measurement is when the sensor sampled. Late or batched uploads make them differ, so you check both.</p></details></li>
+<li>A device does not store readings and the link fails for 30 minutes at a 5-minute interval. How many samples are missing?
+<details><summary>Answer</summary><p>30 / 5 = 6 samples. They stay marked as missing, not zero, and your report states the gap.</p></details></li>
+</ol>
+
+<h2>Takeaway</h2>
+<p>Treat measure, record, send and interpret as four separate jobs, and name the layer whenever something goes wrong. Next: Writing the monitoring plan: duration, interval and a stop rule.</p>
+
+<h3>Sources for this lesson</h3>
+<ul>
+<li><a href="https://www.epa.gov/air-sensor-toolbox/guide-siting-and-installing-air-sensors">US EPA, A Guide to Siting and Installing Air Sensors</a> (accessed 4 December 2026)</li>
+</ul>

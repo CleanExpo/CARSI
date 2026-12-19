@@ -84,7 +84,7 @@ export const INDIVIDUAL_TIERS: IndividualTier[] = [
     priceCents: INDIVIDUAL_MEMBERSHIP.amountCents,
     description: '100% access to all published CARSI courses for one learner for 12 months.',
     cta: 'Coming soon',
-    href: '/subscribe',
+    href: '/membership/enrol',
     comingSoon: true,
   },
 ];

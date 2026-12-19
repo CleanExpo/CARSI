@@ -3,6 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import {
+  adaptPixelBudget,
   atlasLayout,
   axialRound,
   axialToWorld,
@@ -10,6 +11,9 @@ import {
   chooseHexMode,
   HEX_COURSE_IMAGES,
   HEX_COURSE_TILES,
+  HEX_FULL_BUDGET,
+  HEX_MIN_PIXELS,
+  HEX_PIXEL_BUDGET,
   INSPECTED_IMAGES,
   TILE_HASH,
   tileCourseIndex,
@@ -119,5 +123,52 @@ describe('hex geometry', () => {
     expect(chooseHexMode({ webgl2: false, reducedMotion: true })).toBe('fallback');
     expect(chooseHexMode({ webgl2: true, reducedMotion: true })).toBe('static');
     expect(chooseHexMode({ webgl2: true, reducedMotion: false })).toBe('animate');
+  });
+});
+
+describe('adaptPixelBudget', () => {
+  const PX = 1440 * 900;
+  const window = (ms: number, n = 5) => Array.from({ length: n }, () => ms);
+
+  it('keeps the full budget while frames keep up', () => {
+    expect(adaptPixelBudget(HEX_FULL_BUDGET, PX, window(16.7))).toBe(HEX_FULL_BUDGET);
+    expect(adaptPixelBudget(HEX_FULL_BUDGET, PX, window(40))).toBe(HEX_FULL_BUDGET);
+  });
+
+  it('ignores one stalled frame in an otherwise fast window', () => {
+    expect(adaptPixelBudget(HEX_FULL_BUDGET, PX, [200, 16.7, 16.7, 16.7, 16.7])).toBe(
+      HEX_FULL_BUDGET
+    );
+  });
+
+  it('cuts towards 25 ms frames when frames stay slow, at most 4x per step', () => {
+    expect(adaptPixelBudget(HEX_FULL_BUDGET, PX, window(50))).toEqual({
+      budget: PX / 2,
+      ceiling: PX * 0.75,
+    });
+    // The CI software renderer measured about 400 ms a frame at 1440x900.
+    expect(adaptPixelBudget(HEX_FULL_BUDGET, PX, window(400)).budget).toBe(PX / 4);
+  });
+
+  it('recovers after a sustained stall, up to the ceiling and no further', () => {
+    const cut = adaptPixelBudget(HEX_FULL_BUDGET, PX, [60, 60, 60, 16.7, 16.7]);
+    expect(cut.budget).toBe(Math.floor((PX * 25) / 60));
+    const back = adaptPixelBudget(cut, cut.budget, window(16.7));
+    expect(back).toEqual({ budget: PX * 0.75, ceiling: PX * 0.75 });
+    expect(adaptPixelBudget(back, back.budget, window(16.7))).toBe(back);
+  });
+
+  it('a device cut to about 25 ms frames stays where it is', () => {
+    const cut = adaptPixelBudget(HEX_FULL_BUDGET, PX, window(400));
+    expect(adaptPixelBudget(cut, cut.budget, window(25))).toBe(cut);
+  });
+
+  it('never drops below the floor and ignores unusable input', () => {
+    const quarter = { budget: PX / 4, ceiling: PX / 4 };
+    expect(adaptPixelBudget(quarter, PX / 4, window(400)).budget).toBe(HEX_MIN_PIXELS);
+    expect(adaptPixelBudget(HEX_FULL_BUDGET, 0, window(400))).toBe(HEX_FULL_BUDGET);
+    expect(adaptPixelBudget(HEX_FULL_BUDGET, PX, window(Number.NaN))).toBe(HEX_FULL_BUDGET);
+    expect(adaptPixelBudget(HEX_FULL_BUDGET, PX, [])).toBe(HEX_FULL_BUDGET);
+    expect(HEX_FULL_BUDGET.budget).toBe(HEX_PIXEL_BUDGET);
   });
 });

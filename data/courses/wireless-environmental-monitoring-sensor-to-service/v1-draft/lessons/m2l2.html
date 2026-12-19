@@ -1,0 +1,46 @@
+<h2>On the job</h2>
+<p>Scenario (invented): in a Wellington flat under repair, a technician logs the pressure difference between a work area and the hallway. The graph shows a positive number, and he reports that air is flowing out of the work area. The tubes had been fitted the wrong way round, and nobody had written down which port was which. The report went to the client before anyone checked the installation photos.</p>
+
+<h2>The idea</h2>
+<p>This lesson covers the other three instrument types: the differential pressure logger, the material moisture logger and the gateway. As before, designs vary, so think in functional blocks.</p>
+<p><strong>Differential pressure logger.</strong> Two ports carry pressure from two points to a sensing element. The electronics report the difference between them. A reading needs its high port, its low port, the two reference points and the sign convention written down. The logger reports the pressure at the high port minus the pressure at the low port, so swapping the tubes reverses the sign. A kinked or blocked tube, a displaced port or wind at an outdoor reference can distort the number. One reading, on its own, does not show that a barrier or containment works. This course gives no universal setpoint.</p>
+<p><strong>Material moisture logger.</strong> A probe in or on the material gives a number on the scale the logger is set to. A reading on a non-timber material in wood-equivalent mode is not a moisture percentage of that material. So record the scale, the material, the position and the method, and compare like with like. Do not average readings taken on different materials or scales, and do not compare them with air moisture values as if they were the same quantity.</p>
+<p><strong>Gateway.</strong> The gateway receives messages from compatible sensors and forwards them to the cloud. Sensors can send data to a cloud interface by a variety of technologies, such as cellular, Wi-Fi or LoRa. A gateway has its own power, its own clock and its own link, and it can fail separately from the sensors. A dashboard may show the time of the last upload rather than the time of the last measurement. Check both. A strong signal indicator does not guarantee that every message arrived, and after an outage data may arrive late. Some designs do not keep readings while offline, so a gap stays a gap.</p>
+<p>The same three questions from the previous lesson apply. What does the element respond to? What happens between the element and the number? What can the reading not tell you? For pressure, the answer to the last question is "whether a barrier is working". For a moisture probe, it is "the moisture percentage of this material". For a gateway, it is "whether the sensor was measuring".</p>
+<p>Because the gateway stands between every sensor and the cloud, one gateway problem can look like several sensor problems at once. When several loggers go quiet together, check the gateway and its power first.</p>
+
+<h2>See it</h2>
+<figure><img src="/courses/wireless-environmental-monitoring-sensor-to-service/diagrams/differential-pressure.svg" alt="Schematic of a differential pressure logger with a high port and a low port connected by tubing to two spaces, with the sign convention high minus low" loading="lazy" /><figcaption>A schematic differential pressure logger. The sign depends on which port goes where.</figcaption></figure>
+<p>Find the high port and the low port, and the space each tube connects to. Then check the sign convention printed under the diagram. Swap the tubes in your head and see the sign flip.</p>
+
+<h2>Do it in metric</h2>
+<p>Illustrative numbers. The high port is connected to the work area and the low port to the hallway.</p>
+<ol>
+<li>Pressure at the work area (high port) relative to a common reference: 12 Pa.</li>
+<li>Pressure in the hallway (low port) relative to the same reference: 17 Pa.</li>
+<li>Reported value: high minus low = 12 - 17 = -5 Pa.</li>
+<li>In kilopascals: -5 / 1,000 = -0.005 kPa.</li>
+<li>Swap the tubes: the logger reports 17 - 12 = +5 Pa, with the same physical situation.</li>
+</ol>
+<p>The number is the same size and the opposite sign. This is why the ports and the sign convention go on the record.</p>
+
+<h2>Field download</h2>
+<p>Use the Instrument signal-chain card again for the pressure logger, the moisture logger and the gateway. Add the port labels, the moisture scale and the gateway clock check. Keep it with the installation record.</p>
+
+<h2>Check yourself</h2>
+<ol>
+<li>A pressure logger shows +5 Pa. What must you know before you interpret the sign?
+<details><summary>Answer</summary><p>Which port is high, which is low, and where each tube connects. Swapping the ports reverses the sign.</p></details></li>
+<li>A moisture probe reads 18 on a plasterboard wall in wood-equivalent mode. Is that 18% moisture?
+<details><summary>Answer</summary><p>No. On a non-timber material a wood-equivalent reading is not a moisture percentage of that material. Record it as a reading on that scale and compare like with like.</p></details></li>
+<li>Three loggers go quiet at the same time. Where do you look first?
+<details><summary>Answer</summary><p>At the gateway and its power and link, since one gateway fault can look like several sensor faults. Then check each logger's own record.</p></details></li>
+</ol>
+
+<h2>Takeaway</h2>
+<p>For pressure, moisture and the gateway, write down what the number depends on: the port labels, the scale and the clock. Next: Choosing the instrument for the question.</p>
+
+<h3>Sources for this lesson</h3>
+<ul>
+<li><a href="https://www.epa.gov/air-sensor-toolbox/guide-siting-and-installing-air-sensors">US EPA, A Guide to Siting and Installing Air Sensors</a> (accessed 4 December 2026)</li>
+</ul>

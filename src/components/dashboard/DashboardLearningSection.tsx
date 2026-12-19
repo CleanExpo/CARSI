@@ -11,6 +11,9 @@ import type { OnboardingProgramRow } from '@/lib/server/onboarding-programs';
 import { CecRenewalFigure, CecRenewalStatus } from '@/components/lms/CecRenewalStatus';
 import { renewalProgress } from '@/lib/renewal-progress';
 import { isEnrollmentCompleted } from '@/lib/lms/enrollment-completion';
+import { LearnerLearningJourneyPanel } from '@/components/lms/LearnerLearningJourneyPanel';
+import { hasLearnerJourneyContent } from '@/lib/lms/learner-journey-content';
+import type { LearnerLearningJourneyPayload } from '@/types/learner-learning-journey';
 import type { RenewalCourseSuggestion, RenewalSummaryPayload } from '@/types/renewal';
 
 function greetingForHour(hour: number): string {
@@ -254,6 +257,7 @@ export function DashboardLearningSection({
   enrolmentQueryFailed,
   streakDays = 0,
   renewal = null,
+  learningJourney = null,
 }: {
   claims: SessionClaims | null;
   summary: LearnerDashboardSummary | null;
@@ -271,6 +275,7 @@ export function DashboardLearningSection({
   streakDays?: number;
   /** Cycle-aware renewal summary (GP-655); without it the card shows a labelled lifetime total. */
   renewal?: RenewalSummaryPayload | null;
+  learningJourney?: LearnerLearningJourneyPayload | null;
 }) {
   const firstName = claims?.full_name?.trim().split(/\s+/)[0] || 'Learner';
   const enrollments = summary?.enrollments ?? [];
@@ -491,6 +496,22 @@ export function DashboardLearningSection({
           </Link>
         </div>
       </section>
+
+      {learningJourney && hasLearnerJourneyContent(learningJourney) ? (
+        <section className="w-full" data-testid="dashboard-smart-learning">
+          <SectionHead
+            title="Your learning journey"
+            subtitle="Practice scenarios, knowledge checks, pathways, and your next enrolled lesson."
+            href="/dashboard/student"
+            linkLabel="My learning"
+          />
+          <LearnerLearningJourneyPanel
+            variant="dashboard"
+            initialJourney={learningJourney}
+            className="border-0 bg-transparent p-0 shadow-none ring-0"
+          />
+        </section>
+      ) : null}
 
       {recommended.length > 0 ? (
         <section className="w-full">

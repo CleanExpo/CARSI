@@ -1,8 +1,7 @@
 // @vitest-environment jsdom
 /**
- * /subscribe "Start membership" (Done item 1): a logged-out buyer whose checkout call is
- * refused with 401 is sent to register in-flow (`/register?next=%2Fsubscribe`), never to /login;
- * a signed-in buyer is sent to the Stripe URL the checkout returns.
+ * /subscribe "Start membership": a logged-out buyer gets a link to register in-flow
+ * (`/register?next=%2Fsubscribe`). A signed-in buyer (reason "none") is sent to the Stripe URL.
  */
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -13,8 +12,6 @@ vi.mock('@/lib/api/client', async (orig) => ({
   ...(await orig<typeof import('@/lib/api/client')>()),
   apiClient: { post },
 }));
-
-import { ApiClientError } from '@/lib/api/client';
 
 import { SubscribeCta } from '../../../app/(public)/subscribe/SubscribeCta';
 
@@ -40,27 +37,28 @@ afterEach(() => {
   Object.defineProperty(window, 'location', { configurable: true, value: realLocation });
 });
 
-async function clickStart() {
-  act(() => root.render(createElement(SubscribeCta, { enabled: true, reason: null })));
-  const button = container.querySelector('button');
-  expect(button?.textContent).toContain('Start membership');
-  await act(async () => {
-    button!.click();
-  });
+function renderCta(reason: 'none' | null) {
+  act(() => root.render(createElement(SubscribeCta, { enabled: true, reason })));
 }
 
 describe('SubscribeCta "Start membership"', () => {
-  it('logged out (401): goes to register in-flow returning to /subscribe, not /login', async () => {
-    post.mockRejectedValue(new ApiClientError('Sign in to start your membership.', 401));
-    await clickStart();
-    // GP-732: the visitor's analytics choice travels with checkout (unset when none is stored).
-    expect(post).toHaveBeenCalledWith('/api/lms/subscription/checkout', { analytics_consent: 'unset' });
-    expect(nav.href).toBe('/register?next=%2Fsubscribe');
+  it('logged out: is a link into register, and does not call checkout', () => {
+    renderCta(null);
+    const link = container.querySelector('a');
+    expect(link?.textContent).toContain('Start membership');
+    expect(link?.getAttribute('href')).toBe('/register?next=%2Fsubscribe');
+    expect(container.querySelector('button')).toBeNull();
+    expect(post).not.toHaveBeenCalled();
   });
 
   it('signed in: goes to the Stripe Checkout URL', async () => {
     post.mockResolvedValue({ url: 'https://checkout.stripe.test/cs_1' });
-    await clickStart();
+    renderCta('none');
+    const button = container.querySelector('button');
+    expect(button?.textContent).toContain('Start membership');
+    await act(async () => {
+      button!.click();
+    });
     expect(nav.href).toBe('https://checkout.stripe.test/cs_1');
   });
 });

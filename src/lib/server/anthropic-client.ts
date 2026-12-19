@@ -1,7 +1,11 @@
 /**
  * Direct Anthropic Messages API client for admin course-content optimisation.
  * Uses ANTHROPIC_API_KEY only — not the OpenRouter boot-critical path.
+ * GP-536: eligibility is enforced before every provider request.
  */
+
+import type { AiWorkflowId } from '@/lib/ai-governance/types';
+import { assertEligibleAnthropicPayload } from '@/lib/ai-governance/provider-payload';
 
 export class AnthropicAPIError extends Error {
   readonly statusCode: number;
@@ -32,7 +36,14 @@ export async function anthropicComplete(opts: {
   maxTokens?: number;
   temperature?: number;
   timeoutMs?: number;
+  aiWorkflow?: AiWorkflowId;
 }): Promise<string> {
+  assertEligibleAnthropicPayload({
+    system: opts.system,
+    user: opts.user,
+    workflow: opts.aiWorkflow ?? 'course_optimizer',
+  });
+
   const cfg = resolveAnthropicConfig();
   if (!cfg.configured) {
     throw new AnthropicAPIError(503, 'ANTHROPIC_API_KEY is not configured');

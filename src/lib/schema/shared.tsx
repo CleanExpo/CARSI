@@ -1,3 +1,5 @@
+import { serializeJsonLd } from '@/lib/seo/json-ld';
+
 /**
  * Shared SchemaMarkup server component and base types.
  * Import from here to render any schema.org JSON-LD script tag.
@@ -13,7 +15,7 @@ export function SchemaMarkup({ schema }: { schema: SchemaObject }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }}
     />
   );
 }

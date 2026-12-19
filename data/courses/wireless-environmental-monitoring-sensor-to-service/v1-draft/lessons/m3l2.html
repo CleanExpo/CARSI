@@ -1,0 +1,38 @@
+<h2>On the job</h2>
+<p>Scenario (invented): a supervisor in a Townsville office block finds two loggers in the same room, one reading 59 %RH and the other 64 %RH. A window frame is at 16 °C. One logger says the frame is above the dew point and the other says it is below. The tech who installed them assumed both were "good enough" and never compared them with a checked reference.</p>
+<h2>The idea</h2>
+<p>Four words describe how much you can trust a reading, and they are not interchangeable. Resolution is the smallest step the display or the data shows, such as 0.1 °C. Accuracy is how closely a reading agrees with a suitable reference under stated conditions; the maker states it for a given range. Repeatability is how closely repeated readings agree under the same conditions. Drift is a change in the reading over time when the true conditions have not changed.</p>
+<p>A logger can have fine resolution and poor accuracy. It can be repeatable and still wrong, because a steady bias repeats perfectly. Resolution is therefore never evidence of accuracy. A reading of 61.3 %RH is not more correct than 61 %RH; it is only shown in smaller steps.</p>
+<p>The practical test is a side-by-side check. You place the logger next to a checked reference, let both settle in the same air without blocking vents, and compare the readings. US EPA describes this as collocation: operating a sensor side by side with a reference monitor to determine whether it produces comparable data. That is a comparison. It tells you whether two instruments agree. It does not calibrate your logger, and you must not edit stored data to make it agree.</p>
+<p>Record what you compared against: the reference ID, the date, how long you ran the comparison, the air conditions and the difference you saw. Repeat the check later. If the difference grows between visits, that is drift, and it is a reason to withdraw the logger or send it to its maker.</p>
+<p>The same caution applies to other sensors. One peer-reviewed test found that most low-cost monitors under-reported reference particle measurements by up to 50%. Treat a new sensor as unproven until it has been compared with something checked.</p>
+<p>Keep the original readings. If you apply a correction in a report, label it as a correction and say how large it was.</p>
+<h2>See it</h2>
+<figure><img src="/courses/wireless-environmental-monitoring-sensor-to-service/diagrams/temperature-rh-logger.svg" alt="Temperature and humidity logger beside a reference instrument in the same air, with vents unblocked" loading="lazy" /><figcaption>Logger and reference side by side, same air, vents clear.</figcaption></figure>
+<p>Look at the spacing: both instruments sit in the same air, at the same height, away from direct sun and heat. The vents face open air. Any difference you read is then more likely to belong to the instruments than to the room.</p>
+<h2>Do it in metric</h2>
+<p>All numbers are illustrative; pressure assumed 101.325 kPa. At 24 °C, logger A reads 59 %RH and logger B reads 64 %RH. A difference of 5 percentage points looks small. Run it through the NPL equation from the previous lesson:</p>
+<ol>
+<li>Logger A: e = 0.59 × 2 976.59 = 1 756.19 Pa; Td = 15.49 °C; w = 10.97 g/kg.</li>
+<li>Logger B: e = 0.64 × 2 976.59 = 1 905.02 Pa; Td = 16.77 °C; w = 11.92 g/kg.</li>
+<li>Differences: dew point 1.28 °C, humidity ratio 0.95 g/kg.</li>
+</ol>
+<p>A 16 °C frame is above logger A's dew point by 0.51 °C and below logger B's by 0.77 °C. The two loggers reach opposite answers. Neither answer is usable until a checked reference decides which logger is closer, so you would compare both with the reference, record the result and, if the disagreement stays, use neither to support a condensation finding.</p>
+<h2>Field download</h2>
+<p>The psychrometric worksheet is the same sheet from the previous lesson. Use its blank rows to convert each logger's reading to dew point and g/kg, so you can see what a disagreement does to the answer, not only to the RH.</p>
+<h2>Check yourself</h2>
+<ol>
+<li>A logger shows 0.01 °C steps. Does that mean it is accurate to 0.01 °C?
+<details><summary>Answer</summary><p>No. Resolution is the step size. Accuracy is agreement with a reference under stated conditions and is usually much larger than the step. Use the maker's stated accuracy and your own side-by-side check.</p></details></li>
+<li>Your side-by-side check shows the logger reads 1 %RH above the reference on every visit. What is that, and what should you do?
+<details><summary>Answer</summary><p>It is a steady bias, not drift, because it does not change. Record it and keep the original data. Label any correction in the report. A comparison does not calibrate the logger.</p></details></li>
+<li>The difference at the first check was 1 %RH and 4 weeks later it is 4 %RH. What does that suggest?
+<details><summary>Answer</summary><p>Drift. Withdraw the logger from the job, note it in the record and arrange a check or replacement rather than adjusting stored readings.</p></details></li>
+</ol>
+<h2>Takeaway</h2>
+<p>Resolution is not accuracy, and a side-by-side check is a comparison, not a calibration. Record what you compared against and repeat the check. Next: Worked practice: dew point and g/kg on real jobs.</p>
+<h3>Sources for this lesson</h3>
+<ul>
+<li><a href="https://www.epa.gov/air-sensor-toolbox/air-sensor-collocation">US EPA, Air Sensor Collocation</a> (accessed 4 December 2026)</li>
+<li><a href="https://infoscience.epfl.ch/record/282137">Demanega et al., Performance assessment of low-cost environmental monitors and single sensors under variable indoor air quality and thermal conditions, Building and Environment (2021), doi:10.1016/j.buildenv.2020.107415</a> (accessed 4 December 2026)</li>
+</ul>

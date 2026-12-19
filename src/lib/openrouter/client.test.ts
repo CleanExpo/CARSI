@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { AiProcessingBlockedError } from '@/lib/ai-governance/errors';
 import { OpenRouterAPIError, OpenRouterClient } from './client';
 
 describe('OpenRouterClient.chat', () => {
@@ -98,5 +99,22 @@ describe('OpenRouterClient.chat', () => {
 
   it('extractText returns empty string when no choices are present', () => {
     expect(OpenRouterClient.extractText({ choices: [] })).toBe('');
+  });
+
+  it('rejects messages that look like pasted IICRC standard text (GP-536)', async () => {
+    const pad =
+      'Water damage restoration work follows a structured assessment, drying and verification ' +
+      'process across affected materials and assemblies in the built environment. ';
+    const pasted =
+      pad +
+      'Per ANSI/IICRC S500 the restorer shall establish drying goals. See 12.3.4, 12.3.5 and ' +
+      '10.6.2 for psychrometric requirements. The restorer shall document moisture readings daily ' +
+      'and shall verify the drying goal per Section 13.4 before demobilisation. ' +
+      pad;
+
+    const client = new OpenRouterClient({ apiKey: 'test-key' });
+    await expect(
+      client.chat({ model: 'z-ai/glm-5.2', messages: [{ role: 'user', content: pasted }] })
+    ).rejects.toThrow(AiProcessingBlockedError);
   });
 });

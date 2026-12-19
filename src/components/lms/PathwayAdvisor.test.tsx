@@ -52,6 +52,27 @@ describe('pathway advisor as rendered', () => {
     expect(CODE.test(visibleText('<span>Water Restoration</span>'))).toBe(false);
   });
 
+  /**
+   * 11/12/2026: the public advisor printed CARSI's own operating notes to learners ("Loop
+   * enforcement", "Retention cue: Send a day-3 reminder", "CARSI retention loop", "Push the
+   * learner", "pull them back"). Those are staff playbook lines, not learner guidance.
+   */
+  const INTERNAL =
+    /loop enforcement|retention|push the learner|pull them back|day-3|nudges?\b|should always guide|stalled learners|owner summaries|prompt managers/i;
+
+  it('advisor: the internal-wording check can fail', () => {
+    expect(INTERNAL.test('Retention cue: Send a day-3 reminder')).toBe(true);
+    expect(INTERNAL.test('What happens next')).toBe(false);
+  });
+
+  it.each(pathwayAdvisorOptions.map((o) => [o.id] as const))(
+    'advisor: option %s shows learner guidance, never internal operating notes',
+    async (id) => {
+      const text = visibleText(await renderWithSelected(id));
+      expect(text.match(INTERNAL)?.[0] ?? null).toBeNull();
+    }
+  );
+
   it.each(pathwayAdvisorOptions.map((o) => [o.id, o.recommendedDisciplines] as const))(
     'advisor: option %s prints subjects, never an IICRC code',
     async (id, codes) => {

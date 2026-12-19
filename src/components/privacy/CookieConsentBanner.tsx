@@ -16,7 +16,7 @@ const isClient = () => true;
 const isServer = () => false;
 
 const choiceButton =
-  'inline-flex min-h-11 min-w-[11rem] flex-1 items-center justify-center rounded-full border border-[var(--text-accent)] bg-[var(--bg-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--text-accent)] dark:text-[var(--text-primary)] transition-colors duration-200 hover:bg-[var(--bg-elevated)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text-accent)] dark:focus-visible:outline-[var(--text-primary)] sm:flex-none';
+  'inline-flex min-h-11 items-center justify-center rounded-full border border-[var(--text-accent)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-semibold text-[var(--text-accent)] dark:text-[var(--text-primary)] transition-colors duration-200 hover:bg-[var(--bg-elevated)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text-accent)] dark:focus-visible:outline-[var(--text-primary)]';
 
 /**
  * The analytics choice (GP-731). Shown until the visitor chooses, and again whenever a
@@ -92,29 +92,25 @@ export function CookieConsentBanner() {
           aria-labelledby={headingId}
           aria-describedby={textId}
           data-testid="cookie-consent"
-          className="fixed inset-x-0 bottom-0 z-[60] px-4 pb-4 sm:px-6 sm:pb-6"
+          className="fixed inset-x-0 bottom-0 z-[60] px-3 pb-3"
         >
-          <div className="mx-auto max-w-3xl rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-deep)] bg-[image:linear-gradient(var(--bg-surface),var(--bg-surface))] p-5 text-[var(--text-secondary)] shadow-[var(--glow-card-hover)] sm:p-6">
+          <div className="mx-auto max-w-xl rounded-xl border border-[var(--glass-border)] bg-[var(--bg-deep)] bg-[image:linear-gradient(var(--bg-surface),var(--bg-surface))] p-3 text-[var(--text-secondary)] shadow-[var(--glow-card-hover)]">
             <h2
               id={headingId}
               tabIndex={-1}
-              className="font-display text-lg font-semibold text-[var(--text-primary)] outline-none"
+              className="font-display text-sm font-semibold text-[var(--text-primary)] outline-none"
             >
               Cookie settings
             </h2>
-            <p id={textId} className="mt-2 text-sm leading-relaxed">
-              With your permission we use Google Analytics and PostHog to count visits to our public
-              pages. They are never used on your dashboard, account or sign-in pages, and personal
-              details are removed from page addresses before anything is sent. Nothing is sent
-              unless you accept, and you can change your choice at any time with &ldquo;Cookie
-              settings&rdquo; at the foot of each page. See our{' '}
+            <p id={textId} className="mt-1 text-xs leading-snug">
+              Google Analytics and PostHog count public visits only if you accept. Nothing is sent
+              until then, and account pages are never counted.{' '}
               <Link
                 href="/privacy#cookies"
                 className="font-medium text-[var(--text-accent)] underline underline-offset-2 dark:text-[var(--text-primary)]"
               >
-                privacy policy
+                Privacy policy
               </Link>
-              .
             </p>
             {reopened && choice !== 'unset' ? (
               <p className="mt-2 text-sm font-medium text-[var(--text-primary)]">

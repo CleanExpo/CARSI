@@ -1,5 +1,8 @@
 # CARSI product excellence plan (Phases 0–5)
 
+**Linear parent:** [UNI-3476](https://linear.app/unite-group/issue/UNI-3476/improve-carsi-product-experience-coaching-conversion-release-quality)  
+**Traceability:** `docs/product/UNI-3476-delivery-traceability.md`
+
 **Owner:** engineering + founder QA  
 **Goal:** Tight discover → trust → convert → deliver → expand loops with measurable gates.
 
@@ -12,6 +15,12 @@
 | 4     | AI in Business (controlled) | `docs/product/ai-in-business-publication-gates.md`                                              |
 | 5     | Ops & measurement           | `CarsiProductEventCollector`, `docs/product/analytics-events.md`, coaching env runbook § GP-634 |
 
-Run Phase 0 after every production deploy and before founder demos.
+Run Phase 0 after every production deploy and before founder demos:
+
+```bash
+npm run verify:product-excellence
+```
+
+After LMS journey merges, the same command also exercises learner-journey and interactive-store unit tests (see smoke script).
 
 **Client walkthrough:** `docs/product/client-demo-product-evolution.md` — before/after script for Phill.

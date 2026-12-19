@@ -24,6 +24,7 @@ import {
   renderContactReplyEmail,
   renderEnrollmentWelcomeEmail,
   renderGovContractorGuideEmail,
+  renderLearnerLifecycleEmail,
   renderPasswordResetEmail,
   renderRecertReminderEmail,
   renderRegistrationWelcomeEmail,
@@ -110,6 +111,32 @@ export async function sendRecertReminderEmail(params: {
     params.milestone === 'overdue'
       ? 'Your IICRC certification has expired'
       : `IICRC certification renewal due (expires ${params.expiryDate})`;
+  return sendEmail({ to: params.to, subject, html, text });
+}
+
+export async function sendLearnerLifecycleEmail(params: {
+  to: string;
+  name: string;
+  courseTitle: string;
+  milestone: 'not_started_d2' | 'stalled_d7' | 'course_complete';
+  actionUrl: string;
+  credentialsUrl: string;
+  appOrigin: string;
+}): Promise<SendEmailResult> {
+  const { html, text } = renderLearnerLifecycleEmail({
+    appOrigin: params.appOrigin,
+    name: params.name,
+    courseTitle: params.courseTitle,
+    milestone: params.milestone,
+    actionUrl: params.actionUrl,
+    credentialsUrl: params.credentialsUrl,
+  });
+  const subject =
+    params.milestone === 'course_complete'
+      ? `Course complete — ${params.courseTitle}`
+      : params.milestone === 'stalled_d7'
+        ? `Continue your course — ${params.courseTitle}`
+        : `Your course is ready — ${params.courseTitle}`;
   return sendEmail({ to: params.to, subject, html, text });
 }
 

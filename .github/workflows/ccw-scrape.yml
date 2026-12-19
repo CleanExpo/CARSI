@@ -7,7 +7,11 @@ name: Scrape CCW products
 on:
   # Pushing a change to .github/ccw-run.txt triggers a fresh scrape on the
   # pushed branch's code — a reliable alternative to the "Run workflow" button.
+  # `branches` is required: GitHub ignores `paths` for tag pushes, so without it
+  # every pushed tag (e.g. the 2026-11-26 archive/* tags) ran a scrape and opened a PR.
   push:
+    branches:
+      - "**"
     paths:
       - ".github/ccw-run.txt"
   workflow_dispatch:
@@ -47,7 +51,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm

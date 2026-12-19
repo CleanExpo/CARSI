@@ -1,36 +1,33 @@
 /**
  * Industry-calendar exclusion guard.
  *
- * Hard rule (founder directive 2026-07-09): COACH8 must NEVER appear anywhere in the events,
- * the calendar, or as evidence. This is the single chokepoint that enforces it regardless of
- * what the backend returns — every event list rendered on the calendar passes through
- * `filterExcludedEvents` first.
+ * Founder rule (2026-07-09 for COACH8, widened 2026-12-15): no other training business appears
+ * anywhere in the events or the calendar. This is the single chokepoint that enforces it
+ * regardless of what the backend returns: the event list, the event page (with its title and
+ * search metadata) and the course cards all ask `isExcludedEvent`.
  */
+import { RIVALS, rivalsNamedIn } from '@/lib/brand-exclusions';
+
+/** Rival business names, from the one owned list (founder rule: CARSI names no other training business). */
+export const EXCLUDED_NAMES: readonly string[] = RIVALS.map((r) => r.name);
+
+/** Every text anywhere in a record, each on its own. */
+function textsIn(value: unknown): string[] {
+  if (typeof value === 'string') return [value];
+  if (value === null || typeof value !== 'object') return [];
+  return Object.values(value).flatMap(textsIn);
+}
 
 /**
- * Names/brands that must never surface on the calendar. Lower-case, matched as substrings.
- *
- * Exported so other calendar modules and their tests can assert against the exclusion rule
- * WITHOUT repeating the brand literal. This file and its test are the only two paths the
- * terminology guard exempts (`scripts/check-iicrc-terminology.mjs`), so a literal written
- * anywhere else in the tree is a guard failure — correctly, since the rule is that the brand
- * appears nowhere except the chokepoint that removes it.
+ * True if any one text in the record names a rival business. The whole record is read, not a list
+ * of fields, so a field the page starts to show later is already covered. Each text is checked on
+ * its own, so two fields cannot combine into a name.
  */
-export const EXCLUDED_TERMS = ['coach8', 'coach 8'];
-
-type ExcludableEvent = {
-  title?: string | null;
-  organiser_name?: string | null;
-  event_url?: string | null;
-};
-
-/** True if the event references an excluded brand in its title, organiser, or URL. */
-export function isExcludedEvent(event: ExcludableEvent): boolean {
-  const haystack = `${event.title ?? ''} ${event.organiser_name ?? ''} ${event.event_url ?? ''}`.toLowerCase();
-  return EXCLUDED_TERMS.some((term) => haystack.includes(term));
+export function isExcludedEvent(event: object): boolean {
+  return textsIn(event).some((text) => rivalsNamedIn(text).length > 0);
 }
 
 /** Remove every excluded event from a list. */
-export function filterExcludedEvents<T extends ExcludableEvent>(events: T[]): T[] {
+export function filterExcludedEvents<T extends object>(events: T[]): T[] {
   return events.filter((e) => !isExcludedEvent(e));
 }

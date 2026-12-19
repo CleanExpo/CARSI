@@ -363,6 +363,12 @@ export async function getResumeSnapshotForStudent(userId: string): Promise<Resum
 
       if (!bestLocal) continue;
 
+      // GP-829: recency picks the course, not the lesson. Resume at the first lesson in course
+      // order that is not finished, so a just-finished or re-read lesson is never the target.
+      // allDone is false here, so an unfinished lesson always exists.
+      const firstUnfinished = lessonIds.find((id) => progressByLesson.get(id)?.completed !== true);
+      if (firstUnfinished) bestLocal = { lessonId: firstUnfinished, at: bestLocal.at };
+
       if (!global || bestLocal.at > global.at) global = bestLocal;
     }
 

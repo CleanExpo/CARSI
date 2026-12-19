@@ -1,0 +1,22 @@
+# Mould first-visit record
+
+**Introduction to Mould Identification and Remediation, field tool (Module 1)**
+*Australian-produced: metric units.*
+
+## 1. Steps
+
+- [ ] Record the date, time and address of the visit.
+- [ ] Write down what you can see and smell, in your own words. Do not name a cause you have not confirmed.
+- [ ] Ask when the water started and who told you. Record the person and the time.
+- [ ] Calculate the hours the material has been wet.
+- [ ] If anyone raises a health question, tell them to speak to a doctor and record that you did.
+- [ ] Note anyone who should stay away during work (children, people with asthma or weakened immune systems).
+
+## 2. Record line
+
+| Place | What I see / smell | Water started (who said) | Hours wet | Health question referred (yes / no) |
+| --- | --- | --- | --- | --- |
+|  |  |  |  |  |
+|  |  |  |  |  |
+
+Example (CARSI arithmetic): leak since Thu 18:00, visit Mon 07:30, wet about 85.5 h.

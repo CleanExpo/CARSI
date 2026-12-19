@@ -1,0 +1,28 @@
+# Moisture map and reading log
+
+**Introduction to Drying Techniques and Equipment, field tool (Module 1)**
+*Australian-produced: metric units, 230 V, 50 Hz.*
+
+## 1. Before you read
+
+- [ ] Meter set to the right material scale; checked on the maker's check block or a known reference.
+- [ ] Safety switch (RCD) working on any supply used; cables located before probing a wall.
+- [ ] Air reading taken: temperature (C) and relative humidity (%), same spot each visit.
+
+## 2. Dry reference
+
+| Material | Reading 1 | Reading 2 | Reading 3 | Average = dry reference |
+| --- | --- | --- | --- | --- |
+| | | | | |
+
+## 3. Reading log (same marked points every visit)
+
+| Date and time | Point (distance or grid) | Reading (%) | Points above reference | Air C / RH % |
+| --- | --- | --- | --- | --- |
+| | | | | |
+| | | | | |
+
+## 4. Edge of the wet area
+
+- Ring the edge where readings fall within 2 points of the reference (teaching rule; confirm the limit with the builder).
+- Photograph with the date. If the ring moves out next day, look for the source first.

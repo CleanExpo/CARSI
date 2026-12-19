@@ -5,6 +5,7 @@ export {
   BreadcrumbSchema,
   WebPageSchema,
   FAQSchema,
+  MembershipOfferSchema,
   ArticleSchema,
   ItemListSchema,
   EventSchema,

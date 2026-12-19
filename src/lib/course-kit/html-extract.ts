@@ -25,23 +25,102 @@ const NAMED_ENTITIES: Record<string, string> = {
   ldquo: '“',
 };
 
+/** The character with this number, or the replacement character a browser shows when there is none. */
+function character(code: number): string {
+  const real = code > 0 && code <= 0x10ffff && !(code >= 0xd800 && code <= 0xdfff);
+  return real ? String.fromCodePoint(code) : '\uFFFD';
+}
+
 /** Decode the small set of HTML entities that appear in CARSI lesson bodies. */
 export function decodeEntities(input: string): string {
   return input
-    .replace(/&#(\d+);/g, (_, dec: string) => String.fromCodePoint(Number(dec)))
-    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex: string) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec: string) => character(Number(dec)))
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex: string) => character(parseInt(hex, 16)))
     .replace(/&([a-zA-Z]+);/g, (whole, name: string) => NAMED_ENTITIES[name] ?? whole);
+}
+
+/**
+ * Tags that only style the words around them: a browser shows `Wa<b>ter</b>` as one word. `sub`
+ * and `sup` are left out, so a footnote number stays apart from the word before it.
+ */
+const INLINE_TAGS = new Set(
+  'a abbr b bdi bdo cite code del dfn em font i ins kbd label mark q s samp small span strong time u var wbr'.split(
+    ' '
+  )
+);
+
+interface Tag {
+  name: string;
+  attributes: Array<{ name: string; value: string }>;
+  start: number;
+  end: number;
+}
+
+/**
+ * Every tag in order, read the way a browser reads it: a `>` inside a quoted value does not end the
+ * tag. The text is read once from left to right, so a broken tag cannot make it slow. A tag that
+ * never closes ends the list, because a browser shows nothing after it.
+ */
+function* readTags(html: string): Generator<Tag> {
+  const open = /<\/?([a-z][^\s/>]*)/gi;
+  const attribute =
+    /[\s/]*(?:([^\s/>][^\s/>=]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|((?!["'])[^\s>]*)))?)?/y;
+  for (let m = open.exec(html); m !== null; m = open.exec(html)) {
+    const attributes: Tag['attributes'] = [];
+    let at = open.lastIndex;
+    while (at < html.length && html[at] !== '>') {
+      attribute.lastIndex = at;
+      const a = attribute.exec(html);
+      if (a === null || a[0] === '') return;
+      if (a[1]) attributes.push({ name: a[1].toLowerCase(), value: a[2] ?? a[3] ?? a[4] ?? '' });
+      at = attribute.lastIndex;
+    }
+    if (at >= html.length) return;
+    open.lastIndex = at + 1;
+    yield { name: m[1].toLowerCase(), attributes, start: m.index, end: at + 1 };
+  }
 }
 
 /** Strip all tags, decode entities and collapse whitespace to a single line. */
 export function htmlToText(html: string | null | undefined): string {
   if (!html) return '';
-  const withoutTags = html
+  const source = html
     // Drop script/style blocks entirely.
     .replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ')
+    // A comment shows nothing, not even a space.
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<[!?][^<>]*>/g, ' ');
+  let text = '';
+  let from = 0;
+  for (const tag of readTags(source)) {
     // Turn block boundaries into spaces so words don't glue together.
-    .replace(/<\/?[^>]+>/g, ' ');
-  return decodeEntities(withoutTags).replace(/\s+/g, ' ').trim();
+    text += source.slice(from, tag.start) + (INLINE_TAGS.has(tag.name) ? '' : ' ');
+    from = tag.end;
+  }
+  return decodeEntities(text + source.slice(from)).replace(/\s+/g, ' ').trim();
+}
+
+const LABELS = new Set(['alt', 'title', 'aria-label']);
+const LINKS = new Set(['href', 'src']);
+
+/**
+ * Text a learner meets outside the words on the page: descriptions of pictures (`alt`), hover and
+ * screen-reader labels, and where links and media point.
+ */
+export function extractAttributes(html: string | null | undefined): {
+  labels: string[];
+  links: string[];
+} {
+  const labels: string[] = [];
+  const links: string[] = [];
+  for (const tag of readTags(html ?? '')) {
+    for (const { name, value } of tag.attributes) {
+      const list = LABELS.has(name) ? labels : LINKS.has(name) ? links : null;
+      const text = list && decodeEntities(value).trim();
+      if (text) list.push(text);
+    }
+  }
+  return { labels, links };
 }
 
 /** Extract the inner text of every element matching a tag name. */

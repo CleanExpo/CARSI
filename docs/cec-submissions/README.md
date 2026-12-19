@@ -15,7 +15,12 @@ displays CEC hours today.
 
 ## One thing to settle before any of these is sent
 
-### The provider name — SETTLED 26/08/2026
+### The provider name — SETTLED 26/08/2026, REPLACED 29/11/2026
+
+**Superseded (DECISIONS #56).** The IICRC CEC Provider Directory lists CARSI as "Cleaning and
+Restoration Science Institute (CARSI)" (checked 26/11/2026). On 29/11/2026 the founder ruled that
+the packs use that registered name, and every pack now does. The history below is kept as the
+record of the August decision.
 
 The founder confirmed the organisation's name is **Centre for Australian Restoration and Standards
 Information**. Every pack now carries it, and the packs were regenerated rather than edited, so
@@ -38,7 +43,11 @@ right one — so neither looked like the odd one out. It was corrected in six pl
 Three of those render to the public site, and one of them is `alternateName` in structured data,
 which is what search engines and AI answer engines read as the organisation's other name.
 
-### The unverifiable standing claim — CUT 26/08/2026
+### The unverifiable standing claim — CUT 26/08/2026, RESTORED 29/11/2026
+
+**Superseded.** The listing was verified on 26/11/2026 in the IICRC CEC Provider Directory
+(https://iicrccecevents.org/), and every pack states it again in section 1 ("Standing"). The record
+of the August cut is kept below.
 
 Every pack used to assert that CARSI is listed in the IICRC CEC Provider Directory and Online CEC
 Training list. **Founder decision: cut it.** No pack makes that claim now.

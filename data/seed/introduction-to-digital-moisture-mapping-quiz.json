@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-digital-moisture-mapping",
+  "disclaimer": "Educational assessment. This is a CARSI course and a CARSI credential, written as original Australian training.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026). Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "25f96e40-0d6b-40d1-a8d0-8d7f47c5fc01",
+      "lessonTitle": "Course knowledge check",
+      "title": "Introduction to Digital Moisture Mapping \u2014 Knowledge Check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "What reading density does the lesson set for the core affected area?",
+          "options": [
+            "One reading per square metre",
+            "One reading per whole room",
+            "Two readings per square metre",
+            "One reading per wall only"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M1 \u2014 Module 1: Moisture Data Collection",
+          "sourceQuote": "In the core affected area, one reading per square metre.",
+          "explanation": "The core affected area gets the densest grid, one reading per square metre, with fewer readings in peripheral zones."
+        },
+        {
+          "questionText": "Which three wall heights does the lesson use for readings at each station?",
+          "options": [
+            "100 mm, 500 mm and 1500 mm",
+            "200 mm, 900 mm and 1800 mm",
+            "150 mm, 600 mm and 1200 mm",
+            "300 mm, 750 mm and 2100 mm"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M1 \u2014 Module 1: Moisture Data Collection",
+          "sourceQuote": "For walls, work to three consistent heights: 150 mm from the floor to catch water that has wicked up from the base, 600 mm for the mid-wall zone, and 1200 mm for the upper wall.",
+          "explanation": "Using the same three heights every visit keeps trend data comparable; changing heights between visits makes it worthless."
+        },
+        {
+          "questionText": "What is the strongest practical argument for cloud-based moisture software over a spreadsheet on one machine?",
+          "options": [
+            "Readings become more accurate",
+            "Automatic backup of readings",
+            "Meters pair without cables",
+            "Insurers approve claims faster"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M2 \u2014 Module 2: Data Management Software",
+          "sourceQuote": "Cloud-based platforms handle backup automatically, which is one of the strongest practical arguments for using them over local device storage or a spreadsheet saved to a single machine.",
+          "explanation": "If a tablet is dropped or stolen the project record is lost; cloud platforms back up automatically so the record stays safe."
+        },
+        {
+          "questionText": "When should you log your moisture readings into the platform on a monitoring visit?",
+          "options": [
+            "That evening back at home",
+            "When you reach the office",
+            "Once the final visit ends",
+            "Before you leave the site"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M2 \u2014 Module 2: Data Management Software",
+          "sourceQuote": "The practical habit to build is this: every time you take readings on site, you log them before you leave the property.",
+          "explanation": "Logging before you leave keeps the record current, so you are never caught with yesterday's data when someone needs today's."
+        },
+        {
+          "questionText": "On a laundry overflow, readings are elevated in a hallway skirting three metres away with nothing elevated between. What does this gap in the gradient tell you?",
+          "options": [
+            "The meter is simply reading incorrectly",
+            "The hallway was already damp before",
+            "The reading is a one-off anomaly",
+            "Water has found a concealed pathway"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M3 \u2014 Module 3: Moisture Distribution Analysis",
+          "sourceQuote": "That gap in the gradient tells you water has found a concealed pathway, most likely tracking along the top of the slab beneath the floating floor and wicking up into the framing at a remote location.",
+          "explanation": "A break in the expected gradient points to a concealed migration pathway, which you follow rather than note and move on from."
+        },
+        {
+          "questionText": "Where does the drying scope boundary sit?",
+          "options": [
+            "At whichever point the client's insurer approves",
+            "Where readings return to the reference range",
+            "At the edge of the first room",
+            "At the last visibly stained wall surface"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M3 \u2014 Module 3: Moisture Distribution Analysis",
+          "sourceQuote": "You follow it, because the drying scope boundary is not where the visible damage stops, it is where the moisture readings return to reference range.",
+          "explanation": "The scope boundary is defined by readings returning to reference range, not by where visible damage ends."
+        },
+        {
+          "questionText": "When should the initial moisture assessment report be produced?",
+          "options": [
+            "At final completion with invoice",
+            "After the first drying week",
+            "At first attendance on site",
+            "Once the equipment is removed"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M4 \u2014 Module 4: Report Generation",
+          "sourceQuote": "Produce an initial moisture assessment report at first attendance on site.",
+          "explanation": "The initial report captures the baseline and scope so the insurer can approve before you commit significant equipment and labour."
+        },
+        {
+          "questionText": "Which report carries the most credibility with insurers?",
+          "options": [
+            "Timestamped, GPS-verified software reports",
+            "Handwritten notes photographed retrospectively",
+            "Spreadsheet printouts compiled manually",
+            "Photographs without attached readings"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M4 \u2014 Module 4: Report Generation",
+          "sourceQuote": "Reports produced from dedicated restoration software, with timestamped readings and GPS-verified locations, carry far more credibility than handwritten logs or spreadsheet printouts.",
+          "explanation": "Dedicated restoration software with timestamped readings and GPS-verified locations carries far more credibility than handwritten logs or spreadsheets."
+        },
+        {
+          "questionText": "In a bathroom loss the bedroom is nearly at goal but the slab barely moves. What gets the maximum drying effort?",
+          "options": [
+            "Into the bedroom carpet",
+            "Across the dry plasterboard",
+            "Straight at the slab",
+            "Onto the bedroom walls"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M5 \u2014 Module 5: Process Optimisation",
+          "sourceQuote": "The slab is what determines when the job closes.",
+          "explanation": "The slowest-drying dense material is the critical path item, so you direct floor injection and dehumidification at it from the first session."
+        },
+        {
+          "questionText": "A wall reading is declining, but the room still smells damp and the surface feels cool to the touch. What does this mean?",
+          "options": [
+            "Confirmation of excellent drying progress",
+            "Evidence the equipment is oversized",
+            "Proof the moisture meter failed",
+            "A flag requiring further investigation"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M6 \u2014 Module 6: Field Verification and Quality Checks",
+          "sourceQuote": "A wet wall that shows a declining reading when the room still smells damp and the surface is cool to the touch is a flag, not a confirmation of drying progress.",
+          "explanation": "When the map and the physical evidence disagree you investigate before accepting either one."
+        },
+        {
+          "questionText": "How often should reference locations be rechecked to confirm they are still valid?",
+          "options": [
+            "At each monitoring session",
+            "Once, at first attendance",
+            "Whenever readings look odd",
+            "Once, just before reporting"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M6 \u2014 Module 6: Field Verification and Quality Checks",
+          "sourceQuote": "Check your reference locations at each monitoring session and note any change.",
+          "explanation": "Reference conditions can shift during a job, for example when dehumidifiers pull down humidity, so you check them every session."
+        },
+        {
+          "questionText": "Which location needs monitoring rather than intervention?",
+          "options": [
+            "A moderate reading that has not moved",
+            "A high reading that is dropping steadily",
+            "A reading recorded with missing material type",
+            "A high reading rising with each session"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M7 \u2014 Module 7: Equipment Placement and Drying Decisions",
+          "sourceQuote": "A location with a high reading that is dropping steadily needs monitoring, not intervention.",
+          "explanation": "A falling high reading is drying well, while a static moderate reading usually means a concealed reservoir needs attention."
+        }
+      ]
+    }
+  ]
+}

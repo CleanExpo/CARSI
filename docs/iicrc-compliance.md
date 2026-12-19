@@ -45,6 +45,13 @@ Enable by dropping the asset at `IICRC_MARK_ASSET` and setting `IICRC_MARK_ENABL
 - Industry landing pages (`app/(public)/industries/*`)
 - Pricing / subscribe pages
 
+## AI Use Policy (GP-536)
+
+IICRC's published **AI Use Policy** (March 2026) is enforced in product code via
+`src/lib/ai-governance/` and provider guards on OpenRouter/Anthropic/Margot streaming paths.
+See **`docs/specs/gp-536-iicrc-ai-governance.md`** for the feature inventory, requirements
+matrix, and verification commands. This CEC-provider doc does not replace that spec.
+
 ## Follow-up wiring (reviewable, not in the SSOT-scaffolding PR)
 
 These touch existing licence-critical public copy and warrant human review page-by-page:

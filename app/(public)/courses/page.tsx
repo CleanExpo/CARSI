@@ -18,6 +18,7 @@ import { FAQSchema, ItemListSchema } from '@/components/seo';
 import { INDIVIDUAL_TIERS } from '@/lib/lms/pricing-tiers';
 import { selectCurrentCecCourses } from '@/lib/seed/cec-approvals';
 import { catalogueFaqs } from '@/lib/seo/answer-engine';
+import { courseEnrolPath } from '@/lib/seo/enrol-links';
 import { hasPublicCoursePage } from '@/lib/seo/public-course-page';
 import { CECCalculator } from '@/components/tools/CECCalculator';
 import { resolveDisciplineParam } from '@/lib/catalogue/discipline-param';
@@ -171,6 +172,7 @@ export default async function CoursesPage({
     return {
       name: course.title,
       url: `${siteUrl}/courses/${course.slug}`,
+      offerUrl: `${siteUrl}${courseEnrolPath(course.slug)}`,
       description:
         course.short_description ?? `${course.title} online restoration training course.`,
       price,

@@ -1,0 +1,19 @@
+name: Learner lifecycle nudges (daily)
+
+# Not-started, stall, and completion in-app nudges (+ optional email).
+# Requires CRON_SECRET on the app and in GitHub secrets.
+
+on:
+  schedule:
+    - cron: '30 9 * * *' # 09:30 UTC daily (after recert cron)
+  workflow_dispatch: {}
+
+jobs:
+  learner-lifecycle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger learner-lifecycle-nudges cron
+        run: |
+          curl -fsS --max-time 180 -X GET \
+            "https://carsi.com.au/api/cron/learner-lifecycle-nudges" \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}"

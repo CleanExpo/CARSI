@@ -24,6 +24,7 @@ import { margotWriteToolsEnabled } from '@/lib/server/margot-write-tools-flag';
 import { runFrontDeskStream } from '@/lib/server/frontdesk/stream';
 import type { FrontDeskMessage } from '@/lib/server/frontdesk/types';
 import { ACTION_SENTINEL } from '@/lib/frontdesk-protocol';
+import { AiProcessingBlockedError } from '@/lib/ai-governance/errors';
 
 const FALLBACK_REPLY =
   "I'm not sure how to answer that right now. Please try rephrasing your question.";
@@ -67,6 +68,12 @@ function trimHistory(history: ChatTurn[] | undefined): ChatTurn[] {
 }
 
 function openRouterErrorResponse(error: unknown): NextResponse {
+  if (error instanceof AiProcessingBlockedError) {
+    return NextResponse.json(
+      { detail: error.userMessage, code: 'ai_content_blocked' },
+      { status: 422 }
+    );
+  }
   if (error instanceof OpenRouterAPIError) {
     if (error.statusCode === 429) {
       return NextResponse.json(
@@ -272,6 +279,12 @@ When CURRENT PAGE FOCUS is present, prioritise it for questions about "this cour
             controller.enqueue(encoder.encode(delta));
           }
         } catch (error) {
+          if (error instanceof AiProcessingBlockedError) {
+            controller.enqueue(encoder.encode(error.userMessage));
+            controller.close();
+            void persistTurn(error.userMessage);
+            return;
+          }
           console.error('[margot/chat] stream failed:', error);
           if (!assembled) {
             try {
@@ -282,14 +295,18 @@ When CURRENT PAGE FOCUS is present, prioritise it for questions about "this cour
                 timeoutMs: OPENROUTER_TIMEOUT_MS,
               });
               const response = await fallbackClient.chat({
+                aiWorkflow: 'margot_public_chat',
                 model: MODEL,
                 max_tokens: MAX_TOKENS,
                 temperature: CHAT_TEMPERATURE,
                 messages: [{ role: 'system', content: systemContent }, ...conversationMessages],
               });
               assembled = OpenRouterClient.extractText(response).trim() || FALLBACK_REPLY;
-            } catch {
-              assembled = FALLBACK_REPLY;
+            } catch (fallbackErr) {
+              assembled =
+                fallbackErr instanceof AiProcessingBlockedError
+                  ? fallbackErr.userMessage
+                  : FALLBACK_REPLY;
             }
             controller.enqueue(encoder.encode(assembled));
           }
@@ -321,6 +338,7 @@ When CURRENT PAGE FOCUS is present, prioritise it for questions about "this cour
       timeoutMs: OPENROUTER_TIMEOUT_MS,
     });
     const response = await client.chat({
+      aiWorkflow: 'margot_public_chat',
       model: MODEL,
       max_tokens: MAX_TOKENS,
       temperature: CHAT_TEMPERATURE,

@@ -1,0 +1,5 @@
+# The required GitHub check that runs the whole unit suite on the exact pushed head
+# (ci.yml job "Unit Tests", npm run test:unit). Read by the PR release gate: with this file
+# on main, a release receipt runs only the affected tests on the Mac, and publish waits for
+# this check to succeed on GitHub (founder ruling R1, 24/11/2026). Name the check, one per line.
+Unit Tests

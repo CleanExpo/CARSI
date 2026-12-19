@@ -22,16 +22,64 @@ carsi.com.au** (CARSI's own published wording) on 02/11/2026.
 
 ## Flags to review before you send
 
-- **`introduction-to-odour-control-and-removal-techniques`:** the live course lists a module
-  called "SECTION 2: SMOKE AND SOOT DAMAGE COURSES". That looks like a CMS error on the live site.
-  Fix it in the live course or delete that line from the pack.
-- **`introduction-to-structural-drying-concepts`:** the live page lists "What you learnt" twice.
-  The pack keeps it once.
-- **`introduction-to-applied-structural-drying`:** the summary says records "meet IICRC and
-  insurance requirements". That is a loose IICRC reference you may want to reword.
+Resolved in the packs on 26/11/2026 (the live course pages still carry the original text; fix them
+in the live database so the page and the pack agree):
+
+- **`introduction-to-odour-control-and-removal-techniques`:** the stray live-site heading
+  "SECTION 2: SMOKE AND SOOT DAMAGE COURSES" is removed from the pack's module list.
+- **`introduction-to-structural-drying-concepts`:** a stray "WHAT YOU WILL LEARN" heading is
+  removed from the module list ("What you learnt" was already kept once).
+- **`introduction-to-applied-structural-drying`:** the summary no longer says records "meet IICRC
+  and insurance requirements"; it now says "meet insurer and client reporting requirements".
+
+Still open:
+
+- **`introduction-to-psychrometry-and-the-drying-process`:** no summary or outline ("TBC — founder
+  to supply learning objectives"). It is one of the 4 courses not found on the live site; see below.
+- **Supporting documentation (section 7 of every pack)** lists a curriculum export, a sample
+  certificate and an assessment outline. None is attached yet. Attach them, or remove the lines,
+  before sending.
+- **Provider name: RESOLVED 29/11/2026 (DECISIONS #56).** The IICRC CEC Provider Directory
+  (https://iicrccecevents.org/, checked 26/11/2026) lists CARSI as **"CLEANING AND RESTORATION
+  SCIENCE INSTITUTE (CARSI)"**, contact Phill McGurk, support@carsi.com.au, websites
+  `carsi.com.au/courses` and `carsi.com.au/restoration-courses`, divisions Hard Surface, Textile,
+  Restoration, Inspection and Business Skills. Every pack now names that provider and states the
+  directory listing. Still to check by hand: that `carsi.com.au/restoration-courses` resolves.
+- **The directory listing is verified** and is back in every pack (section 1, "Standing").
+- **Not yet checked against the IICRC's published renewal requirements.** Neither iicrc.org nor
+  iicrccecevents.org publishes the course approval or renewal rules for providers (read
+  26/11/2026). Ask the IICRC (`IICRC4U@iicrcnet.org`, the instructors and schools helpdesk on
+  iicrc.org) what a renewal must contain and whether `CECCourse@iicrcnet.org` is still the
+  address.
 - Several summaries say the content is "aligned with the IICRC S500 standard". Citing a standard
   nominatively like this is allowed.
-- **Instructor:** Phill McGurk in every pack (DECISIONS #36).
+- **Instructor:** Philip (Phill) McGurk in every pack (DECISIONS #36, #58): the certificate signs
+  "Philip McGurk" and the IICRC record says "Phill McGurk", so the packs carry both.
+
+## Send plan (founder 29/11/2026, DECISIONS #57)
+
+Two emails, so a delay on the 4 missing courses cannot put the other 12 at risk before 18/01/2027.
+
+**Batch A: send first (12 packs).** advanced-drying-equipment-and-methods, applied-structural-drying,
+basic-carpet-cleaning-and-drying, odour-control-and-removal-techniques,
+safety-procedures-for-water-damage-work, structural-drying-concepts,
+using-personal-protective-equipment, water-damage-estimating, water-damage-in-commercial-buildings,
+water-damage-principles, water-damage-restoration, water-extraction-methods (all `introduction-to-…`).
+
+**Batch B: follow when Rana has located them (4 packs).** drying-techniques-and-equipment,
+mould-identification-and-remediation, porous-materials-drying, psychrometry-and-the-drying-process.
+Their live pages returned "Course Not Found"; psychrometry has no summary or outline at all.
+
+**Before batch A goes:**
+1. The IICRC helpdesk has answered `iicrc-helpdesk-email.md` (what a renewal must include, and the
+   right address), and the packs are checked against that answer.
+2. Supporting documentation (section 7) is attached or the lines removed:
+   - **Sample certificate: not attached (founder 29/11/2026, DECISIONS #58).** The certificate keeps
+     its current wording, so it is not sent with the renewals and the packs no longer list it.
+   - **Curriculum export and assessment outline:** the repository holds no lessons or quizzes for
+     these 16 courses (`data/seed/courses-catalog.json` has `modules: []`); only the live database
+     does. Needs an LMS export from Rana per course: module and lesson titles, and the quiz (number
+     of questions, pass mark). Request for Rana: `rana-request.md`.
 
 ## Send checklist (per course)
 

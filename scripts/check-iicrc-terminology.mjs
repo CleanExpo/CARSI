@@ -42,6 +42,11 @@ import { isEntryPoint } from './lib/is-entry-point.mjs';
 
 import { IICRC_CODE_ALT } from './iicrc-codes.mjs';
 
+/** Rival training businesses CARSI never names. One owner: data/brand-exclusions.json. */
+export const RIVALS = JSON.parse(
+  readFileSync(new URL('../data/brand-exclusions.json', import.meta.url), 'utf8'),
+).rivals;
+
 /**
  * IICRC discipline designations spelled out, as a regex alternation.
  * "Applied Structural Drying" and "Applied Microbial Remediation" carry no trailing
@@ -663,15 +668,17 @@ export function bannedRules(CODES = IICRC_CODE_ALT) {
       message:
         'Do not name a CARSI course with an IICRC discipline designation written out in full (e.g. "Applied Structural Drying", "Carpet Cleaning Technician") — name the topic, or use the CARSI "…Practitioner" designation. Exact IICRC-approved CEC class titles in data/seed/cec-approvals.json are exempt.',
     },
-    {
-      // Founder brand-exclusion rule (2026-07-09): COACH8 must never appear in any CARSI
-      // copy or content surface (see src/lib/calendar/event-exclusions.ts for the calendar
-      // enforcement of the same rule).
-      re: /\bCOACH[\s-]?8\b/i,
+    // Founder rule: CARSI names no other training business. The list has one owner,
+    // data/brand-exclusions.json; the course-kit scan and the calendar read the same file.
+    // `rendered` reads the copy as a person sees it, so a name split by a tag, a character code or
+    // a string join is still seen; `crossLine` covers plain text files, which are not parsed.
+    ...RIVALS.map((r) => ({
+      re: new RegExp(r.pattern, r.flags),
       allow: null,
-      message:
-        'COACH8 is excluded from all CARSI surfaces (founder brand-exclusion rule) — remove it.',
-    },
+      rendered: true,
+      crossLine: true,
+      message: `${r.name} is another training business. CARSI names no other training business on any surface (founder rule) — remove it.`,
+    })),
   ];
 }
 
@@ -743,6 +750,8 @@ const EXEMPT = [
   // legitimately name the excluded brand (same rationale as the phrase catalogue above).
   'src/lib/calendar/event-exclusions.ts',
   'src/lib/calendar/event-exclusions.test.ts',
+  // Its test names every rival on purpose: spelling variants, and the founder's required list.
+  'src/lib/brand-exclusions.test.ts',
 ];
 
 function isExempt(file) {
@@ -812,6 +821,19 @@ function htmlViews(t) {
     c.replace(HTML_TAG, (tag) => (BLOCK_TAGS.has(tagName(tag)) ? ' ' : '')),
   ];
 }
+
+// The letters and digits that some `rendered` rule needs: the catalogue rules need "discipline", each
+// rival name needs its own `letters`. `fallback` is the usual string-search table: how much of the
+// word still matches after a wrong letter ("restorestorationgroup" holds "restorationgroup").
+const RENDERED_WORDS = ['discipline', ...RIVALS.map((r) => r.letters)].map((word) => {
+  const fallback = [0];
+  for (let i = 1, k = 0; i < word.length; i++) {
+    while (k > 0 && word[i] !== word[k]) k = fallback[k - 1];
+    if (word[i] === word[k]) k += 1;
+    fallback.push(k);
+  }
+  return { word, fallback };
+});
 
 export function renderedRuns(file, text) {
   const ext = (file.match(/\.[a-z]+$/i)?.[0] ?? '').toLowerCase();
@@ -1022,35 +1044,22 @@ export function renderedRuns(file, text) {
     if (root.overflow) runs.push({ line: root.line, text: '', overflow: true });
   };
 
-  // Whether a tree can render "discipline" at all, decided without expanding it. Every rendered
-  // text is the tree's authored pieces (JSX text, string and template literals) in source order
-  // with some dropped, so the word must be spellable across consecutive kept pieces. A matcher
-  // walks the pieces, free to keep or drop each one; every catalogue alternative needs the word.
+  // Whether a tree can render one of RENDERED_WORDS at all, decided without expanding it. Every
+  // rendered text is the tree's authored pieces (JSX text, string and template literals) in source
+  // order with some dropped, so the word must be spellable across consecutive kept pieces. A
+  // matcher walks the pieces, free to keep or drop each one, and skips everything but letters and
+  // digits ("Learn-To-Restore"). Every `rendered` rule needs one of the words.
   // Comments, identifiers (`discipline={discipline}`) and attributes are not pieces: flatten never
   // reads an attribute (`href="/courses?discipline=CCT"`), and JSX passed as a prop is a run of
   // its own with its own check. Sound where the old substring prefilter was not
   // (`dis<span title="a > b">ci</span>plines`, review of 818f619e).
-  const WORD = 'discipline';
-  const step = (k, text) => {
-    for (const ch of text.toLowerCase()) {
-      if (k === WORD.length) return k;
-      k = ch === WORD[k] ? k + 1 : ch === WORD[0] ? 1 : 0;
-    }
-    return k;
-  };
-  const canSpell = (node) => {
-    let states = new Set([0]);
-    const piece = (...forms) => {
-      const next = new Set(states);
-      for (const k of states) for (const f of forms) next.add(step(k, f));
-      next.add(0);
-      states = next;
-    };
+  const piecesOf = (node) => {
+    const pieces = [];
     const walk = (n) => {
-      if (states.has(WORD.length) || ts.isJsxAttributes(n)) return;
+      if (ts.isJsxAttributes(n)) return;
       if (ts.isJsxText(n)) {
         const raw = n.getText(sf);
-        piece(raw, reactText(raw), visible(decodeRefs(reactText(raw))));
+        pieces.push([raw, reactText(raw), visible(decodeRefs(reactText(raw)))]);
       } else if (
         ts.isStringLiteral(n) ||
         ts.isNoSubstitutionTemplateLiteral(n) ||
@@ -1058,12 +1067,36 @@ export function renderedRuns(file, text) {
         ts.isTemplateMiddle(n) ||
         ts.isTemplateTail(n)
       ) {
-        piece(n.text, visible(n.text));
+        pieces.push([n.text, visible(n.text)]);
       }
       ts.forEachChild(n, walk);
     };
     walk(node);
-    return states.has(WORD.length);
+    return pieces.map((forms) => [
+      ...new Set(forms.map((f) => f.toLowerCase().replace(/[^a-z0-9]/g, ''))),
+    ]);
+  };
+  const canSpell = (node) => {
+    const pieces = piecesOf(node);
+    return RENDERED_WORDS.some(({ word, fallback }) => {
+      let states = new Set([0]);
+      for (const forms of pieces) {
+        const next = new Set(states);
+        for (const from of states) {
+          for (const form of forms) {
+            let k = from;
+            for (const ch of form) {
+              while (k > 0 && ch !== word[k]) k = fallback[k - 1];
+              if (ch === word[k]) k += 1;
+              if (k === word.length) return true;
+            }
+            next.add(k);
+          }
+        }
+        states = next;
+      }
+      return false;
+    });
   };
 
   const visit = (node) => {
