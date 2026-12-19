@@ -176,3 +176,22 @@ all guards after promotion into `data/seed/`, where they apply.
 - Australian English, 230 V / 50 Hz / 10 A GPO / RCD, metric, AUD with GST, Safe Work Australia
   and state regulators, AS/NZS 1716. Equipment by class, not brand; no CCW brand.
 - No medical diagnosis or advice; health statements sourced to public health authorities.
+
+## Wave 2 update (19/12/2026, GP-853)
+
+- **New Zealand coverage.** Every one of the 7 teaching lessons now has an "In New Zealand"
+  section, placed before "See it": HSWA 2015 and WorkSafe New Zealand (primary duty, overlapping
+  duties, RPE fit testing, no charge for PPE, facial hair), the 1 January 2000 asbestos date,
+  Building Code clause E3 Internal moisture, the healthy homes moisture ingress and drainage
+  standard, the Consumer Guarantees Act, Inland Revenue GST at 15% and Healthline.
+- **Ledger.** 20 new rows, MRP-101 to MRP-120: 17 VERIFIED against the primary NZ source (opened
+  19/12/2026, quote of 25 words or fewer, grade A2) and 3 JUSTIFIED (NZ GST arithmetic). Each
+  lesson's "Sources for this lesson" list gained the NZ sources it uses.
+- **Questions.** 9 NZ questions added (Module 1 +2, Module 2 +2, Module 3 +2, Module 4 +1, final
+  exam +2): 50 questions in total, all checks at 80% with 3 attempts. Lesson 1 now says the final
+  exam has 22 questions and 18 correct answers pass (MRP-012 updated).
+- **Measured length.** 6,740 words of lesson content across 7 teaching lessons (7,291 with source
+  lists), against the 6,000 to 7,000 words per course hour target.
+- **Not done here.** The two-model claim cross-check (Kimi/DeepSeek runner, Mac Mini), lesson
+  images, the diagrams the lessons reference (files not yet in `public/courses/<slug>/diagrams/`),
+  SME review and promotion of this draft into `data/seed`.

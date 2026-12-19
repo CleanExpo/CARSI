@@ -82,6 +82,30 @@
           "correctIndex": 3,
           "points": 1,
           "explanation": "Air changes per hour = delivered airflow ÷ volume: 400 ÷ 17.28 ≈ 23. Compare it with the job target in the plan."
+        },
+        {
+          "questionText": "In New Zealand, which law sets the business's primary duty of care on a mould job?",
+          "options": [
+            "Health and Safety at Work Act 2015",
+            "The Model Work Health and Safety Act",
+            "Occupational Health and Safety Act 2004 (Vic)",
+            "The Building Act 2004 and its regulations"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "HSWA applies across New Zealand and WorkSafe New Zealand is the regulator. The model WHS laws and the Victorian OHS Act are Australian."
+        },
+        {
+          "questionText": "A New Zealand job is invoiced at $1,950.00 excluding GST. What is the total with GST?",
+          "options": [
+            "$2,145.00",
+            "$2,242.50",
+            "$2,047.50",
+            "$2,340.00"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Inland Revenue sets GST at 15%: 1,950 x 0.15 = 292.50, so the total is $2,242.50 NZD. $2,145.00 is the Australian 10% figure."
         }
       ]
     },
@@ -163,6 +187,30 @@
           "correctIndex": 2,
           "points": 1,
           "explanation": "Moulds release spores when disturbed, including as a building dries out (NT Government). Contain and remove before air moves."
+        },
+        {
+          "questionText": "Which New Zealand Building Code clause requires buildings to be built to avoid fungal growth and excessive moisture?",
+          "options": [
+            "Clause E2 External moisture",
+            "Clause G4 Ventilation rules",
+            "Clause E3 Internal moisture",
+            "Clause B2 Durability rules"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "Clause E3 Internal moisture is the one. Record what you measured and leave the compliance decision to the owner and their advisers."
+        },
+        {
+          "questionText": "A New Zealand rental has blocked gutters feeding the wall leak. What does the file need before sign-off?",
+          "options": [
+            "Nothing, since drainage sits outside the scope",
+            "A photo of visible mould, nothing more",
+            "A note that the tenant caused it",
+            "Who was told, when, and if fixed"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "The healthy homes standard requires efficient drainage. If the cause is the landlord's to fix, the file shows it was handed over in writing and whether it was done."
         }
       ]
     },
@@ -244,6 +292,30 @@
           "correctIndex": 1,
           "points": 1,
           "explanation": "GST at 10% is $45.00, so $495.00. A scope change is recorded and approved in writing before the extra work starts."
+        },
+        {
+          "questionText": "Under New Zealand's Consumer Guarantees Act, how must a service from a business be carried out?",
+          "options": [
+            "As cheaply as it can",
+            "With reasonable care and skill",
+            "Only as insurers direct it",
+            "Inside forty-eight hours of booking"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Services must be carried out with reasonable care and skill and be fit for the purpose asked for. Records made on the day are how you show it."
+        },
+        {
+          "questionText": "A worried parent at a New Zealand centre asks you if the mould will make their child sick. What do you say?",
+          "options": [
+            "Tell them the levels are safe",
+            "Say only adults are at risk",
+            "See their doctor or call Healthline",
+            "Say dry mould is always harmless"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "No health advice and no promised numbers. Healthline gives free advice from nurses and paramedics at any hour; their doctor can assess the child."
         }
       ]
     },
@@ -289,6 +361,18 @@
           "correctIndex": 3,
           "points": 1,
           "explanation": "Criterion 3 rewards evidence of correct respiratory protection: an AS/NZS 1716 respirator, fit-tested before first use and fit-checked each wear."
+        },
+        {
+          "questionText": "WorkSafe New Zealand guidance: when should a tight-fitting respirator be fit tested?",
+          "options": [
+            "Only when wearers ask",
+            "Once, when first hired",
+            "Every five years only",
+            "First issue, then yearly"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "Fit test when RPE is first provided and repeat at least yearly, or after a significant change in the wearer's face."
         }
       ]
     },
@@ -538,6 +622,30 @@
           "correctIndex": 0,
           "points": 1,
           "explanation": "GST is 10%: $195.00 on $1,950.00, so $2,145.00 including GST. Show GST on the quote and invoice."
+        },
+        {
+          "questionText": "In New Zealand, homes built before which date may contain asbestos materials, according to WorkSafe New Zealand?",
+          "options": [
+            "1 January 2000",
+            "1 January 1980",
+            "31 December 2003",
+            "1 January 1990"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "WorkSafe New Zealand uses 1 January 2000. In Australia, buildings constructed or renovated before 1990 are likely to contain some asbestos."
+        },
+        {
+          "questionText": "In New Zealand, who pays for the respirators your crew wears on a mould job?",
+          "options": [
+            "Each worker pays",
+            "The client pays",
+            "The business pays",
+            "The insurer pays"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "WorkSafe New Zealand says PCBUs must not charge workers for anything provided for health and safety, including RPE."
         }
       ]
     }
