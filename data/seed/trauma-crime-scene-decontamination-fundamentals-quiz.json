@@ -84,16 +84,16 @@
           "explanation": "Personal items belong to the family. Ask first, set them aside safely, and never share images of a job."
         },
         {
-          "questionText": "What pass mark applies to the module checks, the practical task and the final designation exam?",
+          "questionText": "A neighbour on the stairwell asks what happened. What do you say?",
           "options": [
-            "70% for the module checks and 80% for the final exam only",
-            "50% for each, because the instructor reviews every attempt",
-            "100% for the practical task and 70% for the rest",
-            "80% for every module check, the practical task and the final exam"
+            "Confirm what happened so the rumours stop",
+            "You can’t discuss it; the manager takes questions",
+            "Describe the room so they know it is safe",
+            "Name the resident so neighbours can help"
           ],
-          "correctIndex": 3,
+          "correctIndex": 1,
           "points": 1,
-          "explanation": "All three assessments share one bar: 80%. A missed step on a trauma site can hurt someone, so a near miss in a check is a signal to revisit the lesson."
+          "explanation": "The job is confidential. Do not confirm a death, describe the room or name anyone; say you cannot discuss the job and that the property manager can take questions."
         }
       ]
     },
@@ -704,7 +704,7 @@
         {
           "questionText": "Which hazard does Safe Work Australia name that is central to trauma work?",
           "options": [
-            "Exposure to loud music on site",
+            "Lifting light equipment cases from the van",
             "Long commutes to and from the depot",
             "Working at a computer for long hours",
             "Exposure to traumatic events or materials"
