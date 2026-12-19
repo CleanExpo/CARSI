@@ -17,8 +17,8 @@
      "options": [
       "Follow this course instead",
       "Follow the regulator's guidance",
-      "Choose the cheaper option",
-      "Ask the property owner"
+      "Follow your employer's practice",
+      "Follow the principal contractor"
      ],
      "correctIndex": 1,
      "points": 1,
@@ -122,7 +122,7 @@
       "Stop and raise it",
       "Wear a dust mask",
       "Finish then report it",
-      "Do it very quickly"
+      "Do as you're told"
      ],
      "correctIndex": 0,
      "points": 1,
@@ -141,10 +141,10 @@
     {
      "questionText": "Why is PPE the last control in the hierarchy?",
      "options": [
-      "It is not legally allowed",
+      "It is the least comfortable",
       "It replaces all engineering controls",
       "It protects only the wearer",
-      "It is always too costly"
+      "It costs the most overall"
      ],
      "correctIndex": 2,
      "points": 1,
@@ -154,9 +154,9 @@
     {
      "questionText": "Which of these is a situation in which controls must be reviewed under r 38?",
      "options": [
-      "The job invoice is sent",
-      "A worker takes annual leave",
-      "The client pays a deposit",
+      "The annual review date arrives",
+      "The insurer approves the scope",
+      "The job runs over budget",
       "A new hazard is identified"
      ],
      "correctIndex": 3,
@@ -196,7 +196,7 @@
       "Continue but add a note",
       "Finish then update the SWMS",
       "Stop the work when safe",
-      "Ask the client to sign"
+      "Supervise the crew more closely"
      ],
      "correctIndex": 2,
      "points": 1,
@@ -247,7 +247,7 @@
      "options": [
       "Internal job record only",
       "The insurer's written report",
-      "The final job invoice",
+      "The homeowner's written summary",
       "The client's written report"
      ],
      "correctIndex": 0,
@@ -293,10 +293,10 @@
     {
      "questionText": "Why must fire-damaged cement sheet be treated as the higher risk?",
      "options": [
-      "It is always harmless",
+      "It contains more asbestos",
       "It may become friable",
-      "It cuts more easily",
-      "It weighs much more"
+      "The insurer requires it",
+      "Regulators must inspect it"
      ],
      "correctIndex": 1,
      "points": 1,
@@ -333,7 +333,7 @@
      "questionText": "Why should a legacy engineered stone benchtop be removed whole rather than cut?",
      "options": [
       "Cutting voids the insurance",
-      "Whole tops weigh less",
+      "Cutting damages the cabinetry",
       "Cutting makes silica dust",
       "Cutting is always banned"
      ],
@@ -358,10 +358,10 @@
     {
      "questionText": "What must a chemical you decant into a spray bottle on site carry?",
      "options": [
-      "The owner's name only",
+      "A handwritten name only",
       "A GHS 7 label",
       "A colour code only",
-      "A price sticker only"
+      "The SDS taped on"
      ],
      "correctIndex": 1,
      "points": 1,
@@ -458,10 +458,10 @@
     {
      "questionText": "What does Safe Work Australia's heat guide say about heavy protective clothing and masks?",
      "options": [
-      "They stop all heat illness completely",
-      "They replace all drinking water breaks",
+      "They let sweat evaporate more freely",
+      "They reduce sweating and fluid loss",
       "They trap heat near the body",
-      "They always keep workers much cooler"
+      "They matter only above 35 °C"
      ],
      "correctIndex": 2,
      "points": 1,
@@ -472,9 +472,9 @@
      "questionText": "Why do people and equipment move one way through the work zones?",
      "options": [
       "To keep contamination contained inside",
-      "To please the building manager",
-      "To shorten the job invoice",
-      "To save time on breaks"
+      "To speed up equipment changeovers",
+      "To meet the insurer's requirements",
+      "To keep fire exits clear"
      ],
      "correctIndex": 0,
      "points": 1,
@@ -484,10 +484,10 @@
     {
      "questionText": "What must happen before a surface is disinfected?",
      "options": [
-      "Fresh paint coat",
+      "Thorough drying first",
       "Detergent cleaning first",
-      "Full day drying",
-      "No preparation needed"
+      "Antimicrobial fogging first",
+      "Bleach pre-spray first"
      ],
      "correctIndex": 1,
      "points": 1,
@@ -497,10 +497,10 @@
     {
      "questionText": "According to the ACCC, what must a business be able to do with any claim it advertises?",
      "options": [
-      "Insure the claim",
+      "Register the claim",
       "Prove the claim",
-      "Delay the claim",
-      "Repeat the claim"
+      "Explain the claim",
+      "Footnote the claim"
      ],
      "correctIndex": 1,
      "points": 1,
@@ -534,8 +534,8 @@
      "options": [
       "The switchboard is dry",
       "Nothing about its safety",
-      "Only the RCDs work",
-      "It is completely safe"
+      "The RCDs are working",
+      "That circuit is safe"
      ],
      "correctIndex": 1,
      "points": 1,
@@ -560,8 +560,8 @@
      "options": [
       "Radio, ladder, torch, gloves",
       "Permit, testing, standby, rescue",
-      "Mask, boots, hat, vest",
-      "Sign, photo, invoice, key"
+      "Respirator, harness, lighting, radio",
+      "Permit, signage, fan, gloves"
      ],
      "correctIndex": 1,
      "points": 1,
@@ -586,7 +586,7 @@
      "options": [
       "Sand the wall lining",
       "Run air movers directly",
-      "Paint over the growth",
+      "Spray it with bleach",
       "Control the moisture source"
      ],
      "correctIndex": 3,
@@ -598,9 +598,9 @@
      "questionText": "What does Safe Work Australia's heat guide say about acclimatisation?",
      "options": [
       "It is not reliable",
-      "It replaces drinking water",
+      "It replaces rest breaks",
       "It takes one day",
-      "It removes all risk"
+      "It lasts all summer"
      ],
      "correctIndex": 0,
      "points": 1,
@@ -645,9 +645,9 @@
     {
      "questionText": "What must a first aid arrangement provide under r 42 of the model WHS Regulations?",
      "options": [
-      "An ambulance parked near the site",
-      "A doctor on every job site",
-      "A registered nurse for each crew",
+      "A defibrillator on every job site",
+      "A first aid kit in vehicles",
+      "An emergency number posted on site",
       "Equipment, access and trained first aiders"
      ],
      "correctIndex": 3,
@@ -658,10 +658,10 @@
     {
      "questionText": "Which of these must an emergency plan provide for under r 43?",
      "options": [
-      "Invoicing procedures",
+      "Return-to-work procedures",
       "Evacuation procedures",
-      "Parking procedures",
-      "Marketing procedures"
+      "Insurance-claim procedures",
+      "Waste-disposal procedures"
      ],
      "correctIndex": 1,
      "points": 1,
@@ -671,10 +671,10 @@
     {
      "questionText": "Why does a remote farm job change the first aid plan?",
      "options": [
-      "Mobile coverage is always perfect",
-      "Remote jobs need no kit",
+      "The farmer must provide it",
+      "Fewer first aiders are needed",
       "Treatment may be far away",
-      "Ambulances never attend rural farms"
+      "The client's kit covers everyone"
      ],
      "correctIndex": 2,
      "points": 1,
@@ -685,9 +685,9 @@
      "questionText": "Which are the three categories of notifiable incident under the model WHS Act?",
      "options": [
       "Death, serious injury, dangerous incident",
-      "Theft, property damage, client complaint",
-      "Heavy rain, strong wind, hail",
-      "Late start, sick leave, overtime"
+      "Death, lost-time injury, near miss",
+      "Serious injury, near miss, damage",
+      "Death, first-aid injury, hazard report"
      ],
      "correctIndex": 0,
      "points": 1,
@@ -736,10 +736,10 @@
     {
      "questionText": "Which work-related illness is notifiable in New Zealand and important for sewage work?",
      "options": [
-      "A mild cold",
-      "A small bruise",
+      "A heat rash",
+      "A sprained wrist",
       "A serious infection",
-      "A minor headache"
+      "A minor cut"
      ],
      "correctIndex": 2,
      "points": 1,
@@ -749,7 +749,7 @@
     {
      "questionText": "Which number do you phone to notify WorkSafe New Zealand of a work death?",
      "options": [
-      "Dial 000 instead",
+      "13 10 50",
       "13 11 26",
       "0800 030 040",
       "0800 764 766"
@@ -764,7 +764,7 @@
      "options": [
       "The engineered stone ban",
       "Providing first aid equipment",
-      "Eliminating or minimising risks",
+      "Notifying a work death",
       "Preserving an incident site"
      ],
      "correctIndex": 0,
@@ -775,7 +775,7 @@
     {
      "questionText": "What changed for Australian exposure standards on 1 December 2026?",
      "options": [
-      "They were all abolished",
+      "They moved into codes",
       "They became exposure limits",
       "They were all halved",
       "They became optional guidance"
@@ -816,7 +816,7 @@
      "options": [
       "At least 1% crystalline silica",
       "Any material containing some cement",
-      "Any visible white dust particles",
+      "At least 5% crystalline silica",
       "At least 10% crystalline silica"
      ],
      "correctIndex": 0,
