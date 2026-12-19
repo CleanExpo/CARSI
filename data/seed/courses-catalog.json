@@ -6116,7 +6116,7 @@
    "status": "draft",
    "priceAud": "99",
    "isFree": false,
-   "durationHours": 2,
+   "durationHours": 1.5,
    "level": "Foundational",
    "category": "Health & Safety",
    "tags": [
