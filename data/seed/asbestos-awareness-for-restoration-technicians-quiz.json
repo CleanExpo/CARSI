@@ -1,123 +1,717 @@
 {
   "version": 1,
   "courseSlug": "asbestos-awareness-for-restoration-technicians",
+  "status": "draft",
+  "note": "Wave 2 (GP-853). Six module checks and a final check. 80% pass mark, 3 attempts. Options in each question share a word count.",
   "quizzes": [
     {
-      "quizId": "77d42a0f-2ae0-4040-ac4c-9243665a6ce9",
-      "lessonTitle": "Where to get help and stay current",
-      "title": "Asbestos Awareness for Restoration Technicians — Knowledge Check",
+      "quizId": "95bd2af9-3ffd-5ff6-8033-f32ac8f44719",
+      "lessonTitle": "Module 1 check",
+      "title": "Asbestos Awareness for Restoration — Module 1 check",
       "passPercentage": 80,
       "attemptsAllowed": 3,
       "questions": [
         {
-          "questionText": "What does this awareness course authorise you to do?",
+          "questionText": "What does this awareness course not train you to do?",
           "options": [
-            "Remove non-friable asbestos up to 10 m² on any job",
-            "Sample and identify asbestos yourself",
-            "Recognise likely asbestos and respond correctly — it does NOT licence you to sample, remove or work on asbestos",
-            "Supervise a licensed asbestos removalist"
+            "Recognise likely asbestos materials",
+            "Sample or remove asbestos",
+            "Stop work and escalate",
+            "Isolate the affected area"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "The course builds recognition and the correct response. Sampling and removal are work for competent and licensed professionals."
+        },
+        {
+          "questionText": "Who may remove asbestos-containing material that needs a licence?",
+          "options": [
+            "The householder or tenant",
+            "A licensed asbestos removalist",
+            "An experienced restoration technician",
+            "The insurer's loss adjuster"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Licensed removal work is done only by a removalist holding the right class of asbestos removal licence."
+        },
+        {
+          "questionText": "An owner asks you to pull down a sagging 1970s ceiling so it dries faster. What is right?",
+          "options": [
+            "Yes, it is much quicker",
+            "Yes, but wear gloves first",
+            "Not until it is checked",
+            "Only the wet half today"
           ],
           "correctIndex": 2,
-          "points": 1
+          "points": 1,
+          "explanation": "A 1970s ceiling may contain asbestos. Do not disturb it until a competent person has assessed it."
         },
         {
-          "questionText": "Can you confirm whether a material contains asbestos just by looking at it?",
+          "questionText": "Why can air movers make an asbestos disturbance worse?",
           "options": [
-            "Yes, experienced technicians can always tell by sight",
-            "No — only laboratory testing can confirm it, so suspect material is presumed to be asbestos until confirmed otherwise",
-            "Yes, if it is grey and fibrous",
-            "Only if it is broken"
-          ],
-          "correctIndex": 1,
-          "points": 1
-        },
-        {
-          "questionText": "What is the difference between friable and non-friable (bonded) asbestos?",
-          "options": [
-            "Friable is safe; non-friable is dangerous",
-            "They are the same thing",
-            "Friable can be crumbled to powder by hand and releases fibres very easily (higher risk); non-friable is bound in a matrix and is lower risk while intact but dangerous when broken or cut",
-            "Non-friable cannot contain asbestos"
+            "They cool rooms down",
+            "They turn fibres gaseous",
+            "They spread released fibres",
+            "They make sheets heavier"
           ],
           "correctIndex": 2,
-          "points": 1
+          "points": 1,
+          "explanation": "Moving air carries any released fibres through the rest of the building."
         },
         {
-          "questionText": "Why is restoration work a particular asbestos risk?",
+          "questionText": "When do asbestos-related diseases often first appear after exposure?",
           "options": [
-            "Because restoration only happens in new buildings",
-            "Because water, fire and storm damage break, cut, wet and pull apart the very materials that often contain asbestos, which can release fibres",
-            "Because asbestos is added during restoration",
-            "It is not a risk at all"
+            "20 to 30 years later",
+            "On the same working day",
+            "Exactly one year later on",
+            "Within the very first week"
           ],
-          "correctIndex": 1,
-          "points": 1
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "Symptoms often appear 20 to 30 years after exposure, so nobody feels sick on the day."
         },
         {
-          "questionText": "A building from which era should be presumed to contain asbestos-containing materials unless shown otherwise?",
+          "questionText": "In New Zealand, a business is paid to work on asbestos in a home. What is the home then?",
           "options": [
-            "Built after 2010",
-            "Built or renovated before the 2003 ban (especially before the late 1980s)",
-            "Only buildings built this year",
-            "Age makes no difference"
+            "A workplace for the work",
+            "Outside the reach of WorkSafe",
+            "A public place by law",
+            "Exempt from all the regulations"
           ],
-          "correctIndex": 1,
-          "points": 1
-        },
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "WorkSafe New Zealand says the home becomes a workplace for the duration of the paid work."
+        }
+      ]
+    },
+    {
+      "quizId": "932341a2-42dc-51a5-b437-340be8785c7d",
+      "lessonTitle": "Module 2 check",
+      "title": "Asbestos Awareness for Restoration — Module 2 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
         {
-          "questionText": "What is the safe level of asbestos exposure?",
+          "questionText": "Which description matches friable asbestos?",
           "options": [
-            "A small amount each day is fine",
-            "There is no known safe level of exposure — the risk comes from disturbing ACM and releasing fibres",
-            "Exposure is only harmful above a set number of hours",
-            "Any exposure outdoors is safe"
+            "Crumbles by hand pressure",
+            "Any material painted grey",
+            "Only material laid outdoors",
+            "Fibres locked in cement"
           ],
-          "correctIndex": 1,
-          "points": 1
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "Friable means in powder form, or able to be crumbled, pulverised or reduced to powder by hand pressure when dry."
         },
         {
-          "questionText": "Under Australian WHS law, who may remove FRIABLE asbestos?",
+          "questionText": "A fibro eave sheet has been burnt in a house fire. How should you treat it?",
           "options": [
-            "Any restoration technician",
-            "Anyone with a White Card",
-            "Only a removalist holding a Class A asbestos removal licence",
-            "No licence is needed for friable asbestos"
-          ],
-          "correctIndex": 2,
-          "points": 1
-        },
-        {
-          "questionText": "You should check for which document before starting work in an older building, as it records known asbestos locations?",
-          "options": [
-            "The building&rsquo;s original sales brochure",
-            "An asbestos register (and management plan) — workplaces built before 2004 are generally required to have one",
-            "The council rates notice",
-            "The manufacturer&rsquo;s warranty"
-          ],
-          "correctIndex": 1,
-          "points": 1
-        },
-        {
-          "questionText": "You uncover broken sheeting of unknown origin in a pre-1990 bathroom during a water-damage job. What is the correct response?",
-          "options": [
-            "Sand a small area to see if it is asbestos",
-            "Sweep it up quickly and bin it",
-            "Stop, do not disturb it, isolate the area, and report/escalate to a licensed asbestos assessor and, if needed, a licensed removalist — following the site&rsquo;s asbestos management plan",
-            "Water-blast it to remove the dust"
+            "As sound, paint over",
+            "As safe, keep working",
+            "As higher risk, escalate",
+            "As waste, bin it"
           ],
           "correctIndex": 2,
-          "points": 1
+          "points": 1,
+          "explanation": "Fire and other damage can break the bond in non-friable material. Treat damaged suspect material as the higher risk and escalate."
         },
         {
-          "questionText": "For current, authoritative asbestos requirements on an Australian job, you should rely on:",
+          "questionText": "Australian guidance says homes built before which year are likely to contain asbestos?",
           "options": [
-            "US EPA asbestos guidance",
-            "Your state/territory WHS regulator, Safe Work Australia codes, and ASEA — confirming current rules for each job and location",
-            "A general internet search",
-            "Whatever the last technician told you"
+            "Before 1970",
+            "Before 1960",
+            "Before 2010",
+            "Before 1990"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "Australian guidance says homes built before 1990 are likely to contain asbestos, and homes renovated between 1990 and 2004 may."
+        },
+        {
+          "questionText": "Which New Zealand building date does WorkSafe use as the asbestos age line?",
+          "options": [
+            "1 January 2000",
+            "1 January 1980",
+            "1 January 2010",
+            "1 January 1990"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "WorkSafe New Zealand advises that buildings built before 1 January 2000 probably contain some asbestos."
+        },
+        {
+          "questionText": "Which of these is a common location for asbestos in older homes?",
+          "options": [
+            "Modern aluminium window frames",
+            "Glass shower screen panels",
+            "Stainless steel kitchen sinks",
+            "Eaves and soffit linings"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "Eaves and soffits are listed in Australian and New Zealand guidance as common asbestos locations."
+        },
+        {
+          "questionText": "Why is a building built after the ban a lower risk rather than no risk?",
+          "options": [
+            "Fibres decay within years",
+            "Old material can remain",
+            "New buildings are tested",
+            "Bans apply only outdoors"
           ],
           "correctIndex": 1,
-          "points": 1
+          "points": 1,
+          "explanation": "Older materials can be reused or left behind, and products containing asbestos have still turned up since the ban."
+        }
+      ]
+    },
+    {
+      "quizId": "955d1e8a-5c23-51b9-90be-c688872a6d5c",
+      "lessonTitle": "Module 3 check",
+      "title": "Asbestos Awareness for Restoration — Module 3 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "A worker breathes in fibres on a job in December 2026 and feels well. When could disease first show?",
+          "options": [
+            "Within one week only",
+            "By late 2027 only",
+            "Between 2046 and 2056",
+            "Never, feeling well now"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "Asbestos-related disease often first shows 20 to 30 years after exposure: for a December 2026 exposure, between 2046 and 2056. Feeling well today proves nothing."
+        },
+        {
+          "questionText": "Which list names diseases caused by breathing in asbestos fibres?",
+          "options": [
+            "Asthma, hay fever, influenza",
+            "Dermatitis, eczema, skin hives",
+            "Tinnitus, vertigo, migraine headaches",
+            "Asbestosis, lung cancer, mesothelioma"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "Safe Work Australia lists asbestosis, lung cancer and mesothelioma; the national agency also lists cancer of the larynx and ovary."
+        },
+        {
+          "questionText": "Why does the 2003 Australian ban not make a 1978 building safe?",
+          "options": [
+            "Fibres decay over time",
+            "It removed only roofs",
+            "It applied only offices",
+            "Old material stays put"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "The ban stopped new asbestos being imported, used or installed. Materials installed before it can still be in the building."
+        },
+        {
+          "questionText": "What does New Zealand's 2016 prohibition order ban?",
+          "options": [
+            "Owning any building with asbestos",
+            "Importing asbestos-containing goods without permit",
+            "Painting over fibre cement sheet",
+            "Selling houses built before 2000"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "The order, in force from 1 October 2016, prohibits importing goods that contain asbestos unless a permit authorises it."
+        },
+        {
+          "questionText": "What is the Australian workplace exposure limit (WEL) for airborne asbestos?",
+          "options": [
+            "50 fibres/mL over 8 hours",
+            "1 fibre/mL over 24 hours",
+            "0.1 fibres/mL over 8 hours",
+            "5 fibres/mL over 1 hour"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "Since 1 December 2026 Australia uses workplace exposure limits (WELs). The WEL for asbestos is 0.1 fibres per millilitre of air as an 8-hour time-weighted average, the same value as the old exposure standard."
+        },
+        {
+          "questionText": "Who must pay for health monitoring for workers exposed to asbestos?",
+          "options": [
+            "The worker from their wages",
+            "The client who owns it",
+            "The business that employs them",
+            "The regulator in each state"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "Safe Work Australia says the business must provide and pay for health monitoring for workers who work with, or could be exposed to, asbestos."
+        }
+      ]
+    },
+    {
+      "quizId": "43ec099a-d696-5797-a3be-90b728b9ee3a",
+      "lessonTitle": "Module 4 check",
+      "title": "Asbestos Awareness for Restoration — Module 4 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Which licence is needed to remove any amount of friable asbestos?",
+          "options": [
+            "Class B removal licence",
+            "An asbestos assessor licence",
+            "Class A removal licence",
+            "No licence required here"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "Friable asbestos, in any amount, must be removed by a Class A licence holder."
+        },
+        {
+          "questionText": "What may a Class B licence holder remove?",
+          "options": [
+            "Friable asbestos of any size",
+            "Nothing without an assessor present",
+            "Only loose-fill roof insulation material",
+            "Over 10 m² of non-friable"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "A Class B licence covers more than 10 m² of non-friable asbestos and the dust and debris that goes with it. It does not cover friable work."
+        },
+        {
+          "questionText": "Which two methods must never be used on asbestos in Australia or New Zealand?",
+          "options": [
+            "High-pressure water and compressed air",
+            "Hand tools and damp wiping",
+            "Plastic sheeting and warning signs",
+            "Respirators and long disposable coveralls"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "High-pressure water spray and compressed air are prohibited on asbestos under both the Australian and New Zealand regulations."
+        },
+        {
+          "questionText": "How long before licensed removal must the regulator normally be notified?",
+          "options": [
+            "At least 30 days",
+            "At least 1 day",
+            "At least 5 days",
+            "No notice needed ever"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "In both Australia and New Zealand the regulator must normally be notified at least five days before licensed removal starts."
+        },
+        {
+          "questionText": "A builder says your crew can remove 8 m² of broken fibro because it is under 10 m². What is right?",
+          "options": [
+            "Hose it down well",
+            "Sweep it up first",
+            "Leave it and escalate",
+            "Remove it with care"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "The material is broken and unidentified, may no longer be non-friable, and removal is never an awareness-level task. Leave it and escalate."
+        },
+        {
+          "questionText": "After licensed removal, when may restoration restart in the affected room?",
+          "options": [
+            "After one week passes",
+            "After the client agrees",
+            "After the removalist leaves",
+            "After clearance is given"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "The area should not be reoccupied, and restoration should not restart in it, until the clearance inspection has been done and clearance given."
+        },
+        {
+          "questionText": "Under the model WHS Regulations, how often must an asbestos management plan be reviewed at least?",
+          "options": [
+            "Every ten years",
+            "Never after writing",
+            "Every twenty years",
+            "Every five years"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "The plan must be reviewed at least every five years, and sooner if something changes."
+        },
+        {
+          "questionText": "Who may see a workplace's asbestos register?",
+          "options": [
+            "Only the state WHS regulator",
+            "Only the original building company",
+            "Only the owner of building",
+            "Workers and businesses working there"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "Workers, health and safety representatives, and businesses that carry out or plan to carry out work there must have access."
+        },
+        {
+          "questionText": "While licensed removal is under way, who controls the removal area?",
+          "options": [
+            "The property's neighbours",
+            "The restoration technician",
+            "The insurance company",
+            "The licensed removalist"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "The licensed removalist controls the removal area. You do not enter unless invited, trained and equipped."
+        }
+      ]
+    },
+    {
+      "quizId": "ed7afa3c-34cb-5603-8c3a-1803b8a63c3d",
+      "lessonTitle": "Module 5 check",
+      "title": "Asbestos Awareness for Restoration — Module 5 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "How can you confirm that a material contains asbestos?",
+          "options": [
+            "Laboratory analysis of sample",
+            "Scratch it with keys",
+            "Look closely at it",
+            "Check its paint colour"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "Asbestos cannot be identified by looking. Only laboratory analysis of a sample taken by a competent person confirms it."
+        },
+        {
+          "questionText": "What should you do first when a suspect sheet snaps during your work?",
+          "options": [
+            "Vacuum the floor",
+            "Stop the task",
+            "Finish the cut",
+            "Sweep the pieces"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Stop first. Then do not disturb, isolate the area and escalate to your supervisor."
+        },
+        {
+          "questionText": "Why do you switch off air movers near disturbed suspect material?",
+          "options": [
+            "Moving air spreads fibres",
+            "They dry too fast",
+            "The noise upsets clients",
+            "They use much power"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "Moving air can carry any released fibres through the rest of the building."
+        },
+        {
+          "questionText": "After a hailstorm, a homeowner is pressure-cleaning broken fibro off the driveway. What is right?",
+          "options": [
+            "Help them finish faster",
+            "Bag it for them",
+            "Lend them more hose",
+            "Ask them to stop"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "High-pressure water spreads asbestos residue and can contaminate neighbouring properties. Ask them to stop and escalate."
+        },
+        {
+          "questionText": "A register covers a block's common property but not the unit you are working in. What does it mean?",
+          "options": [
+            "Treat unit materials suspect",
+            "The register is illegal",
+            "Only floors need checking",
+            "The unit is cleared"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "A register that does not cover the area you are working in does not clear it. Treat suspect materials there as asbestos and escalate."
+        },
+        {
+          "questionText": "Which line belongs in a technician's suspect asbestos record?",
+          "options": [
+            "Looked fine, so finished the job",
+            "Probably asbestos, the client was told",
+            "Grey sheet, 0.5 m², not sampled",
+            "Definitely not asbestos, so carried on"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "Record facts, not conclusions: what you saw, its size and that it was not sampled. Only a laboratory can confirm asbestos."
+        },
+        {
+          "questionText": "Which step comes straight after stopping when you suspect asbestos was disturbed?",
+          "options": [
+            "Do not disturb it",
+            "Restart once it settles",
+            "Sweep up the debris",
+            "Vacuum the work area"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "The order is stop, do not disturb, isolate, escalate. Never sweep or vacuum suspect debris."
+        },
+        {
+          "questionText": "What does the national agency say disasters can do to bonded asbestos?",
+          "options": [
+            "Turn asbestos into cement",
+            "Make fibres completely harmless",
+            "Wash every fibre away",
+            "Loosen previously bonded fibres"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "Fires, floods, storms and cyclones can damage asbestos materials and loosen previously bonded fibres."
+        },
+        {
+          "questionText": "Where must suspect asbestos storm debris never be put?",
+          "options": [
+            "Behind a signed barrier",
+            "Away from small children",
+            "Where it first fell",
+            "Household or ordinary skips"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "Asbestos waste must not go in household bins or ordinary skip bins, and must not be buried on the property."
+        },
+        {
+          "questionText": "In New Zealand, wet damaged asbestos is less dangerous. What happens as it dries?",
+          "options": [
+            "It becomes fully bonded",
+            "Fibres can become airborne",
+            "It sweeps up safely",
+            "It stops being asbestos"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "WorkSafe New Zealand notes that fibres can become airborne once damaged asbestos dries."
+        },
+        {
+          "questionText": "What should you write if a competent person has not tested a material?",
+          "options": [
+            "Definitely not asbestos material",
+            "Safe, so work continued",
+            "Not sampled, presumed asbestos",
+            "Definitely asbestos, now confirmed"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "Write facts, not conclusions. Only a laboratory can confirm asbestos, so record it as not sampled and presumed."
+        },
+        {
+          "questionText": "Who updates a commercial client's asbestos register when your crew finds new suspect material?",
+          "options": [
+            "The next trade there",
+            "The client controlling it",
+            "The technician on site",
+            "A regulator site inspector"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "The register belongs to the person who manages or controls the workplace. Your company tells the client so they can have it assessed and updated."
+        }
+      ]
+    },
+    {
+      "quizId": "67e62e82-5024-5cf5-8e63-63042e44e605",
+      "lessonTitle": "Module 6 check",
+      "title": "Asbestos Awareness for Restoration — Module 6 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Who do you contact first when you find suspect asbestos on a job?",
+          "options": [
+            "The client's insurer first",
+            "The local council office",
+            "Your own supervisor first",
+            "A labourer to tidy"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "Your supervisor and your company's asbestos procedure come first. They know which assessors and licensed removalists the business uses and how to handle the client and insurer."
+        },
+        {
+          "questionText": "What does Safe Work Australia do, compared with a state WHS regulator?",
+          "options": [
+            "Enforces the law on every site",
+            "Develops model laws, does not enforce",
+            "Issues all asbestos removal licences nationally",
+            "Inspects each job before work starts"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Safe Work Australia develops the model WHS laws, Codes of Practice and national guidance; it does not enforce them on site. State and territory regulators administer and enforce the law."
+        },
+        {
+          "questionText": "A rule in this course differs from the regulator's current website. Which do you follow?",
+          "options": [
+            "This course's printed rule",
+            "Whatever the client prefers",
+            "Whichever is quicker today",
+            "The regulator's current rule"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "Asbestos rules are set by law and can change. If what you read differs from this course, the regulator's current rule wins. Note the date you checked."
+        },
+        {
+          "questionText": "A job needs more than 10 m² of non-friable asbestos removed. Which licence does the removalist need?",
+          "options": [
+            "No licence is needed here",
+            "Class B or Class A",
+            "Only an assessor's licence held",
+            "A building licence will do"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "More than 10 m² of non-friable asbestos needs at least a Class B removal licence; a Class A licence covers it too. An assessor's licence is for air monitoring and Class A clearance, not removal."
+        },
+        {
+          "questionText": "At a minimum, how often should you check the regulator's asbestos page?",
+          "options": [
+            "Only when first employed there",
+            "Every five years or so",
+            "At least once a year",
+            "Never, the course covers it"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "Check when you start work in a new state or in New Zealand, when a client quotes a rule you have not heard of, and at least once a year. Note the date you checked."
+        }
+      ]
+    },
+    {
+      "quizId": "77d42a0f-2ae0-4040-ac4c-9243665a6ce9",
+      "lessonTitle": "Final check: Asbestos Awareness",
+      "title": "Asbestos Awareness for Restoration — Final check: Asbestos Awareness",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "What does this awareness course qualify you to do?",
+          "options": [
+            "Recognise risk and respond correctly",
+            "Take and test material samples",
+            "Remove small areas of fibro",
+            "Issue clearance certificates after work"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "The course builds recognition and the correct response. It does not qualify anyone to sample, remove or clear asbestos."
+        },
+        {
+          "questionText": "When in doubt about a material, what is the working rule?",
+          "options": [
+            "Ask the householder first",
+            "Presume it is asbestos",
+            "Presume it is safe",
+            "Test it by hand"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "If in doubt, presume it is asbestos and leave it undisturbed until a competent person confirms otherwise."
+        },
+        {
+          "questionText": "Under the model WHS Regulations, which workplace buildings need an asbestos register?",
+          "options": [
+            "Only buildings with tiled roofs",
+            "Built after 1 January 2010",
+            "Built before 31 December 2003",
+            "Only buildings over five storeys"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "Under the model WHS Regulations, workplace buildings constructed before 31 December 2003 need a register; Queensland uses 1990 as its cut-off."
+        },
+        {
+          "questionText": "Which Australian jurisdiction requires a licence for any asbestos removal?",
+          "options": [
+            "State of Western Australia",
+            "The Northern Territory government",
+            "The Australian Capital Territory",
+            "State of South Australia"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "Safe Work Australia notes that the ACT requires a licence to remove any amount of asbestos."
+        },
+        {
+          "questionText": "In Victoria, unlicensed non-friable removal is limited to 10 m² and what else?",
+          "options": [
+            "Two hours in each day",
+            "Ten hours in each week",
+            "One full day in seven",
+            "One hour in seven days"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "Victoria limits unlicensed removal to 10 m² or less in total and one hour or less of removal time in any seven days."
+        },
+        {
+          "questionText": "Who carries out clearance inspections after Class A removal?",
+          "options": [
+            "The property owner themselves",
+            "A licensed asbestos assessor",
+            "The removalist's own supervisor",
+            "The restoration crew leader"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "A licensed asbestos assessor does the clearance inspection and issues the clearance certificate after Class A work, in both Australia and New Zealand."
+        },
+        {
+          "questionText": "What must never happen to storm debris that may contain asbestos?",
+          "options": [
+            "Be kept damp outside",
+            "Be assessed by specialists",
+            "Go in household bins",
+            "Be kept fenced off"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "Asbestos waste must not go in household bins or ordinary skips, be dumped or be buried on the property."
+        },
+        {
+          "questionText": "What is the New Zealand exposure standard for airborne asbestos?",
+          "options": [
+            "1.0 fibres/mL over 1 hour",
+            "0.1 fibres/mL over 8 hours",
+            "0.5 fibres/mL over 4 hours",
+            "10 fibres/mL over 8 hours"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "The Asbestos Regulations 2016 set 0.1 respirable fibres per millilitre averaged over any 8-hour period, the same figure as the Australian workplace exposure limit."
+        },
+        {
+          "questionText": "In Queensland, buildings built before which year need an asbestos register?",
+          "options": [
+            "Before 1970",
+            "Before 1950",
+            "Before 1990",
+            "Before 2015"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "Safe Work Australia's register guide notes Queensland uses 1990 rather than 2004 as its cut-off."
+        },
+        {
+          "questionText": "Before demolishing or refurbishing a pre-2000 New Zealand structure, what must happen?",
+          "options": [
+            "The owner signs a waiver",
+            "A competent person inspects it",
+            "The council issues a fine",
+            "Workers wet the whole roof"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Regulation 20 of the Asbestos Regulations 2016 requires a competent person to inspect a pre-2000 structure for asbestos before demolition or refurbishment."
         }
       ]
     }
