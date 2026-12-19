@@ -21,8 +21,8 @@
 | 2 | | | | | |
 | 3 | | | | | |
 
-**Crew-hours** = total m² x crew-hours per m² (from your own records): ____ x ____ = ____
-**Working days** = crew-hours ÷ (crew size x hours per day): ____ ÷ (____ x ____) = ____
+**Person-hours** = total m² x person-hours per m² (from your own records): ____ x ____ = ____
+**Working days** = person-hours ÷ (crew size x hours per day): ____ ÷ (____ x ____) = ____
 
 ## Heat and entry plan
 

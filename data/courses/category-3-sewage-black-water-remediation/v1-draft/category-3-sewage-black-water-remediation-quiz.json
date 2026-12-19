@@ -195,7 +195,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "WorkSafe New Zealand recommends fit testing when the respirator is first provided and at least yearly, or after a significant facial change. In Australia, fit test before first use and after a facial change. Fit-check every time in both."
+          "explanation": "WorkSafe New Zealand recommends fit testing when the respirator is first provided and at least yearly, or after a significant facial change. In Australia, fit test before first use, for each new make, model or size, after a facial change, and again regularly by risk assessment (at least once a year in NSW; every one or two years in SA). Fit-check every time in both."
         },
         {
           "questionText": "What is the difference between a fit test and a fit check?",
@@ -429,7 +429,7 @@
           ],
           "correctIndex": 0,
           "points": 1,
-          "explanation": "Treat it as asbestos until checked. You cannot tell by looking, and in Australia a licence is needed to assess or remove asbestos. It never goes in the general skip."
+          "explanation": "Treat it as asbestos until checked. You cannot tell by looking, and in Australia removal is licensed work (any friable asbestos, more than 10 m2 of non-friable, or any amount in the ACT). It never goes in the general skip."
         },
         {
           "questionText": "About 400 L of wastewater is extracted with a 45 L recovery tank. How many tank-loads is that?",
@@ -551,9 +551,9 @@
         {
           "questionText": "What is a common reason a practical submission is sent back?",
           "options": [
-            "Too many dated and captioned photos",
+            "The file runs to more than ten pages",
             "No reason given for the category",
-            "Metric units are used throughout it",
+            "Photos were taken on a phone camera",
             "Every sum shows its working units"
           ],
           "correctIndex": 1,
@@ -633,7 +633,7 @@
           "explanation": "A business must eliminate or minimise the risk of fatigue, so far as is reasonably practicable."
         },
         {
-          "questionText": "Six homes total 271 m2. At 0.5 crew-hours per m2, a crew of four on 8-hour days needs about:",
+          "questionText": "Six homes total 271 m2. At 0.5 person-hours (labour-hours) per m2, a crew of four on 8-hour days needs about:",
           "options": [
             "5 working days",
             "1 working day",
@@ -642,7 +642,7 @@
           ],
           "correctIndex": 0,
           "points": 1,
-          "explanation": "271 x 0.5 = 135.5 crew-hours; 135.5 / (4 x 8) = 4.2, so about 5 working days."
+          "explanation": "271 x 0.5 = 135.5 person-hours (labour-hours); 135.5 / (4 x 8) = 4.2, so about 5 working days."
         },
         {
           "questionText": "A neighbour's storm pile with broken fibro sheets is next to your skip. You:",
@@ -812,14 +812,14 @@
         {
           "questionText": "In Australia, when is a tight-fitting respirator fit-tested?",
           "options": [
-            "Only when it starts to feel loose",
-            "Before first use, then after facial changes",
-            "Never, as the wearer checks it daily",
-            "Only when the insurer says it must"
+            "Once, before first use, and never again",
+            "First use, new model, face change, regularly",
+            "Only when it starts to feel loose on the face",
+            "Every five years, booked by the wearer"
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "SafeWork SA: workers pass a fit test before first wearing a tight-fitting respirator, and again after a facial change that may affect the seal. Fit-check each time it goes on."
+          "explanation": "SafeWork SA and SafeWork NSW: a competent person fit-tests before first use, each time a new make or model is issued and after a facial change that may affect the seal, then repeats it regularly by risk assessment (SA: for example every one or two years; NSW: at least once a year). Fit-check each time it goes on."
         },
         {
           "questionText": "What is the first step in the PPE removal order?",
