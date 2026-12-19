@@ -45,6 +45,13 @@ jobs:
       - name: Verify dependencies
         run: npm ls --omit=dev --depth=0 > verify-output.log
 
+      # Guard enumeration self-test (~4 min): moved here from Frontend Tests so it runs beside
+      # the other jobs instead of lengthening the longest one. This job is a required check
+      # (REQUIRED_CHECKS in scripts/ci/production-deploy-gate.mjs), so a failure still blocks
+      # the PR. It needs only the installed tree; verify-output.log above is gitignored.
+      - name: Guard enumeration self-test
+        run: npm run test:guard-enumeration
+
       - name: Upload verification report
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -75,18 +82,6 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
-
-      # Speed (speed/ci-parallel): the guard enumeration self-test takes ~4 min and only reads
-      # the tree, so it starts here in the background and the step "Guard enumeration
-      # self-test" below waits for it and fails the job on any non-zero exit. It runs in its
-      # own worktree of this exact commit (node_modules linked; it is gitignored), so the
-      # other steps in this job cannot change what it copies or scans.
-      - name: Guard enumeration self-test (start in background)
-        run: |
-          GE="$RUNNER_TEMP/guard-enum"
-          git worktree add --detach "$GE/tree" HEAD
-          ln -s "$GITHUB_WORKSPACE/node_modules" "$GE/tree/node_modules"
-          ( set +e; cd "$GE/tree" || { echo 97 > "$GE/rc"; exit; }; npm run test:guard-enumeration > "$GE/log" 2>&1; echo $? > "$GE/rc" ) &
 
       # Licence-critical: block copy that implies CARSI delivers IICRC
       # certification instead of IICRC CEC courses (Linear GP-451).
@@ -264,16 +259,6 @@ jobs:
 
       - name: Live buy-path guard self-test (GP-638)
         run: npm run test:live-buy-path
-
-      - name: Guard enumeration self-test
-        timeout-minutes: 15
-        run: |
-          GE="$RUNNER_TEMP/guard-enum"
-          while [ ! -s "$GE/rc" ]; do sleep 5; done
-          cat "$GE/log"
-          rc="$(cat "$GE/rc")"
-          echo "guard enumeration self-test exit code: $rc"
-          exit "$rc"
 
       # GP-680: the rule files moved to docs/agents/. Claude Code and Codex only auto-load
       # their own entry points, so .claude/CLAUDE.md and ./AGENTS.md
