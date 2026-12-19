@@ -1,0 +1,18 @@
+# Subfloor inspection sheet
+
+CARSI · Timber Floor Assessment and Restoration · Lesson 5.1
+
+Complete for every suspended timber floor.
+
+- [ ] Perimeter length (m) and NCC climate zone (or NZ floor area m²)
+- [ ] Vent count: clear / blocked / covered; free area per vent
+- [ ] Total open area vs the new-build reference figure
+- [ ] Ground: dry / damp / standing water; membrane present
+- [ ] Ground clearance measured (mm)
+- [ ] Bearer and joist readings at numbered points
+- [ ] Mould seen: yes / no (if yes, mould rule applies)
+- [ ] Recommendations given to owner in writing
+
+Job: ______________________  Date: ____________  Technician: ____________________
+
+This field tool supports the lesson. It does not replace a manufacturer's instructions, an SDS or a site's own rules.
