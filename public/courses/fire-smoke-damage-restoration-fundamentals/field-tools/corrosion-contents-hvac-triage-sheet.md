@@ -24,7 +24,7 @@
 | --- | --- | --- | --- | --- |
 | | | | | |
 
-Heavily affected food, cosmetics and medicines: discard (SME to confirm). Sentimental items: talk to the owner.
+Food, drinks and medicines exposed to fire, smoke or water: discard, including food in cans and jars (FSANZ; Fire and Emergency New Zealand). Photograph and list them first. Sentimental items: talk to the owner.
 
 ## HVAC check
 
