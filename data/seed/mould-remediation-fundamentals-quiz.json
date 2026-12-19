@@ -57,7 +57,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "Pre-1990 buildings may contain asbestos, you cannot tell by looking, and a licence is needed to assess or remove it."
+          "explanation": "Buildings from before 1990 may contain asbestos and you cannot tell by looking, so a competent person checks first. Removing friable asbestos, or more than 10 m² of non-friable asbestos, generally needs a licensed removalist. Some states and territories, and New Zealand, allow 10 m² or less of non-friable asbestos to be removed without a licence; the ACT does not. An assessor licence is needed for air monitoring and clearance on Class A (friable) removal, and in the ACT for identifying asbestos too. Booking a licensed assessor, as Priya did, is the careful choice. Check with your regulator."
         },
         {
           "questionText": "Why does the plumber repair the shower before remediation starts?",
@@ -645,7 +645,7 @@
           ],
           "correctIndex": 2,
           "points": 1,
-          "explanation": "SafeWork SA requires a fit test before a tight-fitting respirator is first worn. The fit check is done every time it goes on."
+          "explanation": "SafeWork SA requires a fit test before a tight-fitting respirator is first worn. A fit check should also be done every time it goes on."
         },
         {
           "questionText": "A scrubber draws 1.8 A and a dehumidifier 4.5 A at 230 V on one 10 A GPO. What is the total current?",

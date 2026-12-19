@@ -84,7 +84,8 @@ licensed S520"`**, which the validator accepts and ignores. Filter on it to buil
 | SafeWork SA — Fit testing and fit checking of RPE | A2 | fit test before first wear |
 | Safe Work Australia — Model WHS laws; Duties of a PCBU | A2 | all jurisdictions except Victoria; primary duty |
 | WorkSafe Victoria — Information for employers: OHS Act 2004 | A2 | eliminate risks at the source |
-| Safe Work Australia — Asbestos overview; NSW Government Asbestos — Tradespeople | A2 | cannot tell by looking; licence; pre-1990 buildings |
+| Safe Work Australia — Asbestos overview; NSW Government Asbestos — Tradespeople | A2 | cannot tell by looking; pre-1990 buildings |
+| Safe Work Australia — Asbestos, WHS duties; SafeWork NSW — Asbestos; Access Canberra — Asbestos licensing; NZ Asbestos Regulations 2016 (regs 27, 57) | A2 | removal licence limits (10 m² non-friable; ACT exception); assessor-licence tasks |
 | enHealth (Australian CDC) — Potential health effects of mould | A2 | higher-risk groups; no exposure limit or health guideline value |
 | NSW Health — Mould | A2 | most people will not have health problems from contact |
 | Better Health Channel (Vic) — Mould and your health | A2 | occupational hygienist; seek medical advice |
