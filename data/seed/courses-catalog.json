@@ -8667,7 +8667,6 @@
     "standardsReferenced": "Australian and New Zealand legislation and regulator guidance, each cited to a primary source in the lesson. AS/NZS standards are named only, never quoted.",
     "quizFile": "data/seed/assessment-drafts/whs-fundamentals-for-restoration-and-cleaning-professionals.quizzes.json",
     "humanReview": "REQUIRED before seeding: subject-matter expert review of every lesson, question, field tool and diagram, and founder sign-off on price and duration.",
-    "standard": "v1",
     "standardLevel": "L1-foundation",
     "rolePaths": [
      "new-technician",
