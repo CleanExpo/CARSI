@@ -28,7 +28,7 @@
           "options": [
             "No, because it is small",
             "Only if the HVAC runs",
-            "Only if insurers approve it",
+            "Only if the insurer approves it first",
             "Yes, because of the occupants"
           ],
           "correctIndex": 3,
@@ -148,7 +148,7 @@
           "options": [
             "Call 000, remove and cool them",
             "Give them a short break",
-            "Finish the task with them",
+            "Finish the task with them, then rest",
             "Send them home to rest"
           ],
           "correctIndex": 0,
@@ -276,7 +276,7 @@
           "questionText": "Is the 10 m² asbestos threshold permission for a mould crew to remove asbestos?",
           "options": [
             "No, it is a licensing rule",
-            "Yes, anything up to 10 m²",
+            "Yes, for anything up to 10 m² of sheet",
             "Yes, if it is wetted down",
             "Yes, if the crew wear P2"
           ],
@@ -288,7 +288,7 @@
           "questionText": "Asbestos-cement eaves of 11.7 m² must come out. Who removes them?",
           "options": [
             "A licensed asbestos removalist",
-            "Your crew under containment",
+            "Your own crew, working under containment",
             "The building owner first",
             "Any builder on site"
           ],
@@ -311,7 +311,7 @@
         {
           "questionText": "On a sewage job, why start drying only after soaked porous materials are out?",
           "options": [
-            "Dehumidifiers need space",
+            "Dehumidifiers need the floor space clear",
             "Drying takes longer",
             "Airflow spreads contamination",
             "Insurers require it"
@@ -323,14 +323,14 @@
         {
           "questionText": "What does the Immunisation Handbook recommend for sewage workers?",
           "options": [
-            "Hepatitis A vaccination",
+            "Hepatitis A and tetanus",
             "Annual flu vaccination",
-            "Tetanus every year",
-            "No vaccine needed"
+            "Annual hepatitis B booster",
+            "No vaccine is needed"
           ],
           "correctIndex": 0,
           "points": 1,
-          "explanation": "The Australian Immunisation Handbook recommends hepatitis A vaccine for plumbers and sewage workers."
+          "explanation": "The Australian Immunisation Handbook recommends hepatitis A and tetanus (dT or dTpa) vaccines for plumbers and other workers in regular contact with untreated sewage."
         },
         {
           "questionText": "Plasterboard comes out to 1.8 m on 96 m of wall, both faces. About how much?",
@@ -467,7 +467,7 @@
             "It wastes the client's power",
             "It makes too much noise",
             "It spreads spores through ducts",
-            "It upsets the zone manometer"
+            "It upsets the zone manometer readings"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -526,7 +526,7 @@
           "options": [
             "They dry air faster",
             "It saves hire costs",
-            "It quietens the site",
+            "It keeps the site quieter for neighbours",
             "Start-up current is higher"
           ],
           "correctIndex": 3,
@@ -711,7 +711,7 @@
           "questionText": "Who confirms the clearance on a job with an independent hygienist?",
           "options": [
             "The hygienist, after your own check",
-            "Your technician, on the last shift",
+            "Your lead technician, on the last shift",
             "The insurer's builder, by phone",
             "The building manager, by eye"
           ],
@@ -736,7 +736,7 @@
           "options": [
             "A pass mark on its own",
             "Proving nobody will get sick",
-            "Replacing a visual inspection",
+            "Replacing a visual inspection of the area",
             "A snapshot to compare with other samples"
           ],
           "correctIndex": 3,
@@ -816,7 +816,7 @@
           "explanation": "Mark opinions as opinions and stay inside your competence. Link every finding to a record. Assume everyone with a stake will read the report."
         },
         {
-          "questionText": "A tenant reported a smell on 14 January. The first readings were on 3 March. How many days passed before anyone measured?",
+          "questionText": "A tenant reported a smell on 14 January 2027. The first readings were on 3 March 2027. How many days passed before anyone measured?",
           "options": [
             "38 days",
             "45 days",
@@ -825,7 +825,7 @@
           ],
           "correctIndex": 2,
           "points": 1,
-          "explanation": "17 days left in January, 28 in February and 3 in March: 17 + 28 + 3 = 48 days."
+          "explanation": "17 days left in January, 28 in February (2027 is not a leap year) and 3 in March: 17 + 28 + 3 = 48 days."
         },
         {
           "questionText": "A plasterboard point reads 41% WME against a dry reference of 12% WME in the same wall. What does the report say?",
@@ -995,7 +995,7 @@
         {
           "questionText": "After a notifiable incident in Australia, what may you still do at the site before an inspector arrives?",
           "options": [
-            "Clear everything away so work can restart",
+            "Clear everything away so normal work can restart quickly",
             "Help an injured person and make the site safe",
             "Repair the equipment involved",
             "Nothing at all"
@@ -1010,7 +1010,7 @@
             "Within 7 days",
             "At the end of the job",
             "As soon as possible after becoming aware of it",
-            "Only if a worker is off work for a week"
+            "Only if a worker is off work for a week or more"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -1114,7 +1114,7 @@
           "options": [
             "It turns a filter failure into a quick swap",
             "It lets you ignore the plate rating",
-            "It replaces the need for a manometer",
+            "It replaces the need for a zone manometer on site",
             "It allows fewer zones to be sealed"
           ],
           "correctIndex": 0,
@@ -1149,7 +1149,7 @@
           "questionText": "Who may work on the refrigerant circuit of an air-conditioning unit?",
           "options": [
             "A technician with an ARC refrigerant handling licence",
-            "Any trained remediation technician",
+            "Any remediation technician trained in HVAC hygiene work",
             "The building's facility manager",
             "The insurer's nominated builder"
           ],
