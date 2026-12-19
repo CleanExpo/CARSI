@@ -26,9 +26,9 @@
         {
           "questionText": "Who holds the primary duty of care for workers on a drying job in both Australia and New Zealand?",
           "options": [
-            "The person conducting a business or undertaking (PCBU)",
+            "The PCBU: the business running the job",
             "The homeowner whose house is wet",
-            "The insurer who assigned the job",
+            "The insurer, because it assigned and pays for the job",
             "The equipment hire company"
           ],
           "correctIndex": 0,
@@ -41,7 +41,7 @@
             "Cut it, because only pre-1990 buildings can contain asbestos",
             "Cut it wet, because wet asbestos is always safe",
             "Ask the owner whether they think it has asbestos",
-            "Treat it as possibly containing asbestos and arrange sampling before cutting"
+            "Treat it as suspect and arrange sampling before cutting"
           ],
           "correctIndex": 3,
           "points": 1,
@@ -51,9 +51,9 @@
           "questionText": "Which reading makes a valid dry standard for a wet hallway timber floor?",
           "options": [
             "A plasterboard wall in the same hallway",
-            "The same timber floor in an unaffected bedroom, same meter, same scale",
+            "The same floor in a dry bedroom, same meter and scale",
             "A number remembered from a job last summer",
-            "The wet hallway floor read on a different meter"
+            "The wet hallway floor itself, read on a different meter"
           ],
           "correctIndex": 1,
           "points": 1,
@@ -63,9 +63,9 @@
           "questionText": "Why can a relative-scale reading on plasterboard not be compared with one on concrete?",
           "options": [
             "Concrete never holds water",
-            "A relative number only compares readings of the same material on the same meter",
+            "Relative numbers only compare one material on one meter",
             "Relative scales are only for timber",
-            "Plasterboard readings are always in %MC"
+            "Plasterboard readings are always given in true %MC instead"
           ],
           "correctIndex": 1,
           "points": 1,
@@ -86,7 +86,7 @@
         {
           "questionText": "Why are reference readings taken before any equipment is switched on?",
           "options": [
-            "Airflow and dehumidification change the readings you are trying to capture",
+            "Running equipment changes the readings you need",
             "Meters do not work once equipment is running",
             "Equipment trips the RCD while you take readings",
             "Reference readings are only needed on the last day"
@@ -121,8 +121,8 @@
           "options": [
             "The temperature of a wet surface",
             "The RH at which mould grows",
-            "The highest temperature on a drying job",
-            "The temperature to which air must be cooled for dew to form"
+            "The highest surface temperature reached on a drying job",
+            "The temperature at which cooled air forms dew"
           ],
           "correctIndex": 3,
           "points": 1,
@@ -155,9 +155,9 @@
         {
           "questionText": "The affected room reads 11.6 g/kg and an unaffected room 8.2 g/kg. What does this tell you?",
           "options": [
-            "Wet materials are still evaporating water into the affected room",
+            "Wet materials are still releasing water into that room",
             "The job is finished",
-            "The outside air is the problem",
+            "The outside air is leaking in and is the whole of the problem",
             "The dehumidifier has failed"
           ],
           "correctIndex": 0,
@@ -167,9 +167,9 @@
         {
           "questionText": "The room is 24 °C and 60 %RH (dew point 15.8 °C). The slab measures 14 °C. What is the risk?",
           "options": [
-            "No risk, because the slab is warmer than 10 °C",
+            "No risk at all, because the slab is warmer than 10 °C",
             "The slab will dry faster than the walls",
-            "Condensation on the slab, because it is below the dew point",
+            "Condensation, as the slab is below the dew point",
             "The RH reading is wrong"
           ],
           "correctIndex": 2,
@@ -201,9 +201,9 @@
           "questionText": "Which three things drive evaporation from a wet surface?",
           "options": [
             "Light, noise and time",
-            "Pressure washing, chemicals and heat lamps",
+            "Pressure washing, strong chemicals and infrared heat lamps",
             "Only air movement",
-            "A vapour pressure difference, air movement at the surface, and energy"
+            "Vapour pressure difference, surface airflow and energy"
           ],
           "correctIndex": 3,
           "points": 1,
@@ -213,9 +213,9 @@
           "questionText": "Why does a wet slab under a floating floor dry slowly?",
           "options": [
             "Concrete cannot hold water",
-            "It is dense and covered, so water must travel to a surface that airflow cannot reach",
+            "It is dense and covered, so its water cannot reach the airflow",
             "Floating floors are waterproof",
-            "Air movers do not work on concrete"
+            "Air movers cannot dry concrete at all, so only heat lamps can do it"
           ],
           "correctIndex": 1,
           "points": 1,
@@ -238,8 +238,8 @@
           "options": [
             "Add four more air movers in the centre",
             "Turn the dehumidifier off",
-            "Open every window regardless of the weather",
-            "Angle the air movers along the wet wall bases so airflow sweeps the wet surfaces"
+            "Open every window and door regardless of the outside weather",
+            "Angle the air movers to sweep along the wet wall bases"
           ],
           "correctIndex": 3,
           "points": 1,
@@ -261,8 +261,8 @@
           "questionText": "Visible mould is found on a wet wall. What happens to the air movers?",
           "options": [
             "Run them at full speed to dry the mould",
-            "Point them at the mould from further away",
-            "Hold them: dry with dehumidifiers and air filtration under containment until remediation",
+            "Point them at the mould from further away so spores spread less widely",
+            "Hold them until remediation; dry with dehumidifiers under containment",
             "Run them only overnight"
           ],
           "correctIndex": 2,
@@ -295,8 +295,8 @@
           "options": [
             "It filters water out with a paper filter",
             "It heats water until it boils away",
-            "It cools air below its dew point on a cold coil so the water condenses and drains",
-            "It absorbs water into a turning wheel"
+            "It chills air below its dew point on a cold coil, so water condenses",
+            "It absorbs the water into a slowly turning wheel of silica gel material"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -306,8 +306,8 @@
           "questionText": "Why does a refrigerant unit remove little water in a cold Dunedin basement?",
           "options": [
             "Refrigerant units only work outdoors",
-            "The coil must run close to freezing to get below the dew point, and it can ice",
-            "Cold air holds more water than warm air",
+            "The coil must run near freezing to beat the dew point, and it ices",
+            "Cold air holds more water than warm air, so the coil has more to remove",
             "The unit needs outside air to work"
           ],
           "correctIndex": 1,
@@ -353,10 +353,10 @@
         {
           "questionText": "The calculated removal is 36 L/day but the pump log shows 10 L/day. What should you check?",
           "options": [
-            "Nothing; calculations always overestimate",
+            "Nothing; the calculated figure always overestimates what a unit removes",
             "Add more air movers",
             "Switch the dehumidifier off",
-            "Filter, outlet, pump line and meter: a large mismatch points to a fault or misreading"
+            "Filter, outlet, pump line and meter: the gap points to a fault"
           ],
           "correctIndex": 3,
           "points": 1,
@@ -448,8 +448,8 @@
           "options": [
             "They are identical in every respect",
             "New Zealand bans testing and tagging",
-            "Australia requires inspection and testing of equipment in hostile conditions; New Zealand requires safe equipment and treats tagging as one way to show it",
-            "Australia has no rules on electrical equipment"
+            "AU: inspect and test gear in hostile conditions; NZ: keep gear safe, tagging is one way to show it",
+            "Australia has no rules for portable gear, and New Zealand requires an annual tag on every single item"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -459,7 +459,7 @@
           "questionText": "Where must a generator be placed on a drying job?",
           "options": [
             "In the internal garage with the door half open",
-            "Outside, away from openings, never indoors or in an internal garage",
+            "Outside, away from doors, windows and vents",
             "In the wet room, so its heat helps drying",
             "Anywhere, if a window is open"
           ],
@@ -491,9 +491,9 @@
         {
           "questionText": "The air is dry but a timber floor has not moved for a day. What is a sound single change?",
           "options": [
-            "Add air movers across the whole house",
+            "Add more air movers across the whole house and wait another day",
             "Declare it dry",
-            "Focus heat and airflow on that floor, or open it up, and record why",
+            "Target heat and airflow on that floor and record why",
             "Turn off the dehumidifier"
           ],
           "correctIndex": 2,
@@ -517,8 +517,8 @@
           "options": [
             "Cut a test hole to look inside",
             "Spray the lining with antimicrobial",
-            "Nothing; weatherboard houses have no asbestos",
-            "Arrange asbestos sampling, because the house was built before 2000"
+            "Nothing; weatherboard houses never have asbestos linings",
+            "Asbestos sampling, as it was built before 2000"
           ],
           "correctIndex": 3,
           "points": 1,
@@ -528,8 +528,8 @@
           "questionText": "Why is closed drying with heat and a desiccant chosen in the Christchurch case?",
           "options": [
             "Desiccants are always cheaper",
-            "The air is cold, so a refrigerant coil would run near freezing and outside air would chill the house",
-            "Refrigerant units are banned in New Zealand",
+            "Cold air: a refrigerant coil would ice and outside air would chill the house",
+            "Refrigerant dehumidifiers are banned on insured jobs in New Zealand during winter",
             "The owner asked for it"
           ],
           "correctIndex": 1,
@@ -572,8 +572,8 @@
         {
           "questionText": "What is the drying goal for each wet material?",
           "options": [
-            "To return it to its dry standard, measured against the same material unaffected",
-            "To make its surface feel dry to the touch",
+            "Its dry standard, measured on the same material unaffected",
+            "To make its surface feel dry to the touch when you press it",
             "To get the meter reading to zero",
             "To dry it for exactly three days"
           ],
@@ -594,7 +594,7 @@
           "explanation": "Section 36 of the HSWA 2015 sets the PCBU’s primary duty. Victoria’s OHS Act 2004 is an Australian state law."
         },
         {
-          "questionText": "In Australia, a licence is needed to remove how much non-friable asbestos?",
+          "questionText": "Under the model WHS Regulations, a licence is needed to remove how much non-friable asbestos?",
           "options": [
             "More than 1 m²",
             "More than 50 m²",
@@ -603,14 +603,14 @@
           ],
           "correctIndex": 3,
           "points": 1,
-          "explanation": "A Class B licence is needed above 10 m² of non-friable asbestos, and the ACT does not allow homeowners or tradespeople to remove any amount themselves."
+          "explanation": "Under the model WHS Regulations a Class B licence is needed above 10 m² of non-friable asbestos. The ACT is stricter: homeowners and tradespeople may not remove any amount themselves."
         },
         {
           "questionText": "Why log g/kg rather than relative humidity alone?",
           "options": [
             "g/kg is easier to read on a meter",
-            "Relative humidity is an imperial unit",
-            "g/kg does not change when air warms or cools, so it shows real water removal",
+            "Relative humidity is an imperial unit that Australia no longer uses",
+            "g/kg does not shift with temperature, so it shows water removed",
             "g/kg is only used outside"
           ],
           "correctIndex": 2,
@@ -622,7 +622,7 @@
           "options": [
             "Only the affected room",
             "Outside, unaffected room, affected room, dehumidifier inlet and outlet",
-            "The switchboard, the van, the meter, the owner and the insurer",
+            "The switchboard, the van, the meter, the owner and the insurer's assessor",
             "Five random places in the wet room"
           ],
           "correctIndex": 1,
@@ -645,8 +645,8 @@
           "questionText": "A cold external wall is at 13 °C and the room dew point is 16.3 °C. What do you do?",
           "options": [
             "Ignore it; walls cannot condense",
-            "Add air movers aimed at the wall from outside",
-            "Lower the room g/kg, warm the surface, or both, before trusting readings there",
+            "Add air movers aimed at the wall from outside the house to warm it up",
+            "Lower room g/kg, warm the surface, or both, before trusting readings",
             "Open the windows in a humid coastal summer"
           ],
           "correctIndex": 2,
@@ -656,8 +656,8 @@
         {
           "questionText": "What does an air mover do?",
           "options": [
-            "Moves air across wet surfaces to thin the still layer and carry vapour away",
-            "Removes water from the air",
+            "Moves air across wet surfaces to carry vapour away",
+            "Removes water from the air by condensing it on a coil",
             "Heats the room",
             "Filters mould spores"
           ],
@@ -668,10 +668,10 @@
         {
           "questionText": "Why might more air movers make a job worse?",
           "options": [
-            "They cool the dehumidifier coil",
+            "They cool the dehumidifier coil until it stops collecting water",
             "They always trip RCDs",
             "They make the materials denser",
-            "They can lift more water into the air than the dehumidifiers remove"
+            "They lift more water into the air than dehumidifiers remove"
           ],
           "correctIndex": 3,
           "points": 1,
@@ -706,8 +706,8 @@
           "options": [
             "Whenever it is not raining",
             "Only at night",
-            "Whenever outside RH is below 100 %",
-            "When outside g/kg is lower than inside and the air is warm enough not to chill the materials"
+            "Whenever the outside RH is below 100 % and there is no rain forecast that day",
+            "When outside g/kg is lower and the air is warm enough not to chill materials"
           ],
           "correctIndex": 3,
           "points": 1,
@@ -742,8 +742,8 @@
           "options": [
             "File the earth pin to fit a 10 A GPO",
             "Use any adaptor from the van",
-            "Plug it into a power board with other machines",
-            "Use a 15 A outlet or a suitable supply; never modify the plug or force an adaptor"
+            "Plug it into a power board shared with the other drying machines",
+            "Use a 15 A outlet or suitable supply; never modify the plug"
           ],
           "correctIndex": 3,
           "points": 1,
@@ -752,9 +752,9 @@
         {
           "questionText": "On a damp New Zealand job, what does the Electricity (Safety) Regulations 2010 regime expect of leads and appliances?",
           "options": [
-            "Nothing until they have been tagged",
+            "Nothing until every item has been tested and tagged by an electrician",
             "Testing every hour",
-            "RCD protection in damp conditions, and equipment kept electrically safe",
+            "RCD protection in damp conditions and electrically safe equipment",
             "Use of battery tools only"
           ],
           "correctIndex": 2,
@@ -776,10 +776,10 @@
         {
           "questionText": "A drying log shows a stall. What is the disciplined response?",
           "options": [
-            "Diagnose from the readings, change one thing, and record why",
+            "Diagnose from the readings, change one thing, record why",
             "Change everything at once",
             "Stop taking readings",
-            "Wait a week without changes"
+            "Wait a full week without changes, then add more equipment"
           ],
           "correctIndex": 0,
           "points": 1,
@@ -788,26 +788,26 @@
         {
           "questionText": "What is the New Zealand consumer guarantee for services such as drying?",
           "options": [
-            "Services are always free if late",
-            "There is no guarantee for services",
-            "Services are carried out with reasonable care and skill",
-            "Only goods carry guarantees"
+            "The job will dry within the days first estimated",
+            "There is no guarantee once the invoice is paid",
+            "Carried out with reasonable care and skill",
+            "Only goods carry guarantees, not services"
           ],
           "correctIndex": 2,
           "points": 1,
           "explanation": "Section 28 of the Consumer Guarantees Act 1993 guarantees that services are carried out with reasonable care and skill."
         },
         {
-          "questionText": "Which two pieces of evidence earn the CARSI Structural Drying Practitioner designation?",
+          "questionText": "A dehumidifier inlet reads 12.4 g/kg and its outlet 8.1 g/kg. What is the g/kg depression, and what does it show?",
           "options": [
-            "The graded practical task and the final designation exam",
-            "Attendance and a photo of the van",
-            "A supplier invoice and a meter receipt",
-            "A first-aid certificate and a CARSI login"
+            "4.3 g/kg: the unit is removing water from the air",
+            "20.5 g/kg: add the two readings to get the water removed",
+            "4.3 g/kg: the unit is adding water to the room air",
+            "8.1 g/kg: the outlet reading is the depression itself"
           ],
           "correctIndex": 0,
           "points": 1,
-          "explanation": "The designation is awarded on the practical task, graded against the rubric, and the final designation exam."
+          "explanation": "The depression is inlet minus outlet: 12.4 − 8.1 = 4.3 g/kg. Outlet below inlet shows the unit is removing water from the air passing through it."
         }
       ]
     }
