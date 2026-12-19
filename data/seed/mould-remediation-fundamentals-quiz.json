@@ -12,16 +12,16 @@
       "attemptsAllowed": 3,
       "questions": [
         {
-          "questionText": "What must you have completed before enrolling in the CARSI Mould Remediation Practitioner course?",
+          "questionText": "A mould job is in Victoria. Which law sets the business's primary duty to keep workers safe?",
           "options": [
-            "CARSI Level 2 Mould Remediation",
-            "Nothing",
-            "A first aid certificate",
-            "A Certificate IV in WHS"
+            "The model Work Health and Safety Act",
+            "Occupational Health and Safety Act 2004",
+            "Health and Safety at Work Act 2015",
+            "The Building Act 1993 and its regulations"
           ],
-          "correctIndex": 0,
+          "correctIndex": 1,
           "points": 1,
-          "explanation": "Level 2 is the prerequisite. It teaches the work; this course applies it to whole jobs and assesses you for the designation."
+          "explanation": "The model WHS laws apply in every state and territory except Victoria, where the Occupational Health and Safety Act 2004 and WorkSafe Victoria apply. The Health and Safety at Work Act 2015 is New Zealand's law."
         },
         {
           "questionText": "A job has 1.68 m² and 0.50 m² of visible growth. Does it suit the practical task, which asks for a medium job?",
@@ -36,23 +36,23 @@
           "explanation": "Add the patches: 1.68 + 0.50 = 2.18 m². WorkSafe Queensland treats 1–10 m² as a medium job."
         },
         {
-          "questionText": "What kind of credential is the CARSI Mould Remediation Practitioner designation?",
+          "questionText": "On an Australian mould job, who carries the primary duty to keep workers and others safe?",
           "options": [
-            "A state government licence",
-            "A university degree",
-            "A CARSI credential, awarded by CARSI for this course",
-            "A licence valid in Queensland only"
+            "Each worker, for their own safety only",
+            "The business running the work",
+            "The owner of the property being treated",
+            "The insurer that approved the scope"
           ],
-          "correctIndex": 2,
+          "correctIndex": 1,
           "points": 1,
-          "explanation": "The designation is a CARSI Southern Hemisphere Restoration Designation at the Practitioner tier. It is a CARSI course and a CARSI credential."
+          "explanation": "Under the model WHS laws, and under Victoria's OHS Act, the business carries the primary duty to keep workers and others safe. Workers have duties too, but the primary duty sits with the business."
         },
         {
           "questionText": "Why did Priya book a licensed asbestos assessor before cutting anything in a 1974 house?",
           "options": [
-            "It is required for every job",
-            "Homes built before 1990 may contain asbestos, and it cannot be identified by looking",
-            "The insurer asked for it",
+            "A licensed assessor is needed on every job, whatever its age",
+            "Pre-1990 homes may contain asbestos",
+            "The insurer asked for it before approving the scope",
             "To speed up the job"
           ],
           "correctIndex": 1,
@@ -65,7 +65,7 @@
             "If the water problem is not fixed, the mould problem returns",
             "The plumber was available first",
             "To save on equipment hire",
-            "So the tenant can shower"
+            "So the tenant can use the shower again during the remediation work"
           ],
           "correctIndex": 0,
           "points": 1,
@@ -119,10 +119,10 @@
         {
           "questionText": "Which four kinds of evidence does Sam record before deciding how a room is affected?",
           "options": [
-            "Price, timing, access, parking",
-            "Only visible growth",
+            "Price, timing, access and parking",
+            "Only the visible growth",
             "Only a spore test",
-            "What he can see, measure, how the room connects, and what he can smell"
+            "See, measure, connect and smell"
           ],
           "correctIndex": 3,
           "points": 1,
@@ -158,7 +158,7 @@
             "Not fixing the underlying water, moisture or ventilation problem",
             "Using the wrong colour sheeting",
             "Working on weekends",
-            "Using a refrigerant dehumidifier"
+            "Using a refrigerant dehumidifier instead of a desiccant one in winter"
           ],
           "correctIndex": 0,
           "points": 1,
@@ -167,7 +167,7 @@
         {
           "questionText": "A ceiling was wet for about 86 hours before cleaning. What should have happened to the plasterboard?",
           "options": [
-            "Cleaned and painted",
+            "Cleaned, sealed and painted, because the growth is only on the surface",
             "Left to dry by itself",
             "Sprayed with bleach",
             "Discarded, because it had been wet for more than 48 hours"
@@ -182,7 +182,7 @@
             "It uses too much power",
             "It dries too slowly",
             "Moving air disturbs the growth and spreads spores to clean rooms",
-            "It is noisy"
+            "It raises the room’s humidity and slows the drying of the structure"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -236,8 +236,8 @@
         {
           "questionText": "Readings are missing for days 3 to 7. How should the file show that?",
           "options": [
-            "Fill in likely readings",
-            "Record them as not recorded and note any other evidence covering the period",
+            "Fill in likely readings from the days either side of the gap",
+            "Mark them not recorded; note other evidence for those days",
             "Delete the drying section",
             "Copy the day 2 readings"
           ],
@@ -260,10 +260,10 @@
         {
           "questionText": "A carer with asthma asks whether she should keep working near the storeroom. What does Jo say?",
           "options": [
-            "It will be fine",
+            "It will be fine to keep working near it if she wears a P2 mask",
             "Wear two masks",
             "Take antihistamines",
-            "The storeroom is closed until the work is finished; please see your GP about your symptoms; the director has been told"
+            "The room stays closed; see your GP; the director knows"
           ],
           "correctIndex": 3,
           "points": 1,
@@ -272,10 +272,10 @@
         {
           "questionText": "Why does the parents’ message avoid the words “safe levels”?",
           "options": [
-            "It is too technical",
+            "It is too technical for parents to follow",
             "Parents prefer short messages",
-            "enHealth states there is no exposure limit or health guideline value for mould",
-            "It is a legal requirement"
+            "There is no health guideline value for mould",
+            "It is a legal requirement under the WHS Regulations"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -286,7 +286,7 @@
           "options": [
             "$450.00; carry on",
             "$495.00; written approval from the client, noted to the assessor",
-            "$540.00; verbal approval",
+            "$540.00; carry on once the tenant gives verbal approval on site today",
             "$495.00; no approval needed"
           ],
           "correctIndex": 1,
@@ -330,9 +330,9 @@
           "questionText": "Ben wrote that the occupant’s cough “should clear up once the mould is gone”. Why must that come out?",
           "options": [
             "It is too long",
-            "It is health advice; a practitioner refers health questions to a GP",
+            "It is health advice; refer health questions to a GP",
             "It is spelt wrongly",
-            "It is true but unnecessary"
+            "It is true, but it is too long for a practical submission"
           ],
           "correctIndex": 1,
           "points": 1,
@@ -353,10 +353,10 @@
         {
           "questionText": "What does the assessor want instead of “P2 masks”?",
           "options": [
-            "A brand name",
-            "A photo of the box",
+            "The brand name and model printed on the respirator's box",
+            "A photo of the box of masks used on the job, with the batch number shown",
             "Nothing more",
-            "The respirator type, its AS/NZS 1716 marking, the fit-test date and the fit check"
+            "Respirator type, AS/NZS 1716 marking, fit-test date, fit check"
           ],
           "correctIndex": 3,
           "points": 1,
@@ -373,6 +373,54 @@
           "correctIndex": 3,
           "points": 1,
           "explanation": "Fit test when RPE is first provided and repeat at least yearly, or after a significant change in the wearer's face."
+        },
+        {
+          "questionText": "Ben adds a 2.0 A scrubber and a 4.5 A dehumidifier to one circuit. What does his power budget show?",
+          "options": [
+            "8.5 A, over a 10 A GPO's safe margin",
+            "6.5 A at 230 V, under the 10 A GPO, on an RCD",
+            "2.5 A, so a power board can be added",
+            "4.5 A, because only the largest load on the circuit counts"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "2.0 + 4.5 = 6.5 A at 230 V, about 1,500 W, under the 10 A GPO rating, with the circuit on an RCD. Criterion 2 wants the amps per circuit shown."
+        },
+        {
+          "questionText": "Ben's log reads about 13.1 g/kg at the dehumidifier inlet and 9.9 g/kg at the outlet. What drop does he record?",
+          "options": [
+            "About 23.0 g/kg",
+            "About 1.3 g/kg",
+            "About 3.2 g/kg",
+            "About 9.9 g/kg"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "13.1 − 9.9 = 3.2 g/kg. Showing the drop in g/kg is how Criterion 4 sees that drying is working, rather than the word “dry”."
+        },
+        {
+          "questionText": "A New Zealand candidate's job is in a house built in 1995. Does Criterion 1 need an asbestos check?",
+          "options": [
+            "No, only homes built before 1990 need it",
+            "Yes, NZ homes built before 2000 may have it",
+            "No, asbestos checks stop at 1985 in NZ",
+            "Only when the client asks for one in writing"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "WorkSafe New Zealand says a home built before 1 January 2000 may contain asbestos materials, so a 1995 New Zealand house needs the check. The before-1990 rule of thumb is the Australian one."
+        },
+        {
+          "questionText": "Ben's file says the rooms were “dry” at the end. What should Criterion 4 show instead?",
+          "options": [
+            "A photo of the dehumidifier in the room",
+            "The client's signature next to the word",
+            "Readings against the dry reference",
+            "The number of days the drying took"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "Verification needs numbers: readings against the dry reference, and g/kg figures in the drying log. A photo, a signature or a day count does not prove the material is dry."
         }
       ]
     },
@@ -384,52 +432,52 @@
       "attemptsAllowed": 3,
       "questions": [
         {
-          "questionText": "Which course must be completed before the CARSI Mould Remediation Practitioner designation can be earned?",
+          "questionText": "Before Priya takes the containment down, what does she check?",
           "options": [
-            "None",
-            "A first-aid course",
-            "A building licence course",
-            "CARSI Level 2 Mould Remediation"
-          ],
-          "correctIndex": 3,
-          "points": 1,
-          "explanation": "Level 2 is the prerequisite. The designation assesses whether you can apply Level 2 to whole jobs."
-        },
-        {
-          "questionText": "What pass marks apply to the designation?",
-          "options": [
-            "50% for both",
-            "Final exam only, 80%",
-            "Practical task 80%, final designation exam 80%",
-            "Practical only, 90%"
+            "Only that the area looks clean in photos",
+            "That the client has paid the invoice in full",
+            "Cause fixed, clean, at reference, air normal",
+            "That the air movers have run for 48 hours"
           ],
           "correctIndex": 2,
           "points": 1,
-          "explanation": "You need the practical at 80% or better against its rubric and this final exam at 80% or better."
+          "explanation": "Verification comes before the containment comes down: the cause is fixed, the area is visibly clean, materials are at the dry reference and the air is normal for the house. Payment and run-hours prove nothing about the result."
         },
         {
-          "questionText": "Which statement about the designation is accurate?",
+          "questionText": "On a shared New Zealand site, what does HSWA expect of each business?",
           "options": [
-            "It is a state government licence",
-            "It is a CARSI Southern Hemisphere Restoration Designation at the Practitioner tier",
-            "It replaces Level 2",
-            "It is an RTO qualification"
+            "Work alone and keep its records separate",
+            "Consult, cooperate and coordinate with the others",
+            "Leave all safety matters to the main contractor on site",
+            "Follow the business that arrived first"
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "It is a CARSI course and a CARSI credential at the Practitioner tier."
+          "explanation": "HSWA expects each business to consult, cooperate and coordinate with the other businesses it shares duties with, so far as is reasonably practicable: on a mould job, usually the plumber, the builder and you."
         },
         {
-          "questionText": "In what order do the CARSI designation tiers run?",
+          "questionText": "Eight months after a job, new growth appears on a different wall. What did Chris's file show caused it?",
           "options": [
-            "Foundation, Practitioner, Advanced, Master",
-            "Master, Advanced, Practitioner, Foundation",
-            "Practitioner, Foundation, Master, Advanced",
-            "Foundation, Advanced, Practitioner, Master"
+            "Spores left behind in the new paint on the original wall",
+            "A new moisture source, an unvented dryer",
+            "The dehumidifier was switched off early",
+            "Air movers were run for too long"
           ],
-          "correctIndex": 0,
+          "correctIndex": 1,
           "points": 1,
-          "explanation": "The tiers are Foundation, Practitioner, Advanced and Master. This designation is the Practitioner tier."
+          "explanation": "Chris's site visit found new growth on a different wall, caused by an unvented clothes dryer installed after the job. A file made on the day lets the business show a new moisture problem, not a failed remediation."
+        },
+        {
+          "questionText": "Priya's tenant has severe asthma. What does her plan do about it?",
+          "options": [
+            "Gives the tenant a P2 mask to wear at home",
+            "Tells the tenant the symptoms will clear soon",
+            "Moves the tenant out of the affected rooms",
+            "Leaves the decision to the tenant alone"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "With the manager's agreement, the tenant with asthma is moved out of the affected rooms for the duration. Health questions go to a GP; the practitioner does not give health advice."
         },
         {
           "questionText": "What is the first thing to fix on any mould job?",
@@ -458,8 +506,8 @@
         {
           "questionText": "A room shares a door with a growth area, has settled dust and a cold external wall, but no visible growth. What should you do?",
           "options": [
-            "Record it as clean",
-            "Investigate further (including behind furniture and in cavities) and take the cautious call if the evidence is mixed",
+            "Record it as clean, because there is no visible growth in the room",
+            "Look further, including cavities; if mixed, take the cautious call",
             "Ignore the smell",
             "Paint the wall"
           ],
@@ -472,7 +520,7 @@
           "options": [
             "The wall surface sits near 95 %RH, above the 70% level linked with mould growth",
             "It does not",
-            "The wall dries faster",
+            "The cold wall dries faster than the warm room air around it, so it is lower risk",
             "The room air gets drier"
           ],
           "correctIndex": 0,
@@ -494,8 +542,8 @@
         {
           "questionText": "Which is a common reason mould appears in a clean room after a job?",
           "options": [
-            "The invoice was late",
-            "The containment was too strong",
+            "The room was dried too quickly",
+            "The containment was kept under negative pressure for too long",
             "Air was moved across visible growth before it was contained",
             "The dehumidifier was refrigerant"
           ],
@@ -509,7 +557,7 @@
             "It looks good in photos",
             "Settled dust left within the area or nearby can carry mould",
             "It is optional",
-            "It replaces verification"
+            "It replaces the need to take verification readings at sign-off"
           ],
           "correctIndex": 1,
           "points": 1,
@@ -532,7 +580,7 @@
           "options": [
             "Nothing",
             "It should say “dry”",
-            "It needs a photo of the dehumidifier only",
+            "It needs a photo of the dehumidifier running in the room, nothing else",
             "There is no dry reference and no measured proof of drying"
           ],
           "correctIndex": 3,
@@ -545,7 +593,7 @@
             "Estimate them",
             "Delete the drying log",
             "Mark them as not recorded and note other evidence for the period",
-            "Copy readings from another job"
+            "Copy readings from a similar job so the drying log looks complete"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -566,8 +614,8 @@
         {
           "questionText": "A parent asks if the centre is safe. Which reply is appropriate?",
           "options": [
-            "The affected room is closed, the cause is being fixed, work is done when children are not on site, results are verified before reopening, and health concerns go to a GP",
-            "Spore levels are now safe",
+            "Room closed, cause fixed, work done out of hours, verified before reopening; health to a GP",
+            "Spore levels have been tested and are now at a safe level, so there is nothing to worry about and no need to see a GP",
             "Mould is harmless",
             "Keep your child home for a month"
           ],
@@ -578,7 +626,7 @@
         {
           "questionText": "Which people does enHealth list as more likely to experience symptoms from mould?",
           "options": [
-            "Only children",
+            "Only children under five and adults over sixty-five years of age, and no one else",
             "Only older people",
             "No one",
             "People with weakened immune systems, allergies, severe asthma or lung diseases"
@@ -593,7 +641,7 @@
             "Nothing",
             "A fit check only",
             "A fit test, then a fit check each time it goes on",
-            "A pressure test of the containment"
+            "A pressure test of the containment and the negative air machine"
           ],
           "correctIndex": 2,
           "points": 1,
