@@ -234,7 +234,7 @@
           "explanation": "Stop, isolate and hand the area to a licensed assessor and Class A removalist. Cleaning in that area waits for clearance."
         },
         {
-          "questionText": "How do the Australian and New Zealand silica exposure standards compare?",
+          "questionText": "How do the Australian and New Zealand workplace limits for respirable silica compare?",
           "options": [
             "Both countries set it at 0.05 mg/m³",
             "Australia 0.05 mg/m³; New Zealand 0.025 mg/m³",
@@ -243,7 +243,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "Australia’s RCS standard is 0.05 mg/m³ (8-hour TWA) and stays there at the 1 December 2026 WEL switch. WorkSafe NZ lowered its standard to 0.025 mg/m³ in November 2023."
+          "explanation": "Australia’s RCS workplace exposure limit (WEL) is 0.05 mg/m³ (8-hour TWA); the WEL list replaced the exposure standards on 1 December 2026 with the same value. WorkSafe NZ lowered its exposure standard to 0.025 mg/m³ in November 2023."
         },
         {
           "questionText": "A 1978 house in Tauranga has fire-blistered paint. What should you presume?",
@@ -690,16 +690,16 @@
           "explanation": "A contaminated system re-contaminates cleaned rooms, so it stays off and isolated until cleaned."
         },
         {
-          "questionText": "What is the workplace ozone limit in both Australia and New Zealand?",
+          "questionText": "During an ozone treatment, a technician’s monitor reads 0.15 ppm at the doorway of the sealed room. What does that reading mean?",
           "options": [
-            "1.0 ppm as an eight-hour time-weighted average exposure limit",
-            "0.1 ppm (0.2 mg/m³), a peak or ceiling limit",
-            "0.5 ppm averaged over any 15-minute period of work",
-            "There is no ozone limit set in either country"
+            "Above the 0.1 ppm worker limit: keep people out of that area",
+            "Acceptable, as the limit is 1.0 ppm averaged over eight hours",
+            "Acceptable, as it is under a 0.5 ppm 15-minute average limit",
+            "Fine: the room is ready for the occupants to return"
           ],
-          "correctIndex": 1,
+          "correctIndex": 0,
           "points": 1,
-          "explanation": "Australia has a peak limitation of 0.1 ppm and New Zealand a ceiling of 0.1 ppm. It is a worker limit, not clearance for occupants."
+          "explanation": "Australia sets a peak limitation of 0.1 ppm and New Zealand a ceiling of 0.1 ppm, neither to be exceeded at any time. 0.15 ppm is over it, so people stay out and the exposure is controlled. The figure is a worker limit, not clearance for occupants."
         },
         {
           "questionText": "ICNZ advice to New Zealand policyholders after a fire is to contact the insurer when?",

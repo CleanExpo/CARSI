@@ -29,7 +29,7 @@ Test or presume. No open-flame torches (lead fumes). No dry sanding or dry sweep
 
 | Australia | New Zealand |
 | --- | --- |
-| **0.05 mg/m³** 8-hour TWA; mandatory; unchanged at the 1 December 2026 move to Workplace Exposure Limits | **0.025 mg/m³** (from November 2023); WES are advisory, but the HSWA duty to eliminate or minimise still applies |
+| **0.05 mg/m³** 8-hour TWA; mandatory; a workplace exposure limit (WEL) since 1 December 2026, same value as the old standard | **0.025 mg/m³** (from November 2023); WES are advisory, but the HSWA duty to eliminate or minimise still applies |
 
 Wet cutting and on-tool extraction first. Respirators to AS/NZS 1716, selected under AS/NZS 1715, fit-tested before first use and fit-checked every time.
 
