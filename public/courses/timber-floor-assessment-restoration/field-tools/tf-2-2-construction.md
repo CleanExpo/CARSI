@@ -1,0 +1,17 @@
+# Floor construction record
+
+CARSI · Timber Floor Assessment and Restoration · Lesson 2.2
+
+Fill this in before you set the drying plan.
+
+- [ ] Product: solid / engineered (wear layer mm) / parquet
+- [ ] Fixing: nailed / glued / floating; underlay type
+- [ ] Base: suspended timber subfloor / slab-on-ground
+- [ ] How confirmed: owner, documents, cut-out, subfloor inspection
+- [ ] Slab readings, if slab-on-ground
+- [ ] Previous sanding visible at edges or vents
+- [ ] Weak point named and limit on drying named
+
+Job: ______________________  Date: ____________  Technician: ____________________
+
+This field tool supports the lesson. It does not replace a manufacturer's instructions, an SDS or a site's own rules.

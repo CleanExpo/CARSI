@@ -1,123 +1,207 @@
 {
   "version": 1,
   "courseSlug": "timber-floor-assessment-restoration",
+  "status": "draft",
+  "note": "Final knowledge check for the Wave 2 timber floor course (GP-853). Original CARSI questions; no standard text. SME review required before seeding.",
   "quizzes": [
     {
       "quizId": "12e1a643-d4ce-42d2-bb55-256c43996f3d",
-      "lessonTitle": "Coating behaviour in Australian humidity and documenting the job",
-      "title": "Timber Floor Assessment & Restoration — Knowledge Check",
+      "lessonTitle": "Final knowledge check: Timber Floor Assessment and Restoration",
+      "title": "Timber Floor Assessment and Restoration: Final knowledge check",
       "passPercentage": 80,
       "attemptsAllowed": 3,
       "questions": [
         {
-          "questionText": "Which factor most determines how much a particular timber floor board will expand and contract as its moisture content changes?",
+          "questionText": "Before running air movers, you find visible mould under the floor. What do you do?",
           "options": [
-            "The colour of the coating applied to the floor",
-            "The timber species and its inherent hardness and moisture-movement characteristics",
-            "The brand of moisture meter used to test it",
-            "Whether the floor was installed before or after 2010"
+            "Run them on high speed",
+            "Contain, filter and dehumidify first",
+            "Add a heater for drying",
+            "Spray the area then dry"
           ],
           "correctIndex": 1,
-          "points": 1
+          "points": 1,
+          "explanation": "Air movers spread spores. Contain the area, use air filtration and dehumidifiers, and bring in air movers only after cleaning and clearance."
         },
         {
-          "questionText": "Compared with solid strip timber flooring, engineered timber flooring generally:",
+          "questionText": "Two dehumidifiers at 5.0 A and four air movers at 1.2 A run together. What is the total current?",
           "options": [
-            "Holds moisture longer and is more tolerant of prolonged wetting",
-            "Cannot be tested with a moisture meter",
-            "Dries faster near the surface but is less tolerant of prolonged wetting, with a real risk of delamination between the wear layer and substrate",
-            "Is always installed directly over a suspended timber subfloor"
+            "10.0 A",
+            "12.4 A",
+            "14.8 A",
+            "6.2 A"
           ],
           "correctIndex": 2,
-          "points": 1
+          "points": 1,
+          "explanation": "2 x 5.0 + 4 x 1.2 = 14.8 A, more than one 10 A circuit can carry. Split the load across circuits."
         },
         {
-          "questionText": "A timber floor shows edges higher than the centre along each board, consistent with the underside being wetter than the top. This distortion is known as:",
+          "questionText": "In New Zealand, homes built before which date may contain asbestos, according to WorkSafe?",
+          "options": [
+            "1 January 2000",
+            "1 January 1990",
+            "1 January 1980",
+            "1 January 2010"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "WorkSafe NZ advises that a home built before 1 January 2000 may contain asbestos, including in vinyl backing."
+        },
+        {
+          "questionText": "Of spotted gum, blackbutt, jarrah, brush box and Tasmanian oak, which has the lowest seasoned density?",
+          "options": [
+            "Spotted gum",
+            "Brush box",
+            "Coastal blackbutt",
+            "Tasmanian oak"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "WoodSolutions lists Tasmanian oak at 650 kg/m3 seasoned, the lowest of the five, with the highest shrinkage from green."
+        },
+        {
+          "questionText": "A 130 mm blackbutt board rises from 11% to 17% MC. About how much does it swell?",
+          "options": [
+            "0.5 mm",
+            "2.9 mm",
+            "6.0 mm",
+            "13.0 mm"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "130 x 0.0037 (unit movement) x 6 (points of MC change) = about 2.9 mm per board."
+        },
+        {
+          "questionText": "Where is the weak point of an engineered timber floor under sustained wetting?",
+          "options": [
+            "The top coating",
+            "The board tongue",
+            "The skirting boards",
+            "The bond line"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "The bond line and substrate can swell or delaminate before the wear layer looks damaged."
+        },
+        {
+          "questionText": "The edges of each board sit higher than the centre. What is this called?",
           "options": [
             "Crowning",
             "Buckling",
             "Cupping",
-            "Permanent set"
+            "Checking"
           ],
           "correctIndex": 2,
-          "points": 1
+          "points": 1,
+          "explanation": "Cupping: the underside is wetter than the top, so it swells more."
         },
         {
-          "questionText": "Crowning (the centre of each board higher than its edges) is most often seen when:",
+          "questionText": "What usually causes crowning after a water loss?",
           "options": [
-            "A floor that was cupped is dried too fast from the top, or sanded flat before the underside has caught up and dried",
-            "The floor was never wet in the first place",
-            "A moisture meter reading is taken incorrectly",
-            "Subfloor vents are fully open and unobstructed"
+            "Sanding while the underside is wet",
+            "Leaving the floor to dry slowly",
+            "Reading the boards with pin meters",
+            "Setting a dry standard goal first"
           ],
           "correctIndex": 0,
-          "points": 1
+          "points": 1,
+          "explanation": "Sanding a cupped board removes the raised edges. When the underside dries, the centre is left high."
         },
         {
-          "questionText": "What distinguishes permanent set from ordinary moisture-driven cupping?",
+          "questionText": "A board is held at the dry standard for two visits and its cup has not changed. What is it?",
           "options": [
-            "Permanent set only affects engineered floors, never solid timber",
-            "Permanent set always looks more cupped than ordinary cupping",
-            "The distortion in permanent set does not relax even once the board is confirmed at or near the dry standard on a moisture meter, because the wood fibres have been crushed or damaged",
-            "Permanent set can only be confirmed after the floor has been sanded"
+            "Still drying",
+            "Permanent set",
+            "Reversible cupping",
+            "Fully recovered"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Dry, held dry and still distorted means permanent set. More drying will not fix it."
+        },
+        {
+          "questionText": "A sample weighs 52.0 g wet and 45.2 g oven-dry. What is its moisture content?",
+          "options": [
+            "13.1%",
+            "6.8%",
+            "11.5%",
+            "15.0%"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "(52.0 - 45.2) / 45.2 x 100 = 15.0%. Moisture content is measured against the oven-dry mass."
+        },
+        {
+          "questionText": "Five reference readings average 12.1%. Using CARSI's working rule, what is the dry standard?",
+          "options": [
+            "10.0%",
+            "12.1%",
+            "13.1%",
+            "14.0%"
           ],
           "correctIndex": 2,
-          "points": 1
+          "points": 1,
+          "explanation": "Dry standard = reference average + 1 percentage point = 13.1%."
         },
         {
-          "questionText": "The \"dry standard\" for a timber floor restoration job is best defined as:",
+          "questionText": "Why is a fixed figure such as 10% the wrong dry goal for every Australian floor?",
           "options": [
-            "A single fixed moisture-content percentage that applies to every timber species",
-            "The moisture content reading of the same or a comparable species in an unaffected part of the same floor or building, using the same meter and settings",
-            "The moisture reading taken on the day the drying equipment is removed, regardless of what it shows",
-            "Whatever moisture reading makes the floor feel dry underfoot"
+            "In-service moisture varies by location",
+            "Meters cannot read below 10%",
+            "Coatings need wetter timber underneath",
+            "Insurers always set own goals"
           ],
-          "correctIndex": 1,
-          "points": 1
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "Timber settles to the moisture of the air it lives in. Timber Queensland's figures range from about 6% in Mt Isa to about 19% in Innisfail."
         },
         {
-          "questionText": "In a suspended timber subfloor affected by water damage, poor subfloor ventilation most directly increases the risk of:",
+          "questionText": "A house in climate zone C has a 44 m perimeter and no ground membrane. What aggregate vent opening would a new house need?",
           "options": [
-            "Faster, more even drying of the floor above",
-            "Sustained subfloor moisture, extending the drying timeline and creating conditions favourable to termite activity",
-            "Automatically improved dry standard readings",
-            "A reduction in the load on electrical circuits used for drying"
-          ],
-          "correctIndex": 1,
-          "points": 1
-        },
-        {
-          "questionText": "During assessment of a subfloor void, a technician notices mud shelter tubes on the piers and soft, hollow-sounding timber. The correct response is to:",
-          "options": [
-            "Identify the termite species and apply a suitable treatment before continuing",
-            "Ignore it and proceed with drying, since termites are not a restoration concern",
-            "Stop, document what was observed, and refer the client to a licensed pest inspector or timber pest technician before continuing structural work in that area",
-            "Increase air mover speed in the subfloor void to discourage termite activity"
+            "88,000 mm2",
+            "176,000 mm2",
+            "264,000 mm2",
+            "420,000 mm2"
           ],
           "correctIndex": 2,
-          "points": 1
+          "points": 1,
+          "explanation": "44 m x 6,000 mm2 per metre of wall = 264,000 mm2, under NCC 2022 Housing Provisions Table 6.2.1a."
         },
         {
-          "questionText": "Visible mould is present in a subfloor void beneath a water-damaged timber floor. The correct approach to airflow is to:",
+          "questionText": "You find mud leads on a pier while lifting a damaged board. What do you do?",
           "options": [
-            "Run air movers in the void to dry the mould out faster",
-            "Do not run air movers across the affected area; contain, filter with AFDs and dehumidify first, and introduce air movers only after the area is cleaned and cleared",
-            "Treat the subfloor void differently from the room above, since the mould rule only applies indoors",
-            "Increase airflow to vent the spores out through the subfloor vents"
+            "Break the leads, keep drying",
+            "Stop there, record and notify",
+            "Spray the leads with disinfectant",
+            "Remove the affected joist yourself"
           ],
           "correctIndex": 1,
-          "points": 1
+          "points": 1,
+          "explanation": "Stop work in that area, do not disturb it, record it, and notify in writing so a licensed pest manager inspects. In NZ, report to MPI."
         },
         {
-          "questionText": "Why is timber floor drying generally staged, favouring dehumidification early and only introducing broader airflow once surface moisture has come down?",
+          "questionText": "The room RH has not fallen for two visits. What is the best next step?",
           "options": [
-            "Because airflow is more expensive to run than dehumidification",
-            "Because drying the surface much faster than moisture can migrate up from the core creates a steep internal moisture gradient, causing splitting, checking or crowning",
-            "Because Australian standards prohibit air movers on timber floors under any circumstances",
-            "Because moisture meters cannot function while air movers are running"
+            "Add more air movers",
+            "Aim a heater down",
+            "Sand the top layer",
+            "Find the moisture cause"
           ],
-          "correctIndex": 1,
-          "points": 1
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "More air movers do not lower humidity. Check for a source, an open door, a dead machine or a wet subfloor, or add dehumidification."
+        },
+        {
+          "questionText": "The coating data sheet limit is 75% RH and the room reads 79%. What do you do?",
+          "options": [
+            "Dehumidify and re-read first",
+            "Coat and record it",
+            "Add a thinner coat",
+            "Switch to another product"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "The room is outside the product's range. Close the room, dehumidify, re-read, and coat only inside the stated conditions."
         }
       ]
     }
