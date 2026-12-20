@@ -1,0 +1,18 @@
+# Timber floor drying log
+
+CARSI · Timber Floor Assessment and Restoration · Lesson 6.2
+
+One page per visit.
+
+- [ ] Date, time and stage (1 to 5)
+- [ ] Readings at every numbered point
+- [ ] Reference readings on the same visit
+- [ ] Room T and RH; outdoor T and RH
+- [ ] Equipment running and circuit loads
+- [ ] Changes made and why
+- [ ] Slowest point, average daily drop and forecast days
+- [ ] Stalled points and the cause found
+
+Job: ______________________  Date: ____________  Technician: ____________________
+
+This field tool supports the lesson. It does not replace a manufacturer's instructions, an SDS or a site's own rules.

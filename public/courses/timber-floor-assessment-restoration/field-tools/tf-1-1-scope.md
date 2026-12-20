@@ -1,0 +1,18 @@
+# Timber floor first-visit card
+
+CARSI · Timber Floor Assessment and Restoration · Lesson 1.1
+
+Use this on the first visit, before any equipment goes in.
+
+- [ ] Room sizes in metres and floor area in m²
+- [ ] Species (or 'unknown, sample taken') and board cover width in mm
+- [ ] Construction: solid, engineered or parquet; fixed, glued or floating
+- [ ] Under the floor: suspended timber subfloor or slab-on-ground
+- [ ] Water source and how long the floor has been wet
+- [ ] Numbered reading points on a sketch
+- [ ] Unaffected reference area chosen and marked
+- [ ] Photos: wide shots, raking-light shots, close-ups
+
+Job: ______________________  Date: ____________  Technician: ____________________
+
+This field tool supports the lesson. It does not replace a manufacturer's instructions, an SDS or a site's own rules.
