@@ -1,5 +1,5 @@
 // Guard test for DECISIONS #46 (02/11/2026): the intro videos of six courses were unlinked
-// because the old renders speak an unapproved "CEC-accredited" claim (commit a05b8093).
+// because the old renders speak an unapproved CEC claim (commit a05b8093).
 // Two Wave 2 content merges (#1481, #1485) put two of them back by copying the v1 draft
 // catalogue over the seed entry. This test stops that a third time (GP-853).
 //
