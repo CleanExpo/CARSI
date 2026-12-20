@@ -36,9 +36,10 @@
  * temp directory in tmpdir(). scripts/check-guard-enumeration.stopped-run.test.mjs
  * proves that by stopping this test mid-plant.
  */
-import { execFileSync, execSync } from 'node:child_process';
+import { exec, execFile, execFileSync, execSync } from 'node:child_process';
+import { promisify } from 'node:util';
 import { cpSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, rmdirSync, existsSync, symlinkSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { availableParallelism, tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 
 /** An inherited GIT_DIR / GIT_INDEX_FILE (set inside git hooks) would aim our git calls at the live repo. */
@@ -69,7 +70,7 @@ process.on('exit', removeScratch);
  * REPO, make REPO a clean committed repository, and link node_modules (ignored, large).
  * Probes planted afterwards are genuinely untracked, exactly as in the live tree.
  */
-function buildCopy() {
+function buildCopy(REPO) {
   const listing = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], {
     cwd: LIVE, env: CLEAN_ENV, maxBuffer: 256 * 1024 * 1024,
   }).toString('utf8').split('\0').filter(Boolean);
@@ -92,7 +93,7 @@ function buildCopy() {
 }
 
 try {
-  buildCopy();
+  buildCopy(REPO);
 } catch (e) {
   console.error(`FAIL - could not build the temp copy of the tree: ${e.message}`);
   process.exit(2);
@@ -142,13 +143,31 @@ const CASES = [
 
 let passed = 0;
 const failures = [];
+const execAsync = promisify(exec);
+const execFileAsync = promisify(execFile);
 
-function runScript(script) {
+/**
+ * SPEED (2026-12-20): the 6 cases used to run one after another (12 full guard scans in a row,
+ * about 2 min locally and 4 to 6 min in CI). Each case now gets its OWN clone of the temp copy and
+ * the cases run side by side. A private tree per case also keeps one case's probe out of another
+ * guard's scan, so no guard can pass because of a probe that was not its own (au-english and
+ * iicrc-scope even share a probe path). Case 0 keeps SCRATCH/repo, which the stopped-run test
+ * polls for its first probe.
+ */
+async function treeFor(i) {
+  if (i === 0) return REPO;
+  const dir = join(SCRATCH, `repo-${i}`);
+  await execFileAsync('git', ['clone', '-q', '--local', REPO, dir], { env: CLEAN_ENV, maxBuffer: 64 * 1024 * 1024 });
+  if (existsSync(join(LIVE, 'node_modules'))) symlinkSync(join(LIVE, 'node_modules'), join(dir, 'node_modules'), 'dir');
+  return dir;
+}
+
+async function runScript(script, cwd) {
   try {
-    execSync(`npm run ${script}`, { cwd: REPO, stdio: 'pipe', env: CLEAN_ENV });
+    await execAsync(`npm run ${script}`, { cwd, env: CLEAN_ENV, maxBuffer: 64 * 1024 * 1024 });
     return 0;
   } catch (e) {
-    return e.status ?? 1;
+    return e.code ?? 1;
   }
 }
 
@@ -188,23 +207,30 @@ function cleanup(abs, createdRoot) {
   }
 }
 
-for (const c of CASES) {
-  const abs = join(REPO, c.probe);
+async function runCase(c, i) {
+  let tree;
+  try {
+    tree = await treeFor(i);
+  } catch (e) {
+    failures.push(`${c.script}: could not make its private copy of the tree (${e.message})`);
+    return;
+  }
+  const abs = join(tree, c.probe);
   /** What mkdirSync created THIS run, or undefined if the directory already existed. */
   let createdRoot;
   try {
     // PRECONDITION 1: green before the probe. A guard already failing for another reason
     // would look exactly like a guard catching our plant.
-    const before = runScript(c.script);
+    const before = await runScript(c.script, tree);
     if (before !== 0) {
       failures.push(`${c.script}: NOT GREEN before the probe (exit ${before}) — control would be vacuous`);
-      continue;
+      return;
     }
 
     // PRECONDITION 2: do not overwrite anything real.
     if (existsSync(abs)) {
       failures.push(`${c.script}: probe path ${c.probe} already exists — refusing to overwrite`);
-      continue;
+      return;
     }
 
     // Returns the FIRST directory created, or undefined when nothing needed creating. That
@@ -213,15 +239,14 @@ for (const c of CASES) {
     writeFileSync(abs, c.content, 'utf8');
 
     // PRECONDITION 3: the probe must actually be UNTRACKED, or this proves nothing.
-    const tracked = execSync(`git ls-files -- ${JSON.stringify(c.probe)}`, { cwd: REPO, encoding: 'utf8', env: CLEAN_ENV }).trim();
+    const tracked = execSync(`git ls-files -- ${JSON.stringify(c.probe)}`, { cwd: tree, encoding: 'utf8', env: CLEAN_ENV }).trim();
     if (tracked !== '') {
       failures.push(`${c.script}: probe is TRACKED, so it says nothing about untracked files`);
-      cleanup(abs, createdRoot);
-      continue;
+      return;
     }
 
     // THE ASSERTION.
-    const after = runScript(c.script);
+    const after = await runScript(c.script, tree);
     if (after === 0) {
       failures.push(
         `${c.script}: exited 0 with an UNTRACKED violating file at ${c.probe}. ` +
@@ -235,6 +260,17 @@ for (const c of CASES) {
     cleanup(abs, createdRoot);
   }
 }
+
+// All cases side by side, at most one per CPU (minimum 2) unless GUARD_ENUM_CONCURRENCY says otherwise. Case 0 is taken first and plants in
+// SCRATCH/repo, as before.
+// GUARD_ENUM_CONCURRENCY=1 restores the old one-case-at-a-time order (the stopped-run test uses it,
+// so its child reaches the first probe as fast as before).
+const limit = Number(process.env.GUARD_ENUM_CONCURRENCY) || Math.max(2, availableParallelism());
+const queue = CASES.map((c, i) => [c, i]);
+const workers = Array.from({ length: Math.min(limit, CASES.length) }, async () => {
+  for (let next = queue.shift(); next; next = queue.shift()) await runCase(...next);
+});
+await Promise.all(workers);
 
 // NON-VACUITY: zero cases must fail, never silently pass over everything.
 if (CASES.length === 0) {
