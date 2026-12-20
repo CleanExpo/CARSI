@@ -120,7 +120,7 @@ The checklist generator labels every standards claim "S700"; FSP-089 is the one 
 | FSP-094 | field | Do not power up contaminated electronics |
 | FSP-095 | field | Dehumidifying slows corrosion (no RH target given) |
 | FSP-097 | S700 | Three contents-triage groups; inventory first |
-| FSP-098 | field | Discard heavily affected food, cosmetics, medicines |
+| FSP-098 | field | Discard food, drinks and medicines exposed to fire, smoke or water (VERIFIED 19/12/2026: FSANZ, FENZ) |
 | FSP-099 | S700 | HVAC as a pathway; what to assess |
 | FSP-100 | S700 | Keep a contaminated HVAC system off until cleaned |
 | FSP-102 | S700 | Odour sequence: source, clean, seal, treat, verify |
