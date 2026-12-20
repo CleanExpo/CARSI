@@ -200,6 +200,11 @@ jobs:
       - name: Course must-appear terms
         run: npm run check:course-must-appear
 
+      # GP-853: Level 2 Mould. Study claims name their source; no IICRC standard labels or clause
+      # numbers restated; asbestos waste-tracking rules as NSW EPA and EPA Victoria state them now.
+      - name: Level 2 Mould content guards
+        run: npm run test:l2-mould-guards
+
       - name: Quiz option balance guard self-test
         run: npm run test:quiz-balance
 

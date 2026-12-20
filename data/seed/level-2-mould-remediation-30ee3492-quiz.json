@@ -273,7 +273,7 @@
           "explanation": "Writing the scope in work order (area, containment, air, removal, cleaning, drying, verification, waste) lets another technician do the job from it and an assessor check it."
         },
         {
-          "questionText": "Plasterboard at 10 mm weighs about 7 kg per m². Roughly how much does 2.43 m² weigh?",
+          "questionText": "Wet-area plasterboard at 10 mm weighs about 7 kg per m². Roughly how much does 2.43 m² weigh?",
           "options": [
             "About 170 kg",
             "About 17 kg",
@@ -282,7 +282,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "2.43 m² × 7 kg/m² = 17.0 kg. Estimating weight in the scope lets you plan bag numbers and safe lifting."
+          "explanation": "2.43 m² × 7 kg/m² = 17.0 kg. CSR Gyprock lists its 10 mm Aquachek wet-area board at 7.1 kg/m²; check the data sheet for the board on site. Estimating weight in the scope lets you plan bag numbers and safe lifting."
         }
       ]
     },
@@ -645,7 +645,7 @@
           ],
           "correctIndex": 3,
           "points": 1,
-          "explanation": "Looking clean is one part of your crew's own post-remediation evaluation (PRE), with the cloth wipe, odour and dryness checks. Where an independent post-remediation verification (PRV) is needed, the assessor confirms the area is back to Condition 1, and the clearance is the written result."
+          "explanation": "Looking clean is one part of your crew's own check, with the cloth wipe, odour and dryness checks. Where an independent check is needed, the assessor reports against the pass criteria agreed before work started, and the clearance is the written result."
         },
         {
           "questionText": "Who should verify a job with a newborn returning to the room?",

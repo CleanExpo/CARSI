@@ -22,7 +22,7 @@
       },
       {
         "label": "Scope in work order and metric",
-        "description": "Area in m², containment in m³, removal, cleaning, drying, verification and waste, in the order the work happens, with any Condition 2 assumption and its reasons stated.",
+        "description": "Area in m², containment in m³, removal, cleaning, drying, verification and waste, in the order the work happens, with any assumption about how far residue has spread, and its reasons, stated.",
         "maxPoints": 20
       },
       {

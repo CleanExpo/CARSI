@@ -13,7 +13,7 @@ Job address: ______________________   Date: ____/____/______   Technician: _____
 - [ ] Moisture source fixed, and how it was confirmed.
 - [ ] Containment intact and air scrubber still running.
 - [ ] Photos of each check, with location.
-- [ ] PRV booked (if needed): name, company, date. Independence confirmed, or the lack of it disclosed to the client in writing.
+- [ ] Independent check booked (if needed): name, company, date. Independence confirmed, or the lack of it disclosed to the client in writing.
 - [ ] Result received in writing. Pass: release. Fail: clean again and re-verify.
 
 Notes:
