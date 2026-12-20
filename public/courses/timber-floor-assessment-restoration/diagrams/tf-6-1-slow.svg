@@ -36,11 +36,11 @@
 <text x="566.0" y="102" font-size="14" font-weight="700" fill="#1f2933">3. No heat on floor</text>
 <text x="566.0" y="124" font-size="12" fill="#52606d">Heaters dry the top</text>
 <text x="566.0" y="140" font-size="12" fill="#52606d">Top shrinks, core wet</text>
-<text x="566.0" y="156" font-size="12" fill="#52606d">Checks and crowning</text>
+<text x="566.0" y="156" font-size="12" fill="#52606d">Checks and cupping</text>
 <rect x="552.0" y="218" width="224.0" height="98" rx="10" fill="url(#gBlue)" stroke="#1f5f8b" stroke-width="2" filter="url(#sh)"/>
-<text x="566.0" y="244" font-size="14" font-weight="700" fill="#1f2933">4. Dry underneath</text>
+<text x="566.0" y="244" font-size="14" font-weight="700" fill="#1f2933">4. Underneath, from day 1</text>
 <text x="566.0" y="266" font-size="12" fill="#52606d">Subfloor or slab</text>
-<text x="566.0" y="282" font-size="12" fill="#52606d">Same plan, same log</text>
+<text x="566.0" y="282" font-size="12" fill="#52606d">Alongside steps 1 to 3</text>
 <text x="566.0" y="298" font-size="12" fill="#52606d">Mould rule applies</text>
 <rect x="288.0" y="218" width="224.0" height="98" rx="10" fill="url(#gWarn)" stroke="#b54708" stroke-width="2" filter="url(#sh)"/>
 <text x="302.0" y="244" font-size="14" font-weight="700" fill="#1f2933">5. Watch the air</text>

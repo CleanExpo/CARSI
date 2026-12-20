@@ -30,8 +30,8 @@
 <rect x="288.0" y="76" width="224.0" height="98" rx="10" fill="url(#gCard)" stroke="#9aa5b1" stroke-width="2" filter="url(#sh)"/>
 <text x="302.0" y="102" font-size="14" font-weight="700" fill="#1f2933">2. Map pinless</text>
 <text x="302.0" y="124" font-size="12" fill="#52606d">Fast, no damage</text>
-<text x="302.0" y="140" font-size="12" fill="#52606d">Find the wet area</text>
-<text x="302.0" y="156" font-size="12" fill="#52606d">Density affects it</text>
+<text x="302.0" y="140" font-size="12" fill="#52606d">Density affects it</text>
+<text x="302.0" y="156" font-size="12" fill="#52606d">Gap under it reads low</text>
 <rect x="552.0" y="76" width="224.0" height="98" rx="10" fill="url(#gCard)" stroke="#9aa5b1" stroke-width="2" filter="url(#sh)"/>
 <text x="566.0" y="102" font-size="14" font-weight="700" fill="#1f2933">3. Confirm with pins</text>
 <text x="566.0" y="124" font-size="12" fill="#52606d">Insulated pins</text>

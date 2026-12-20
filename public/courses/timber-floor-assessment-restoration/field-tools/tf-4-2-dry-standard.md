@@ -12,6 +12,12 @@ Complete before the first drying day ends.
 - [ ] Wettest affected point and its distance from the goal
 - [ ] Re-check dates for the reference
 
+| Reference reading | 1 | 2 | 3 | 4 | 5 | Average |
+| --- | --- | --- | --- | --- | --- | --- |
+| MC (%) |  |  |  |  |  |  |
+
+Average ______ % + tolerance ______ = dry standard ______ %
+
 Job: ______________________  Date: ____________  Technician: ____________________
 
 This field tool supports the lesson. It does not replace a manufacturer's instructions, an SDS or a site's own rules.

@@ -33,7 +33,7 @@
           ],
           "correctIndex": 2,
           "points": 1,
-          "explanation": "2 x 5.0 + 4 x 1.2 = 14.8 A, more than one 10 A circuit can carry. Split the load across circuits."
+          "explanation": "2 x 5.0 + 4 x 1.2 = 14.8 A, more than one 10 A outlet can supply. Two outlets can share one circuit, so check both limits: each outlet's 10 A rating and the rating of the circuit breaker at the switchboard. Split the load across separate circuits."
         },
         {
           "questionText": "In New Zealand, homes built before which date may contain asbestos, according to WorkSafe?",
