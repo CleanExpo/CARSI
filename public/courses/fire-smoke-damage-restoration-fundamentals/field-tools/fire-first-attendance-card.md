@@ -36,5 +36,5 @@ Watts = 230 × amps. Never load a 10 A circuit past 10 A. Use a second circuit o
 
 ## If something goes wrong
 
-- **Australia:** notify the WHS regulator **immediately** of a notifiable incident and preserve the site until an inspector arrives or directs otherwise. Emergency **000**. Poisons Information **13 11 26**.
+- **Australia:** notify the WHS regulator **immediately** of a notifiable incident (in Victoria the employer notifies **WorkSafe Victoria**, OHS Act 2004 s 38) and preserve the site until an inspector arrives or directs otherwise. Emergency **000**. Poisons Information **13 11 26**.
 - **New Zealand:** notify WorkSafe **as soon as possible**, by the fastest means (0800 030 040 for a death). Keep the record for at least five years. Emergency **111**. National Poisons Centre **0800 764 766**.
