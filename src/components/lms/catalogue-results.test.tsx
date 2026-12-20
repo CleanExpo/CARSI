@@ -10,6 +10,7 @@ import {
   WATER_COURSE,
   publishedCourseFixture,
 } from '../../../e2e/catalogue-fixtures';
+import catalogue from '../../../data/seed/courses-catalog.json';
 import { CourseCard } from './CourseCard';
 import { CourseGrid } from './CourseGrid';
 
@@ -42,11 +43,16 @@ const tab = (name: string) =>
   )!;
 const realCourses = [WATER_COURSE, NON_WATER_COURSE, CARPET_COURSE];
 
+// Taken from the catalogue rather than named, so publishing any one course cannot
+// leave this test pointing at a slug that is no longer draft.
+const DRAFT_SLUG = catalogue.courses.find(
+  (course) => course.status.toLowerCase() !== 'published'
+)?.slug;
+
 describe('catalogue results with real cards and published CI seed fixtures', () => {
-  it('rejects the draft carpet course that cannot appear in public CI results', () => {
-    expect(() => publishedCourseFixture('carpet-cleaning-fundamentals')).toThrow(
-      'must be published'
-    );
+  it('rejects a draft catalogue course that cannot appear in public CI results', () => {
+    expect(DRAFT_SLUG, 'the seed catalogue has no draft course to test against').toBeTruthy();
+    expect(() => publishedCourseFixture(DRAFT_SLUG!)).toThrow('must be published');
     expect(() => publishedCourseFixture('missing-course')).toThrow('must be published');
     expect(CARPET_COURSE.slug).toBe('introduction-to-basic-carpet-cleaning-and-drying');
   });
