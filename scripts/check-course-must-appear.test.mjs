@@ -17,7 +17,7 @@ const svg = (lines) =>
 const quiz = (explanation) =>
   JSON.stringify({ quiz: { questions: [{ questionText: 'Held two visits. What is it?', explanation }] } });
 
-function run(files, rules) {
+function run(files, rules, extra = []) {
   const dir = mkdtempSync(path.join(tmpdir(), 'must-appear-'));
   for (const [rel, body] of Object.entries(files)) {
     mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true });
@@ -25,7 +25,7 @@ function run(files, rules) {
   }
   writeFileSync(path.join(dir, 'rules.json'), JSON.stringify({ rules }));
   try {
-    const out = execFileSync('node', [SCRIPT, '--root', dir, '--config', 'rules.json'], { encoding: 'utf8', stdio: 'pipe' });
+    const out = execFileSync('node', [SCRIPT, '--root', dir, '--config', 'rules.json', ...extra], { encoding: 'utf8', stdio: 'pipe' });
     return { code: 0, out };
   } catch (e) {
     return { code: e.status, out: `${e.stdout}${e.stderr}` };
@@ -67,4 +67,15 @@ test('a rule it cannot read is exit 2, never a pass', () => {
 test('checkRules matches across line breaks and case', () => {
   const { findings, errors } = checkRules([R('a.md', ['Expansion Gaps'])], () => 'check the expansion\n  gaps first');
   assert.deepEqual([findings, errors], [[], []]);
+});
+
+test('--course checks only that course: a fault in another course is ignored, its own fault is caught', () => {
+  const files = { 'a.md': 'nothing', 'b.md': 'has the term' };
+  const rules = [{ ...R('a.md', ['term']), course: 'other' }, { ...R('b.md', ['term']), course: 'mine' }];
+  assert.equal(run(files, rules).code, 1);
+  assert.equal(run(files, rules, ['--course', 'mine']).code, 0);
+  assert.equal(run(files, rules, ['--course', 'other']).code, 1);
+  const none = run(files, rules, ['--course', 'no-rules-course']);
+  assert.equal(none.code, 0, none.out);
+  assert.match(none.out, /no rules for no-rules-course/);
 });

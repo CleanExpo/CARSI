@@ -334,6 +334,14 @@ const PLANTS = {
     cat.courses[0].modules[0].lessons[0].id = 'not-a-uuid';
     return { files: { [D(s, 'v1-draft/courses-catalog.json')]: JSON.stringify(cat) }, path: D(s, 'v1-draft/courses-catalog.json') };
   },
+  // A must-appear rule for the target whose file lacks the term: the check must fail naming the file.
+  'check:course-must-appear': (s) => ({
+    files: {
+      'data/course-must-appear.json': JSON.stringify({ rules: [{ course: s, lesson: 'zz', file: D(s, 'v1-draft/zz-plant.md'), terms: ['zz-required-term'] }] }),
+      [D(s, 'v1-draft/zz-plant.md')]: 'This sheet lacks the required term.\n',
+    },
+    path: D(s, 'v1-draft/zz-plant.md'),
+  }),
   'check:draft-content': () => ({ files: { 'data/courses/zz-empty-course/readme.txt': 'a course with no draft lessons\n' }, path: null, slug: 'zz-empty-course' }),
 };
 // Plants that are not placed under the target slug, so a sibling control does not apply.

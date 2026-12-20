@@ -24,6 +24,11 @@
       "reason": "Checker self-test on fixtures; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."
     },
     {
+      "command": "npm run test:course-must-appear",
+      "class": "setup-or-checker-self-test",
+      "reason": "Checker self-test on fixtures in a temp folder; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."
+    },
+    {
       "command": "npm run test:seed-guards",
       "class": "setup-or-checker-self-test",
       "reason": "Checker self-test on fixtures; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."
@@ -365,6 +370,11 @@
     }
   ],
   "overrides": [
+    {
+      "script": "check:course-must-appear",
+      "command": "npm run check:course-must-appear -- --course {slug}",
+      "note": "CI checks every course's rules; doctor checks the target's (other courses are not in the sandbox)."
+    },
     {
       "script": "check:quiz-balance",
       "command": "npm run check:quiz-balance -- --enforce={slug}",

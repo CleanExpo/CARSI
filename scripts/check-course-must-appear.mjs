@@ -12,7 +12,9 @@
  * (GP-864). Until then, data/course-must-appear.json lists the terms each copy must carry.
  *
  * Usage:
- *   node scripts/check-course-must-appear.mjs [--config FILE] [--root DIR] [--ref GITREF]
+ *   node scripts/check-course-must-appear.mjs [--config FILE] [--root DIR] [--ref GITREF] [--course SLUG]
+ *   --course checks only that course's rules (course-doctor runs it this way); a course with
+ *   no rules has nothing to check and passes. Without --course, an empty rule list is exit 2.
  *   --ref reads every file as it was at GITREF (git show), so the check can be watched
  *   failing on an older commit without checking it out.
  *
@@ -26,12 +28,16 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 function parseArgs(argv) {
-  const out = { config: 'data/course-must-appear.json', root: process.cwd(), ref: null };
+  const out = { config: 'data/course-must-appear.json', root: process.cwd(), ref: null, course: null };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--config') out.config = argv[++i];
     else if (a === '--root') out.root = argv[++i];
     else if (a === '--ref') out.ref = argv[++i];
+    else if (a === '--course') {
+      out.course = argv[++i];
+      if (!out.course) throw new Error('--course needs a slug');
+    }
     else throw new Error(`unknown argument: ${a}`);
   }
   return out;
@@ -136,8 +142,20 @@ function main() {
     console.error(`check-course-must-appear: cannot read config ${args.config}: ${e.message}`);
     process.exit(2);
   }
-  const { findings, errors } = checkRules(config.rules, (rel) => readAt(args.root, args.ref, rel));
-  const label = args.ref ? ` at ${args.ref}` : '';
+  let rules = config.rules;
+  if (args.course) {
+    if (!Array.isArray(rules)) {
+      console.error('check-course-must-appear: the config needs a rules list');
+      process.exit(2);
+    }
+    rules = rules.filter((r) => r.course === args.course);
+    if (rules.length === 0) {
+      console.log(`check-course-must-appear: no rules for ${args.course}; nothing to check`);
+      return;
+    }
+  }
+  const { findings, errors } = checkRules(rules, (rel) => readAt(args.root, args.ref, rel));
+  const label = `${args.course ? ` for ${args.course}` : ''}${args.ref ? ` at ${args.ref}` : ''}`;
   for (const e of errors) console.error(`ERROR ${e}`);
   for (const f of findings) console.log(`MISSING ${f}`);
   if (errors.length) {
@@ -145,10 +163,10 @@ function main() {
     process.exit(2);
   }
   if (findings.length) {
-    console.log(`check-course-must-appear${label}: ${findings.length} missing term(s) in ${config.rules.length} rules`);
+    console.log(`check-course-must-appear${label}: ${findings.length} missing term(s) in ${rules.length} rules`);
     process.exit(1);
   }
-  console.log(`check-course-must-appear${label}: ${config.rules.length} rules, 0 missing`);
+  console.log(`check-course-must-appear${label}: ${rules.length} rules, 0 missing`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) main();
