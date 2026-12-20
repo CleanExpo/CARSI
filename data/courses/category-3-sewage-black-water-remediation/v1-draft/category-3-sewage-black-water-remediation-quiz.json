@@ -2,7 +2,7 @@
   "version": 1,
   "courseSlug": "category-3-sewage-black-water-remediation",
   "status": "draft",
-  "note": "DRAFT v1 module checks and final designation exam for the CARSI Contaminated-Water Practitioner course. Original CARSI questions written for Australian and New Zealand conditions; no IICRC standard text reproduced. SME review and sign-off required before seeding.",
+  "note": "DRAFT v1 module checks and final designation exam for the CARSI Contaminated-Water Practitioner course. Original CARSI questions written for Australian and New Zealand conditions; no standards text reproduced. Twelve Module 6 questions added 19/12/2026 for the two new lessons (GP-853). SME review and sign-off required before seeding.",
   "quizzes": [
     {
       "quizId": "a7fd12fc-033d-4929-a4be-13602dcd7ec7",
@@ -195,7 +195,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "WorkSafe New Zealand recommends fit testing when the respirator is first provided and at least yearly, or after a significant facial change. In Australia, fit test before first use and after a facial change. Fit-check every time in both."
+          "explanation": "WorkSafe New Zealand recommends fit testing when the respirator is first provided and at least yearly, or after a significant facial change. In Australia, fit test before first use, for each new make, model or size, after a facial change, and again regularly by risk assessment (at least once a year in NSW; every one or two years in SA). Fit-check every time in both."
         },
         {
           "questionText": "What is the difference between a fit test and a fit check?",
@@ -429,7 +429,7 @@
           ],
           "correctIndex": 0,
           "points": 1,
-          "explanation": "Treat it as asbestos until checked. You cannot tell by looking, and in Australia a licence is needed to assess or remove asbestos. It never goes in the general skip."
+          "explanation": "Treat it as asbestos until checked. You cannot tell by looking, and in Australia removal is licensed work (any friable asbestos, more than 10 m2 of non-friable, or any amount in the ACT). It never goes in the general skip."
         },
         {
           "questionText": "About 400 L of wastewater is extracted with a 45 L recovery tank. How many tank-loads is that?",
@@ -551,14 +551,158 @@
         {
           "questionText": "What is a common reason a practical submission is sent back?",
           "options": [
-            "Too many dated and captioned photos",
+            "The file runs to more than ten pages",
             "No reason given for the category",
-            "Metric units are used throughout it",
+            "Photos were taken on a phone camera",
             "Every sum shows its working units"
           ],
           "correctIndex": 1,
           "points": 1,
           "explanation": "The assessor needs your reasoning. A category with no reason, PPE without a fit test, or waste with no route or docket are common reasons for resubmission."
+        },
+        {
+          "questionText": "A switchboard in a flooded house may have been under water. What do you do?",
+          "options": [
+            "Switch it back on to test it",
+            "Stay away and warn others",
+            "Dry it with an air mover",
+            "Spray it with disinfectant"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "WorkSafe Queensland: stay away from switchboards that may be water-damaged and warn others. A licensed electrician makes the installation safe."
+        },
+        {
+          "questionText": "Your dehumidifiers sat in a flooded shed overnight. Before use they are:",
+          "options": [
+            "Taken out of service and checked",
+            "Run on full power to dry them",
+            "Used, as long as they still start",
+            "Wiped and plugged straight in"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "Treat your own submerged equipment like the client's: out of service until a licensed electrician has checked it."
+        },
+        {
+          "questionText": "The street has no mains power. How do you run equipment from a generator?",
+          "options": [
+            "Back-feed it through a power point",
+            "Wire it to the meter box yourself",
+            "Use the generator's own outlets",
+            "Join it to a neighbour's circuit"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "WorkSafe Queensland warns never to connect a generator to a house using a power point or any other connection point."
+        },
+        {
+          "questionText": "Why does a full Category 3 ensemble raise heat risk?",
+          "options": [
+            "It reflects too much sunlight",
+            "It makes workers drink less water",
+            "It slows down every air mover",
+            "It traps heat close to the body"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "Safe Work Australia's heat guide notes that heavy protective clothing and masks can trap heat close to the body."
+        },
+        {
+          "questionText": "A technician is overheating inside the containment. What is the safe response?",
+          "options": [
+            "Take the coverall off where they stand",
+            "Exit via decon to a cool, clean area",
+            "Keep working until the task is done",
+            "Pour cold water over the respirator"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Removing PPE in the dirty zone exposes the worker. Exit through the transition zone and rest in a cool, clean area."
+        },
+        {
+          "questionText": "Safe Work Australia says a business must deal with fatigue risk how?",
+          "options": [
+            "Only after an incident is reported",
+            "By paying overtime for long shifts",
+            "Eliminate or minimise it",
+            "Leave it to each worker to judge"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "A business must eliminate or minimise the risk of fatigue, so far as is reasonably practicable."
+        },
+        {
+          "questionText": "Six homes total 271 m2. At 0.5 person-hours (labour-hours) per m2, a crew of four on 8-hour days needs about:",
+          "options": [
+            "5 working days",
+            "1 working day",
+            "2 working days",
+            "10 working days"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "271 x 0.5 = 135.5 person-hours (labour-hours); 135.5 / (4 x 8) = 4.2, so about 5 working days."
+        },
+        {
+          "questionText": "A neighbour's storm pile with broken fibro sheets is next to your skip. You:",
+          "options": [
+            "Add it, since it is all flood waste",
+            "Wet it and bag it with the carpet underlay",
+            "Break it smaller to save skip space",
+            "Keep it out for a licensed removalist"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "Fibro may contain asbestos and you cannot tell by looking. It stays out of your Category 3 skip and goes to a licensed removalist."
+        },
+        {
+          "questionText": "An occupant who is unwell asks if it is safe to stay in the back bedroom. You:",
+          "options": [
+            "Say yes, the containment keeps it safe",
+            "Explain the work, suggest their GP",
+            "Tell them to take an antibiotic",
+            "Say no, and that they must move out"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "You are not their doctor. Explain what the work involves and how long, and refer health questions to their own doctor."
+        },
+        {
+          "questionText": "Which belongings do health authorities say to discard after floodwater contact?",
+          "options": [
+            "Food, soft toys and wooden boards",
+            "Glass jars and metal cutlery",
+            "Hard plastic toys after a quick wipe",
+            "Any item the insurer has not listed"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "NSW Health: food and soft plastic toys that touched floodwater are thrown out; Health New Zealand: wooden items such as chopping boards too."
+        },
+        {
+          "questionText": "Before contaminated belongings go in the skip, you:",
+          "options": [
+            "Throw them all out quickly to save time",
+            "Let the owner sort them by hand",
+            "Wait for the insurer to collect them",
+            "Photograph, list, get written consent"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "The belongings are not yours. Photograph each item, list it and get the owner's written agreement; insurers usually want that list."
+        },
+        {
+          "questionText": "Verify clean is day 4; readings reach the dry standard on day 7. With a three-day rule, handover is earliest:",
+          "options": [
+            "End of day 7",
+            "End of day 4",
+            "End of day 9",
+            "End of day 12"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "Three consecutive days at the standard: days 7, 8 and 9. The earliest handover is the end of day 9, after verify clean."
         }
       ]
     },
@@ -668,14 +812,14 @@
         {
           "questionText": "In Australia, when is a tight-fitting respirator fit-tested?",
           "options": [
-            "Only when it starts to feel loose",
-            "Before first use, then after facial changes",
-            "Never, as the wearer checks it daily",
-            "Only when the insurer says it must"
+            "Once, before first use, and never again",
+            "First use, new model, face change, regularly",
+            "Only when it starts to feel loose on the face",
+            "Every five years, booked by the wearer"
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "SafeWork SA: workers pass a fit test before first wearing a tight-fitting respirator, and again after a facial change that may affect the seal. Fit-check each time it goes on."
+          "explanation": "SafeWork SA and SafeWork NSW: a competent person fit-tests before first use, each time a new make or model is issued and after a facial change that may affect the seal, then repeats it regularly by risk assessment (SA: for example every one or two years; NSW: at least once a year). Fit-check each time it goes on."
         },
         {
           "questionText": "What is the first step in the PPE removal order?",
