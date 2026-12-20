@@ -9002,7 +9002,7 @@
    "shortDescription": "Training leading to the CARSI Carpet Cleaning Practitioner designation in professional carpet cleaning &mdash; fibre and construction, soil and cleaning chemistry, hot water extraction, encapsulation, bonnet and dry compound methods, pre-inspection and fibre testing, the cleaning process, spot and stain treatment, and drying/airflow to avoid over-wetting, produced for Australian conditions.",
    "thumbnailUrl": "https://res.cloudinary.com/dmaulkthb/image/upload/v1783789737/carsi/admin-courses/95413cbe-050f-47fd-96f9-7975b14df175.png",
    "instructorId": "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
-   "status": "draft",
+   "status": "published",
    "priceAud": "99",
    "isFree": false,
    "durationHours": 1,
@@ -9037,7 +9037,7 @@
     "quizFile": "data/seed/carpet-cleaning-fundamentals-quiz.json",
     "mediaBriefs": "Lesson-specific AI images and cover image not yet generated (no image plan reachable from the cloud sandbox)."
    },
-   "isPublished": false,
+   "isPublished": true,
    "modules": [
     {
      "id": "12cac605-1e40-46aa-a45e-87e483c9b7f6",
