@@ -80,7 +80,8 @@ No vendor page is used. The standards GAPs carry `check_owner: "Phill (SME) — 
 
 - **Law:** model WHS laws in all jurisdictions except Victoria; Victorian OHS Act 2004; PCBU primary
   duty covers others such as visitors; eliminate, otherwise minimise; PPE and admin least effective;
-  the PCBU gives PPE and the worker does not pay; RCD 30 mA for outlets up to 20 A.
+  the PCBU gives PPE and the worker does not pay; RCD 30 mA for outlets up to 20 A, and regular
+  inspection and testing, for plug-in equipment in conditions likely to damage it (corrected 19/12/2026).
 - **Health:** major BBVs (healthdirect); exposure routes, first aid, no PEP for hepatitis C, PEP for
   HIV and hepatitis B (Queensland Health); 30-second wash (healthdirect); PEP within 72 hours (ASHM
   2025); hepatitis B occupational recommendation, 3-dose schedule, serology 4 to 8 weeks
@@ -89,7 +90,11 @@ No vendor page is used. The standards GAPs carry `check_owner: "Phill (SME) — 
   and fit check, facial hair (SafeWork SA); AS/NZS 2161.10 gloves (NSW Health PD2020_049).
 - **Cleaning and claims:** clean before disinfecting, contact time, never mix, high to low (Department
   of Health ICEG, Dec 2023); specific claims need ARTG listing; exempt disinfectants (TGA).
-- **Waste:** NSW special waste, AS/NZS 3816 labelling (the Regulation names the 1998 edition; NSW
+- **Waste:** classification is confirmed with the regulator and contractor on every job. NSW defines
+  clinical waste by the clinical activity it comes from, so blood staining alone is not the test;
+  Queensland says crime scene waste generally is not clinical waste unless heavily contaminated with
+  free-flowing blood or body fluids or known to be infectious (corrected 19/12/2026, PR #1486 review).
+  NSW special waste, AS/NZS 3816 labelling (the Regulation names the 1998 edition; NSW
   Health lists 2018), no compaction vehicle, rigid lidded transport containers, Schedule 1 tracking;
   Victoria R100 permit, lawful place, 50 L no-fee exemption, Waste Tracker; bags two-thirds full,
   sharps never in bags (NSW Health); sharps not in rubbish or recycling (WorkSafe ACT).
