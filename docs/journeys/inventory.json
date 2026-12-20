@@ -1,0 +1,3604 @@
+{
+ "schema": "full-journey-audit/inventory/1",
+ "repo": "CARSI",
+ "apps": [
+  {
+   "app": ".",
+   "counts": {
+    "pages": 188,
+    "api_routes": 209,
+    "form_files": 34,
+    "placeholder_leads": 86,
+    "orphan_page_leads": 0,
+    "roles": 0,
+    "integrations": 7
+   },
+   "roles": [],
+   "role_enums": {},
+   "role_check_leads": [
+    "admin",
+    "assistant",
+    "credential",
+    "instructor",
+    "owner",
+    "string",
+    "system",
+    "user"
+   ],
+   "integrations": {
+    "stripe": [
+     "src/lib/server/carsi-coaching-subscription-store.ts",
+     "src/lib/server/partner-referral-sales.ts",
+     "src/lib/server/team-subscription-store.ts",
+     "src/lib/server/carsi-coaching-monthly-fulfillment.ts",
+     "src/lib/server/business-coaching-fulfillment.ts",
+     "src/lib/server/local-course-checkout.ts",
+     "src/lib/server/org-subscription-store.ts",
+     "src/lib/server/ccw-roadshow-booking-email.ts",
+     "src/lib/server/subscription-store.ts",
+     "src/lib/server/onboarding-checkout.ts",
+     "src/lib/server/team-subscription-store-pure.ts",
+     "src/lib/server/business-coaching-checkout.ts",
+     "src/lib/server/stripe-subscription-map.ts",
+     "src/lib/server/renewal-reminder.ts",
+     "src/lib/server/checkout-idempotency.ts",
+     "src/lib/server/checkout-payment.ts",
+     "src/lib/server/subscription-webhook.ts",
+     "src/lib/server/carsi-coaching-monthly-checkout.ts",
+     "src/lib/metrics/rwr-stripe.ts",
+     "src/lib/api/stripe.ts",
+     "app/api/lms/webhooks/stripe/route.ts",
+     "app/api/lms/subscription/teams/expand-seats/route.ts"
+    ],
+    "prisma": [
+     "src/lib/server/business-coaching-registry.ts",
+     "src/lib/server/lms-user-sync.ts",
+     "src/lib/server/stripe-revocation.ts",
+     "src/lib/server/carsi-coaching-subscription-store.ts",
+     "src/lib/server/db-tx.ts",
+     "src/lib/server/carsi-coaching-member-workspace.ts",
+     "src/lib/server/first-lesson.ts",
+     "src/lib/server/carsi-coaching-session-prep.ts",
+     "src/lib/server/course-catalog-sync.ts",
+     "src/lib/server/learner-lifecycle-nudges.ts",
+     "src/lib/server/lms-admin-now.ts",
+     "src/lib/server/team-records.ts",
+     "src/lib/server/carsi-coaching-marketing-pack.ts",
+     "src/lib/server/partner-referral-sales.ts",
+     "src/lib/server/lms-auth.ts",
+     "src/lib/server/designations.ts",
+     "src/lib/server/health.ts",
+     "src/lib/server/proof-pack.ts",
+     "src/lib/server/crm-sync.ts",
+     "src/lib/server/team-subscription-store.ts",
+     "src/lib/server/leaderboard-xp.ts",
+     "src/lib/server/carsi-coaching-monthly-review.ts",
+     "src/lib/server/carsi-coaching-marketing-proposed-meta.ts",
+     "src/lib/server/membership-value-anchor.ts",
+     "src/lib/server/carsi-coaching-monthly-fulfillment.ts",
+     "src/lib/server/carsi-coaching-coach-corpus-store.ts",
+     "src/lib/server/optimize-courses-cron.ts",
+     "src/lib/server/course-reviews.ts",
+     "src/lib/server/carsi-coaching-actions-store.ts",
+     "src/lib/server/learner-xp.ts",
+     "src/lib/server/iicrc-cec-submission.ts",
+     "src/lib/server/learner-dashboard-data.ts",
+     "src/lib/server/carsi-coaching-ask-coach-store.ts",
+     "src/lib/server/paid-course-ownership.ts",
+     "src/lib/server/lesson-notes.ts",
+     "src/lib/server/ccw-roadshow-email-log.ts",
+     "src/lib/server/carsi-coaching-learning-path.ts",
+     "src/lib/server/lesson-interactive-progress.ts",
+     "src/lib/server/crm-enrollment-notify.ts",
+     "src/lib/server/email-preferences.ts"
+    ],
+    "ai_llm": [
+     "packages/news-worker/src/aiProcessor.ts"
+    ],
+    "pdf": [
+     "src/lib/server/proof-pack-pdf.ts",
+     "src/lib/server/certificate-pdf.ts",
+     "scripts/pdf-text.mjs"
+    ],
+    "analytics": [
+     "src/lib/analytics/posthog-client.ts"
+    ],
+    "monitoring": [
+     "src/lib/server/sentry.ts"
+    ],
+    "queue_cron": [
+     "packages/news-worker/src/queues.ts"
+    ]
+   },
+   "pages": [
+    {
+     "route": "/",
+     "file": "app/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/about",
+     "file": "app/(public)/about/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/admin",
+     "file": "app/(admin)/admin/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/admin/analytics",
+     "file": "app/(admin)/admin/analytics/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/admin/business-coaching",
+     "file": "app/(admin)/admin/business-coaching/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/admin/ccw-roadshow",
+     "file": "app/(admin)/admin/ccw-roadshow/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/admin/ccw-roadshow/sign-ins",
+     "file": "app/(admin)/admin/ccw-roadshow/sign-ins/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/admin/coaching-accountability",
+     "file": "app/(admin)/admin/coaching-accountability/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/admin/coaching-actions",
+     "file": "app/(admin)/admin/coaching-actions/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/admin/coaching-chapters",
+     "file": "app/(admin)/admin/coaching-chapters/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/admin/coaching-knowledge",
+     "file": "app/(admin)/admin/coaching-knowledge/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/admin/coaching-learning-paths",
+     "file": "app/(admin)/admin/coaching-learning-paths/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/admin/coaching-members",
+     "file": "app/(admin)/admin/coaching-members/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/admin/coaching-monthly-review",
+     "file": "app/(admin)/admin/coaching-monthly-review/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/admin/coaching-questions",
+     "file": "app/(admin)/admin/coaching-questions/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/admin/contacts",
+     "file": "app/(admin)/admin/contacts/page.tsx",
+     "buttons": 8,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/admin/courses",
+     "file": "app/(admin)/admin/courses/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/admin/courses/[id]",
+     "file": "app/(admin)/admin/courses/[id]/page.tsx",
+     "buttons": 0,
+     "dynamic": true,
+     "linked": true
+    },
+    {
+     "route": "/admin/courses/[id]/edit",
+     "file": "app/(admin)/admin/courses/[id]/edit/page.tsx",
+     "buttons": 0,
+     "dynamic": true,
+     "linked": true
+    },
+    {
+     "route": "/admin/courses/[id]/optimize",
+     "file": "app/(admin)/admin/courses/[id]/optimize/page.tsx",
+     "buttons": 0,
+     "dynamic": true,
+     "linked": true
+    },
+    {
+     "route": "/admin/courses/new",
+     "file": "app/(admin)/admin/courses/new/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/admin/discounts",
+     "file": "app/(admin)/admin/discounts/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/admin/iicrc-cec",
+     "file": "app/(admin)/admin/iicrc-cec/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/admin/iicrc-cec/[id]",
+     "file": "app/(admin)/admin/iicrc-cec/[id]/page.tsx",
+     "buttons": 0,
+     "dynamic": true,
+     "linked": true
+    },
+    {
+     "route": "/admin/marketing",
+     "file": "app/(admin)/admin/marketing/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/admin/practical-assessments",
+     "file": "app/(admin)/admin/practical-assessments/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/admin/practical-assessments/manage",
+     "file": "app/(admin)/admin/practical-assessments/manage/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/admin/retention",
+     "file": "app/(admin)/admin/retention/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/admin/unfulfilled-payments",
+     "file": "app/(admin)/admin/unfulfilled-payments/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/admin/users",
+     "file": "app/(admin)/admin/users/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/admin/users/[userId]",
+     "file": "app/(admin)/admin/users/[userId]/page.tsx",
+     "buttons": 0,
+     "dynamic": true,
+     "linked": true
+    },
+    {
+     "route": "/admin/yearly-membership",
+     "file": "app/(admin)/admin/yearly-membership/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/agents",
+     "file": "app/(dashboard)/agents/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/ai-website",
+     "file": "app/(public)/ai-website/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/authority",
+     "file": "app/(public)/authority/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/avian-influenza-readiness",
+     "file": "app/(public)/avian-influenza-readiness/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/calendar",
+     "file": "app/(public)/calendar/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/calendar/[id]",
+     "file": "app/(public)/calendar/[id]/page.tsx",
+     "buttons": 0,
+     "dynamic": true,
+     "linked": true
+    },
+    {
+     "route": "/case-studies/ccw",
+     "file": "app/(public)/case-studies/ccw/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/ccw-brisbane",
+     "file": "app/(public)/ccw-brisbane/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/ccw-melbourne",
+     "file": "app/(public)/ccw-melbourne/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/ccw-sydney",
+     "file": "app/(public)/ccw-sydney/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/ccw-training",
+     "file": "app/(public)/ccw-training/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/ccw-training/partner-demo",
+     "file": "app/(public)/ccw-training/partner-demo/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/ccw-training/success",
+     "file": "app/(public)/ccw-training/success/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/ccw-truckmount-operations",
+     "file": "app/(public)/ccw-truckmount-operations/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/confirm-email",
+     "file": "app/(auth)/confirm-email/page.tsx",
+     "buttons": 1,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/contact",
+     "file": "app/(public)/contact/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/courses",
+     "file": "app/(public)/courses/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/courses/[slug]",
+     "file": "app/(public)/courses/[slug]/page.tsx",
+     "buttons": 0,
+     "dynamic": true,
+     "linked": true
+    },
+    {
+     "route": "/courses/[slug]/enrol",
+     "file": "app/(public)/courses/[slug]/enrol/page.tsx",
+     "buttons": 0,
+     "dynamic": true,
+     "linked": true
+    },
+    {
+     "route": "/courses/[slug]/payment-success",
+     "file": "app/(public)/courses/[slug]/payment-success/page.tsx",
+     "buttons": 0,
+     "dynamic": true,
+     "linked": true
+    },
+    {
+     "route": "/courses/water-damage-restoration-fundamentals/interactive-pilot",
+     "file": "app/(public)/courses/water-damage-restoration-fundamentals/interactive-pilot/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/credentials/[credentialId]",
+     "file": "app/(public)/credentials/[credentialId]/page.tsx",
+     "buttons": 0,
+     "dynamic": true,
+     "linked": true
+    },
+    {
+     "route": "/dashboard",
+     "file": "app/(dashboard)/dashboard/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/admin/courses",
+     "file": "app/(dashboard)/dashboard/admin/courses/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/agent-runs",
+     "file": "app/(dashboard)/dashboard/agent-runs/page.tsx",
+     "buttons": 2,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/coaching",
+     "file": "app/(coaching-portal)/dashboard/coaching/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/coaching/actions",
+     "file": "app/(coaching-portal)/dashboard/coaching/actions/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/coaching/billing",
+     "file": "app/(coaching-portal)/dashboard/coaching/billing/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/coaching/marketing",
+     "file": "app/(coaching-portal)/dashboard/coaching/marketing/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/coaching/onboarding/assessment",
+     "file": "app/(coaching-portal)/dashboard/coaching/onboarding/assessment/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/coaching/onboarding/packet",
+     "file": "app/(coaching-portal)/dashboard/coaching/onboarding/packet/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/coaching/onboarding/profile",
+     "file": "app/(coaching-portal)/dashboard/coaching/onboarding/profile/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/coaching/onboarding/submit",
+     "file": "app/(coaching-portal)/dashboard/coaching/onboarding/submit/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/coaching/plan",
+     "file": "app/(coaching-portal)/dashboard/coaching/plan/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/coaching/progress",
+     "file": "app/(coaching-portal)/dashboard/coaching/progress/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/coaching/resources",
+     "file": "app/(coaching-portal)/dashboard/coaching/resources/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/coaching/services",
+     "file": "app/(coaching-portal)/dashboard/coaching/services/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/coaching/session",
+     "file": "app/(coaching-portal)/dashboard/coaching/session/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/coaching/sessions",
+     "file": "app/(coaching-portal)/dashboard/coaching/sessions/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/coaching/tradehall",
+     "file": "app/(coaching-portal)/dashboard/coaching/tradehall/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/courses",
+     "file": "app/(dashboard)/dashboard/courses/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/courses/[slug]",
+     "file": "app/(dashboard)/dashboard/courses/[slug]/page.tsx",
+     "buttons": 0,
+     "dynamic": true,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/courses/[slug]/lessons/[lessonId]",
+     "file": "app/(dashboard)/dashboard/courses/[slug]/lessons/[lessonId]/page.tsx",
+     "buttons": 0,
+     "dynamic": true,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/courses/[slug]/quiz/[quizId]",
+     "file": "app/(dashboard)/dashboard/courses/[slug]/quiz/[quizId]/page.tsx",
+     "buttons": 0,
+     "dynamic": true,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/credentials/[credentialId]",
+     "file": "app/(dashboard)/dashboard/credentials/[credentialId]/page.tsx",
+     "buttons": 0,
+     "dynamic": true,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/help",
+     "file": "app/(dashboard)/dashboard/help/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/learn/[slug]",
+     "file": "app/(dashboard)/dashboard/learn/[slug]/page.tsx",
+     "buttons": 0,
+     "dynamic": true,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/onboarding",
+     "file": "app/(dashboard)/dashboard/onboarding/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/onboarding/[slug]",
+     "file": "app/(dashboard)/dashboard/onboarding/[slug]/page.tsx",
+     "buttons": 0,
+     "dynamic": true,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/onboarding/[slug]/supervisor",
+     "file": "app/(dashboard)/dashboard/onboarding/[slug]/supervisor/page.tsx",
+     "buttons": 0,
+     "dynamic": true,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/pathways",
+     "file": "app/(dashboard)/dashboard/pathways/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/settings",
+     "file": "app/(dashboard)/dashboard/settings/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/settings/notifications",
+     "file": "app/(dashboard)/dashboard/settings/notifications/page.tsx",
+     "buttons": 1,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/student",
+     "file": "app/(dashboard)/dashboard/student/page.tsx",
+     "buttons": 1,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/student/assessments",
+     "file": "app/(dashboard)/dashboard/student/assessments/page.tsx",
+     "buttons": 1,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/student/business-coaching",
+     "file": "app/(dashboard)/dashboard/student/business-coaching/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/student/credentials",
+     "file": "app/(dashboard)/dashboard/student/credentials/page.tsx",
+     "buttons": 1,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/student/leaderboard",
+     "file": "app/(dashboard)/dashboard/student/leaderboard/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/student/notes",
+     "file": "app/(dashboard)/dashboard/student/notes/page.tsx",
+     "buttons": 5,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/student/profile",
+     "file": "app/(dashboard)/dashboard/student/profile/page.tsx",
+     "buttons": 4,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/student/rpl",
+     "file": "app/(dashboard)/dashboard/student/rpl/page.tsx",
+     "buttons": 2,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/team",
+     "file": "app/(dashboard)/dashboard/team/page.tsx",
+     "buttons": 8,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/dashboard/team/records",
+     "file": "app/(dashboard)/dashboard/team/records/page.tsx",
+     "buttons": 1,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/designations",
+     "file": "app/(public)/designations/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/designations/[slug]",
+     "file": "app/(public)/designations/[slug]/page.tsx",
+     "buttons": 0,
+     "dynamic": true,
+     "linked": true
+    },
+    {
+     "route": "/developers",
+     "file": "app/(public)/developers/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/events/ccw-roadshow",
+     "file": "app/(public)/events/ccw-roadshow/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/events/ccw-roadshow/checkin",
+     "file": "app/(public)/events/ccw-roadshow/checkin/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/events/ccw-roadshow/success",
+     "file": "app/(public)/events/ccw-roadshow/success/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/forgot-password",
+     "file": "app/(auth)/forgot-password/page.tsx",
+     "buttons": 1,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/ideas",
+     "file": "app/(public)/ideas/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/iicrc-cec-courses",
+     "file": "app/(public)/iicrc-cec-courses/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/iicrc-cec-hours-online-australia",
+     "file": "app/(public)/iicrc-cec-hours-online-australia/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/industries",
+     "file": "app/(public)/industries/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/industries/aged-care",
+     "file": "app/(public)/industries/aged-care/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/industries/caravan-parks",
+     "file": "app/(public)/industries/caravan-parks/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/industries/childcare",
+     "file": "app/(public)/industries/childcare/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/industries/commercial-cleaning",
+     "file": "app/(public)/industries/commercial-cleaning/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/industries/construction",
+     "file": "app/(public)/industries/construction/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/industries/data-centres",
+     "file": "app/(public)/industries/data-centres/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/industries/education",
+     "file": "app/(public)/industries/education/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/industries/emergency-management",
+     "file": "app/(public)/industries/emergency-management/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/industries/facility-management",
+     "file": "app/(public)/industries/facility-management/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/industries/food-processing",
+     "file": "app/(public)/industries/food-processing/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/industries/government-defence",
+     "file": "app/(public)/industries/government-defence/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/industries/gyms-fitness",
+     "file": "app/(public)/industries/gyms-fitness/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/industries/healthcare",
+     "file": "app/(public)/industries/healthcare/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/industries/hospitality",
+     "file": "app/(public)/industries/hospitality/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/industries/insurance",
+     "file": "app/(public)/industries/insurance/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/industries/mining",
+     "file": "app/(public)/industries/mining/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/industries/museums-cultural",
+     "file": "app/(public)/industries/museums-cultural/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/industries/ndis-disability",
+     "file": "app/(public)/industries/ndis-disability/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/industries/plumbing-trades",
+     "file": "app/(public)/industries/plumbing-trades/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/industries/property-management",
+     "file": "app/(public)/industries/property-management/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/industries/real-estate",
+     "file": "app/(public)/industries/real-estate/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/industries/retail",
+     "file": "app/(public)/industries/retail/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/industries/strata",
+     "file": "app/(public)/industries/strata/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/industries/transport-logistics",
+     "file": "app/(public)/industries/transport-logistics/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/instructor",
+     "file": "app/(dashboard)/instructor/page.tsx",
+     "buttons": 2,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/instructor/ai-builder",
+     "file": "app/(dashboard)/instructor/ai-builder/page.tsx",
+     "buttons": 2,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/instructor/analytics",
+     "file": "app/(dashboard)/instructor/analytics/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/instructor/courses/[slug]/edit",
+     "file": "app/(dashboard)/instructor/courses/[slug]/edit/page.tsx",
+     "buttons": 0,
+     "dynamic": true,
+     "linked": true
+    },
+    {
+     "route": "/instructor/courses/new",
+     "file": "app/(dashboard)/instructor/courses/new/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/instructor/ideas",
+     "file": "app/(dashboard)/instructor/ideas/page.tsx",
+     "buttons": 2,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/interactive-learning",
+     "file": "app/(public)/interactive-learning/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/interactive-learning/[experienceId]",
+     "file": "app/(public)/interactive-learning/[experienceId]/page.tsx",
+     "buttons": 0,
+     "dynamic": true,
+     "linked": true
+    },
+    {
+     "route": "/jobs",
+     "file": "app/(public)/jobs/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/jobs/[id]",
+     "file": "app/(public)/jobs/[id]/page.tsx",
+     "buttons": 0,
+     "dynamic": true,
+     "linked": true
+    },
+    {
+     "route": "/jobs/submit",
+     "file": "app/(public)/jobs/submit/page.tsx",
+     "buttons": 2,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/login",
+     "file": "app/(auth)/login/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/mcp-server",
+     "file": "app/(public)/mcp-server/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/membership/enrol",
+     "file": "app/(public)/membership/enrol/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/news",
+     "file": "app/(public)/news/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/pathways",
+     "file": "app/(public)/pathways/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/pathways/[slug]",
+     "file": "app/(public)/pathways/[slug]/page.tsx",
+     "buttons": 0,
+     "dynamic": true,
+     "linked": true
+    },
+    {
+     "route": "/podcast",
+     "file": "app/(public)/podcast/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/pricing",
+     "file": "app/(public)/pricing/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/privacy",
+     "file": "app/(public)/privacy/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/professional-directory",
+     "file": "app/(public)/professional-directory/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/programs/owner-circle",
+     "file": "app/(public)/programs/owner-circle/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/programs/owner-circle/success",
+     "file": "app/(public)/programs/owner-circle/success/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/refund-policy",
+     "file": "app/(public)/refund-policy/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/register",
+     "file": "app/(auth)/register/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/registrant-hub",
+     "file": "app/(public)/registrant-hub/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/research",
+     "file": "app/(public)/research/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/research/[slug]",
+     "file": "app/(public)/research/[slug]/page.tsx",
+     "buttons": 0,
+     "dynamic": true,
+     "linked": true
+    },
+    {
+     "route": "/reset-password",
+     "file": "app/(auth)/reset-password/page.tsx",
+     "buttons": 1,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/resources",
+     "file": "app/(public)/resources/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/resources/government-restoration-panels",
+     "file": "app/(public)/resources/government-restoration-panels/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/restoration-training-cost-australia",
+     "file": "app/(public)/restoration-training-cost-australia/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/review-policy",
+     "file": "app/(public)/review-policy/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/role-guides",
+     "file": "app/(public)/role-guides/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/role-guides/commercial-cleaning-contractors",
+     "file": "app/(public)/role-guides/commercial-cleaning-contractors/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/role-guides/facility-managers",
+     "file": "app/(public)/role-guides/facility-managers/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/role-guides/healthcare-facilities",
+     "file": "app/(public)/role-guides/healthcare-facilities/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/role-guides/insurance-claims-staff",
+     "file": "app/(public)/role-guides/insurance-claims-staff/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/role-guides/nsw-builders",
+     "file": "app/(public)/role-guides/nsw-builders/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/role-guides/property-and-strata-managers",
+     "file": "app/(public)/role-guides/property-and-strata-managers/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/start-carpet-cleaning-business",
+     "file": "app/(public)/start-carpet-cleaning-business/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/start-carpet-cleaning-business/[slug]",
+     "file": "app/(public)/start-carpet-cleaning-business/[slug]/page.tsx",
+     "buttons": 0,
+     "dynamic": true,
+     "linked": true
+    },
+    {
+     "route": "/submit",
+     "file": "app/(public)/submit/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/submit/[type]",
+     "file": "app/(public)/submit/[type]/page.tsx",
+     "buttons": 0,
+     "dynamic": true,
+     "linked": true
+    },
+    {
+     "route": "/submit/[type]/success",
+     "file": "app/(public)/submit/[type]/success/page.tsx",
+     "buttons": 0,
+     "dynamic": true,
+     "linked": true
+    },
+    {
+     "route": "/subscribe",
+     "file": "app/(public)/subscribe/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/subscribe/success",
+     "file": "app/(public)/subscribe/success/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/support",
+     "file": "app/(public)/support/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/tasks",
+     "file": "app/(dashboard)/tasks/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/teams/join",
+     "file": "app/(public)/teams/join/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/terms",
+     "file": "app/(public)/terms/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/testimonials",
+     "file": "app/(public)/testimonials/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/tools",
+     "file": "app/(public)/tools/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/unsubscribe",
+     "file": "app/unsubscribe/page.tsx",
+     "buttons": 2,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/verify/credential/[credentialId]",
+     "file": "app/(public)/verify/credential/[credentialId]/page.tsx",
+     "buttons": 0,
+     "dynamic": true,
+     "linked": true
+    },
+    {
+     "route": "/verify/training-record",
+     "file": "app/(public)/verify/training-record/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/workshops/carpet-cleaning",
+     "file": "app/(public)/workshops/carpet-cleaning/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    },
+    {
+     "route": "/youtube",
+     "file": "app/(public)/youtube/page.tsx",
+     "buttons": 0,
+     "dynamic": false,
+     "linked": true
+    }
+   ],
+   "api_routes": [
+    {
+     "route": "/api/admin/analytics/cohorts",
+     "file": "app/api/admin/analytics/cohorts/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/admin/attribution/report",
+     "file": "app/api/admin/attribution/report/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/admin/business-coaching",
+     "file": "app/api/admin/business-coaching/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/admin/ccw-roadshow",
+     "file": "app/api/admin/ccw-roadshow/route.ts",
+     "methods": [
+      "DELETE",
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/admin/ccw-roadshow/checkin-token",
+     "file": "app/api/admin/ccw-roadshow/checkin-token/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/ccw-roadshow/comp-membership",
+     "file": "app/api/admin/ccw-roadshow/comp-membership/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/ccw-roadshow/offer-pack",
+     "file": "app/api/admin/ccw-roadshow/offer-pack/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/ccw-roadshow/promote",
+     "file": "app/api/admin/ccw-roadshow/promote/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/ccw-roadshow/provision",
+     "file": "app/api/admin/ccw-roadshow/provision/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/ccw-roadshow/sign-ins",
+     "file": "app/api/admin/ccw-roadshow/sign-ins/route.ts",
+     "methods": [
+      "GET",
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/ccw-roadshow/sync-calendar",
+     "file": "app/api/admin/ccw-roadshow/sync-calendar/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/coaching/accountability",
+     "file": "app/api/admin/coaching/accountability/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/admin/coaching/corpus",
+     "file": "app/api/admin/coaching/corpus/route.ts",
+     "methods": [
+      "GET",
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/coaching/corpus/[id]",
+     "file": "app/api/admin/coaching/corpus/[id]/route.ts",
+     "methods": [
+      "DELETE",
+      "PATCH"
+     ]
+    },
+    {
+     "route": "/api/admin/coaching/gap-map",
+     "file": "app/api/admin/coaching/gap-map/route.ts",
+     "methods": [
+      "GET",
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/coaching/learning-path",
+     "file": "app/api/admin/coaching/learning-path/route.ts",
+     "methods": [
+      "GET",
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/coaching/member-workspace",
+     "file": "app/api/admin/coaching/member-workspace/route.ts",
+     "methods": [
+      "GET",
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/coaching/monthly-review",
+     "file": "app/api/admin/coaching/monthly-review/route.ts",
+     "methods": [
+      "GET",
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/coaching/onboarding-brief",
+     "file": "app/api/admin/coaching/onboarding-brief/route.ts",
+     "methods": [
+      "GET",
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/coaching/proposed-actions",
+     "file": "app/api/admin/coaching/proposed-actions/route.ts",
+     "methods": [
+      "GET",
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/coaching/questions",
+     "file": "app/api/admin/coaching/questions/route.ts",
+     "methods": [
+      "GET",
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/contacts",
+     "file": "app/api/admin/contacts/route.ts",
+     "methods": [
+      "GET",
+      "PATCH"
+     ]
+    },
+    {
+     "route": "/api/admin/contacts/reply",
+     "file": "app/api/admin/contacts/reply/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/contacts/reply-drafts",
+     "file": "app/api/admin/contacts/reply-drafts/route.ts",
+     "methods": [
+      "GET",
+      "PATCH",
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/courses",
+     "file": "app/api/admin/courses/route.ts",
+     "methods": [
+      "DELETE",
+      "GET",
+      "PATCH",
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/courses/[id]",
+     "file": "app/api/admin/courses/[id]/route.ts",
+     "methods": [
+      "DELETE",
+      "GET",
+      "PATCH"
+     ]
+    },
+    {
+     "route": "/api/admin/courses/[id]/delivery-profile",
+     "file": "app/api/admin/courses/[id]/delivery-profile/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/courses/[id]/optimize",
+     "file": "app/api/admin/courses/[id]/optimize/route.ts",
+     "methods": [
+      "DELETE",
+      "GET",
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/courses/[id]/optimize/apply",
+     "file": "app/api/admin/courses/[id]/optimize/apply/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/courses/[id]/workflow",
+     "file": "app/api/admin/courses/[id]/workflow/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/crm/events",
+     "file": "app/api/admin/crm/events/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/admin/discounts",
+     "file": "app/api/admin/discounts/route.ts",
+     "methods": [
+      "GET",
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/discounts/[id]",
+     "file": "app/api/admin/discounts/[id]/route.ts",
+     "methods": [
+      "PATCH"
+     ]
+    },
+    {
+     "route": "/api/admin/enrollments",
+     "file": "app/api/admin/enrollments/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/enrollments/[enrollmentId]",
+     "file": "app/api/admin/enrollments/[enrollmentId]/route.ts",
+     "methods": [
+      "DELETE"
+     ]
+    },
+    {
+     "route": "/api/admin/enrollments/[enrollmentId]/certificate",
+     "file": "app/api/admin/enrollments/[enrollmentId]/certificate/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/admin/enrollments/[enrollmentId]/quiz-attempts/reset",
+     "file": "app/api/admin/enrollments/[enrollmentId]/quiz-attempts/reset/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/enrollments/complete",
+     "file": "app/api/admin/enrollments/complete/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/iicrc-cec-submissions",
+     "file": "app/api/admin/iicrc-cec-submissions/route.ts",
+     "methods": [
+      "GET",
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/iicrc-cec-submissions/[id]",
+     "file": "app/api/admin/iicrc-cec-submissions/[id]/route.ts",
+     "methods": [
+      "GET",
+      "PATCH"
+     ]
+    },
+    {
+     "route": "/api/admin/iicrc-cec-submissions/[id]/inbound-reply",
+     "file": "app/api/admin/iicrc-cec-submissions/[id]/inbound-reply/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/iicrc-cec-submissions/[id]/notes",
+     "file": "app/api/admin/iicrc-cec-submissions/[id]/notes/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/iicrc-cec-submissions/process",
+     "file": "app/api/admin/iicrc-cec-submissions/process/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/login",
+     "file": "app/api/admin/login/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/marketing-email",
+     "file": "app/api/admin/marketing-email/route.ts",
+     "methods": [
+      "GET",
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/partner-referrals",
+     "file": "app/api/admin/partner-referrals/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/admin/practical-assessments",
+     "file": "app/api/admin/practical-assessments/route.ts",
+     "methods": [
+      "GET",
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/practical-assessments/[assessmentId]",
+     "file": "app/api/admin/practical-assessments/[assessmentId]/route.ts",
+     "methods": [
+      "DELETE",
+      "GET",
+      "PUT"
+     ]
+    },
+    {
+     "route": "/api/admin/practical-assessments/review-queue",
+     "file": "app/api/admin/practical-assessments/review-queue/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/admin/practical-assessments/submissions/[submissionId]",
+     "file": "app/api/admin/practical-assessments/submissions/[submissionId]/route.ts",
+     "methods": [
+      "GET",
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/reviews/summary",
+     "file": "app/api/admin/reviews/summary/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/admin/unfulfilled-payments",
+     "file": "app/api/admin/unfulfilled-payments/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/admin/upload",
+     "file": "app/api/admin/upload/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/users/[userId]/reset-password",
+     "file": "app/api/admin/users/[userId]/reset-password/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/admin/users/search",
+     "file": "app/api/admin/users/search/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/admin/yearly-membership",
+     "file": "app/api/admin/yearly-membership/route.ts",
+     "methods": [
+      "GET",
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/ai-website/advisor",
+     "file": "app/api/ai-website/advisor/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/ai-website/lead",
+     "file": "app/api/ai-website/lead/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/analytics/attribution",
+     "file": "app/api/analytics/attribution/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/analytics/metrics/overview",
+     "file": "app/api/analytics/metrics/overview/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/auth/forgot-password",
+     "file": "app/api/auth/forgot-password/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/auth/login",
+     "file": "app/api/auth/login/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/auth/logout",
+     "file": "app/api/auth/logout/route.ts",
+     "methods": [
+      "GET",
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/auth/me",
+     "file": "app/api/auth/me/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/auth/refresh",
+     "file": "app/api/auth/refresh/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/auth/register",
+     "file": "app/api/auth/register/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/auth/reset-password",
+     "file": "app/api/auth/reset-password/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/auth/verify-email",
+     "file": "app/api/auth/verify-email/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/coaching/monthly/checkout",
+     "file": "app/api/coaching/monthly/checkout/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/coaching/portal/accountability",
+     "file": "app/api/coaching/portal/accountability/route.ts",
+     "methods": [
+      "GET",
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/coaching/portal/actions",
+     "file": "app/api/coaching/portal/actions/route.ts",
+     "methods": [
+      "DELETE",
+      "GET",
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/coaching/portal/ask-coach",
+     "file": "app/api/coaching/portal/ask-coach/route.ts",
+     "methods": [
+      "GET",
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/coaching/portal/assessment",
+     "file": "app/api/coaching/portal/assessment/route.ts",
+     "methods": [
+      "GET",
+      "PATCH",
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/coaching/portal/billing",
+     "file": "app/api/coaching/portal/billing/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/coaching/portal/growth-quote",
+     "file": "app/api/coaching/portal/growth-quote/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/coaching/portal/marketing-pack",
+     "file": "app/api/coaching/portal/marketing-pack/route.ts",
+     "methods": [
+      "GET",
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/coaching/portal/marketing-pack/download",
+     "file": "app/api/coaching/portal/marketing-pack/download/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/coaching/portal/me",
+     "file": "app/api/coaching/portal/me/route.ts",
+     "methods": [
+      "GET",
+      "PATCH"
+     ]
+    },
+    {
+     "route": "/api/coaching/portal/onboarding/packet",
+     "file": "app/api/coaching/portal/onboarding/packet/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/coaching/portal/onboarding/submit",
+     "file": "app/api/coaching/portal/onboarding/submit/route.ts",
+     "methods": [
+      "GET",
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/coaching/portal/profile",
+     "file": "app/api/coaching/portal/profile/route.ts",
+     "methods": [
+      "GET",
+      "PATCH"
+     ]
+    },
+    {
+     "route": "/api/coaching/portal/session-prep",
+     "file": "app/api/coaching/portal/session-prep/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/coaching/portal/sessions",
+     "file": "app/api/coaching/portal/sessions/route.ts",
+     "methods": [
+      "GET",
+      "PATCH"
+     ]
+    },
+    {
+     "route": "/api/contact",
+     "file": "app/api/contact/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/cron/cleanup-old-runs",
+     "file": "app/api/cron/cleanup-old-runs/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/cron/coaching-accountability",
+     "file": "app/api/cron/coaching-accountability/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/cron/contact-reply-sla",
+     "file": "app/api/cron/contact-reply-sla/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/cron/daily-report",
+     "file": "app/api/cron/daily-report/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/cron/health-check",
+     "file": "app/api/cron/health-check/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/cron/learner-lifecycle-nudges",
+     "file": "app/api/cron/learner-lifecycle-nudges/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/cron/live-cec-check",
+     "file": "app/api/cron/live-cec-check/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/cron/optimize-course-content",
+     "file": "app/api/cron/optimize-course-content/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/cron/optimize-free-course-content",
+     "file": "app/api/cron/optimize-free-course-content/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/cron/recert-reminders",
+     "file": "app/api/cron/recert-reminders/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/cron/revalidate-homepage",
+     "file": "app/api/cron/revalidate-homepage/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/cron/toolbox-talk-drip",
+     "file": "app/api/cron/toolbox-talk-drip/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/events/business-coaching/availability",
+     "file": "app/api/events/business-coaching/availability/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/events/business-coaching/checkout",
+     "file": "app/api/events/business-coaching/checkout/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/events/ccw-roadshow/availability",
+     "file": "app/api/events/ccw-roadshow/availability/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/events/ccw-roadshow/checkin",
+     "file": "app/api/events/ccw-roadshow/checkin/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/events/ccw-roadshow/checkout",
+     "file": "app/api/events/ccw-roadshow/checkout/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/health",
+     "file": "app/api/health/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/health/deep",
+     "file": "app/api/health/deep/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/health/professional-directory",
+     "file": "app/api/health/professional-directory/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/health/ready",
+     "file": "app/api/health/ready/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/health/routes",
+     "file": "app/api/health/routes/route.ts",
+     "methods": [
+      "DELETE",
+      "GET",
+      "PATCH",
+      "POST",
+      "PUT"
+     ]
+    },
+    {
+     "route": "/api/image-proxy",
+     "file": "app/api/image-proxy/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lead-magnet/gov-guide",
+     "file": "app/api/lead-magnet/gov-guide/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/lms/[[...path]]",
+     "file": "app/api/lms/[[...path]]/route.ts",
+     "methods": [
+      "DELETE",
+      "GET",
+      "PATCH",
+      "POST",
+      "PUT"
+     ]
+    },
+    {
+     "route": "/api/lms/admin/ai-course-builder",
+     "file": "app/api/lms/admin/ai-course-builder/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/lms/auth/me",
+     "file": "app/api/lms/auth/me/route.ts",
+     "methods": [
+      "GET",
+      "PATCH"
+     ]
+    },
+    {
+     "route": "/api/lms/auth/onboarding",
+     "file": "app/api/lms/auth/onboarding/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/lms/checkout",
+     "file": "app/api/lms/checkout/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/lms/checkout/session",
+     "file": "app/api/lms/checkout/session/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/checkout/survey",
+     "file": "app/api/lms/checkout/survey/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/lms/courses",
+     "file": "app/api/lms/courses/route.ts",
+     "methods": [
+      "GET",
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/lms/courses/[slug]",
+     "file": "app/api/lms/courses/[slug]/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/courses/[slug]/curriculum",
+     "file": "app/api/lms/courses/[slug]/curriculum/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/courses/[slug]/prerequisites",
+     "file": "app/api/lms/courses/[slug]/prerequisites/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/courses/[slug]/pricing",
+     "file": "app/api/lms/courses/[slug]/pricing/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/courses/[slug]/reviews",
+     "file": "app/api/lms/courses/[slug]/reviews/route.ts",
+     "methods": [
+      "GET",
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/lms/courses/[slug]/reviews/[id]/publish",
+     "file": "app/api/lms/courses/[slug]/reviews/[id]/publish/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/lms/courses/[slug]/reviews/[id]/reply",
+     "file": "app/api/lms/courses/[slug]/reviews/[id]/reply/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/lms/courses/[slug]/reviews/[id]/reply/draft",
+     "file": "app/api/lms/courses/[slug]/reviews/[id]/reply/draft/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/lms/credentials/[credentialId]",
+     "file": "app/api/lms/credentials/[credentialId]/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/credentials/me",
+     "file": "app/api/lms/credentials/me/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/credentials/proof-pack",
+     "file": "app/api/lms/credentials/proof-pack/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/credentials/proof-pack/pdf",
+     "file": "app/api/lms/credentials/proof-pack/pdf/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/credentials/proof-pack/share",
+     "file": "app/api/lms/credentials/proof-pack/share/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/lms/enrollments/[enrollmentId]/certificate",
+     "file": "app/api/lms/enrollments/[enrollmentId]/certificate/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/enrollments/confirm",
+     "file": "app/api/lms/enrollments/confirm/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/lms/enrollments/guest-complete",
+     "file": "app/api/lms/enrollments/guest-complete/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/lms/enrollments/guest-free",
+     "file": "app/api/lms/enrollments/guest-free/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/lms/enrollments/me",
+     "file": "app/api/lms/enrollments/me/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/gamification/leaderboard",
+     "file": "app/api/lms/gamification/leaderboard/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/gamification/me/level",
+     "file": "app/api/lms/gamification/me/level/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/gamification/me/renewal-summary",
+     "file": "app/api/lms/gamification/me/renewal-summary/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/learner/resume",
+     "file": "app/api/lms/learner/resume/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/lessons/[lessonId]",
+     "file": "app/api/lms/lessons/[lessonId]/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/lessons/[lessonId]/checkpoint",
+     "file": "app/api/lms/lessons/[lessonId]/checkpoint/route.ts",
+     "methods": [
+      "GET",
+      "PATCH"
+     ]
+    },
+    {
+     "route": "/api/lms/lessons/[lessonId]/interactive-progress",
+     "file": "app/api/lms/lessons/[lessonId]/interactive-progress/route.ts",
+     "methods": [
+      "GET",
+      "PUT"
+     ]
+    },
+    {
+     "route": "/api/lms/lessons/[lessonId]/progress",
+     "file": "app/api/lms/lessons/[lessonId]/progress/route.ts",
+     "methods": [
+      "PATCH"
+     ]
+    },
+    {
+     "route": "/api/lms/notes/[lessonId]",
+     "file": "app/api/lms/notes/[lessonId]/route.ts",
+     "methods": [
+      "DELETE",
+      "PUT"
+     ]
+    },
+    {
+     "route": "/api/lms/notes/me",
+     "file": "app/api/lms/notes/me/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/notifications/[id]/read",
+     "file": "app/api/lms/notifications/[id]/read/route.ts",
+     "methods": [
+      "PATCH"
+     ]
+    },
+    {
+     "route": "/api/lms/notifications/email-preferences",
+     "file": "app/api/lms/notifications/email-preferences/route.ts",
+     "methods": [
+      "GET",
+      "PATCH"
+     ]
+    },
+    {
+     "route": "/api/lms/notifications/me",
+     "file": "app/api/lms/notifications/me/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/notifications/me/read-all",
+     "file": "app/api/lms/notifications/me/read-all/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/lms/onboarding/[slug]",
+     "file": "app/api/lms/onboarding/[slug]/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/onboarding/[slug]/checkout",
+     "file": "app/api/lms/onboarding/[slug]/checkout/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/lms/onboarding/[slug]/enroll",
+     "file": "app/api/lms/onboarding/[slug]/enroll/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/lms/onboarding/[slug]/supervisor",
+     "file": "app/api/lms/onboarding/[slug]/supervisor/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/onboarding/programs",
+     "file": "app/api/lms/onboarding/programs/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/pathways",
+     "file": "app/api/lms/pathways/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/pathways/[slug]",
+     "file": "app/api/lms/pathways/[slug]/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/pathways/me/progress",
+     "file": "app/api/lms/pathways/me/progress/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/practical-assessments",
+     "file": "app/api/lms/practical-assessments/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/practical-assessments/[assessmentId]",
+     "file": "app/api/lms/practical-assessments/[assessmentId]/route.ts",
+     "methods": [
+      "GET",
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/lms/practical-assessments/me",
+     "file": "app/api/lms/practical-assessments/me/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/quizzes/[quizId]",
+     "file": "app/api/lms/quizzes/[quizId]/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/quizzes/[quizId]/attempt",
+     "file": "app/api/lms/quizzes/[quizId]/attempt/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/lms/recommendations/learning-journey",
+     "file": "app/api/lms/recommendations/learning-journey/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/recommendations/next-course",
+     "file": "app/api/lms/recommendations/next-course/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/search",
+     "file": "app/api/lms/search/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/subscription/checkout",
+     "file": "app/api/lms/subscription/checkout/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/lms/subscription/enroll",
+     "file": "app/api/lms/subscription/enroll/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/lms/subscription/org/checkout",
+     "file": "app/api/lms/subscription/org/checkout/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/lms/subscription/org/enroll",
+     "file": "app/api/lms/subscription/org/enroll/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/lms/subscription/org/status",
+     "file": "app/api/lms/subscription/org/status/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/subscription/portal",
+     "file": "app/api/lms/subscription/portal/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/lms/subscription/status",
+     "file": "app/api/lms/subscription/status/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/subscription/teams/checkout",
+     "file": "app/api/lms/subscription/teams/checkout/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/lms/subscription/teams/enroll",
+     "file": "app/api/lms/subscription/teams/enroll/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/lms/subscription/teams/expand-seats",
+     "file": "app/api/lms/subscription/teams/expand-seats/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/lms/subscription/teams/status",
+     "file": "app/api/lms/subscription/teams/status/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/teams",
+     "file": "app/api/lms/teams/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/lms/teams/activate-purchase",
+     "file": "app/api/lms/teams/activate-purchase/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/lms/teams/assignable-courses",
+     "file": "app/api/lms/teams/assignable-courses/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/teams/invite",
+     "file": "app/api/lms/teams/invite/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/lms/teams/invite/accept",
+     "file": "app/api/lms/teams/invite/accept/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/lms/teams/me",
+     "file": "app/api/lms/teams/me/route.ts",
+     "methods": [
+      "GET",
+      "PATCH"
+     ]
+    },
+    {
+     "route": "/api/lms/teams/records",
+     "file": "app/api/lms/teams/records/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/webhooks/stripe",
+     "file": "app/api/lms/webhooks/stripe/route.ts",
+     "methods": [
+      "GET",
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/lms/workshops/carpet-cleaning/instructor-manual",
+     "file": "app/api/lms/workshops/carpet-cleaning/instructor-manual/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/lms/workshops/carpet-cleaning/participant-manual",
+     "file": "app/api/lms/workshops/carpet-cleaning/participant-manual/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/margot/action/confirm",
+     "file": "app/api/margot/action/confirm/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/margot/chat",
+     "file": "app/api/margot/chat/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/margot/chat/history",
+     "file": "app/api/margot/chat/history/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/margot/chat/speech",
+     "file": "app/api/margot/chat/speech/route.ts",
+     "methods": [
+      "GET",
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/public/proof-pack",
+     "file": "app/api/public/proof-pack/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/public/proof-pack/pdf",
+     "file": "app/api/public/proof-pack/pdf/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/submit",
+     "file": "app/api/submit/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/unsubscribe",
+     "file": "app/api/unsubscribe/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/v1/connections/status",
+     "file": "app/api/v1/connections/status/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/webhooks",
+     "file": "app/api/webhooks/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/workflows",
+     "file": "app/api/workflows/route.ts",
+     "methods": [
+      "GET",
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/workflows/[id]",
+     "file": "app/api/workflows/[id]/route.ts",
+     "methods": [
+      "DELETE",
+      "GET",
+      "PATCH",
+      "PUT"
+     ]
+    },
+    {
+     "route": "/api/workflows/[id]/execute",
+     "file": "app/api/workflows/[id]/execute/route.ts",
+     "methods": [
+      "POST"
+     ]
+    },
+    {
+     "route": "/api/workflows/[id]/executions",
+     "file": "app/api/workflows/[id]/executions/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/api/workflows/[id]/executions/[executionId]",
+     "file": "app/api/workflows/[id]/executions/[executionId]/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/indexnow-key.txt",
+     "file": "app/indexnow-key.txt/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/llms.txt",
+     "file": "app/llms.txt/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/mcp",
+     "file": "app/mcp/route.ts",
+     "methods": [
+      "GET",
+      "OPTIONS",
+      "POST"
+     ]
+    },
+    {
+     "route": "/md/cec",
+     "file": "app/md/cec/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/md/courses",
+     "file": "app/md/courses/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/md/courses/[slug]",
+     "file": "app/md/courses/[slug]/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/md/enrol/[slug]",
+     "file": "app/md/enrol/[slug]/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/md/home",
+     "file": "app/md/home/route.ts",
+     "methods": [
+      "GET"
+     ]
+    },
+    {
+     "route": "/md/membership",
+     "file": "app/md/membership/route.ts",
+     "methods": [
+      "GET"
+     ]
+    }
+   ],
+   "forms": [
+    {
+     "file": "src/components/coaching-portal/CoachingOnboardingProfileForm.tsx",
+     "forms": 1,
+     "onSubmit": 1,
+     "server_actions": 0
+    },
+    {
+     "file": "src/components/admin/AdminIicrcCecSubmissionDetailClient.tsx",
+     "forms": 2,
+     "onSubmit": 2,
+     "server_actions": 0
+    },
+    {
+     "file": "src/components/admin/AdminMarketingEmailClient.tsx",
+     "forms": 1,
+     "onSubmit": 1,
+     "server_actions": 0
+    },
+    {
+     "file": "src/components/admin/AdminDiscountsClient.tsx",
+     "forms": 1,
+     "onSubmit": 1,
+     "server_actions": 0
+    },
+    {
+     "file": "src/components/admin/AdminYearlyMembershipClient.tsx",
+     "forms": 1,
+     "onSubmit": 1,
+     "server_actions": 0
+    },
+    {
+     "file": "src/components/admin/AdminAccessDenied.tsx",
+     "forms": 1,
+     "onSubmit": 1,
+     "server_actions": 0
+    },
+    {
+     "file": "src/components/admin/courses/CourseEditorForm.tsx",
+     "forms": 1,
+     "onSubmit": 1,
+     "server_actions": 0
+    },
+    {
+     "file": "src/components/auth/login-form.tsx",
+     "forms": 2,
+     "onSubmit": 1,
+     "server_actions": 0
+    },
+    {
+     "file": "src/components/auth/register-form.tsx",
+     "forms": 2,
+     "onSubmit": 1,
+     "server_actions": 0
+    },
+    {
+     "file": "src/components/lead-magnet/GovGuideForm.tsx",
+     "forms": 1,
+     "onSubmit": 1,
+     "server_actions": 0
+    },
+    {
+     "file": "src/components/submit/SubmissionForm.tsx",
+     "forms": 1,
+     "onSubmit": 1,
+     "server_actions": 0
+    },
+    {
+     "file": "src/components/contact/ContactForm.tsx",
+     "forms": 1,
+     "onSubmit": 1,
+     "server_actions": 0
+    },
+    {
+     "file": "src/components/marketing/registrant-hub/CecRenewalPlanner.tsx",
+     "forms": 1,
+     "onSubmit": 1,
+     "server_actions": 0
+    },
+    {
+     "file": "src/components/lms/GuestEnrolForm.tsx",
+     "forms": 1,
+     "onSubmit": 1,
+     "server_actions": 0
+    },
+    {
+     "file": "src/components/lms/ReviewForm.tsx",
+     "forms": 1,
+     "onSubmit": 1,
+     "server_actions": 0
+    },
+    {
+     "file": "src/components/lms/LearnCourseShell.tsx",
+     "forms": 0,
+     "onSubmit": 1,
+     "server_actions": 0
+    },
+    {
+     "file": "src/components/lms/CourseBuilder.tsx",
+     "forms": 1,
+     "onSubmit": 1,
+     "server_actions": 0
+    },
+    {
+     "file": "app/(auth)/forgot-password/page.tsx",
+     "forms": 1,
+     "onSubmit": 1,
+     "server_actions": 0
+    },
+    {
+     "file": "app/(auth)/reset-password/page.tsx",
+     "forms": 1,
+     "onSubmit": 1,
+     "server_actions": 0
+    },
+    {
+     "file": "app/(auth)/confirm-email/page.tsx",
+     "forms": 1,
+     "onSubmit": 0,
+     "server_actions": 0
+    },
+    {
+     "file": "app/(dashboard)/tasks/components/TaskSubmissionForm.tsx",
+     "forms": 1,
+     "onSubmit": 1,
+     "server_actions": 0
+    },
+    {
+     "file": "app/(dashboard)/instructor/ai-builder/page.tsx",
+     "forms": 1,
+     "onSubmit": 1,
+     "server_actions": 0
+    },
+    {
+     "file": "app/(dashboard)/instructor/courses/[slug]/edit/page.tsx",
+     "forms": 0,
+     "onSubmit": 1,
+     "server_actions": 0
+    },
+    {
+     "file": "app/(dashboard)/instructor/courses/new/page.tsx",
+     "forms": 0,
+     "onSubmit": 1,
+     "server_actions": 0
+    },
+    {
+     "file": "app/(dashboard)/instructor/ideas/page.tsx",
+     "forms": 1,
+     "onSubmit": 1,
+     "server_actions": 0
+    },
+    {
+     "file": "app/(dashboard)/dashboard/team/page.tsx",
+     "forms": 4,
+     "onSubmit": 4,
+     "server_actions": 0
+    },
+    {
+     "file": "app/(dashboard)/dashboard/student/profile/page.tsx",
+     "forms": 3,
+     "onSubmit": 3,
+     "server_actions": 0
+    },
+    {
+     "file": "app/(dashboard)/dashboard/student/rpl/page.tsx",
+     "forms": 1,
+     "onSubmit": 1,
+     "server_actions": 0
+    },
+    {
+     "file": "app/(public)/jobs/submit/page.tsx",
+     "forms": 1,
+     "onSubmit": 1,
+     "server_actions": 0
+    },
+    {
+     "file": "app/(public)/courses/[slug]/payment-success/PaymentSuccessClient.tsx",
+     "forms": 1,
+     "onSubmit": 1,
+     "server_actions": 0
+    },
+    {
+     "file": "app/(public)/ai-website/LeadMachine.tsx",
+     "forms": 1,
+     "onSubmit": 1,
+     "server_actions": 0
+    },
+    {
+     "file": "app/(public)/ai-website/Advisor.tsx",
+     "forms": 1,
+     "onSubmit": 1,
+     "server_actions": 0
+    },
+    {
+     "file": "scripts/check-live-buy-path.mjs",
+     "forms": 1,
+     "onSubmit": 0,
+     "server_actions": 0
+    },
+    {
+     "file": "scripts/check-live-guards.fixture-test.mjs",
+     "forms": 2,
+     "onSubmit": 0,
+     "server_actions": 0
+    }
+   ],
+   "placeholder_leads": [
+    {
+     "file": "prisma/schema.prisma",
+     "line": 1496,
+     "text": "status        String    @default(\"todo\") @db.VarChar(32)"
+    },
+    {
+     "file": "src/components/coaching-portal/CoachingModulePages.tsx",
+     "line": 70,
+     "text": "todo: 'Not started',"
+    },
+    {
+     "file": "src/components/coaching-portal/CoachingModulePages.tsx",
+     "line": 117,
+     "text": "{ id: 'todo', label: 'To do' },"
+    },
+    {
+     "file": "src/components/admin/AdminCoachingLearningPathsClient.tsx",
+     "line": 22,
+     "text": "status: 'todo' | 'in_progress' | 'done' | 'blocked';"
+    },
+    {
+     "file": "src/components/admin/AdminCoachingLearningPathsClient.tsx",
+     "line": 40,
+     "text": "todo: 'Not started',"
+    },
+    {
+     "file": "src/components/landing/HomePricingSection.tsx",
+     "line": 105,
+     "text": "cta: yearly?.cta ?? 'Coming soon',"
+    },
+    {
+     "file": "src/components/marketing/professional-directory/ProfessionalDirectoryComingSoon.tsx",
+     "line": 21,
+     "text": "title=\"Verified NRPG professionals \u2014 coming soon\""
+    },
+    {
+     "file": "src/components/lms/OnboardingWizard.tsx",
+     "line": 331,
+     "text": "<span className=\"text-white/50\">SMS reminders \u2014 coming soon</span>"
+    },
+    {
+     "file": "src/components/lms/interactive/InteractiveLearningHubView.tsx",
+     "line": 301,
+     "text": "Coming soon"
+    },
+    {
+     "file": "src/components/pricing/PricingTiers.tsx",
+     "line": 11,
+     "text": "* Stable test ids for the tier call-to-action. The disabled \"coming soon\" state and the live"
+    },
+    {
+     "file": "src/components/pricing/PricingTiers.tsx",
+     "line": 171,
+     "text": "* Teams subscriptions off: instead of three \"Coming soon\" plan cards, one card that sells what"
+    },
+    {
+     "file": "src/lib/server/carsi-coaching-subscription-store.ts",
+     "line": 170,
+     "text": "['todo', 'in_progress', 'done', 'blocked'].includes(row.status)"
+    },
+    {
+     "file": "src/lib/server/carsi-coaching-subscription-store.ts",
+     "line": 236,
+     "text": "status: 'todo',"
+    },
+    {
+     "file": "src/lib/server/carsi-coaching-subscription-store.ts",
+     "line": 241,
+     "text": "status: 'todo',"
+    },
+    {
+     "file": "src/lib/server/carsi-coaching-subscription-store.ts",
+     "line": 246,
+     "text": "status: 'todo',"
+    },
+    {
+     "file": "src/lib/server/carsi-coaching-monthly-review.ts",
+     "line": 6,
+     "text": "* mechanism), so nothing reaches the member. Approval publishes the actions as `todo` on the"
+    },
+    {
+     "file": "src/lib/server/carsi-coaching-monthly-review.ts",
+     "line": 429,
+     "text": "* Approve all: publish the draft actions to the member's board as `todo` and set the plan's latest"
+    },
+    {
+     "file": "src/lib/server/carsi-coaching-monthly-review.ts",
+     "line": 458,
+     "text": "...actionRows(final.actions, 'todo'),"
+    },
+    {
+     "file": "src/lib/server/carsi-coaching-actions-store.ts",
+     "line": 23,
+     "text": "todo: 'todo',"
+    },
+    {
+     "file": "src/lib/server/carsi-coaching-actions-store.ts",
+     "line": 54,
+     "text": "return STATUS_MAP[raw] ?? 'todo';"
+    },
+    {
+     "file": "src/lib/server/carsi-coaching-actions-store.ts",
+     "line": 60,
+     "text": ": 'todo';"
+    },
+    {
+     "file": "src/lib/server/carsi-coaching-actions-store.ts",
+     "line": 293,
+     "text": "{ ok: true; status: 'todo' | 'declined' } | { ok: false; reason: 'not_found' | 'not_proposed' };"
+    },
+    {
+     "file": "src/lib/server/carsi-coaching-ask-coach-store.ts",
+     "line": 70,
+     "text": "status: 'todo',"
+    },
+    {
+     "file": "src/lib/server/carsi-coaching-learning-path.ts",
+     "line": 67,
+     "text": "/** `proposed` (draft, hidden from the member) or `todo` (live). Defaults to `todo`. */"
+    },
+    {
+     "file": "src/lib/server/carsi-coaching-learning-path.ts",
+     "line": 68,
+     "text": "status?: typeof LEARNING_PROPOSED_STATUS | 'todo';"
+    },
+    {
+     "file": "src/lib/server/carsi-coaching-learning-path.ts",
+     "line": 322,
+     "text": "status: 'todo',"
+    },
+    {
+     "file": "src/lib/server/carsi-coaching-learning-path.ts",
+     "line": 333,
+     "text": "* Coach approval: every draft course on the member's path goes live (`todo`) in one step, under"
+    },
+    {
+     "file": "src/lib/server/carsi-coaching-learning-path.ts",
+     "line": 343,
+     "text": "for (const d of drafts) await coachWrite(locked, userId, d.action, { status: 'todo' });"
+    },
+    {
+     "file": "src/lib/server/carsi-coaching-learning-path.ts",
+     "line": 388,
+     "text": "const newStatus = split.proposed.length > 0 || emptiedDraft ? LEARNING_PROPOSED_STATUS : 'todo';"
+    },
+    {
+     "file": "src/lib/server/carsi-coaching-learning-path.ts",
+     "line": 504,
+     "text": "status: r.status ?? 'todo',"
+    },
+    {
+     "file": "src/lib/server/carsi-coaching-learning-path.fixtures.ts",
+     "line": 93,
+     "text": "status: r.status ?? 'todo',"
+    },
+    {
+     "file": "src/lib/server/carsi-coaching-ask-coach.ts",
+     "line": 24,
+     "text": "/** Action-board status: 'todo' while open, 'done' once the coach answers. */"
+    },
+    {
+     "file": "src/lib/server/carsi-coaching-portal-dashboard.ts",
+     "line": 250,
+     "text": "const nextAction = actions.find((a) => a.status === 'todo' || a.status === 'in_progress') ?? null;"
+    },
+    {
+     "file": "src/lib/server/subscriptions-flag.ts",
+     "line": 7,
+     "text": "* Default (flag absent/off) = the current WS0 \"coming soon\" behaviour, exactly."
+    },
+    {
+     "file": "src/lib/server/subscriptions-flag.ts",
+     "line": 32,
+     "text": "* stay \"coming soon\" until their own switch is flipped. Turning off"
+    },
+    {
+     "file": "src/lib/coaching-portal/monthly-review.ts",
+     "line": 19,
+     "text": "export const MEMBER_BOARD_STATUSES = ['todo', 'in_progress', 'done', 'blocked'] as const;"
+    },
+    {
+     "file": "src/lib/coaching-portal/monthly-review.ts",
+     "line": 150,
+     "text": ".filter((a) => a.status === 'todo' || a.status === 'in_progress')"
+    },
+    {
+     "file": "src/lib/coaching-portal/monthly-review.ts",
+     "line": 293,
+     "text": ".filter((a) => a.status === 'todo' || a.status === 'in_progress' || a.status === 'blocked')"
+    },
+    {
+     "file": "src/lib/coaching-portal/accountability.ts",
+     "line": 343,
+     "text": "return a.status === 'todo' || a.status === 'in_progress';"
+    },
+    {
+     "file": "src/lib/coaching-portal/action-board-view.ts",
+     "line": 11,
+     "text": "const OPEN: CoachingActionStatus[] = ['todo', 'in_progress', 'blocked', 'proposed'];"
+    },
+    {
+     "file": "src/lib/coaching-portal/partner-demo-seed.ts",
+     "line": 208,
+     "text": "action('crew-lead', 4, 'Pick the technician to train as crew lead', 'todo', 14),"
+    },
+    {
+     "file": "src/lib/coaching-portal/learning-path.ts",
+     "line": 229,
+     "text": "* every draft on the path into a live `todo` in one step."
+    },
+    {
+     "file": "src/lib/coaching-portal/learning-path.ts",
+     "line": 291,
+     "text": "return { percent, status: started ? 'in_progress' : 'todo' };"
+    },
+    {
+     "file": "src/lib/coaching-portal/types.ts",
+     "line": 2,
+     "text": "| 'todo'"
+    },
+    {
+     "file": "src/lib/coaching-portal/types.ts",
+     "line": 12,
+     "text": "export const MEMBER_SETTABLE_ACTION_STATUSES = ['todo', 'in_progress', 'done', 'blocked'] as const;"
+    },
+    {
+     "file": "src/lib/coaching-portal/marketing-pack/proposed-actions.ts",
+     "line": 35,
+     "text": "): { ok: true; status: 'todo' | 'declined' } | { ok: false; reason: 'not_proposed' } {"
+    },
+    {
+     "file": "src/lib/coaching-portal/marketing-pack/proposed-actions.ts",
+     "line": 37,
+     "text": "return { ok: true, status: decision === 'approve' ? 'todo' : 'declined' };"
+    },
+    {
+     "file": "src/lib/agents/independent-verifier.ts",
+     "line": 92,
+     "text": "/TODO(?::|$|\\s)/gi,"
+    },
+    {
+     "file": "src/lib/agents/independent-verifier.ts",
+     "line": 94,
+     "text": "/FIXME(?::|$|\\s)/gi,"
+    },
+    {
+     "file": "src/lib/agents/independent-verifier.ts",
+     "line": 101,
+     "text": "/\\$\\{.*?TODO.*?\\}/gi,"
+    },
+    {
+     "file": "src/lib/agents/independent-verifier.ts",
+     "line": 103,
+     "text": "/throw new Error\\(['\"]Not implemented['\"]\\)/gi,"
+    },
+    {
+     "file": "src/lib/agents/independent-verifier.ts",
+     "line": 104,
+     "text": "/pass\\s*#\\s*TODO/gi,"
+    },
+    {
+     "file": "src/lib/agents/independent-verifier.ts",
+     "line": 321,
+     "text": "* Verify file contains no placeholder text"
+    },
+    {
+     "file": "src/lib/agents/independent-verifier.ts",
+     "line": 333,
+     "text": "method: 'regex scan for TODO, TBD, FIXME, [INSERT], etc.',"
+    },
+    {
+     "file": "src/lib/agents/independent-verifier.ts",
+     "line": 374,
+     "text": "method: 'regex scan for TODO, TBD, FIXME, [INSERT], etc.',"
+    },
+    {
+     "file": "src/lib/agents/independent-verifier.ts",
+     "line": 378,
+     "text": ": 'No placeholder text found',"
+    },
+    {
+     "file": "src/lib/seo/llms-txt.ts",
+     "line": 103,
+     "text": ": `- Yearly membership (${yearly} per year) is listed on /pricing as coming soon and cannot be bought yet. The enrolment page is /membership"
+    },
+    {
+     "file": "src/lib/seo/agent-markdown.ts",
+     "line": 109,
+     "text": ": `It is listed as coming soon and cannot be bought yet. The enrolment page is ${enrol}.`;"
+    },
+    {
+     "file": "src/lib/seo/answer-engine.ts",
+     "line": 57,
+     "text": ": `Yearly membership (${aud(m.priceAud)} per year) is listed on the pricing page as coming soon and cannot be bought yet.`;"
+    },
+    {
+     "file": "src/lib/seo/answer-engine.ts",
+     "line": 128,
+     "text": ": `Yearly membership is coming soon and is not available to purchase yet. The pricing page describes it as: ${sentence(f.membership.terms)} "
+    },
+    {
+     "file": "src/lib/lms/strip-ai-writing-signs.ts",
+     "line": 67,
+     "text": "[/\\[(?:TODO|INSERT|PLACEHOLDER)[^\\]]*\\]/gi, ''],"
+    },
+    {
+     "file": "src/lib/lms/strip-ai-writing-signs.ts",
+     "line": 69,
+     "text": "[/\\blorem ipsum\\b[^<\\n]*/gi, ''],"
+    },
+    {
+     "file": "src/lib/lms/pricing-tiers.ts",
+     "line": 86,
+     "text": "cta: 'Coming soon',"
+    },
+    {
+     "file": "src/lib/lms/pricing-tiers.ts",
+     "line": 113,
+     "text": "cta: 'Coming soon',"
+    },
+    {
+     "file": "src/lib/analytics/funnel-events.ts",
+     "line": 45,
+     "text": "/** False while the membership is still \"coming soon\" (feature flag off). Site state, not account state. */"
+    },
+    {
+     "file": "app/sitemap.ts",
+     "line": 148,
+     "text": "// Listed only when the page is indexable: it serves a noindex \"coming soon\" gate until the"
+    },
+    {
+     "file": "app/api/coaching/portal/actions/route.ts",
+     "line": 13,
+     "text": "if (raw === 'todo' || raw === 'in_progress' || raw === 'done' || raw === 'blocked') return raw;"
+    },
+    {
+     "file": "app/api/coaching/portal/actions/route.ts",
+     "line": 14,
+     "text": "return 'todo';"
+    },
+    {
+     "file": "app/api/coaching/portal/me/route.ts",
+     "line": 41,
+     "text": "item.status === 'todo' ||"
+    },
+    {
+     "file": "app/api/coaching/portal/me/route.ts",
+     "line": 46,
+     "text": ": 'todo';"
+    },
+    {
+     "file": "app/api/lms/teams/route.ts",
+     "line": 16,
+     "text": "'Teams purchasing is coming soon. Team creation is not available yet \u2014 contact us if you need Teams access.',"
+    },
+    {
+     "file": "app/api/lms/[[...path]]/route.ts",
+     "line": 2,
+     "text": "* Catch-all for `/api/lms/*` not implemented as a dedicated route."
+    },
+    {
+     "file": "app/api/lms/[[...path]]/route.ts",
+     "line": 94,
+     "text": "{ detail: 'This LMS endpoint is not implemented in this app build.' },"
+    },
+    {
+     "file": "app/(public)/subscribe/SubscribeCta.tsx",
+     "line": 13,
+     "text": "* \"coming soon\" affordance. When on, it reflects the learner's real status and"
+    },
+    {
+     "file": "app/(public)/subscribe/SubscribeCta.tsx",
+     "line": 36,
+     "text": "Coming soon"
+    },
+    {
+     "file": "app/(public)/interactive-learning/[experienceId]/page.tsx",
+     "line": 50,
+     "text": "<p className=\"text-sm font-semibold text-slate-900\">Experience coming soon</p>"
+    },
+    {
+     "file": "app/(public)/professional-directory/page.tsx",
+     "line": 20,
+     "text": "title: 'Professional Directory \u2014 Coming Soon',"
+    },
+    {
+     "file": "app/(public)/professional-directory/page.tsx",
+     "line": 31,
+     "text": "title: 'Professional Directory \u2014 Coming Soon | CARSI Industry Hub',"
+    },
+    {
+     "file": "app/(public)/professional-directory/page.tsx",
+     "line": 33,
+     "text": "'Verified NRPG professional listings are coming soon. CARSI does not display fabricated member data.',"
+    },
+    {
+     "file": "app/(public)/pricing/page.tsx",
+     "line": 35,
+     "text": ": 'Buy any CARSI course individually \u2014 with IICRC CEC tracking and verified certificates. Free courses and free resources, no card required."
+    },
+    {
+     "file": "app/(public)/pricing/page.tsx",
+     "line": 52,
+     "text": ": 'Free courses and resources, and per-course enrolment, available today. Team seats are sold per course. Yearly membership is coming soon.'"
+    },
+    {
+     "file": "app/(public)/pricing/page.tsx",
+     "line": 105,
+     "text": ": 'Buy any course individually. Free courses and resources \u2014 no card required. Team seats are sold per course. Yearly membership is coming s"
+    },
+    {
+     "file": "scripts/verify-go-live-readiness.mjs",
+     "line": 283,
+     "text": "name: `Pricing page: yearly card is ${expectYearly ? 'on sale' : 'coming soon'}`,"
+    },
+    {
+     "file": "scripts/verify-professional-directory.mjs",
+     "line": 41,
+     "text": "if (!/coming soon|not live yet|no professionals are listed/i.test(html)) {"
+    },
+    {
+     "file": "scripts/verify-professional-directory.mjs",
+     "line": 43,
+     "text": "`FAIL: expected honest coming-soon copy on ${url} (no \"coming soon\" / \"not live yet\" found)`"
+    },
+    {
+     "file": "scripts/sync-specialty-modules-from-collection-txt.ts",
+     "line": 2,
+     "text": "* Fix courses that advertise 5/6 modules but only have placeholder content from the"
+    }
+   ]
+  }
+ ],
+ "note": "Leads only. Every page, API and form here must appear in a journey or be marked out-of-scope with a reason."
+}

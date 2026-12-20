@@ -151,3 +151,9 @@ src/generated/prisma/
 
 # GP-567 audit: live-site snapshot, regenerate with scripts/audit/fetch-live.sh
 .audit-cache/
+
+# full-journey-audit run output (screenshots, raw lane rows)
+docs/journeys/evidence/
+docs/journeys/results/raw-*
+docs/journeys/run-journeys.spec.ts
+playwright.audit.config.ts
