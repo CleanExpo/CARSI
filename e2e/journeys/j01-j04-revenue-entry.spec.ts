@@ -29,17 +29,30 @@ test.describe('J01 catalogue to course enrol page', () => {
   });
 });
 
+// The yearly membership is behind SUBSCRIPTIONS_ENABLED. Production has it on; the CI E2E job runs this
+// file too (testMatch e2e/**/*.spec.ts) against a local app with the flag off, where the tier shows a
+// disabled "coming soon" button (PricingTiers.tsx, e2e/revenue-path.spec.ts). A production run
+// (PROD_URL set) must reach the enrol page; any other run must show one of the two documented states.
+const productionRun = Boolean(process.env.PROD_URL);
+
 test.describe('J02 pricing to membership enrol', () => {
   test('pricing -> membership enrol page', async ({ page }) => {
     const errors = watchErrors(page);
     await page.goto('/pricing');
     await expect(page.locator('h1').first()).toBeVisible();
-    const toEnrol = page.locator('a[href*="membership"]:visible').first();
-    await expect(toEnrol, 'pricing links to membership').toBeVisible();
-    const href = await toEnrol.getAttribute('href');
-    const res = await page.goto(href!);
-    expect(res?.status(), `membership link ${href} loads`).toBeLessThan(400);
-    await expect(page.locator('h1').first()).toBeVisible();
+    const buy = page.getByTestId('pricing-pro_annual-buy');
+    const comingSoon = page.getByTestId('pricing-pro_annual-coming-soon');
+    if (productionRun || (await buy.count()) > 0) {
+      await expect(buy, 'membership tier links to enrol').toBeVisible();
+      const href = await buy.getAttribute('href');
+      expect(href, 'membership CTA target').toContain('/membership/enrol');
+      const res = await page.goto(href!);
+      expect(res?.status(), `membership link ${href} loads`).toBeLessThan(400);
+      await expect(page.locator('h1').first()).toBeVisible();
+    } else {
+      await expect(comingSoon, 'flag off: membership tier shows the disabled coming-soon button').toBeVisible();
+      await expect(comingSoon).toHaveAttribute('aria-disabled', 'true');
+    }
     expect(errors, 'no console errors on the journey').toEqual([]);
   });
 });
