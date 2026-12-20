@@ -1,0 +1,52 @@
+{
+  "app": "carsi",
+  "production": {
+    "url": "https://carsi.com.au",
+    "sha": "465ca6b74a16da43aa2603b343c836d1c138f112",
+    "sha_source": "https://carsi.com.au/api/health build.commit (CARSI_BUILD_SHA), read 21/12/2026 06:31 AEST"
+  },
+  "journeys": [
+    {
+      "id": "J01", "roles": ["anonymous"], "viewports": ["desktop", "tablet", "mobile"],
+      "handoffs": [{"from": "course page", "to": "enrol / checkout", "check": "not traced: would create a checkout session on production", "status": "ui-only"}],
+      "built_by": "claude",
+      "verdicts": {
+        "claude": {"result": "PASS", "sha": "465ca6b74a16da43aa2603b343c836d1c138f112", "url": "https://carsi.com.au",
+                   "evidence": ["evidence/lane-a/results.json"]}
+      }
+    },
+    {
+      "id": "J02", "roles": ["anonymous"], "viewports": ["desktop", "tablet", "mobile"],
+      "handoffs": [{"from": "pricing", "to": "membership enrol page", "check": "page navigation only", "status": "ui-only"}],
+      "built_by": "claude",
+      "verdicts": {
+        "claude": {"result": "PASS", "sha": "465ca6b74a16da43aa2603b343c836d1c138f112", "url": "https://carsi.com.au",
+                   "evidence": ["evidence/lane-a/results.json"]}
+      }
+    },
+    {
+      "id": "J03", "roles": ["anonymous"], "viewports": ["desktop", "tablet", "mobile"],
+      "handoffs": [],
+      "built_by": "claude",
+      "verdicts": {
+        "claude": {"result": "PASS", "sha": "465ca6b74a16da43aa2603b343c836d1c138f112", "url": "https://carsi.com.au",
+                   "evidence": ["evidence/lane-a/results.json"]}
+      }
+    },
+    {
+      "id": "J04", "roles": ["anonymous"], "viewports": ["desktop", "tablet", "mobile"],
+      "handoffs": [],
+      "built_by": "claude",
+      "verdicts": {
+        "claude": {"result": "PASS", "sha": "465ca6b74a16da43aa2603b343c836d1c138f112", "url": "https://carsi.com.au",
+                   "evidence": ["evidence/lane-a/results.json"]}
+      }
+    }
+  ],
+  "defects": [],
+  "disagreements": [],
+  "blocked_external": [
+    {"item": "lane B (Cursor) run", "needs": "Phill: trust the audit worktree folder in Cursor, or approve a trust flag for the runner (UNI-4165)"},
+    {"item": "signed-in and paid journeys", "needs": "Phill: name the CARSI test accounts in docs/audit/test-accounts.md and allow Stripe test mode checks"}
+  ]
+}
