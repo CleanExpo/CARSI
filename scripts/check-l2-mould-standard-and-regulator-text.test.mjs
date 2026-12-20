@@ -26,7 +26,12 @@ const SLUG = 'level-2-mould-remediation-30ee3492';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
 const STANDARD_TEXT = [
-  { name: 'numbered contamination Condition', re: /\bConditions? [123]\b/i },
+  // Round 2 showed that banning the numbered FORM left the label itself ("the Condition of each area").
+  // So the standard's defined TERMS are banned whatever their form. Lower-case everyday "condition"
+  // (a lung condition, filter condition) stays allowed.
+  { name: 'standard label "Condition" (capitalised, any form)', re: /\bConditions?\b/ },
+  { name: 'standard term "contamination condition"', re: /contamination conditions?/i },
+  { name: 'standard term "indoor environmental professional" / IEP', re: /indoor environmental professional|\bIEP\b/i },
   { name: 'PRE or PRV label', re: /\bPR[EV]\b/ },
   { name: 'post-remediation evaluation/verification label', re: /post-remediation (evaluation|verification)/i },
   { name: 'clause number (section sign)', re: /§/ },

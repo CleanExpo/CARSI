@@ -33,7 +33,7 @@
           ],
           "correctIndex": 2,
           "points": 1,
-          "explanation": "This course's scope is roughly 1–10 m² in a home or small building. The band sets what the course covers; the remediation response is set by the contamination Condition. Jobs well beyond the band are escalated and scoped as large-loss work."
+          "explanation": "This course's scope is roughly 1–10 m² in a home or small building. The band sets what the course covers; the remediation response is set by how far growth and settled residue have spread. Jobs well beyond the band are escalated and scoped as large-loss work."
         },
         {
           "questionText": "Which material is most likely to be colonised right through when it stays wet?",
@@ -653,11 +653,11 @@
             "The client's neighbour or friend",
             "The insurer's call centre staff",
             "The remediation crew's own supervisor",
-            "An independent indoor environmental professional"
+            "An independent assessor"
           ],
           "correctIndex": 3,
           "points": 1,
-          "explanation": "With a vulnerable occupant, verification should be done by an independent indoor environmental professional who was not involved in the remediation."
+          "explanation": "With a vulnerable occupant, verification should be done by an independent assessor who was not involved in the remediation."
         },
         {
           "questionText": "Verification fails. What happens to the containment?",

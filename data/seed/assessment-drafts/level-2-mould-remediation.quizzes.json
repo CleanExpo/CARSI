@@ -69,11 +69,11 @@
             "The client's neighbour or friend",
             "The insurer's call centre staff",
             "The remediation crew's own supervisor",
-            "An independent indoor environmental professional"
+            "An independent assessor"
           ],
           "correctIndex": 3,
           "points": 1,
-          "explanation": "With a vulnerable occupant, verification should be done by an independent indoor environmental professional who was not involved in the remediation.",
+          "explanation": "With a vulnerable occupant, verification should be done by an independent assessor who was not involved in the remediation.",
           "sourceRef": "Live quiz, final check, question 5"
         },
         {
