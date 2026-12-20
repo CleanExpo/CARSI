@@ -6,6 +6,7 @@ Use at each numbered point on every visit.
 
 - [ ] Point number and board
 - [ ] Shape: cup / crown / buckle / flat
+- [ ] Expansion gaps at walls and fixed objects: open / closed (a raised floor with closed gaps may be peaking, not cupping)
 - [ ] Straightedge gap in mm (centre or edge)
 - [ ] Moisture reading at edge and centre
 - [ ] Reference reading on the same visit

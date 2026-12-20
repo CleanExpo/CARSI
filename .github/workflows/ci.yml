@@ -191,6 +191,15 @@ jobs:
       # its quiz is fixed (an enforced slug with no quiz file exits 2, so add slugs as they land).
       # Excluded: the NeoSan Labs product-training quiz (neosan-labs-product-training), which is
       # being rebuilt; enforce it once the rebuild ships.
+      # GP-864 small step: a fact a lesson states must also appear on the diagram, field sheet
+      # and quiz question that carry the same step (data/course-must-appear.json). Blocking;
+      # exits 2 if a listed file or quiz question cannot be read.
+      - name: Course must-appear terms self-test
+        run: npm run test:course-must-appear
+
+      - name: Course must-appear terms
+        run: npm run check:course-must-appear
+
       - name: Quiz option balance guard self-test
         run: npm run test:quiz-balance
 

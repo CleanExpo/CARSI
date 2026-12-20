@@ -108,7 +108,7 @@
           "explanation": "Sanding a cupped board removes the raised edges. When the underside dries, the centre is left high."
         },
         {
-          "questionText": "A board is held at the dry standard for two visits and its cup has not changed. What is it?",
+          "questionText": "A board is held at the dry standard for two visits, its expansion gaps are open and its cup has not changed. What is it?",
           "options": [
             "Still drying",
             "Permanent set",
@@ -117,7 +117,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "Dry, held dry and still distorted means permanent set. More drying will not fix it."
+          "explanation": "Dry, held dry and still distorted, with the expansion gaps checked and open, means permanent set. More drying will not fix it. If the gaps were closed it could be peaking, which is expansion pressure, not set."
         },
         {
           "questionText": "A sample weighs 52.0 g wet and 45.2 g oven-dry. What is its moisture content?",
