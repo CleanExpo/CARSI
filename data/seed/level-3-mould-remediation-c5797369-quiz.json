@@ -8,7 +8,7 @@
       "quizId": "0495f69a-2ddd-5274-91fa-7c9c35765730",
       "lessonTitle": "Module 1 check",
       "title": "Level 3 Mould Remediation — Module 1 check",
-      "passPercentage": 70,
+      "passPercentage": 80,
       "attemptsAllowed": 3,
       "questions": [
         {
@@ -28,7 +28,7 @@
           "options": [
             "No, because it is small",
             "Only if the HVAC runs",
-            "Only if insurers approve it",
+            "Only if the insurer approves it first",
             "Yes, because of the occupants"
           ],
           "correctIndex": 3,
@@ -148,7 +148,7 @@
           "options": [
             "Call 000, remove and cool them",
             "Give them a short break",
-            "Finish the task with them",
+            "Finish the task with them, then rest",
             "Send them home to rest"
           ],
           "correctIndex": 0,
@@ -185,7 +185,7 @@
       "quizId": "1dd1a9cb-36f9-5a0d-8ab2-148fca9b7506",
       "lessonTitle": "Module 2 check",
       "title": "Level 3 Mould Remediation — Module 2 check",
-      "passPercentage": 70,
+      "passPercentage": 80,
       "attemptsAllowed": 3,
       "questions": [
         {
@@ -276,7 +276,7 @@
           "questionText": "Is the 10 m² asbestos threshold permission for a mould crew to remove asbestos?",
           "options": [
             "No, it is a licensing rule",
-            "Yes, anything up to 10 m²",
+            "Yes, for anything up to 10 m² of sheet",
             "Yes, if it is wetted down",
             "Yes, if the crew wear P2"
           ],
@@ -288,7 +288,7 @@
           "questionText": "Asbestos-cement eaves of 11.7 m² must come out. Who removes them?",
           "options": [
             "A licensed asbestos removalist",
-            "Your crew under containment",
+            "Your own crew, working under containment",
             "The building owner first",
             "Any builder on site"
           ],
@@ -311,7 +311,7 @@
         {
           "questionText": "On a sewage job, why start drying only after soaked porous materials are out?",
           "options": [
-            "Dehumidifiers need space",
+            "Dehumidifiers need the floor space clear",
             "Drying takes longer",
             "Airflow spreads contamination",
             "Insurers require it"
@@ -323,14 +323,14 @@
         {
           "questionText": "What does the Immunisation Handbook recommend for sewage workers?",
           "options": [
-            "Hepatitis A vaccination",
+            "Hepatitis A and tetanus",
             "Annual flu vaccination",
-            "Tetanus every year",
-            "No vaccine needed"
+            "Annual hepatitis B booster",
+            "No vaccine is needed"
           ],
           "correctIndex": 0,
           "points": 1,
-          "explanation": "The Australian Immunisation Handbook recommends hepatitis A vaccine for plumbers and sewage workers."
+          "explanation": "The Australian Immunisation Handbook recommends hepatitis A and tetanus (dT or dTpa) vaccines for plumbers and other workers in regular contact with untreated sewage."
         },
         {
           "questionText": "Plasterboard comes out to 1.8 m on 96 m of wall, both faces. About how much?",
@@ -362,7 +362,7 @@
       "quizId": "42c0000f-03ae-595a-a0de-8af2982b31d9",
       "lessonTitle": "Module 3 check",
       "title": "Level 3 Mould Remediation — Module 3 check",
-      "passPercentage": 70,
+      "passPercentage": 80,
       "attemptsAllowed": 3,
       "questions": [
         {
@@ -467,7 +467,7 @@
             "It wastes the client's power",
             "It makes too much noise",
             "It spreads spores through ducts",
-            "It upsets the zone manometer"
+            "It upsets the zone manometer readings"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -526,7 +526,7 @@
           "options": [
             "They dry air faster",
             "It saves hire costs",
-            "It quietens the site",
+            "It keeps the site quieter for neighbours",
             "Start-up current is higher"
           ],
           "correctIndex": 3,
@@ -539,7 +539,7 @@
       "quizId": "0ea21907-53c4-5aac-a791-3fabab480d32",
       "lessonTitle": "Module 4 check",
       "title": "Level 3 Mould Remediation — Module 4 check",
-      "passPercentage": 70,
+      "passPercentage": 80,
       "attemptsAllowed": 3,
       "questions": [
         {
@@ -689,6 +689,336 @@
       ]
     },
     {
+      "quizId": "5bbd72d5-a848-5860-9cc9-b46f86650def",
+      "lessonTitle": "Module 5 check",
+      "title": "Level 3 Mould Remediation — Module 5 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "When should you bring an independent occupational hygienist into a Level 3 job?",
+          "options": [
+            "Only if the client complains",
+            "Early, before work starts, with a written brief",
+            "After the containment comes down",
+            "Only for jobs in hospitals"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Bring the hygienist in early and brief them in writing, so the pass criteria are agreed before work starts. Agreeing the finish line at the end invites a dispute."
+        },
+        {
+          "questionText": "Who confirms the clearance on a job with an independent hygienist?",
+          "options": [
+            "The hygienist, after your own check",
+            "Your lead technician, on the last shift",
+            "The insurer's builder, by phone",
+            "The building manager, by eye"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "You do your own post-remediation check first. The independent hygienist then confirms the clearance against the criteria agreed in the brief."
+        },
+        {
+          "questionText": "Classrooms 4 and 5 are each 60.5 m² and the corridor is 38.4 m². What area goes in the hygienist's brief?",
+          "options": [
+            "121.0 m²",
+            "98.9 m²",
+            "159.4 m²",
+            "198.9 m²"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "60.5 + 60.5 + 38.4 = 159.4 m². Put the scope in numbers so the hygienist can plan the assessment."
+        },
+        {
+          "questionText": "What is an air sample from a spore trap best used for?",
+          "options": [
+            "A pass mark on its own",
+            "Proving nobody will get sick",
+            "Replacing a visual inspection of the area",
+            "A snapshot to compare with other samples"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "A sample is a snapshot. It is compared with outdoor and unaffected samples taken at the same time, and interpreted by the hygienist. It is not a pass mark by itself."
+        },
+        {
+          "questionText": "A spore trap ran at 15 L/min for 5 minutes. How much air did it sample?",
+          "options": [
+            "0.075 m³",
+            "0.75 m³",
+            "7.5 m³",
+            "0.015 m³"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "15 × 5 = 75 L, and 75 ÷ 1,000 = 0.075 m³."
+        },
+        {
+          "questionText": "An indoor sample reads 1,280 spores/m³ and the outdoor sample of the same type reads 320 spores/m³. What is the indoor to outdoor ratio?",
+          "options": [
+            "2 times",
+            "4 times",
+            "8 times",
+            "960 times"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "1,280 ÷ 320 = 4. Indoors is four times higher than outdoors for that type, which the hygienist will interpret alongside the other evidence."
+        },
+        {
+          "questionText": "You open a wall and find growth running into the next tenancy. What do you do first?",
+          "options": [
+            "Keep going and bill the insurer later",
+            "Make it safe and stop that part of the work",
+            "Close the wall and leave it",
+            "Ask the crew to vote on it"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Make the area safe and stop that part of the work. Then record it, tell the people who decide and get the change in writing before carrying on."
+        },
+        {
+          "questionText": "What does 'make safe' mean while you wait for approval of a change?",
+          "options": [
+            "Leave the cavity open so the approver can see it",
+            "Turn off the air scrubbers to save power",
+            "Seal the opening, keep negative air running and isolate the area",
+            "Bag the tools and send the crew home"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "Making safe means closing the opening with film, keeping the negative air running and isolating the area. An open, unprotected cavity is not safe."
+        },
+        {
+          "questionText": "A containment grows from 32.4 m³ to 89.1 m³ at 6 air changes per hour. How much air is needed now?",
+          "options": [
+            "194 m³/h",
+            "535 m³/h",
+            "890 m³/h",
+            "356 m³/h"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "89.1 × 6 = 534.6, about 535 m³/h."
+        },
+        {
+          "questionText": "In a final report, how should you present an opinion?",
+          "options": [
+            "Clearly marked as an opinion, inside your competence",
+            "Mixed in with the readings",
+            "As a finding, to sound confident",
+            "Only in an email, not the report"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "Mark opinions as opinions and stay inside your competence. Link every finding to a record. Assume everyone with a stake will read the report."
+        },
+        {
+          "questionText": "A tenant reported a smell on 14 January 2027. The first readings were on 3 March 2027. How many days passed before anyone measured?",
+          "options": [
+            "38 days",
+            "45 days",
+            "48 days",
+            "50 days"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "17 days left in January, 28 in February (2027 is not a leap year) and 3 in March: 17 + 28 + 3 = 48 days."
+        },
+        {
+          "questionText": "A plasterboard point reads 41% WME against a dry reference of 12% WME in the same wall. What does the report say?",
+          "options": [
+            "The wall is dry",
+            "The reading is well above the dry reference for that wall",
+            "The meter is faulty",
+            "The wall must be demolished"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Report the reading against the dry reference from the same wall and material. 41% WME is well above 12% WME. What it means for the scope is a separate, reasoned step."
+        }
+      ]
+    },
+    {
+      "quizId": "1e231e4a-2599-5d80-9d76-fcdc40ea3adb",
+      "lessonTitle": "Module 6 check",
+      "title": "Level 3 Mould Remediation — Module 6 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Why is a build-up estimate safer than a rate per square metre on a Level 3 job?",
+          "options": [
+            "It is always cheaper",
+            "It prices each part of the work plan, so nothing is left out",
+            "Insurers ban square-metre rates",
+            "It needs no records"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "A build-up estimate prices labour, equipment, consumables, waste, third parties, supervision and paperwork from the work plan, so a cost that is in the plan is in the price."
+        },
+        {
+          "questionText": "Four technicians each make 4 entries a shift for 9 shifts, with a fresh coverall each entry. How many coveralls is that before spares?",
+          "options": [
+            "36",
+            "72",
+            "144",
+            "160"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "4 × 4 × 9 = 144 coveralls. Add a spare allowance on top."
+        },
+        {
+          "questionText": "Which part of a Level 3 price is most often left out?",
+          "options": [
+            "Supervision and paperwork",
+            "Air scrubbers",
+            "Plasterboard removal",
+            "GST"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "Supervision, daily logs, photo records, variation records and the final report take real hours on a Level 3 job. They are the most common omission."
+        },
+        {
+          "questionText": "What is the GST rate on a taxable supply in New Zealand?",
+          "options": [
+            "10%",
+            "12.5%",
+            "15%",
+            "20%"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "New Zealand GST is 15%. Australian GST is 10%. State the currency and whether GST is included."
+        },
+        {
+          "questionText": "Where does the drying goal for a material come from?",
+          "options": [
+            "A chart from the meter maker",
+            "A dry reference reading from the same material in an unaffected part of the same building",
+            "The insurer's guideline",
+            "The highest reading on day 1"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Take the dry reference from the same material in an unaffected area, with the same meter and setting, and record where you took it."
+        },
+        {
+          "questionText": "Why can humid outdoor air slow drying inside a negative-pressure zone?",
+          "options": [
+            "It makes the meter read wrong",
+            "It blocks the HEPA filters",
+            "It cools the dehumidifiers",
+            "Air pulled into the zone carries more water into the space you are drying"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "Negative pressure pulls make-up air into the zone. In a humid climate that air carries more water. Seal the zone and control the make-up air."
+        },
+        {
+          "questionText": "A moisture map has 48 points on each of two levels plus 4 dry reference points. How many readings is that a day?",
+          "options": [
+            "52",
+            "96",
+            "100",
+            "192"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "48 × 2 = 96, plus 4 references = 100 readings a day."
+        },
+        {
+          "questionText": "Where should mould-affected material be bagged?",
+          "options": [
+            "At the work face, inside the zone",
+            "In the corridor",
+            "At the bin",
+            "In the van"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "Bag at the work face inside the zone, seal, wipe the outside, and double-bag at the exit, so nothing contaminated travels through the building unwrapped."
+        },
+        {
+          "questionText": "About 6.8 m³ of bagged waste goes into 4.5 m³ bins. How many bins do you book?",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "7"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "6.8 ÷ 4.5 = 1.5, so book 2 bins."
+        },
+        {
+          "questionText": "An owner asks whether the insurer will pay for their new carpet. What do you say?",
+          "options": [
+            "Yes, it is always covered",
+            "No, carpet is never covered",
+            "Cover is the insurer's decision; please ask the insurer",
+            "It depends on your strata levies"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "You explain the work, the controls and the timetable. Whether something is covered is the insurer's decision. Never promise cover."
+        },
+        {
+          "questionText": "In Australia, within how long must a subscribing insurer decide a claim under the General Insurance Code of Practice, unless exceptional circumstances apply?",
+          "options": [
+            "10 business days of lodgement",
+            "30 days",
+            "4 months of receiving the claim",
+            "12 months"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "Under the Code, the insurer must decide within 4 months of receiving the claim unless exceptional circumstances apply, and within 10 business days once it has all the information it needs."
+        },
+        {
+          "questionText": "When can an isolated air-conditioning system restart after a mould job?",
+          "options": [
+            "As soon as the mould is removed",
+            "When the tenants ask",
+            "After the specialist signs it off, the zones it serves pass and the building's person in charge agrees",
+            "After one day of running the scrubbers"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "A system restarts only after written sign-off from the specialist, a pass for the zones it serves and agreement from the person responsible for the building."
+        },
+        {
+          "questionText": "After a notifiable incident in Australia, what may you still do at the site before an inspector arrives?",
+          "options": [
+            "Clear everything away so normal work can restart quickly",
+            "Help an injured person and make the site safe",
+            "Repair the equipment involved",
+            "Nothing at all"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "The site must be preserved, but you may still help an injured person, remove a deceased person, make the site safe to stop a further incident, or assist police."
+        },
+        {
+          "questionText": "In New Zealand, when must WorkSafe be notified of a notifiable event?",
+          "options": [
+            "Within 7 days",
+            "At the end of the job",
+            "As soon as possible after becoming aware of it",
+            "Only if a worker is off work for a week or more"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "Under section 56 of the Health and Safety at Work Act 2015, the PCBU must ensure WorkSafe is notified as soon as possible after becoming aware of a notifiable event."
+        }
+      ]
+    },
+    {
       "quizId": "3f9dba5c-69c3-5ab3-b525-2c2375aa67ce",
       "lessonTitle": "Final check: Level 3 Mould Remediation",
       "title": "Level 3 Mould Remediation — Final check: Level 3 Mould Remediation",
@@ -784,7 +1114,7 @@
           "options": [
             "It turns a filter failure into a quick swap",
             "It lets you ignore the plate rating",
-            "It replaces the need for a manometer",
+            "It replaces the need for a zone manometer on site",
             "It allows fewer zones to be sealed"
           ],
           "correctIndex": 0,
@@ -819,7 +1149,7 @@
           "questionText": "Who may work on the refrigerant circuit of an air-conditioning unit?",
           "options": [
             "A technician with an ARC refrigerant handling licence",
-            "Any trained remediation technician",
+            "Any remediation technician trained in HVAC hygiene work",
             "The building's facility manager",
             "The insurer's nominated builder"
           ],
@@ -946,6 +1276,54 @@
           "correctIndex": 0,
           "points": 1,
           "explanation": "A bulk sample is a piece of the material itself, so the lab can see whether growth is inside it. Air and dust samples show what is in the air or has settled."
+        },
+        {
+          "questionText": "On a Level 3 job, a technician reports a tingle from an extension lead. What is the right first view?",
+          "options": [
+            "Ignore it if the RCD did not trip",
+            "Treat it as a possible electric shock and check whether it is notifiable",
+            "Swap the lead to another machine",
+            "Wait until the end of the shift"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "An electric shock is on the list of dangerous incidents. Tag the lead out, leave it in place and check whether the event is notifiable; if in doubt, ask the regulator."
+        },
+        {
+          "questionText": "Which gate comes immediately before the containment comes down?",
+          "options": [
+            "The HVAC restart",
+            "Painting",
+            "A written pass from the independent clearance (where required)",
+            "The follow-up visit"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "Do your own check, then get the independent clearance in writing. Only after a pass does the containment come down."
+        },
+        {
+          "questionText": "Which waste stream on your job belongs to the licensed asbestos removalist?",
+          "options": [
+            "Asbestos waste",
+            "Mould-affected plasterboard",
+            "Category 3 carpet",
+            "Used cleaning solutions"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "Asbestos waste is the licensed removalist's stream, packaged, transported and disposed of under state rules. Never mix it with yours."
+        },
+        {
+          "questionText": "Zone B is 70.5 m³ at 6 air changes per hour, and each scrubber gives 500 m³/h of real airflow. How many scrubbers does Zone B need?",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "6"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "70.5 × 6 = 423 m³/h. 423 ÷ 500 = 0.85, so 1 scrubber, with a spare on site."
         }
       ]
     }

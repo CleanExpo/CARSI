@@ -10,7 +10,7 @@ Job address: ______________________   Date: ____/____/______   Supervisor: _____
 - [ ] Event: water source, dates, how long materials were wet, what has been done so far.
 - [ ] Findings so far: photos, moisture map, areas of visible growth with m² estimates.
 - [ ] Areas in scope and out of scope, with floor areas in m² and a plan.
-- [ ] Questions to answer (for example: extent of Condition 2, HVAC involvement, reoccupation).
+- [ ] Questions to answer (for example: extent of contamination beyond visible growth, HVAC involvement, reoccupation).
 - [ ] Pass criteria to be agreed in writing before work starts.
 - [ ] Sampling plan, laboratory name and accreditation, turnaround time.
 - [ ] Independence: any link with the remediator, insurer or builder disclosed in writing.
