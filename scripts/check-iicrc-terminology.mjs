@@ -36,6 +36,8 @@
  */
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { availableParallelism } from 'node:os';
+import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import ts from 'typescript';
 import { isDraftCopy } from './lib/course-drafts.mjs';
 import { isEntryPoint } from './lib/is-entry-point.mjs';
@@ -1219,10 +1221,64 @@ function scanLine(file, lineNo, content, findings, rules = BANNED) {
   }
 }
 
+
+/** Scan one file from disk the way the CLI always has: an unreadable file is skipped. */
+function scanPath(file) {
+  let text = '';
+  try {
+    text = readFileSync(file, 'utf8');
+  } catch {
+    return [];
+  }
+  return scanFile(file, text);
+}
+
+/**
+ * SPEED (2026-12-20): the full scan took about 50 s on one core, and the guard-enumeration
+ * control runs it twice in a row, so it set the length of the Dependency Verification job. Each
+ * file is scanned on its own (scanFile is pure), so the files are shared out round-robin across
+ * worker threads and the findings are put back in the original file order: the output is the same
+ * byte for byte, only faster. IICRC_SCAN_WORKERS=1 forces the old single-thread scan. If a
+ * worker cannot start or fails, the scan falls back to the single thread rather than passing.
+ */
+async function scanAll(files) {
+  const want = Number(process.env.IICRC_SCAN_WORKERS) || Math.min(availableParallelism(), 8);
+  const n = Math.max(1, Math.min(want, Math.ceil(files.length / 50)));
+  if (n === 1) return files.flatMap(scanPath);
+  const slots = Array.from({ length: n }, () => []);
+  files.forEach((file, i) => slots[i % n].push([i, file]));
+  try {
+    const parts = await Promise.all(
+      slots.map(
+        (jobs) =>
+          new Promise((res, rej) => {
+            const w = new Worker(new URL(import.meta.url), { workerData: { iicrcScanJobs: jobs } });
+            w.once('message', res);
+            w.once('error', rej);
+            w.once('exit', (code) => code !== 0 && rej(new Error(`scan worker exited ${code}`)));
+          })
+      )
+    );
+    const byIndex = new Array(files.length);
+    for (const part of parts) for (const [i, found] of part) byIndex[i] = found;
+    if (byIndex.some((f) => f === undefined)) throw new Error('a scan worker skipped files');
+    return byIndex.flat();
+  } catch (err) {
+    console.error(`check-iicrc-terminology: parallel scan failed (${err.message}); scanning on one thread`);
+    return files.flatMap(scanPath);
+  }
+}
+
+if (!isMainThread && workerData && Array.isArray(workerData.iicrcScanJobs)) {
+  parentPort.postMessage(workerData.iicrcScanJobs.map(([i, file]) => [i, scanPath(file)]));
+}
+
 // CLI only. Importing this module for the self-test must not run the scan or exit the process.
 // isEntryPoint compares real paths, so neither a space in the checkout path nor a symlinked
 // invocation can silently disarm the check (scripts/lib/is-entry-point.mjs).
-const isCli = isEntryPoint(import.meta.url);
+// A scan worker (below) runs this same module in a worker thread, where process.argv still names
+// this script: it must not run the CLI.
+const isCli = isEntryPoint(import.meta.url) && isMainThread;
 const staged = process.argv.includes('--staged');
 const findings = [];
 
@@ -1274,15 +1330,7 @@ if (isCli && staged) {
     .split('\n')
     .map((f) => f.trim())
     .filter((f) => f && inScope(f) && !isExempt(f));
-  for (const file of files) {
-    let text = '';
-    try {
-      text = readFileSync(file, 'utf8');
-    } catch {
-      continue;
-    }
-    findings.push(...scanFile(file, text));
-  }
+  findings.push(...(await scanAll(files)));
 }
 
 if (isCli) {
