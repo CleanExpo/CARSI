@@ -723,7 +723,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "A failed on-site wastewater system such as a septic tank is a Category 3 source. Clean supply water starts as Category 1, though it can worsen with time and contact."
+          "explanation": "A failed on-site wastewater system such as a septic tank is a Category 3 source. Clean supply water starts as Category 1; CARSI field practice treats it as Category 3 once it has stood or run through contaminated material."
         },
         {
           "questionText": "Floodwater from a river has entered a home in Hawke’s Bay. How should you treat it?",
