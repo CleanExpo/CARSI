@@ -207,6 +207,12 @@ change = fresh agent, always.
 
 ## Vendor routing — Codex is the only second-vendor engine (founder order 2026-11-21)
 
+> **Interim founder ruling (Phill McGurk, 18 Dec 2026, repeated 19 Dec 2026):** until Codex is back on
+> **Tue 22 Dec 2026 09:00 AEST**, Cursor is the second-vendor review lane. Use the `agent` CLI signed in as
+> support@carsi.com.au only (never an API key, never the gmail Cursor account). Every Cursor pass records
+> that Cursor ran it. From 22 Dec 09:00 the order below applies again in full. Rules 2 and 3 below are
+> suspended until then.
+
 Phill McGurk, 21 Nov 2026: Cursor is removed from this estate altogether. This order replaces the
 expired 2026-09-12 Cursor routing order and overrides any document, skill, card or default that
 says otherwise.

@@ -11,7 +11,7 @@
  * REPORTER (it lists hits) and does not replace the guard's release gate.
  */
 import { APPROVED_FOR_IICRC_CECS, IICRC_APPROVED_CEC_PROVIDER } from '@/lib/iicrc/approved-wording';
-import brandExclusions from '../../../data/brand-exclusions.json';
+import { RIVALS, rivalsNamedIn } from '@/lib/brand-exclusions';
 
 export interface BannedPhraseRule {
   re: RegExp;
@@ -20,7 +20,7 @@ export interface BannedPhraseRule {
   message: string;
 }
 
-export const BANNED_PHRASE_RULES: BannedPhraseRule[] = [
+const WORDING_RULES: BannedPhraseRule[] = [
   {
     re: /\bIICRC[\s-]+courses?\b/i,
     allow: /\bIICRC[\s-]+(CEC|Continuing[\s-]+Education[\s-]+Credit)/i,
@@ -82,13 +82,15 @@ export const BANNED_PHRASE_RULES: BannedPhraseRule[] = [
     allow: null,
     message: 'The IICRC does not promote any particular educational provider — never claim IICRC promotion.',
   },
-  // Founder rule: CARSI names no other training business. One owner of the list:
-  // data/brand-exclusions.json (the terminology guard and the calendar read it too).
-  ...brandExclusions.rivals.map((r) => ({
-    re: new RegExp(r.pattern, r.flags),
-    allow: null,
-    message: `${r.name} is another training business. CARSI names no other training business on any surface (founder rule) — remove it.`,
-  })),
+];
+
+const brandMessage = (name: string) =>
+  `${name} is another training business. CARSI names no other training business on any surface (founder rule) — remove it.`;
+
+/** Every rule, for a caller that runs the patterns itself (scripts/audit-live-iicrc-claims.ts). */
+export const BANNED_PHRASE_RULES: BannedPhraseRule[] = [
+  ...WORDING_RULES,
+  ...RIVALS.map((r) => ({ re: r.re, allow: null, message: brandMessage(r.name) })),
 ];
 
 export interface BannedPhraseHit {
@@ -101,12 +103,24 @@ export interface BannedPhraseHit {
 /** Scan one string; return every banned-phrase rule it trips. */
 export function scanText(text: string, where?: string): BannedPhraseHit[] {
   const hits: BannedPhraseHit[] = [];
-  for (const rule of BANNED_PHRASE_RULES) {
+  for (const rule of WORDING_RULES) {
     if (rule.re.test(text) && !(rule.allow && rule.allow.test(text))) {
       hits.push({ text: text.slice(0, 160), message: rule.message, where });
     }
   }
-  return hits;
+  return [...hits, ...scanBrandNames(text, where)];
+}
+
+/**
+ * Founder rule: CARSI names no other training business (src/lib/brand-exclusions.ts). Also used on
+ * its own for link targets, where the wording rules above do not apply.
+ */
+export function scanBrandNames(text: string, where?: string): BannedPhraseHit[] {
+  return rivalsNamedIn(text).map((name) => ({
+    text: text.slice(0, 160),
+    message: brandMessage(name),
+    where,
+  }));
 }
 
 /** Scan many labelled strings at once. */

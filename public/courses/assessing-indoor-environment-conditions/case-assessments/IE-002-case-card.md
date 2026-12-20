@@ -25,6 +25,26 @@ re-enters to clean and dry, and who needs to be called?*
 | Floor area affected | 6.0 m × 4.5 m | Living room |
 | What you see and smell | No visible mould; no musty smell; strong sewage smell in the kitchen; fridge without power since day 1 | Whole house |
 
+## Positions you'll apply
+
+The quiz tests these regulator positions. Apply them in your answers.
+
+- **Power after a flood (Queensland).** Stay away from a water-damaged switchboard and do not
+  touch it. A licensed electrician carries out verification tests on the switchboard, wiring and
+  appliances before the distributor reconnects supply. Rooftop solar panels make voltage in
+  daylight and a battery may hold charge, so treat them as live even with the network off.
+  Source: Electrical Safety Office Queensland, *Electrical safety during storms*
+  (electricalsafety.qld.gov.au).
+- **Floodwater (Queensland).** Treat floodwater as contaminated: it is often contaminated by
+  sewage and agricultural or industrial wastes and chemicals. Source: Queensland Government,
+  *Floodwater contamination* (qld.gov.au).
+- **Floodwater (New Zealand).** Health New Zealand: always assume floodwater is contaminated with
+  farm run-off, animal and human sewage and chemicals. Health concerns go to a doctor or
+  Healthline on 0800 611 116. Source: Health New Zealand, *Floods and health* (info.health.nz).
+- **Who clears what.** A licensed electrician clears the power, a builder or structural engineer
+  clears a moving deck or stairs, a licensed asbestos assessor or competent person clears suspect
+  asbestos, a doctor deals with people's health and a vet with the animals'. You record and refer.
+
 ## Your tasks
 
 1. Work out g/kg indoors and outdoors and say what it means for drying today.
