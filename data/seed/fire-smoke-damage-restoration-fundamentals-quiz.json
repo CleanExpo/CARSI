@@ -210,7 +210,7 @@
           "explanation": "In Australia, assume asbestos may be present in any building built or renovated before the national ban took effect on 31 December 2003; pre-1990 buildings are the most likely to contain it. In New Zealand, any building built or renovated before 2000 could contain asbestos (WorkSafe NZ)."
         },
         {
-          "questionText": "Fire has cracked 8.1 m² of fibre-cement eaves lining in a 1972 house. Who removes it?",
+          "questionText": "Fire has cracked 8.1 m² of fibre-cement eaves lining in a 1972 house in Toowoomba, Queensland. Who removes it?",
           "options": [
             "A Class A licensed asbestos removal business",
             "Anyone, because it is under 10 m²",
@@ -219,7 +219,7 @@
           ],
           "correctIndex": 0,
           "points": 1,
-          "explanation": "Fire-damaged asbestos is treated as friable (NSW EPA; WorkSafe NZ reclassifies it), so it is Class A work whatever its area. The 10 m² exemption no longer applies."
+          "explanation": "Fire-damaged asbestos is treated as friable (NSW EPA; WorkSafe NZ reclassifies it), so it is Class A work whatever its area. The 10 m² exemption no longer applies. Victoria differs in one narrow case: WorkSafe Victoria lets a Class B holder remove it only where a competent person has found it still non-friable."
         },
         {
           "questionText": "What is the restorer’s first action on finding suspect fire-damaged asbestos debris?",
@@ -606,7 +606,7 @@
           "explanation": "WorkSafe NZ says any building built or renovated before 2000 could contain asbestos. In Australia the rule is any building built or renovated before the 31 December 2003 ban, with pre-1990 buildings the most likely."
         },
         {
-          "questionText": "Who removes fire-damaged asbestos-containing material in either country?",
+          "questionText": "Outside Victoria, who removes fire-damaged asbestos-containing material in Australia and New Zealand?",
           "options": [
             "A Class B licensed asbestos removalist",
             "A Class A licensed asbestos removalist",
@@ -615,7 +615,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "NSW EPA treats fire-impacted ACM as friable (Class A); WorkSafe NZ says to reclassify it as friable and use a Class A removalist."
+          "explanation": "NSW EPA treats fire-impacted ACM as friable (Class A); WorkSafe NZ says to reclassify it as friable and use a Class A removalist. In Victoria, WorkSafe Victoria allows a Class B holder only where a competent person has found the material still non-friable."
         },
         {
           "questionText": "A cutting method keeps a crew at 0.04 mg/m³ of respirable crystalline silica. Which statement is correct?",
