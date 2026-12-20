@@ -4,6 +4,9 @@ Codex reads this file automatically. The rule files live in `docs/agents/`. Read
 before any work in this repo. Keep these references; `scripts/check-agent-doc-entrypoints.test.mjs`
 fails CI if they break (GP-680).
 
+Guardrails, commands, layout and gates: read `.claude/CLAUDE.md` first. It is the Claude Code entry point,
+and its guardrails bind every agent in this repo.
+
 Licence, course production and IICRC terminology rules:
 @docs/agents/CLAUDE.md
 
@@ -11,10 +14,11 @@ Premium Visual & Motion Standard, verification gate and compound loop:
 @docs/agents/AGENTS.md
 
 Product engineering skills (specialised workflows — not always-on):
-@.agents/skills/README.md
+read `.agents/skills/README.md` when a task needs a CARSI product, frontend, learning, customer, backend,
+quality or growth skill, and before every commit (`carsi-git-commit-engineering`).
 
 Skill system completion receipt:
-@.agents/SKILLS-COMPLETE.md
+read `.agents/SKILLS-COMPLETE.md` when checking or changing the skill system (`npm run verify:agent-skills`).
 
 Founder rulings of 14/12/2026 (S500 edition, CEC hours, renewals, OH&S manual, toolbox meetings): see the
 "Founder rulings, 14/12/2026" section of `docs/agents/CLAUDE.md`.
