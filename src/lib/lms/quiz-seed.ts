@@ -21,6 +21,11 @@
  *
  * Added guard: a quizId that already exists under a DIFFERENT course is refused rather than
  * silently re-parented by the upsert.
+ *
+ * Draft guard: a quiz file whose `status` starts with "draft" (any case) has not been signed off.
+ * Both modes refuse it unless --allow-draft is passed: --slug exits 1 having written nothing, and
+ * --all logs the file as SKIPPED and carries on. This covers catalogue files on QUIZ_FILES as well
+ * as files in assessment-drafts/.
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -59,6 +64,18 @@ export const QUIZ_FILES = [
 
 /** Draft quiz files live at `data/seed/assessment-drafts/<slug>.quizzes.json`. */
 export const DRAFTS_DIR = 'assessment-drafts';
+
+/** True when a quiz file's `status` says it is a draft ("draft", "DRAFT — NOT SEEDED ...", ...). */
+export function isDraftStatus(status: string | undefined): boolean {
+  return typeof status === 'string' && /^\s*draft(?![\w-])/i.test(status);
+}
+
+function draftRefusal(path: string, status: string | undefined): Error {
+  return new Error(
+    `${path} is marked draft (status: ${status ?? 'unset'}). ` +
+      'Confirm SME/founder sign-off, then re-run with --allow-draft.'
+  );
+}
 
 export type QuizQuestion = {
   questionText: string;
@@ -128,12 +145,13 @@ export type SeedArgs =
 export const USAGE = [
   'Usage:',
   '  npm run db:seed-quizzes -- --slug=<course-slug> [--dry-run] [--allow-draft]',
-  '  npm run db:seed-quizzes -- --all [--dry-run]',
+  '  npm run db:seed-quizzes -- --all [--dry-run] [--allow-draft]',
   '',
   '  --slug=<slug>   seed only that course (non-zero exit on any failure, nothing written)',
   '  --all           seed every catalogue quiz file (fault-tolerant, always exits 0)',
   '  --dry-run       print what would be written; no database connection',
-  '  --allow-draft   permit a quiz that exists only in data/seed/assessment-drafts/',
+  '  --allow-draft   permit a quiz file marked draft: a catalogue file whose status starts with',
+  '                  "draft", or one that exists only in data/seed/assessment-drafts/',
 ].join('\n');
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -215,7 +233,13 @@ export function resolveQuizFilesForSlug(
     const file = loadQuizzesFile(path);
     if (file.courseSlug === slug) matches.push({ path, source: 'catalogue', file });
   }
-  if (matches.length > 0) return matches;
+  if (matches.length > 0) {
+    if (!opts.allowDraft) {
+      const draft = matches.find((m) => isDraftStatus(m.file.status));
+      if (draft) throw draftRefusal(draft.path, draft.file.status);
+    }
+    return matches;
+  }
 
   const draftPath = join(seedDir, DRAFTS_DIR, `${slug}.quizzes.json`);
   if (!existsSync(draftPath)) {
@@ -359,6 +383,7 @@ export async function runQuizSeed(argv: readonly string[], deps: RunDeps): Promi
     const path = join(deps.seedDir, name);
     try {
       const file = loadQuizzesFile(path);
+      if (!args.allowDraft && isDraftStatus(file.status)) throw draftRefusal(name, file.status);
       if (args.dryRun) {
         validateQuizzesFile(file, name);
         describeQuizzesFile({ path, source: 'catalogue', file }).forEach((l) => deps.log(l));

@@ -12,6 +12,14 @@ Use at each numbered point on every visit.
 - [ ] Photo taken with a ruler in shot
 - [ ] Change since last visit
 
+| Visit date | Point | Shape | Gap (mm) | Edge (%) | Centre (%) | Reference (%) | Photo |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |
+
 Job: ______________________  Date: ____________  Technician: ____________________
 
 This field tool supports the lesson. It does not replace a manufacturer's instructions, an SDS or a site's own rules.

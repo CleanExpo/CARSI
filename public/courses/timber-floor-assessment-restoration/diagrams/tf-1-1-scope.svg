@@ -45,7 +45,7 @@
 <rect x="288.0" y="218" width="224.0" height="98" rx="10" fill="url(#gWarn)" stroke="#b54708" stroke-width="2" filter="url(#sh)"/>
 <text x="302.0" y="244" font-size="14" font-weight="700" fill="#1f2933">5. Dry and monitor</text>
 <text x="302.0" y="266" font-size="12" fill="#52606d">Slow and controlled</text>
-<text x="302.0" y="282" font-size="12" fill="#52606d">230 V, 10 A, RCD</text>
+<text x="302.0" y="282" font-size="12" fill="#52606d">RCD; outlet and breaker</text>
 <text x="302.0" y="298" font-size="12" fill="#52606d">Same points daily</text>
 <rect x="24.0" y="218" width="224.0" height="98" rx="10" fill="url(#gGreen)" stroke="#0b6e4f" stroke-width="2" filter="url(#sh)"/>
 <text x="38.0" y="244" font-size="14" font-weight="700" fill="#1f2933">6. Decide and record</text>

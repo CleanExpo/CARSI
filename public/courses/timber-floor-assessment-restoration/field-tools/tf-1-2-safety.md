@@ -6,12 +6,14 @@ Complete and sign before the first machine runs.
 
 - [ ] Mould: none seen / present (containment plan attached)
 - [ ] Floor coverings: none / present; building age; assessed by
-- [ ] Circuits identified at the switchboard; load per circuit in amps
+- [ ] Circuits identified at the switchboard; load per outlet (10 A) and per circuit (breaker rating) in amps
 - [ ] RCD protection on every lead and machine
-- [ ] Test tags current on every lead and machine
+- [ ] Test tags current on every lead and machine (AU). NZ: testing and tagging is not mandatory; equipment must still be electrically safe, with RCD protection in damp conditions
 - [ ] Leads routed clear of water and walkways
 - [ ] Dust plan for later sanding: extraction, vacuum, RPE
 
 Job: ______________________  Date: ____________  Technician: ____________________
+
+Signed: ____________________
 
 This field tool supports the lesson. It does not replace a manufacturer's instructions, an SDS or a site's own rules.

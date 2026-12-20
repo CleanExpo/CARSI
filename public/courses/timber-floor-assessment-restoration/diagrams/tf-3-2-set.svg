@@ -49,7 +49,7 @@
 <text x="302.0" y="298" font-size="12" fill="#52606d">Record final shape</text>
 <rect x="24.0" y="218" width="224.0" height="98" rx="10" fill="url(#gWarn)" stroke="#b54708" stroke-width="2" filter="url(#sh)"/>
 <text x="38.0" y="244" font-size="14" font-weight="700" fill="#1f2933">Result C: still moving</text>
-<text x="38.0" y="266" font-size="12" fill="#52606d">Moisture still moving</text>
+<text x="38.0" y="266" font-size="12" fill="#52606d">Shape still changing</text>
 <text x="38.0" y="282" font-size="12" fill="#52606d">Do not sand yet</text>
 <text x="38.0" y="298" font-size="12" fill="#52606d">Re-read next visit</text>
 <path d="M252.0,125.0 L286.0,125.0" stroke="#0b6e4f" stroke-width="2" fill="none" marker-end="url(#arrowG)"/>
