@@ -24,6 +24,27 @@ owners ask: *What is causing the smell and the evening headaches, and what shoul
 | Personal CO monitor | 0 ppm all visit | Worn by you |
 | Moisture meter (relative scale) | 11 under the sink, 12 reference | Cabinet base vs dry internal wall |
 
+## Positions you'll apply
+
+The quiz tests these regulator positions. Apply them in your answers.
+
+- **Negative pressure and open-flued heaters (Victoria).** With too little ventilation and an
+  exhaust fan running, negative pressure can draw carbon monoxide from an open-flued heater's
+  flue into living spaces. Interim advice: do not run the rangehood, bathroom or toilet exhaust
+  fans at the same time as the heater. A heater service by a licensed gasfitter (gas plumber)
+  includes a negative-pressure check. A CO alarm is a back-up, not a substitute for servicing.
+  Source: Energy Safe Victoria, *Negative pressure environments* (energysafe.vic.gov.au).
+- **Spillage testing is gas work.** Negative-pressure and carbon monoxide spillage testing is gas
+  service work, guided for gasfitters by Energy Safe Victoria. You do not run the heater with the
+  fans on to test it yourself: you refer it. Source: Energy Safe Victoria, *GIS 38: Testing for
+  negative pressure and carbon monoxide*.
+- **Carbon monoxide has no smell.** It is invisible and has no smell or taste, so an odour can
+  neither confirm nor rule it out. Source: WorkSafe New Zealand.
+- **Gas heater warning signs (New Zealand).** A yellow flame instead of a blue one, soot in or
+  around the appliance, or a smell like car exhaust: turn the appliance off and contact a licensed
+  gas worker immediately. Source: WorkSafe New Zealand, *Gas heating* (worksafe.govt.nz).
+- **If anyone is unwell,** get them into fresh air and call 000 (Australia) or 111 (New Zealand).
+
 ## Your tasks
 
 1. Fill in **observation**, **measurement** and **hypothesis** columns. Say exactly what the VOC
