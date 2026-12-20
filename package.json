@@ -185,6 +185,8 @@
     "check:video-sound": "node scripts/check-course-video-sound.mjs --catalog",
     "check:video-sound:live": "node scripts/check-course-video-sound.mjs --live",
     "check:course-completeness": "node scripts/check-course-completeness.mjs",
+    "check:course-must-appear": "node scripts/check-course-must-appear.mjs",
+    "test:course-must-appear": "node --test scripts/check-course-must-appear.test.mjs",
     "audit:course-depth": "node scripts/audit-course-depth.mjs",
     "check:course-standard": "node scripts/audit-course-depth.mjs --ci",
     "check:water-go-live": "node scripts/verify-water-course-go-live.mjs",

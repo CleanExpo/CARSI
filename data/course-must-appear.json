@@ -1,0 +1,42 @@
+{
+  "_about": "Facts a course states in its lesson that must also appear on the diagrams, field sheets and quiz that carry the same step. Each rule lists terms (case-insensitive) that must appear in the visible text of one file: SVG <text> elements, the whole Markdown sheet, or one quiz question (questionText plus explanation). Checked by scripts/check-course-must-appear.mjs. Added after the timber floor round-2 pairing review (GP-853, GP-864): the asbestos action and the peaking check were each typed by hand in several places and dropped from some of them.",
+  "rules": [
+    {
+      "course": "timber-floor-assessment-restoration",
+      "lesson": "1.2",
+      "file": "public/courses/timber-floor-assessment-restoration/diagrams/tf-1-2-safety.svg",
+      "terms": ["asbestos", "assess before lifting"]
+    },
+    {
+      "course": "timber-floor-assessment-restoration",
+      "lesson": "1.2",
+      "file": "public/courses/timber-floor-assessment-restoration/field-tools/tf-1-2-safety.md",
+      "terms": ["asbestos", "before lifting"]
+    },
+    {
+      "course": "timber-floor-assessment-restoration",
+      "lesson": "3.1",
+      "file": "public/courses/timber-floor-assessment-restoration/field-tools/tf-3-1-distortion.md",
+      "terms": ["expansion gaps", "peaking"]
+    },
+    {
+      "course": "timber-floor-assessment-restoration",
+      "lesson": "3.2",
+      "file": "public/courses/timber-floor-assessment-restoration/diagrams/tf-3-2-set.svg",
+      "terms": ["expansion gaps", "peaking"]
+    },
+    {
+      "course": "timber-floor-assessment-restoration",
+      "lesson": "3.2",
+      "file": "public/courses/timber-floor-assessment-restoration/field-tools/tf-3-2-set.md",
+      "terms": ["expansion gaps", "peaking"]
+    },
+    {
+      "course": "timber-floor-assessment-restoration",
+      "lesson": "3.2",
+      "file": "data/seed/timber-floor-assessment-restoration-quiz.json",
+      "quizQuestion": "held at the dry standard for two visits",
+      "terms": ["expansion gaps", "peaking"]
+    }
+  ]
+}

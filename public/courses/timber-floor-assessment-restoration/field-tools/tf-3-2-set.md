@@ -8,7 +8,8 @@ Use at each distorted point once readings reach the dry standard.
 - [ ] Visit 1: edge %, centre %, gap mm, date and time
 - [ ] Visit 2 (24 h or more later): edge %, centre %, gap mm
 - [ ] Change in gap between visits (mm)
-- [ ] Result: still moving / permanent set / flat
+- [ ] Still distorted: expansion gaps at walls and fixed objects checked (closed gaps: may be peaking, which is expansion pressure, not set)
+- [ ] Result: still moving / peaking (gaps closed) / permanent set (gaps open) / flat
 - [ ] Photo of each set point with ruler
 - [ ] Decision recorded and who made it
 
