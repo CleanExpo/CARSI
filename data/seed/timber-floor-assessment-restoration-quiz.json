@@ -57,7 +57,7 @@
           ],
           "correctIndex": 3,
           "points": 1,
-          "explanation": "WoodSolutions lists Tasmanian oak at 650 kg/m3 seasoned, the lowest of the five, with the highest shrinkage from green."
+          "explanation": "Business Queensland gives Tasmanian oak 675 to 770 kg/m3 at 12% MC, the lowest of the five; mountain ash, one of its three species, has the highest shrinkage from green."
         },
         {
           "questionText": "A 130 mm blackbutt board rises from 11% to 17% MC. About how much does it swell?",
@@ -108,7 +108,7 @@
           "explanation": "Sanding a cupped board removes the raised edges. When the underside dries, the centre is left high."
         },
         {
-          "questionText": "A board is held at the dry standard for two visits, its expansion gaps are open and its cup has not changed. What is it?",
+          "questionText": "A board is held at the dry standard for two visits and its cup has not changed. What is it?",
           "options": [
             "Still drying",
             "Permanent set",
@@ -117,7 +117,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "Dry, held dry and still distorted, with the expansion gaps checked and open, means permanent set. More drying will not fix it. If the gaps were closed it could be peaking, which is expansion pressure, not set."
+          "explanation": "Dry, held dry and still distorted means permanent set. More drying will not fix it."
         },
         {
           "questionText": "A sample weighs 52.0 g wet and 45.2 g oven-dry. What is its moisture content?",
@@ -153,7 +153,7 @@
           ],
           "correctIndex": 0,
           "points": 1,
-          "explanation": "Timber settles to the moisture of the air it lives in. Timber Queensland's figures range from about 6% in Mt Isa to about 19% in Innisfail."
+          "explanation": "Timber settles to the moisture of the air it lives in. The US Wood Handbook shows wood settling near 8% MC at 40% RH and near 16% at 80% RH, so a humid coast and a dry inland town need different goals."
         },
         {
           "questionText": "A house in climate zone C has a 44 m perimeter and no ground membrane. What aggregate vent opening would a new house need?",
