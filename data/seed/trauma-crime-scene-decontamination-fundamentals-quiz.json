@@ -420,7 +420,7 @@
           "explanation": "AS/NZS 23907:2023 amalgamated and replaced the older single-use and reusable container standards. Check which edition your regulator names."
         },
         {
-          "questionText": "How full may a clinical waste bag be filled?",
+          "questionText": "Under NSW Health policy for health services, how full may a waste bag be filled?",
           "options": [
             "Right to the top, then compacted",
             "No more than two-thirds of its capacity",
@@ -429,7 +429,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "NSW Health policy says waste bags must not be filled beyond two-thirds, so they can be closed securely without compaction."
+          "explanation": "NSW Health policy says waste bags must not be filled beyond two-thirds, so they can be closed securely without compaction. Ask your contractor for the limit that applies to your job."
         },
         {
           "questionText": "In Victoria, a paid job produces 144 L of clinical waste. What does transport require?",
@@ -690,16 +690,16 @@
           "explanation": "WorkSafe ACT states used sharps cannot be placed in general rubbish or recycling at a workplace; NSW Health says never in waste bags."
         },
         {
-          "questionText": "A 72 L clinical waste bag may hold at most how much?",
+          "questionText": "You remove blood-stained carpet from a home in New South Wales. Is it automatically clinical waste?",
           "options": [
-            "72 L",
-            "36 L",
-            "60 L",
-            "48 L"
+            "Yes, any visible blood stain settles the classification on its own",
+            "Yes, because every material removed from a death scene is covered",
+            "No, waste from a private home can always go into general rubbish",
+            "No, confirm the class with the regulator and the waste contractor"
           ],
           "correctIndex": 3,
           "points": 1,
-          "explanation": "Two-thirds of 72 L is 48 L. Filling no further lets the bag close securely without compaction."
+          "explanation": "NSW law defines clinical waste by the clinical activity it comes from. A blood stain alone is not the test, so confirm the classification before the waste leaves the site."
         },
         {
           "questionText": "Which hazard does Safe Work Australia name that is central to trauma work?",
