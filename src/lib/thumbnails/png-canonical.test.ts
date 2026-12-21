@@ -7,6 +7,10 @@ import { MAX_PNG_SIDE, canonicalPng, decodePng, encodePng } from './png-canonica
 
 const ROOT = process.cwd(); // vitest runs from the repository root
 const SIG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+// The repository-wide round trip decodes every tracked PNG twice in pure JavaScript. On GitHub's runner it
+// fits in the 15 s default; on the Mac Mini that issues release receipts it took longer and timed out
+// (19/12 and 21/12/2026), failing every CARSI receipt there. Same assertions, longer budget.
+const REPO_WIDE_TIMEOUT_MS = 120_000;
 
 function crc32(buf: Buffer): number {
   let c = 0xffffffff;
@@ -102,7 +106,7 @@ describe('decodePng: the pixels are right', () => {
       expect(decodePng(rebuilt.buffer).pixels.equals(original.pixels), file).toBe(true);
       expect([rebuilt.width, rebuilt.height]).toEqual([original.width, original.height]);
     }
-  });
+  }, REPO_WIDE_TIMEOUT_MS);
 
   it('refuses the palette PNGs in the repository with a named reason (outside the allow-list)', () => {
     const palette = trackedPngs().filter((f) => isPng(f) && readFileSync(f)[25] === 3);
