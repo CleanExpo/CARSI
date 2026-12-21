@@ -12,7 +12,7 @@
     "criteria": [
       {
         "label": "Site reading, size and cause",
-        "description": "Every patch measured and totalled in square metres with the correct size band; each area decided on recorded evidence with reasons, taking the cautious call where evidence is mixed; moisture source identified with a fix; moisture map from a dry reference with instrument and mode recorded; air logged in degrees C, %RH, g/kg and dew point; asbestos check arranged for a pre-1990 building before any cutting.",
+        "description": "Every patch measured and totalled in square metres with the correct size band; each area decided on recorded evidence with reasons, taking the cautious call where evidence is mixed; moisture source identified with a fix; moisture map from a dry reference with instrument and mode recorded; air logged in degrees C, %RH, g/kg and dew point; asbestos check arranged before any cutting for a building from before 1990 in Australia, or before 1 January 2000 in New Zealand.",
         "maxPoints": 20
       },
       {
