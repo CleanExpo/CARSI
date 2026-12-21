@@ -5,7 +5,9 @@ import { PaymentSuccessClient } from './PaymentSuccessClient';
 
 // Post-checkout utility page: never a search result (route-canonical.test.ts).
 export const metadata: Metadata = {
-  title: 'Payment received',
+  // Neutral: anyone can open this address; the page itself says "Payment successful" only
+  // after the server confirms (UNI-4231).
+  title: 'Payment status',
   robots: { index: false, follow: false },
 };
 
