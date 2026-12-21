@@ -15,7 +15,7 @@
 | No licence | 10 m² or less of non-friable (ACT: licence for any removal; Victoria: also no more than one hour of removal in any seven days) | up to 10 m² of non-friable, counted over the whole project; no splitting into sectors |
 | Emergency removal after a fire | check your state or territory regulator | licensed removalist notifies WorkSafe immediately by phone, in writing within 24 hours |
 
-**Restorer's rule, both countries:** a later build date never proves a building is asbestos-free, and you cannot tell asbestos by looking. On suspect fire-damaged material: **stop, do not disturb, keep people out, hand over** to a licensed assessor and Class A removalist. Clean that area only after clearance.
+**Restorer's rule, both countries:** a later build date never proves a building is asbestos-free, and you cannot tell asbestos by looking. On suspect fire-damaged material: **stop, do not disturb, keep people out, hand over** to a licensed assessor and Class A removalist (in Victoria, a Class B holder only where a competent person has found the material still non-friable). Clean that area only after clearance.
 
 ## Lead paint
 

@@ -79,3 +79,34 @@ test('--course checks only that course: a fault in another course is ignored, it
   assert.equal(none.code, 0, none.out);
   assert.match(none.out, /no rules for no-rules-course/);
 });
+
+test('planted fault: superseded wording still on a field card (fire #1515 round 1) fails', () => {
+  const rule = R('card.md', ['one of several permitted controls'], { forbidden: ['RCD protection required for plug-in tools in damp conditions'] });
+  const old = run({ 'card.md': 'NZ: RCD protection required for plug-in tools in damp conditions. One of several permitted controls.' }, [rule]);
+  assert.equal(old.code, 1, old.out);
+  assert.match(old.out, /FORBIDDEN .*superseded wording present/);
+  assert.equal(run({ 'card.md': 'NZ: r 89 lists an RCD as one of several permitted controls.' }, [rule]).code, 0);
+});
+
+test('a rule with only forbidden terms is valid; a forbidden term matches across line breaks and case', () => {
+  const rule = R('a.md', [], { forbidden: ['Duration stays at 4 hours'] });
+  const hit = checkRules([rule], () => 'the **Duration STAYS\n  at 4 hours** (old)');
+  assert.deepEqual([hit.findings.length, hit.errors], [1, []]);
+  const clean = checkRules([rule], () => 'Duration is 2 hours');
+  assert.deepEqual([clean.findings, clean.errors], [[], []]);
+});
+
+test('lessonTitle checks one lesson only, with HTML removed; a missing lesson is exit 2', () => {
+  const cat = JSON.stringify({ courses: [
+    { slug: 'c', modules: [{ lessons: [
+      { title: 'One', contentBody: '<p>Preserve the site until an inspector&nbsp;gives permission.</p>' },
+      { title: 'Two', contentBody: '<p>Every claim is tied to a public source.</p>' },
+    ] }] },
+    { slug: 'other', modules: [{ lessons: [{ title: 'One', contentBody: 'nothing' }] }] },
+  ] });
+  const ok = R('cat.json', ['inspector gives permission'], { lessonTitle: 'One', forbidden: ['Every claim is tied'] });
+  assert.equal(run({ 'cat.json': cat }, [ok]).code, 0);
+  const bad = R('cat.json', [], { lessonTitle: 'Two', forbidden: ['Every claim is tied'] });
+  assert.equal(run({ 'cat.json': cat }, [bad]).code, 1);
+  assert.equal(run({ 'cat.json': cat }, [R('cat.json', ['x'], { lessonTitle: 'Missing' })]).code, 2);
+});

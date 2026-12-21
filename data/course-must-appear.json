@@ -1,42 +1,161 @@
 {
-  "_about": "Facts a course states in its lesson that must also appear on the diagrams, field sheets and quiz that carry the same step. Each rule lists terms (case-insensitive) that must appear in the visible text of one file: SVG <text> elements, the whole Markdown sheet, or one quiz question (questionText plus explanation). Checked by scripts/check-course-must-appear.mjs. Added after the timber floor round-2 pairing review (GP-853, GP-864): the asbestos action and the peaking check were each typed by hand in several places and dropped from some of them.",
+  "_about": "Facts a course states in its lesson that must also appear on the diagrams, field sheets and quiz that carry the same step. Each rule lists terms (case-insensitive) that must appear in the visible text of one file: SVG <text> elements, the whole Markdown sheet, or one quiz question (questionText plus explanation). Checked by scripts/check-course-must-appear.mjs. Added after the timber floor round-2 pairing review (GP-853, GP-864): the asbestos action and the peaking check were each typed by hand in several places and dropped from some of them. \"forbidden\" lists superseded wording that must not come back, and \"lessonTitle\" checks one lesson of a catalogue file. Added after the fire and smoke #1515 pairing round 1: a field card kept an NZ RCD rule the lesson had corrected, and the NZ site-preservation duty was missing from the lesson, card, quiz and marking guide.",
   "rules": [
     {
       "course": "timber-floor-assessment-restoration",
       "lesson": "1.2",
       "file": "public/courses/timber-floor-assessment-restoration/diagrams/tf-1-2-safety.svg",
-      "terms": ["asbestos", "assess before lifting"]
+      "terms": [
+        "asbestos",
+        "assess before lifting"
+      ]
     },
     {
       "course": "timber-floor-assessment-restoration",
       "lesson": "1.2",
       "file": "public/courses/timber-floor-assessment-restoration/field-tools/tf-1-2-safety.md",
-      "terms": ["asbestos", "before lifting"]
+      "terms": [
+        "asbestos",
+        "before lifting"
+      ]
     },
     {
       "course": "timber-floor-assessment-restoration",
       "lesson": "3.1",
       "file": "public/courses/timber-floor-assessment-restoration/field-tools/tf-3-1-distortion.md",
-      "terms": ["expansion gaps", "peaking"]
+      "terms": [
+        "expansion gaps",
+        "peaking"
+      ]
     },
     {
       "course": "timber-floor-assessment-restoration",
       "lesson": "3.2",
       "file": "public/courses/timber-floor-assessment-restoration/diagrams/tf-3-2-set.svg",
-      "terms": ["expansion gaps", "peaking"]
+      "terms": [
+        "expansion gaps",
+        "peaking"
+      ]
     },
     {
       "course": "timber-floor-assessment-restoration",
       "lesson": "3.2",
       "file": "public/courses/timber-floor-assessment-restoration/field-tools/tf-3-2-set.md",
-      "terms": ["expansion gaps", "peaking"]
+      "terms": [
+        "expansion gaps",
+        "peaking"
+      ]
     },
     {
       "course": "timber-floor-assessment-restoration",
       "lesson": "3.2",
       "file": "data/seed/timber-floor-assessment-restoration-quiz.json",
       "quizQuestion": "held at the dry standard for two visits",
-      "terms": ["expansion gaps", "peaking"]
+      "terms": [
+        "expansion gaps",
+        "peaking"
+      ]
+    },
+    {
+      "course": "fire-smoke-damage-restoration-fundamentals",
+      "lesson": "1.1",
+      "file": "data/seed/courses-catalog.json",
+      "terms": [
+        "CARSI method"
+      ],
+      "lessonTitle": "What this course covers and who it is for",
+      "forbidden": [
+        "Every claim in the course is tied to a public source"
+      ]
+    },
+    {
+      "course": "fire-smoke-damage-restoration-fundamentals",
+      "lesson": "1.2",
+      "file": "data/seed/courses-catalog.json",
+      "terms": [
+        "one of several permitted controls",
+        "until a WorkSafe inspector gives permission",
+        "in writing within 48 hours"
+      ],
+      "lessonTitle": "The fire restoration arc: make safe first",
+      "forbidden": [
+        "RCD protection required for plug-in tools in damp conditions"
+      ]
+    },
+    {
+      "course": "fire-smoke-damage-restoration-fundamentals",
+      "lesson": "1.2",
+      "file": "public/courses/fire-smoke-damage-restoration-fundamentals/field-tools/fire-first-attendance-card.md",
+      "terms": [
+        "one of several permitted controls",
+        "until a WorkSafe inspector gives permission",
+        "within **48 hours**"
+      ],
+      "forbidden": [
+        "RCD protection required for plug-in tools in damp conditions"
+      ]
+    },
+    {
+      "course": "fire-smoke-damage-restoration-fundamentals",
+      "lesson": "1.2",
+      "file": "data/seed/fire-smoke-damage-restoration-fundamentals-quiz.json",
+      "terms": [
+        "preserve the site"
+      ],
+      "quizQuestion": "seriously injured on a fire job in Hamilton"
+    },
+    {
+      "course": "fire-smoke-damage-restoration-fundamentals",
+      "lesson": "1.2",
+      "file": "data/seed/fire-smoke-damage-restoration-fundamentals-quiz.json",
+      "terms": [
+        "check:quiz-balance"
+      ],
+      "forbidden": [
+        "uniquely longest option in 20 of 54",
+        "(13, 14, 14 and 13 correct answers"
+      ]
+    },
+    {
+      "course": "fire-smoke-damage-restoration-fundamentals",
+      "lesson": "1.2",
+      "file": "data/seed/fire-smoke-damage-restoration-fundamentals-assessment.json",
+      "terms": [
+        "New Zealand: preserve the site",
+        "within 48 hours",
+        "licensed assessor and a licensed removalist"
+      ]
+    },
+    {
+      "course": "fire-smoke-damage-restoration-fundamentals",
+      "lesson": "1.2",
+      "file": "data/courses/fire-smoke-damage-restoration-fundamentals/v1-draft/research-pack.md",
+      "terms": [
+        "one of several permitted controls",
+        "preserve the site until an inspector gives permission",
+        "Duration is 2 hours"
+      ],
+      "forbidden": [
+        "RCD required in damp conditions",
+        "Duration stays at 4 hours",
+        "4 hours kept"
+      ]
+    },
+    {
+      "course": "fire-smoke-damage-restoration-fundamentals",
+      "lesson": "3.1",
+      "file": "public/courses/fire-smoke-damage-restoration-fundamentals/diagrams/au-nz-hazard-thresholds.svg",
+      "terms": [
+        "1 hour in any 7 days"
+      ]
+    },
+    {
+      "course": "fire-smoke-damage-restoration-fundamentals",
+      "lesson": "3.1",
+      "file": "public/courses/fire-smoke-damage-restoration-fundamentals/field-tools/au-nz-hazardous-materials-card.md",
+      "terms": [
+        "a Class B holder only where a competent person"
+      ]
     }
   ]
 }

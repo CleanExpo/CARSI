@@ -18,7 +18,13 @@
  *   --ref reads every file as it was at GITREF (git show), so the check can be watched
  *   failing on an older commit without checking it out.
  *
- * Exit: 0 every rule holds; 1 at least one term missing; 2 the check could not run
+ * A rule may also list "forbidden" terms: superseded wording that must not come back. Round 1 of
+ * the fire and smoke #1515 pairing found a field card still carrying a rule the lesson had already
+ * corrected, while the copy-comparison test stayed green. "lessonTitle" scopes a rule to one
+ * lesson's visible text in a catalogue file (courses[].slug = rule.course), so one lesson is
+ * checked on its own instead of the whole catalogue.
+ *
+ * Exit: 0 every rule holds; 1 at least one term missing or a forbidden term present; 2 the check could not run
  * (no rules, a file missing, a quiz question not found). A rule it cannot read is never
  * a pass.
  */
@@ -61,7 +67,21 @@ const decode = (s) =>
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'");
+    .replace(/&#39;|&apos;|&rsquo;|&lsquo;/g, "'")
+    .replace(/&nbsp;/g, ' ');
+
+/** Visible text of an HTML lesson body: tags removed, common entities decoded. */
+export function htmlVisibleText(html) {
+  return decode(html.replace(/<[^>]+>/g, ' '));
+}
+
+function findLesson(catalogue, slug, title) {
+  const course = (catalogue.courses ?? []).find((c) => c.slug === slug);
+  if (!course) return { error: `course "${slug}" not in the catalogue` };
+  const hits = (course.modules ?? []).flatMap((m) => m.lessons ?? []).filter((l) => l.title === title);
+  if (hits.length !== 1) return { error: `expected 1 lesson titled "${title}", found ${hits.length}` };
+  return { text: htmlVisibleText(String(hits[0].contentBody ?? '')) };
+}
 
 /** Visible text of an SVG: the <text> elements only (title and desc are not seen on the page). */
 export function svgVisibleText(svg) {
@@ -99,7 +119,20 @@ export function checkRules(rules, read) {
       continue;
     }
     let text;
-    if (rule.quizQuestion) {
+    if (rule.lessonTitle) {
+      let found;
+      try {
+        found = findLesson(JSON.parse(raw), rule.course, rule.lessonTitle);
+      } catch (e) {
+        errors.push(`${where}: not valid JSON (${e.message})`);
+        continue;
+      }
+      if (found.error) {
+        errors.push(`${where}: ${found.error}`);
+        continue;
+      }
+      text = found.text;
+    } else if (rule.quizQuestion) {
       let qs;
       try {
         qs = findQuestions(JSON.parse(raw));
@@ -122,7 +155,10 @@ export function checkRules(rules, read) {
     for (const term of rule.terms ?? []) {
       if (!lower.includes(term.toLowerCase())) findings.push(`${where}: missing "${term}"`);
     }
-    if (!rule.terms || rule.terms.length === 0) errors.push(`${where}: rule lists no terms`);
+    for (const term of rule.forbidden ?? []) {
+      if (lower.includes(term.toLowerCase().replace(/\s+/g, ' '))) findings.push(`${where}: superseded wording present "${term}"`);
+    }
+    if (!(rule.terms?.length || rule.forbidden?.length)) errors.push(`${where}: rule lists no terms`);
   }
   return { findings, errors };
 }
@@ -157,13 +193,13 @@ function main() {
   const { findings, errors } = checkRules(rules, (rel) => readAt(args.root, args.ref, rel));
   const label = `${args.course ? ` for ${args.course}` : ''}${args.ref ? ` at ${args.ref}` : ''}`;
   for (const e of errors) console.error(`ERROR ${e}`);
-  for (const f of findings) console.log(`MISSING ${f}`);
+  for (const f of findings) console.log(`${f.includes(': superseded wording present') ? 'FORBIDDEN' : 'MISSING'} ${f}`);
   if (errors.length) {
     console.error(`check-course-must-appear${label}: could not check ${errors.length} rule(s); not a pass`);
     process.exit(2);
   }
   if (findings.length) {
-    console.log(`check-course-must-appear${label}: ${findings.length} missing term(s) in ${rules.length} rules`);
+    console.log(`check-course-must-appear${label}: ${findings.length} finding(s) in ${rules.length} rules`);
     process.exit(1);
   }
   console.log(`check-course-must-appear${label}: ${rules.length} rules, 0 missing`);

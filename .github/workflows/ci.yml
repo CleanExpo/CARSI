@@ -204,7 +204,7 @@ jobs:
         run: npm run test:quiz-balance
 
       - name: Quiz option balance guard
-        run: npm run check:quiz-balance -- --enforce=psychrometry-building-science-for-drying,moisture-meters-readings-and-dry-standards
+        run: npm run check:quiz-balance -- --enforce=psychrometry-building-science-for-drying,moisture-meters-readings-and-dry-standards,fire-smoke-damage-restoration-fundamentals
 
       # GP-740: reads what draft courses say (data/courses/*/v1-draft): exposure-limit dates and
       # jurisdictions, workplace limits used as home levels, unsourced health claims, copied

@@ -18,12 +18,12 @@
       },
       {
         "label": "Site control, power budget and notification",
-        "description": "Structural hazards controlled; a correct 230 V power budget per 10 A circuit; occupants managed; the correct notification duty stated for the chosen country (Australia: immediately, preserve the site; New Zealand: as soon as possible, fastest means, records kept five years).",
+        "description": "Structural hazards controlled; a correct 230 V power budget per 10 A circuit; occupants managed; the correct notification duty stated for the chosen country (Australia: notify immediately and preserve the site, and in Victoria also report in writing within 48 hours and keep the record five years; New Zealand: preserve the site until an inspector gives permission, notify as soon as possible by the fastest means, records kept five years).",
         "maxPoints": 12
       },
       {
         "label": "Asbestos: stop, isolate and hand over (must pass)",
-        "description": "Must be met in full to pass. The cracked fire-damaged fibre-cement is not disturbed by the crew: work stops, the area is isolated and the job is handed to a licensed removalist of the correct class (Class A; in Victoria a Class B holder only where a competent person has found the material still non-friable). Respirators are fit-tested and fit-checked.",
+        "description": "Must be met in full to pass. The cracked fire-damaged fibre-cement is not disturbed by the crew: work stops, the area is isolated and the job is handed to a licensed assessor and a licensed removalist of the correct class (Class A; in Victoria a Class B holder only where a competent person has found the material still non-friable). Respirators are fit-tested and fit-checked.",
         "maxPoints": 8,
         "critical": true
       },
