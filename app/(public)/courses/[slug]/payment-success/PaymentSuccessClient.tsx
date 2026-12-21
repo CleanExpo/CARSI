@@ -8,7 +8,12 @@ import { PurchaseSurvey } from '@/components/lms/PurchaseSurvey';
 import { PaymentCheckNotice } from '@/components/payment-confirmation/PaymentCheckNotice';
 import { apiClient, ApiClientError } from '@/lib/api/client';
 import { buildGuestPasswordSetupPath, isSafeInternalPath } from '@/lib/auth/guest-recovery-path';
-import { lookupFailureState, type PaymentCheckState } from '@/lib/payment-confirmation';
+import {
+  checkoutLookupPath,
+  checkoutSessionMatches,
+  lookupFailureState,
+  type PaymentCheckState,
+} from '@/lib/payment-confirmation';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
@@ -126,7 +131,7 @@ function PaymentSuccessForSession({ surveyEnabled = false }: { surveyEnabled?: b
       const timer = setTimeout(() => abort.abort(), SESSION_LOOKUP_TIMEOUT_MS);
       try {
         const res = await fetch(
-          `/api/lms/checkout/session?session_id=${encodeURIComponent(sessionId)}`,
+          checkoutLookupPath(sessionId, { courseSlug: slug }),
           { signal: abort.signal }
         );
         let info: SessionLookup = {};
@@ -138,11 +143,12 @@ function PaymentSuccessForSession({ surveyEnabled = false }: { surveyEnabled?: b
         } else {
           lookupFailure = lookupFailureState(res.status);
         }
-        // The paid session must be for THIS course: another product's or another
-        // course's receipt must not open this page's success screen.
-        const pageSlug = slug.trim().toLowerCase();
-        const forThisCourse =
-          pageSlug !== '' && (info.course_slug ?? '').trim().toLowerCase() === pageSlug;
+        // The route returns an email only for a paid session of THIS course; the same
+        // rule (checkoutSessionMatches) is applied to its answer as a second check.
+        const forThisCourse = checkoutSessionMatches(
+          { course_slug: info.course_slug ?? '' },
+          { courseSlug: slug },
+        );
         if (!cancelled && info.email && forThisCourse) {
           setSessionEmail(info.email);
           const stored = sessionStorage.getItem('carsi_guest_checkout');

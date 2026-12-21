@@ -86,6 +86,36 @@ export function lookupFailureState(
   return 'not_found';
 }
 
+/**
+ * Which checkout a page expects a paid-session lookup to prove. The lookup route
+ * (/api/lms/checkout/session) owns the match: it returns the buyer's email only for a
+ * session of this course (and, when asked, a team purchase), so no page can accept a paid
+ * session for some other product (UNI-4231 review rounds 1 and 2).
+ */
+export type CheckoutLookupExpectation = {
+  courseSlug: string | null | undefined;
+  purchaseMode?: 'team';
+};
+
+/** The one way a page builds the lookup URL; the route rejects a call that names no course. */
+export function checkoutLookupPath(sessionId: string, expected: CheckoutLookupExpectation): string {
+  const params = new URLSearchParams({ session_id: sessionId, course: expected.courseSlug ?? '' });
+  if (expected.purchaseMode) params.set('purchase_mode', expected.purchaseMode);
+  return `/api/lms/checkout/session?${params.toString()}`;
+}
+
+/** True only when the session's own metadata is for the expected course (and team, if asked). */
+export function checkoutSessionMatches(
+  metadata: Record<string, string> | null | undefined,
+  expected: CheckoutLookupExpectation,
+): boolean {
+  const want = (expected.courseSlug ?? '').trim().toLowerCase();
+  if (!want) return false;
+  if ((metadata?.course_slug ?? '').trim().toLowerCase() !== want) return false;
+  if (expected.purchaseMode === 'team' && metadata?.purchase_mode !== 'team') return false;
+  return true;
+}
+
 export type PaymentNoticeCopy = { heading: string; body: string };
 
 const DO_NOT_PAY_AGAIN = `Please do not pay again. Email ${PAYMENT_SUPPORT_EMAIL} with the email address you used at checkout and we will confirm it for you.`;

@@ -8,7 +8,7 @@ import { useAuth } from '@/components/auth/auth-provider';
 import { ErrorBanner } from '@/components/lms/ErrorBanner';
 import { teamTierById, type TeamBundleTierId } from '@/lib/lms/pricing-tiers';
 import { apiClient, ApiClientError } from '@/lib/api/client';
-import { PAYMENT_SUPPORT_EMAIL } from '@/lib/payment-confirmation';
+import { checkoutLookupPath, PAYMENT_SUPPORT_EMAIL } from '@/lib/payment-confirmation';
 import {
   createSeatExpansionRequests,
   type SeatExpansionRequests,
@@ -149,7 +149,9 @@ function TeamDashboardPage() {
   useEffect(() => {
     if (!sessionId || user) return;
     let cancelled = false;
-    fetch(`/api/lms/checkout/session?session_id=${encodeURIComponent(sessionId)}`)
+    // The route returns an email only for a paid TEAM checkout of the course on this URL,
+    // so "Payment received" below cannot be shown for a membership or single-course receipt.
+    fetch(checkoutLookupPath(sessionId, { courseSlug: purchasedCourse, purchaseMode: 'team' }))
       .then((r) => r.json() as Promise<{ email?: string }>)
       .then((data) => {
         if (!cancelled && data.email) setCheckoutEmail(data.email);
@@ -158,7 +160,7 @@ function TeamDashboardPage() {
     return () => {
       cancelled = true;
     };
-  }, [sessionId, user]);
+  }, [sessionId, user, purchasedCourse]);
 
   useEffect(() => {
     if (!user) {
