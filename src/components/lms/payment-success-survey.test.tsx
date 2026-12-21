@@ -78,7 +78,12 @@ beforeEach(() => {
     vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
       const url = String(input);
       if (url.startsWith('/api/lms/checkout/session')) {
-        return jsonResponse({ email: 'guest@example.test', guest_checkout: true });
+        // The route's real shape: it always returns the paid session's course_slug (UNI-4231).
+        return jsonResponse({
+          email: 'guest@example.test',
+          guest_checkout: true,
+          course_slug: 'moisture-meters-readings-and-dry-standards',
+        });
       }
       if (url === '/api/lms/checkout/survey') {
         surveyPosts.push(JSON.parse(String(init?.body ?? '{}')) as Record<string, unknown>);

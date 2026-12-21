@@ -37,6 +37,8 @@ export const PAYMENT_HELP_PATH = '/contact';
 export function classifyCheckoutSession(
   session: CheckoutSessionLike,
 ): Extract<PaymentCheckState, 'confirmed' | 'pending' | 'not_found'> {
+  // An open or expired checkout proves nothing, whatever its payment flag says.
+  if (session.status === 'open' || session.status === 'expired') return 'not_found';
   if (session.payment_status === 'paid') return 'confirmed';
   if (session.status === 'complete') {
     if (session.payment_status === 'no_payment_required') return 'confirmed';
@@ -59,6 +61,29 @@ export function classifyCheckoutLookupError(
     if (e.type === 'StripeInvalidRequestError' && e.statusCode === 404) return 'not_found';
   }
   return 'unavailable';
+}
+
+/**
+ * A session reference from a query string. A repeated `session_id` arrives as an array;
+ * it identifies no single session, so it reads as missing rather than crashing the page.
+ */
+export function normaliseSessionId(value: unknown): string | undefined {
+  if (typeof value !== 'string') return undefined;
+  const id = value.trim();
+  return id || undefined;
+}
+
+/**
+ * What an HTTP status from the paid-session lookup (/api/lms/checkout/session) means.
+ * 409 = Stripe has the checkout but the money has not cleared; 408, 429 and 5xx = the
+ * check could not run; any other refusal = this link does not prove a payment.
+ */
+export function lookupFailureState(
+  status: number,
+): Exclude<PaymentCheckState, 'confirmed' | 'missing'> {
+  if (status === 409) return 'pending';
+  if (status === 408 || status === 429 || status >= 500) return 'unavailable';
+  return 'not_found';
 }
 
 export type PaymentNoticeCopy = { heading: string; body: string };

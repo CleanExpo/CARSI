@@ -10,6 +10,8 @@ vi.mock('@/lib/api/stripe', () => ({ getCheckoutSession: stripe.getCheckoutSessi
 import {
   classifyCheckoutLookupError,
   classifyCheckoutSession,
+  lookupFailureState,
+  normaliseSessionId,
   paymentNoticeCopy,
   PAYMENT_SUPPORT_EMAIL,
   type PaymentCheckState,
@@ -52,6 +54,32 @@ describe('classifyCheckoutSession', () => {
     expect(classifyCheckoutSession({ status: 'open', payment_status: 'unpaid' })).toBe('not_found');
     expect(classifyCheckoutSession({ status: 'expired', payment_status: 'unpaid' })).toBe('not_found');
   });
+  it('an open or expired session does not confirm even when its payment flag reads paid', () => {
+    expect(classifyCheckoutSession({ status: 'open', payment_status: 'paid' })).toBe('not_found');
+    expect(classifyCheckoutSession({ status: 'expired', payment_status: 'paid' })).toBe('not_found');
+  });
+});
+
+describe('normaliseSessionId', () => {
+  it('a repeated session_id (array) identifies no single session', () => {
+    expect(normaliseSessionId(['cs_a', 'cs_b'])).toBeUndefined();
+    expect(normaliseSessionId(' cs_a ')).toBe('cs_a');
+    expect(normaliseSessionId(undefined)).toBeUndefined();
+  });
+});
+
+describe('lookupFailureState', () => {
+  it.each([
+    [409, 'pending'],
+    [408, 'unavailable'],
+    [429, 'unavailable'],
+    [500, 'unavailable'],
+    [503, 'unavailable'],
+    [400, 'not_found'],
+    [404, 'not_found'],
+  ])('%i reads %s', (status, state) => {
+    expect(lookupFailureState(status)).toBe(state);
+  });
 });
 
 describe('classifyCheckoutLookupError', () => {
@@ -78,6 +106,11 @@ describe('checkCheckoutPayment (Stripe mocked)', () => {
   it('no session: missing, and Stripe is never called', async () => {
     expect((await checkCheckoutPayment(undefined)).state).toBe('missing');
     expect((await checkCheckoutPayment('  ')).state).toBe('missing');
+    expect(stripe.getCheckoutSession).not.toHaveBeenCalled();
+  });
+
+  it('a repeated session_id reads missing instead of throwing, and Stripe is never called', async () => {
+    expect((await checkCheckoutPayment(['cs_a', 'cs_b'])).state).toBe('missing');
     expect(stripe.getCheckoutSession).not.toHaveBeenCalled();
   });
 

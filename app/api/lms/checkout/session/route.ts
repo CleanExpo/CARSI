@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 import { getStripeClient } from '@/lib/api/stripe';
-import { classifyCheckoutLookupError } from '@/lib/payment-confirmation';
+import { classifyCheckoutLookupError, classifyCheckoutSession } from '@/lib/payment-confirmation';
 
 /** GET /api/lms/checkout/session?session_id= — paid session email for guest account setup (no auth). */
 export async function GET(request: NextRequest) {
@@ -18,6 +18,11 @@ export async function GET(request: NextRequest) {
     const stripe = getStripeClient();
     const session = await stripe.checkout.sessions.retrieve(sessionId);
     if (session.payment_status !== 'paid') {
+      // A completed checkout whose money has not cleared is 409, so the payment page says
+      // "being processed" instead of treating a real buyer's link as wrong (UNI-4231).
+      if (classifyCheckoutSession(session) === 'pending') {
+        return NextResponse.json({ detail: 'Payment processing' }, { status: 409 });
+      }
       return NextResponse.json({ detail: 'Payment not completed' }, { status: 400 });
     }
     const email =

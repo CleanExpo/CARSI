@@ -50,13 +50,17 @@ import CcwRoadshowSuccessPage from '../../../app/(public)/events/ccw-roadshow/su
 import OwnerCircleSuccessPage from '../../../app/(public)/programs/owner-circle/success/page';
 import SubscribeSuccessPage from '../../../app/(public)/subscribe/success/page';
 
-type Params = Record<string, string>;
+type Params = Record<string, string | string[]>;
 type Page = (props: { searchParams: Promise<Params> }) => Promise<ReactElement> | ReactElement;
 
 const UNPAID_CLAIM = /\b(not|never|haven'?t|hasn'?t|didn'?t)\s+(been\s+)?paid\b|\bunpaid\b|payment (failed|declined)/i;
 
 async function pageText(page: Page, params: Params): Promise<string> {
-  h.search = new URLSearchParams(params);
+  const search = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    for (const v of Array.isArray(value) ? value : [value]) search.append(key, v);
+  }
+  h.search = search;
   const element = await (page as Page)({ searchParams: Promise.resolve(params) });
   const html = renderToStaticMarkup(element);
   const div = document.createElement('div');
@@ -73,12 +77,21 @@ const PAGES: Array<{
   page: Page;
   confirmation: RegExp;
   paidSession: Record<string, unknown>;
+  /** A paid subscription checkout for a DIFFERENT product. */
+  otherSubscriptionSource: string;
 }> = [
   {
     name: '/subscribe/success',
     page: SubscribeSuccessPage as unknown as Page,
     confirmation: /subscription is now active/i,
-    paidSession: { status: 'complete', payment_status: 'paid', mode: 'subscription', metadata: {} },
+    // The real yearly checkout: a 7-day trial, so Stripe reports no_payment_required.
+    paidSession: {
+      status: 'complete',
+      payment_status: 'no_payment_required',
+      mode: 'subscription',
+      metadata: { source: 'carsi-pro-annual', plan: 'pro_annual' },
+    },
+    otherSubscriptionSource: 'carsi-coaching-monthly',
   },
   {
     name: '/programs/owner-circle/success',
@@ -90,6 +103,7 @@ const PAGES: Array<{
       mode: 'payment',
       metadata: { source: 'carsi-business-coaching' },
     },
+    otherSubscriptionSource: 'carsi-coaching-monthly',
   },
   {
     name: '/events/ccw-roadshow/success',
@@ -101,6 +115,7 @@ const PAGES: Array<{
       mode: 'payment',
       metadata: { ticket_package: 'standard', event_city: 'Brisbane' },
     },
+    otherSubscriptionSource: 'carsi-pro-annual',
   },
   {
     name: '/ccw-training/success',
@@ -112,6 +127,7 @@ const PAGES: Array<{
       mode: 'subscription',
       metadata: { source: 'carsi-coaching-monthly' },
     },
+    otherSubscriptionSource: 'carsi-pro-annual',
   },
 ];
 
@@ -129,7 +145,27 @@ it('the mocked product checks use the real checkout source constants', () => {
   expect(CARSI_COACHING_MONTHLY_CHECKOUT_SOURCE).toBe('carsi-coaching-monthly');
 });
 
-describe.each(PAGES)('$name', ({ page, confirmation, paidSession }) => {
+describe.each(PAGES)('$name', ({ page, confirmation, paidSession, otherSubscriptionSource }) => {
+  it('a paid subscription for a different product does not confirm this page', async () => {
+    h.getCheckoutSession.mockResolvedValue({
+      id: 'cs_test_other_sub',
+      status: 'complete',
+      payment_status: 'paid',
+      mode: 'subscription',
+      metadata: { source: otherSubscriptionSource },
+    });
+    const text = await pageText(page, { session_id: 'cs_test_other_sub' });
+    expect(text).not.toMatch(confirmation);
+    expect(text).toContain('We cannot confirm a payment from this link');
+  });
+
+  it('a repeated session_id renders the neutral page instead of crashing', async () => {
+    h.getCheckoutSession.mockResolvedValue({ id: 'cs_test_paid', ...paidSession });
+    const text = await pageText(page, { session_id: ['cs_test_paid', 'cs_test_paid'] });
+    expect(text).not.toMatch(confirmation);
+    expect(text).toContain('We cannot confirm a payment from this link');
+  });
+
   it('no session: neutral wording and a way to get help, no confirmation', async () => {
     const text = await pageText(page, {});
     expect(text).not.toMatch(confirmation);

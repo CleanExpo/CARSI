@@ -4,28 +4,45 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 
+type ConfettiPiece = {
+  left: number;
+  color: string;
+  rotate: number;
+  duration: number;
+  delay: number;
+  fall: number;
+};
+
+function makeConfetti(viewportHeight: number): ConfettiPiece[] {
+  return Array.from({ length: 50 }, (_, i) => ({
+    left: Math.random() * 100,
+    color: ['#00F5FF', '#00FF88', '#FFB800', '#FF00FF'][i % 4],
+    rotate: Math.random() * 360,
+    duration: 2 + Math.random() * 2,
+    delay: Math.random() * 0.5,
+    fall: viewportHeight + 20,
+  }));
+}
+
 /**
  * The welcome screen. Rendered by page.tsx only after the server has confirmed a paid
  * subscription checkout with Stripe (UNI-4231).
  */
 export function SubscribeSuccessClient({ sessionId }: { sessionId: string }) {
-  const [showConfetti, setShowConfetti] = useState(true);
-  // Generate the confetti pieces once on mount — keeps Math.random out of the
-  // render path (purity) and stops the pieces re-randomising on every render.
-  const [confetti] = useState(() =>
-    Array.from({ length: 50 }, (_, i) => ({
-      left: Math.random() * 100,
-      color: ['#00F5FF', '#00FF88', '#FFB800', '#FF00FF'][i % 4],
-      rotate: Math.random() * 360,
-      duration: 2 + Math.random() * 2,
-      delay: Math.random() * 0.5,
-    }))
-  );
+  // The confetti exists only in the browser, after mount: this screen is server rendered,
+  // where `window` does not exist, and random pieces made during render would not match
+  // between server and client (hydration).
+  const [confetti, setConfetti] = useState<ConfettiPiece[] | null>(null);
+  const showConfetti = confetti !== null;
 
   useEffect(() => {
+    const start = setTimeout(() => setConfetti(makeConfetti(window.innerHeight)), 0);
     // Hide confetti after animation
-    const timer = setTimeout(() => setShowConfetti(false), 3000);
-    return () => clearTimeout(timer);
+    const stop = setTimeout(() => setConfetti(null), 3000);
+    return () => {
+      clearTimeout(start);
+      clearTimeout(stop);
+    };
   }, []);
 
   return (
@@ -33,7 +50,7 @@ export function SubscribeSuccessClient({ sessionId }: { sessionId: string }) {
       {/* Success confetti effect */}
       {showConfetti && (
         <div className="pointer-events-none fixed inset-0 overflow-hidden">
-          {confetti.map((piece, i) => (
+          {confetti?.map((piece, i) => (
             <motion.div
               key={i}
               className="absolute h-3 w-3 rounded-full"
@@ -43,7 +60,7 @@ export function SubscribeSuccessClient({ sessionId }: { sessionId: string }) {
               }}
               initial={{ y: -20, opacity: 1 }}
               animate={{
-                y: window.innerHeight + 20,
+                y: piece.fall,
                 opacity: 0,
                 rotate: piece.rotate,
               }}

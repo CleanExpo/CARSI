@@ -8,6 +8,7 @@ import { useAuth } from '@/components/auth/auth-provider';
 import { ErrorBanner } from '@/components/lms/ErrorBanner';
 import { teamTierById, type TeamBundleTierId } from '@/lib/lms/pricing-tiers';
 import { apiClient, ApiClientError } from '@/lib/api/client';
+import { PAYMENT_SUPPORT_EMAIL } from '@/lib/payment-confirmation';
 import {
   createSeatExpansionRequests,
   type SeatExpansionRequests,
@@ -384,8 +385,11 @@ function TeamDashboardPage() {
           </p>
           <h1 className="mt-2 text-2xl font-bold text-slate-900">Your team is ready</h1>
           <p className="mt-2 text-sm text-slate-500">
-            Payment received{purchasedSeats ? ` for ${purchasedSeats} seats` : ''}. Name your team,
-            set a password, then add learners by email.
+            {/* UNI-4231: "Payment received" only once the paid-session lookup has returned
+                this checkout's email; until then the page claims nothing. */}
+            {checkoutEmail
+              ? `Payment received${purchasedSeats ? ` for ${purchasedSeats} seats` : ''}. Name your team, set a password, then add learners by email.`
+              : `Checking your payment. If you have already paid, please do not pay again; email ${PAYMENT_SUPPORT_EMAIL} if this does not clear.`}
           </p>
         </header>
         {error ? <ErrorBanner message={error} /> : null}

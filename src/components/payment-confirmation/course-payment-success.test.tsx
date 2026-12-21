@@ -37,7 +37,12 @@ vi.mock('@/lib/api/client', async () => {
 
 import { ApiClientError } from '@/lib/api/client';
 
-import { PaymentSuccessClient } from '../../../app/(public)/courses/[slug]/payment-success/PaymentSuccessClient';
+import {
+  PaymentSuccessClient,
+  SESSION_LOOKUP_TIMEOUT_MS,
+} from '../../../app/(public)/courses/[slug]/payment-success/PaymentSuccessClient';
+
+const SLUG = 'moisture-meters-readings-and-dry-standards';
 
 (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT =
   true;
@@ -127,10 +132,94 @@ describe('course payment-success after the confirm call is refused (401)', () =>
   });
 
   it('valid paid guest session: the guest setup screen still says "Payment successful"', async () => {
-    sessionLookup = async () => jsonResponse({ email: 'guest@example.test', guest_checkout: true });
+    sessionLookup = async () =>
+      jsonResponse({ email: 'guest@example.test', guest_checkout: true, course_slug: SLUG });
     const text = await render('session_id=cs_test_paid');
     expect(text).toContain('Payment successful');
     expect(container.querySelector('#ps-password')).not.toBeNull();
+  });
+
+  it.each([
+    ['another course', 'some-other-course'],
+    ['a non-course purchase (no course on the session)', ''],
+  ])('a paid session for %s does not open this course success screen', async (_name, courseSlug) => {
+    sessionLookup = async () =>
+      jsonResponse({ email: 'member@example.test', guest_checkout: false, course_slug: courseSlug });
+    const text = await render('session_id=cs_test_other');
+    expect(text).not.toContain('Payment successful');
+    expect(container.querySelector('#ps-password')).toBeNull();
+    expect(text).toContain('We cannot confirm a payment from this link');
+  });
+
+  it('a rate-limited lookup (429) is an unavailable check, not a wrong link', async () => {
+    sessionLookup = async () => jsonResponse({ detail: 'Too many requests' }, 429);
+    const text = await render('session_id=cs_test_paid');
+    expect(text).toContain('We could not check your payment just now');
+  });
+
+  it('a checkout still clearing (409) reads as being processed', async () => {
+    sessionLookup = async () => jsonResponse({ detail: 'Payment processing' }, 409);
+    const text = await render('session_id=cs_test_paid');
+    expect(text).toContain('Your payment is being processed');
+    expect(text).not.toMatch(UNPAID_CLAIM);
+  });
+
+  it('a lookup that never answers times out to the unavailable notice', async () => {
+    vi.useFakeTimers();
+    try {
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(
+          (_input: RequestInfo | URL, init?: RequestInit) =>
+            new Promise<Response>((_resolve, reject) => {
+              init?.signal?.addEventListener('abort', () =>
+                reject(new DOMException('aborted', 'AbortError')),
+              );
+            }),
+        ),
+      );
+      await render('session_id=cs_test_slow');
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(SESSION_LOOKUP_TIMEOUT_MS + 100);
+      });
+      for (let i = 0; i < 4; i += 1) {
+        await act(async () => {
+          await Promise.resolve();
+        });
+      }
+      expect(container.textContent).toContain('We could not check your payment just now');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('a new session in the URL never keeps the previous session success screen', async () => {
+    sessionLookup = async () =>
+      jsonResponse({ email: 'guest@example.test', guest_checkout: true, course_slug: SLUG });
+    await render('session_id=cs_test_paid');
+    expect(container.querySelector('#ps-password')).not.toBeNull();
+    sessionLookup = () => new Promise<Response>(() => {});
+    nav.search = 'session_id=cs_test_bad';
+    await act(async () => {
+      root?.render(createElement(PaymentSuccessClient, {}));
+    });
+    expect(container.textContent).not.toContain('Payment successful');
+    expect(container.querySelector('#ps-password')).toBeNull();
+    expect(container.textContent).not.toContain('guest@example.test');
+  });
+});
+
+describe('course payment-success when a signed-in learner is refused (403)', () => {
+  it('never falls through to the guest "Payment successful" screen', async () => {
+    nav.confirm.mockImplementation(async () => {
+      throw new ApiClientError('Session email does not match account', 403);
+    });
+    sessionLookup = async () =>
+      jsonResponse({ email: 'other@example.test', guest_checkout: true, course_slug: SLUG });
+    const text = await render('session_id=cs_test_paid');
+    expect(text).not.toContain('Payment successful');
+    expect(container.querySelector('#ps-password')).toBeNull();
+    expect(text).toContain('We cannot confirm a payment from this link');
   });
 });
 
@@ -145,10 +234,17 @@ describe('course payment-success when the confirm call itself fails', () => {
     expect(text).not.toMatch(UNPAID_CLAIM);
   });
 
-  it('a confirmed enrolment still says "Payment successful" and moves on', async () => {
+  it('a confirmed enrolment says what the server proved ("You are enrolled") and moves on', async () => {
     nav.confirm.mockImplementation(async () => ({ learn_url: '/dashboard/learn/x' }));
     const text = await render('session_id=cs_test_paid');
-    expect(text).toContain('Payment successful');
+    expect(text).toContain('You are enrolled');
     expect(nav.push).toHaveBeenCalledWith('/dashboard/learn/x');
+  });
+
+  it('a free enrolment (slug only, no session) is not described as a payment', async () => {
+    nav.confirm.mockImplementation(async () => ({ learn_url: '/dashboard/learn/free' }));
+    const text = await render('');
+    expect(text).toContain('You are enrolled');
+    expect(text).not.toContain('Payment successful');
   });
 });

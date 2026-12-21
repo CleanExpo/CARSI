@@ -42,6 +42,16 @@ describe('checkout session lookup', () => {
     expect((await res.json()).detail).not.toBe('Invalid session');
   });
 
+  it('a completed checkout whose money has not cleared is 409, not a wrong link', async () => {
+    h.retrieve.mockResolvedValue({ status: 'complete', payment_status: 'unpaid', metadata: {} });
+    expect((await call('cs_test_becs')).status).toBe(409);
+  });
+
+  it('an open checkout is still 400', async () => {
+    h.retrieve.mockResolvedValue({ status: 'open', payment_status: 'unpaid', metadata: {} });
+    expect((await call('cs_test_open')).status).toBe(400);
+  });
+
   it('a network failure is 503', async () => {
     h.retrieve.mockRejectedValue(Object.assign(new Error('socket hang up'), { type: 'StripeConnectionError' }));
     expect((await call('cs_test_paid')).status).toBe(503);

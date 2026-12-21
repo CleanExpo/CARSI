@@ -2,6 +2,7 @@ import { getCheckoutSession } from '@/lib/api/stripe';
 import {
   classifyCheckoutLookupError,
   classifyCheckoutSession,
+  normaliseSessionId,
   type CheckoutSessionLike,
   type PaymentCheckState,
 } from '@/lib/payment-confirmation';
@@ -24,14 +25,15 @@ const TIMED_OUT = Symbol('timed-out');
  * product reads as 'not_found', so one product's receipt cannot confirm another.
  */
 export async function checkCheckoutPayment<S extends CheckoutSessionLike = CheckoutSessionLike>(
-  sessionId: string | null | undefined,
+  /** Straight from the query string: a string, a repeated value (array) or nothing. */
+  sessionId: unknown,
   options: {
     belongsHere?: (session: S) => boolean;
     timeoutMs?: number;
     retrieve?: (id: string) => Promise<S>;
   } = {},
 ): Promise<PaymentCheck<S>> {
-  const id = sessionId?.trim();
+  const id = normaliseSessionId(sessionId);
   if (!id) return { state: 'missing' };
   if (!process.env.STRIPE_SECRET_KEY?.trim()) return { state: 'unavailable' };
 

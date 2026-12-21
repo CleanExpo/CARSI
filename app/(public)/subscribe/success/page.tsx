@@ -8,6 +8,9 @@ import { SubscribeSuccessClient } from './SubscribeSuccessClient';
 // Reads the query string and asks Stripe on every request.
 export const dynamic = 'force-dynamic';
 
+/** Set by app/api/lms/subscription/checkout/route.ts on the yearly membership checkout. */
+const MEMBERSHIP_CHECKOUT_SOURCE = 'carsi-pro-annual';
+
 /**
  * UNI-4231 (LB-D2): this page used to welcome anyone who opened the address. It now shows
  * the welcome only after Stripe confirms a paid subscription checkout; any other outcome
@@ -20,7 +23,9 @@ export default async function SubscribeSuccessPage({
 }) {
   const { session_id: sessionId } = await searchParams;
   const payment = await checkCheckoutPayment(sessionId, {
-    belongsHere: (session) => session.mode === 'subscription',
+    // A coaching or team subscription must not confirm yearly membership.
+    belongsHere: (session) =>
+      session.mode === 'subscription' && session.metadata?.source === MEMBERSHIP_CHECKOUT_SOURCE,
   });
 
   if (payment.state === 'confirmed' && sessionId) {
