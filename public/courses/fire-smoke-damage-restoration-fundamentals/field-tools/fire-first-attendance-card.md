@@ -16,7 +16,7 @@
 
 **Electrical, both countries.** Mains is nominally 230 V, 50 Hz.
 - **Australia:** portable equipment, power tools and extension leads at a workplace protected by an RCD (WorkSafe ACT; check your state or territory regulator). In-service equipment inspected and tested under AS/NZS 3760:2022.
-- **New Zealand:** RCD protection required for plug-in tools in damp conditions (Electricity (Safety) Regulations 2010); WorkSafe says all equipment on construction sites should be RCD-protected. Testing and tagging is not a legal requirement in NZ, but AS/NZS 3760 is one way to show equipment is safe.
+- **New Zealand:** WorkSafe says electrical equipment on construction sites should be RCD-protected, and the Electricity (Safety) Regulations 2010 (r 89) list supply through an RCD as one of several permitted controls for hand-held appliances used in damp conditions, outdoors or on a building under construction. Testing and tagging is not a legal requirement in NZ, but AS/NZS 3760 is one way to show equipment is safe.
 
 ## Step 2 — 230 V power budget (read your own rating plates)
 
@@ -36,5 +36,5 @@ Watts = 230 × amps. Never load a 10 A circuit past 10 A. Use a second circuit o
 
 ## If something goes wrong
 
-- **Australia:** notify the WHS regulator **immediately** of a notifiable incident (in Victoria the employer notifies **WorkSafe Victoria**, OHS Act 2004 s 38) and preserve the site until an inspector arrives or directs otherwise. Emergency **000**. Poisons Information **13 11 26**.
-- **New Zealand:** notify WorkSafe **as soon as possible**, by the fastest means (0800 030 040 for a death). Keep the record for at least five years. Emergency **111**. National Poisons Centre **0800 764 766**.
+- **Australia:** notify the WHS regulator **immediately** of a notifiable incident and preserve the site until an inspector arrives or directs otherwise. In Victoria the employer notifies **WorkSafe Victoria** immediately (13 23 60; OHS Act 2004 s 38), keeps the scene undisturbed, reports in writing within **48 hours** and keeps a copy for at least five years. Emergency **000**. Poisons Information **13 11 26**.
+- **New Zealand:** preserve the site: it must not be disturbed until a WorkSafe inspector gives permission, except to help an injured person or to make it safe. Notify WorkSafe **as soon as possible**, by the fastest means (0800 030 040 for a death). Keep the record for at least five years. Emergency **111**. National Poisons Centre **0800 764 766**.

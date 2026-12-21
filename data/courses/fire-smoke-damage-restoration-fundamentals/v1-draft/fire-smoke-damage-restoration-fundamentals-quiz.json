@@ -2,7 +2,7 @@
   "version": 1,
   "courseSlug": "fire-smoke-damage-restoration-fundamentals",
   "status": "draft",
-  "note": "DRAFT v1 module checks and final knowledge check for the CARSI Fire & Smoke Restoration Practitioner course. Original CARSI questions written for Australian and New Zealand conditions; no IICRC standard text reproduced. Pass mark 80 % on every check (founder decision 2 November 2026). Answer positions balanced across 54 questions (13, 14, 14 and 13 correct answers in positions A to D); the correct answer is the uniquely longest option in 20 of 54. SME review and sign-off required before seeding.",
+  "note": "DRAFT v1 module checks and final knowledge check for the CARSI Fire & Smoke Restoration Practitioner course. Original CARSI questions written for Australian and New Zealand conditions; no IICRC standard text reproduced. Pass mark 80 % on every check (founder decision 2 November 2026). Answer-position balance and option length are measured by check:quiz-balance (scripts/check-quiz-option-balance.mjs), which CI enforces for this course; counts are not typed here. SME review and sign-off required before seeding.",
   "quizzes": [
     {
       "quizId": "3f6b2d1e-8a47-4c59-9e1a-6d0c2b7f4a11",
@@ -57,7 +57,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "Under HSWA a PCBU must notify WorkSafe as soon as possible, by the fastest means available, even if emergency services attend, and keep records for at least five years."
+          "explanation": "Under HSWA a PCBU must preserve the site until a WorkSafe inspector gives permission, notify WorkSafe as soon as possible, by the fastest means available, even if emergency services attend, and keep records for at least five years."
         },
         {
           "questionText": "An air scrubber draws 2.5 A and a HEPA vacuum 4.3 A on one 10 A circuit. How much headroom is left?",

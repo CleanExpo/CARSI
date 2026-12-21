@@ -25,11 +25,12 @@ tool. The only S700 fact used is publication metadata (first edition, 2025) from
   `iicrcDiscipline: null`, `cecHours: 0`. No IICRC discipline acronym is used anywhere.
 - **Optional foundation:** `asbestos-awareness-for-restoration-technicians` (per
   `data/seed/designations.json`), recommended in lesson 1.1.
-- **Price unchanged** (A$99). **Duration stays at 4 hours** (founder decision 2 November 2026,
-  FSP-122 now JUSTIFIED). The earlier draft cut it to 3 hours because only about 111 minutes were
+- **Price unchanged** (A$99). **Duration is 2 hours** (founder ruling 19/12/2026, recorded in
+  #1515; it replaces the 2 November 2026 decision to keep 4 hours, so do not restore 4; FSP-122).
+  History: the earlier draft cut it to 3 hours because only about 111 minutes were
   evidenced (46 % of 4 h). This revision adds about 3,750 words of worked AU/NZ scenarios, field
   walk-throughs, decision points and common mistakes, plus one question per module check:
-  evidenced time is now 57 % of 4 hours (audit 14/14).
+  evidenced time was then 57 % of 4 hours (audit 14/14).
 - **Four job types** run through the lessons: house fire, kitchen fire, bushfire-affected
   building, and commercial (café under apartments, office floor, commercial kitchen).
 - **Bushfire scope.** Bushfire ash and asbestos-in-bushfire content is taught only from AU/NZ
@@ -68,8 +69,8 @@ module-check quiz ids are new. The live seed had 7 modules (over the v1 maximum 
 | Silica (RCS) | **0.025 mg/m³** since Nov 2023; WES advisory (MBIE) | **0.05 mg/m³**, mandatory, unchanged at the 1 Dec 2026 WEL switch |
 | CCA ash | EPA (ERMA) guidance: do not burn CCA; disposal → check council (GAP FSP-071) | up to 10 % metals; wet, shovel, bag, landfill |
 | Ozone | WES **ceiling 0.1 ppm (0.2 mg/m³)** | **peak 0.1 ppm (0.2 mg/m³)** |
-| Notifiable events | notify as soon as possible, fastest means (HSWA s56); keep records 5 years | notify immediately; preserve the site |
-| Electrical | 230 V / 50 Hz (Electricity (Safety) Regs 2010); RCD required in damp conditions; test-and-tag **not** a legal requirement | 230 V; RCD for portable gear (WorkSafe ACT); AS/NZS 3760:2022 |
+| Notifiable events | preserve the site until an inspector gives permission; notify as soon as possible, fastest means (HSWA s56); keep records 5 years | notify immediately; preserve the site (Vic: also a written report within 48 hours, record kept 5 years) |
+| Electrical | 230 V / 50 Hz (Electricity (Safety) Regs 2010); r 89 lists an RCD as one of several permitted controls for hand-held appliances in damp conditions, outdoors or on a building under construction; test-and-tag **not** a legal requirement | 230 V; RCD for portable gear (WorkSafe ACT); AS/NZS 3760:2022 |
 | Poisons / emergency | 0800 764 766 / 111 | 13 11 26 / 000 |
 | Consumer law | Consumer Guarantees Act 1993: reasonable care and skill, fit for purpose | ACL: acceptable care and skill, fit for stated purpose |
 | Insurance | Fair Insurance Code: acknowledge in 5 business days, decide in 10; ICNZ: contact the insurer before any work | General Insurance Code of Practice; insurer in breach if its service supplier does not comply |
@@ -167,7 +168,8 @@ management-plan duty. No copy states or implies a post-1990 Australian building 
 
 1. **Designation rule (FSP-003):** pass mark is now 80 % everywhere (decided 02/11/2026);
    still to confirm: completion = all module checks + final + practical, and the Practitioner tier.
-2. **Duration (FSP-122):** decided 02/11/2026: 4 hours kept, material added (57 % evidenced).
+2. **Duration (FSP-122):** decided 19/12/2026: 2 hours (replaces the 02/11/2026 decision to keep
+   4 hours; recorded in #1515).
 3. **S700 scope and bushfire:** decided 02/11/2026: bushfire content from AU/NZ regulators only,
    and lesson 1.1 claims the S700 alignment for the restoration method only, not for the bushfire
    material (FSP-128).
@@ -183,3 +185,12 @@ management-plan duty. No copy states or implies a post-1990 Australian building 
 - No standard text; standards named with edition; no absence claim about any standard.
 - Diagrams: 12 SVGs, CARSI logo embedded, `check:course-diagrams` 0 findings (and a planted
   out-of-bounds label was caught, exit 1).
+
+## Open for the electrician and SME (pairing round 1 on #1515, 21/12/2026)
+
+- **Regulation 89(1), wet and conductive locations.** The lesson gives only the damp, outdoor and
+  construction rule from Electricity (Safety) Regulations 2010 r 89. The #1515 reviewer reports that
+  r 89(1) is stricter where the user is partly immersed or in a substantially conductive situation
+  (an RCD alone is not enough there). The regulation text could not be fetched by this session
+  (legislation.govt.nz refused automated reads), so no wording was added to the lesson. A licensed
+  electrician or the SME confirms the r 89(1) text before a line is added to lesson 1.2.
