@@ -39,7 +39,7 @@
         "standardsReferenced": "AS 4031; AS 4261; AS/NZS 1716; AS/NZS 2161; AS/NZS 23907:2023; AS/NZS 3816:2018; NZS 4304:2002.",
         "designationProgram": "CARSI Southern Hemisphere Restoration Designations",
         "designation": "CARSI Trauma & Biohazard Decontamination Practitioner",
-        "introVideoUrl": "https://res.cloudinary.com/dmaulkthb/video/upload/v1784198666/carsi/course-intro/3a7b1865-5c7b-4b51-9ef2-3c2e6a5582e9.mp4",
+        "introVideoUnlinked": "2026-11-02: unlinked pending re-render; the old render spoke an unapproved CEC claim (DECISIONS #40, #46)",
         "standard": "v1",
         "standardLevel": "L2-practitioner",
         "rolePaths": [
@@ -395,8 +395,7 @@
             }
           ]
         }
-      ],
-      "introVideoUrl": "https://res.cloudinary.com/dmaulkthb/video/upload/v1784198666/carsi/course-intro/3a7b1865-5c7b-4b51-9ef2-3c2e6a5582e9.mp4"
+      ]
     }
   ]
 }
