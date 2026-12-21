@@ -1,5 +1,9 @@
 import { test, expect } from '@playwright/test';
 
+// Audit-only: records open defect LB-D2 on the live site. It runs only with PROD_URL set (the full-journey-audit lanes),
+// so CI's local e2e job does not run a spec that is expected to fail until LB-D2 is fixed.
+test.skip(!process.env.PROD_URL, 'audit spec for open defect LB-D2: runs only against the live site (PROD_URL)');
+
 // Lane B, 21/12/2026: success URLs opened with no Stripe session_id still tell the
 // visitor that payment succeeded. Read-only: no checkout, no email.
 
