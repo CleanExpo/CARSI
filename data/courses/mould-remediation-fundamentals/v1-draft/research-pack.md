@@ -44,22 +44,29 @@ paraphrased or entered into any AI tool.
   and four module ids are kept and re-purposed; the final quiz id `ce8d62e3…` is kept with new
   questions.
 
-## Ledger at a glance (02/11/2026)
+## Ledger at a glance (21/12/2026)
 
 | Status | Entries | Meaning |
 | --- | ---: | --- |
-| VERIFIED | 28 | An Australian regulator, government or health authority page was opened on 02/11/2026 (Exa search/fetch) and supports the claim; verbatim quote of 25 words or fewer. |
-| JUSTIFIED | 7 | Our arithmetic (Hyland-Wexler psychrometrics at 101.325 kPa, P = V x I, areas, volumes, ACH, GST) on labelled illustrative scenario figures. |
-| GAP | 10 | Not verifiable here. **Every GAP must be cleared before go-live.** |
+| VERIFIED | 48 | An Australian or New Zealand regulator, government, legislation or health authority page was opened on the row's access date and supports the claim; verbatim quote of 25 words or fewer. |
+| JUSTIFIED | 10 | Our arithmetic (Hyland-Wexler psychrometrics at 101.325 kPa, P = V x I, areas, volumes, ACH, AU and NZ GST) on labelled illustrative scenario figures. |
+| GAP | 9 | Not verifiable here. **Every GAP must be cleared before go-live.** |
+| CUT | 5 | Removed from the course; the row's key phrase must not appear in the course copy (enforced by `check:evidence-ledger`). |
 
-Grades: VERIFIED A1 x1, A2 x26, A3 x1; JUSTIFIED A1 x1, A2 x5, B2 x1. No vendor page is used.
+Grades: VERIFIED A1 x1, A2 x46, A3 x1; JUSTIFIED A1 x1, A2 x8, B2 x1. No vendor page is used.
+
+**Asbestos licence rules (21/12/2026).** The quiz no longer summarises removal limits or assessor
+tasks. MRP-122 to MRP-126 are CUT: the summary left out the ACT rule (identification, air monitoring
+and clearance all need a licensed assessor) and Victoria's limit (10 m² and no more than 1 hour in
+any 7 days), so it could lead to unlawful removal. Any course that restates a removal rule must give
+every jurisdiction's limits, each with its own source row.
 
 **SME checklist tag.** The brief asked for `check_by: "Phill (SME) — licensed S520"` on standards
 GAPs. The validator requires `check_by` to be an ISO date (rule `check-by-not-iso`), so that value
 would fail validation. The tag is carried in a separate field, **`check_owner: "Phill (SME) —
 licensed S520"`**, which the validator accepts and ignores. Filter on it to build Phill's list.
 
-## Open GAPs (10)
+## Open GAPs (9)
 
 | ID | Owner | Claim (short) | Action |
 | --- | --- | --- | --- |
@@ -69,7 +76,6 @@ licensed S520"`**, which the validator accepts and ignores. Filter on it to buil
 | MRP-004 | Phill (SME) — licensed S520 | Verification before containment comes down; tolerance and hold period for "at the reference" | substantiate |
 | MRP-005 | Phill (SME) — licensed S520 | Containment and negative air before removal and before any air moves across visible growth | substantiate |
 | MRP-006 | founder | Designation rules (Level 2 + practical 80% + final 80%) and Practitioner-tier placement need a published CARSI source | substantiate |
-| MRP-027 | SME | Fit check each time a tight-fitting respirator goes on (SafeWork SA sentence not in the extract read) | substantiate |
 | MRP-037 | SME | The six failure patterns as the common causes of callbacks (illustrative composite, no data) | substantiate or soften |
 | MRP-038 | SME | Contemporaneous records are stronger evidence; acceptance is for the reviewing body | substantiate |
 | MRP-048 | SME | Insurer decides cover; separating insured event from pre-existing issues | substantiate |
@@ -81,11 +87,11 @@ licensed S520"`**, which the validator accepts and ignores. Filter on it to buil
 | WorkSafe Queensland — Managing mould | A2 | size bands (under 1, 1–10, over 10 m²); fix the cause; at-risk workers; communicate with owners and occupants |
 | WorkSafe Queensland — Respiratory protective equipment | A2 | AS/NZS 1716 |
 | SafeWork NSW — Mould at work | A2 | fix the moisture or it returns; 48-hour porous rule; waste as general rubbish after checking with council; final clean |
-| SafeWork SA — Fit testing and fit checking of RPE | A2 | fit test before first wear |
+| SafeWork SA — Fit testing and fit checking of RPE | A2 | fit test before first wear; fit check each time a tight-fitting respirator is put on (MRP-027, read 21/11/2026) |
 | Safe Work Australia — Model WHS laws; Duties of a PCBU | A2 | all jurisdictions except Victoria; primary duty |
 | WorkSafe Victoria — Information for employers: OHS Act 2004 | A2 | eliminate risks at the source |
-| Safe Work Australia — Asbestos overview; NSW Government Asbestos — Tradespeople | A2 | cannot tell by looking; pre-1990 buildings |
-| Safe Work Australia — Asbestos, WHS duties; SafeWork NSW — Asbestos; Access Canberra — Asbestos licensing; NZ Asbestos Regulations 2016 (regs 27, 57) | A2 | removal licence limits (10 m² non-friable; ACT exception); assessor-licence tasks |
+| Safe Work Australia — Asbestos overview; NSW Government Asbestos — Tradespeople | A2 | cannot tell by looking; pre-1990 buildings (the overview page's "You need a licence to assess or remove asbestos" is not used: see the MRP-014 note) |
+| Safe Work Australia — Asbestos, WHS duties | A2 | licence rules differ between jurisdictions (MRP-121). The SafeWork NSW, Access Canberra and NZ Asbestos Regulations rows (MRP-122 to MRP-126) are CUT |
 | enHealth (Australian CDC) — Potential health effects of mould | A2 | higher-risk groups; no exposure limit or health guideline value |
 | NSW Health — Mould | A2 | most people will not have health problems from contact |
 | Better Health Channel (Vic) — Mould and your health | A2 | occupational hygienist; seek medical advice |
