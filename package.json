@@ -225,7 +225,7 @@
     "@ffprobe-installer/ffprobe": "^2.1.2",
     "@playwright/test": "^1.66.0",
     "@reticlehq/core": "^2.14.0",
-    "@reticlehq/next": "^3.11.1",
+    "@reticlehq/next": "^4.3.0",
     "@reticlehq/react": "^4.2.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@testing-library/dom": "^10.4.2",
