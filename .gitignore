@@ -159,3 +159,5 @@ docs/journeys/run-journeys.spec.ts
 playwright.audit.config.ts
 # full-journey-audit raw Playwright output (traces, videos): too large for git; screenshots are copied to evidence/<lane>/screenshots
 docs/audit/full-journey/*/evidence/*/artifacts/
+# full-journey-audit evidence screenshots named by coverage-matrix.json must be in git, or the sign-off gate only resolves on one machine
+!docs/audit/full-journey/*/evidence/**/*.png
