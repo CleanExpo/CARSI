@@ -45,7 +45,7 @@
     "test:standards-claims": "node scripts/check-standards-claims.test.mjs",
     "check:au-english": "node scripts/check-au-english.mjs",
     "test:au-english": "node scripts/check-au-english.test.mjs && node --test scripts/lib/course-drafts.test.mjs",
-    "test:seed-guards": "node --test scripts/seed-courses-catalog.refuse.test.mjs scripts/check-d46-intro-videos.test.mjs scripts/media-workflow-args.test.mjs scripts/playwright-e2e-ports.test.mjs",
+    "test:seed-guards": "node --test scripts/seed-courses-catalog.refuse.test.mjs scripts/check-d46-intro-videos.test.mjs scripts/check-intro-captions-sweep.test.mjs scripts/media-workflow-args.test.mjs scripts/playwright-e2e-ports.test.mjs",
     "check:iicrc-compliance": "node scripts/check-iicrc-compliance.mjs",
     "check:iicrc-scope": "node scripts/check-iicrc-scope.mjs",
     "test:iicrc-scope": "node --test scripts/check-iicrc-scope.test.mjs",
