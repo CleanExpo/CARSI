@@ -10296,8 +10296,7 @@
     "sourceRegister": "docs/courses/whs-fundamentals-restoration/source-register.md",
     "officialSourceRecheck": "2026-07-11: engineered stone ban (1 Jul 2024) + import ban (1 Jan 2025), silica CSS regime (1 Sep 2024), WES->WEL (1 Dec 2026, RCS limit under further review), asbestos Class A/B >10m2 threshold (WHS Reg 487), lead removal levels 20/5 ug/dL (WHS Amendment (Blood Lead Level Exposure Values) Regs 2025, F2025L00404), AS/NZS 1715:2009 & 1716:2012 current \u2014 all Tier-1 verified via Safe Work Australia / legislation.gov.au / Standards Australia. Recheck before publish: exact RCS WEL figure, any AS/NZS 1715/1716 re-issue, per-state industrial manslaughter penalties.",
     "verificationMethod": "nexus deep-research (3 subagents) + Exa Tier-1 corroboration; nexus-copywriter substantiation gate.",
-    "introVideoUrl": "https://res.cloudinary.com/dmaulkthb/video/upload/v1784199351/carsi/course-intro/6e8dd42d-c006-45c7-a247-edc92c134c7a.mp4",
-    "introCaptionsUrl": "https://files2.heygen.ai/aws_pacific/avatar_tmp/796a104f8f42428d95773a663755e11c/subtitles_ad8e566d4ef44d429c9a4e0969b56a68.srt?Expires=1784804150&Signature=ftZY8vVI67RP06OmkXmg2MYtxyolK-gjRPuLbNubzjGCcEFvMr5g2TVBeqDFAVCkw42ZlpDuEjo6mqMwe002x6mgDJpmMaJ9rJIujfG-0U466D4efYToIaLMETcSHXbe3lzv1M9Nko4IAKtBVhmP1jTca1D3DJV1dNnE-uOqvMsSYfms7g9gvtyb1VDKsVRcGESIIYVX9QHA9J7inLIFYUaf3jM2sXXszP2iQRIock1aSz8jHkFD~adBxamzGpLAA6VDyP6~A7DVZV3lp062tM7-XY8CBXiB-FuwV3egVoPShYRDGDueng4ncLsTsOae5SysUfHw-4PnjL58etK71A__&Key-Pair-Id=K38HBHX5LX3X2H",
+    "introVideoUnlinked": "2026-12-21: unlinked pending re-render. The July 2026 intro narrates an Australia-only course, but the course has covered Australia and New Zealand since the 2026-11-02 conversion, and its HeyGen captions link expired on 2026-07-23 (GP-853)",
     "evidenceLedger": "data/courses/whs-fundamentals-for-restoration-and-cleaning-professionals/evidence/evidence-ledger.jsonl",
     "currencyReviewedAt": "2026-11-02",
     "currencyReview": "data/courses/whs-fundamentals-for-restoration-and-cleaning-professionals/currency-review.md",
@@ -10773,8 +10772,7 @@
       }
      ]
     }
-   ],
-   "introVideoUrl": "https://res.cloudinary.com/dmaulkthb/video/upload/v1784199351/carsi/course-intro/6e8dd42d-c006-45c7-a247-edc92c134c7a.mp4"
+   ]
   },
   {
    "id": "70f4c3cd-57d6-57ba-8fdd-6b8f7cc44e11",
