@@ -187,6 +187,8 @@
     "check:course-completeness": "node scripts/check-course-completeness.mjs",
     "check:course-must-appear": "node scripts/check-course-must-appear.mjs",
     "test:course-must-appear": "node --test scripts/check-course-must-appear.test.mjs",
+    "check:course-claims": "node scripts/check-course-claims.mjs timber-floor-assessment-restoration",
+    "test:course-claims": "node --test scripts/check-course-claims.test.mjs",
     "audit:course-depth": "node scripts/audit-course-depth.mjs",
     "check:course-standard": "node scripts/audit-course-depth.mjs --ci",
     "check:water-go-live": "node scripts/verify-water-course-go-live.mjs",

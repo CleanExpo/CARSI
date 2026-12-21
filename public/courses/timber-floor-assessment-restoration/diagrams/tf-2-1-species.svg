@@ -29,7 +29,7 @@
 <text x="38.0" y="156" font-size="12" fill="#52606d">the more reactive case</text>
 <rect x="288.0" y="76" width="224.0" height="98" rx="10" fill="url(#gCard)" stroke="#9aa5b1" stroke-width="2" filter="url(#sh)"/>
 <text x="302.0" y="102" font-size="14" font-weight="700" fill="#1f2933">2. Look up movement</text>
-<text x="302.0" y="124" font-size="12" fill="#52606d">WoodSolutions figure</text>
+<text x="302.0" y="124" font-size="12" fill="#52606d">Business Qld figure</text>
 <text x="302.0" y="140" font-size="12" fill="#52606d">Blackbutt 0.37%</text>
 <text x="302.0" y="156" font-size="12" fill="#52606d">Jarrah 0.30%</text>
 <rect x="552.0" y="76" width="224.0" height="98" rx="10" fill="url(#gCard)" stroke="#9aa5b1" stroke-width="2" filter="url(#sh)"/>
@@ -57,5 +57,5 @@
 <path d="M664.0,178.0 L664.0,216.0" stroke="#0b6e4f" stroke-width="2" fill="none" marker-end="url(#arrowG)"/>
 <path d="M548.0,267.0 L514.0,267.0" stroke="#0b6e4f" stroke-width="2" fill="none" marker-end="url(#arrowG)"/>
 <path d="M284.0,267.0 L250.0,267.0" stroke="#0b6e4f" stroke-width="2" fill="none" marker-end="url(#arrowG)"/>
-<text x="776" y="360" font-size="11" fill="#52606d" text-anchor="end">CARSI · Timber Floor Assessment and Restoration · schematic, not to scale</text>
+<text x="776" y="360" font-size="11" fill="#52606d" text-anchor="end">CARSI · schematic, not to scale · figures: Lesson 2.1 sources; the rest: general trade practice</text>
 </svg>

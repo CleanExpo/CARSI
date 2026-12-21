@@ -24,3 +24,5 @@ Use at each numbered point on every visit.
 Job: ______________________  Date: ____________  Technician: ____________________
 
 This field tool supports the lesson. It does not replace a manufacturer's instructions, an SDS or a site's own rules.
+
+_Figures on this card come from the sources listed in Lesson 3.1; everything else on it is general trade practice, not a quote from a standard._

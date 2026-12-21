@@ -11,7 +11,7 @@ One row per point per visit.
 - [ ] Reference point readings on the same visit
 - [ ] Oven-dry sample result, if taken
 - [ ] Any reading at or above fibre saturation: marked 'very wet'
-- [ ] Pinless on a cupped board: gap under the meter noted (a gap reads low)
+- [ ] Pinless on a cupped board: checked with a pin meter
 
 | Visit date | Point | Pin or pinless | Depth (mm) | Reading (%) | Corrected (%) | Reference (%) |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -25,3 +25,5 @@ One row per point per visit.
 Job: ______________________  Date: ____________  Technician: ____________________
 
 This field tool supports the lesson. It does not replace a manufacturer's instructions, an SDS or a site's own rules.
+
+_Figures on this card come from the sources listed in Lesson 4.1; everything else on it is general trade practice, not a quote from a standard._
