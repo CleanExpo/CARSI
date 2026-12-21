@@ -5,12 +5,21 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { PurchaseSurvey } from '@/components/lms/PurchaseSurvey';
+import { PaymentCheckNotice } from '@/components/payment-confirmation/PaymentCheckNotice';
 import { apiClient, ApiClientError } from '@/lib/api/client';
 import { buildGuestPasswordSetupPath, isSafeInternalPath } from '@/lib/auth/guest-recovery-path';
+import type { PaymentCheckState } from '@/lib/payment-confirmation';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 type Phase = 'confirming' | 'guest_setup' | 'done' | 'error';
+/** Why the page could not confirm (UNI-4231): drives the shared neutral wording. */
+type NoticeState = Exclude<PaymentCheckState, 'confirmed'>;
+
+/** The paid-session lookup answers 400 for a wrong or unfinished session, 503/5xx when it cannot check. */
+function lookupFailureState(status: number): NoticeState {
+  return status === 503 || status >= 500 ? 'unavailable' : 'not_found';
+}
 
 export function PaymentSuccessClient({ surveyEnabled = false }: { surveyEnabled?: boolean } = {}) {
   const router = useRouter();
@@ -20,6 +29,7 @@ export function PaymentSuccessClient({ surveyEnabled = false }: { surveyEnabled?
 
   const [phase, setPhase] = useState<Phase>('confirming');
   const [confirmError, setConfirmError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<NoticeState>('not_found');
   const [sessionEmail, setSessionEmail] = useState('');
   const [fullName, setFullName] = useState('');
   const [password, setPassword] = useState('');
@@ -52,8 +62,8 @@ export function PaymentSuccessClient({ surveyEnabled = false }: { surveyEnabled?
 
     (async () => {
       if (!sessionId && !slug) {
+        setNotice('missing');
         setPhase('error');
-        setConfirmError('Missing payment session.');
         return;
       }
 
@@ -72,14 +82,13 @@ export function PaymentSuccessClient({ surveyEnabled = false }: { surveyEnabled?
         // A 401/403 means "not logged in" → fall through to guest checkout
         // completion below. Any other failure (5xx, timeout, network) is a real
         // error on a payment path and must NOT be silently treated as a guest:
-        // surface it so the buyer knows their enrolment didn't confirm.
+        // surface it so the buyer knows their enrolment didn't confirm. It is an
+        // unavailable check, never a confirmation and never "not paid" (UNI-4231).
         const status = err instanceof ApiClientError ? err.status : 0;
         if (status !== 401 && status !== 403) {
           if (!cancelled) {
+            setNotice('unavailable');
             setPhase('error');
-            setConfirmError(
-              'We could not confirm your enrolment. Your payment is safe — please contact support if this persists.'
-            );
           }
           return;
         }
@@ -88,22 +97,21 @@ export function PaymentSuccessClient({ surveyEnabled = false }: { surveyEnabled?
 
       if (!sessionId) {
         if (!cancelled) {
+          setNotice('missing');
           setPhase('error');
-          setConfirmError('Sign in or complete account setup below.');
         }
         return;
       }
 
+      let lookupFailure: NoticeState = 'not_found';
       try {
-        const info = await fetch(
+        const res = await fetch(
           `/api/lms/checkout/session?session_id=${encodeURIComponent(sessionId)}`
-        ).then(
-          (r) =>
-            r.json() as Promise<{
-              email?: string;
-              guest_checkout?: boolean;
-            }>
         );
+        const info = res.ok
+          ? ((await res.json().catch(() => ({}))) as { email?: string; guest_checkout?: boolean })
+          : {};
+        if (!res.ok) lookupFailure = lookupFailureState(res.status);
         if (!cancelled && info.email) {
           setSessionEmail(info.email);
           const stored = sessionStorage.getItem('carsi_guest_checkout');
@@ -119,12 +127,13 @@ export function PaymentSuccessClient({ surveyEnabled = false }: { surveyEnabled?
           return;
         }
       } catch {
-        /* fall through */
+        // Network failure: the buyer may well have paid.
+        lookupFailure = 'unavailable';
       }
 
       if (!cancelled) {
+        setNotice(lookupFailure);
         setPhase('error');
-        setConfirmError('We could not verify enrolment. Contact support@carsi.com.au');
       }
     })();
 
@@ -232,20 +241,34 @@ export function PaymentSuccessClient({ surveyEnabled = false }: { surveyEnabled?
     );
   }
 
+  if (phase === 'error') {
+    // UNI-4231 (LB-D3): the server did not confirm, so no tick and no "Payment successful".
+    return (
+      <main className="flex min-h-[60vh] items-center justify-center px-4">
+        <Card className="w-full max-w-md border-[0.5px] border-white/6 bg-[#050505]">
+          <CardContent className="p-8 text-center">
+            <PaymentCheckNotice
+              state={notice}
+              headingClassName="mb-2 text-2xl font-bold text-white"
+              bodyClassName="mb-2 text-sm text-white/60"
+              linkClassName="text-[#2490ed] underline underline-offset-2"
+            />
+          </CardContent>
+        </Card>
+      </main>
+    );
+  }
+
   return (
     <main className="flex min-h-[60vh] items-center justify-center px-4">
       <Card className="w-full max-w-md border-[0.5px] border-white/6 bg-[#050505]">
         <CardContent className="p-8 text-center">
-          <div className="mb-4 text-4xl">&#10003;</div>
+          {phase === 'done' ? <div className="mb-4 text-4xl">&#10003;</div> : null}
           <h1 className="mb-2 text-2xl font-bold text-white">
             {phase === 'confirming' ? 'Confirming enrolment…' : 'Payment successful'}
           </h1>
           <p className="mb-2 text-white/60">
-            {phase === 'done' && learnUrl
-              ? 'Taking you to your first lesson…'
-              : phase === 'confirming'
-                ? 'Please wait a moment.'
-                : (confirmError ?? 'Redirecting…')}
+            {phase === 'done' && learnUrl ? 'Taking you to your first lesson…' : 'Please wait a moment.'}
           </p>
         </CardContent>
       </Card>

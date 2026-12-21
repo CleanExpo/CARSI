@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 import { getStripeClient } from '@/lib/api/stripe';
+import { classifyCheckoutLookupError } from '@/lib/payment-confirmation';
 
 /** GET /api/lms/checkout/session?session_id= — paid session email for guest account setup (no auth). */
 export async function GET(request: NextRequest) {
@@ -31,7 +32,13 @@ export async function GET(request: NextRequest) {
         ? Number.parseInt(session.metadata.team_seat_count, 10)
         : undefined,
     });
-  } catch {
+  } catch (error) {
+    // Only "Stripe has no such session" is a wrong link. An outage, rate limit or network
+    // failure is a 503 so the payment page never treats a real buyer's link as invalid
+    // (UNI-4231).
+    if (classifyCheckoutLookupError(error) === 'unavailable') {
+      return NextResponse.json({ detail: 'Payment check unavailable' }, { status: 503 });
+    }
     return NextResponse.json({ detail: 'Invalid session' }, { status: 400 });
   }
 }
