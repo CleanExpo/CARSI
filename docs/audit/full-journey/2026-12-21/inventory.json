@@ -1,0 +1,5174 @@
+{
+ "repo": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-uni4148",
+ "summary": {
+  "placeholder": 120,
+  "buttons": 130,
+  "page": 189,
+  "api": 209,
+  "form": 72,
+  "unlinked_page": 35,
+  "integration": 8
+ },
+ "rows": [
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "prisma.config.ts",
+   "details": "line 7: placeholder",
+   "id": "INV-0001"
+  },
+  {
+   "kind": "placeholder",
+   "route": "/sitemap",
+   "file": "app/sitemap.ts",
+   "details": "line 148: coming soon",
+   "id": "INV-0002"
+  },
+  {
+   "kind": "buttons",
+   "route": "/error",
+   "file": "app/error.tsx",
+   "details": "1",
+   "id": "INV-0003"
+  },
+  {
+   "kind": "page",
+   "route": "/",
+   "file": "app/page.tsx",
+   "id": "INV-0004"
+  },
+  {
+   "kind": "buttons",
+   "route": "/global-error",
+   "file": "app/global-error.tsx",
+   "details": "1",
+   "id": "INV-0005"
+  },
+  {
+   "kind": "api",
+   "route": "/llms.txt",
+   "file": "app/llms.txt/route.ts",
+   "details": "GET",
+   "id": "INV-0006"
+  },
+  {
+   "kind": "api",
+   "route": "/indexnow-key.txt",
+   "file": "app/indexnow-key.txt/route.ts",
+   "details": "GET",
+   "id": "INV-0007"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/coaching",
+   "file": "app/(coaching-portal)/dashboard/coaching/page.tsx",
+   "id": "INV-0008"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/coaching/progress",
+   "file": "app/(coaching-portal)/dashboard/coaching/progress/page.tsx",
+   "id": "INV-0009"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/coaching/plan",
+   "file": "app/(coaching-portal)/dashboard/coaching/plan/page.tsx",
+   "id": "INV-0010"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/coaching/tradehall",
+   "file": "app/(coaching-portal)/dashboard/coaching/tradehall/page.tsx",
+   "id": "INV-0011"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/coaching/resources",
+   "file": "app/(coaching-portal)/dashboard/coaching/resources/page.tsx",
+   "id": "INV-0012"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/coaching/sessions",
+   "file": "app/(coaching-portal)/dashboard/coaching/sessions/page.tsx",
+   "id": "INV-0013"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/coaching/actions",
+   "file": "app/(coaching-portal)/dashboard/coaching/actions/page.tsx",
+   "id": "INV-0014"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/coaching/marketing",
+   "file": "app/(coaching-portal)/dashboard/coaching/marketing/page.tsx",
+   "id": "INV-0015"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/coaching/services",
+   "file": "app/(coaching-portal)/dashboard/coaching/services/page.tsx",
+   "id": "INV-0016"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/coaching/billing",
+   "file": "app/(coaching-portal)/dashboard/coaching/billing/page.tsx",
+   "id": "INV-0017"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/coaching/onboarding/submit",
+   "file": "app/(coaching-portal)/dashboard/coaching/onboarding/submit/page.tsx",
+   "id": "INV-0018"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/coaching/onboarding/assessment",
+   "file": "app/(coaching-portal)/dashboard/coaching/onboarding/assessment/page.tsx",
+   "id": "INV-0019"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/coaching/onboarding/profile",
+   "file": "app/(coaching-portal)/dashboard/coaching/onboarding/profile/page.tsx",
+   "id": "INV-0020"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/coaching/onboarding/packet",
+   "file": "app/(coaching-portal)/dashboard/coaching/onboarding/packet/page.tsx",
+   "id": "INV-0021"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/coaching/session",
+   "file": "app/(coaching-portal)/dashboard/coaching/session/page.tsx",
+   "id": "INV-0022"
+  },
+  {
+   "kind": "api",
+   "route": "/mcp",
+   "file": "app/mcp/route.ts",
+   "details": "GET,POST",
+   "id": "INV-0023"
+  },
+  {
+   "kind": "page",
+   "route": "/unsubscribe",
+   "file": "app/unsubscribe/page.tsx",
+   "id": "INV-0024"
+  },
+  {
+   "kind": "buttons",
+   "route": "/unsubscribe",
+   "file": "app/unsubscribe/page.tsx",
+   "details": "2",
+   "id": "INV-0025"
+  },
+  {
+   "kind": "api",
+   "route": "/md/home",
+   "file": "app/md/home/route.ts",
+   "details": "GET",
+   "id": "INV-0026"
+  },
+  {
+   "kind": "api",
+   "route": "/md/enrol/[slug]",
+   "file": "app/md/enrol/[slug]/route.ts",
+   "details": "GET",
+   "id": "INV-0027"
+  },
+  {
+   "kind": "api",
+   "route": "/md/courses",
+   "file": "app/md/courses/route.ts",
+   "details": "GET",
+   "id": "INV-0028"
+  },
+  {
+   "kind": "api",
+   "route": "/md/courses/[slug]",
+   "file": "app/md/courses/[slug]/route.ts",
+   "details": "GET",
+   "id": "INV-0029"
+  },
+  {
+   "kind": "api",
+   "route": "/md/cec",
+   "file": "app/md/cec/route.ts",
+   "details": "GET",
+   "id": "INV-0030"
+  },
+  {
+   "kind": "api",
+   "route": "/md/membership",
+   "file": "app/md/membership/route.ts",
+   "details": "GET",
+   "id": "INV-0031"
+  },
+  {
+   "kind": "page",
+   "route": "/research",
+   "file": "app/(public)/research/page.tsx",
+   "id": "INV-0032"
+  },
+  {
+   "kind": "placeholder",
+   "route": "/research",
+   "file": "app/(public)/research/page.tsx",
+   "details": "line 204: placeholder",
+   "id": "INV-0033"
+  },
+  {
+   "kind": "page",
+   "route": "/research/[slug]",
+   "file": "app/(public)/research/[slug]/page.tsx",
+   "id": "INV-0034"
+  },
+  {
+   "kind": "page",
+   "route": "/workshops/carpet-cleaning",
+   "file": "app/(public)/workshops/carpet-cleaning/page.tsx",
+   "id": "INV-0035"
+  },
+  {
+   "kind": "page",
+   "route": "/avian-influenza-readiness",
+   "file": "app/(public)/avian-influenza-readiness/page.tsx",
+   "id": "INV-0036"
+  },
+  {
+   "kind": "page",
+   "route": "/contact",
+   "file": "app/(public)/contact/page.tsx",
+   "id": "INV-0037"
+  },
+  {
+   "kind": "page",
+   "route": "/tools",
+   "file": "app/(public)/tools/page.tsx",
+   "id": "INV-0038"
+  },
+  {
+   "kind": "page",
+   "route": "/calendar",
+   "file": "app/(public)/calendar/page.tsx",
+   "id": "INV-0039"
+  },
+  {
+   "kind": "page",
+   "route": "/calendar/[id]",
+   "file": "app/(public)/calendar/[id]/page.tsx",
+   "id": "INV-0040"
+  },
+  {
+   "kind": "page",
+   "route": "/ccw-brisbane",
+   "file": "app/(public)/ccw-brisbane/page.tsx",
+   "id": "INV-0041"
+  },
+  {
+   "kind": "page",
+   "route": "/privacy",
+   "file": "app/(public)/privacy/page.tsx",
+   "id": "INV-0042"
+  },
+  {
+   "kind": "page",
+   "route": "/testimonials",
+   "file": "app/(public)/testimonials/page.tsx",
+   "id": "INV-0043"
+  },
+  {
+   "kind": "page",
+   "route": "/submit",
+   "file": "app/(public)/submit/page.tsx",
+   "id": "INV-0044"
+  },
+  {
+   "kind": "page",
+   "route": "/submit/[type]",
+   "file": "app/(public)/submit/[type]/page.tsx",
+   "id": "INV-0045"
+  },
+  {
+   "kind": "page",
+   "route": "/submit/[type]/success",
+   "file": "app/(public)/submit/[type]/success/page.tsx",
+   "id": "INV-0046"
+  },
+  {
+   "kind": "page",
+   "route": "/interactive-learning",
+   "file": "app/(public)/interactive-learning/page.tsx",
+   "id": "INV-0047"
+  },
+  {
+   "kind": "page",
+   "route": "/interactive-learning/[experienceId]",
+   "file": "app/(public)/interactive-learning/[experienceId]/page.tsx",
+   "id": "INV-0048"
+  },
+  {
+   "kind": "placeholder",
+   "route": "/interactive-learning/[experienceId]",
+   "file": "app/(public)/interactive-learning/[experienceId]/page.tsx",
+   "details": "line 50: coming soon",
+   "id": "INV-0049"
+  },
+  {
+   "kind": "page",
+   "route": "/verify/credential/[credentialId]",
+   "file": "app/(public)/verify/credential/[credentialId]/page.tsx",
+   "id": "INV-0050"
+  },
+  {
+   "kind": "page",
+   "route": "/verify/training-record",
+   "file": "app/(public)/verify/training-record/page.tsx",
+   "id": "INV-0051"
+  },
+  {
+   "kind": "page",
+   "route": "/refund-policy",
+   "file": "app/(public)/refund-policy/page.tsx",
+   "id": "INV-0052"
+  },
+  {
+   "kind": "page",
+   "route": "/resources",
+   "file": "app/(public)/resources/page.tsx",
+   "id": "INV-0053"
+  },
+  {
+   "kind": "page",
+   "route": "/resources/government-restoration-panels",
+   "file": "app/(public)/resources/government-restoration-panels/page.tsx",
+   "id": "INV-0054"
+  },
+  {
+   "kind": "page",
+   "route": "/ccw-melbourne",
+   "file": "app/(public)/ccw-melbourne/page.tsx",
+   "id": "INV-0055"
+  },
+  {
+   "kind": "page",
+   "route": "/designations",
+   "file": "app/(public)/designations/page.tsx",
+   "id": "INV-0056"
+  },
+  {
+   "kind": "page",
+   "route": "/designations/[slug]",
+   "file": "app/(public)/designations/[slug]/page.tsx",
+   "id": "INV-0057"
+  },
+  {
+   "kind": "page",
+   "route": "/mcp-server",
+   "file": "app/(public)/mcp-server/page.tsx",
+   "id": "INV-0058"
+  },
+  {
+   "kind": "page",
+   "route": "/terms",
+   "file": "app/(public)/terms/page.tsx",
+   "id": "INV-0059"
+  },
+  {
+   "kind": "page",
+   "route": "/industries",
+   "file": "app/(public)/industries/page.tsx",
+   "id": "INV-0060"
+  },
+  {
+   "kind": "page",
+   "route": "/industries/hospitality",
+   "file": "app/(public)/industries/hospitality/page.tsx",
+   "id": "INV-0061"
+  },
+  {
+   "kind": "page",
+   "route": "/industries/emergency-management",
+   "file": "app/(public)/industries/emergency-management/page.tsx",
+   "id": "INV-0062"
+  },
+  {
+   "kind": "page",
+   "route": "/industries/facility-management",
+   "file": "app/(public)/industries/facility-management/page.tsx",
+   "id": "INV-0063"
+  },
+  {
+   "kind": "page",
+   "route": "/industries/caravan-parks",
+   "file": "app/(public)/industries/caravan-parks/page.tsx",
+   "id": "INV-0064"
+  },
+  {
+   "kind": "page",
+   "route": "/industries/data-centres",
+   "file": "app/(public)/industries/data-centres/page.tsx",
+   "id": "INV-0065"
+  },
+  {
+   "kind": "page",
+   "route": "/industries/healthcare",
+   "file": "app/(public)/industries/healthcare/page.tsx",
+   "id": "INV-0066"
+  },
+  {
+   "kind": "page",
+   "route": "/industries/plumbing-trades",
+   "file": "app/(public)/industries/plumbing-trades/page.tsx",
+   "id": "INV-0067"
+  },
+  {
+   "kind": "page",
+   "route": "/industries/education",
+   "file": "app/(public)/industries/education/page.tsx",
+   "id": "INV-0068"
+  },
+  {
+   "kind": "page",
+   "route": "/industries/real-estate",
+   "file": "app/(public)/industries/real-estate/page.tsx",
+   "id": "INV-0069"
+  },
+  {
+   "kind": "page",
+   "route": "/industries/transport-logistics",
+   "file": "app/(public)/industries/transport-logistics/page.tsx",
+   "id": "INV-0070"
+  },
+  {
+   "kind": "page",
+   "route": "/industries/retail",
+   "file": "app/(public)/industries/retail/page.tsx",
+   "id": "INV-0071"
+  },
+  {
+   "kind": "page",
+   "route": "/industries/ndis-disability",
+   "file": "app/(public)/industries/ndis-disability/page.tsx",
+   "id": "INV-0072"
+  },
+  {
+   "kind": "page",
+   "route": "/industries/mining",
+   "file": "app/(public)/industries/mining/page.tsx",
+   "id": "INV-0073"
+  },
+  {
+   "kind": "page",
+   "route": "/industries/strata",
+   "file": "app/(public)/industries/strata/page.tsx",
+   "id": "INV-0074"
+  },
+  {
+   "kind": "page",
+   "route": "/industries/gyms-fitness",
+   "file": "app/(public)/industries/gyms-fitness/page.tsx",
+   "id": "INV-0075"
+  },
+  {
+   "kind": "page",
+   "route": "/industries/property-management",
+   "file": "app/(public)/industries/property-management/page.tsx",
+   "id": "INV-0076"
+  },
+  {
+   "kind": "page",
+   "route": "/industries/museums-cultural",
+   "file": "app/(public)/industries/museums-cultural/page.tsx",
+   "id": "INV-0077"
+  },
+  {
+   "kind": "page",
+   "route": "/industries/childcare",
+   "file": "app/(public)/industries/childcare/page.tsx",
+   "id": "INV-0078"
+  },
+  {
+   "kind": "page",
+   "route": "/industries/construction",
+   "file": "app/(public)/industries/construction/page.tsx",
+   "id": "INV-0079"
+  },
+  {
+   "kind": "page",
+   "route": "/industries/food-processing",
+   "file": "app/(public)/industries/food-processing/page.tsx",
+   "id": "INV-0080"
+  },
+  {
+   "kind": "page",
+   "route": "/industries/government-defence",
+   "file": "app/(public)/industries/government-defence/page.tsx",
+   "id": "INV-0081"
+  },
+  {
+   "kind": "page",
+   "route": "/industries/commercial-cleaning",
+   "file": "app/(public)/industries/commercial-cleaning/page.tsx",
+   "id": "INV-0082"
+  },
+  {
+   "kind": "page",
+   "route": "/industries/insurance",
+   "file": "app/(public)/industries/insurance/page.tsx",
+   "id": "INV-0083"
+  },
+  {
+   "kind": "page",
+   "route": "/industries/aged-care",
+   "file": "app/(public)/industries/aged-care/page.tsx",
+   "id": "INV-0084"
+  },
+  {
+   "kind": "page",
+   "route": "/ccw-sydney",
+   "file": "app/(public)/ccw-sydney/page.tsx",
+   "id": "INV-0085"
+  },
+  {
+   "kind": "page",
+   "route": "/about",
+   "file": "app/(public)/about/page.tsx",
+   "id": "INV-0086"
+  },
+  {
+   "kind": "page",
+   "route": "/youtube",
+   "file": "app/(public)/youtube/page.tsx",
+   "id": "INV-0087"
+  },
+  {
+   "kind": "placeholder",
+   "route": "/youtube",
+   "file": "app/(public)/youtube/page.tsx",
+   "details": "line 312: placeholder",
+   "id": "INV-0088"
+  },
+  {
+   "kind": "page",
+   "route": "/ccw-truckmount-operations",
+   "file": "app/(public)/ccw-truckmount-operations/page.tsx",
+   "id": "INV-0089"
+  },
+  {
+   "kind": "page",
+   "route": "/case-studies/ccw",
+   "file": "app/(public)/case-studies/ccw/page.tsx",
+   "id": "INV-0090"
+  },
+  {
+   "kind": "placeholder",
+   "route": "/case-studies/ccw",
+   "file": "app/(public)/case-studies/ccw/page.tsx",
+   "details": "line 217: placeholder",
+   "id": "INV-0091"
+  },
+  {
+   "kind": "buttons",
+   "route": "/subscribe/SubscribeCta",
+   "file": "app/(public)/subscribe/SubscribeCta.tsx",
+   "details": "2",
+   "id": "INV-0092"
+  },
+  {
+   "kind": "placeholder",
+   "route": "/subscribe/SubscribeCta",
+   "file": "app/(public)/subscribe/SubscribeCta.tsx",
+   "details": "line 13: coming soon",
+   "id": "INV-0093"
+  },
+  {
+   "kind": "page",
+   "route": "/subscribe",
+   "file": "app/(public)/subscribe/page.tsx",
+   "id": "INV-0094"
+  },
+  {
+   "kind": "page",
+   "route": "/subscribe/success",
+   "file": "app/(public)/subscribe/success/page.tsx",
+   "id": "INV-0095"
+  },
+  {
+   "kind": "page",
+   "route": "/programs/owner-circle",
+   "file": "app/(public)/programs/owner-circle/page.tsx",
+   "id": "INV-0096"
+  },
+  {
+   "kind": "page",
+   "route": "/programs/owner-circle/success",
+   "file": "app/(public)/programs/owner-circle/success/page.tsx",
+   "id": "INV-0097"
+  },
+  {
+   "kind": "page",
+   "route": "/review-policy",
+   "file": "app/(public)/review-policy/page.tsx",
+   "id": "INV-0098"
+  },
+  {
+   "kind": "page",
+   "route": "/courses",
+   "file": "app/(public)/courses/page.tsx",
+   "id": "INV-0099"
+  },
+  {
+   "kind": "page",
+   "route": "/courses/[slug]",
+   "file": "app/(public)/courses/[slug]/page.tsx",
+   "id": "INV-0100"
+  },
+  {
+   "kind": "page",
+   "route": "/courses/[slug]/enrol",
+   "file": "app/(public)/courses/[slug]/enrol/page.tsx",
+   "id": "INV-0101"
+  },
+  {
+   "kind": "form",
+   "route": "/courses/[slug]/payment-success/PaymentSuccessClient",
+   "file": "app/(public)/courses/[slug]/payment-success/PaymentSuccessClient.tsx",
+   "details": "line 201",
+   "id": "INV-0102"
+  },
+  {
+   "kind": "form",
+   "route": "/courses/[slug]/payment-success/PaymentSuccessClient",
+   "file": "app/(public)/courses/[slug]/payment-success/PaymentSuccessClient.tsx",
+   "details": "line 201",
+   "id": "INV-0103"
+  },
+  {
+   "kind": "buttons",
+   "route": "/courses/[slug]/payment-success/PaymentSuccessClient",
+   "file": "app/(public)/courses/[slug]/payment-success/PaymentSuccessClient.tsx",
+   "details": "1",
+   "id": "INV-0104"
+  },
+  {
+   "kind": "page",
+   "route": "/courses/[slug]/payment-success",
+   "file": "app/(public)/courses/[slug]/payment-success/page.tsx",
+   "id": "INV-0105"
+  },
+  {
+   "kind": "page",
+   "route": "/courses/water-damage-restoration-fundamentals/interactive-pilot",
+   "file": "app/(public)/courses/water-damage-restoration-fundamentals/interactive-pilot/page.tsx",
+   "id": "INV-0106"
+  },
+  {
+   "kind": "page",
+   "route": "/start-carpet-cleaning-business",
+   "file": "app/(public)/start-carpet-cleaning-business/page.tsx",
+   "id": "INV-0107"
+  },
+  {
+   "kind": "page",
+   "route": "/start-carpet-cleaning-business/[slug]",
+   "file": "app/(public)/start-carpet-cleaning-business/[slug]/page.tsx",
+   "id": "INV-0108"
+  },
+  {
+   "kind": "form",
+   "route": "/ai-website/LeadMachine",
+   "file": "app/(public)/ai-website/LeadMachine.tsx",
+   "details": "line 59",
+   "id": "INV-0109"
+  },
+  {
+   "kind": "form",
+   "route": "/ai-website/LeadMachine",
+   "file": "app/(public)/ai-website/LeadMachine.tsx",
+   "details": "line 59",
+   "id": "INV-0110"
+  },
+  {
+   "kind": "buttons",
+   "route": "/ai-website/LeadMachine",
+   "file": "app/(public)/ai-website/LeadMachine.tsx",
+   "details": "1",
+   "id": "INV-0111"
+  },
+  {
+   "kind": "form",
+   "route": "/ai-website/Advisor",
+   "file": "app/(public)/ai-website/Advisor.tsx",
+   "details": "line 82",
+   "id": "INV-0112"
+  },
+  {
+   "kind": "form",
+   "route": "/ai-website/Advisor",
+   "file": "app/(public)/ai-website/Advisor.tsx",
+   "details": "line 84",
+   "id": "INV-0113"
+  },
+  {
+   "kind": "buttons",
+   "route": "/ai-website/Advisor",
+   "file": "app/(public)/ai-website/Advisor.tsx",
+   "details": "2",
+   "id": "INV-0114"
+  },
+  {
+   "kind": "page",
+   "route": "/ai-website",
+   "file": "app/(public)/ai-website/page.tsx",
+   "id": "INV-0115"
+  },
+  {
+   "kind": "page",
+   "route": "/news",
+   "file": "app/(public)/news/page.tsx",
+   "id": "INV-0116"
+  },
+  {
+   "kind": "placeholder",
+   "route": "/news",
+   "file": "app/(public)/news/page.tsx",
+   "details": "line 286: placeholder",
+   "id": "INV-0117"
+  },
+  {
+   "kind": "page",
+   "route": "/support",
+   "file": "app/(public)/support/page.tsx",
+   "id": "INV-0118"
+  },
+  {
+   "kind": "page",
+   "route": "/iicrc-cec-courses",
+   "file": "app/(public)/iicrc-cec-courses/page.tsx",
+   "id": "INV-0119"
+  },
+  {
+   "kind": "page",
+   "route": "/teams/join",
+   "file": "app/(public)/teams/join/page.tsx",
+   "id": "INV-0120"
+  },
+  {
+   "kind": "page",
+   "route": "/professional-directory",
+   "file": "app/(public)/professional-directory/page.tsx",
+   "id": "INV-0121"
+  },
+  {
+   "kind": "placeholder",
+   "route": "/professional-directory",
+   "file": "app/(public)/professional-directory/page.tsx",
+   "details": "line 22: placeholder",
+   "id": "INV-0122"
+  },
+  {
+   "kind": "placeholder",
+   "route": "/professional-directory",
+   "file": "app/(public)/professional-directory/page.tsx",
+   "details": "line 33: coming soon",
+   "id": "INV-0123"
+  },
+  {
+   "kind": "page",
+   "route": "/podcast",
+   "file": "app/(public)/podcast/page.tsx",
+   "id": "INV-0124"
+  },
+  {
+   "kind": "placeholder",
+   "route": "/podcast",
+   "file": "app/(public)/podcast/page.tsx",
+   "details": "line 231: placeholder",
+   "id": "INV-0125"
+  },
+  {
+   "kind": "page",
+   "route": "/role-guides",
+   "file": "app/(public)/role-guides/page.tsx",
+   "id": "INV-0126"
+  },
+  {
+   "kind": "page",
+   "route": "/role-guides/property-and-strata-managers",
+   "file": "app/(public)/role-guides/property-and-strata-managers/page.tsx",
+   "id": "INV-0127"
+  },
+  {
+   "kind": "page",
+   "route": "/role-guides/commercial-cleaning-contractors",
+   "file": "app/(public)/role-guides/commercial-cleaning-contractors/page.tsx",
+   "id": "INV-0128"
+  },
+  {
+   "kind": "page",
+   "route": "/role-guides/nsw-builders",
+   "file": "app/(public)/role-guides/nsw-builders/page.tsx",
+   "id": "INV-0129"
+  },
+  {
+   "kind": "page",
+   "route": "/role-guides/facility-managers",
+   "file": "app/(public)/role-guides/facility-managers/page.tsx",
+   "id": "INV-0130"
+  },
+  {
+   "kind": "page",
+   "route": "/role-guides/insurance-claims-staff",
+   "file": "app/(public)/role-guides/insurance-claims-staff/page.tsx",
+   "id": "INV-0131"
+  },
+  {
+   "kind": "page",
+   "route": "/role-guides/healthcare-facilities",
+   "file": "app/(public)/role-guides/healthcare-facilities/page.tsx",
+   "id": "INV-0132"
+  },
+  {
+   "kind": "page",
+   "route": "/jobs",
+   "file": "app/(public)/jobs/page.tsx",
+   "id": "INV-0133"
+  },
+  {
+   "kind": "placeholder",
+   "route": "/jobs",
+   "file": "app/(public)/jobs/page.tsx",
+   "details": "line 291: placeholder",
+   "id": "INV-0134"
+  },
+  {
+   "kind": "page",
+   "route": "/jobs/submit",
+   "file": "app/(public)/jobs/submit/page.tsx",
+   "id": "INV-0135"
+  },
+  {
+   "kind": "form",
+   "route": "/jobs/submit",
+   "file": "app/(public)/jobs/submit/page.tsx",
+   "details": "line 199",
+   "id": "INV-0136"
+  },
+  {
+   "kind": "form",
+   "route": "/jobs/submit",
+   "file": "app/(public)/jobs/submit/page.tsx",
+   "details": "line 199",
+   "id": "INV-0137"
+  },
+  {
+   "kind": "buttons",
+   "route": "/jobs/submit",
+   "file": "app/(public)/jobs/submit/page.tsx",
+   "details": "2",
+   "id": "INV-0138"
+  },
+  {
+   "kind": "page",
+   "route": "/jobs/[id]",
+   "file": "app/(public)/jobs/[id]/page.tsx",
+   "id": "INV-0139"
+  },
+  {
+   "kind": "page",
+   "route": "/ideas",
+   "file": "app/(public)/ideas/page.tsx",
+   "id": "INV-0140"
+  },
+  {
+   "kind": "page",
+   "route": "/events/ccw-roadshow",
+   "file": "app/(public)/events/ccw-roadshow/page.tsx",
+   "id": "INV-0141"
+  },
+  {
+   "kind": "page",
+   "route": "/events/ccw-roadshow/success",
+   "file": "app/(public)/events/ccw-roadshow/success/page.tsx",
+   "id": "INV-0142"
+  },
+  {
+   "kind": "page",
+   "route": "/events/ccw-roadshow/checkin",
+   "file": "app/(public)/events/ccw-roadshow/checkin/page.tsx",
+   "id": "INV-0143"
+  },
+  {
+   "kind": "page",
+   "route": "/restoration-training-cost-australia",
+   "file": "app/(public)/restoration-training-cost-australia/page.tsx",
+   "id": "INV-0144"
+  },
+  {
+   "kind": "page",
+   "route": "/authority",
+   "file": "app/(public)/authority/page.tsx",
+   "id": "INV-0145"
+  },
+  {
+   "kind": "page",
+   "route": "/iicrc-cec-hours-online-australia",
+   "file": "app/(public)/iicrc-cec-hours-online-australia/page.tsx",
+   "id": "INV-0146"
+  },
+  {
+   "kind": "page",
+   "route": "/pricing",
+   "file": "app/(public)/pricing/page.tsx",
+   "id": "INV-0147"
+  },
+  {
+   "kind": "placeholder",
+   "route": "/pricing",
+   "file": "app/(public)/pricing/page.tsx",
+   "details": "line 35: coming soon",
+   "id": "INV-0148"
+  },
+  {
+   "kind": "placeholder",
+   "route": "/pricing",
+   "file": "app/(public)/pricing/page.tsx",
+   "details": "line 52: coming soon",
+   "id": "INV-0149"
+  },
+  {
+   "kind": "placeholder",
+   "route": "/pricing",
+   "file": "app/(public)/pricing/page.tsx",
+   "details": "line 105: coming soon",
+   "id": "INV-0150"
+  },
+  {
+   "kind": "page",
+   "route": "/pathways",
+   "file": "app/(public)/pathways/page.tsx",
+   "id": "INV-0151"
+  },
+  {
+   "kind": "page",
+   "route": "/pathways/[slug]",
+   "file": "app/(public)/pathways/[slug]/page.tsx",
+   "id": "INV-0152"
+  },
+  {
+   "kind": "page",
+   "route": "/membership/enrol",
+   "file": "app/(public)/membership/enrol/page.tsx",
+   "id": "INV-0153"
+  },
+  {
+   "kind": "page",
+   "route": "/registrant-hub",
+   "file": "app/(public)/registrant-hub/page.tsx",
+   "id": "INV-0154"
+  },
+  {
+   "kind": "page",
+   "route": "/ccw-training",
+   "file": "app/(public)/ccw-training/page.tsx",
+   "id": "INV-0155"
+  },
+  {
+   "kind": "page",
+   "route": "/ccw-training/success",
+   "file": "app/(public)/ccw-training/success/page.tsx",
+   "id": "INV-0156"
+  },
+  {
+   "kind": "page",
+   "route": "/ccw-training/partner-demo",
+   "file": "app/(public)/ccw-training/partner-demo/page.tsx",
+   "id": "INV-0157"
+  },
+  {
+   "kind": "page",
+   "route": "/credentials/[credentialId]",
+   "file": "app/(public)/credentials/[credentialId]/page.tsx",
+   "id": "INV-0158"
+  },
+  {
+   "kind": "page",
+   "route": "/developers",
+   "file": "app/(public)/developers/page.tsx",
+   "id": "INV-0159"
+  },
+  {
+   "kind": "api",
+   "route": "/api/v1/connections/status",
+   "file": "app/api/v1/connections/status/route.ts",
+   "details": "GET",
+   "id": "INV-0160"
+  },
+  {
+   "kind": "api",
+   "route": "/api/image-proxy",
+   "file": "app/api/image-proxy/route.ts",
+   "details": "GET",
+   "id": "INV-0161"
+  },
+  {
+   "kind": "api",
+   "route": "/api/contact",
+   "file": "app/api/contact/route.ts",
+   "details": "POST",
+   "id": "INV-0162"
+  },
+  {
+   "kind": "api",
+   "route": "/api/submit",
+   "file": "app/api/submit/route.ts",
+   "details": "POST",
+   "id": "INV-0163"
+  },
+  {
+   "kind": "api",
+   "route": "/api/auth/refresh",
+   "file": "app/api/auth/refresh/route.ts",
+   "details": "POST",
+   "id": "INV-0164"
+  },
+  {
+   "kind": "api",
+   "route": "/api/auth/logout",
+   "file": "app/api/auth/logout/route.ts",
+   "details": "GET,POST",
+   "id": "INV-0165"
+  },
+  {
+   "kind": "api",
+   "route": "/api/auth/verify-email",
+   "file": "app/api/auth/verify-email/route.ts",
+   "details": "POST",
+   "id": "INV-0166"
+  },
+  {
+   "kind": "api",
+   "route": "/api/auth/register",
+   "file": "app/api/auth/register/route.ts",
+   "details": "POST",
+   "id": "INV-0167"
+  },
+  {
+   "kind": "api",
+   "route": "/api/auth/me",
+   "file": "app/api/auth/me/route.ts",
+   "details": "GET",
+   "id": "INV-0168"
+  },
+  {
+   "kind": "api",
+   "route": "/api/auth/forgot-password",
+   "file": "app/api/auth/forgot-password/route.ts",
+   "details": "POST",
+   "id": "INV-0169"
+  },
+  {
+   "kind": "api",
+   "route": "/api/auth/reset-password",
+   "file": "app/api/auth/reset-password/route.ts",
+   "details": "POST",
+   "id": "INV-0170"
+  },
+  {
+   "kind": "api",
+   "route": "/api/auth/login",
+   "file": "app/api/auth/login/route.ts",
+   "details": "POST",
+   "id": "INV-0171"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/workshops/carpet-cleaning/participant-manual",
+   "file": "app/api/lms/workshops/carpet-cleaning/participant-manual/route.ts",
+   "details": "GET",
+   "id": "INV-0172"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/workshops/carpet-cleaning/instructor-manual",
+   "file": "app/api/lms/workshops/carpet-cleaning/instructor-manual/route.ts",
+   "details": "GET",
+   "id": "INV-0173"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/enrollments/guest-complete",
+   "file": "app/api/lms/enrollments/guest-complete/route.ts",
+   "details": "POST",
+   "id": "INV-0174"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/enrollments/confirm",
+   "file": "app/api/lms/enrollments/confirm/route.ts",
+   "details": "POST",
+   "id": "INV-0175"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/enrollments/[enrollmentId]/certificate",
+   "file": "app/api/lms/enrollments/[enrollmentId]/certificate/route.ts",
+   "details": "GET",
+   "id": "INV-0176"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/enrollments/guest-free",
+   "file": "app/api/lms/enrollments/guest-free/route.ts",
+   "details": "POST",
+   "id": "INV-0177"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/enrollments/me",
+   "file": "app/api/lms/enrollments/me/route.ts",
+   "details": "GET",
+   "id": "INV-0178"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/auth/me",
+   "file": "app/api/lms/auth/me/route.ts",
+   "details": "GET,PATCH",
+   "id": "INV-0179"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/auth/onboarding",
+   "file": "app/api/lms/auth/onboarding/route.ts",
+   "details": "POST",
+   "id": "INV-0180"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/[[...path]]",
+   "file": "app/api/lms/[[...path]]/route.ts",
+   "details": "DELETE,GET,PATCH,POST,PUT",
+   "id": "INV-0181"
+  },
+  {
+   "kind": "placeholder",
+   "route": "/api/lms/[[...path]]",
+   "file": "app/api/lms/[[...path]]/route.ts",
+   "details": "line 2: not implemented",
+   "id": "INV-0182"
+  },
+  {
+   "kind": "placeholder",
+   "route": "/api/lms/[[...path]]",
+   "file": "app/api/lms/[[...path]]/route.ts",
+   "details": "line 94: not implemented",
+   "id": "INV-0183"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/gamification/leaderboard",
+   "file": "app/api/lms/gamification/leaderboard/route.ts",
+   "details": "GET",
+   "id": "INV-0184"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/gamification/me/renewal-summary",
+   "file": "app/api/lms/gamification/me/renewal-summary/route.ts",
+   "details": "GET",
+   "id": "INV-0185"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/gamification/me/level",
+   "file": "app/api/lms/gamification/me/level/route.ts",
+   "details": "GET",
+   "id": "INV-0186"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/admin/ai-course-builder",
+   "file": "app/api/lms/admin/ai-course-builder/route.ts",
+   "details": "POST",
+   "id": "INV-0187"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/checkout",
+   "file": "app/api/lms/checkout/route.ts",
+   "details": "POST",
+   "id": "INV-0188"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/checkout/survey",
+   "file": "app/api/lms/checkout/survey/route.ts",
+   "details": "POST",
+   "id": "INV-0189"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/checkout/session",
+   "file": "app/api/lms/checkout/session/route.ts",
+   "details": "GET",
+   "id": "INV-0190"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/recommendations/learning-journey",
+   "file": "app/api/lms/recommendations/learning-journey/route.ts",
+   "details": "GET",
+   "id": "INV-0191"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/recommendations/next-course",
+   "file": "app/api/lms/recommendations/next-course/route.ts",
+   "details": "GET",
+   "id": "INV-0192"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/subscription/portal",
+   "file": "app/api/lms/subscription/portal/route.ts",
+   "details": "POST",
+   "id": "INV-0193"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/subscription/enroll",
+   "file": "app/api/lms/subscription/enroll/route.ts",
+   "details": "POST",
+   "id": "INV-0194"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/subscription/org/enroll",
+   "file": "app/api/lms/subscription/org/enroll/route.ts",
+   "details": "POST",
+   "id": "INV-0195"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/subscription/org/status",
+   "file": "app/api/lms/subscription/org/status/route.ts",
+   "details": "GET",
+   "id": "INV-0196"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/subscription/org/checkout",
+   "file": "app/api/lms/subscription/org/checkout/route.ts",
+   "details": "POST",
+   "id": "INV-0197"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/subscription/status",
+   "file": "app/api/lms/subscription/status/route.ts",
+   "details": "GET",
+   "id": "INV-0198"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/subscription/checkout",
+   "file": "app/api/lms/subscription/checkout/route.ts",
+   "details": "POST",
+   "id": "INV-0199"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/subscription/teams/expand-seats",
+   "file": "app/api/lms/subscription/teams/expand-seats/route.ts",
+   "details": "POST",
+   "id": "INV-0200"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/subscription/teams/enroll",
+   "file": "app/api/lms/subscription/teams/enroll/route.ts",
+   "details": "POST",
+   "id": "INV-0201"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/subscription/teams/status",
+   "file": "app/api/lms/subscription/teams/status/route.ts",
+   "details": "GET",
+   "id": "INV-0202"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/subscription/teams/checkout",
+   "file": "app/api/lms/subscription/teams/checkout/route.ts",
+   "details": "POST",
+   "id": "INV-0203"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/search",
+   "file": "app/api/lms/search/route.ts",
+   "details": "GET",
+   "id": "INV-0204"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/courses",
+   "file": "app/api/lms/courses/route.ts",
+   "details": "GET,POST",
+   "id": "INV-0205"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/courses/[slug]",
+   "file": "app/api/lms/courses/[slug]/route.ts",
+   "details": "GET",
+   "id": "INV-0206"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/courses/[slug]/prerequisites",
+   "file": "app/api/lms/courses/[slug]/prerequisites/route.ts",
+   "details": "GET",
+   "id": "INV-0207"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/courses/[slug]/curriculum",
+   "file": "app/api/lms/courses/[slug]/curriculum/route.ts",
+   "details": "GET",
+   "id": "INV-0208"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/courses/[slug]/pricing",
+   "file": "app/api/lms/courses/[slug]/pricing/route.ts",
+   "details": "GET",
+   "id": "INV-0209"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/courses/[slug]/reviews",
+   "file": "app/api/lms/courses/[slug]/reviews/route.ts",
+   "details": "GET,POST",
+   "id": "INV-0210"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/courses/[slug]/reviews/[id]/reply",
+   "file": "app/api/lms/courses/[slug]/reviews/[id]/reply/route.ts",
+   "details": "POST",
+   "id": "INV-0211"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/courses/[slug]/reviews/[id]/reply/draft",
+   "file": "app/api/lms/courses/[slug]/reviews/[id]/reply/draft/route.ts",
+   "details": "POST",
+   "id": "INV-0212"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/courses/[slug]/reviews/[id]/publish",
+   "file": "app/api/lms/courses/[slug]/reviews/[id]/publish/route.ts",
+   "details": "POST",
+   "id": "INV-0213"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/learner/resume",
+   "file": "app/api/lms/learner/resume/route.ts",
+   "details": "GET",
+   "id": "INV-0214"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/notes/[lessonId]",
+   "file": "app/api/lms/notes/[lessonId]/route.ts",
+   "details": "DELETE,PUT",
+   "id": "INV-0215"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/notes/me",
+   "file": "app/api/lms/notes/me/route.ts",
+   "details": "GET",
+   "id": "INV-0216"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/teams",
+   "file": "app/api/lms/teams/route.ts",
+   "details": "POST",
+   "id": "INV-0217"
+  },
+  {
+   "kind": "placeholder",
+   "route": "/api/lms/teams",
+   "file": "app/api/lms/teams/route.ts",
+   "details": "line 16: coming soon",
+   "id": "INV-0218"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/teams/records",
+   "file": "app/api/lms/teams/records/route.ts",
+   "details": "GET",
+   "id": "INV-0219"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/teams/activate-purchase",
+   "file": "app/api/lms/teams/activate-purchase/route.ts",
+   "details": "POST",
+   "id": "INV-0220"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/teams/invite",
+   "file": "app/api/lms/teams/invite/route.ts",
+   "details": "POST",
+   "id": "INV-0221"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/teams/invite/accept",
+   "file": "app/api/lms/teams/invite/accept/route.ts",
+   "details": "POST",
+   "id": "INV-0222"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/teams/me",
+   "file": "app/api/lms/teams/me/route.ts",
+   "details": "GET,PATCH",
+   "id": "INV-0223"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/teams/assignable-courses",
+   "file": "app/api/lms/teams/assignable-courses/route.ts",
+   "details": "GET",
+   "id": "INV-0224"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/lessons/[lessonId]",
+   "file": "app/api/lms/lessons/[lessonId]/route.ts",
+   "details": "GET",
+   "id": "INV-0225"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/lessons/[lessonId]/checkpoint",
+   "file": "app/api/lms/lessons/[lessonId]/checkpoint/route.ts",
+   "details": "GET,PATCH",
+   "id": "INV-0226"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/lessons/[lessonId]/progress",
+   "file": "app/api/lms/lessons/[lessonId]/progress/route.ts",
+   "details": "PATCH",
+   "id": "INV-0227"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/lessons/[lessonId]/interactive-progress",
+   "file": "app/api/lms/lessons/[lessonId]/interactive-progress/route.ts",
+   "details": "GET,PUT",
+   "id": "INV-0228"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/practical-assessments",
+   "file": "app/api/lms/practical-assessments/route.ts",
+   "details": "GET",
+   "id": "INV-0229"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/practical-assessments/me",
+   "file": "app/api/lms/practical-assessments/me/route.ts",
+   "details": "GET",
+   "id": "INV-0230"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/practical-assessments/[assessmentId]",
+   "file": "app/api/lms/practical-assessments/[assessmentId]/route.ts",
+   "details": "GET,POST",
+   "id": "INV-0231"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/webhooks/stripe",
+   "file": "app/api/lms/webhooks/stripe/route.ts",
+   "details": "GET,POST",
+   "id": "INV-0232"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/quizzes/[quizId]",
+   "file": "app/api/lms/quizzes/[quizId]/route.ts",
+   "details": "GET",
+   "id": "INV-0233"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/quizzes/[quizId]/attempt",
+   "file": "app/api/lms/quizzes/[quizId]/attempt/route.ts",
+   "details": "POST",
+   "id": "INV-0234"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/notifications/me",
+   "file": "app/api/lms/notifications/me/route.ts",
+   "details": "GET",
+   "id": "INV-0235"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/notifications/me/read-all",
+   "file": "app/api/lms/notifications/me/read-all/route.ts",
+   "details": "POST",
+   "id": "INV-0236"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/notifications/email-preferences",
+   "file": "app/api/lms/notifications/email-preferences/route.ts",
+   "details": "GET,PATCH",
+   "id": "INV-0237"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/notifications/[id]/read",
+   "file": "app/api/lms/notifications/[id]/read/route.ts",
+   "details": "PATCH",
+   "id": "INV-0238"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/onboarding/programs",
+   "file": "app/api/lms/onboarding/programs/route.ts",
+   "details": "GET",
+   "id": "INV-0239"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/onboarding/[slug]",
+   "file": "app/api/lms/onboarding/[slug]/route.ts",
+   "details": "GET",
+   "id": "INV-0240"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/onboarding/[slug]/enroll",
+   "file": "app/api/lms/onboarding/[slug]/enroll/route.ts",
+   "details": "POST",
+   "id": "INV-0241"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/onboarding/[slug]/checkout",
+   "file": "app/api/lms/onboarding/[slug]/checkout/route.ts",
+   "details": "POST",
+   "id": "INV-0242"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/onboarding/[slug]/supervisor",
+   "file": "app/api/lms/onboarding/[slug]/supervisor/route.ts",
+   "details": "GET",
+   "id": "INV-0243"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/pathways",
+   "file": "app/api/lms/pathways/route.ts",
+   "details": "GET",
+   "id": "INV-0244"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/pathways/me/progress",
+   "file": "app/api/lms/pathways/me/progress/route.ts",
+   "details": "GET",
+   "id": "INV-0245"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/pathways/[slug]",
+   "file": "app/api/lms/pathways/[slug]/route.ts",
+   "details": "GET",
+   "id": "INV-0246"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/credentials/proof-pack",
+   "file": "app/api/lms/credentials/proof-pack/route.ts",
+   "details": "GET",
+   "id": "INV-0247"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/credentials/proof-pack/pdf",
+   "file": "app/api/lms/credentials/proof-pack/pdf/route.ts",
+   "details": "GET",
+   "id": "INV-0248"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/credentials/proof-pack/share",
+   "file": "app/api/lms/credentials/proof-pack/share/route.ts",
+   "details": "POST",
+   "id": "INV-0249"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/credentials/[credentialId]",
+   "file": "app/api/lms/credentials/[credentialId]/route.ts",
+   "details": "GET",
+   "id": "INV-0250"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lms/credentials/me",
+   "file": "app/api/lms/credentials/me/route.ts",
+   "details": "GET",
+   "id": "INV-0251"
+  },
+  {
+   "kind": "api",
+   "route": "/api/health",
+   "file": "app/api/health/route.ts",
+   "details": "GET",
+   "id": "INV-0252"
+  },
+  {
+   "kind": "api",
+   "route": "/api/health/ready",
+   "file": "app/api/health/ready/route.ts",
+   "details": "GET",
+   "id": "INV-0253"
+  },
+  {
+   "kind": "api",
+   "route": "/api/health/deep",
+   "file": "app/api/health/deep/route.ts",
+   "details": "GET",
+   "id": "INV-0254"
+  },
+  {
+   "kind": "api",
+   "route": "/api/health/professional-directory",
+   "file": "app/api/health/professional-directory/route.ts",
+   "details": "GET",
+   "id": "INV-0255"
+  },
+  {
+   "kind": "api",
+   "route": "/api/health/routes",
+   "file": "app/api/health/routes/route.ts",
+   "details": "DELETE,GET,PATCH,POST,PUT",
+   "id": "INV-0256"
+  },
+  {
+   "kind": "api",
+   "route": "/api/margot/chat",
+   "file": "app/api/margot/chat/route.ts",
+   "details": "POST",
+   "id": "INV-0257"
+  },
+  {
+   "kind": "api",
+   "route": "/api/margot/chat/speech",
+   "file": "app/api/margot/chat/speech/route.ts",
+   "details": "GET,POST",
+   "id": "INV-0258"
+  },
+  {
+   "kind": "api",
+   "route": "/api/margot/chat/history",
+   "file": "app/api/margot/chat/history/route.ts",
+   "details": "GET",
+   "id": "INV-0259"
+  },
+  {
+   "kind": "api",
+   "route": "/api/margot/action/confirm",
+   "file": "app/api/margot/action/confirm/route.ts",
+   "details": "POST",
+   "id": "INV-0260"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/enrollments",
+   "file": "app/api/admin/enrollments/route.ts",
+   "details": "POST",
+   "id": "INV-0261"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/enrollments/complete",
+   "file": "app/api/admin/enrollments/complete/route.ts",
+   "details": "POST",
+   "id": "INV-0262"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/enrollments/[enrollmentId]",
+   "file": "app/api/admin/enrollments/[enrollmentId]/route.ts",
+   "details": "DELETE",
+   "id": "INV-0263"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/enrollments/[enrollmentId]/certificate",
+   "file": "app/api/admin/enrollments/[enrollmentId]/certificate/route.ts",
+   "details": "GET",
+   "id": "INV-0264"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/enrollments/[enrollmentId]/quiz-attempts/reset",
+   "file": "app/api/admin/enrollments/[enrollmentId]/quiz-attempts/reset/route.ts",
+   "details": "POST",
+   "id": "INV-0265"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/marketing-email",
+   "file": "app/api/admin/marketing-email/route.ts",
+   "details": "GET,POST",
+   "id": "INV-0266"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/contacts",
+   "file": "app/api/admin/contacts/route.ts",
+   "details": "GET,PATCH",
+   "id": "INV-0267"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/contacts/reply",
+   "file": "app/api/admin/contacts/reply/route.ts",
+   "details": "POST",
+   "id": "INV-0268"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/contacts/reply-drafts",
+   "file": "app/api/admin/contacts/reply-drafts/route.ts",
+   "details": "GET,PATCH,POST",
+   "id": "INV-0269"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/crm/events",
+   "file": "app/api/admin/crm/events/route.ts",
+   "details": "GET",
+   "id": "INV-0270"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/unfulfilled-payments",
+   "file": "app/api/admin/unfulfilled-payments/route.ts",
+   "details": "GET",
+   "id": "INV-0271"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/discounts",
+   "file": "app/api/admin/discounts/route.ts",
+   "details": "GET,POST",
+   "id": "INV-0272"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/discounts/[id]",
+   "file": "app/api/admin/discounts/[id]/route.ts",
+   "details": "PATCH",
+   "id": "INV-0273"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/partner-referrals",
+   "file": "app/api/admin/partner-referrals/route.ts",
+   "details": "GET",
+   "id": "INV-0274"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/business-coaching",
+   "file": "app/api/admin/business-coaching/route.ts",
+   "details": "GET",
+   "id": "INV-0275"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/courses",
+   "file": "app/api/admin/courses/route.ts",
+   "details": "DELETE,GET,PATCH,POST",
+   "id": "INV-0276"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/courses/[id]",
+   "file": "app/api/admin/courses/[id]/route.ts",
+   "details": "DELETE,GET,PATCH",
+   "id": "INV-0277"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/courses/[id]/optimize",
+   "file": "app/api/admin/courses/[id]/optimize/route.ts",
+   "details": "DELETE,GET,POST",
+   "id": "INV-0278"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/courses/[id]/optimize/apply",
+   "file": "app/api/admin/courses/[id]/optimize/apply/route.ts",
+   "details": "POST",
+   "id": "INV-0279"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/courses/[id]/delivery-profile",
+   "file": "app/api/admin/courses/[id]/delivery-profile/route.ts",
+   "details": "POST",
+   "id": "INV-0280"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/courses/[id]/workflow",
+   "file": "app/api/admin/courses/[id]/workflow/route.ts",
+   "details": "POST",
+   "id": "INV-0281"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/users/search",
+   "file": "app/api/admin/users/search/route.ts",
+   "details": "GET",
+   "id": "INV-0282"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/users/[userId]/reset-password",
+   "file": "app/api/admin/users/[userId]/reset-password/route.ts",
+   "details": "POST",
+   "id": "INV-0283"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/attribution/report",
+   "file": "app/api/admin/attribution/report/route.ts",
+   "details": "GET",
+   "id": "INV-0284"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/yearly-membership",
+   "file": "app/api/admin/yearly-membership/route.ts",
+   "details": "GET,POST",
+   "id": "INV-0285"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/practical-assessments",
+   "file": "app/api/admin/practical-assessments/route.ts",
+   "details": "GET,POST",
+   "id": "INV-0286"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/practical-assessments/submissions/[submissionId]",
+   "file": "app/api/admin/practical-assessments/submissions/[submissionId]/route.ts",
+   "details": "GET,POST",
+   "id": "INV-0287"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/practical-assessments/review-queue",
+   "file": "app/api/admin/practical-assessments/review-queue/route.ts",
+   "details": "GET",
+   "id": "INV-0288"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/practical-assessments/[assessmentId]",
+   "file": "app/api/admin/practical-assessments/[assessmentId]/route.ts",
+   "details": "DELETE,GET,PUT",
+   "id": "INV-0289"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/coaching/corpus",
+   "file": "app/api/admin/coaching/corpus/route.ts",
+   "details": "GET,POST",
+   "id": "INV-0290"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/coaching/corpus/[id]",
+   "file": "app/api/admin/coaching/corpus/[id]/route.ts",
+   "details": "DELETE,PATCH",
+   "id": "INV-0291"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/coaching/member-workspace",
+   "file": "app/api/admin/coaching/member-workspace/route.ts",
+   "details": "GET,POST",
+   "id": "INV-0292"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/coaching/learning-path",
+   "file": "app/api/admin/coaching/learning-path/route.ts",
+   "details": "GET,POST",
+   "id": "INV-0293"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/coaching/accountability",
+   "file": "app/api/admin/coaching/accountability/route.ts",
+   "details": "GET",
+   "id": "INV-0294"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/coaching/onboarding-brief",
+   "file": "app/api/admin/coaching/onboarding-brief/route.ts",
+   "details": "GET,POST",
+   "id": "INV-0295"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/coaching/gap-map",
+   "file": "app/api/admin/coaching/gap-map/route.ts",
+   "details": "GET,POST",
+   "id": "INV-0296"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/coaching/monthly-review",
+   "file": "app/api/admin/coaching/monthly-review/route.ts",
+   "details": "GET,POST",
+   "id": "INV-0297"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/coaching/proposed-actions",
+   "file": "app/api/admin/coaching/proposed-actions/route.ts",
+   "details": "GET,POST",
+   "id": "INV-0298"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/coaching/questions",
+   "file": "app/api/admin/coaching/questions/route.ts",
+   "details": "GET,POST",
+   "id": "INV-0299"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/login",
+   "file": "app/api/admin/login/route.ts",
+   "details": "POST",
+   "id": "INV-0300"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/iicrc-cec-submissions",
+   "file": "app/api/admin/iicrc-cec-submissions/route.ts",
+   "details": "GET,POST",
+   "id": "INV-0301"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/iicrc-cec-submissions/[id]",
+   "file": "app/api/admin/iicrc-cec-submissions/[id]/route.ts",
+   "details": "GET,PATCH",
+   "id": "INV-0302"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/iicrc-cec-submissions/[id]/inbound-reply",
+   "file": "app/api/admin/iicrc-cec-submissions/[id]/inbound-reply/route.ts",
+   "details": "POST",
+   "id": "INV-0303"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/iicrc-cec-submissions/[id]/notes",
+   "file": "app/api/admin/iicrc-cec-submissions/[id]/notes/route.ts",
+   "details": "POST",
+   "id": "INV-0304"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/iicrc-cec-submissions/process",
+   "file": "app/api/admin/iicrc-cec-submissions/process/route.ts",
+   "details": "POST",
+   "id": "INV-0305"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/upload",
+   "file": "app/api/admin/upload/route.ts",
+   "details": "POST",
+   "id": "INV-0306"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/analytics/cohorts",
+   "file": "app/api/admin/analytics/cohorts/route.ts",
+   "details": "GET",
+   "id": "INV-0307"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/reviews/summary",
+   "file": "app/api/admin/reviews/summary/route.ts",
+   "details": "GET",
+   "id": "INV-0308"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/ccw-roadshow",
+   "file": "app/api/admin/ccw-roadshow/route.ts",
+   "details": "DELETE,GET",
+   "id": "INV-0309"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/ccw-roadshow/provision",
+   "file": "app/api/admin/ccw-roadshow/provision/route.ts",
+   "details": "POST",
+   "id": "INV-0310"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/ccw-roadshow/offer-pack",
+   "file": "app/api/admin/ccw-roadshow/offer-pack/route.ts",
+   "details": "POST",
+   "id": "INV-0311"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/ccw-roadshow/checkin-token",
+   "file": "app/api/admin/ccw-roadshow/checkin-token/route.ts",
+   "details": "POST",
+   "id": "INV-0312"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/ccw-roadshow/comp-membership",
+   "file": "app/api/admin/ccw-roadshow/comp-membership/route.ts",
+   "details": "POST",
+   "id": "INV-0313"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/ccw-roadshow/promote",
+   "file": "app/api/admin/ccw-roadshow/promote/route.ts",
+   "details": "POST",
+   "id": "INV-0314"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/ccw-roadshow/sign-ins",
+   "file": "app/api/admin/ccw-roadshow/sign-ins/route.ts",
+   "details": "GET,POST",
+   "id": "INV-0315"
+  },
+  {
+   "kind": "api",
+   "route": "/api/admin/ccw-roadshow/sync-calendar",
+   "file": "app/api/admin/ccw-roadshow/sync-calendar/route.ts",
+   "details": "POST",
+   "id": "INV-0316"
+  },
+  {
+   "kind": "api",
+   "route": "/api/workflows",
+   "file": "app/api/workflows/route.ts",
+   "details": "GET,POST",
+   "id": "INV-0317"
+  },
+  {
+   "kind": "api",
+   "route": "/api/workflows/[id]",
+   "file": "app/api/workflows/[id]/route.ts",
+   "details": "DELETE,GET,PATCH,PUT",
+   "id": "INV-0318"
+  },
+  {
+   "kind": "api",
+   "route": "/api/workflows/[id]/executions",
+   "file": "app/api/workflows/[id]/executions/route.ts",
+   "details": "GET",
+   "id": "INV-0319"
+  },
+  {
+   "kind": "api",
+   "route": "/api/workflows/[id]/executions/[executionId]",
+   "file": "app/api/workflows/[id]/executions/[executionId]/route.ts",
+   "details": "GET",
+   "id": "INV-0320"
+  },
+  {
+   "kind": "api",
+   "route": "/api/workflows/[id]/execute",
+   "file": "app/api/workflows/[id]/execute/route.ts",
+   "details": "POST",
+   "id": "INV-0321"
+  },
+  {
+   "kind": "api",
+   "route": "/api/unsubscribe",
+   "file": "app/api/unsubscribe/route.ts",
+   "details": "POST",
+   "id": "INV-0322"
+  },
+  {
+   "kind": "api",
+   "route": "/api/ai-website/advisor",
+   "file": "app/api/ai-website/advisor/route.ts",
+   "details": "POST",
+   "id": "INV-0323"
+  },
+  {
+   "kind": "api",
+   "route": "/api/ai-website/lead",
+   "file": "app/api/ai-website/lead/route.ts",
+   "details": "POST",
+   "id": "INV-0324"
+  },
+  {
+   "kind": "api",
+   "route": "/api/public/proof-pack",
+   "file": "app/api/public/proof-pack/route.ts",
+   "details": "GET",
+   "id": "INV-0325"
+  },
+  {
+   "kind": "api",
+   "route": "/api/public/proof-pack/pdf",
+   "file": "app/api/public/proof-pack/pdf/route.ts",
+   "details": "GET",
+   "id": "INV-0326"
+  },
+  {
+   "kind": "api",
+   "route": "/api/lead-magnet/gov-guide",
+   "file": "app/api/lead-magnet/gov-guide/route.ts",
+   "details": "POST",
+   "id": "INV-0327"
+  },
+  {
+   "kind": "api",
+   "route": "/api/events/business-coaching/checkout",
+   "file": "app/api/events/business-coaching/checkout/route.ts",
+   "details": "POST",
+   "id": "INV-0328"
+  },
+  {
+   "kind": "api",
+   "route": "/api/events/business-coaching/availability",
+   "file": "app/api/events/business-coaching/availability/route.ts",
+   "details": "GET",
+   "id": "INV-0329"
+  },
+  {
+   "kind": "api",
+   "route": "/api/events/ccw-roadshow/checkout",
+   "file": "app/api/events/ccw-roadshow/checkout/route.ts",
+   "details": "POST",
+   "id": "INV-0330"
+  },
+  {
+   "kind": "api",
+   "route": "/api/events/ccw-roadshow/availability",
+   "file": "app/api/events/ccw-roadshow/availability/route.ts",
+   "details": "GET",
+   "id": "INV-0331"
+  },
+  {
+   "kind": "api",
+   "route": "/api/events/ccw-roadshow/checkin",
+   "file": "app/api/events/ccw-roadshow/checkin/route.ts",
+   "details": "POST",
+   "id": "INV-0332"
+  },
+  {
+   "kind": "api",
+   "route": "/api/webhooks",
+   "file": "app/api/webhooks/route.ts",
+   "details": "POST",
+   "id": "INV-0333"
+  },
+  {
+   "kind": "api",
+   "route": "/api/coaching/portal/accountability",
+   "file": "app/api/coaching/portal/accountability/route.ts",
+   "details": "GET,POST",
+   "id": "INV-0334"
+  },
+  {
+   "kind": "api",
+   "route": "/api/coaching/portal/assessment",
+   "file": "app/api/coaching/portal/assessment/route.ts",
+   "details": "GET,PATCH,POST",
+   "id": "INV-0335"
+  },
+  {
+   "kind": "api",
+   "route": "/api/coaching/portal/sessions",
+   "file": "app/api/coaching/portal/sessions/route.ts",
+   "details": "GET,PATCH",
+   "id": "INV-0336"
+  },
+  {
+   "kind": "api",
+   "route": "/api/coaching/portal/growth-quote",
+   "file": "app/api/coaching/portal/growth-quote/route.ts",
+   "details": "POST",
+   "id": "INV-0337"
+  },
+  {
+   "kind": "api",
+   "route": "/api/coaching/portal/profile",
+   "file": "app/api/coaching/portal/profile/route.ts",
+   "details": "GET,PATCH",
+   "id": "INV-0338"
+  },
+  {
+   "kind": "api",
+   "route": "/api/coaching/portal/ask-coach",
+   "file": "app/api/coaching/portal/ask-coach/route.ts",
+   "details": "GET,POST",
+   "id": "INV-0339"
+  },
+  {
+   "kind": "api",
+   "route": "/api/coaching/portal/me",
+   "file": "app/api/coaching/portal/me/route.ts",
+   "details": "GET,PATCH",
+   "id": "INV-0340"
+  },
+  {
+   "kind": "api",
+   "route": "/api/coaching/portal/actions",
+   "file": "app/api/coaching/portal/actions/route.ts",
+   "details": "DELETE,GET,POST",
+   "id": "INV-0341"
+  },
+  {
+   "kind": "api",
+   "route": "/api/coaching/portal/session-prep",
+   "file": "app/api/coaching/portal/session-prep/route.ts",
+   "details": "POST",
+   "id": "INV-0342"
+  },
+  {
+   "kind": "api",
+   "route": "/api/coaching/portal/marketing-pack",
+   "file": "app/api/coaching/portal/marketing-pack/route.ts",
+   "details": "GET,POST",
+   "id": "INV-0343"
+  },
+  {
+   "kind": "api",
+   "route": "/api/coaching/portal/marketing-pack/download",
+   "file": "app/api/coaching/portal/marketing-pack/download/route.ts",
+   "details": "GET",
+   "id": "INV-0344"
+  },
+  {
+   "kind": "api",
+   "route": "/api/coaching/portal/billing",
+   "file": "app/api/coaching/portal/billing/route.ts",
+   "details": "POST",
+   "id": "INV-0345"
+  },
+  {
+   "kind": "api",
+   "route": "/api/coaching/portal/onboarding/submit",
+   "file": "app/api/coaching/portal/onboarding/submit/route.ts",
+   "details": "GET,POST",
+   "id": "INV-0346"
+  },
+  {
+   "kind": "api",
+   "route": "/api/coaching/portal/onboarding/packet",
+   "file": "app/api/coaching/portal/onboarding/packet/route.ts",
+   "details": "GET",
+   "id": "INV-0347"
+  },
+  {
+   "kind": "api",
+   "route": "/api/coaching/monthly/checkout",
+   "file": "app/api/coaching/monthly/checkout/route.ts",
+   "details": "POST",
+   "id": "INV-0348"
+  },
+  {
+   "kind": "api",
+   "route": "/api/cron/learner-lifecycle-nudges",
+   "file": "app/api/cron/learner-lifecycle-nudges/route.ts",
+   "details": "GET",
+   "id": "INV-0349"
+  },
+  {
+   "kind": "api",
+   "route": "/api/cron/coaching-accountability",
+   "file": "app/api/cron/coaching-accountability/route.ts",
+   "details": "GET",
+   "id": "INV-0350"
+  },
+  {
+   "kind": "api",
+   "route": "/api/cron/revalidate-homepage",
+   "file": "app/api/cron/revalidate-homepage/route.ts",
+   "details": "GET",
+   "id": "INV-0351"
+  },
+  {
+   "kind": "api",
+   "route": "/api/cron/live-cec-check",
+   "file": "app/api/cron/live-cec-check/route.ts",
+   "details": "GET",
+   "id": "INV-0352"
+  },
+  {
+   "kind": "api",
+   "route": "/api/cron/optimize-free-course-content",
+   "file": "app/api/cron/optimize-free-course-content/route.ts",
+   "details": "GET",
+   "id": "INV-0353"
+  },
+  {
+   "kind": "api",
+   "route": "/api/cron/cleanup-old-runs",
+   "file": "app/api/cron/cleanup-old-runs/route.ts",
+   "details": "GET",
+   "id": "INV-0354"
+  },
+  {
+   "kind": "api",
+   "route": "/api/cron/optimize-course-content",
+   "file": "app/api/cron/optimize-course-content/route.ts",
+   "details": "GET",
+   "id": "INV-0355"
+  },
+  {
+   "kind": "api",
+   "route": "/api/cron/recert-reminders",
+   "file": "app/api/cron/recert-reminders/route.ts",
+   "details": "GET",
+   "id": "INV-0356"
+  },
+  {
+   "kind": "api",
+   "route": "/api/cron/contact-reply-sla",
+   "file": "app/api/cron/contact-reply-sla/route.ts",
+   "details": "GET",
+   "id": "INV-0357"
+  },
+  {
+   "kind": "api",
+   "route": "/api/cron/health-check",
+   "file": "app/api/cron/health-check/route.ts",
+   "details": "GET",
+   "id": "INV-0358"
+  },
+  {
+   "kind": "api",
+   "route": "/api/cron/daily-report",
+   "file": "app/api/cron/daily-report/route.ts",
+   "details": "GET",
+   "id": "INV-0359"
+  },
+  {
+   "kind": "api",
+   "route": "/api/cron/toolbox-talk-drip",
+   "file": "app/api/cron/toolbox-talk-drip/route.ts",
+   "details": "GET",
+   "id": "INV-0360"
+  },
+  {
+   "kind": "api",
+   "route": "/api/analytics/metrics/overview",
+   "file": "app/api/analytics/metrics/overview/route.ts",
+   "details": "GET",
+   "id": "INV-0361"
+  },
+  {
+   "kind": "api",
+   "route": "/api/analytics/attribution",
+   "file": "app/api/analytics/attribution/route.ts",
+   "details": "POST",
+   "id": "INV-0362"
+  },
+  {
+   "kind": "page",
+   "route": "/register",
+   "file": "app/(auth)/register/page.tsx",
+   "id": "INV-0363"
+  },
+  {
+   "kind": "page",
+   "route": "/forgot-password",
+   "file": "app/(auth)/forgot-password/page.tsx",
+   "id": "INV-0364"
+  },
+  {
+   "kind": "form",
+   "route": "/forgot-password",
+   "file": "app/(auth)/forgot-password/page.tsx",
+   "details": "line 80",
+   "id": "INV-0365"
+  },
+  {
+   "kind": "form",
+   "route": "/forgot-password",
+   "file": "app/(auth)/forgot-password/page.tsx",
+   "details": "line 80",
+   "id": "INV-0366"
+  },
+  {
+   "kind": "buttons",
+   "route": "/forgot-password",
+   "file": "app/(auth)/forgot-password/page.tsx",
+   "details": "1",
+   "id": "INV-0367"
+  },
+  {
+   "kind": "page",
+   "route": "/reset-password",
+   "file": "app/(auth)/reset-password/page.tsx",
+   "id": "INV-0368"
+  },
+  {
+   "kind": "form",
+   "route": "/reset-password",
+   "file": "app/(auth)/reset-password/page.tsx",
+   "details": "line 91",
+   "id": "INV-0369"
+  },
+  {
+   "kind": "form",
+   "route": "/reset-password",
+   "file": "app/(auth)/reset-password/page.tsx",
+   "details": "line 91",
+   "id": "INV-0370"
+  },
+  {
+   "kind": "buttons",
+   "route": "/reset-password",
+   "file": "app/(auth)/reset-password/page.tsx",
+   "details": "1",
+   "id": "INV-0371"
+  },
+  {
+   "kind": "page",
+   "route": "/confirm-email",
+   "file": "app/(auth)/confirm-email/page.tsx",
+   "id": "INV-0372"
+  },
+  {
+   "kind": "form",
+   "route": "/confirm-email",
+   "file": "app/(auth)/confirm-email/page.tsx",
+   "details": "line 97",
+   "id": "INV-0373"
+  },
+  {
+   "kind": "buttons",
+   "route": "/confirm-email",
+   "file": "app/(auth)/confirm-email/page.tsx",
+   "details": "1",
+   "id": "INV-0374"
+  },
+  {
+   "kind": "page",
+   "route": "/login",
+   "file": "app/(auth)/login/page.tsx",
+   "id": "INV-0375"
+  },
+  {
+   "kind": "page",
+   "route": "/tasks",
+   "file": "app/(dashboard)/tasks/page.tsx",
+   "id": "INV-0376"
+  },
+  {
+   "kind": "form",
+   "route": "/tasks/components/TaskSubmissionForm",
+   "file": "app/(dashboard)/tasks/components/TaskSubmissionForm.tsx",
+   "details": "line 60",
+   "id": "INV-0377"
+  },
+  {
+   "kind": "form",
+   "route": "/tasks/components/TaskSubmissionForm",
+   "file": "app/(dashboard)/tasks/components/TaskSubmissionForm.tsx",
+   "details": "line 60",
+   "id": "INV-0378"
+  },
+  {
+   "kind": "buttons",
+   "route": "/tasks/components/TaskSubmissionForm",
+   "file": "app/(dashboard)/tasks/components/TaskSubmissionForm.tsx",
+   "details": "1",
+   "id": "INV-0379"
+  },
+  {
+   "kind": "page",
+   "route": "/agents",
+   "file": "app/(dashboard)/agents/page.tsx",
+   "id": "INV-0380"
+  },
+  {
+   "kind": "page",
+   "route": "/agents/components",
+   "file": "app/(dashboard)/agents/components/index.ts",
+   "id": "INV-0381"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard",
+   "file": "app/(dashboard)/dashboard/page.tsx",
+   "id": "INV-0382"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/agent-runs",
+   "file": "app/(dashboard)/dashboard/agent-runs/page.tsx",
+   "id": "INV-0383"
+  },
+  {
+   "kind": "buttons",
+   "route": "/dashboard/agent-runs",
+   "file": "app/(dashboard)/dashboard/agent-runs/page.tsx",
+   "details": "2",
+   "id": "INV-0384"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/settings",
+   "file": "app/(dashboard)/dashboard/settings/page.tsx",
+   "id": "INV-0385"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/settings/notifications",
+   "file": "app/(dashboard)/dashboard/settings/notifications/page.tsx",
+   "id": "INV-0386"
+  },
+  {
+   "kind": "buttons",
+   "route": "/dashboard/settings/notifications",
+   "file": "app/(dashboard)/dashboard/settings/notifications/page.tsx",
+   "details": "1",
+   "id": "INV-0387"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/learn/[slug]",
+   "file": "app/(dashboard)/dashboard/learn/[slug]/page.tsx",
+   "id": "INV-0388"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/student",
+   "file": "app/(dashboard)/dashboard/student/page.tsx",
+   "id": "INV-0389"
+  },
+  {
+   "kind": "buttons",
+   "route": "/dashboard/student",
+   "file": "app/(dashboard)/dashboard/student/page.tsx",
+   "details": "1",
+   "id": "INV-0390"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/student/assessments",
+   "file": "app/(dashboard)/dashboard/student/assessments/page.tsx",
+   "id": "INV-0391"
+  },
+  {
+   "kind": "buttons",
+   "route": "/dashboard/student/assessments",
+   "file": "app/(dashboard)/dashboard/student/assessments/page.tsx",
+   "details": "1",
+   "id": "INV-0392"
+  },
+  {
+   "kind": "placeholder",
+   "route": "/dashboard/student/assessments",
+   "file": "app/(dashboard)/dashboard/student/assessments/page.tsx",
+   "details": "line 205: placeholder",
+   "id": "INV-0393"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/student/leaderboard",
+   "file": "app/(dashboard)/dashboard/student/leaderboard/page.tsx",
+   "id": "INV-0394"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/student/business-coaching",
+   "file": "app/(dashboard)/dashboard/student/business-coaching/page.tsx",
+   "id": "INV-0395"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/student/notes",
+   "file": "app/(dashboard)/dashboard/student/notes/page.tsx",
+   "id": "INV-0396"
+  },
+  {
+   "kind": "buttons",
+   "route": "/dashboard/student/notes",
+   "file": "app/(dashboard)/dashboard/student/notes/page.tsx",
+   "details": "5",
+   "id": "INV-0397"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/student/profile",
+   "file": "app/(dashboard)/dashboard/student/profile/page.tsx",
+   "id": "INV-0398"
+  },
+  {
+   "kind": "form",
+   "route": "/dashboard/student/profile",
+   "file": "app/(dashboard)/dashboard/student/profile/page.tsx",
+   "details": "line 302",
+   "id": "INV-0399"
+  },
+  {
+   "kind": "form",
+   "route": "/dashboard/student/profile",
+   "file": "app/(dashboard)/dashboard/student/profile/page.tsx",
+   "details": "line 302",
+   "id": "INV-0400"
+  },
+  {
+   "kind": "form",
+   "route": "/dashboard/student/profile",
+   "file": "app/(dashboard)/dashboard/student/profile/page.tsx",
+   "details": "line 357",
+   "id": "INV-0401"
+  },
+  {
+   "kind": "form",
+   "route": "/dashboard/student/profile",
+   "file": "app/(dashboard)/dashboard/student/profile/page.tsx",
+   "details": "line 358",
+   "id": "INV-0402"
+  },
+  {
+   "kind": "form",
+   "route": "/dashboard/student/profile",
+   "file": "app/(dashboard)/dashboard/student/profile/page.tsx",
+   "details": "line 400",
+   "id": "INV-0403"
+  },
+  {
+   "kind": "form",
+   "route": "/dashboard/student/profile",
+   "file": "app/(dashboard)/dashboard/student/profile/page.tsx",
+   "details": "line 400",
+   "id": "INV-0404"
+  },
+  {
+   "kind": "buttons",
+   "route": "/dashboard/student/profile",
+   "file": "app/(dashboard)/dashboard/student/profile/page.tsx",
+   "details": "4",
+   "id": "INV-0405"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/student/rpl",
+   "file": "app/(dashboard)/dashboard/student/rpl/page.tsx",
+   "id": "INV-0406"
+  },
+  {
+   "kind": "form",
+   "route": "/dashboard/student/rpl",
+   "file": "app/(dashboard)/dashboard/student/rpl/page.tsx",
+   "details": "line 131",
+   "id": "INV-0407"
+  },
+  {
+   "kind": "form",
+   "route": "/dashboard/student/rpl",
+   "file": "app/(dashboard)/dashboard/student/rpl/page.tsx",
+   "details": "line 132",
+   "id": "INV-0408"
+  },
+  {
+   "kind": "buttons",
+   "route": "/dashboard/student/rpl",
+   "file": "app/(dashboard)/dashboard/student/rpl/page.tsx",
+   "details": "2",
+   "id": "INV-0409"
+  },
+  {
+   "kind": "placeholder",
+   "route": "/dashboard/student/rpl",
+   "file": "app/(dashboard)/dashboard/student/rpl/page.tsx",
+   "details": "line 159: placeholder",
+   "id": "INV-0410"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/student/credentials",
+   "file": "app/(dashboard)/dashboard/student/credentials/page.tsx",
+   "id": "INV-0411"
+  },
+  {
+   "kind": "buttons",
+   "route": "/dashboard/student/credentials",
+   "file": "app/(dashboard)/dashboard/student/credentials/page.tsx",
+   "details": "1",
+   "id": "INV-0412"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/admin/courses",
+   "file": "app/(dashboard)/dashboard/admin/courses/page.tsx",
+   "id": "INV-0413"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/courses",
+   "file": "app/(dashboard)/dashboard/courses/page.tsx",
+   "id": "INV-0414"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/courses/[slug]",
+   "file": "app/(dashboard)/dashboard/courses/[slug]/page.tsx",
+   "id": "INV-0415"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/courses/[slug]/quiz/[quizId]",
+   "file": "app/(dashboard)/dashboard/courses/[slug]/quiz/[quizId]/page.tsx",
+   "id": "INV-0416"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/courses/[slug]/lessons/[lessonId]",
+   "file": "app/(dashboard)/dashboard/courses/[slug]/lessons/[lessonId]/page.tsx",
+   "id": "INV-0417"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/team",
+   "file": "app/(dashboard)/dashboard/team/page.tsx",
+   "id": "INV-0418"
+  },
+  {
+   "kind": "form",
+   "route": "/dashboard/team",
+   "file": "app/(dashboard)/dashboard/team/page.tsx",
+   "details": "line 392",
+   "id": "INV-0419"
+  },
+  {
+   "kind": "form",
+   "route": "/dashboard/team",
+   "file": "app/(dashboard)/dashboard/team/page.tsx",
+   "details": "line 393",
+   "id": "INV-0420"
+  },
+  {
+   "kind": "form",
+   "route": "/dashboard/team",
+   "file": "app/(dashboard)/dashboard/team/page.tsx",
+   "details": "line 464",
+   "id": "INV-0421"
+  },
+  {
+   "kind": "form",
+   "route": "/dashboard/team",
+   "file": "app/(dashboard)/dashboard/team/page.tsx",
+   "details": "line 465",
+   "id": "INV-0422"
+  },
+  {
+   "kind": "form",
+   "route": "/dashboard/team",
+   "file": "app/(dashboard)/dashboard/team/page.tsx",
+   "details": "line 613",
+   "id": "INV-0423"
+  },
+  {
+   "kind": "form",
+   "route": "/dashboard/team",
+   "file": "app/(dashboard)/dashboard/team/page.tsx",
+   "details": "line 613",
+   "id": "INV-0424"
+  },
+  {
+   "kind": "form",
+   "route": "/dashboard/team",
+   "file": "app/(dashboard)/dashboard/team/page.tsx",
+   "details": "line 775",
+   "id": "INV-0425"
+  },
+  {
+   "kind": "form",
+   "route": "/dashboard/team",
+   "file": "app/(dashboard)/dashboard/team/page.tsx",
+   "details": "line 775",
+   "id": "INV-0426"
+  },
+  {
+   "kind": "buttons",
+   "route": "/dashboard/team",
+   "file": "app/(dashboard)/dashboard/team/page.tsx",
+   "details": "8",
+   "id": "INV-0427"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/team/records",
+   "file": "app/(dashboard)/dashboard/team/records/page.tsx",
+   "id": "INV-0428"
+  },
+  {
+   "kind": "buttons",
+   "route": "/dashboard/team/records",
+   "file": "app/(dashboard)/dashboard/team/records/page.tsx",
+   "details": "1",
+   "id": "INV-0429"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/onboarding",
+   "file": "app/(dashboard)/dashboard/onboarding/page.tsx",
+   "id": "INV-0430"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/onboarding/[slug]",
+   "file": "app/(dashboard)/dashboard/onboarding/[slug]/page.tsx",
+   "id": "INV-0431"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/onboarding/[slug]/supervisor",
+   "file": "app/(dashboard)/dashboard/onboarding/[slug]/supervisor/page.tsx",
+   "id": "INV-0432"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/pathways",
+   "file": "app/(dashboard)/dashboard/pathways/page.tsx",
+   "id": "INV-0433"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/help",
+   "file": "app/(dashboard)/dashboard/help/page.tsx",
+   "id": "INV-0434"
+  },
+  {
+   "kind": "page",
+   "route": "/dashboard/credentials/[credentialId]",
+   "file": "app/(dashboard)/dashboard/credentials/[credentialId]/page.tsx",
+   "id": "INV-0435"
+  },
+  {
+   "kind": "page",
+   "route": "/instructor",
+   "file": "app/(dashboard)/instructor/page.tsx",
+   "id": "INV-0436"
+  },
+  {
+   "kind": "buttons",
+   "route": "/instructor",
+   "file": "app/(dashboard)/instructor/page.tsx",
+   "details": "2",
+   "id": "INV-0437"
+  },
+  {
+   "kind": "page",
+   "route": "/instructor/ai-builder",
+   "file": "app/(dashboard)/instructor/ai-builder/page.tsx",
+   "id": "INV-0438"
+  },
+  {
+   "kind": "form",
+   "route": "/instructor/ai-builder",
+   "file": "app/(dashboard)/instructor/ai-builder/page.tsx",
+   "details": "line 88",
+   "id": "INV-0439"
+  },
+  {
+   "kind": "form",
+   "route": "/instructor/ai-builder",
+   "file": "app/(dashboard)/instructor/ai-builder/page.tsx",
+   "details": "line 89",
+   "id": "INV-0440"
+  },
+  {
+   "kind": "buttons",
+   "route": "/instructor/ai-builder",
+   "file": "app/(dashboard)/instructor/ai-builder/page.tsx",
+   "details": "2",
+   "id": "INV-0441"
+  },
+  {
+   "kind": "placeholder",
+   "route": "/instructor/ai-builder",
+   "file": "app/(dashboard)/instructor/ai-builder/page.tsx",
+   "details": "line 102: placeholder",
+   "id": "INV-0442"
+  },
+  {
+   "kind": "placeholder",
+   "route": "/instructor/ai-builder",
+   "file": "app/(dashboard)/instructor/ai-builder/page.tsx",
+   "details": "line 110: placeholder",
+   "id": "INV-0443"
+  },
+  {
+   "kind": "placeholder",
+   "route": "/instructor/ai-builder",
+   "file": "app/(dashboard)/instructor/ai-builder/page.tsx",
+   "details": "line 134: placeholder",
+   "id": "INV-0444"
+  },
+  {
+   "kind": "page",
+   "route": "/instructor/courses/new",
+   "file": "app/(dashboard)/instructor/courses/new/page.tsx",
+   "id": "INV-0445"
+  },
+  {
+   "kind": "form",
+   "route": "/instructor/courses/new",
+   "file": "app/(dashboard)/instructor/courses/new/page.tsx",
+   "details": "line 21",
+   "id": "INV-0446"
+  },
+  {
+   "kind": "page",
+   "route": "/instructor/courses/[slug]/edit",
+   "file": "app/(dashboard)/instructor/courses/[slug]/edit/page.tsx",
+   "id": "INV-0447"
+  },
+  {
+   "kind": "form",
+   "route": "/instructor/courses/[slug]/edit",
+   "file": "app/(dashboard)/instructor/courses/[slug]/edit/page.tsx",
+   "details": "line 108",
+   "id": "INV-0448"
+  },
+  {
+   "kind": "page",
+   "route": "/instructor/ideas",
+   "file": "app/(dashboard)/instructor/ideas/page.tsx",
+   "id": "INV-0449"
+  },
+  {
+   "kind": "form",
+   "route": "/instructor/ideas",
+   "file": "app/(dashboard)/instructor/ideas/page.tsx",
+   "details": "line 83",
+   "id": "INV-0450"
+  },
+  {
+   "kind": "form",
+   "route": "/instructor/ideas",
+   "file": "app/(dashboard)/instructor/ideas/page.tsx",
+   "details": "line 84",
+   "id": "INV-0451"
+  },
+  {
+   "kind": "buttons",
+   "route": "/instructor/ideas",
+   "file": "app/(dashboard)/instructor/ideas/page.tsx",
+   "details": "2",
+   "id": "INV-0452"
+  },
+  {
+   "kind": "placeholder",
+   "route": "/instructor/ideas",
+   "file": "app/(dashboard)/instructor/ideas/page.tsx",
+   "details": "line 95: placeholder",
+   "id": "INV-0453"
+  },
+  {
+   "kind": "placeholder",
+   "route": "/instructor/ideas",
+   "file": "app/(dashboard)/instructor/ideas/page.tsx",
+   "details": "line 103: placeholder",
+   "id": "INV-0454"
+  },
+  {
+   "kind": "page",
+   "route": "/instructor/analytics",
+   "file": "app/(dashboard)/instructor/analytics/page.tsx",
+   "id": "INV-0455"
+  },
+  {
+   "kind": "page",
+   "route": "/admin",
+   "file": "app/(admin)/admin/page.tsx",
+   "id": "INV-0456"
+  },
+  {
+   "kind": "page",
+   "route": "/admin/coaching-accountability",
+   "file": "app/(admin)/admin/coaching-accountability/page.tsx",
+   "id": "INV-0457"
+  },
+  {
+   "kind": "page",
+   "route": "/admin/retention",
+   "file": "app/(admin)/admin/retention/page.tsx",
+   "id": "INV-0458"
+  },
+  {
+   "kind": "page",
+   "route": "/admin/contacts",
+   "file": "app/(admin)/admin/contacts/page.tsx",
+   "id": "INV-0459"
+  },
+  {
+   "kind": "buttons",
+   "route": "/admin/contacts",
+   "file": "app/(admin)/admin/contacts/page.tsx",
+   "details": "8",
+   "id": "INV-0460"
+  },
+  {
+   "kind": "page",
+   "route": "/admin/unfulfilled-payments",
+   "file": "app/(admin)/admin/unfulfilled-payments/page.tsx",
+   "id": "INV-0461"
+  },
+  {
+   "kind": "page",
+   "route": "/admin/discounts",
+   "file": "app/(admin)/admin/discounts/page.tsx",
+   "id": "INV-0462"
+  },
+  {
+   "kind": "page",
+   "route": "/admin/business-coaching",
+   "file": "app/(admin)/admin/business-coaching/page.tsx",
+   "id": "INV-0463"
+  },
+  {
+   "kind": "page",
+   "route": "/admin/courses",
+   "file": "app/(admin)/admin/courses/page.tsx",
+   "id": "INV-0464"
+  },
+  {
+   "kind": "page",
+   "route": "/admin/courses/new",
+   "file": "app/(admin)/admin/courses/new/page.tsx",
+   "id": "INV-0465"
+  },
+  {
+   "kind": "page",
+   "route": "/admin/courses/[id]",
+   "file": "app/(admin)/admin/courses/[id]/page.tsx",
+   "id": "INV-0466"
+  },
+  {
+   "kind": "page",
+   "route": "/admin/courses/[id]/optimize",
+   "file": "app/(admin)/admin/courses/[id]/optimize/page.tsx",
+   "id": "INV-0467"
+  },
+  {
+   "kind": "page",
+   "route": "/admin/courses/[id]/edit",
+   "file": "app/(admin)/admin/courses/[id]/edit/page.tsx",
+   "id": "INV-0468"
+  },
+  {
+   "kind": "page",
+   "route": "/admin/coaching-knowledge",
+   "file": "app/(admin)/admin/coaching-knowledge/page.tsx",
+   "id": "INV-0469"
+  },
+  {
+   "kind": "page",
+   "route": "/admin/coaching-learning-paths",
+   "file": "app/(admin)/admin/coaching-learning-paths/page.tsx",
+   "id": "INV-0470"
+  },
+  {
+   "kind": "page",
+   "route": "/admin/users",
+   "file": "app/(admin)/admin/users/page.tsx",
+   "id": "INV-0471"
+  },
+  {
+   "kind": "page",
+   "route": "/admin/users/[userId]",
+   "file": "app/(admin)/admin/users/[userId]/page.tsx",
+   "id": "INV-0472"
+  },
+  {
+   "kind": "page",
+   "route": "/admin/coaching-actions",
+   "file": "app/(admin)/admin/coaching-actions/page.tsx",
+   "id": "INV-0473"
+  },
+  {
+   "kind": "page",
+   "route": "/admin/coaching-monthly-review",
+   "file": "app/(admin)/admin/coaching-monthly-review/page.tsx",
+   "id": "INV-0474"
+  },
+  {
+   "kind": "page",
+   "route": "/admin/yearly-membership",
+   "file": "app/(admin)/admin/yearly-membership/page.tsx",
+   "id": "INV-0475"
+  },
+  {
+   "kind": "page",
+   "route": "/admin/marketing",
+   "file": "app/(admin)/admin/marketing/page.tsx",
+   "id": "INV-0476"
+  },
+  {
+   "kind": "page",
+   "route": "/admin/iicrc-cec",
+   "file": "app/(admin)/admin/iicrc-cec/page.tsx",
+   "id": "INV-0477"
+  },
+  {
+   "kind": "page",
+   "route": "/admin/iicrc-cec/[id]",
+   "file": "app/(admin)/admin/iicrc-cec/[id]/page.tsx",
+   "id": "INV-0478"
+  },
+  {
+   "kind": "page",
+   "route": "/admin/practical-assessments",
+   "file": "app/(admin)/admin/practical-assessments/page.tsx",
+   "id": "INV-0479"
+  },
+  {
+   "kind": "page",
+   "route": "/admin/practical-assessments/manage",
+   "file": "app/(admin)/admin/practical-assessments/manage/page.tsx",
+   "id": "INV-0480"
+  },
+  {
+   "kind": "page",
+   "route": "/admin/coaching-members",
+   "file": "app/(admin)/admin/coaching-members/page.tsx",
+   "id": "INV-0481"
+  },
+  {
+   "kind": "page",
+   "route": "/admin/coaching-chapters",
+   "file": "app/(admin)/admin/coaching-chapters/page.tsx",
+   "id": "INV-0482"
+  },
+  {
+   "kind": "page",
+   "route": "/admin/analytics",
+   "file": "app/(admin)/admin/analytics/page.tsx",
+   "id": "INV-0483"
+  },
+  {
+   "kind": "page",
+   "route": "/admin/ccw-roadshow",
+   "file": "app/(admin)/admin/ccw-roadshow/page.tsx",
+   "id": "INV-0484"
+  },
+  {
+   "kind": "page",
+   "route": "/admin/ccw-roadshow/sign-ins",
+   "file": "app/(admin)/admin/ccw-roadshow/sign-ins/page.tsx",
+   "id": "INV-0485"
+  },
+  {
+   "kind": "page",
+   "route": "/admin/coaching-questions",
+   "file": "app/(admin)/admin/coaching-questions/page.tsx",
+   "id": "INV-0486"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "scripts/import-course-safe.ts",
+   "details": "line 210: placeholder",
+   "id": "INV-0487"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "scripts/generate-course-voiceover.ts",
+   "details": "line 481: placeholder",
+   "id": "INV-0488"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "scripts/sync-specialty-modules-from-collection-txt.ts",
+   "details": "line 2: placeholder",
+   "id": "INV-0489"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "scripts/grant-toby-comp-access.ts",
+   "details": "line 13: placeholder",
+   "id": "INV-0490"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "scripts/ensure-lms-user-password.ts",
+   "details": "line 9: placeholder",
+   "id": "INV-0491"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "scripts/cleanup-placeholder-seed-courses.ts",
+   "details": "line 2: placeholder",
+   "id": "INV-0492"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "scripts/cleanup-placeholder-seed-courses.ts",
+   "details": "line 13: placeholder",
+   "id": "INV-0493"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "scripts/cleanup-placeholder-seed-courses.ts",
+   "details": "line 14: placeholder",
+   "id": "INV-0494"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "scripts/cleanup-placeholder-seed-courses.ts",
+   "details": "line 50: placeholder",
+   "id": "INV-0495"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/types/renewal.ts",
+   "details": "line 39: placeholder",
+   "id": "INV-0496"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/ui/password-input.tsx",
+   "details": "1",
+   "id": "INV-0497"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/landing/AuthNavLinks.tsx",
+   "details": "2",
+   "id": "INV-0498"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/landing/ResourcesMenu.tsx",
+   "details": "1",
+   "id": "INV-0499"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/landing/HomeFaqSection.tsx",
+   "details": "1",
+   "id": "INV-0500"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/landing/MobileNav.tsx",
+   "details": "1",
+   "id": "INV-0501"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/landing/PublicThemeToggle.tsx",
+   "details": "1",
+   "id": "INV-0502"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/contact/ContactForm.tsx",
+   "details": "line 120",
+   "id": "INV-0503"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/contact/ContactForm.tsx",
+   "details": "line 121",
+   "id": "INV-0504"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/contact/ContactForm.tsx",
+   "details": "2",
+   "id": "INV-0505"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/tools/CECCalculator.tsx",
+   "details": "3",
+   "id": "INV-0506"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/privacy/CookieConsentBanner.tsx",
+   "details": "3",
+   "id": "INV-0507"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/privacy/CookieSettingsButton.tsx",
+   "details": "1",
+   "id": "INV-0508"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/submit/SubmissionForm.tsx",
+   "details": "line 130",
+   "id": "INV-0509"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/submit/SubmissionForm.tsx",
+   "details": "line 130",
+   "id": "INV-0510"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/submit/SubmissionForm.tsx",
+   "details": "1",
+   "id": "INV-0511"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/auth/register-form.tsx",
+   "details": "line 207",
+   "id": "INV-0512"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/auth/register-form.tsx",
+   "details": "line 207",
+   "id": "INV-0513"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/auth/register-form.tsx",
+   "details": "1",
+   "id": "INV-0514"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/auth/login-form.tsx",
+   "details": "line 152",
+   "id": "INV-0515"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/auth/login-form.tsx",
+   "details": "line 157",
+   "id": "INV-0516"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/auth/login-form.tsx",
+   "details": "1",
+   "id": "INV-0517"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/LinkedInShareButton.tsx",
+   "details": "1",
+   "id": "INV-0518"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/PurchaseSurvey.tsx",
+   "details": "3",
+   "id": "INV-0519"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/SubscriptionStatus.tsx",
+   "details": "2",
+   "id": "INV-0520"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/lms/GuestEnrolForm.tsx",
+   "details": "line 204",
+   "id": "INV-0521"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/lms/GuestEnrolForm.tsx",
+   "details": "line 205",
+   "id": "INV-0522"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/GuestEnrolForm.tsx",
+   "details": "1",
+   "id": "INV-0523"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/FloatingChat.tsx",
+   "details": "8",
+   "id": "INV-0524"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/components/lms/FloatingChat.tsx",
+   "details": "line 896: placeholder",
+   "id": "INV-0525"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/FlashcardDeck.tsx",
+   "details": "4",
+   "id": "INV-0526"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/CataloguePagination.tsx",
+   "details": "3",
+   "id": "INV-0527"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/NotificationBell.tsx",
+   "details": "2",
+   "id": "INV-0528"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/QuizPlayer.tsx",
+   "details": "9",
+   "id": "INV-0529"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/CourseReviews.tsx",
+   "details": "9",
+   "id": "INV-0530"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/IICRCIdentityCard.tsx",
+   "details": "2",
+   "id": "INV-0531"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/OnboardingWizard.tsx",
+   "details": "13",
+   "id": "INV-0532"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/components/lms/OnboardingWizard.tsx",
+   "details": "line 331: coming soon",
+   "id": "INV-0533"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/LearnerCourseOutline.tsx",
+   "details": "3",
+   "id": "INV-0534"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/QuizExplanationModal.tsx",
+   "details": "2",
+   "id": "INV-0535"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/lms/ReviewForm.tsx",
+   "details": "line 159",
+   "id": "INV-0536"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/lms/ReviewForm.tsx",
+   "details": "line 162",
+   "id": "INV-0537"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/ReviewForm.tsx",
+   "details": "3",
+   "id": "INV-0538"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/CourseSearchBar.tsx",
+   "details": "2",
+   "id": "INV-0539"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/components/lms/CourseSearchBar.tsx",
+   "details": "line 23: placeholder",
+   "id": "INV-0540"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/components/lms/CourseSearchBar.tsx",
+   "details": "line 149: placeholder",
+   "id": "INV-0541"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/LearnModuleOverview.tsx",
+   "details": "2",
+   "id": "INV-0542"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/LearnerLessonNotes.tsx",
+   "details": "3",
+   "id": "INV-0543"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/ProgressSharePrompt.tsx",
+   "details": "3",
+   "id": "INV-0544"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/PathwayAdvisor.tsx",
+   "details": "1",
+   "id": "INV-0545"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/LessonFooterNav.tsx",
+   "details": "4",
+   "id": "INV-0546"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/EnrolButton.tsx",
+   "details": "4",
+   "id": "INV-0547"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/CourseGrid.tsx",
+   "details": "1",
+   "id": "INV-0548"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/CourseCompletionBanner.tsx",
+   "details": "5",
+   "id": "INV-0549"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/ModuleEditor.tsx",
+   "details": "3",
+   "id": "INV-0550"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/ErrorBanner.tsx",
+   "details": "1",
+   "id": "INV-0551"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/PushNotificationPrompt.tsx",
+   "details": "2",
+   "id": "INV-0552"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/SlideDeckViewer.tsx",
+   "details": "3",
+   "id": "INV-0553"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/lms/LearnCourseShell.tsx",
+   "details": "line 1295",
+   "id": "INV-0554"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/LearnCourseShell.tsx",
+   "details": "7",
+   "id": "INV-0555"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/lms/CourseBuilder.tsx",
+   "details": "line 49",
+   "id": "INV-0556"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/lms/CourseBuilder.tsx",
+   "details": "line 50",
+   "id": "INV-0557"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/CourseBuilder.tsx",
+   "details": "1",
+   "id": "INV-0558"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/diagrams/IICRCDisciplineMap.tsx",
+   "details": "2",
+   "id": "INV-0559"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/interactive/InteractiveLearningHubView.tsx",
+   "details": "1",
+   "id": "INV-0560"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/interactive/InteractiveExperiencePlayer.tsx",
+   "details": "3",
+   "id": "INV-0561"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/interactive/InteractiveActivityView.tsx",
+   "details": "14",
+   "id": "INV-0562"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lms/interactive/interactive-primitives.tsx",
+   "details": "1",
+   "id": "INV-0563"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/layout/DashboardMobileNav.tsx",
+   "details": "5",
+   "id": "INV-0564"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/layout/ViewModeToggle.tsx",
+   "details": "2",
+   "id": "INV-0565"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/margot/MargotChatLauncher.tsx",
+   "details": "1",
+   "id": "INV-0566"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/admin/MarkdownEditor.tsx",
+   "details": "1",
+   "id": "INV-0567"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/components/admin/MarkdownEditor.tsx",
+   "details": "line 41: placeholder",
+   "id": "INV-0568"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/components/admin/MarkdownEditor.tsx",
+   "details": "line 50: placeholder",
+   "id": "INV-0569"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/components/admin/MarkdownEditor.tsx",
+   "details": "line 144: placeholder",
+   "id": "INV-0570"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/admin/AdminShell.tsx",
+   "details": "2",
+   "id": "INV-0571"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/admin/AdminPagination.tsx",
+   "details": "3",
+   "id": "INV-0572"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/admin/AdminCourseMultiPicker.tsx",
+   "details": "4",
+   "id": "INV-0573"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/admin/AdminUserDetailClient.tsx",
+   "details": "23",
+   "id": "INV-0574"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/admin/AdminCcwRoadshowClient.tsx",
+   "details": "3",
+   "id": "INV-0575"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/admin/PracticalAssessmentReviewClient.tsx",
+   "details": "4",
+   "id": "INV-0576"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/components/admin/PracticalAssessmentReviewClient.tsx",
+   "details": "line 287: placeholder",
+   "id": "INV-0577"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/admin/AdminAccessDenied.tsx",
+   "details": "line 64",
+   "id": "INV-0578"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/admin/AdminAccessDenied.tsx",
+   "details": "line 64",
+   "id": "INV-0579"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/admin/AdminAccessDenied.tsx",
+   "details": "1",
+   "id": "INV-0580"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/admin/AdminIicrcCecSubmissionsClient.tsx",
+   "details": "2",
+   "id": "INV-0581"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/admin/AdminIicrcCecSubmissionDetailClient.tsx",
+   "details": "line 519",
+   "id": "INV-0582"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/admin/AdminIicrcCecSubmissionDetailClient.tsx",
+   "details": "line 519",
+   "id": "INV-0583"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/admin/AdminIicrcCecSubmissionDetailClient.tsx",
+   "details": "line 573",
+   "id": "INV-0584"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/admin/AdminIicrcCecSubmissionDetailClient.tsx",
+   "details": "line 573",
+   "id": "INV-0585"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/admin/AdminIicrcCecSubmissionDetailClient.tsx",
+   "details": "3",
+   "id": "INV-0586"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/admin/AdminCoachingMemberWorkspaceClient.tsx",
+   "details": "3",
+   "id": "INV-0587"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/admin/AdminUsersClient.tsx",
+   "details": "1",
+   "id": "INV-0588"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/admin/AdminCoachingProposedActionsClient.tsx",
+   "details": "2",
+   "id": "INV-0589"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/admin/AdminCcwSignInsClient.tsx",
+   "details": "9",
+   "id": "INV-0590"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/admin/AdminCoachingMonthlyReviewClient.tsx",
+   "details": "6",
+   "id": "INV-0591"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/admin/AdminCoachingQuestionsClient.tsx",
+   "details": "1",
+   "id": "INV-0592"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/admin/AdminCoachingKnowledgeClient.tsx",
+   "details": "4",
+   "id": "INV-0593"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/admin/AdminYearlyMembershipClient.tsx",
+   "details": "line 151",
+   "id": "INV-0594"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/admin/AdminYearlyMembershipClient.tsx",
+   "details": "line 151",
+   "id": "INV-0595"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/admin/AdminYearlyMembershipClient.tsx",
+   "details": "2",
+   "id": "INV-0596"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/admin/MarketingComposeEditor.tsx",
+   "details": "3",
+   "id": "INV-0597"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/components/admin/MarketingComposeEditor.tsx",
+   "details": "line 33: placeholder",
+   "id": "INV-0598"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/components/admin/MarketingComposeEditor.tsx",
+   "details": "line 38: placeholder",
+   "id": "INV-0599"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/components/admin/MarketingComposeEditor.tsx",
+   "details": "line 134: placeholder",
+   "id": "INV-0600"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/components/admin/MarketingComposeEditor.tsx",
+   "details": "line 149: placeholder",
+   "id": "INV-0601"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/admin/AdminCoachingGapMapClient.tsx",
+   "details": "5",
+   "id": "INV-0602"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/admin/AdminDiscountsClient.tsx",
+   "details": "line 271",
+   "id": "INV-0603"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/admin/AdminDiscountsClient.tsx",
+   "details": "line 271",
+   "id": "INV-0604"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/admin/AdminDiscountsClient.tsx",
+   "details": "4",
+   "id": "INV-0605"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/admin/PracticalAssessmentAuthorClient.tsx",
+   "details": "7",
+   "id": "INV-0606"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/admin/AdminMarketingEmailClient.tsx",
+   "details": "line 236",
+   "id": "INV-0607"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/admin/AdminMarketingEmailClient.tsx",
+   "details": "line 236",
+   "id": "INV-0608"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/admin/AdminMarketingEmailClient.tsx",
+   "details": "9",
+   "id": "INV-0609"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/admin/AdminDashboardClient.tsx",
+   "details": "1",
+   "id": "INV-0610"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/admin/AdminCoachingLearningPathsClient.tsx",
+   "details": "6",
+   "id": "INV-0611"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/admin/courses/AdminCoursesList.tsx",
+   "details": "18",
+   "id": "INV-0612"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/admin/courses/OptimizeCourseReview.tsx",
+   "details": "3",
+   "id": "INV-0613"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/admin/courses/CourseEditorForm.tsx",
+   "details": "line 436",
+   "id": "INV-0614"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/admin/courses/CourseEditorForm.tsx",
+   "details": "line 436",
+   "id": "INV-0615"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/admin/courses/CourseEditorForm.tsx",
+   "details": "8",
+   "id": "INV-0616"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/coaching-portal/CoachingPortalShell.tsx",
+   "details": "3",
+   "id": "INV-0617"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/components/coaching-portal/coaching-form-primitives.tsx",
+   "details": "line 34: placeholder",
+   "id": "INV-0618"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/components/coaching-portal/coaching-form-primitives.tsx",
+   "details": "line 43: placeholder",
+   "id": "INV-0619"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/components/coaching-portal/coaching-form-primitives.tsx",
+   "details": "line 57: placeholder",
+   "id": "INV-0620"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/components/coaching-portal/coaching-form-primitives.tsx",
+   "details": "line 72: placeholder",
+   "id": "INV-0621"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/components/coaching-portal/coaching-form-primitives.tsx",
+   "details": "line 80: placeholder",
+   "id": "INV-0622"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/components/coaching-portal/coaching-form-primitives.tsx",
+   "details": "line 92: placeholder",
+   "id": "INV-0623"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/components/coaching-portal/coaching-form-primitives.tsx",
+   "details": "line 116: placeholder",
+   "id": "INV-0624"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/components/coaching-portal/coaching-form-primitives.tsx",
+   "details": "line 130: placeholder",
+   "id": "INV-0625"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/coaching-portal/CoachingGrowthQuoteDialog.tsx",
+   "details": "5",
+   "id": "INV-0626"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/coaching-portal/CoachingModulePages.tsx",
+   "details": "3",
+   "id": "INV-0627"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/coaching-portal/CoachingAccountability.tsx",
+   "details": "4",
+   "id": "INV-0628"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/coaching-portal/CoachingAskCoachPanel.tsx",
+   "details": "1",
+   "id": "INV-0629"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/components/coaching-portal/CoachingAskCoachPanel.tsx",
+   "details": "line 127: placeholder",
+   "id": "INV-0630"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/coaching-portal/CoachingOnboardingSubmitForm.tsx",
+   "details": "1",
+   "id": "INV-0631"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/coaching-portal/CoachingSessionPrepCard.tsx",
+   "details": "1",
+   "id": "INV-0632"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/coaching-portal/CoachingAssessmentWizard.tsx",
+   "details": "4",
+   "id": "INV-0633"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/components/coaching-portal/CoachingAssessmentWizard.tsx",
+   "details": "line 73: placeholder",
+   "id": "INV-0634"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/components/coaching-portal/CoachingAssessmentWizard.tsx",
+   "details": "line 85: placeholder",
+   "id": "INV-0635"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/coaching-portal/CoachingMarketingPackPage.tsx",
+   "details": "4",
+   "id": "INV-0636"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/coaching-portal/CoachingOnboardingProfileForm.tsx",
+   "details": "line 133",
+   "id": "INV-0637"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/coaching-portal/CoachingOnboardingProfileForm.tsx",
+   "details": "line 135",
+   "id": "INV-0638"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/coaching-portal/CoachingOnboardingProfileForm.tsx",
+   "details": "2",
+   "id": "INV-0639"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/components/coaching-portal/CoachingOnboardingProfileForm.tsx",
+   "details": "line 226: placeholder",
+   "id": "INV-0640"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/components/coaching-portal/CoachingOnboardingProfileForm.tsx",
+   "details": "line 233: placeholder",
+   "id": "INV-0641"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/coaching-portal/visual/CoachingSupportPanel.tsx",
+   "details": "1",
+   "id": "INV-0642"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/coaching-portal/visual/CoachingFilterPills.tsx",
+   "details": "1",
+   "id": "INV-0643"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/ccw/BusinessCoachingMonthlySubscribe.tsx",
+   "details": "2",
+   "id": "INV-0644"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/lead-magnet/GovGuideForm.tsx",
+   "details": "line 81",
+   "id": "INV-0645"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/lead-magnet/GovGuideForm.tsx",
+   "details": "line 81",
+   "id": "INV-0646"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/lead-magnet/GovGuideForm.tsx",
+   "details": "1",
+   "id": "INV-0647"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/marketing/CcwCheckInForm.tsx",
+   "details": "1",
+   "id": "INV-0648"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/marketing/BusinessCoachingBooking.tsx",
+   "details": "4",
+   "id": "INV-0649"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/marketing/CcwRoadshowBooking.tsx",
+   "details": "4",
+   "id": "INV-0650"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/marketing/about/MeetTheBoard.tsx",
+   "details": "1",
+   "id": "INV-0651"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/components/marketing/professional-directory/ProfessionalDirectoryComingSoon.tsx",
+   "details": "line 21: coming soon",
+   "id": "INV-0652"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/components/marketing/professional-directory/ProfessionalDirectoryComingSoon.tsx",
+   "details": "line 22: placeholder",
+   "id": "INV-0653"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/components/marketing/hub/CalendarAgenda.tsx",
+   "details": "line 186: placeholder",
+   "id": "INV-0654"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/marketing/registrant-hub/CecRenewalPlanner.tsx",
+   "details": "line 100",
+   "id": "INV-0655"
+  },
+  {
+   "kind": "form",
+   "route": "",
+   "file": "src/components/marketing/registrant-hub/CecRenewalPlanner.tsx",
+   "details": "line 102",
+   "id": "INV-0656"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/components/pricing/PricingTiers.tsx",
+   "details": "line 11: coming soon",
+   "id": "INV-0657"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/onboarding/OnboardingProgramHero.tsx",
+   "details": "1",
+   "id": "INV-0658"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/onboarding/OnboardingCurriculumNav.tsx",
+   "details": "2",
+   "id": "INV-0659"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/onboarding/EnterpriseLessonFooter.tsx",
+   "details": "7",
+   "id": "INV-0660"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/onboarding/OnboardingLearningRoadmap.tsx",
+   "details": "1",
+   "id": "INV-0661"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/onboarding/OnboardingModuleOverview.tsx",
+   "details": "2",
+   "id": "INV-0662"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/components/membership/hex-renderer.ts",
+   "details": "line 299: placeholder",
+   "id": "INV-0663"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/components/membership/MembershipHexHero.tsx",
+   "details": "1",
+   "id": "INV-0664"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/ai/audits/visual-audit.ts",
+   "details": "line 3: placeholder",
+   "id": "INV-0665"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/prisma.ts",
+   "details": "line 36: placeholder",
+   "id": "INV-0666"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/australian-context.ts",
+   "details": "line 8: XXX",
+   "id": "INV-0667"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/australian-context.ts",
+   "details": "line 8: XXX",
+   "id": "INV-0668"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/australian-context.ts",
+   "details": "line 84: XXX",
+   "id": "INV-0669"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/australian-context.ts",
+   "details": "line 84: XXX",
+   "id": "INV-0670"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/australian-context.ts",
+   "details": "line 190: XXX",
+   "id": "INV-0671"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/australian-context.ts",
+   "details": "line 190: XXX",
+   "id": "INV-0672"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/australian-context.ts",
+   "details": "line 190: XXX",
+   "id": "INV-0673"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/australian-context.ts",
+   "details": "line 232: XXX",
+   "id": "INV-0674"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/australian-context.ts",
+   "details": "line 232: XXX",
+   "id": "INV-0675"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/australian-context.ts",
+   "details": "line 232: XXX",
+   "id": "INV-0676"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/cec-display.ts",
+   "details": "line 9: placeholder",
+   "id": "INV-0677"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/calendar/carsi-course-listing.ts",
+   "details": "line 6: placeholder",
+   "id": "INV-0678"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/calendar/carsi-course-listing.ts",
+   "details": "line 7: placeholder",
+   "id": "INV-0679"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/lms/pricing-tiers.ts",
+   "details": "line 132: XXX",
+   "id": "INV-0680"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/lms/pricing-tiers.ts",
+   "details": "line 163: XXX",
+   "id": "INV-0681"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/lms/strip-ai-writing-signs.ts",
+   "details": "line 6: placeholder",
+   "id": "INV-0682"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/lms/strip-ai-writing-signs.ts",
+   "details": "line 67: TODO",
+   "id": "INV-0683"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/lms/strip-ai-writing-signs.ts",
+   "details": "line 69: lorem ipsum",
+   "id": "INV-0684"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/admin/load-admin-catalog.ts",
+   "details": "line 253: placeholder",
+   "id": "INV-0685"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/course-kit/scaffold.ts",
+   "details": "line 107: placeholder",
+   "id": "INV-0686"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/coaching-portal/assessment-schema.ts",
+   "details": "line 7: placeholder",
+   "id": "INV-0687"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/coaching-portal/partner-demo-seed.ts",
+   "details": "line 453: placeholder",
+   "id": "INV-0688"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/agents/independent-verifier.ts",
+   "details": "line 92: TODO",
+   "id": "INV-0689"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/agents/independent-verifier.ts",
+   "details": "line 94: FIXME",
+   "id": "INV-0690"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/agents/independent-verifier.ts",
+   "details": "line 97: XXX",
+   "id": "INV-0691"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/agents/independent-verifier.ts",
+   "details": "line 101: TODO",
+   "id": "INV-0692"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/agents/independent-verifier.ts",
+   "details": "line 104: TODO",
+   "id": "INV-0693"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/agents/independent-verifier.ts",
+   "details": "line 321: placeholder",
+   "id": "INV-0694"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/agents/independent-verifier.ts",
+   "details": "line 333: TODO",
+   "id": "INV-0695"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/agents/independent-verifier.ts",
+   "details": "line 333: FIXME",
+   "id": "INV-0696"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/agents/independent-verifier.ts",
+   "details": "line 374: TODO",
+   "id": "INV-0697"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/agents/independent-verifier.ts",
+   "details": "line 374: FIXME",
+   "id": "INV-0698"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/agents/independent-verifier.ts",
+   "details": "line 378: placeholder",
+   "id": "INV-0699"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/agents/independent-verifier.ts",
+   "details": "line 383: placeholder",
+   "id": "INV-0700"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/server/lms-auth.ts",
+   "details": "line 54: placeholder",
+   "id": "INV-0701"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/server/lms-auth.ts",
+   "details": "line 78: placeholder",
+   "id": "INV-0702"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/server/lms-auth.ts",
+   "details": "line 126: placeholder",
+   "id": "INV-0703"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/server/lms-auth.ts",
+   "details": "line 314: placeholder",
+   "id": "INV-0704"
+  },
+  {
+   "kind": "buttons",
+   "route": "",
+   "file": "src/lib/server/carsi-workshop-manuals.ts",
+   "details": "1",
+   "id": "INV-0705"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/server/app-url.ts",
+   "details": "line 80: placeholder",
+   "id": "INV-0706"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/server/boot-env.ts",
+   "details": "line 49: placeholder",
+   "id": "INV-0707"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/server/email-templates.ts",
+   "details": "line 56: placeholder",
+   "id": "INV-0708"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/server/email-templates.ts",
+   "details": "line 1217: placeholder",
+   "id": "INV-0709"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/server/subscriptions-flag.ts",
+   "details": "line 7: coming soon",
+   "id": "INV-0710"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/server/subscriptions-flag.ts",
+   "details": "line 32: coming soon",
+   "id": "INV-0711"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/env/public-url.ts",
+   "details": "line 9: placeholder",
+   "id": "INV-0712"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/seo/course-references.ts",
+   "details": "line 14: placeholder",
+   "id": "INV-0713"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/seo/llms-txt.ts",
+   "details": "line 103: coming soon",
+   "id": "INV-0714"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/seo/answer-engine.ts",
+   "details": "line 57: coming soon",
+   "id": "INV-0715"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/seo/answer-engine.ts",
+   "details": "line 128: coming soon",
+   "id": "INV-0716"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/seo/agent-markdown.ts",
+   "details": "line 109: coming soon",
+   "id": "INV-0717"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/billing/tax-invoice.ts",
+   "details": "line 11: placeholder",
+   "id": "INV-0718"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/analytics/funnel-events.ts",
+   "details": "line 45: coming soon",
+   "id": "INV-0719"
+  },
+  {
+   "kind": "placeholder",
+   "route": "",
+   "file": "src/lib/reviews/review-flow-compliance.ts",
+   "details": "line 37: placeholder",
+   "id": "INV-0720"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/agents",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0721"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/agents/components",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0722"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/ai-website",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0723"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/ccw-training/success",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0724"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/confirm-email",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0725"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/courses/water-damage-restoration-fundamentals/interactive-pilot",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0726"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/dashboard/admin/courses",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0727"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/dashboard/agent-runs",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0728"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/dashboard/coaching/billing",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0729"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/dashboard/coaching/marketing",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0730"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/dashboard/coaching/progress",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0731"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/dashboard/coaching/resources",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0732"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/dashboard/coaching/session",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0733"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/dashboard/coaching/tradehall",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0734"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/dashboard/student/assessments",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0735"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/dashboard/student/business-coaching",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0736"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/dashboard/student/rpl",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0737"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/events/ccw-roadshow/checkin",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0738"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/events/ccw-roadshow/success",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0739"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/instructor",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0740"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/programs/owner-circle/success",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0741"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/register",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0742"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/reset-password",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0743"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/resources/government-restoration-panels",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0744"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/role-guides",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0745"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/role-guides/commercial-cleaning-contractors",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0746"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/role-guides/facility-managers",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0747"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/role-guides/healthcare-facilities",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0748"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/role-guides/insurance-claims-staff",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0749"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/role-guides/nsw-builders",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0750"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/role-guides/property-and-strata-managers",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0751"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/subscribe/success",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0752"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/tasks",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0753"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/teams/join",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0754"
+  },
+  {
+   "kind": "unlinked_page",
+   "route": "/unsubscribe",
+   "file": "",
+   "details": "no link points here (orphaned?)",
+   "id": "INV-0755"
+  },
+  {
+   "kind": "integration",
+   "route": "",
+   "file": "app/(coaching-portal)/dashboard/coaching/layout.tsx",
+   "details": "auth",
+   "files": 34,
+   "id": "INV-0756"
+  },
+  {
+   "kind": "integration",
+   "route": "",
+   "file": "app/api/admin/iicrc-cec-submissions/process/route.ts",
+   "details": "email",
+   "files": 5,
+   "id": "INV-0757"
+  },
+  {
+   "kind": "integration",
+   "route": "",
+   "file": "tailwind.config.ts",
+   "details": "notifications",
+   "files": 227,
+   "id": "INV-0758"
+  },
+  {
+   "kind": "integration",
+   "route": "",
+   "file": "app/robots.ts",
+   "details": "openai_anthropic",
+   "files": 34,
+   "id": "INV-0759"
+  },
+  {
+   "kind": "integration",
+   "route": "",
+   "file": "src/lib/server/proof-pack-pdf.ts",
+   "details": "pdf",
+   "files": 3,
+   "id": "INV-0760"
+  },
+  {
+   "kind": "integration",
+   "route": "",
+   "file": "prisma.config.ts",
+   "details": "prisma",
+   "files": 226,
+   "id": "INV-0761"
+  },
+  {
+   "kind": "integration",
+   "route": "",
+   "file": "app/(public)/privacy/page.tsx",
+   "details": "stripe",
+   "files": 138,
+   "id": "INV-0762"
+  },
+  {
+   "kind": "integration",
+   "route": "",
+   "file": "app/api/lms/enrollments/guest-complete/route.ts",
+   "details": "webhook",
+   "files": 51,
+   "id": "INV-0763"
+  }
+ ]
+}
