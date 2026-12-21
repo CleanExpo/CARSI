@@ -30,7 +30,7 @@ tool. The only S700 fact used is publication metadata (first edition, 2025) from
   History: the earlier draft cut it to 3 hours because only about 111 minutes were
   evidenced (46 % of 4 h). This revision adds about 3,750 words of worked AU/NZ scenarios, field
   walk-throughs, decision points and common mistakes, plus one question per module check:
-  evidenced time is now 57 % of 4 hours (audit 14/14).
+  evidenced time was then 57 % of 4 hours (audit 14/14).
 - **Four job types** run through the lessons: house fire, kitchen fire, bushfire-affected
   building, and commercial (café under apartments, office floor, commercial kitchen).
 - **Bushfire scope.** Bushfire ash and asbestos-in-bushfire content is taught only from AU/NZ
