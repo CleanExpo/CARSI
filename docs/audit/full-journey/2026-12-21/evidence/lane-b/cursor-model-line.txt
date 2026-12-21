@@ -1,0 +1,2 @@
+grok-4.7-high - Grok 4.7 High
+grok-4.7-high-fast - Grok 4.7 High Fast​​

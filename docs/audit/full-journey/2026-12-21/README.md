@@ -37,3 +37,12 @@ Linear: UNI-4148. Run by the Mac Mini queue job.
 - Screenshots (11) are in `evidence/lane-a/screenshots/` on the Mac Mini worktree only, because this repo ignores
   `*.png`. Raw traces: `~/session-handoffs/work/fja-carsi/pw/evidence/lane-a/artifacts` on the Mac Mini.
 - `evidence/lane-b/attempt-1-workspace-trust.txt`: the lane B start that stopped at the trust prompt.
+
+## Lane B (added 21/12/2026, late evening)
+- Run by `cursor_verify.sh` from the work-queue copy (job 00-07g: `--trust --workspace` for its own worktree only, Phill
+  21/12 19:26, DECISIONS section 21 item 4), `CURSOR_MODEL=grok-4.7-high`, in a separate detached worktree at production
+  96b3afa0 holding only `inventory.md`, `journeys.md`, the specs and a blind matrix (lane A verdict, evidence and status
+  removed; not committed). Output: `evidence/lane-b/` (`verdict.json`, `cursor-run.json`, `results.json`, screenshots
+  as small JPEGs). Traces over 1 MB stay on the Mini SSD, listed with sha256 under `evidence_local_only` in the matrix.
+- Lane A re-ran every spec 3 times on 96b3afa0 with retries 0: `evidence/lane-a-96b3afa0/run1-3.txt`, identical results.
+- `inventory.md` was made on 465ca6b7; no page, route or layout file under `app/` changed between 465ca6b7 and 96b3afa0.
