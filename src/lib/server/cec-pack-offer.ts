@@ -50,7 +50,6 @@ export async function getCecPackOffer(
       priceAud: true,
       isFree: true,
       quizzes: { where: { questions: { some: {} } }, select: { id: true }, take: 1 },
-      practicalAssessments: { where: { isPublished: true }, select: { id: true }, take: 1 },
     },
   });
   const bySlug = new Map(rows.map((r) => [r.slug, r]));
@@ -65,10 +64,9 @@ export async function getCecPackOffer(
     if (Date.parse(approval.expiresAt) - now.getTime() < CEC_PACK_MIN_APPROVAL_DAYS * DAY_MS) {
       return no(`approval ends too soon: ${slug}`);
     }
-    // A class approved for CECs with nothing to pass can never be completed (enrollment-service.ts).
-    if (course.quizzes.length === 0 && course.practicalAssessments.length === 0) {
-      return no(`no knowledge check: ${slug}`);
-    }
+    // The page promises one, and a CEC class with nothing to pass can never be completed
+    // (enrollment-service.ts).
+    if (course.quizzes.length === 0) return no(`no knowledge check: ${slug}`);
     const cents = Math.round(Number(course.priceAud) * 100);
     if (course.isFree || !Number.isFinite(cents) || cents <= 0) return no(`no price: ${slug}`);
     sumCents += cents;

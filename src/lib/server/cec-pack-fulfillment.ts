@@ -99,8 +99,8 @@ export async function cecPackClassesHeld(
 /**
  * The other order: a single class paid for after a pack already provided it. 'pack' when the class
  * this payment is for sits in the learner's account under a different payment that covers several
- * classes: the caller keeps it on the admin list. 'unknown' when the lookup failed: the caller
- * leaves any record as it is, and the sale itself still succeeds.
+ * classes: the caller keeps it on the admin list. 'unknown' when the lookup failed: the
+ * webhook lists it for review, nothing is marked resolved, and the sale itself still succeeds.
  */
 export async function classAlreadyInPack(
   studentId: string,

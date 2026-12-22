@@ -659,8 +659,9 @@ export async function POST(request: NextRequest) {
         fulfilled.alreadyEnrolled && purchaseMode === 'self'
           ? await classAlreadyInPack(claims.sub, slug, ref)
           : 'no';
-      if (inPack === 'pack') await recordUnfulfilledPayment(ref, 'fulfilment_failed');
+      // 'unknown' goes on the admin list too: a payment nobody could check must not disappear.
       if (inPack === 'no') await resolveUnfulfilledPayment(ref);
+      else await recordUnfulfilledPayment(ref, 'fulfilment_failed');
 
       await recordAttributedStage(
         parseAttributionJourneyId(session.metadata?.attribution_journey_id),

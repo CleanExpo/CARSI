@@ -20,7 +20,6 @@ const rows = () =>
     priceAud: 29,
     isFree: false,
     quizzes: [{ id: 'q' }],
-    practicalAssessments: [],
   }));
 
 afterEach(() => vi.unstubAllEnvs());

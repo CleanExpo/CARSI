@@ -261,21 +261,20 @@ describe('GP-759 (b): paid checkout sessions that cannot be fulfilled are record
     expect(record('cs_test_later')?.processedAt).toBeInstanceOf(Date);
   });
 
-  it('a failed pack check never marks a payment resolved, and never fails the sale', async () => {
-    const paid = {
-      id: 'cs_test_unknown',
-      customer_email: 'later@unfulfilled-test.invalid',
-      metadata: { course_slug: 'paid-course' },
-    };
-    checkoutCompleted(paid);
-    await deliver();
+  it('a payment whose pack check failed is listed for review, and the sale still succeeds', async () => {
     h.claimsForUser.mockResolvedValue({ sub: 'user-later', email: 'later@unfulfilled-test.invalid' });
     h.fulfill.mockResolvedValue({ alreadyEnrolled: true });
     h.heldEnrolment.mockRejectedValueOnce(new Error('database away'));
-    checkoutCompleted({ ...paid, metadata: { course_slug: 'paid-course', student_id: 'user-later' } });
+    checkoutCompleted({
+      id: 'cs_test_unknown',
+      customer_email: 'later@unfulfilled-test.invalid',
+      metadata: { course_slug: 'paid-course', student_id: 'user-later' },
+    });
+    // The first delivery: there is no earlier record to keep, so one must be made.
     const res = await deliver();
     expect(res.status).toBe(200);
-    expect(record('cs_test_unknown')?.processedAt).toBeNull();
+    expect(record('cs_test_unknown')).toMatchObject({ type: 'unfulfilled:fulfilment_failed' });
+    expect(record('cs_test_unknown')?.processedAt ?? null).toBeNull();
   });
 
   it('team purchase by a buyer already on another team: recorded and acknowledged', async () => {
