@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 
+import { cecPackFromSession } from '@/lib/cec-pack/pack';
 import { getStripeClient } from '@/lib/api/stripe';
 import type { TaxInvoiceCheckout } from '@/lib/billing/tax-invoice';
 import { prisma } from '@/lib/prisma';
@@ -70,6 +71,10 @@ export async function POST(request: NextRequest) {
       const session = await stripe.checkout.sessions.retrieve(sessionId);
       if (session.payment_status !== 'paid') {
         return NextResponse.json({ detail: 'Payment not completed' }, { status: 400 });
+      }
+      // A renewal pack has its own confirmation route.
+      if (cecPackFromSession(session.metadata)) {
+        return NextResponse.json({ detail: 'Invalid checkout session' }, { status: 400 });
       }
       const metaSlug = session.metadata?.course_slug?.trim().toLowerCase();
       if (!metaSlug) {

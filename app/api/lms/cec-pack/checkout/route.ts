@@ -25,7 +25,11 @@ import {
   createKeyedCheckoutSession,
 } from '@/lib/server/checkout-idempotency';
 import { prisma } from '@/lib/prisma';
-import { getEntitlements } from '@/lib/server/entitlements';
+import {
+  getEntitlements,
+  getOrgEntitlements,
+  getTeamEntitlements,
+} from '@/lib/server/entitlements';
 import { readAttributionJourneyId, tryRecordAttributedStage } from '@/lib/server/event-attribution';
 import { isActiveLearnerId } from '@/lib/server/guest-checkout';
 import { captureServerError } from '@/lib/server/sentry';
@@ -76,17 +80,28 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // getEntitlements answers "no membership" when it cannot read the row. That is right for access
-    // but wrong for charging, so the row is read here first and a failure stops the sale below.
-    await prisma.lmsSubscription.findUnique({
-      where: { userId: studentId },
-      select: { status: true },
-    });
-    const membership = await getEntitlements(studentId);
-    if (membership.entitledCourseIds === 'ALL') {
+    // The entitlement checks answer "no membership" when they cannot read the database. That is
+    // right for access but wrong for charging, so both tables are read here first: a failure
+    // throws and stops the sale below.
+    await Promise.all([
+      prisma.lmsSubscription.findUnique({ where: { userId: studentId }, select: { status: true } }),
+      prisma.lmsTeamMember.findFirst({ where: { userId: studentId }, select: { teamId: true } }),
+    ]);
+    const [membership, team, org] = await Promise.all([
+      getEntitlements(studentId),
+      getTeamEntitlements(studentId),
+      getOrgEntitlements(studentId),
+    ]);
+    const orgCategory = org.hasActiveOrg ? org.entitledCategory?.trim() : undefined;
+    if (
+      membership.entitledCourseIds === 'ALL' ||
+      team.entitledCourseIds === 'ALL' ||
+      (orgCategory && offer.classes.some((c) => c.category?.trim() === orgCategory))
+    ) {
       return NextResponse.json(
         {
-          detail: 'These classes are already included in your membership. No payment needed.',
+          detail:
+            'Your membership already covers these classes. Open any class page and enrol at no extra cost.',
           code: 'included_in_membership',
         },
         { status: 409 }
@@ -113,6 +128,9 @@ export async function POST(request: NextRequest) {
     const origin = getAppOrigin(request);
     const stripeRequest: Stripe.Checkout.SessionCreateParams = {
       mode: 'payment',
+      // Card only (Apple Pay and Google Pay are cards). A bank debit clears days later through an
+      // event the webhook does not handle, which would leave a paid buyer without classes.
+      payment_method_types: ['card'],
       customer_email: email,
       success_url: `${origin}${CEC_PACK_SUCCESS_PATH}?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}${CEC_PACK_PATH}`,

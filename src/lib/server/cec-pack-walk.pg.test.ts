@@ -24,12 +24,25 @@ const TARGET = pgSuiteTarget(process.env);
 const WEBHOOK_SECRET = 'whsec_cec_pack_test_only_placeholder';
 const STRIPE_KEY_PLACEHOLDER = 'cec-pack-test-placeholder-not-a-stripe-key';
 
+type UserName =
+  | 'buyer'
+  | 'racer'
+  | 'other'
+  | 'holder'
+  | 'member'
+  | 'seated'
+  | 'midway'
+  | 'half'
+  | 'twice'
+  | 'overlap';
+
 type FakeSession = {
   id: string;
   url: string;
   customer_email: string;
   metadata: Record<string, string>;
   line_items: Array<{ quantity: number; price_data: { currency: string; unit_amount: number } }>;
+  payment_method_types: string[];
   success_url: string;
   cancel_url: string;
 };
@@ -109,18 +122,26 @@ describe.runIf(TARGET.runnable)('CARSI Renewal Pack walk (real PostgreSQL)', () 
   const run = randomUUID().slice(0, 8);
   const instructor = randomUUID();
   const users = Object.fromEntries(
-    ['buyer', 'racer', 'other', 'holder', 'member', 'midway', 'half'].map((n) => [
-      n,
-      { id: randomUUID(), email: `${n}-${run}@cec-pack.invalid` },
-    ])
-  ) as Record<
-    'buyer' | 'racer' | 'other' | 'holder' | 'member' | 'midway' | 'half',
-    { id: string; email: string }
-  >;
+    [
+      'buyer',
+      'racer',
+      'other',
+      'holder',
+      'member',
+      'seated',
+      'midway',
+      'half',
+      'twice',
+      'overlap',
+    ].map((n) => [n, { id: randomUUID(), email: `${n}-${run}@cec-pack.invalid` }])
+  ) as Record<UserName, { id: string; email: string }>;
   const courseId = new Map(pack.courseSlugs.map((slug) => [slug, randomUUID()]));
 
   let checkoutPOST: typeof import('../../../app/api/lms/cec-pack/checkout/route').POST;
   let confirmPOST: typeof import('../../../app/api/lms/cec-pack/confirm/route').POST;
+  let courseConfirmPOST: typeof import('../../../app/api/lms/enrollments/confirm/route').POST;
+  let guestCompletePOST: typeof import('../../../app/api/lms/enrollments/guest-complete/route').POST;
+  let listUnresolvedUnfulfilledPayments: typeof import('@/lib/server/payment-integrity-ledger').listUnresolvedUnfulfilledPayments;
   let webhookPOST: typeof import('../../../app/api/lms/webhooks/stripe/route').POST;
   let sessionClaimsForUserId: typeof import('@/lib/server/lms-auth').sessionClaimsForUserId;
   let signSessionToken: typeof import('@/lib/auth/session-jwt').signSessionToken;
@@ -151,9 +172,22 @@ describe.runIf(TARGET.runnable)('CARSI Renewal Pack walk (real PostgreSQL)', () 
         "INSERT INTO lms_courses (id, slug, title, instructor_id, status, price_aud, is_free) VALUES ($1, $2, $3, $4, 'published', $5, false)",
         [id, slug, `Class ${slug}`, instructor, price]
       );
+      const quiz = randomUUID();
+      await db.query(
+        "INSERT INTO lms_quizzes (id, course_id, title) VALUES ($1, $2, 'Knowledge check')",
+        [quiz, id]
+      );
+      await db.query(
+        'INSERT INTO lms_quiz_questions (id, quiz_id, question_text, options, correct_index) VALUES ($1, $2, \'Q\', \'["a","b"]\', 0)',
+        [randomUUID(), quiz]
+      );
     }
     ({ POST: checkoutPOST } = await import('../../../app/api/lms/cec-pack/checkout/route'));
     ({ POST: confirmPOST } = await import('../../../app/api/lms/cec-pack/confirm/route'));
+    ({ POST: courseConfirmPOST } = await import('../../../app/api/lms/enrollments/confirm/route'));
+    ({ POST: guestCompletePOST } =
+      await import('../../../app/api/lms/enrollments/guest-complete/route'));
+    ({ listUnresolvedUnfulfilledPayments } = await import('@/lib/server/payment-integrity-ledger'));
     ({ POST: webhookPOST } = await import('../../../app/api/lms/webhooks/stripe/route'));
     ({ sessionClaimsForUserId } = await import('@/lib/server/lms-auth'));
     ({ signSessionToken } = await import('@/lib/auth/session-jwt'));
@@ -178,6 +212,9 @@ describe.runIf(TARGET.runnable)('CARSI Renewal Pack walk (real PostgreSQL)', () 
       .catch(() => {});
     await db
       .query('DELETE FROM lms_subscriptions WHERE user_id = ANY($1::uuid[])', [userIds])
+      .catch(() => {});
+    await db
+      .query('DELETE FROM lms_teams WHERE owner_id = ANY($1::uuid[])', [userIds])
       .catch(() => {});
     await db.query('DELETE FROM lms_enrollments WHERE course_id = ANY($1::uuid[])', [courseIds]);
     await db.query('DELETE FROM lms_courses WHERE id = ANY($1::uuid[])', [courseIds]);
@@ -268,6 +305,7 @@ describe.runIf(TARGET.runnable)('CARSI Renewal Pack walk (real PostgreSQL)', () 
   it('one payment gives all 14 classes, once, and one email', async () => {
     const s = await openCheckout(users.buyer.id);
     expect(s.customer_email).toBe(users.buyer.email);
+    expect(s.payment_method_types).toEqual(['card']);
     expect(s.line_items).toHaveLength(1);
     expect(s.line_items[0]).toMatchObject({
       quantity: 1,
@@ -299,7 +337,7 @@ describe.runIf(TARGET.runnable)('CARSI Renewal Pack walk (real PostgreSQL)', () 
     expect((await deliverPaid('buyer_again', s)).status).toBe(200);
     expect(await confirm(s.id, users.buyer.id)).toEqual({
       status: 200,
-      body: { ok: true, classes: 14 },
+      body: { ok: true, classes: 14, paid_twice: 0 },
     });
     expect(await enrolments(users.buyer.id)).toHaveLength(14);
     expect(packEmail).toHaveBeenCalledTimes(1);
@@ -360,6 +398,27 @@ describe.runIf(TARGET.runnable)('CARSI Renewal Pack walk (real PostgreSQL)', () 
     const member = await checkout(users.member.id);
     expect(member.status, JSON.stringify(member.body)).toBe(409);
     expect(member.body.code).toBe('included_in_membership');
+
+    // A seat on a paid team covers the whole catalogue too.
+    await prisma.lmsTeam.create({
+      data: {
+        name: 'Pack test team',
+        slug: `pack-team-${run}`,
+        ownerId: users.seated.id,
+        bundleTier: 'starter',
+        members: { create: { userId: users.seated.id, role: 'owner' } },
+        teamSubscription: {
+          create: {
+            status: 'active',
+            seatLimit: 5,
+            currentPeriodEnd: new Date(Date.now() + 90 * 86_400_000),
+          },
+        },
+      },
+    });
+    const seated = await checkout(users.seated.id);
+    expect(seated.status, JSON.stringify(seated.body)).toBe(409);
+    expect(seated.body.code).toBe('included_in_membership');
     expect(stripeFake.sessions.size).toBe(before);
   });
 
@@ -401,6 +460,85 @@ describe.runIf(TARGET.runnable)('CARSI Renewal Pack walk (real PostgreSQL)', () 
     expect((await checkout(users.other.id)).status).toBe(404);
     expect((await deliverPaid('midway', s)).status).toBe(200);
     expect(await active(users.midway.id)).toHaveLength(14);
+  });
+
+  const openOnAdminList = async (sessionId: string) =>
+    (await listUnresolvedUnfulfilledPayments()).some((r) => r.stripeObjectId === sessionId);
+
+  it('a second paid checkout gives nothing new, so it goes on the admin list and stays there', async () => {
+    const first = await openCheckout(users.twice.id);
+    const second = await openCheckout(users.twice.id);
+    stripeFake.paid.add(first.id).add(second.id);
+    expect((await deliverPaid('twice_1', first)).status).toBe(200);
+    expect(await openOnAdminList(first.id)).toBe(false);
+    expect((await deliverPaid('twice_2', second)).status).toBe(200);
+    expect(await openOnAdminList(second.id)).toBe(true);
+    // The buyer is told, and opening the page does not clear the record.
+    expect((await confirm(second.id, users.twice.id)).body).toMatchObject({
+      ok: true,
+      paid_twice: 14,
+    });
+    expect(await openOnAdminList(second.id)).toBe(true);
+    // The first payment is still a clean repeat.
+    expect((await confirm(first.id, users.twice.id)).body).toMatchObject({ paid_twice: 0 });
+    expect(new Set((await active(users.twice.id)).map((e) => e.payment_reference))).toEqual(
+      new Set([first.id])
+    );
+  });
+
+  it('a class bought while the pack checkout was open is flagged as paid for twice', async () => {
+    const s = await openCheckout(users.overlap.id);
+    await db.query(
+      "INSERT INTO lms_enrollments (id, student_id, course_id, status, payment_reference) VALUES ($1, $2, $3, 'active', 'cs_test_single')",
+      [randomUUID(), users.overlap.id, courseId.get(pack.courseSlugs[5]!)]
+    );
+    stripeFake.paid.add(s.id);
+    expect((await deliverPaid('overlap', s)).status).toBe(200);
+    expect(await active(users.overlap.id)).toHaveLength(14);
+    expect(await openOnAdminList(s.id)).toBe(true);
+    expect((await confirm(s.id, users.overlap.id)).body).toMatchObject({ paid_twice: 1 });
+  });
+
+  it('a chargeback takes back all 14 and winning it gives them back', async () => {
+    const s = [...stripeFake.sessions.values()].find(
+      (x) => (x.metadata as Record<string, string>).student_id === users.midway.id
+    ) as unknown as FakeSession;
+    const dispute = {
+      id: `dp_pack_${run}`,
+      object: 'dispute',
+      payment_intent: `pi_${s.id}`,
+      amount: 40600,
+      currency: 'aud',
+      metadata: {},
+    };
+    expect(
+      (await deliver('dispute', 'charge.dispute.created', { ...dispute, status: 'needs_response' }))
+        .status
+    ).toBe(200);
+    expect(await active(users.midway.id)).toEqual([]);
+    expect(
+      (await deliver('dispute_won', 'charge.dispute.closed', { ...dispute, status: 'won' })).status
+    ).toBe(200);
+    expect(await active(users.midway.id)).toHaveLength(14);
+  });
+
+  it('the single-course confirmation routes give a pack session nothing', async () => {
+    const s = await openCheckout(users.other.id);
+    stripeFake.paid.add(s.id);
+    const one = await post(
+      courseConfirmPOST,
+      '/api/lms/enrollments/confirm',
+      { session_id: s.id, slug: pack.id },
+      users.other.id
+    );
+    const guest = await post(guestCompletePOST, '/api/lms/enrollments/guest-complete', {
+      session_id: s.id,
+      password: 'pack-walk-password-1',
+      full_name: 'Pack Walk',
+    });
+    expect(one.status).toBeGreaterThanOrEqual(400);
+    expect(guest.status).toBeGreaterThanOrEqual(400);
+    expect(await enrolments(users.other.id)).toEqual([]);
   });
 
   it('comes off sale when a class is unpublished or repriced', async () => {

@@ -9,7 +9,12 @@ import { fulfilCecPackInStep, prepareCheckoutEnrolment } from '@/lib/server/seat
 import { captureServerError } from '@/lib/server/sentry';
 import { sendCecPackWelcomeEmail } from '@/lib/server/transactional-email';
 
-export type CecPackFulfilment = { newlyEnrolled: number; total: number };
+export type CecPackFulfilment = {
+  newlyEnrolled: number;
+  total: number;
+  /** Classes this payment did not provide because the buyer already had them. Money is owed back. */
+  paidTwice: number;
+};
 
 /**
  * Enrol the buyer in every class of a paid pack. The webhook and the success page both call this,
@@ -33,21 +38,38 @@ export async function fulfilCecPack(params: {
   const results = await fulfilCecPackInStep(prepared, checkoutAmountPaid(session));
   const enrolled = results.filter((r) => r !== 'already_enrolled');
 
+  // Every class this payment provided carries its session id, on the first run and on any repeat.
+  // Anything less than the whole pack means the buyer already had a class: they opened a second
+  // checkout, or bought a class while this one was open. Counted on every call, so a repeat of the
+  // same payment never looks like a duplicate and a duplicate never looks like a repeat.
+  const provided = await prisma.lmsEnrollment.count({
+    where: { studentId: claims.sub, paymentReference: ref },
+  });
+  const paidTwice = Math.max(0, pack.courseSlugs.length - provided);
+  if (paidTwice > 0) {
+    // Refund part of THIS session, by hand. A full refund of the other payment would take back
+    // the classes that one provided.
+    const error = new Error('CEC pack payment covers classes the buyer already had');
+    console.error('[cec-pack]', error.message, { ref, paidTwice });
+    void captureServerError(error, { route: 'cec-pack', tags: { packId: pack.id } });
+  }
+
   if (enrolled.length > 0) {
-    if (enrolled.length < pack.courseSlugs.length) {
-      // Checkout refuses a buyer who holds any of these classes, so a class held here was bought
-      // while this checkout was open: they paid for it twice and are owed its price back.
-      const error = new Error('CEC pack buyer already held a class in the pack; refund its price');
-      console.error('[cec-pack]', error.message, { ref, newlyEnrolled: enrolled.length });
-      void captureServerError(error, { route: 'cec-pack', tags: { packId: pack.id } });
-    }
     void sendCecPackWelcomeEmail({
       studentId: claims.sub,
       packName: pack.name,
       firstCourseSlug: pack.courseSlugs[0]!,
       appOrigin,
       checkout: session,
-    }).catch((e) => console.error('[cec-pack] email', e));
+    })
+      .then((result) => {
+        if (!result.sent) throw new Error(`CEC pack email not sent: ${result.reason}`);
+      })
+      .catch((e) => {
+        // It carries the tax invoice, so someone must know when it does not go.
+        console.error('[cec-pack] email', { ref }, e);
+        void captureServerError(e, { route: 'cec-pack-email', tags: { packId: pack.id } });
+      });
     for (const r of enrolled) {
       notifyCrmEnrollmentCreated({
         enrollmentId: r.enrollmentId,
@@ -56,7 +78,7 @@ export async function fulfilCecPack(params: {
       });
     }
   }
-  return { newlyEnrolled: enrolled.length, total: pack.courseSlugs.length };
+  return { newlyEnrolled: enrolled.length, total: pack.courseSlugs.length, paidTwice };
 }
 
 /** Titles of the pack classes this learner already has access to. */

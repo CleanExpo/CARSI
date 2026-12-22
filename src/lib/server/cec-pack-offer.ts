@@ -30,7 +30,8 @@ const DAY_MS = 86_400_000;
 
 /**
  * Whether the pack may be sold right now, and exactly what is in it. Fails closed: the pack is
- * whole or it is not offered. Every class must be published, not free, hold its own IICRC approval
+ * whole or it is not offered. Every class must be published, not free, have a
+ * knowledge check to pass, hold its own IICRC approval
  * with enough time left to finish it, and the credits and prices must add up to what the pack says.
  */
 export async function getCecPackOffer(
@@ -48,6 +49,8 @@ export async function getCecPackOffer(
       category: true,
       priceAud: true,
       isFree: true,
+      quizzes: { where: { questions: { some: {} } }, select: { id: true }, take: 1 },
+      practicalAssessments: { where: { isPublished: true }, select: { id: true }, take: 1 },
     },
   });
   const bySlug = new Map(rows.map((r) => [r.slug, r]));
@@ -61,6 +64,10 @@ export async function getCecPackOffer(
     if (!approval?.approvedHours || !approval.expiresAt) return no(`no current approval: ${slug}`);
     if (Date.parse(approval.expiresAt) - now.getTime() < CEC_PACK_MIN_APPROVAL_DAYS * DAY_MS) {
       return no(`approval ends too soon: ${slug}`);
+    }
+    // A class approved for CECs with nothing to pass can never be completed (enrollment-service.ts).
+    if (course.quizzes.length === 0 && course.practicalAssessments.length === 0) {
+      return no(`no knowledge check: ${slug}`);
     }
     const cents = Math.round(Number(course.priceAud) * 100);
     if (course.isFree || !Number.isFinite(cents) || cents <= 0) return no(`no price: ${slug}`);

@@ -10,7 +10,7 @@ import {
   PUBLIC_SHELL_INNER_CLASS,
 } from '@/components/landing/public-shell-width';
 import { CEC_PACK_PATH, currentCecPack } from '@/lib/cec-pack/pack';
-import { CARSI_PROVIDER_STATUS } from '@/lib/iicrc/approved-wording';
+import { APPROVED_FOR_IICRC_CECS, CARSI_PROVIDER_STATUS } from '@/lib/iicrc/approved-wording';
 import { isCecRenewalPackEnabled } from '@/lib/server/cec-pack-flag';
 import { getCecPackOffer, type CecPackClass } from '@/lib/server/cec-pack-offer';
 
@@ -19,8 +19,7 @@ export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'CARSI Renewal Pack: 14 online classes, one payment',
-  description:
-    'Fourteen one-hour online CARSI classes, each approved for IICRC CECs, in one payment. Self-paced, with one tax invoice. Prices in AUD including GST.',
+  description: `Fourteen online CARSI classes, each ${APPROVED_FOR_IICRC_CECS}, in one payment. Self-paced, with one tax invoice. Prices in AUD including GST.`,
   alternates: { canonical: CEC_PACK_PATH },
 };
 
@@ -86,7 +85,7 @@ export default async function CecRenewalPackPage() {
         <div className={PUBLIC_SHELL_INNER_CLASS}>
           <h1 className={LANDING_DISPLAY_H2_CLASS}>The renewal pack is not available right now</h1>
           <p className={`mt-4 max-w-xl ${LANDING_LEAD_CLASS}`}>
-            You can still choose individual classes that are approved for IICRC CECs.
+            You can still choose individual classes that are {APPROVED_FOR_IICRC_CECS}.
           </p>
           <Link
             href="/iicrc-cec-courses"
@@ -114,8 +113,8 @@ export default async function CecRenewalPackPage() {
               Your {offer.totalCecs} CECs, sorted in one payment.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-slate-300">
-              Fourteen one-hour online classes, each approved for IICRC CECs. Do them on your phone
-              or laptop, one at a time, whenever the job lets you.
+              Fourteen online classes, each {APPROVED_FOR_IICRC_CECS}. Do them on your phone or
+              laptop, one at a time, whenever the job lets you.
             </p>
             <div className="mt-8 flex flex-wrap items-end gap-x-4 gap-y-1">
               <p className="font-[family-name:var(--font-display)] text-5xl font-semibold tracking-[-0.02em] text-white">
@@ -198,12 +197,12 @@ export default async function CecRenewalPackPage() {
           </div>
           <div className="space-y-4 text-[15px] leading-relaxed text-slate-600">
             <p>
-              <strong className="text-slate-900">Already took one of these?</strong> We stop the
-              sale before you pay and tell you which one, so you never pay for the same class twice.
+              <strong className="text-slate-900">Already took one of these?</strong> We check before
+              you pay and tell you which ones you have.
             </p>
             <p>
-              <strong className="text-slate-900">Yearly member?</strong> These classes are already
-              in your membership. Open them from My Learning.
+              <strong className="text-slate-900">Yearly member?</strong> Your membership already
+              covers these classes. Open any class page and enrol at no extra cost.
             </p>
             <p>
               <strong className="text-slate-900">Paying through your business?</strong> You get one

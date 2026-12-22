@@ -43,8 +43,8 @@ export async function POST(request: NextRequest) {
       session,
       appOrigin: getAppOrigin(request),
     });
-    await markUnfulfilledPaymentResolved(sessionId, '[cec-pack/confirm]');
-    return NextResponse.json({ ok: true, classes: done.total });
+    if (done.paidTwice === 0) await markUnfulfilledPaymentResolved(sessionId, '[cec-pack/confirm]');
+    return NextResponse.json({ ok: true, classes: done.total, paid_twice: done.paidTwice });
   } catch (error) {
     if (error instanceof Error && error.message === PAYMENT_REVERSED) {
       return NextResponse.json(PAYMENT_REVERSED_BODY, { status: 403 });

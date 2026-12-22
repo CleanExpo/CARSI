@@ -583,6 +583,8 @@ export async function POST(request: NextRequest) {
               transactionId: session.id,
             }).catch((e) => console.error('[stripe webhook] ga4 purchase event', e));
           }
+          // Keep it on the admin list until someone has returned the difference.
+          if (done.paidTwice > 0) return { terminalSkip: 'pack_classes_already_held' };
         } catch (e) {
           // Refunded or charged back before this delivery: nothing is owed.
           if (e instanceof Error && e.message === PAYMENT_REVERSED) return {};

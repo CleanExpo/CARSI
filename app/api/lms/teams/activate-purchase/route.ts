@@ -17,6 +17,8 @@ async function findTeamStripeCheckoutSessionForUser(userId: string): Promise<str
     },
     orderBy: { enrolledAt: 'desc' },
     select: { paymentReference: true },
+    // One renewal pack writes 14 enrolments under one payment: count payments, not rows.
+    distinct: ['paymentReference'],
     take: 15,
   });
 
