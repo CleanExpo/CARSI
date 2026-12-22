@@ -1,0 +1,22 @@
+# Whole-job summary sheet
+
+**Introduction to Mould Identification and Remediation, field tool (Module 6)**
+*Australian-produced: metric units.*
+
+## 1. Steps
+
+- [ ] Understand and look: measure, record and check the building age.
+- [ ] People and health: refer health questions to a doctor.
+- [ ] Duty and protection: plan fit-tested respirators and breaks.
+- [ ] Control and remove: fix the water, contain, remove and wrap.
+- [ ] Finish and check: final clean, inspection, referral if unclear.
+- [ ] Keep it from returning: humidity log and a handover sheet.
+
+## 2. Record line
+
+| Step | Done (date) | Number recorded | Referred to | Notes |
+| --- | --- | --- | --- | --- |
+|  |  |  |  |  |
+|  |  |  |  |  |
+
+Example (CARSI arithmetic): 4.2 m2 of 14 m2 is 30%; 4.2 x 0.010 = 0.042 m3.

@@ -17,6 +17,7 @@ const PRIVATE_PATHS = [
   '/login',
   '/register',
   '/forgot-password',
+  '/md/',
 ];
 
 // AI crawlers — allow for GEO visibility

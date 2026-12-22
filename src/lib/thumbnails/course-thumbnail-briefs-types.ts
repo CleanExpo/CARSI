@@ -6,7 +6,8 @@
  *     where the understanding of the course subject, IICRC discipline, and learner
  *     benefit lives.
  *   - `scripts/generate-course-thumbnails.ts` CONSUMES the briefs deterministically:
- *     builds a prompt, calls OpenAI `gpt-image-1`, uploads to Cloudinary, and writes
+ *     builds a prompt, generates the image with the OpenAI image tool through the official
+ *     Codex CLI signed in with ChatGPT (no API key), uploads to Cloudinary, and writes
  *     the resulting URL into `LmsCourse.thumbnailUrl`.
  *
  * The generated image is a TEXT-FREE background. The app composites the course title +
@@ -30,7 +31,7 @@ export type CourseThumbnailBrief = {
   concept: string;
   /** 2–5 concrete visual elements drawn from the course's actual content. */
   motifs: string[];
-  /** Colour direction in WORDS (gpt-image-1 follows prose better than hex), tuned to the discipline accent. */
+  /** Colour direction in WORDS (image models follow prose better than hex), tuned to the discipline accent. */
   palette: string;
   /** Emotional tone, e.g. "calm, professional, trustworthy, Australian training". */
   mood: string;

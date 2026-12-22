@@ -1,0 +1,1 @@
+{"status":"healthy","timestamp":"2026-12-21T12:52:12.546Z","version":"1.0.0","build":{"commit":"96b3afa0b7a9cefbc4e01b0387dc71978f6ddc0c","source":"CARSI_BUILD_SHA"},"uptime":10869,"environment":"production","checks":{"ai":true},"verification_system":{"enabled":true,"independent_verification":true,"self_attestation_blocked":true}}

@@ -52,7 +52,7 @@
         "evidenceLedger": "data/courses/structural-drying-fundamentals/v1-draft/evidence/evidence-ledger.jsonl",
         "draftNote": "DRAFT v1 for SME verification (DECISIONS #24). Every claim is in the evidence ledger; GAP rows go to Phill in docs/sign-off/structural-drying-practitioner-sme-checklist.md. Do not seed until every GAP is cleared.",
         "sources": "Sources listed per lesson and in data/courses/structural-drying-fundamentals/v1-draft/research-pack.md.",
-        "introVideoUrl": "https://res.cloudinary.com/dmaulkthb/video/upload/v1784197075/carsi/course-intro/023d4a47-686b-461f-af1c-8d706baa49ba.mp4"
+        "introVideoUnlinked": "2026-11-02: unlinked pending re-render; the old render spoke an unapproved CEC claim (DECISIONS #40, #46)"
       },
       "isPublished": false,
       "modules": [

@@ -1,0 +1,22 @@
+# Whole-job summary sheet
+
+**Introduction to Porous Materials Drying, field tool (Module 6)**
+*Australian-produced: metric units, 230 V, 50 Hz.*
+
+## 1. The six steps
+
+- [ ] 1. Know the materials. Take a reference reading from unaffected material first.
+- [ ] 2. Power and safety: RCD, test tags, split the load. NZ: check WorkSafe NZ.
+- [ ] 3. Open up and remove: rubber underlay, delaminated lining, kickers, weep holes. Check for bracing.
+- [ ] 4. Drive evaporation: dehumidifier in a closed room, air along surfaces, heat near 20 C, hardwood slowly.
+- [ ] 5. Read each day against the reference. Slab: hygrometer or taped sheet. Open and check hidden places.
+- [ ] 6. Report the reference, the readings and the trend. Give a range with reasons.
+
+## 2. Record line
+
+| Day | Material | Reading % | Reference % | Margin | Hidden places checked |
+| --- | --- | --- | --- | --- | --- |
+| | | | | | |
+| | | | | | |
+
+Example (CARSI arithmetic): (4.2 + 3.6 + 4.2) x 1.2 = 14.4 m2 of lining; 3.3 A + 4 x 1.3 A = 8.5 A.

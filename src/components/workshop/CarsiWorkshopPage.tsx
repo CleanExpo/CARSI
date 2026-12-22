@@ -196,11 +196,23 @@ function AccessPanel({ access }: { access: WorkshopAccessState }) {
         <Link href={COURSE_HREF} className={primaryLinkClass}>
           Open the course <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
-        <a href={PARTICIPANT_MANUAL_HREF} className={secondaryLinkClass}>
+        {/* The manuals are HTML documents served by an API route, so they open in a
+            new tab instead of client-side navigation (next/link would fetch them as a page). */}
+        <a
+          href={PARTICIPANT_MANUAL_HREF}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={secondaryLinkClass}
+        >
           <Download className="h-4 w-4" aria-hidden /> Participant manual
         </a>
         {access === 'staff' ? (
-          <a href={INSTRUCTOR_MANUAL_HREF} className={secondaryLinkClass}>
+          <a
+            href={INSTRUCTOR_MANUAL_HREF}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={secondaryLinkClass}
+          >
             <Lock className="h-4 w-4" aria-hidden /> Instructor manual
           </a>
         ) : null}

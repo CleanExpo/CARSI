@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-advanced-drying-equipment-and-methods",
+  "disclaimer": "Educational assessment. This is a CARSI course and a CARSI credential, written as original Australian training.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026). Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "10fbeb1a-6208-47a5-b163-2e27a2854e65",
+      "lessonTitle": "Course knowledge check",
+      "title": "Introduction to Advanced Drying Equipment and Methods knowledge check",
+      "description": "Twelve questions drawn from the lessons of Introduction to Advanced Drying Equipment and Methods. Score 80 percent or more to pass; you have three attempts.",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Why does a desiccant system keep working in cold conditions where a refrigerant unit struggles?",
+          "options": [
+            "Adsorption is not limited by cold the way condensation is",
+            "Condensation actually works better once the room gets very cold",
+            "Silica gel generates enough heat to fully prevent coil freezing",
+            "The rotor spins faster outdoors so it removes more water"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M1 \u2014 Module 1: Desiccant Systems",
+          "sourceQuote": "That is the fundamental advantage: the physics of adsorption are not temperature-dependent the way condensation is, so a desiccant system can achieve interior relative humidity levels below 10 per cent in conditions where a refrigerant unit would be nearly useless.",
+          "explanation": "Desiccants work by adsorption, which is not temperature-dependent, whereas refrigerant units rely on condensation on a cold coil."
+        },
+        {
+          "questionText": "Where should the desiccant unit regeneration exhaust duct be run?",
+          "options": [
+            "Straight into the adjoining plant room",
+            "Well clear of openings and intakes",
+            "Through the nearest open doorway inside",
+            "Back into the affected drying zone"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M1 \u2014 Module 1: Desiccant Systems",
+          "sourceQuote": "Run the exhaust duct well clear of any building openings and check the discharge direction against prevailing wind.",
+          "explanation": "The regeneration exhaust is hot and humid, so if it re-enters the building the drying stalls."
+        },
+        {
+          "questionText": "You need to push a concentrated stream of air into a wall cavity through the gap at the base. Which air mover suits this?",
+          "options": [
+            "Centrifugal mover with broad flow",
+            "Air scrubber with HEPA filter",
+            "Axial mover with narrow beam",
+            "Heated blower with ducted outlet"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M2 \u2014 Module 2: Mechanical Drying Elements",
+          "sourceQuote": "An axial mover produces a high-velocity, narrow beam of air, which makes it ideal for floor-level carpet and subfloor drying, and for directing airflow into wall cavities.",
+          "explanation": "Axial movers give a directed, high-velocity stream, while centrifugal movers give broad coverage with less precision."
+        },
+        {
+          "questionText": "At a monitoring visit an air mover motor feels far too hot to touch. What is the right response?",
+          "options": [
+            "Leave it running and recheck tomorrow",
+            "Turn it down to low speed",
+            "Move it closer to a window",
+            "Pull the unit and check inlet"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M2 \u2014 Module 2: Mechanical Drying Elements",
+          "sourceQuote": "A motor that feels excessively hot to the touch, above approximately 70 degrees Celsius, is either overloaded or on its way to failure.",
+          "explanation": "An overheating motor is overloaded or failing, so pull it, let it cool and check for blockage rather than keep running it."
+        },
+        {
+          "questionText": "How should an air filtration device be set up so air leaking through gaps in the poly sheeting moves inward?",
+          "options": [
+            "Exhaust outside so containment runs negative",
+            "Exhaust inside so containment runs positive",
+            "Aim exhaust toward adjacent unaffected rooms",
+            "Run it only after demolition ends"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M3 \u2014 Module 3: Air Treatment Technologies",
+          "sourceQuote": "When you set up a containment, exhaust your AFD to outside the building so the contained area runs at negative pressure.",
+          "explanation": "Exhausting the device outside keeps the contained area at negative pressure, so leakage is inward rather than outward."
+        },
+        {
+          "questionText": "When is bringing outside air into a drying zone a sound tactic?",
+          "options": [
+            "Outside temperature exceeds indoor temperature",
+            "Outside specific humidity is lower",
+            "Immediately after heavy rain finishes",
+            "Only during summer coastal afternoons"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M3 \u2014 Module 3: Air Treatment Technologies",
+          "sourceQuote": "Bringing in outside air can genuinely accelerate drying, but only when the outside specific humidity is lower than the inside specific humidity.",
+          "explanation": "You compare specific humidity readings inside and outside; how dry the air feels is not a reliable guide."
+        },
+        {
+          "questionText": "You are about to push a pin meter into a gypsum wall. What must you confirm first?",
+          "options": [
+            "Wood setting stays selected always",
+            "Probe tips are freshly polished",
+            "Setting matches the wall material",
+            "Room stays under twenty degrees"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M4 \u2014 Module 4: Monitoring Equipment",
+          "sourceQuote": "If you leave the meter on the wood setting and push it into a gypsum wall, the reading is meaningless.",
+          "explanation": "Pin meter calibration curves are material-specific, so the wrong setting gives a meaningless reading."
+        },
+        {
+          "questionText": "A non-invasive meter lights up across an entire tiled bathroom floor. What should you do next?",
+          "options": [
+            "Declare the whole subfloor saturated now",
+            "Confirm using a pin meter reading",
+            "Log the reading and move on",
+            "Order desiccant plant for the room"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M4 \u2014 Module 4: Monitoring Equipment",
+          "sourceQuote": "Before you tell the owner the whole subfloor is saturated, you confirm with a pin meter through a grout joint or a small test hole.",
+          "explanation": "Conductive materials can throw a non-invasive meter, so a pin meter confirms whether the material is actually wet."
+        },
+        {
+          "questionText": "Weeks after pack-up, an assessor asks why you ran four dehumidifiers. What best supports your answer?",
+          "options": [
+            "Inputs saved in the drying software",
+            "Crew memory of the first day",
+            "Notes rewritten later at the office",
+            "Spoken assurance from the property owner"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M5 \u2014 Module 5: Software Tools",
+          "sourceQuote": "When an assessor rings you two weeks after you have packed up and asks why you ran four dehumidifiers instead of two, you open the software, show the inputs you recorded on day one, and the calculation does the talking for you.",
+          "explanation": "Drying software keeps auditable inputs and calculations, which is far stronger than reconstructing reasoning from memory or notes."
+        },
+        {
+          "questionText": "Before committing to a job management platform, what should you check about how client data is handled?",
+          "options": [
+            "How often new updates are released",
+            "How many jobs it can store",
+            "Where it is stored and accessed",
+            "Whether it syncs with your calendar"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M5 \u2014 Module 5: Software Tools",
+          "sourceQuote": "Before you commit to a platform, check where the data is stored, who has access to it, and whether the platform's privacy settings meet Australian requirements.",
+          "explanation": "Job files hold personal information, so Australian privacy law applies to where it is stored and who can reach it."
+        },
+        {
+          "questionText": "A cold basement server room must reach below 30 per cent RH. Which equipment should anchor your strategy?",
+          "options": [
+            "Additional refrigerant dehumidifiers",
+            "Additional centrifugal movers",
+            "Electric resistance heaters",
+            "Desiccant dehumidification units"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M7 \u2014 Module 7: Equipment Selection for Complex Projects",
+          "sourceQuote": "The desiccant rotor does not care about low temperatures the way a refrigerant coil does, and it can drive RH down to levels a refrigerant unit simply cannot reach.",
+          "explanation": "Refrigerant units lose efficiency in the cold and cannot reach very low RH targets, while a desiccant rotor can."
+        },
+        {
+          "questionText": "On day three the slab readings are not trending down as your software projected. What should you do first?",
+          "options": [
+            "Add two more dehumidifiers right away",
+            "Find out why before adding units",
+            "Replace the slab meter with another",
+            "Tell the insurer it will overrun"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M8 \u2014 Module 8: System Integration and Drying Strategy",
+          "sourceQuote": "At your day-three monitoring visit, if the slab readings are not trending down at the rate your drying software projected, you need to understand why before you just add more equipment.",
+          "explanation": "Check airflow coverage, desiccant exhaust recirculation and logger records to find the cause before changing equipment."
+        }
+      ]
+    }
+  ]
+}

@@ -110,6 +110,10 @@ const nextConfig: NextConfig = {
       // (/ccw-melbourne and /ccw-sydney are real dedicated pages, not redirects.)
       { source: '/ccw-roadshow', destination: '/events/ccw-roadshow', permanent: false },
       { source: '/roadshow', destination: '/events/ccw-roadshow', permanent: false },
+      // /membership was a 404 (UNI-4231, LB-D1). The membership page is /subscribe: it renders
+      // MembershipLanding and /membership/enrol calls it "the membership page". Temporary, so
+      // a real /membership page can replace it later without a cached permanent redirect.
+      { source: '/membership', destination: '/subscribe', permanent: false },
       {
         source: '/programs/business-coaching',
         destination: '/ccw-training',
@@ -138,7 +142,11 @@ const nextConfig: NextConfig = {
   transpilePackages: ['@shared'],
   webpack: (config) => webpackReactAliases(config),
   turbopack: { root: projectRoot },
-  experimental: {},
+  // `next dev` (16.3+) writes managed blocks into the tracked ./AGENTS.md, dirtying the
+  // worktree and blocking the release receipt. Both writers are on by default; keep them off.
+  // scripts/check-next-agent-rules.test.mjs holds this in place.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   images: {
     unoptimized: true,
   },
@@ -191,6 +199,11 @@ const nextConfig: NextConfig = {
         // NEXT_PUBLIC_FRONTEND_URL is set (never the localhost fallback).
         source: '/api/:path*',
         headers: buildApiCorsHeaders(process.env.NEXT_PUBLIC_FRONTEND_URL),
+      },
+      {
+        // Discovery files are fetched by agents on other origins.
+        source: '/.well-known/:path*',
+        headers: [{ key: 'Access-Control-Allow-Origin', value: '*' }],
       },
       {
         source: '/:path*',

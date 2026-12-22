@@ -1,0 +1,719 @@
+{
+  "config": {
+    "argv": [
+      "/Users/phill-mac/.local/node-v24.22.1-darwin-arm64/bin/node",
+      "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "e2e/journeys/playwright.config.ts",
+      "e2e/journeys/j01-j04-revenue-entry.spec.ts"
+    ],
+    "configFile": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/e2e/journeys/playwright.config.ts",
+    "rootDir": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/e2e/journeys",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 3
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/e2e/journeys",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "id": "tablet",
+        "name": "tablet",
+        "testDir": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/e2e/journeys",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "id": "mobile",
+        "name": "mobile",
+        "testDir": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/e2e/journeys",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "name": "desktop",
+        "testDir": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/e2e/journeys",
+        "snapshotDir": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/e2e/journeys",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "https://carsi.com.au",
+          "trace": "on",
+          "screenshot": "on",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "desktop"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "name": "tablet",
+        "testDir": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/e2e/journeys",
+        "snapshotDir": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/e2e/journeys",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "https://carsi.com.au",
+          "trace": "on",
+          "screenshot": "on",
+          "userAgent": "Mozilla/5.0 (iPad; CPU OS 12_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+          "viewport": {
+            "width": 834,
+            "height": 1194
+          },
+          "deviceScaleFactor": 2,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "webkit",
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "tablet"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "name": "mobile",
+        "testDir": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/e2e/journeys",
+        "snapshotDir": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/e2e/journeys",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "https://carsi.com.au",
+          "trace": "on",
+          "screenshot": "on",
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+          "viewport": {
+            "width": 393,
+            "height": 659
+          },
+          "deviceScaleFactor": 3,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "webkit",
+          "screen": {
+            "width": 393,
+            "height": 852
+          },
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "mobile"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../../docs/audit/full-journey/2026-12-21/evidence/lane-b/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 5,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "j01-j04-revenue-entry.spec.ts",
+      "file": "j01-j04-revenue-entry.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "J01 catalogue to course enrol page",
+          "file": "j01-j04-revenue-entry.spec.ts",
+          "line": 13,
+          "column": 6,
+          "specs": [
+            {
+              "title": "home -> courses -> a course -> enrol call to action",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9800,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T12:52:31.466Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J01--be94f-urse---enrol-call-to-action-desktop/test-finished-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J01--be94f-urse---enrol-call-to-action-desktop/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet",
+                  "projectName": "tablet",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 12316,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T12:52:31.488Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J01--be94f-urse---enrol-call-to-action-tablet/test-finished-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J01--be94f-urse---enrol-call-to-action-tablet/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile",
+                  "projectName": "mobile",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 7883,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T12:52:31.490Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J01--be94f-urse---enrol-call-to-action-mobile/test-finished-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J01--be94f-urse---enrol-call-to-action-mobile/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "820fbe5efd45d9820164-f6b60361d0861251290d",
+              "file": "j01-j04-revenue-entry.spec.ts",
+              "line": 14,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "J02 pricing to membership enrol",
+          "file": "j01-j04-revenue-entry.spec.ts",
+          "line": 38,
+          "column": 6,
+          "specs": [
+            {
+              "title": "pricing -> membership enrol page",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3031,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T12:52:43.998Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J02--d5f4c-ing---membership-enrol-page-desktop/test-finished-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J02--d5f4c-ing---membership-enrol-page-desktop/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet",
+                  "projectName": "tablet",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1633,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T12:52:46.429Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J02--d5f4c-ing---membership-enrol-page-tablet/test-finished-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J02--d5f4c-ing---membership-enrol-page-tablet/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile",
+                  "projectName": "mobile",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 1499,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T12:52:40.185Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J02--d5f4c-ing---membership-enrol-page-mobile/test-finished-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J02--d5f4c-ing---membership-enrol-page-mobile/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "820fbe5efd45d9820164-c63bfb26a0f70ed39aa8",
+              "file": "j01-j04-revenue-entry.spec.ts",
+              "line": 39,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "J03 login page guards empty input",
+          "file": "j01-j04-revenue-entry.spec.ts",
+          "line": 60,
+          "column": 6,
+          "specs": [
+            {
+              "title": "empty submit is refused on the page",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3311,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T12:52:47.139Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J03--52433-bmit-is-refused-on-the-page-desktop/test-finished-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J03--52433-bmit-is-refused-on-the-page-desktop/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet",
+                  "projectName": "tablet",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2655,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T12:52:48.168Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J03--52433-bmit-is-refused-on-the-page-tablet/test-finished-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J03--52433-bmit-is-refused-on-the-page-tablet/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile",
+                  "projectName": "mobile",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 3288,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T12:52:42.336Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J03--52433-bmit-is-refused-on-the-page-mobile/test-finished-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J03--52433-bmit-is-refused-on-the-page-mobile/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "820fbe5efd45d9820164-3d7ca912177210e14f8d",
+              "file": "j01-j04-revenue-entry.spec.ts",
+              "line": 61,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "J04 home page links all resolve",
+          "file": "j01-j04-revenue-entry.spec.ts",
+          "line": 75,
+          "column": 6,
+          "specs": [
+            {
+              "title": "every same-site link on the home page returns under 400",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7355,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T12:52:50.569Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J04--0fd04-home-page-returns-under-400-desktop/test-finished-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J04--0fd04-home-page-returns-under-400-desktop/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet",
+                  "projectName": "tablet",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 9975,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T12:52:51.018Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J04--0fd04-home-page-returns-under-400-tablet/test-finished-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J04--0fd04-home-page-returns-under-400-tablet/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile",
+                  "projectName": "mobile",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 7857,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T12:52:46.420Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J04--0fd04-home-page-returns-under-400-mobile/test-finished-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J04--0fd04-home-page-returns-under-400-mobile/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "820fbe5efd45d9820164-bf7ff0141f45e6b4d743",
+              "file": "j01-j04-revenue-entry.spec.ts",
+              "line": 76,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-21T12:52:31.154Z",
+    "duration": 30814.468,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

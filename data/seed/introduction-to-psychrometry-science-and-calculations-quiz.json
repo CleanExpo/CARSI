@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-psychrometry-science-and-calculations",
+  "disclaimer": "Educational assessment. This is a CARSI course and a CARSI credential, written as original Australian training.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026). Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "83d2662a-3d7b-422b-a113-499ca180cb85",
+      "lessonTitle": "Course knowledge check",
+      "title": "Introduction to Psychrometry Science and Calculations — Knowledge Check",
+      "description": "Twelve questions checking you can read psychrometric data and use it to make drying decisions on site.",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Which chart value gives the actual mass of water vapour in the air, regardless of temperature?",
+          "options": [
+            "The relative humidity",
+            "The air temperature",
+            "The humidity ratio",
+            "The enthalpy value"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M1 — Module 1: Psychrometric Charts",
+          "sourceQuote": "Humidity ratio tells you the actual mass of water vapour sitting in that air, regardless of temperature.",
+          "explanation": "Humidity ratio, in grams of vapour per kilogram of dry air, is the real moisture load. Relative humidity only shows how full the air is at its current temperature."
+        },
+        {
+          "questionText": "The lounge dew point is about 18 degrees Celsius and the slab surface reads 17 degrees. What is happening?",
+          "options": [
+            "Moisture condenses on the slab surface",
+            "The slab dries faster than walls",
+            "Humidity ratio falls on the slab",
+            "The slab absorbs less moisture overall"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M1 — Module 1: Psychrometric Charts",
+          "sourceQuote": "This matters in practice because if any surface in the drying environment is at or below the dew point, moisture will condense on it, and you will be creating new damage while you are trying to fix existing damage.",
+          "explanation": "A surface at or below the dew point collects condensation, which creates new damage."
+        },
+        {
+          "questionText": "Indoor specific humidity reads 9 g/kg and outdoor air reads 14 g/kg. What would opening the windows do to the drying?",
+          "options": [
+            "Speed up drying with airflow",
+            "Lower the indoor dew point",
+            "Reduce the dehumidifier energy cost",
+            "Import moisture and slow drying"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M2 — Module 2: Psychrometric Calculations",
+          "sourceQuote": "If the indoor specific humidity is lower than or equal to the outdoor reading, opening windows or running fresh air into the space is actively making the job worse.",
+          "explanation": "When indoor specific humidity is lower than or equal to outdoor, fresh air brings in more moisture than you are removing, so ventilating makes the job worse."
+        },
+        {
+          "questionText": "What does a high vapour pressure deficit tell you about the air in a drying zone?",
+          "options": [
+            "The air is nearly saturated now",
+            "The air will pull moisture efficiently",
+            "The materials are already fully dry",
+            "The dehumidifier filter needs replacing now"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M2 — Module 2: Psychrometric Calculations",
+          "sourceQuote": "A high VPD means the air is hungry for moisture and will pull it out of wet materials efficiently.",
+          "explanation": "A high deficit means the air can take up plenty of moisture. A low one means drying has slowed right down."
+        },
+        {
+          "questionText": "An assessor questions your psychrometric logs from day three. Which document shows your instruments can be trusted?",
+          "options": [
+            "Current calibration certificate",
+            "Manufacturer warranty registration",
+            "Signed homeowner authorisation",
+            "Original purchase receipt"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M3 — Module 3: Instrumentation",
+          "sourceQuote": "All instruments used for professional drying documentation need a current calibration certificate, and if you cannot produce one, the data you collected with that instrument is not going to hold up in a dispute.",
+          "explanation": "Without a current calibration certificate, readings from that instrument will not hold up in a dispute."
+        },
+        {
+          "questionText": "What is the standard logging interval for most drying projects using a datalogging hygrometer?",
+          "options": [
+            "Ninety seconds",
+            "Two hours",
+            "Twelve hours",
+            "15 minutes"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M3 — Module 3: Instrumentation",
+          "sourceQuote": "The standard logging interval for most drying projects is fifteen minutes.",
+          "explanation": "Set the interval, date and time before you leave site, so the log lines up with your visit records."
+        },
+        {
+          "questionText": "Where should the dehumidifier pull its return air from?",
+          "options": [
+            "Beside the coolest external wall",
+            "Where humidity ratio is highest",
+            "Next to the doorway entrance",
+            "Centre of the largest room"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M4 — Module 4: Applying Psychrometrics",
+          "sourceQuote": "Your dehumidifier should be pulling return air from the location where the humidity ratio is highest, because that is where it will extract the most moisture per kilowatt-hour of energy consumed.",
+          "explanation": "Taking readings at several points and placing the return inlet at the wettest air gets the most moisture removed per kilowatt-hour."
+        },
+        {
+          "questionText": "Your plotted humidity ratio is increasing from one monitoring visit to the next. What do you do first?",
+          "options": [
+            "Add more air movers immediately",
+            "Lower the room temperature setting",
+            "Search for another moisture source",
+            "Switch off equipment each night"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M4 — Module 4: Applying Psychrometrics",
+          "sourceQuote": "If you see an increase, start looking for an unidentified moisture source before you do anything else.",
+          "explanation": "A working system shows a steady downward trend. A rise points to a moisture source you have not found."
+        },
+        {
+          "questionText": "On a humid Queensland summer morning the outdoor dew point is 22 degrees Celsius and the indoor dew point is 15 degrees. The owner wants the windows open. What do you do?",
+          "options": [
+            "Open windows only after midnight",
+            "Run extraction fans on timers",
+            "Crack one window per room",
+            "Keep the building closed up"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M5 — Module 5: Atmospheric Impacts",
+          "sourceQuote": "The building needs to be closed up tight, and your dehumidifiers need to carry the full evaporative load on their own.",
+          "explanation": "Outdoor dew point above indoor means ventilation loads the zone with moisture. The building stays closed and the dehumidifiers carry the full evaporative load."
+        },
+        {
+          "questionText": "A subfloor in a Melbourne winter sits below 15 degrees Celsius. Which dehumidifier type holds its performance there?",
+          "options": [
+            "Desiccant unit",
+            "Refrigerant unit",
+            "Condensing unit",
+            "Heat-pump unit"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M7 — Module 7: Drying System Design and Equipment Selection",
+          "sourceQuote": "If you are working in a cooler environment, say a subfloor in a Melbourne winter where temperatures are sitting below 15 degrees, a desiccant dehumidifier will outperform a refrigerant unit because desiccant performance does not drop off at lower temperatures the way refrigerant coil efficiency does.",
+          "explanation": "Desiccant performance holds up in the cold, while refrigerant coil efficiency drops off."
+        },
+        {
+          "questionText": "Which set of evidence shows that drying is complete?",
+          "options": [
+            "The building itself feels dry",
+            "Dehumidifier tank collecting almost nothing",
+            "Readings, stable ratio, written statement",
+            "Verbal confirmation from site manager"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M8 — Module 8: Drying Documentation and Insurance Requirements",
+          "sourceQuote": "Completion requires moisture content readings of the structural materials taken with a calibrated moisture metre, psychrometric readings showing the drying zone has reached a stable humidity ratio consistent with the drying goal, and a written statement in the project file confirming drying is complete.",
+          "explanation": "Calling a job dry because the air feels dry or the dehumidifier collects little water is not documentation."
+        },
+        {
+          "questionText": "Which datalogger mistake does the lesson warn you about?",
+          "options": [
+            "Logging every five minutes, not hourly",
+            "Setting the wrong date or time",
+            "Downloading the data before each visit",
+            "Leaving the logger on site overnight"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M9 — Module 9: What you learnt",
+          "sourceQuote": "Deploying a datalogger with the wrong date or time set, so the timestamps do not match your site visit records.",
+          "explanation": "A wrong timestamp produces a drying graph that does not line up with your visit records, which undermines the whole log."
+        }
+      ]
+    }
+  ]
+}

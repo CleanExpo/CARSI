@@ -3,7 +3,7 @@
 **CARSI Mould Remediation Practitioner — field tool (Module 1)**
 *DRAFT v1 for SME review. Prerequisite: CARSI Level 2 Mould Remediation. One page per job you might submit for the practical task.*
 
-Job address: ______________________ Year built: ______ (before 1990: asbestos check before cutting)
+Job address: ______________________ Year built: ______ (asbestos check before cutting if built before 1990 in Australia, or before 1 January 2000 in New Zealand)
 
 Total visible growth: ______ m² Size band (WorkSafe Queensland): under 1 m² / **1–10 m² (medium — suits the practical)** / over 10 m²
 

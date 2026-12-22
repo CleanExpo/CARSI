@@ -10,7 +10,7 @@
 | Blood and body fluids (including under coverings, in furniture, behind skirting) | | | |
 | Sharps (needles, glass, fragments) | | | |
 | Chemicals (disinfectants, medication, unknown substances) | | | |
-| Electrical (power boards, leads near wet cleaning) | | | 230 V gear through an RCD; leads tested and tagged |
+| Electrical (power boards, leads near wet cleaning) | | | 230 V gear through an RCD; gear and leads inspected and tested by a competent person, record or tag current |
 | Manual handling (mattresses, furniture) | | | |
 | Heat strain in full PPE | | | Work and rest blocks; water |
 | Psychological (what the crew will see and smell) | | | Brief, rotate, break, debrief |

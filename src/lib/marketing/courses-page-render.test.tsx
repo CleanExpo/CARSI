@@ -202,8 +202,10 @@ const REVIEWED_IICRC_COUNTS: Record<string, number> = {
 const REVIEWED_SOURCE_SHA256: Record<string, string> = {
   // GP-704 re-pin: the retired provider phrase is replaced by the approved-wording module
   // ("Approved for IICRC CECs" link label, provider sentence). No other sentence changed.
+  // Enrol-link re-pin: the course list item gains offerUrl (the enrol page). No IICRC, CEC,
+  // certification, accreditation or approval sentence was added or edited.
   'app/(public)/courses/page.tsx':
-    '8d6281ac9f1506c1cb99c7be8129cefff9fee1dbacd12920bd568319d489b945',
+    '1f94239f525376ac1a17e53034f2c3f026dc65d980bdcce9ba44f9e8619e9a2b',
   // BACKLOG #22 re-pin: adds the <CourseReferences> block only (import + one element). It adds no
   // IICRC, CEC, certification, accreditation or approval sentence: IICRC-naming sources are held
   // back from that block (src/lib/seo/course-references.ts NAMES_IICRC_RE) pending GP-639 review.
@@ -214,8 +216,10 @@ const REVIEWED_SOURCE_SHA256: Record<string, string> = {
   // schema and detail components. No IICRC sentence was added; a non-approved course page names
   // none (pinned by src/lib/courses/course-credential-copy.test.tsx). Re-pinned again after the
   // #1205 review: the audience list now takes the same `cecApproved` flag (one argument added).
+  // Enrol-link re-pin: Course JSON-LD gains offerUrl (the enrol page). Course.url is unchanged.
+  // No IICRC, CEC, certification, accreditation or approval sentence was added or edited.
   'app/(public)/courses/[slug]/page.tsx':
-    'f72265818e4ea739166a6376e000b1d2d91d45a88ca6e4041ba249cd8139e437',
+    '6f465eee25fb80b12c93a15ad5e3b3cc17aebf04b1b1e19ba53e0810e3b89f1f',
   // Row 19 (NZ) re-pin: `locale: 'en_AU'` → `...OG_LOCALE_FIELDS` (en_AU + alternate en_NZ) and its
   // import. Metadata only; no IICRC, CEC, certification, accreditation or approval sentence changed.
   'app/(public)/pathways/[slug]/page.tsx':

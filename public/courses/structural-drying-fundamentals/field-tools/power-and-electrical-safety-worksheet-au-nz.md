@@ -11,7 +11,7 @@ Inside ______ g/kg. Outside ______ g/kg at ______ °C.
 - [ ] **Open**: only if outside g/kg is lower **and** the outside air is warm enough not to chill the materials.
 - [ ] **Heat-assisted**: electric heat only, on its own budgeted circuit.
 
-**Carbon monoxide rule:** no fuel-burning heaters, generators or petrol-powered equipment inside, in either country. New Zealand's workplace exposure standard for carbon monoxide is 20 ppm (8-hour average); in Australia, check the current Safe Work Australia exposure limit.
+**Carbon monoxide rule:** no fuel-burning heaters, generators or petrol-powered equipment inside, in either country. New Zealand's workplace exposure standard for carbon monoxide is 20 ppm (8-hour average). Australia's workplace exposure limit (WEL) is also 20 ppm (8-hour average), in force since 1 December 2026.
 
 ## 2. Power budget — 230 V, 10 A circuits
 

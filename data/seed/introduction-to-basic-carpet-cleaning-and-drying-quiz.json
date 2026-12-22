@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-basic-carpet-cleaning-and-drying",
+  "disclaimer": "Educational assessment. This is a CARSI course and a CARSI credential, written as original Australian training.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026). Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "349b8e48-c4ad-4a46-a09c-85f03377d5d4",
+      "lessonTitle": "Course knowledge check",
+      "title": "Introduction to Basic Carpet Cleaning and Drying knowledge check",
+      "description": "Twelve questions drawn from the lessons of Introduction to Basic Carpet Cleaning and Drying. Score 80 percent or more to pass; you have three attempts.",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "A woven carpet has a jute secondary backing. Which approach suits it?",
+          "options": [
+            "Low-moisture method, careful chemistry",
+            "Aggressive repeated high-flow extraction",
+            "Soak thoroughly, then agitate",
+            "Strong alkaline long-dwell prespray"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M1 \u2014 Module 1: Carpet Construction",
+          "sourceQuote": "A woven carpet with a jute backing needs a low-moisture approach and careful chemistry selection.",
+          "explanation": "Jute holds moisture and is prone to shrinkage and browning, so heavy extraction and strong chemistry put the carpet at risk."
+        },
+        {
+          "questionText": "As a rule of thumb, how does a wet underlay affect drying time?",
+          "options": [
+            "It drops by half",
+            "It remains about unchanged",
+            "It doubles at minimum",
+            "It shortens slightly overall"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M1 \u2014 Module 1: Carpet Construction",
+          "sourceQuote": "A good rule of thumb is that if the underlay is wet, your drying time doubles at minimum.",
+          "explanation": "Foam and natural fibre underlays hold water long after the carpet face feels dry, so manage the client's timing expectations early."
+        },
+        {
+          "questionText": "On day two the carpet backing is wetter than it was after extraction. What is the likely source?",
+          "options": [
+            "Residual water in the wand",
+            "The saturated foam underlay below",
+            "Rising humidity from the ceiling",
+            "Carpet fibres releasing stored dye"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M2 \u2014 Module 2: Water Damage Effects",
+          "sourceQuote": "Even after you have run your extraction wand over the carpet surface and it feels reasonably dry underfoot, the underlay is still holding a reservoir of moisture that will re-wet the backing from below.",
+          "explanation": "Foam underlay releases water slowly and feeds the backing, so assess early whether it can stay or must come out."
+        },
+        {
+          "questionText": "What is the correct call on a particleboard subfloor that has swollen and delaminated?",
+          "options": [
+            "Dry it using desiccant units",
+            "Sand it flat and reseal",
+            "Leave it and lay carpet",
+            "Replace it, never dry it"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M2 \u2014 Module 2: Water Damage Effects",
+          "sourceQuote": "It swells, it delaminates, and once it has lost structural integrity it is a replacement job, not a drying job.",
+          "explanation": "Particleboard that has lost its structural integrity cannot be dried back to a serviceable condition."
+        },
+        {
+          "questionText": "How do you clear chemistry residue out of the lines and wand after a job?",
+          "options": [
+            "Run neat solution through the lines",
+            "Wipe the wand down with solvent",
+            "Flush the system with clean water",
+            "Leave the lines to air dry"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M3 \u2014 Module 3: Cleaning Equipment",
+          "sourceQuote": "After every job, flush the system through with clean water to clear chemistry residue from the lines and the wand.",
+          "explanation": "Residue left in the lines and wand breeds soiling and corrosion, so the system is flushed with clean water after every job."
+        },
+        {
+          "questionText": "Which pH range suits wool carpets?",
+          "options": [
+            "Roughly pH 7 to 8.5",
+            "Roughly pH 9.5 to 11",
+            "Roughly pH 10 to 12.5",
+            "Roughly pH 2.5 to 4.5"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M4 \u2014 Module 4: Cleaning Products",
+          "sourceQuote": "For wool, you want a neutral to mildly alkaline product, roughly pH 7 to 8.5, and you want to confirm that before you start, not after you notice the pile looking wrong.",
+          "explanation": "Pushing past pH 10 on wool risks permanent swelling and felting of the fibres."
+        },
+        {
+          "questionText": "Why does a carpet sometimes look dirty again within weeks of being cleaned?",
+          "options": [
+            "Dust entering through the sliding doors",
+            "Too little product was applied overall",
+            "The wand was moved too slowly",
+            "Chemistry residue left in the pile"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M4 \u2014 Module 4: Cleaning Products",
+          "sourceQuote": "Any cleaning chemistry left in the pile after the job is finished has the same soil-attracting properties that made it effective in the first place.",
+          "explanation": "Residue keeps attracting soil; use the minimum effective chemistry, allow dwell time and rinse thoroughly with clean water."
+        },
+        {
+          "questionText": "How should air movers be positioned and angled when drying a cleaned carpet?",
+          "options": [
+            "Low, blasting down onto pile",
+            "Low, skimming over the carpet",
+            "High, aimed toward the ceiling",
+            "Stacked together facing one corner"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M5 \u2014 Module 5: Drying Techniques",
+          "sourceQuote": "Position them low, angled so the airflow travels across the carpet surface rather than blowing up into the room.",
+          "explanation": "Air skimming across the pile sweeps away the saturated boundary layer; air blown up into the room does little for the carpet."
+        },
+        {
+          "questionText": "It is 32 degrees and 75 per cent humidity outside. The customer wants to open the sliding door to dry the carpet. What is the right advice?",
+          "options": [
+            "Open every door and window fully",
+            "Open the door briefly every hour",
+            "Switch off the air movers overnight",
+            "Keep doors closed and run cooling"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M5 \u2014 Module 5: Drying Techniques",
+          "sourceQuote": "On a day like that, bringing outside air in is going to push your indoor relative humidity up, not down.",
+          "explanation": "Closing the house, running air movers and using the air conditioner keeps indoor humidity below 60 per cent."
+        },
+        {
+          "questionText": "Why must you pre-vacuum thoroughly before introducing any moisture?",
+          "options": [
+            "It lets the carpet dry itself faster",
+            "Wet soil turns into a harder slurry",
+            "It is required by the equipment warranty",
+            "It softens the pile before agitation starts"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M6 \u2014 Module 6: Pre-Inspection and Job Setup",
+          "sourceQuote": "Dry soil that gets wet turns into a slurry that is far harder to extract and can drive particulate deeper into the pile.",
+          "explanation": "Pre-vacuuming removes dry soil before water turns it into slurry."
+        },
+        {
+          "questionText": "In a burn test a fibre burns slowly, self-extinguishes, smells like burning hair and leaves crushable ash. What is it?",
+          "options": [
+            "Wool or protein fibre",
+            "Nylon or polyester fibre",
+            "Polypropylene or similar fibre",
+            "Viscose or art silk"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M7 \u2014 Module 7: Carpet Fibre Identification",
+          "sourceQuote": "Wool and other protein fibres burn slowly, self-extinguish, smell like burning hair, and leave a crushable ash.",
+          "explanation": "Each fibre type responds to flame differently, which gives a fast field answer when the label is missing."
+        },
+        {
+          "questionText": "What is the main risk of running a high-temperature wand slowly over a polypropylene loop pile?",
+          "options": [
+            "Fibres swelling and felting together",
+            "Severe browning from backing wicking",
+            "Fibres distort or crush permanently",
+            "Rapid delamination of secondary backing"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M7 \u2014 Module 7: Carpet Fibre Identification",
+          "sourceQuote": "Running a high-temperature HWE wand slowly over a polypropylene loop pile can cause the fibres to distort or crush permanently.",
+          "explanation": "Polypropylene absorbs almost no moisture but is sensitive to heat, so keep water temperature moderate and the wand moving."
+        }
+      ]
+    }
+  ]
+}

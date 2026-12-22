@@ -85,7 +85,9 @@ export function JourneyLoopStrip() {
               <Icon className="h-4 w-4 shrink-0 text-[#146fc2] dark:text-[#7ec5ff]" aria-hidden />
               <p className={`text-sm font-semibold ${marketingTextStrong}`}>{stage.title}</p>
             </div>
-            <p className={`mt-2 text-xs leading-relaxed ${marketingTextMuted}`}>{stage.description}</p>
+            <p className={`mt-2 text-xs leading-relaxed ${marketingTextMuted}`}>
+              {stage.description}
+            </p>
           </li>
         );
       })}
@@ -126,8 +128,8 @@ export function PathwayAdvisor() {
               Choose the next best CARSI move
             </h2>
             <p className={`mt-3 ${marketingBodySm}`}>
-              Start with the situation, not the catalogue. CARSI should always guide a learner from
-              goal to course, then back into progress, credential proof, and the next recommendation.
+              Start with your situation, not the catalogue. Pick the option that fits and we point
+              you to a first course, then to your certificate and the next useful step.
             </p>
 
             <div className="mt-5 grid gap-2">
@@ -150,7 +152,9 @@ export function PathwayAdvisor() {
                 </span>
                 <div className="min-w-0">
                   <p className={marketingEyebrowAmber}>{selected.eyebrow}</p>
-                  <h3 className={`mt-1 text-xl font-semibold tracking-tight ${marketingTextStrong}`}>
+                  <h3
+                    className={`mt-1 text-xl font-semibold tracking-tight ${marketingTextStrong}`}
+                  >
                     {selected.title}
                   </h3>
                 </div>
@@ -175,7 +179,10 @@ export function PathwayAdvisor() {
                 <p className={`text-sm font-semibold ${marketingTextStrong}`}>Best for</p>
                 <ul className="mt-3 space-y-2">
                   {selected.bestFor.map((item) => (
-                    <li key={item} className={`flex items-start gap-2 text-sm ${marketingTextMuted}`}>
+                    <li
+                      key={item}
+                      className={`flex items-start gap-2 text-sm ${marketingTextMuted}`}
+                    >
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-300" />
                       <span>{item}</span>
                     </li>
@@ -183,14 +190,14 @@ export function PathwayAdvisor() {
                 </ul>
               </div>
               <div className={`p-4 ${marketingPanel}`}>
-                <p className={`text-sm font-semibold ${marketingTextStrong}`}>Loop enforcement</p>
+                <p className={`text-sm font-semibold ${marketingTextStrong}`}>How to start</p>
                 <p className={`mt-3 text-sm leading-relaxed ${marketingTextMuted}`}>
-                  <span className={`font-medium ${marketingTextStrong}`}>First action:</span>{' '}
+                  <span className={`font-medium ${marketingTextStrong}`}>First step:</span>{' '}
                   {selected.firstAction}
                 </p>
                 <p className={`mt-3 text-sm leading-relaxed ${marketingTextMuted}`}>
-                  <span className={`font-medium ${marketingTextStrong}`}>Retention cue:</span>{' '}
-                  {selected.retentionCue}
+                  <span className={`font-medium ${marketingTextStrong}`}>Then:</span>{' '}
+                  {selected.nextStep}
                 </p>
               </div>
             </div>
@@ -214,8 +221,10 @@ export function PathwayAdvisor() {
         </div>
 
         <div className="mt-6 border-t border-slate-200/80 pt-6 dark:border-white/10">
-          <p className={`mb-3 text-[11px] font-semibold tracking-[0.18em] uppercase ${marketingTextSubtle}`}>
-            CARSI retention loop
+          <p
+            className={`mb-3 text-[11px] font-semibold tracking-[0.18em] uppercase ${marketingTextSubtle}`}
+          >
+            How CARSI learning works
           </p>
           <JourneyLoopStrip />
         </div>

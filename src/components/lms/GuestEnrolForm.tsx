@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 
 import { formSurfaceStyles, type FormSurface } from '@/components/ui/form-surface';
 
@@ -66,6 +66,11 @@ export function GuestEnrolForm({
   surface = 'light',
 }: Props) {
   const styles = formSurfaceStyles[surface];
+  const fieldId = useId();
+  const nameId = `${fieldId}-name`;
+  const nameHelpId = `${fieldId}-name-help`;
+  const emailId = `${fieldId}-email`;
+  const passwordId = `${fieldId}-password`;
   const [email, setEmail] = useState('');
   const [fullName, setFullName] = useState('');
   const [password, setPassword] = useState('');
@@ -207,32 +212,36 @@ export function GuestEnrolForm({
           : 'Quick enrol — pay securely now. After payment you set up your account on the confirmation page, or sign in there if you already have one.'}
       </p>
       <div className="space-y-1.5">
-        <Label htmlFor="guest-full-name" className={styles.label}>
+        <Label htmlFor={nameId} className={styles.label}>
           Full name
         </Label>
         {/* A free course asking for a real name reads as data collection unless you say why.
             It is on the credential, so it cannot be dropped — state the reason instead of
             leaving the buyer to assume the worst. */}
-        <p id="guest-full-name-help" className={`text-xs ${styles.help}`}>
+        <p id={nameHelpId} className={`text-xs ${styles.help}`}>
           Printed on your credential — enter it as you want it to appear. You can change it later in
           your account.
         </p>
         <Input
-          id="guest-full-name"
+          id={nameId}
+          name="guest-full-name"
+          autoComplete="name"
           value={fullName}
           onChange={(e) => setFullName(e.target.value)}
           required
-          aria-describedby="guest-full-name-help"
+          aria-describedby={nameHelpId}
           className={styles.input}
         />
       </div>
       <div className="space-y-1.5">
-        <Label htmlFor="guest-email" className={styles.label}>
+        <Label htmlFor={emailId} className={styles.label}>
           Email
         </Label>
         <Input
-          id="guest-email"
+          id={emailId}
+          name="guest-email"
           type="email"
+          autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required
@@ -241,11 +250,11 @@ export function GuestEnrolForm({
       </div>
       {freePath ? (
         <div className="space-y-1.5">
-          <Label htmlFor="guest-password" className={styles.label}>
+          <Label htmlFor={passwordId} className={styles.label}>
             Password (min 8 characters)
           </Label>
           <Input
-            id="guest-password"
+            id={passwordId}
             type="password"
             minLength={8}
             value={password}

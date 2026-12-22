@@ -310,7 +310,7 @@ const MANIFEST = [
     title: 'CARSI Course Thumbnails',
     description:
       'Generates on-brand, text-free course thumbnail backgrounds for the CARSI catalogue. Use when creating or refreshing course imagery.',
-    when: ['thumbnail', 'course image', 'catalogue art', 'gpt-image'],
+    when: ['thumbnail', 'course image', 'catalogue art', 'codex image'],
     focus: ['scripts and data paths referenced in course-creation pipeline docs'],
   },
   {

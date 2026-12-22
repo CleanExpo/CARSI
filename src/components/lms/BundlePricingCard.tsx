@@ -168,7 +168,7 @@ export function BundlePricingCard({ bundle }: BundleProps) {
         </div>
 
         <Link
-          href="/subscribe"
+          href="/membership/enrol"
           className="flex w-full items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-all duration-150"
           style={{
             background: 'linear-gradient(135deg, #ed9d24 0%, #d68820 100%)',

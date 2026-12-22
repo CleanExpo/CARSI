@@ -14,12 +14,22 @@ export type PlatformSurfacePage = {
 
 export const PLATFORM_SURFACE_PAGES: PlatformSurfacePage[] = [
   {
+    href: '/registrant-hub',
+    label: 'Registrant Hub',
+    eyebrow: 'For IICRC registrants in Australia and New Zealand',
+    headline: 'Keep your IICRC certification current, without the guesswork',
+    lead: 'A free CEC renewal planner, current standard editions, and a plain way to check Certified Firms — every rule linked to the IICRC page it came from.',
+    summary:
+      'CEC renewal planner, standard editions and checks on Certified Firms for ANZ registrants.',
+  },
+  {
     href: '/restoration-training-cost-australia',
     label: 'Training costs',
     eyebrow: 'Australian pricing, in Australian dollars',
     headline: 'What restoration training actually costs in Australia',
     lead: 'Training gets sold with the price at the bottom of the page, so here it is at the top — one published fee read at source, set beside what a CARSI course costs, dated and linked so you can verify it.',
-    summary: 'Honest price anchoring: published training fees beside CARSI course prices, with sources and dates.',
+    summary:
+      'Honest price anchoring: published training fees beside CARSI course prices, with sources and dates.',
   },
   {
     href: '/ccw-training',

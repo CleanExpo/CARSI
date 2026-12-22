@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-applied-microbial-remediation",
+  "disclaimer": "Educational assessment. This is a CARSI course and a CARSI credential, written as original Australian training.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026). Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "6c399e98-6a78-437e-b613-cf87227fc923",
+      "lessonTitle": "Course knowledge check",
+      "title": "Microbial remediation knowledge check",
+      "description": "Twelve questions drawn from the lessons of Introduction to Applied Microbial Remediation. Score 80 percent or more to pass; you have three attempts.",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Of the three things mould needs, which is the only one you can realistically control on a job site?",
+          "options": [
+            "The oxygen supply",
+            "The moisture supply",
+            "The food source",
+            "The spore supply"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M1 — Module 1: Microbial Amplification",
+          "sourceQuote": "In practice, moisture is the only lever you can realistically pull on a job site, which is why drying is not a separate task from remediation.",
+          "explanation": "Mould needs moisture, a food source and oxygen. Moisture is the only one you can realistically remove, which is why drying is the foundation of remediation."
+        },
+        {
+          "questionText": "Spore counts and moisture readings are elevated, but no mould is visible from the living space. What does this indicate?",
+          "options": [
+            "Likely hidden growth behind the lining",
+            "Normal background spore levels found indoors",
+            "Only outdoor spores drifting through windows",
+            "Mould confined to the visible carpet"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M1 — Module 1: Microbial Amplification",
+          "sourceQuote": "Elevated airborne spore counts relative to the outdoor baseline, combined with elevated moisture readings in the structure, are indicators of active amplification even when there is no visible growth from the living space side.",
+          "explanation": "Hidden amplification is the rule in these cases, so investigate with a borescope or targeted demolition rather than surface treatment."
+        },
+        {
+          "questionText": "When must the written remediation plan be prepared?",
+          "options": [
+            "Straight after demolition has been completed",
+            "Once an insurer disputes the scope",
+            "Before any work commences on site",
+            "Whenever the client asks for it"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M2 — Module 2: Remediation Planning",
+          "sourceQuote": "A written plan prepared before work commences is the baseline requirement, and skipping it is both a compliance failure and a liability risk that will come back to bite you.",
+          "explanation": "A plan signed off before work starts is your protection if the scope is disputed later."
+        },
+        {
+          "questionText": "A porous lining cannot be dried within 48 hours. What does the remediation plan call for?",
+          "options": [
+            "Spray it with antimicrobial only",
+            "Seal it with an encapsulant",
+            "Leave it and monitor weekly",
+            "Demolish it and dispose of"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M2 — Module 2: Remediation Planning",
+          "sourceQuote": "Porous materials that cannot be dried within 48 hours get demolished and disposed of.",
+          "explanation": "Porous materials that stay wet become a recurring problem regardless of any surface treatment."
+        },
+        {
+          "questionText": "For how long must HEPA air scrubbers run at the minimum air change rate during remediation?",
+          "options": [
+            "Throughout all remediation work",
+            "Only during demolition operations",
+            "While technicians remain inside",
+            "Until containment inspection passes"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M3 — Module 3: Execution",
+          "sourceQuote": "Once containment is verified, your HEPA air scrubbers need to be running at a minimum of four air changes per hour inside that zone for the entire duration of active remediation work, not just during demolition, but throughout.",
+          "explanation": "The airflow keeps contamination inside the containment for the whole time work is under way, not only during demolition."
+        },
+        {
+          "questionText": "After bulk contaminated material is removed, what is the correct cleaning order on remaining surfaces?",
+          "options": [
+            "Antimicrobial wipe first, then HEPA vacuum",
+            "Apply encapsulant first, then HEPA vacuum",
+            "Dry sweep, then spray with water",
+            "HEPA vacuum, then damp antimicrobial wipe"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M3 — Module 3: Execution",
+          "sourceQuote": "You HEPA vacuum the remaining structural surfaces first, then follow up with a damp wipe using an appropriate antimicrobial agent at the correct dilution and dwell time for that product.",
+          "explanation": "The vacuum removes physical contamination and the antimicrobial treatment addresses what remains; do both, in that order."
+        },
+        {
+          "questionText": "What must post-remediation indoor spore counts be compared against for clearance?",
+          "options": [
+            "The lab's standard reference chart",
+            "A concurrent outdoor baseline sample",
+            "Zero spores in any sample",
+            "Counts taken before demolition began"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M4 — Module 4: Verification",
+          "sourceQuote": "The clearance standard is straightforward: indoor post-remediation spore counts must be at or below the outdoor baseline for the same genera.",
+          "explanation": "Indoor and outdoor samples are taken at the same time so the comparison is valid."
+        },
+        {
+          "questionText": "Your crew completed the remediation. Who may carry out the clearance inspection and air sampling?",
+          "options": [
+            "A different technician from your own company",
+            "The crew supervisor who ran the job",
+            "A qualified person independent of the work",
+            "The site owner after a brief walk-through"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M4 — Module 4: Verification",
+          "sourceQuote": "the clearance inspection and air sampling must be carried out by a qualified person who had no involvement in performing the remediation work.",
+          "explanation": "You cannot clear your own job; independence protects the integrity of the result and your liability position."
+        },
+        {
+          "questionText": "Before pricing a mould remediation job, what should you confirm about your public liability insurance?",
+          "options": [
+            "Verbal assurance from your broker",
+            "General cleaning cover is sufficient",
+            "A policy renewed this month",
+            "Written confirmation of mould cover"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M5 — Module 5: Contractor Standards",
+          "sourceQuote": "Get your insurer to confirm coverage in writing, specifically for mould remediation work, before you price the first job.",
+          "explanation": "Many general cleaning and restoration policies quietly exclude microbial remediation, so confirm it in writing first."
+        },
+        {
+          "questionText": "Which safety document do you need from a subcontractor before they step onto a microbial remediation site?",
+          "options": [
+            "Their SWMS, read in full",
+            "A generic SWMS template file",
+            "Their latest safety toolbox minutes",
+            "A verbal assurance from them"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M6 — Module 6: Health and Safety on Microbial Remediation Sites",
+          "sourceQuote": "Before any subcontractor steps onto your site, you need their SWMS in your hand and you need to have actually read it.",
+          "explanation": "A Safe Work Method Statement has to be held and read before work starts, and it must cover biological hazard controls for the site."
+        },
+        {
+          "questionText": "Inside containment you can smell the musty odour through your respirator. What should you do?",
+          "options": [
+            "Carry on because the smell is normal",
+            "Stop, exit, then fix cartridge or seal",
+            "Add more antimicrobial to reduce the odour",
+            "Tighten the straps and keep on working"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M6 — Module 6: Health and Safety on Microbial Remediation Sites",
+          "sourceQuote": "If you can smell it through your respirator, your cartridge is spent or your face seal is compromised.",
+          "explanation": "The odour means the cartridge is spent or the seal has failed, so exit through decontamination and fix it before re-entering."
+        },
+        {
+          "questionText": "Which habit keeps an insurer informed and builds a paper trail during the job?",
+          "options": [
+            "Staying silent until the assessor requests updates",
+            "Daily phone calls with no written records",
+            "Brief written summaries at each key milestone",
+            "One summary sent after the final invoice"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M7 — Module 7: Working with Insurers and Assessors",
+          "sourceQuote": "One practical habit worth building is sending the insurer a brief written summary at each key milestone: containment established and verified, demolition complete, surfaces treated, clearance sampling submitted, clearance results received.",
+          "explanation": "Milestone summaries keep the claim moving and show a professional contractor running a controlled process."
+        }
+      ]
+    }
+  ]
+}

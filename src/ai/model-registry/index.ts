@@ -16,7 +16,7 @@ export type TaskType =
   | 'embedding'
   | 'local-inference';
 
-export type ModelProvider = 'anthropic' | 'google' | 'ollama' | 'nano-banana';
+export type ModelProvider = 'anthropic' | 'google' | 'ollama' | 'nano-banana' | 'openai-codex';
 
 export type ModelStatus = 'current' | 'review-needed' | 'deprecated' | 'unknown';
 
@@ -41,6 +41,8 @@ export interface ModelConfig {
  * a red build.
  */
 export const REGISTRY_REVIEWED = '2026-12-07';
+// Evidence for the 06/12/2026 review (the Codex image route, gemini-3.6-flash, imagen-4 and
+// gemini-2.5-flash-image removed): docs/model-registry-reviews/2026-12-06.md
 
 /**
  * Approved model defaults as of 07/12/2026.
@@ -147,55 +149,35 @@ export const APPROVED_MODELS: ModelConfig[] = [
       'approved: CARSI has not chosen to move off claude-haiku-4-5-20251001.',
   },
   {
-    id: 'gemini-2.5-flash-image',
-    provider: 'google',
-    taskTypes: ['image-generation', 'image-editing'],
+    id: 'openai-codex-image-tool',
+    provider: 'openai-codex',
+    taskTypes: ['image-generation', 'image-editing', 'high-fidelity-visual'],
     approvedDefault: true,
     status: 'current',
-    deprecationDate: '2027-03-15',
-    replacedBy: 'gemini-3.1-flash-lite-image',
     notes:
-      'Fast image generation and editing. Google lists it as an active Nano Banana ' +
-      'model on 2026-12-07 with an earliest-possible shutdown of 2027-03-15 and ' +
-      'gemini-3.1-flash-lite-image as the replacement on the deprecations page (the ' +
-      'Imagen page names gemini-3.1-flash-image; the two pages disagree). Plan the move ' +
-      'before March 2027. deprecationDate here is that shutdown date, not a deprecation.',
+      'OpenAI image tool run through the official Codex CLI (`codex exec`) signed in with ' +
+      'ChatGPT; no API credits. This is a tool route, NOT a model id: Codex does not report ' +
+      'which image model it used. Proven 06/12/2026 on DR4 with codex-cli 0.165.0 (one ' +
+      '1586x992 PNG, 2,256,860 bytes). Runs only on a signed-in machine (DR4 or the Mini), ' +
+      'never in CI. Replaces imagen-4 (shut down by Google 2026-08-17) and ' +
+      'gemini-2.5-flash-image (shutdown 2027-03-15), which no code called. Evidence: ' +
+      'docs/model-registry-reviews/2026-12-06.md.',
   },
   {
-    id: 'imagen-4',
-    provider: 'google',
-    taskTypes: ['high-fidelity-visual'],
-    approvedDefault: false,
-    status: 'review-needed',
-    deprecationDate: '2026-08-17',
-    replacedBy: 'gemini-nano-banana-2.1',
-    notes:
-      'SHUT DOWN BY GOOGLE. Google lists Imagen 4 as shut down on 2026-12-07 (the ' +
-      'deprecations page gives 2026-08-17 for imagen-4.0-generate-001, ' +
-      'imagen-4.0-ultra-generate-001 and imagen-4.0-fast-generate-001; replacement ' +
-      'gemini-nano-banana-2.1) and the Imagen page says "Imagen models are shut ' +
-      'down. Use Nano Banana for image generation", through generate_content instead ' +
-      'of generate_images. IN USE: src/ai/graphics/routing-policy.ts still routes ' +
-      'high-fidelity requests to imagen-4. Recorded as review-needed rather than ' +
-      'deprecated only because the drift guard would then fail on that code; the owner ' +
-      'of the graphics route must migrate it. Not an approved default.',
-  },
-  {
-    id: 'gemini-2.0-flash-exp',
+    id: 'gemini-3.6-flash',
     provider: 'google',
     taskTypes: ['fast-generation'],
-    approvedDefault: false,
-    status: 'review-needed',
+    approvedDefault: true,
+    status: 'current',
     notes:
-      'IN USE but never approved — packages/shared/src/types/models.ts wires it as ' +
-      'the Google default. Recorded here rather than silently blessed: it is an ' +
-      '"-exp" preview id, which vendors withdraw without notice. Someone must pick a ' +
-      'supported Google model or drop the path. Surfaced 06/09/2026 by ' +
-      'scripts/check-model-currency.mjs on its first real run. On 2026-12-07 this id ' +
-      'is not listed on any Google model or deprecation page; its sibling ' +
-      'gemini-2.0-flash is listed as shut down (2026-06-01), so assume it is gone. ' +
-      'Google now recommends gemini-4-hydrogen as the default and gemini-3.5-flash-lite ' +
-      'as the fastest, lowest-cost stable model.',
+      'Fast text generation via Google. Approved 06/12/2026 to replace ' +
+      'gemini-2.0-flash-exp, which Google no longer lists (its gemini-2.0-flash family ' +
+      'shut down 2026-06-01, successor named gemini-3.6-flash). Wired as the Google ' +
+      'default in packages/shared/src/types/models.ts. Evidence: ' +
+      'docs/model-registry-reviews/2026-12-06.md. The 07/12/2026 review of the same Google ' +
+      'pages found gemini-2.0-flash-exp still unlisted and noted that Google now recommends ' +
+      'gemini-4-hydrogen as the default and gemini-3.5-flash-lite as the fastest, lowest-cost ' +
+      'stable model; moving off gemini-3.6-flash is a CARSI decision, not part of a review.',
   },
   {
     id: 'llama3.1:8b',

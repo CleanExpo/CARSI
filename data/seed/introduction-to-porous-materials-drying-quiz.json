@@ -1,0 +1,1015 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-porous-materials-drying",
+  "disclaimer": "Educational assessment. This is a CARSI course, written as original Australian training.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own lessons (built 11/12/2026). Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "b12f6fe7-2156-44aa-a5ff-92f466ee51dd",
+      "lessonTitle": "Module 1 check",
+      "title": "Introduction to Porous Materials Drying \u2014 Module 1 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "What does porosity measure?",
+          "options": [
+            "Water currently held in material",
+            "Speed of water through material",
+            "Empty space as volume share",
+            "Mass of the dry material"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Porosity: the empty space inside a material",
+          "sourceQuote": "the volume of void space as a proportion of the total volume",
+          "explanation": "Porosity is the volume of voids divided by the total volume. It does not say how wet the material is today or how fast water moves."
+        },
+        {
+          "questionText": "Which statement about clays and sands is supported by the lesson?",
+          "options": [
+            "Clay holds more, passes less",
+            "Sand always holds more water",
+            "Clay and sand pass equally",
+            "High porosity always dries faster"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Porosity: the empty space inside a material",
+          "sourceQuote": "unconsolidated clays commonly have porosities of over 50-60%",
+          "explanation": "The Penn State example shows high porosity with very slow water movement, so porosity alone does not predict how quickly water moves."
+        },
+        {
+          "questionText": "A brick-sized block is 1.92 L with 20% porosity. About how much water can its pores hold?",
+          "options": [
+            "About 0.20 L",
+            "About 1.92 L",
+            "About 3.84 L",
+            "About 0.38 L"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Porosity: the empty space inside a material",
+          "sourceQuote": "Pore volume at 20% porosity: 0.20 \u00d7 1.92 L = about",
+          "explanation": "Pore volume is porosity times total volume: 0.20 x 1.92 L is about 0.38 L, an upper limit when every pore is full."
+        },
+        {
+          "questionText": "What does capillary action do in a porous wall?",
+          "options": [
+            "Pushes water out of pores",
+            "Pulls water into the pores",
+            "Stops water entering the pores",
+            "Turns pore water into ice"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Porosity: the empty space inside a material",
+          "sourceQuote": "the movement of water within the spaces of a porous material due to the forces of adhesion, cohesion, and surface tension",
+          "explanation": "Capillary action is the pull of pore surfaces on water. It is why a wall or skirting draws water above the pool it stands in."
+        },
+        {
+          "questionText": "Which water leaves timber first as it dries?",
+          "options": [
+            "Bound water in the cell walls",
+            "Vapour held in the surrounding air",
+            "Water chemically part of the cellulose",
+            "Free water in the cell cavities"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Moisture in porous materials: vapour, bound water and free water",
+          "sourceQuote": "free water leaves the cell cavities first",
+          "explanation": "Free water lies loose in the cavities and leaves first. Bound water in the cell walls only leaves once the fibre saturation point is passed."
+        },
+        {
+          "questionText": "A stud offcut weighs 262 g wet and 200 g dry. What is its moisture content?",
+          "options": [
+            "31%",
+            "24%",
+            "62%",
+            "76%"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Moisture in porous materials: vapour, bound water and free water",
+          "sourceQuote": "Moisture content: 62 \u00f7 200 \u00d7 100 =",
+          "explanation": "Moisture content is the water mass over the dry mass: 62 g divided by 200 g is 31%, above the fibre saturation range, so free water is present."
+        },
+        {
+          "questionText": "What does hygroscopic mean?",
+          "options": [
+            "Repels every kind of water",
+            "Gains and gives back vapour",
+            "Cannot hold any bound water",
+            "Only ever absorbs liquid water"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Moisture in porous materials: vapour, bound water and free water",
+          "sourceQuote": "the attraction between dry wood and water is so strong it is impossible to prevent moisture gain",
+          "explanation": "A hygroscopic material exchanges water with the air around it, so it cannot be kept from gaining moisture in humid air."
+        },
+        {
+          "questionText": "A stud reads 40% MC. What does that suggest?",
+          "options": [
+            "Only bound water remains",
+            "The stud is dry",
+            "Free water in cavities",
+            "The stud lost fibres"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Moisture in porous materials: vapour, bound water and free water",
+          "sourceQuote": "a stud that reads 40% is carrying free water",
+          "explanation": "40% is above the 25 to 30 percent fibre saturation range, so liquid water is lying in the cavities as well as in the walls."
+        }
+      ]
+    },
+    {
+      "quizId": "710e55c6-12ee-42fa-85ab-017364c5e62d",
+      "lessonTitle": "Module 2 check",
+      "title": "Introduction to Porous Materials Drying \u2014 Module 2 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "How does the QBCC describe plasterboard that has delaminated or become waterlogged?",
+          "options": [
+            "Remove to the nearest joint",
+            "Dry in place with fans",
+            "Paint over to seal it",
+            "Leave it until next season"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Plasterboard, particleboard flooring and timber framing",
+          "sourceQuote": "plasterboard that is delaminated or waterlogged will need to be removed to the nearest joint above the flood level",
+          "explanation": "The Queensland guide treats delaminated or waterlogged plasterboard as a removal job, taken to the nearest joint above the water level."
+        },
+        {
+          "questionText": "A particleboard floor joint has swelled by 9 mm. What does the Queensland guide say?",
+          "options": [
+            "Sand the floor flat",
+            "Paint over with sealer",
+            "Leave it, swelling normal",
+            "Replace the whole floor"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Plasterboard, particleboard flooring and timber framing",
+          "sourceQuote": "if it exceeds 6-8 mm, replace the floor",
+          "explanation": "The guide says sand flat above 4 mm, and replace the floor if swelling exceeds 6-8 mm. A 9 mm joint is past that figure, so the floor is replaced."
+        },
+        {
+          "questionText": "What does the Queensland timber guide say is the major influence on swelling and shrinking of seasoned timber?",
+          "options": [
+            "The colour of the paint",
+            "The age of the nails",
+            "Relative humidity of the air",
+            "The size of the room"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Plasterboard, particleboard flooring and timber framing",
+          "sourceQuote": "relative humidity is the major influence determining whether seasoned products absorb moisture from the air and swell or lose moisture to air and shrink",
+          "explanation": "The guide says relative humidity drives whether seasoned timber takes up or loses moisture, so humid and dry seasons move it."
+        },
+        {
+          "questionText": "Why do the QBCC and BRANZ give different in-service moisture ranges for timber in houses?",
+          "options": [
+            "One guide made a typo",
+            "Regions differ, use local references",
+            "Timber physics changes by region",
+            "Only NZ timber holds moisture"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Plasterboard, particleboard flooring and timber framing",
+          "sourceQuote": "Two reputable guides give two ranges, so no single table can serve every job.",
+          "explanation": "Published ranges differ between guides and places, so a reading from unaffected timber in the same building is the safer comparison."
+        },
+        {
+          "questionText": "A wall is 4.2 m long and the lining must come off to 1,200 mm. What area is that?",
+          "options": [
+            "3.50 m\u00b2",
+            "5.40 m\u00b2",
+            "5.04 m\u00b2",
+            "50.4 m\u00b2"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Plasterboard, particleboard flooring and timber framing",
+          "sourceQuote": "4.2 m \u00d7 1.2 m =",
+          "explanation": "Area is length times height: 4.2 m x 1.2 m = 5.04 m2."
+        },
+        {
+          "questionText": "The Queensland timber guide gives average in-service moisture content figures. What do they describe?",
+          "options": [
+            "Typical moisture held in use",
+            "Maximum safe wetness for timber",
+            "Moisture at the sawmill gate",
+            "A dry standard for jobs"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Plasterboard, particleboard flooring and timber framing",
+          "sourceQuote": "The guide gives average in-service moisture content, which is what timber typically holds while in use in a given place.",
+          "explanation": "The figures are survey averages for timber in use. They are not equilibrium moisture content, and not a dry target for a wet building."
+        },
+        {
+          "questionText": "Why does the QBCC say rubber underlay matters for carpet that is kept?",
+          "options": [
+            "It speeds up the drying",
+            "It removes any mould spores",
+            "It lowers the slab temperature",
+            "It restricts the final drying"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Carpet and underlay, brick and concrete",
+          "sourceQuote": "rubber underlay will restrict the final drying",
+          "explanation": "The guide says carpet without rubber backing or rubber underlay can be reinstated, because rubber underlay restricts the final drying."
+        },
+        {
+          "questionText": "What does the NSW Heritage Office say rising damp is?",
+          "options": [
+            "Rain pushed through the roof",
+            "Capillary suction into porous masonry",
+            "Condensation on a cold window",
+            "Vapour from showering and cooking"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Carpet and underlay, brick and concrete",
+          "sourceQuote": "capillary suction of moisture from the ground into porous masonry building materials",
+          "explanation": "Rising damp is capillary suction from the ground into porous masonry such as brick and mortar."
+        },
+        {
+          "questionText": "A brick wall has a tide line at 0.9 m. How does it compare with the normal limit for rising damp?",
+          "options": [
+            "Above the 1.5 m limit",
+            "Below the 0.5 m limit",
+            "The guide gives no limit",
+            "Inside the 0.5-1.5 m range"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Carpet and underlay, brick and concrete",
+          "sourceQuote": "A tide line of 0.9 m sits inside the 0.5 to 1.5 m normal range",
+          "explanation": "The guide's normal limit is 0.5 to 1.5 m above ground level, so 0.9 m is within it."
+        },
+        {
+          "questionText": "What does CCAA report about drying time when slab thickness rises from 100 to 150 mm?",
+          "options": [
+            "Drying time doubled",
+            "Drying time halved",
+            "Drying time unchanged",
+            "Drying time quartered"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Carpet and underlay, brick and concrete",
+          "sourceQuote": "drying time doubled when the slab thickness was increased from 100 to 150 mm",
+          "explanation": "CCAA reports that the drying time doubled as the slab thickness went from 100 to 150 mm."
+        },
+        {
+          "questionText": "Why is a surface moisture meter reading on concrete not enough?",
+          "options": [
+            "Concrete never holds any water",
+            "Pores below may stay saturated",
+            "Meters read only above 100%",
+            "The slab is always dry"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Carpet and underlay, brick and concrete",
+          "sourceQuote": "Moisture meters can record relatively low moisture contents within the surface layer of concrete, but pores below may still be saturated.",
+          "explanation": "A surface reading describes only the surface layer. The deeper pores may still hold water."
+        },
+        {
+          "questionText": "A wall 6 m long has a tide line at 0.9 m. What area of wall face is wet?",
+          "options": [
+            "0.54 m\u00b2",
+            "6.9 m\u00b2",
+            "5.4 m\u00b2",
+            "54 m\u00b2"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Carpet and underlay, brick and concrete",
+          "sourceQuote": "Wet area of the wall face: 6 m \u00d7 0.9 m =",
+          "explanation": "Area is length times height: 6 m x 0.9 m = 5.4 m2."
+        }
+      ]
+    },
+    {
+      "quizId": "25d34319-d69c-4a77-bf6f-de83e85995c8",
+      "lessonTitle": "Module 3 check",
+      "title": "Introduction to Porous Materials Drying \u2014 Module 3 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "What two steps must water take to leave a thick porous material?",
+          "options": [
+            "Travel up, then evaporate out",
+            "Turn to ice, then melt",
+            "Dissolve first, then crystallise out",
+            "Soak in, then soak out"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Why porous materials dry slowly",
+          "sourceQuote": "Water first has to get to the surface. Then it has to leave the surface as vapour.",
+          "explanation": "Water in depth moves through the pores to the surface, then evaporates. Either step can set the pace."
+        },
+        {
+          "questionText": "What does CCAA say about the surface drying rate and thickness?",
+          "options": [
+            "Thicker slabs lose water faster",
+            "Thickness never affects drying time",
+            "Rate doubles every 50 mm",
+            "Surface rate fixed, time grows"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Why porous materials dry slowly",
+          "sourceQuote": "The rate at which moisture is lost from the surface is unaffected by the slab or wall thickness",
+          "explanation": "Surface conditions set the surface rate, but water deeper in the slab has further to travel, so the total time grows."
+        },
+        {
+          "questionText": "CCAA estimates 3 months for 100 mm and 12 months for 200 mm of new concrete. What does doubling thickness do?",
+          "options": [
+            "It doubles the estimate",
+            "It halves the estimate",
+            "It quadruples the estimate",
+            "It leaves estimate unchanged"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Why porous materials dry slowly",
+          "sourceQuote": "Doubling the thickness quadruples the estimate.",
+          "explanation": "12 months divided by 3 months is 4, so doubling the thickness from 100 to 200 mm raises the estimate fourfold."
+        },
+        {
+          "questionText": "Room air at 24 \u00b0C and 70% RH is dried to 40% RH. What happens to the vapour pressure gap with a wet surface at 20 \u00b0C?",
+          "options": [
+            "It narrows to 2.5 hPa",
+            "It widens to 11.5 hPa",
+            "It stays at 2.5 hPa",
+            "It falls to zero hPa"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Why porous materials dry slowly",
+          "sourceQuote": "about 4.6 times larger",
+          "explanation": "Drier air has a lower vapour pressure, so the gap between the wet surface and the air widens and evaporation speeds up."
+        },
+        {
+          "questionText": "Why is a dry-looking floor surface not proof the slab is dry?",
+          "options": [
+            "Slabs never hold any water",
+            "Surface readings cover the slab",
+            "Deep water still travels upward",
+            "Slabs dry from below first"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Why porous materials dry slowly",
+          "sourceQuote": "Sarah explains that the surface is only the first part of the job.",
+          "explanation": "A dry surface says only that the surface has lost its water. Deeper water still has to travel up through the pores."
+        },
+        {
+          "questionText": "Can CCAA's original drying times for new concrete predict how long a re-wetted slab will take?",
+          "options": [
+            "No, not for re-wetted slabs",
+            "Yes, they predict it exactly",
+            "Yes, if doubled in length",
+            "Yes, but only for floors"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Why porous materials dry slowly",
+          "sourceQuote": "the original drying times cannot be used to estimate how long a re-wetted slab will take",
+          "explanation": "CCAA says the original drying times cannot be used as a basis for estimating the additional time to re-dry, so give a range, not a date."
+        },
+        {
+          "questionText": "What does BRANZ say removing linings does?",
+          "options": [
+            "It makes the framing wetter",
+            "It prevents all mould growth",
+            "It ends all ventilation needs",
+            "It speeds drying of cavities"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Hidden moisture, layers and drying too fast",
+          "sourceQuote": "removing linings will speed the drying of concealed places",
+          "explanation": "Opening a lining exposes the cavity to air, so concealed places dry faster."
+        },
+        {
+          "questionText": "Outside air is 6 \u00b0C. What is the lowest inside temperature in the BRANZ guide?",
+          "options": [
+            "8 \u00b0C",
+            "14 \u00b0C",
+            "6 \u00b0C",
+            "26 \u00b0C"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Hidden moisture, layers and drying too fast",
+          "sourceQuote": "BRANZ lower guide: at least 8 \u00b0C above outside, so 6 + 8 =",
+          "explanation": "BRANZ's lower figure is at least 8 \u00b0C above outside, so 6 + 8 = 14 \u00b0C."
+        },
+        {
+          "questionText": "Why should heat stay moderate when drying a timber floor?",
+          "options": [
+            "It stops evaporation from wood",
+            "It makes timber absorb water",
+            "It turns wood into steel",
+            "It may warp and split"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Hidden moisture, layers and drying too fast",
+          "sourceQuote": "too much heat may cause wood to warp and split",
+          "explanation": "Both BRANZ and the QBCC warn that heat can warp and split wood, so aim near the guide level."
+        },
+        {
+          "questionText": "What does CCAA say rapid surface drying with heaters and blowers risks in concrete?",
+          "options": [
+            "Early age shrinkage cracking",
+            "Faster slab strength gain",
+            "A permanent dry reading",
+            "Condensation inside the slab"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Hidden moisture, layers and drying too fast",
+          "sourceQuote": "if the surface is dried rapidly with heaters and blowers, there is an increased risk of shrinkage cracking",
+          "explanation": "CCAA cautions that rapid surface drying increases the risk of shrinkage cracking at an early concrete age."
+        },
+        {
+          "questionText": "What does BRANZ say about finishing work?",
+          "options": [
+            "Start on dry surfaces",
+            "Wait until fully dry",
+            "Speed drying by sealing",
+            "Only needed on floors"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Hidden moisture, layers and drying too fast",
+          "sourceQuote": "BRANZ says finishing work must not begin until the building is fully dry",
+          "explanation": "BRANZ says finishing work must wait, because starting early can lead to mould and timber decay."
+        },
+        {
+          "questionText": "Which is a hidden place for moisture named in the lesson?",
+          "options": [
+            "Inside a steel beam",
+            "Behind a closed window",
+            "Inside a wall cavity",
+            "On a tile surface"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Hidden moisture, layers and drying too fast",
+          "sourceQuote": "The second is underneath layers: vinyl, tiles, sealed boards and carpet.",
+          "explanation": "Layers such as vinyl hold water against the floor beneath, so lifting them is part of drying."
+        }
+      ]
+    },
+    {
+      "quizId": "7f2864a2-3585-4d33-88c2-9b51137d2cc1",
+      "lessonTitle": "Module 4 check",
+      "title": "Introduction to Porous Materials Drying \u2014 Module 4 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Which three things control how fast water evaporates from a wet surface?",
+          "options": [
+            "Vapour gap, airflow and temperature",
+            "Paint colour, door size, height",
+            "Rainfall, wind direction, soil type",
+            "Wall length, plug type, fan"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Air movement, heat and dehumidification",
+          "sourceQuote": "the vapour pressure gap between the surface and the air, the air movement across the surface, and the temperature",
+          "explanation": "Evaporation depends on the gap between surface and air vapour pressure, the airflow carrying vapour away, and the temperature."
+        },
+        {
+          "questionText": "It is raining and a dehumidifier is running in a wet room. What does BRANZ advise about doors and windows?",
+          "options": [
+            "They should be open",
+            "They should be removed",
+            "They should be painted",
+            "They should be closed"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Air movement, heat and dehumidification",
+          "sourceQuote": "doors and windows should be closed if dehumidifiers are used",
+          "explanation": "A dehumidifier works best in a closed room, so humid outside air is not let in."
+        },
+        {
+          "questionText": "What maximum wattage does WorkSafe NZ give for a 10 A plug in most domestic socket-outlets?",
+          "options": [
+            "1,150 W",
+            "10 W",
+            "2,300 W",
+            "230 W"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Air movement, heat and dehumidification",
+          "sourceQuote": "most domestic socket-outlets accept only a 10 A plug with a maximum wattage of 2,300 W",
+          "explanation": "WorkSafe NZ states 2,300 W as the maximum wattage for most domestic socket-outlets, which matches 10 A at 230 V."
+        },
+        {
+          "questionText": "A dehumidifier is rated 650 W. What is the least current it draws at 230 V?",
+          "options": [
+            "0.35 A",
+            "2.83 A",
+            "28.3 A",
+            "14.9 A"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Air movement, heat and dehumidification",
+          "sourceQuote": "Dehumidifier rated 650 W: 650 \u00f7 230 =",
+          "explanation": "Dividing 650 W by 230 V gives about 2.83 A. Its motor draws more than that, so the amps on the rating plate decide the real figure."
+        },
+        {
+          "questionText": "What does Safe Work Australia say protects workers using portable equipment?",
+          "options": [
+            "Longer extension cords for reach",
+            "Painted outlet covers for show",
+            "RCDs, also called safety switches",
+            "Higher mains voltage for power"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Air movement, heat and dehumidification",
+          "sourceQuote": "Safe Work Australia says to use RCDs, also known as safety switches, to protect workers using portable equipment",
+          "explanation": "Safe Work Australia names RCDs, also known as safety switches, for portable equipment."
+        },
+        {
+          "questionText": "Why is too much heat a problem when drying a timber floor?",
+          "options": [
+            "It may warp and split",
+            "It makes timber absorb water",
+            "It cools the room air",
+            "It turns timber to concrete"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Air movement, heat and dehumidification",
+          "sourceQuote": "too much heat may cause wood to warp and split",
+          "explanation": "BRANZ warns that too much heat may cause wood to warp and split, so aim near 20 \u00b0C or 8 \u00b0C above outside."
+        },
+        {
+          "questionText": "What does BRANZ say about timber when time is critical?",
+          "options": [
+            "Wet timber should stay put",
+            "Wet timber always dries overnight",
+            "Seal timber while still wet",
+            "Replacing wet timber may suit"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Opening up: cavities, floors and the dry or replace decision",
+          "sourceQuote": "it may be more practical to replace timber that is wet than wait for it to dry",
+          "explanation": "BRANZ says that when time is critical, replacing wet timber may be more practical than waiting for it to dry."
+        },
+        {
+          "questionText": "What does BRANZ say to do before removing plasterboard that may be bracing?",
+          "options": [
+            "Remove it straight away now",
+            "Consult an engineer or builder",
+            "Paint it with sealer first",
+            "Ask the neighbour for advice"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Opening up: cavities, floors and the dry or replace decision",
+          "sourceQuote": "It says to always consult a registered engineer, building consultant or experienced licensed builder.",
+          "explanation": "Plasterboard may be bracing, and removing bracing needs temporary bracing, so expert advice comes first."
+        },
+        {
+          "questionText": "The stain line is 450 mm and BRANZ allows a strip 300 mm higher. How tall is the strip?",
+          "options": [
+            "150 mm",
+            "450 mm",
+            "1,200 mm",
+            "750 mm"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Opening up: cavities, floors and the dry or replace decision",
+          "sourceQuote": "BRANZ strip option: 450 + 300 =",
+          "explanation": "The strip goes to the stain line plus 300 mm: 450 mm plus 300 mm is 750 mm."
+        },
+        {
+          "questionText": "A 5 m wall is stripped to 750 mm. What lining area is that?",
+          "options": [
+            "3.75 m\u00b2",
+            "0.375 m\u00b2",
+            "5.75 m\u00b2",
+            "37.5 m\u00b2"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Opening up: cavities, floors and the dry or replace decision",
+          "sourceQuote": "the wall is 5 m long: 5 \u00d7 0.75 =",
+          "explanation": "Area is length times height: 5 m x 0.75 m = 3.75 m2."
+        },
+        {
+          "questionText": "What does the lesson say to do with wet insulation?",
+          "options": [
+            "Dry it in place",
+            "Remove and replace it",
+            "Leave it until spring",
+            "Cover it with lining"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Opening up: cavities, floors and the dry or replace decision",
+          "sourceQuote": "both guides say to remove it and replace it",
+          "explanation": "Both guides say wet insulation should be removed and replaced."
+        },
+        {
+          "questionText": "Why open the bottom weatherboards of a wet wall?",
+          "options": [
+            "To make it wetter",
+            "To fit more insulation",
+            "To drain and ventilate",
+            "To seal the cavity"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Opening up: cavities, floors and the dry or replace decision",
+          "sourceQuote": "will allow draining and flushing out of the bottom of the wall cavity",
+          "explanation": "BRANZ says removing the bottom weatherboards allows draining and flushing out of the cavity, and the QBCC says it gives much better ventilation."
+        }
+      ]
+    },
+    {
+      "quizId": "00939746-d565-40de-9936-7b80fc14456c",
+      "lessonTitle": "Module 5 check",
+      "title": "Introduction to Porous Materials Drying \u2014 Module 5 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "What does an electric moisture meter actually measure?",
+          "options": [
+            "An electrical property",
+            "Water mass directly",
+            "Room air temperature",
+            "The timber's age"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Moisture meters: what they measure and what they miss",
+          "sourceQuote": "they measure an electrical property of a piece of wood and convert that measurement to a corresponding moisture content",
+          "explanation": "A meter measures resistance, conductance or a dielectric property and its calibration converts that to a percentage."
+        },
+        {
+          "questionText": "A pin meter reads 34% on a stud. How should it be recorded?",
+          "options": [
+            "Exactly 34% with confidence",
+            "Dry enough to close",
+            "Zero, so ignore it",
+            "Wet, above reliable range"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Moisture meters: what they measure and what they miss",
+          "sourceQuote": "A pin meter showing 34% is telling you the timber is wet.",
+          "explanation": "Above about 30% the reading is unreliable, so record the stud as wet and above range."
+        },
+        {
+          "questionText": "What does Wisconsin Extension say about using a non-pin meter on a wet surface?",
+          "options": [
+            "It reads most accurately then",
+            "It then reads in kilopascals",
+            "Avoid it on wet surfaces",
+            "It then reads core only"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Moisture meters: what they measure and what they miss",
+          "sourceQuote": "it warns not to use them when surface moisture is present",
+          "explanation": "Surface moisture makes non-pin readings inaccurate, so wipe the surface first."
+        },
+        {
+          "questionText": "What does the QBCC say is the most reliable test for dryness of a concrete floor?",
+          "options": [
+            "A pin meter reading",
+            "A flooring hygrometer test",
+            "A glance from outside",
+            "The age of carpet"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Moisture meters: what they measure and what they miss",
+          "sourceQuote": "the most reliable test for dryness of a concrete floor is a flooring hygrometer",
+          "explanation": "A hygrometer reads the humidity within the slab, where a surface meter reads only the surface layer."
+        },
+        {
+          "questionText": "In the QBCC sheet check, what does condensation under the taped plastic show?",
+          "options": [
+            "Ready for tiling now",
+            "The sheet is faulty",
+            "Too damp for flooring",
+            "The room is warm"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Moisture meters: what they measure and what they miss",
+          "sourceQuote": "If condensation forms, the floor is too damp for laying vinyl or carpet with rubber underlay or backing.",
+          "explanation": "Condensation under the sheet shows moisture is still coming out of the slab."
+        },
+        {
+          "questionText": "Readings on a stud are 27% then 22% a day later. What is the fall?",
+          "options": [
+            "5 percentage points",
+            "49 percentage points",
+            "0.5 percentage points",
+            "22 percentage points"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Moisture meters: what they measure and what they miss",
+          "sourceQuote": "Fall from Day 2: 27 \u2212 22 =",
+          "explanation": "The fall is 27 minus 22, which is 5 percentage points."
+        },
+        {
+          "questionText": "What is a reference reading?",
+          "options": [
+            "A value copied from tables",
+            "The highest reading on site",
+            "A reading from another house",
+            "A reading of unaffected material"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Reference readings from unaffected material",
+          "sourceQuote": "A reference reading is a measurement taken from the same type of material, in the same building, that was not wetted.",
+          "explanation": "A reference reading shows what dry looks like in this house, at this time, on this meter."
+        },
+        {
+          "questionText": "Why do published in-service moisture figures for timber in houses differ between guides?",
+          "options": [
+            "Timber changes into other material",
+            "Seasons, humidity, climate and use",
+            "Guides use different alphabets entirely",
+            "Meters change with the date"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Reference readings from unaffected material",
+          "sourceQuote": "in-service moisture contents vary on a seasonal basis",
+          "explanation": "The Queensland guide says in-service moisture contents vary seasonally and with humidity, so no single table fits every house."
+        },
+        {
+          "questionText": "A reference stud reads 11% and an affected stud reads 14%. What is the margin above the reference?",
+          "options": [
+            "25 percentage points",
+            "1.27 percentage points",
+            "14 percentage points",
+            "3 percentage points"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Reference readings from unaffected material",
+          "sourceQuote": "Margin above reference each day: 15, 10, 6, 3, 1, 0 percentage points.",
+          "explanation": "The margin is the affected reading minus the reference: 14 minus 11 is 3 points."
+        },
+        {
+          "questionText": "What does CCAA say is the important issue with moisture in concrete?",
+          "options": [
+            "Moisture moving towards or away",
+            "Whether the colour is right",
+            "Whether slab exceeds 25 mm",
+            "Whether the meter was cheap"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Reference readings from unaffected material",
+          "sourceQuote": "the important issue with moisture in concrete is not how much water remains in the concrete, but whether it is moving towards or away from the surface",
+          "explanation": "The direction of movement says more than a single figure, which is why a trend over days is used."
+        },
+        {
+          "questionText": "The QBCC guide figure of 16% is passed on day 4, but the stud is still 3 points above the reference. What does Liam do?",
+          "options": [
+            "Closes the wall up now",
+            "Waits for reference and trend",
+            "Ignores the reference reading too",
+            "Raises the guide figure higher"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Reference readings from unaffected material",
+          "sourceQuote": "Liam waits for day 6 and for two steady days.",
+          "explanation": "A guide figure is an extra check, not a replacement for the reference. Liam waits for the reference and a steady trend."
+        },
+        {
+          "questionText": "Who should agree the finish line and margin for a job?",
+          "options": [
+            "Nobody, the meter decides",
+            "Only the meter supplier",
+            "Job parties, in writing",
+            "The neighbours next door"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Reference readings from unaffected material",
+          "sourceQuote": "Everyone with a stake has agreed the finish line before the job begins, in writing.",
+          "explanation": "The finish line and margin are a job decision, so they are agreed in writing before drying starts."
+        }
+      ]
+    },
+    {
+      "quizId": "1e58e9f0-22c9-4572-a37c-ee04161dd0ce",
+      "lessonTitle": "Final knowledge check",
+      "title": "Introduction to Porous Materials Drying \u2014 Final Knowledge Check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "A timber offcut is 90 mm \u00d7 45 mm \u00d7 300 mm with an illustrative porosity of 50%. About how much water could its pores hold?",
+          "options": [
+            "About 0.61 L",
+            "About 0.12 L",
+            "About 1.22 L",
+            "About 6.08 L"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Porosity: the empty space inside a material",
+          "sourceQuote": "Volume = 90 \u00d7 45 \u00d7 300 = 1,215,000 mm\u00b3",
+          "explanation": "The volume is 1.215 L and half of it is pore space, so the pores hold about 0.61 L at most."
+        },
+        {
+          "questionText": "Within what range does Oregon State put the fibre saturation point for most wood species?",
+          "options": [
+            "5 to 10 percent moisture content",
+            "45 to 60 percent moisture content",
+            "80 to 100 percent moisture content",
+            "25 to 30 percent moisture content"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Moisture in porous materials: vapour, bound water and free water",
+          "sourceQuote": "the guide puts the fibre saturation point in the range of 25 to 30 percent moisture content",
+          "explanation": "Above this range water lies in the cavities as free water. Below it only bound water remains in the cell walls."
+        },
+        {
+          "questionText": "The QBCC says a particleboard floor has swollen by more than 4 mm at a joint. What does it advise?",
+          "options": [
+            "Replace the wall lining",
+            "Ignore it until winter",
+            "Sand the floor flat",
+            "Cover it with vinyl"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Plasterboard, particleboard flooring and timber framing",
+          "sourceQuote": "If swelling is more than 4 mm, the floor should be sanded flat",
+          "explanation": "The Queensland guide says sand flat above 4 mm and replace the floor if swelling exceeds 6-8 mm."
+        },
+        {
+          "questionText": "What does the NSW Heritage Office give as the normal limit for rising damp?",
+          "options": [
+            "5.0 to 15 m",
+            "0.5 to 1.5 m",
+            "0.05 to 0.15 m",
+            "Up to roof top"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Carpet and underlay, brick and concrete",
+          "sourceQuote": "the normal limit for rising damp ranges from 0.5 to 1.5 metres above ground level",
+          "explanation": "Capillary suction normally lifts moisture between 0.5 and 1.5 metres in masonry."
+        },
+        {
+          "questionText": "CCAA estimates 3 months for 100 mm and 12 months for 200 mm of new concrete. What does doubling the thickness do to the estimate?",
+          "options": [
+            "It doubles the estimate",
+            "It halves the estimate",
+            "It quadruples the estimate",
+            "It leaves estimate unchanged"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Why porous materials dry slowly",
+          "sourceQuote": "Doubling the thickness quadruples the estimate.",
+          "explanation": "Twelve months divided by three months is four, so water deeper in the slab takes far longer to leave."
+        },
+        {
+          "questionText": "Outside air is 6 \u00b0C. What is the lowest inside air temperature in the BRANZ guide?",
+          "options": [
+            "14 \u00b0C",
+            "8 \u00b0C",
+            "6 \u00b0C",
+            "26 \u00b0C"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Hidden moisture, layers and drying too fast",
+          "sourceQuote": "BRANZ lower guide: at least 8 \u00b0C above outside, so 6 + 8 =",
+          "explanation": "The BRANZ lower guide is at least 8 \u00b0C above outside, so 6 + 8 is 14 \u00b0C, while about 20 \u00b0C is its approximate figure."
+        },
+        {
+          "questionText": "A dehumidifier plate shows 3.3 A and two air movers show 1.3 A each. What is the total current on one outlet?",
+          "options": [
+            "4.6 A, under the 10 A outlet",
+            "7.2 A, under the 10 A outlet",
+            "11.8 A, over the 10 A outlet",
+            "5.9 A, under the 10 A outlet"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Air movement, heat and dehumidification",
+          "sourceQuote": "Total from the plates: 3.3 + 2.6 =",
+          "explanation": "The plates give 3.3 A plus 2 × 1.3 A, which is 3.3 + 2.6 = 5.9 A, under 10 A with 4.1 A of margin on one outlet."
+        },
+        {
+          "questionText": "What is the first step in the opening-up decision sequence?",
+          "options": [
+            "Paint lining with sealer",
+            "Find where water went",
+            "Hire larger dehumidifier units",
+            "Order new carpet first"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Opening up: cavities, floors and the dry or replace decision",
+          "sourceQuote": "First, find where the water went and open those spaces.",
+          "explanation": "Water in closed cavities cannot leave until the space is opened, so locating it comes first."
+        },
+        {
+          "questionText": "What does the Wisconsin Extension guide say can heavily influence a non-pin meter?",
+          "options": [
+            "The colour of the paint",
+            "The brand of the pins",
+            "The length of the lead",
+            "The density of the wood"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Moisture meters: what they measure and what they miss",
+          "sourceQuote": "It says non-pin meters can be heavily influenced by the density of the wood",
+          "explanation": "Non-pin meters read an electrical field through the surface, so density changes the reading."
+        },
+        {
+          "questionText": "Why take affected and unaffected readings with the same meter and method?",
+          "options": [
+            "So the readings compare fairly",
+            "So the meter runs flat",
+            "So the room feels warmer",
+            "So the price is lower"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Reference readings from unaffected material",
+          "sourceQuote": "Use the same meter and the same method on affected and unaffected material",
+          "explanation": "A reference reading only means something when the method is the same on both materials."
+        },
+        {
+          "questionText": "Priya's dehumidifier plate shows 3.3 A and each of four air movers shows 1.3 A. About what total current is that?",
+          "options": [
+            "About 3.3 A, one outlet",
+            "About 8.5 A, split anyway",
+            "About 16.5 A, within limits",
+            "About 4.6 A, no check"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Whole-job review: a storm-damaged brick-veneer house in Lismore",
+          "sourceQuote": "3.3 + 4 \u00d7 1.3 =",
+          "explanation": "3.3 A plus four times 1.3 A is 8.5 A. It is under 10 A but leaves only 1.5 A of margin, so she splits the load."
+        },
+        {
+          "questionText": "In the five-step routine, what is step four?",
+          "options": [
+            "Close up and paint",
+            "Buy more equipment now",
+            "Read daily against reference",
+            "Remove all the carpet"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Consolidation: the one-page routine and the common mistakes",
+          "sourceQuote": "Four: read each day against a reference reading from unaffected material.",
+          "explanation": "Step four compares daily readings with unaffected material, so a finish line rests on this building's own reference."
+        }
+      ]
+    }
+  ]
+}

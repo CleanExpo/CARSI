@@ -73,24 +73,23 @@ function formatAudPrice(price: CalendarCourse['price_aud']): string | null {
  * `updatedAt` ordering would reshuffle the page whenever an admin saved any course.
  */
 export function buildCalendarCourseEntries(courses: CalendarCourse[]): CalendarCourseEntry[] {
-  const safe = courses.filter(
-    (c) =>
-      !isExcludedEvent({ title: c.title, organiser_name: null, event_url: `/courses/${c.slug}` })
+  return (
+    courses
+      .filter((c) => c.slug && c.title)
+      .map((c) => ({
+        slug: c.slug,
+        title: c.title,
+        href: `/courses/${c.slug}`,
+        summary: c.short_description?.trim() || null,
+        topic: c.category?.trim() || UNCATEGORISED_TOPIC,
+        availability: 'Start any time — self-paced',
+        isFree: priceIsFree(c),
+        priceLabel: priceIsFree(c) ? null : formatAudPrice(c.price_aud),
+      }))
+      // The finished entry is checked, so what is shown is what was read (title, summary, topic, link).
+      .filter((entry) => !isExcludedEvent(entry))
+      .sort((a, b) => a.title.localeCompare(b.title, 'en-AU'))
   );
-
-  return safe
-    .filter((c) => c.slug && c.title)
-    .map((c) => ({
-      slug: c.slug,
-      title: c.title,
-      href: `/courses/${c.slug}`,
-      summary: c.short_description?.trim() || null,
-      topic: c.category?.trim() || UNCATEGORISED_TOPIC,
-      availability: 'Start any time — self-paced',
-      isFree: priceIsFree(c),
-      priceLabel: priceIsFree(c) ? null : formatAudPrice(c.price_aud),
-    }))
-    .sort((a, b) => a.title.localeCompare(b.title, 'en-AU'));
 }
 
 /** Group entries by topic for display, topics in alphabetical order. */

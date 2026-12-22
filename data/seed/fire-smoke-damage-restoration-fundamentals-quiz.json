@@ -1,123 +1,717 @@
 {
   "version": 1,
   "courseSlug": "fire-smoke-damage-restoration-fundamentals",
+  "status": "draft",
+  "note": "DRAFT v1 module checks and final knowledge check for the CARSI Fire & Smoke Restoration Practitioner course. Original CARSI questions written for Australian and New Zealand conditions; no IICRC standard text reproduced. Pass mark 80 % on every check (founder decision 2 November 2026). Answer-position balance and option length are measured by check:quiz-balance (scripts/check-quiz-option-balance.mjs), which CI enforces for this course; counts are not typed here. SME review and sign-off required before seeding.",
   "quizzes": [
     {
-      "quizId": "ce2e5ad2-3bec-4437-9572-8e1b22c4d1bd",
-      "lessonTitle": "Australian-specific hazards &mdash; bushfire ash and asbestos-in-debris",
-      "title": "Fire & Smoke Damage Restoration Fundamentals — Knowledge Check",
+      "quizId": "3f6b2d1e-8a47-4c59-9e1a-6d0c2b7f4a11",
+      "lessonTitle": "Module 1 check",
+      "title": "CARSI Fire & Smoke Restoration Practitioner — Module 1 check",
       "passPercentage": 80,
       "attemptsAllowed": 3,
       "questions": [
         {
-          "questionText": "Which smoke residue type results from a fast, high-heat fire of natural materials and is generally the easiest to remove?",
+          "questionText": "Under the model WHS laws, who holds the primary duty of care for workers on a fire job?",
           "options": [
-            "Wet smoke residue",
-            "Protein smoke residue",
-            "Dry smoke residue",
-            "Fuel-oil smoke residue"
+            "The property owner who rang to book it",
+            "The insurer that accepted and pays the claim",
+            "The person conducting the business or undertaking (PCBU)",
+            "The most senior technician on site that day"
           ],
           "correctIndex": 2,
-          "points": 1
+          "points": 1,
+          "explanation": "The model WHS laws put the primary duty of care on the PCBU. New Zealand’s HSWA places the same primary duty on the PCBU."
         },
         {
-          "questionText": "A room shows a near-invisible, yellowed film with an extremely strong odour out of proportion to visible residue, following a cooking incident. This is most likely:",
+          "questionText": "Which law governs workplace health and safety on a fire job in Victoria?",
           "options": [
-            "Dry smoke residue",
+            "The Occupational Health and Safety Act 2004 (Vic)",
+            "The model WHS Act, as in other states",
+            "The Health and Safety at Work Act 2015",
+            "No workplace safety act covers restoration work there"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "The model WHS laws apply everywhere in Australia except Victoria, where the OHS Act 2004 applies and WorkSafe Victoria regulates. HSWA 2015 is New Zealand law."
+        },
+        {
+          "questionText": "Which order follows the fire restoration arc taught in this course?",
+          "options": [
+            "Clean, deodorise, assess, mitigate, verify, then make the site safe",
+            "Assess, deodorise, clean, remove the source, then verify, then mitigate",
+            "Make safe, deodorise, clean, remove the source, then assess last",
+            "Make safe, assess, mitigate, remove source, clean, control odour, verify"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "Each step changes what the next one finds: deodorising before source removal only masks odour, and cleaning before the hazard check can spread asbestos or lead."
+        },
+        {
+          "questionText": "A worker is seriously injured on a fire job in Hamilton, New Zealand. What must the PCBU do?",
+          "options": [
+            "Raise it at the weekly toolbox meeting, then report",
+            "Notify WorkSafe as soon as possible by fastest means",
+            "Report it only if emergency services did not attend",
+            "Tell the insurer, who passes it on to WorkSafe"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Under HSWA a PCBU must preserve the site until a WorkSafe inspector gives permission, notify WorkSafe as soon as possible, by the fastest means available, even if emergency services attend, and keep records for at least five years."
+        },
+        {
+          "questionText": "An air scrubber draws 2.5 A and a HEPA vacuum 4.3 A on one 10 A circuit. How much headroom is left?",
+          "options": [
+            "6.8 A",
+            "3.2 A",
+            "7.5 A",
+            "5.7 A"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "2.5 + 4.3 = 6.8 A, so a 10 A circuit has 3.2 A left. A 3.9 A dehumidifier would overload it, so it goes on a second circuit once an electrician confirms it is safe."
+        },
+        {
+          "questionText": "A kitchen is 3.6 m by 3.0 m with a 2.4 m ceiling. What are its floor area and air volume?",
+          "options": [
+            "6.6 m² and about 15.8 m³",
+            "10.8 m² and about 108 m³",
+            "25.9 m² and about 10.8 m³",
+            "10.8 m² and about 25.9 m³"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "3.6 × 3.0 = 10.8 m² of floor; 10.8 × 2.4 ≈ 25.9 m³ of air. Record each room separately."
+        },
+        {
+          "questionText": "You arrive at a fire-damaged house and the owner is wiping soot off the benchtop with a wet cloth. What do you do first?",
+          "options": [
+            "Help them finish wiping so the kitchen is ready",
+            "Stop it, explain why, and ask the build date",
+            "Leave them to it, as it is their property",
+            "Hand them a P2 mask and let them continue"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Wet-wiping dry soot smears it into the surface, and nobody should disturb residue before the hazardous-materials check. The build year starts that check."
+        }
+      ]
+    },
+    {
+      "quizId": "7c1e5a90-2b3d-4f8e-a6c4-91d2e0b85f22",
+      "lessonTitle": "Module 2 check",
+      "title": "CARSI Fire & Smoke Restoration Practitioner — Module 2 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "What does PM2.5 describe?",
+          "options": [
+            "Particles under 2.5 microns that can reach deep into lungs",
+            "Smoke that has cooled below 2.5 °C after the fire",
+            "A residue layer about 2.5 mm thick on painted walls",
+            "A respirator filter rated for 2.5 hours of continuous use"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "Australian health advice describes PM2.5 as particles under 2.5 microns that, when breathed in, go deep into the lungs and enter the bloodstream."
+        },
+        {
+          "questionText": "A couch smouldered for hours before the alarm. What residue would you expect to test for first?",
+          "options": [
+            "A dry, powdery residue that smears very little",
+            "No residue at all, because smouldering burns clean",
+            "A wet, smeary residue with a strong smell",
+            "Only a fuel-oil residue from the room heater"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "Slow, low-oxygen smouldering fires tend to leave wetter, smeary residue with a strong smell. Treat it as a hypothesis and confirm with test patches."
+        },
+        {
+          "questionText": "Why can an upstairs bedroom smell strongly of smoke while showing little soot?",
+          "options": [
+            "Smoke odour only ever travels downward through the whole building",
+            "The smell comes from fresh paint, not from the fire",
+            "Soot always collects in the HVAC filter, never in rooms",
+            "Porous materials absorbed the odour compounds carried in the smoke"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "Carpet, upholstery, plasterboard and timber absorb odour-causing compounds, so odour and visible soot do not always match. Survey every room."
+        },
+        {
+          "questionText": "Which pathway carries smoke up a stairwell to rooms well above a ground-floor fire?",
+          "options": [
+            "Deposition on cool surfaces",
+            "Absorption into the carpet",
+            "The stack effect upward",
+            "Transfer from test patches"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "Warm, smoke-laden air rises through stairwells, risers and cavities, carrying smoke to upper floors and the roof space."
+        },
+        {
+          "questionText": "Why does the assessment record a boundary between affected and unaffected areas?",
+          "options": [
+            "It is only needed once asbestos has been found on site",
+            "It sets the scope, quote and cleaning plan; assessors check it",
+            "It replaces the need to photograph every room on the job",
+            "It tells the owner which rooms they may clean by themselves"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "The boundary, recorded with what you saw, smelt and measured, sets the scope and is the first thing an insurer’s assessor will check."
+        },
+        {
+          "questionText": "Five doors each have a 10 mm gap under an 820 mm leaf. What is the total open gap?",
+          "options": [
+            "About 0.041 m²",
+            "About 4.1 m²",
+            "About 0.0082 m²",
+            "About 0.41 m²"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "10 × 820 = 8,200 mm² = 0.0082 m² per door; five doors ≈ 0.041 m², about the size of a 200 mm square hole."
+        },
+        {
+          "questionText": "During two days of bushfire smoke, the owners ran their roof-mounted evaporative cooler. What does that mean for your survey?",
+          "options": [
+            "Coolers filter the air, so the rooms they serve are now cleaner",
+            "It matters only if the cooler pads are visibly sooted with ash",
+            "Coolers only recirculate indoor air, so no smoke came in from outside",
+            "It drew outside air in, so survey the whole house and ducts"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "Health authorities advise against evaporative coolers in smoke because they bring outside air inside; one can replace a house's air every 2 to 3 minutes."
+        }
+      ]
+    },
+    {
+      "quizId": "a9d43c27-5e61-4b0f-8d73-2c8f19e6b033",
+      "lessonTitle": "Module 3 check",
+      "title": "CARSI Fire & Smoke Restoration Practitioner — Module 3 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Which build-date rule should trigger \"suspect asbestos\" on a fire job?",
+          "options": [
+            "Australia: only buildings built before 1990; New Zealand: before 2000 only",
+            "In both countries: only buildings built before 1970, whatever the renovations",
+            "AU: built or renovated before the 2003 ban; NZ: before 2000",
+            "Australia: before 2000; New Zealand: only the buildings built before 1990"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "In Australia, assume asbestos may be present in any building built or renovated before the national ban took effect on 31 December 2003; pre-1990 buildings are the most likely to contain it. In New Zealand, any building built or renovated before 2000 could contain asbestos (WorkSafe NZ)."
+        },
+        {
+          "questionText": "Fire has cracked 8.1 m² of fibre-cement eaves lining in a 1972 house in Toowoomba, Queensland. Who removes it?",
+          "options": [
+            "A Class A licensed asbestos removal business",
+            "Anyone, because it is under 10 m²",
+            "A Class B removalist, as it’s non-friable",
+            "The restoration crew, if wearing P2 masks"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "Fire-damaged asbestos is treated as friable (NSW EPA; WorkSafe NZ reclassifies it), so it is Class A work whatever its area. The 10 m² exemption no longer applies. Victoria differs in one narrow case: WorkSafe Victoria lets a Class B holder remove it only where a competent person has found it still non-friable."
+        },
+        {
+          "questionText": "What is the restorer’s first action on finding suspect fire-damaged asbestos debris?",
+          "options": [
+            "Sweep it into bags quickly before it spreads any further",
+            "Hose it down with high-pressure water to settle the dust",
+            "Vacuum it with the household vacuum cleaner already on site",
+            "Stop, leave it undisturbed, keep people out, and hand over"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "Stop, isolate and hand the area to a licensed assessor and Class A removalist. Cleaning in that area waits for clearance."
+        },
+        {
+          "questionText": "How do the Australian and New Zealand workplace limits for respirable silica compare?",
+          "options": [
+            "Both countries set it at 0.05 mg/m³",
+            "Australia 0.05 mg/m³; New Zealand 0.025 mg/m³",
+            "Australia 0.025 mg/m³; New Zealand 0.05 mg/m³",
+            "Both countries set it at 0.1 mg/m³"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Australia’s RCS workplace exposure limit (WEL) is 0.05 mg/m³ (8-hour TWA); the WEL list replaced the exposure standards on 1 December 2026 with the same value. WorkSafe NZ lowered its exposure standard to 0.025 mg/m³ in November 2023."
+        },
+        {
+          "questionText": "A 1978 house in Tauranga has fire-blistered paint. What should you presume?",
+          "options": [
+            "That it is lead-free, being built after 1970",
+            "That it may contain lead-based paint in places",
+            "That only its exterior paint can contain lead",
+            "That the fire has burnt off any lead"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "WorkSafe NZ and Health New Zealand say to presume lead-based paint in buildings from the 1980s or earlier. Lead paint cannot be identified by its appearance."
+        },
+        {
+          "questionText": "How should ash from a burnt CCA-treated pergola be handled?",
+          "options": [
+            "Sweep it up dry into the garden organics bin",
+            "Hose it off the concrete slab with high-pressure water",
+            "Dig it into garden beds, where ash helps soil",
+            "Moisten, shovel, double-bag, and take it to a landfill"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "Treat CCA ash as containing copper, chromium and arsenic (up to 10 % by weight). Keep it wet, shovel it, bag it, and never bury it or put it in a garden or organics bin."
+        },
+        {
+          "questionText": "On a Victorian bushfire site, fire-affected fibro cannot be reached to be inspected. How does WorkSafe Victoria say it is treated?",
+          "options": [
+            "As friable, so a Class A licence holder is engaged",
+            "As non-friable until a lab sample later proves it otherwise",
+            "As Class B work, being under 10 m² in area",
+            "As general waste once it has been kept damp throughout"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "WorkSafe Victoria takes a precautionary approach: inaccessible bushfire-affected asbestos is treated as friable and needs a Class A licence holder."
+        }
+      ]
+    },
+    {
+      "quizId": "d2e8f6b4-1c07-4a93-b5e2-7f30a8c4d044",
+      "lessonTitle": "Module 4 check",
+      "title": "CARSI Fire & Smoke Restoration Practitioner — Module 4 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "After a pot burnt dry on the stove, walls show a faint yellow film and a very strong smell. Which residue fits best?",
+          "options": [
             "Protein smoke residue",
+            "Dry smoke residue",
             "Fuel-oil smoke residue",
             "Wet smoke residue"
           ],
-          "correctIndex": 1,
-          "points": 1
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "Cooking fires leave a thin, near-invisible yellowish protein film with odour out of proportion to what you can see."
         },
         {
-          "questionText": "Why is identifying the smoke residue type the most important assessment decision before cleaning begins?",
+          "questionText": "Why test a cleaning method on a small patch before cleaning a whole surface?",
           "options": [
-            "It determines the insurance excess payable",
-            "It has no real effect on the job &mdash; all residue is cleaned the same way",
-            "It determines the cleaning chemistry and method used, and the wrong choice can smear or drive residue deeper into the surface",
-            "It only matters for contents, never for structural surfaces"
+            "Because insurers pay a set fee for every test patch",
+            "To check whether the owner is happy with the colour",
+            "To pick a method that will not damage the surface",
+            "Because test patches are only needed on glass and mirrors"
           ],
           "correctIndex": 2,
-          "points": 1
+          "points": 1,
+          "explanation": "Starting with the least aggressive method on a hidden patch protects paint, finishes and fabrics, and the dated record protects you later."
         },
         {
-          "questionText": "Why does smoke commonly contaminate rooms with no visible fire damage?",
+          "questionText": "Dry, powdery soot covers a ceiling. What do you use first?",
           "options": [
-            "It does not &mdash; only the room of origin is ever affected",
-            "Heat, buoyancy, the stack effect, pressure differentials and the building&rsquo;s own HVAC system carry smoke well beyond the point of origin",
-            "Smoke only spreads if every internal door is left open",
-            "Smoke migration only occurs in single-storey buildings"
+            "A wet cloth with detergent to lift the soot straight away",
+            "A pressure washer on low to rinse the whole ceiling clean",
+            "An ozone generator run overnight before any of the cleaning starts",
+            "Dry methods first: HEPA vacuuming and then a dry chemical sponge"
           ],
-          "correctIndex": 1,
-          "points": 1
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "Liquid smears dry soot into the surface. Dry methods come first on dry residue, then wet methods only if the test patch shows they are needed."
         },
         {
-          "questionText": "A fire-affected building&rsquo;s HVAC system was running during the fire. What is the correct action before the system is used again?",
+          "questionText": "In which order should a room be cleaned?",
           "options": [
-            "Run it as normal &mdash; HVAC systems are not affected by smoke",
-            "Increase the fan speed to clear the smoke faster",
-            "Have it professionally cleaned and filters replaced before restarting, to avoid re-contaminating already-cleaned rooms",
-            "Disconnect it permanently regardless of the extent of contamination"
+            "Floor, then walls, then fixtures, then the ceiling",
+            "Walls, then floor, then the ceiling, then fixtures",
+            "Ceiling, then walls, then fixtures, then the floor",
+            "Any order, as long as work is quick"
           ],
           "correctIndex": 2,
-          "points": 1
+          "points": 1,
+          "explanation": "Work top-down so falling residue lands on surfaces not yet cleaned, and work from the least to the most affected rooms."
         },
         {
-          "questionText": "Why is corrosion control on exposed metal treated as time-critical, first-24&ndash;48-hour emergency mitigation?",
+          "questionText": "What must happen before charred materials are removed as source material?",
           "options": [
-            "Acidic soot residue can actively corrode appliances, wiring and electronics within hours to days if left untreated",
-            "Metal surfaces are the only thing insurers assess",
-            "Corrosion only matters if the fire was caused by an electrical fault",
-            "It is not time-critical &mdash; it can be scheduled with the general cleaning scope"
+            "The odour treatment for the whole of the house",
+            "The hazardous-materials check for that area of the house",
+            "The final verification and the handover to the owner",
+            "Repainting the walls and the ceilings in that room"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Source removal disturbs materials, so it comes after the asbestos, lead and ash checks (Module 3) have cleared that area."
+        },
+        {
+          "questionText": "A 4.0 m by 3.4 m room has a 2.4 m ceiling, a 2.1 m² window and a 1.7 m² door. What is the wall area to clean?",
+          "options": [
+            "About 31.7 m²",
+            "About 35.5 m²",
+            "About 13.6 m²",
+            "About 45.3 m²"
           ],
           "correctIndex": 0,
-          "points": 1
+          "points": 1,
+          "explanation": "Perimeter 2 × (4.0 + 3.4) = 14.8 m; × 2.4 = 35.5 m²; less 3.8 m² of openings = 31.7 m². With the 13.6 m² ceiling the total is 45.3 m²."
         },
         {
-          "questionText": "In structural deodorisation, why must source removal and cleaning happen before deodorisation techniques are applied?",
+          "questionText": "An office floor of 600 m² has a grid ceiling of 1,200 mm × 600 mm tiles. About how many tiles is that?",
           "options": [
-            "Deodorisation is always done first to make the space pleasant to clean",
-            "Masking an odour source that has not been physically removed only hides the problem temporarily",
-            "Deodorisation equipment cannot operate in a dirty structure",
-            "There is no required sequence &mdash; either can be done first"
-          ],
-          "correctIndex": 1,
-          "points": 1
-        },
-        {
-          "questionText": "Firefighting water has left a structure wet, and mould is later found during the dry-out. What is the correct approach to airflow?",
-          "options": [
-            "Run air movers directly across the mouldy surfaces to dry them faster",
-            "Use air filtration devices (AFDs) and dehumidifiers only; do not run air movers until the area is cleaned and cleared",
-            "Increase airflow and skip dehumidification since the fire has already dried most surfaces",
-            "Ignore the mould, since it is a fire job rather than a water damage job"
-          ],
-          "correctIndex": 1,
-          "points": 1
-        },
-        {
-          "questionText": "Ash from a structure fire is found to include burnt CCA-treated timber (fencing or decking). What does this mean for handling the ash?",
-          "options": [
-            "It can be swept up dry like ordinary wood ash",
-            "It should be treated the same as any US wildfire ash guidance describes",
-            "It may carry arsenic, copper and chromium compounds and must be handled as contaminated waste, not dry-swept, and disposed of per state EPA requirements",
-            "It is only a concern if the timber was still burning when crews arrived"
+            "About 500",
+            "About 720",
+            "About 833",
+            "About 1,000"
           ],
           "correctIndex": 2,
-          "points": 1
-        },
+          "points": 1,
+          "explanation": "One tile is 1.2 × 0.6 = 0.72 m², so 600 ÷ 0.72 ≈ 833 tiles. Record the count you replace and the test result behind it."
+        }
+      ]
+    },
+    {
+      "quizId": "e5b71a3c-9f24-4d68-8c1b-3a6d92f0e055",
+      "lessonTitle": "Module 5 check",
+      "title": "CARSI Fire & Smoke Restoration Practitioner — Module 5 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
         {
-          "questionText": "During debris removal on a fire job in an older Australian building, a technician suspects a broken sheet of fibro (asbestos-containing material) among the debris. What is the correct response?",
+          "questionText": "Why does residue from burnt PVC threaten metal fittings and electronics?",
           "options": [
-            "Bag it with the rest of the fire debris and continue the job",
-            "Wet it down and sweep it up quickly to limit dust",
-            "Stop work immediately, do not disturb the material, and hand the area over to the separate licensed asbestos removal process",
-            "Continue cleaning around it as long as PPE is worn"
+            "PVC residue is magnetic, so it attracts metal dust onto fittings",
+            "PVC smoke affects only painted surfaces and never any bare metal",
+            "Burning PVC forms hydrogen chloride, an acid that corrodes the metal",
+            "It does not: only water from firefighting can corrode any metal"
           ],
           "correctIndex": 2,
-          "points": 1
+          "points": 1,
+          "explanation": "Hydrogen chloride from burning PVC deposits on materials, and studies show smoke causing pitting corrosion of stainless steel and aluminium alloy that worsens with time."
+        },
+        {
+          "questionText": "What did corrosion research show about humidity and smoke?",
+          "options": [
+            "Corrosion depends on factors including the humidity and time",
+            "Humidity has no measurable effect at all on corrosion",
+            "Only very dry air lets smoke residue corrode metal",
+            "Corrosion stops completely after the first hour or so"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "Studies used high humidity and found corrosion depends on the metal, temperature, humidity, exposure time and surface. Lowering humidity is part of mitigation."
+        },
+        {
+          "questionText": "The owner wants to switch on smoke-filmed point-of-sale terminals to see if they work. What do you advise?",
+          "options": [
+            "Switch them on, then clean them only if they fail",
+            "Spray them with water to rinse them, then switch on",
+            "Run them for an hour so heat dries the residue",
+            "Do not power them; isolate, document and refer them on"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "Powering a contaminated board can turn a cleanable item into a loss. Isolate it and refer it to an electronics restoration specialist."
+        },
+        {
+          "questionText": "Which three groups are used to triage fire-affected contents?",
+          "options": [
+            "Clean, dirty and very dirty, sorted by appearance",
+            "Restore on site, restore off site, total loss",
+            "Owner’s, tenant’s and insurer’s, by who paid them",
+            "Keep, sell and donate, as the owner prefers"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Every item is photographed and inventoried, then placed in one of the three groups before it is cleaned or moved."
+        },
+        {
+          "questionText": "A ducted system ran for an hour after the fire. What is the rule for it?",
+          "options": [
+            "Run the system on high to clear out smoke",
+            "Keep it off until professionally cleaned and filters replaced",
+            "Replace the filter and switch it straight back on",
+            "Ignore it, because ductwork sits outside the restoration scope"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Running a contaminated system re-contaminates rooms you have already cleaned. Assess outlets, filters, coil and ductwork and record any referral."
+        },
+        {
+          "questionText": "A 72.9 m³ kitchen holds about 86 kg of air. Air drops from 17.0 to 10.5 g/kg. About how much water leaves the air?",
+          "options": [
+            "About 5.6 kg",
+            "About 56 kg",
+            "About 0.056 kg",
+            "About 0.56 kg"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "17.0 − 10.5 = 6.5 g/kg; 6.5 × 86 ≈ 559 g ≈ 0.56 kg. The air dries fast, but wet materials keep feeding it."
+        },
+        {
+          "questionText": "The owners of a bushfire-affected house want to restart the ducted evaporative cooler that ran through the smoke. What do you advise?",
+          "options": [
+            "Restart it on high to flush ash out of ducts",
+            "Keep it off until the system and ducts are cleaned",
+            "Restart it once the outlet grilles have been wiped down",
+            "Restart it with new pads, as the ducts clear themselves"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Running it before cleaning blows residue across cleaned rooms. EPA Victoria advises professional cleaning of HVAC units and all ductwork, with filters replaced."
+        }
+      ]
+    },
+    {
+      "quizId": "f8c26d4e-3a95-4e17-b9d0-5c1e73a2f066",
+      "lessonTitle": "Module 6 check",
+      "title": "CARSI Fire & Smoke Restoration Practitioner — Module 6 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Which order controls smoke odour?",
+          "options": [
+            "Remove the source, clean, seal, treat the remaining odour, then verify",
+            "Treat with a device, then clean, then remove the source, verify",
+            "Seal everything first, then clean all the surfaces, then verify last",
+            "Verify first, then remove the source, then clean and seal last"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "Odour is residue. Device treatments work only after source removal and cleaning; sealing locks in what cannot be cleaned."
+        },
+        {
+          "questionText": "What are the ozone workplace limits in Australia and New Zealand?",
+          "options": [
+            "Australia 1 ppm peak; New Zealand 0.1 ppm ceiling",
+            "Australia 0.1 ppm peak; New Zealand has no limit",
+            "Both 0.1 ppm (0.2 mg/m³): AU peak, NZ ceiling",
+            "Both are 0.5 ppm as an eight-hour time-weighted average"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "Australia: peak limitation of 0.1 ppm (0.2 mg/m³). New Zealand: WES ceiling of 0.1 ppm (0.2 mg/m³), not to be exceeded at any time."
+        },
+        {
+          "questionText": "A tenant returns tomorrow morning. Can an overnight ozone treatment go ahead?",
+          "options": [
+            "Yes, if the windows are opened at 6 am to air it",
+            "Yes, because 0.1 ppm is a safe level for the occupants too",
+            "Yes, if the tenant sleeps in another room with the door shut",
+            "No: ozone needs an empty space; re-entry is decided on the readings"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "The 0.1 ppm figure is a worker limit, not occupant clearance. Re-entry is a site-specific decision based on the manufacturer’s instructions and calibrated readings."
+        },
+        {
+          "questionText": "A supplier says a hydroxyl unit is safe with the family at home. What does this course advise?",
+          "options": [
+            "Accept the supplier’s claim, because the unit is not an ozone generator",
+            "Run it at double the setting so the odour clears much faster",
+            "Ask for an independent test report, and keep people out until known",
+            "Use it in the bedrooms only, where the family sleeps each night"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "A 2021 study measured organic acids and new particles forming while a hydroxyl generator ran. The CARSI Ozone course recommends keeping people out until you know what yours produces."
+        },
+        {
+          "questionText": "Under New Zealand’s Consumer Guarantees Act, how must a restoration service be carried out?",
+          "options": [
+            "Only in the way the insurer directs, whatever the result",
+            "With reasonable care and skill, and fit for its purpose",
+            "At the lowest possible price that the restorer can offer",
+            "Within 24 hours of the fire, whatever the job size"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "The CGA guarantees services are carried out with reasonable care and skill and are fit for purpose. In Australia the ACL requires an acceptable level of care and skill."
+        },
+        {
+          "questionText": "A clean-and-seal stage is A$3,850 excluding GST. What is the price including Australian GST?",
+          "options": [
+            "A$4,235",
+            "A$3,850",
+            "A$4,042.50",
+            "A$4,427.50"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "Australian GST is 10 %: 3,850 × 0.10 = 385, so 3,850 + 385 = A$4,235. Show the area, rate and GST separately."
+        },
+        {
+          "questionText": "An owner asks whether a negative ion generator will remove the fine smoke residue left in a bedroom. What is the accurate answer?",
+          "options": [
+            "Yes, if it runs for 24 hours with windows shut",
+            "Yes, and it is safe because it makes no ozone",
+            "No, these devices do not remove the fine smoke particles",
+            "Only when it is paired with an odour absorber unit"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "NSW Health says humidifiers, negative ion generators and odour absorbers do not remove fine particles in bushfire smoke. Find and clean the source."
+        }
+      ]
+    },
+    {
+      "quizId": "ce2e5ad2-3bec-4437-9572-8e1b22c4d1bd",
+      "lessonTitle": "Final knowledge check",
+      "title": "CARSI Fire & Smoke Restoration Practitioner — Final knowledge check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Why must the hazardous-materials check come before any cleaning on a fire job?",
+          "options": [
+            "Cleaning chemicals do not work at all on any hazardous materials",
+            "The insurer requires the check, but for its billing purposes only",
+            "Cleaning can disturb and spread asbestos, lead dust or toxic ash",
+            "It does not: cleaning can start straight away on first arrival"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "The arc puts make-safe and the hazard check first because wiping, brushing and source removal disturb materials and put contaminants into the air."
+        },
+        {
+          "questionText": "Which statement about PM2.5 is correct?",
+          "options": [
+            "They are small enough to reach deep into the lungs and blood",
+            "They are large enough to see as flakes of ash on surfaces",
+            "They only ever exist outdoors during bushfires, and never inside a building",
+            "They become harmless as soon as the fire has been put out"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "PM2.5 particles are under 2.5 microns. They can linger and reach dangerous levels inside buildings after the fire."
+        },
+        {
+          "questionText": "A 1995 house in Nelson, New Zealand, has fire-cracked cladding. Should you suspect asbestos?",
+          "options": [
+            "No: asbestos stopped being used everywhere in the year 1990",
+            "No: cladding products have never contained any asbestos at all",
+            "Only if the house is in Australia, not New Zealand",
+            "Yes: in New Zealand, buildings before 2000 may contain it"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "WorkSafe NZ says any building built or renovated before 2000 could contain asbestos. In Australia the rule is any building built or renovated before the 31 December 2003 ban, with pre-1990 buildings the most likely."
+        },
+        {
+          "questionText": "Outside Victoria, who removes fire-damaged asbestos-containing material in Australia and New Zealand?",
+          "options": [
+            "A Class B licensed asbestos removalist",
+            "A Class A licensed asbestos removalist",
+            "The restoration crew wearing P2 respirators",
+            "The property owner, with council approval"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "NSW EPA treats fire-impacted ACM as friable (Class A); WorkSafe NZ says to reclassify it as friable and use a Class A removalist. In Victoria, WorkSafe Victoria allows a Class B holder only where a competent person has found the material still non-friable."
+        },
+        {
+          "questionText": "A cutting method keeps a crew at 0.04 mg/m³ of respirable crystalline silica. Which statement is correct?",
+          "options": [
+            "It is under both the Australian and the New Zealand standards",
+            "It is under the AU standard but above the NZ standard",
+            "It is above both the Australian and the New Zealand standards",
+            "It is above the AU standard but under the NZ standard"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Australia: 0.05 mg/m³. New Zealand: 0.025 mg/m³. 0.04 sits between them."
+        },
+        {
+          "questionText": "How much copper, chromium and arsenic can CCA ash and char contain by weight?",
+          "options": [
+            "Up to 0.1 % by weight",
+            "Up to 50 % by weight",
+            "None at all once it burns",
+            "Up to 10 % by weight"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "EPA Victoria and Queensland Health say the ash and char can contain up to 10 % by weight copper, chromium and arsenic."
+        },
+        {
+          "questionText": "Which residue is a thin yellowish film from a cooking fire, with a very strong smell?",
+          "options": [
+            "Protein smoke residue",
+            "Dry smoke residue",
+            "Fuel-oil smoke residue",
+            "Wet smoke residue"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "Protein residue is near-invisible but discolours paint and varnish, and its odour is out of proportion to what you see."
+        },
+        {
+          "questionText": "Which cleaning approach suits dry, powdery soot?",
+          "options": [
+            "A wet wipe first, so that the soot does not become airborne",
+            "A solvent degreaser first, to cut through the film on the ceiling",
+            "Dry methods first: a HEPA vacuum and then a dry chemical sponge",
+            "High-pressure water first, then a dry sponge to finish the whole surface"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "Liquids smear dry soot into the surface; dry methods come first, then wet methods only if testing shows they are needed."
+        },
+        {
+          "questionText": "What did a study of smoke from many materials find about corrosion?",
+          "options": [
+            "Only the smoke from burning PVC was found to be corrosive",
+            "No smoke was corrosive when held at 75 % relative humidity",
+            "Corrosion only happened on metal that was heated above 100 °C",
+            "All smokes tested were corrosive, varying with the metal and humidity"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "Hirschler and Smith found all smokes tested were corrosive, with corrosion depending on metal, temperature, humidity, exposure time and surface."
+        },
+        {
+          "questionText": "A ducted system is filmed with soot inside. When can it run again?",
+          "options": [
+            "Straight away, as long as it runs on recirculation",
+            "After the carpet and the soft furnishings are cleaned",
+            "Once it is professionally cleaned, with its filters replaced",
+            "Once the smell of smoke in the house fades"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "A contaminated system re-contaminates cleaned rooms, so it stays off and isolated until cleaned."
+        },
+        {
+          "questionText": "During an ozone treatment, a technician’s monitor reads 0.15 ppm at the doorway of the sealed room. What does that reading mean?",
+          "options": [
+            "Above the 0.1 ppm worker limit: keep everyone out of there",
+            "Acceptable, as the limit is 1.0 ppm averaged over eight hours",
+            "Acceptable, as it is under a 0.5 ppm 15-minute average limit",
+            "Fine: the room is now ready for the occupants to return"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "Australia sets a peak limitation of 0.1 ppm and New Zealand a ceiling of 0.1 ppm, neither to be exceeded at any time. 0.15 ppm is over it, so people stay out and the exposure is controlled. The figure is a worker limit, not clearance for occupants."
+        },
+        {
+          "questionText": "ICNZ advice to New Zealand policyholders after a fire is to contact the insurer when?",
+          "options": [
+            "As soon as they can, before any work starts",
+            "Only after all of the repairs have been finished",
+            "Only if the damage looks expensive to put right",
+            "At any time within 12 months of the fire"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "ICNZ advises contacting the insurer before any work is done. For the restorer, get scope approval before work beyond emergency mitigation."
         }
       ]
     }

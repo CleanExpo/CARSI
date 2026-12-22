@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-advanced-structural-drying-concepts",
+  "disclaimer": "Educational assessment. This is a CARSI course and a CARSI credential, written as original Australian training.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026). Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "c5f2818f-4571-477f-8ac0-69255b3ebc2a",
+      "lessonTitle": "Course knowledge check",
+      "title": "Introduction to Advanced Structural Drying Concepts knowledge check",
+      "description": "Twelve questions drawn from the lessons of Introduction to Advanced Structural Drying Concepts. Score 80 percent or more to pass; you have three attempts.",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "A vapour barrier sits on the exterior side of a wet wall assembly. Which way must the drying happen?",
+          "options": [
+            "Outward through the exterior cladding",
+            "Downward through the concrete slab",
+            "Inward through the interior surface",
+            "Upward through the roof space"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M1 \u2014 Module 1: Building Science",
+          "sourceQuote": "If the vapour barrier sits on the exterior side of a wet wall assembly, the only viable drying pathway is inward, through the interior surface.",
+          "explanation": "A vapour barrier blocks drying as effectively as it blocks wetting, so the interior face is the only pathway."
+        },
+        {
+          "questionText": "During heat-assisted drying, moisture appears on the surface of a steel-framed wall mid-job. What is the likely cause?",
+          "options": [
+            "Condensation forming on cold steel studs",
+            "A fresh leak from the plumbing",
+            "Timber framing releasing its stored water",
+            "Capillary rise from the concrete slab"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M1 \u2014 Module 1: Building Science",
+          "sourceQuote": "If the surface temperature of the steel drops below dew point, you get condensation forming on the very surfaces you are trying to dry.",
+          "explanation": "Steel conducts heat well, so studs stay cooler than the air; below dew point they collect condensation rather than new water."
+        },
+        {
+          "questionText": "What is the main risk of aggressive drying on hygroscopic materials?",
+          "options": [
+            "Timber checks, cracks and shrinks",
+            "Plasterboard losing its paper face",
+            "Paint failing on external cladding",
+            "Slabs cracking from heat shock"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M2 \u2014 Module 2: Controlled Drying Methods",
+          "sourceQuote": "The risk with aggressive drying is that you can push hygroscopic materials, timber framing, hardwood floors, particleboard cabinets, too hard and too fast.",
+          "explanation": "Pushing timber too hard and fast stresses it, so daily monitoring is needed and equipment is reduced if stress shows."
+        },
+        {
+          "questionText": "Which wall is the best candidate for injection drying?",
+          "options": [
+            "Soft mould-affected board wet for several days",
+            "Sound mould-free board wet under 48 hours",
+            "Sound board wet for an unknown duration",
+            "Sound mould-free board wet about two weeks"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M2 \u2014 Module 2: Controlled Drying Methods",
+          "sourceQuote": "Plasterboard needs to be structurally sound, not mould-affected, and the wet period needs to be under roughly 24 to 48 hours.",
+          "explanation": "Injection drying suits only sound, mould-free plasterboard with a short, known wet period; otherwise flood cutting is the safer call."
+        },
+        {
+          "questionText": "Why is a completion note saying all areas were checked and satisfactory a weak record?",
+          "options": [
+            "It lacks the building owner's signature",
+            "It was written after equipment removal",
+            "It states no readings or locations",
+            "It uses informal language for insurers"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M3 \u2014 Module 3: Verification",
+          "sourceQuote": "It does not say what was measured, where, with what instrument, or what the actual reading was.",
+          "explanation": "A defensible record shows what was measured, where, with which instrument and the actual reading."
+        },
+        {
+          "questionText": "Before floor covering goes back on a concrete slab, which verification method is used?",
+          "options": [
+            "Visual colour check under bright light",
+            "A single thermal image taken overnight",
+            "Pin meter readings on the surface",
+            "Calcium chloride or RH probe testing"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M3 \u2014 Module 3: Verification",
+          "sourceQuote": "where concrete substrates are involved, calcium chloride or electronic RH probe testing to confirm moisture vapour emission rates are within acceptable limits before any floor covering goes back down.",
+          "explanation": "Concrete slabs hold vapour long after the surface looks dry, so emission is tested before covering is installed."
+        },
+        {
+          "questionText": "How should temporary power be arranged for a large desiccant system on a large loss?",
+          "options": [
+            "Electrician arranges safe power",
+            "Daisy-chain extension leads together",
+            "Use any spare circuit",
+            "Borrow tenants' existing power"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M4 \u2014 Module 4: Large Loss Drying",
+          "sourceQuote": "Temporary power for high-capacity equipment is another piece that has to be arranged in advance with a licensed electrician.",
+          "explanation": "Large desiccant units cannot run from a standard 10 A outlet; a licensed electrician sizes and protects the supply."
+        },
+        {
+          "questionText": "A contractor wants to install new plasterboard inside an active drying zone. What is the problem?",
+          "options": [
+            "Extra dust clogs the equipment filters",
+            "Added moisture load and disrupted airflow",
+            "Insurers cap the number of trades",
+            "The contractor requires a separate permit"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M4 \u2014 Module 4: Large Loss Drying",
+          "sourceQuote": "If nobody has flagged to that contractor that new plasterboard and framing going into an active drying zone adds significant moisture load and compromises your established airflow, your drying data becomes unreliable and your timeline blows out.",
+          "explanation": "New materials add moisture and change airflow, so the project manager must coordinate trades with the drying zones."
+        },
+        {
+          "questionText": "How should you record the condition of cupped timber flooring during drying?",
+          "options": [
+            "Dated photos and readings every visit",
+            "A single photograph at handover time",
+            "One written note at final handover",
+            "Homeowner's written comments after the job"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M5 \u2014 Module 5: Specialised Drying Knowledge",
+          "sourceQuote": "photograph and document the exact condition of every affected timber floor on your first visit, then document it again at regular intervals throughout the drying process.",
+          "explanation": "A dated record shows whether cupping is improving or worsening, which supports the decision to keep drying or replace."
+        },
+        {
+          "questionText": "Why is a standard three-day drying target unrealistic for a wet area lined with compressed fibre cement?",
+          "options": [
+            "It always dries faster than plasterboard does",
+            "It keeps absorbed moisture for long periods",
+            "It dries within hours but then cracks",
+            "It cannot absorb any moisture at all"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M5 \u2014 Module 5: Specialised Drying Knowledge",
+          "sourceQuote": "It takes moisture in slowly, but once it has absorbed moisture it holds onto it for a very long time.",
+          "explanation": "Compressed fibre cement is dense and holds moisture once absorbed, so standard timelines do not apply."
+        },
+        {
+          "questionText": "What risk comes from pulling equipment before hygroscopic materials reach equilibrium?",
+          "options": [
+            "Condensation forms on steel studs",
+            "Meters then read falsely high",
+            "Paint begins peeling from surfaces",
+            "Moisture creeps back to surfaces"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M7 \u2014 Module 7: Drying Strategy and Decision-Making",
+          "sourceQuote": "But pulling equipment too early, before the hygroscopic materials in the assembly have reached equilibrium with the drying conditions, allows moisture to redistribute from the core of the material back toward the surface after equipment is removed.",
+          "explanation": "Early removal lets moisture from the core migrate back out, leading to callbacks or mould weeks later."
+        },
+        {
+          "questionText": "A plumber demands your ducting be moved immediately. What is the correct response?",
+          "options": [
+            "Comply immediately and update logs afterwards",
+            "Reposition it yourself, then notify later",
+            "Attend, record readings, coordinate a fix",
+            "Hand the decision to the plumber"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M8 \u2014 Module 8: Risk, Safety, and Compliance on Complex Projects",
+          "sourceQuote": "You stop the work, physically attend the space, assess whether relocating the duct run will compromise the drying zone, document the current readings before anything is moved, and coordinate a solution that allows the plumbing repair to proceed without abandoning a critical drying pathway.",
+          "explanation": "Neither blind compliance nor refusal is right; you assess, document readings, and coordinate a solution that protects the drying pathway."
+        }
+      ]
+    }
+  ]
+}

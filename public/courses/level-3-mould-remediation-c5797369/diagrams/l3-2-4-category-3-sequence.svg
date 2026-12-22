@@ -63,8 +63,8 @@
 <rect x="458" y="282" width="318" height="100" rx="10" fill="url(#gBlue)" stroke="#1f5f8b" stroke-width="2" filter="url(#sh)"/>
 <text x="472" y="308" font-size="14" font-weight="700" fill="#1f2933">Vaccination</text>
 <text x="472" y="330" font-size="12" fill="#52606d">The Immunisation Handbook recommends</text>
-<text x="472" y="346" font-size="12" fill="#52606d">hepatitis A vaccine for plumbers and</text>
-<text x="472" y="362" font-size="12" fill="#52606d">sewage workers.</text>
+<text x="472" y="346" font-size="12" fill="#52606d">hepatitis A and tetanus vaccines for</text>
+<text x="472" y="362" font-size="12" fill="#52606d">plumbers and sewage workers.</text>
 <rect x="458" y="398" width="318" height="70" rx="10" fill="url(#gCard)" stroke="#9aa5b1" stroke-width="2" filter="url(#sh)"/>
 <text x="472" y="424" font-size="14" font-weight="700" fill="#1f2933">Contents</text>
 <text x="472" y="446" font-size="12" fill="#52606d">Owner's written consent before disposal.</text>

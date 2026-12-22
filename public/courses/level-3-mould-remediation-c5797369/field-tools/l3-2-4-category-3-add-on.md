@@ -8,7 +8,7 @@ Job address: ______________________   Date: ____/____/______   Supervisor: _____
 
 - [ ] Water source recorded: floodwater, sewage, toilet overflow. Depth (m) and how long it stood.
 - [ ] Risk assessment uses the biological hazards Code where approved. SWMS updated.
-- [ ] Crew vaccination discussed (the Immunisation Handbook recommends hepatitis A vaccine for plumbers and sewage workers). Record kept.
+- [ ] Crew vaccination discussed (the Immunisation Handbook recommends hepatitis A and tetanus vaccines for plumbers and sewage workers). Record kept.
 - [ ] Hygiene set up: no eating, drinking or smoking in work areas, wash facilities, cuts covered, clothes bagged before leaving site.
 - [ ] PPE: fluid-resistant coveralls, puncture-resistant gloves, eye protection, respiratory protection per the SWMS.
 - [ ] Soaked porous materials listed for removal: carpet, underlay, plasterboard to above the water and growth lines, insulation, particleboard.

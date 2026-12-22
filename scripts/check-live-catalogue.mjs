@@ -341,7 +341,10 @@ export function scanCourse({ slug, title }) {
   const approved = APPROVED_CLASS_TITLES.get(fSlug);
   // Only " | CARSI" suffixes may follow; any other trailing text is a different title
   // (independent review, 06/10/2026: "… | CARSI Masterclass" was exempted).
-  if (approved && lowerTitle.replace(/(?:\s*\|\s*carsi)+\s*$/, '').trim() === approved) {
+  // The class's enrol page (`/courses/<slug>/enrol`) titles itself "Enrol in <title> | CARSI"
+  // (GP-826). That one fixed wrapper is accepted; any other prefix or suffix is a different title.
+  const coreTitle = lowerTitle.replace(/(?:\s*\|\s*carsi)+\s*$/, '').trim();
+  if (approved && (coreTitle === approved || coreTitle === `enrol in ${approved}`)) {
     lowerTitle = lowerTitle.replace(approved, ' ');
     phraseSlug = '';
   }
@@ -412,7 +415,14 @@ export function slugOf(url) {
     // thrown error is the guard going quiet, which is the thing it exists to prevent.
     path = url.split('#')[0].split('?')[0];
   }
-  const raw = path.replace(/\/+$/, '').split('/').pop() || '';
+  // The slug is the segment right after `/courses/`, not the last one. A course sub-page such as
+  // `/courses/<slug>/enrol` (sitemap, PR #1427) has the course slug in the middle: reading the
+  // last segment made every such page the slug "enrol", which missed the approved-class
+  // exemption (GP-826) and hid a banned slug (`/courses/wrt-essentials/enrol`) from the slug
+  // rules. A path with no `/courses/` segment keeps the old last-segment reading.
+  const segments = path.split('/').filter(Boolean);
+  const at = segments.indexOf('courses');
+  const raw = (at !== -1 && at + 1 < segments.length ? segments[at + 1] : segments.pop()) || '';
   try {
     return decodeURIComponent(raw);
   } catch {

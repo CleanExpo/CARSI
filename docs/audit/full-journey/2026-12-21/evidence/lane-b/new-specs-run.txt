@@ -1,0 +1,1816 @@
+npm warn Unknown project config "auto-install-peers". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "strict-peer-dependencies". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "shamefully-hoist". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+Running 18 tests using 5 workers
+
+(node:84072) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:84068) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:84070) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:84069) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:84071) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   1 [tablet] › e2e/journeys/j05-membership-landing.spec.ts:7:3 › J05 membership landing URL › /membership is a real membership page, not a 404 (1.2s)
+  ✘   2 [desktop] › e2e/journeys/j05-membership-landing.spec.ts:7:3 › J05 membership landing URL › /membership is a real membership page, not a 404 (1.7s)
+  ✘   5 [desktop] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /subscribe/success without session_id does not claim a completed payment (1.8s)
+  ✘   4 [tablet] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /subscribe/success without session_id does not claim a completed payment (1.8s)
+(node:85147) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:85153) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:85160) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:85169) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   7 [mobile] › e2e/journeys/j05-membership-landing.spec.ts:7:3 › J05 membership landing URL › /membership is a real membership page, not a 404 (859ms)
+(node:85257) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   8 [desktop] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /programs/owner-circle/success without session_id does not claim a completed payment (1.2s)
+  ✘   9 [tablet] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /programs/owner-circle/success without session_id does not claim a completed payment (1.1s)
+(node:85361) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:85367) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  11 [desktop] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /events/ccw-roadshow/success without session_id does not claim a completed payment (752ms)
+  ✘  12 [tablet] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /events/ccw-roadshow/success without session_id does not claim a completed payment (792ms)
+  ✘  10 [mobile] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /subscribe/success without session_id does not claim a completed payment (1.7s)
+(node:85479) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:85488) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:85489) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  13 [desktop] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /ccw-training/success without session_id does not claim a completed payment (644ms)
+  ✘  14 [mobile] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /programs/owner-circle/success without session_id does not claim a completed payment (798ms)
+(node:85600) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  15 [tablet] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /ccw-training/success without session_id does not claim a completed payment (830ms)
+(node:85628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   3 [desktop] › e2e/journeys/j10-payment-success-no-session.spec.ts:8:3 › J10 course payment-success without a session › does not tell an unpaid visitor that payment succeeded (7.6s)
+  ✘   6 [tablet] › e2e/journeys/j10-payment-success-no-session.spec.ts:8:3 › J10 course payment-success without a session › does not tell an unpaid visitor that payment succeeded (5.8s)
+  ✘  17 [mobile] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /events/ccw-roadshow/success without session_id does not claim a completed payment (1.2s)
+(node:85795) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  18 [mobile] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /ccw-training/success without session_id does not claim a completed payment (777ms)
+  ✘  16 [mobile] › e2e/journeys/j10-payment-success-no-session.spec.ts:8:3 › J10 course payment-success without a session › does not tell an unpaid visitor that payment succeeded (6.5s)
+
+
+  1) [desktop] › e2e/journeys/j05-membership-landing.spec.ts:7:3 › J05 membership landing URL › /membership is a real membership page, not a 404 
+
+    Error: /membership HTTP status
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 400
+    Received:   404
+
+       7 |   test('/membership is a real membership page, not a 404', async ({ page }) => {
+       8 |     const res = await page.goto('/membership');
+    >  9 |     expect(res?.status(), '/membership HTTP status').toBeLessThan(400);
+         |                                                      ^
+      10 |     await expect(page.locator('h1').first()).toBeVisible();
+      11 |     await expect(page.locator('h1').first()).not.toHaveText(/page not found/i);
+      12 |     await expect(page.getByText(/page not found/i)).toHaveCount(0);
+        at /Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/e2e/journeys/j05-membership-landing.spec.ts:9:54
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j05-membership-landing-J05-fc1f2-l-membership-page-not-a-404-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j05-membership-landing-J05-fc1f2-l-membership-page-not-a-404-desktop/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j05-membership-landing-J05-fc1f2-l-membership-page-not-a-404-desktop/trace.zip
+    Usage:
+
+        npx playwright show-trace docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j05-membership-landing-J05-fc1f2-l-membership-page-not-a-404-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [desktop] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /subscribe/success without session_id does not claim a completed payment 
+
+    Error: /subscribe/success must not claim /welcome to carsi pro/i
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /welcome to carsi pro/i
+    Received string:      "Skip to main content
+    Courses
+    Pathways
+    About
+    Free Resources
+    Sign In
+    Get started
+    Welcome to CARSI Pro!
+    
+    Your subscription is now active. You have full access to all CARSI courses and resources.
+    
+    What's next
+    1.
+    Open the course catalogue and pick your first course — your subscription unlocks the full library.
+    2.
+    Start a lesson. Courses the IICRC has approved record CEC hours toward your renewal when you complete them.
+    3.
+    Use My learning to resume where you left off, and My credentials when you finish a course.
+    4.
+    Optional: appear on the monthly recognition board — off unless you turn it on from your profile, under a neutral identifier.
+    Browse courses
+    Go to My learning
+    
+    A receipt has been sent to your email. Your membership starts now.
+    
+    AUSTRALIAN RESTORATION TRAINING
+    
+    Cleaning and restoration training for Australian technicians.
+    24/7 online. CARSI is an IICRC Approved CEC Provider.
+    
+    BUILT FOR THE FIELD
+    
+    Self-paced learning that fits around the job site.
+    
+    IICRC CEC
+    24/7 ACCESS
+    DIGITAL CREDENTIALS
+    
+    PLATFORM
+    
+    Courses
+    Pathways
+    Training costs
+    CARSI Roadshow
+    Business Coaching
+    CARSI Workshop
+    Start Smart
+    Authority Hub
+    About
+    Testimonials
+    Podcast
+    For assistants
+    
+    INDUSTRIES
+    
+    Healthcare
+    Hotels & Resorts
+    Facility management
+    Government & Defence
+    
+    COMMUNITY & RESOURCES
+    
+    Industry News
+    Jobs Board
+    Industry Calendar
+    Research
+    YouTube Hub
+    Community Ideas
+    Submit Content
+    
+    EVENTS
+    
+    CARSI Roadshow
+    CCW Melbourne
+    CCW Sydney
+    Workshop Materials
+    
+    CONTACT
+    
+    PO Box 4309, Forest Lake QLD 4078
+    Contact CARSI support
+    support@carsi.com.au
+    Ask Margot, our online assistant, bottom right of every page
+    
+    FOLLOW CARSI
+    
+    Facebook
+    LinkedIn
+    YouTube
+    Instagram
+    Podcast
+    
+    JOB SOFTWARE
+    
+    RestoreAssist
+    Explainer videos
+    
+    © 2026 CARSI Pty Ltd. All rights reserved. · Privacy · Terms · Refund policy · Support · Cookie settings
+    
+    IICRC CEC continuing education, not an RTO
+    
+    Cookie settings
+    
+    Google Analytics and PostHog count public visits only if you accept. Nothing is sent until then, and account pages are never counted. Privacy policy
+    
+    Reject optional
+    Accept analytics"
+
+      30 |       const body = await page.locator('body').innerText();
+      31 |       for (const pattern of entry.forbidden) {
+    > 32 |         expect(body, `${entry.path} must not claim ${pattern}`).not.toMatch(pattern);
+         |                                                                     ^
+      33 |       }
+      34 |     });
+      35 |   }
+        at /Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/e2e/journeys/j06-unpaid-success-pages.spec.ts:32:69
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-76e50-t-claim-a-completed-payment-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-76e50-t-claim-a-completed-payment-desktop/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-76e50-t-claim-a-completed-payment-desktop/trace.zip
+    Usage:
+
+        npx playwright show-trace docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-76e50-t-claim-a-completed-payment-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [desktop] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /programs/owner-circle/success without session_id does not claim a completed payment 
+
+    Error: /programs/owner-circle/success must not claim /payment received/i
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /payment received/i
+    Received string:      "Skip to main content
+    Courses
+    Pathways
+    About
+    Free Resources
+    Sign In
+    Get started
+    Payment received
+    
+    Thank you. Stripe has processed your $22/seat Owner Circle booking. A confirmation email is on its way with session date, time, and venue details.
+    
+    Back to Owner Circle
+    
+    AUSTRALIAN RESTORATION TRAINING
+    
+    Cleaning and restoration training for Australian technicians.
+    24/7 online. CARSI is an IICRC Approved CEC Provider.
+    
+    BUILT FOR THE FIELD
+    
+    Self-paced learning that fits around the job site.
+    
+    IICRC CEC
+    24/7 ACCESS
+    DIGITAL CREDENTIALS
+    
+    PLATFORM
+    
+    Courses
+    Pathways
+    Training costs
+    CARSI Roadshow
+    Business Coaching
+    CARSI Workshop
+    Start Smart
+    Authority Hub
+    About
+    Testimonials
+    Podcast
+    For assistants
+    
+    INDUSTRIES
+    
+    Healthcare
+    Hotels & Resorts
+    Facility management
+    Government & Defence
+    
+    COMMUNITY & RESOURCES
+    
+    Industry News
+    Jobs Board
+    Industry Calendar
+    Research
+    YouTube Hub
+    Community Ideas
+    Submit Content
+    
+    EVENTS
+    
+    CARSI Roadshow
+    CCW Melbourne
+    CCW Sydney
+    Workshop Materials
+    
+    CONTACT
+    
+    PO Box 4309, Forest Lake QLD 4078
+    Contact CARSI support
+    support@carsi.com.au
+    Ask Margot, our online assistant, bottom right of every page
+    
+    FOLLOW CARSI
+    
+    Facebook
+    LinkedIn
+    YouTube
+    Instagram
+    Podcast
+    
+    JOB SOFTWARE
+    
+    RestoreAssist
+    Explainer videos
+    
+    © 2026 CARSI Pty Ltd. All rights reserved. · Privacy · Terms · Refund policy · Support · Cookie settings
+    
+    IICRC CEC continuing education, not an RTO
+    
+    Cookie settings
+    
+    Google Analytics and PostHog count public visits only if you accept. Nothing is sent until then, and account pages are never counted. Privacy policy
+    
+    Reject optional
+    Accept analytics"
+
+      30 |       const body = await page.locator('body').innerText();
+      31 |       for (const pattern of entry.forbidden) {
+    > 32 |         expect(body, `${entry.path} must not claim ${pattern}`).not.toMatch(pattern);
+         |                                                                     ^
+      33 |       }
+      34 |     });
+      35 |   }
+        at /Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/e2e/journeys/j06-unpaid-success-pages.spec.ts:32:69
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-bd1d8-t-claim-a-completed-payment-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-bd1d8-t-claim-a-completed-payment-desktop/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-bd1d8-t-claim-a-completed-payment-desktop/trace.zip
+    Usage:
+
+        npx playwright show-trace docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-bd1d8-t-claim-a-completed-payment-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [desktop] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /events/ccw-roadshow/success without session_id does not claim a completed payment 
+
+    Error: /events/ccw-roadshow/success must not claim /you are booked/i
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /you are booked/i
+    Received string:      "Skip to main content
+    Courses
+    Pathways
+    About
+    Free Resources
+    Sign In
+    Get started
+    
+    BOOKING CONFIRMED
+    
+    You are booked for CARSI Business Growth Days
+    
+    Payment has been sent through Stripe. Keep an eye on the booking email for your receipt and event details.
+    
+    Back to event page
+    Explore CARSI carpet cleaning courses
+    
+    AUSTRALIAN RESTORATION TRAINING
+    
+    Cleaning and restoration training for Australian technicians.
+    24/7 online. CARSI is an IICRC Approved CEC Provider.
+    
+    BUILT FOR THE FIELD
+    
+    Self-paced learning that fits around the job site.
+    
+    IICRC CEC
+    24/7 ACCESS
+    DIGITAL CREDENTIALS
+    
+    PLATFORM
+    
+    Courses
+    Pathways
+    Training costs
+    CARSI Roadshow
+    Business Coaching
+    CARSI Workshop
+    Start Smart
+    Authority Hub
+    About
+    Testimonials
+    Podcast
+    For assistants
+    
+    INDUSTRIES
+    
+    Healthcare
+    Hotels & Resorts
+    Facility management
+    Government & Defence
+    
+    COMMUNITY & RESOURCES
+    
+    Industry News
+    Jobs Board
+    Industry Calendar
+    Research
+    YouTube Hub
+    Community Ideas
+    Submit Content
+    
+    EVENTS
+    
+    CARSI Roadshow
+    CCW Melbourne
+    CCW Sydney
+    Workshop Materials
+    
+    CONTACT
+    
+    PO Box 4309, Forest Lake QLD 4078
+    Contact CARSI support
+    support@carsi.com.au
+    Ask Margot, our online assistant, bottom right of every page
+    
+    FOLLOW CARSI
+    
+    Facebook
+    LinkedIn
+    YouTube
+    Instagram
+    Podcast
+    
+    JOB SOFTWARE
+    
+    RestoreAssist
+    Explainer videos
+    
+    © 2026 CARSI Pty Ltd. All rights reserved. · Privacy · Terms · Refund policy · Support · Cookie settings
+    
+    IICRC CEC continuing education, not an RTO
+    
+    Cookie settings
+    
+    Google Analytics and PostHog count public visits only if you accept. Nothing is sent until then, and account pages are never counted. Privacy policy
+    
+    Reject optional
+    Accept analytics"
+
+      30 |       const body = await page.locator('body').innerText();
+      31 |       for (const pattern of entry.forbidden) {
+    > 32 |         expect(body, `${entry.path} must not claim ${pattern}`).not.toMatch(pattern);
+         |                                                                     ^
+      33 |       }
+      34 |     });
+      35 |   }
+        at /Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/e2e/journeys/j06-unpaid-success-pages.spec.ts:32:69
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-9f18e-t-claim-a-completed-payment-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-9f18e-t-claim-a-completed-payment-desktop/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-9f18e-t-claim-a-completed-payment-desktop/trace.zip
+    Usage:
+
+        npx playwright show-trace docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-9f18e-t-claim-a-completed-payment-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [desktop] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /ccw-training/success without session_id does not claim a completed payment 
+
+    Error: /ccw-training/success must not claim /payment succeeded/i
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /payment succeeded/i
+    Received string:      "Skip to main content
+    Courses
+    Pathways
+    About
+    Free Resources
+    Sign In
+    Get started
+    You're in — welcome to coaching
+    
+    Payment succeeded. A confirmation email is on its way with next steps. Phill will follow up with onboarding, your LMS track, and your first monthly planning session.
+    
+    Open coaching portal
+    Back to coaching page
+    
+    AUSTRALIAN RESTORATION TRAINING
+    
+    Cleaning and restoration training for Australian technicians.
+    24/7 online. CARSI is an IICRC Approved CEC Provider.
+    
+    BUILT FOR THE FIELD
+    
+    Self-paced learning that fits around the job site.
+    
+    IICRC CEC
+    24/7 ACCESS
+    DIGITAL CREDENTIALS
+    
+    PLATFORM
+    
+    Courses
+    Pathways
+    Training costs
+    CARSI Roadshow
+    Business Coaching
+    CARSI Workshop
+    Start Smart
+    Authority Hub
+    About
+    Testimonials
+    Podcast
+    For assistants
+    
+    INDUSTRIES
+    
+    Healthcare
+    Hotels & Resorts
+    Facility management
+    Government & Defence
+    
+    COMMUNITY & RESOURCES
+    
+    Industry News
+    Jobs Board
+    Industry Calendar
+    Research
+    YouTube Hub
+    Community Ideas
+    Submit Content
+    
+    EVENTS
+    
+    CARSI Roadshow
+    CCW Melbourne
+    CCW Sydney
+    Workshop Materials
+    
+    CONTACT
+    
+    PO Box 4309, Forest Lake QLD 4078
+    Contact CARSI support
+    support@carsi.com.au
+    Ask Margot, our online assistant, bottom right of every page
+    
+    FOLLOW CARSI
+    
+    Facebook
+    LinkedIn
+    YouTube
+    Instagram
+    Podcast
+    
+    JOB SOFTWARE
+    
+    RestoreAssist
+    Explainer videos
+    
+    © 2026 CARSI Pty Ltd. All rights reserved. · Privacy · Terms · Refund policy · Support · Cookie settings
+    
+    IICRC CEC continuing education, not an RTO
+    
+    Cookie settings
+    
+    Google Analytics and PostHog count public visits only if you accept. Nothing is sent until then, and account pages are never counted. Privacy policy
+    
+    Reject optional
+    Accept analytics"
+
+      30 |       const body = await page.locator('body').innerText();
+      31 |       for (const pattern of entry.forbidden) {
+    > 32 |         expect(body, `${entry.path} must not claim ${pattern}`).not.toMatch(pattern);
+         |                                                                     ^
+      33 |       }
+      34 |     });
+      35 |   }
+        at /Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/e2e/journeys/j06-unpaid-success-pages.spec.ts:32:69
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-99da1-t-claim-a-completed-payment-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-99da1-t-claim-a-completed-payment-desktop/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-99da1-t-claim-a-completed-payment-desktop/trace.zip
+    Usage:
+
+        npx playwright show-trace docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-99da1-t-claim-a-completed-payment-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [desktop] › e2e/journeys/j10-payment-success-no-session.spec.ts:8:3 › J10 course payment-success without a session › does not tell an unpaid visitor that payment succeeded 
+
+    Error: unpaid visit must not be titled Payment successful
+
+    expect(locator).not.toHaveText(expected) failed
+
+    Locator: locator('h1').first()
+    Expected pattern: not /payment successful/i
+    Received string: "Payment successful"
+    Timeout: 5000ms
+
+    Call log:
+      - unpaid visit must not be titled Payment successful locator('h1').first() with timeout 5000ms
+      - waiting for locator('h1').first()
+        14 × locator resolved to <h1 class="mb-2 text-2xl font-bold text-white">Payment successful</h1>
+           - unexpected value "Payment successful"
+
+
+      11 |     await expect(heading).toBeVisible({ timeout: 15_000 });
+      12 |     await expect(heading).not.toHaveText(/confirming enrolment/i, { timeout: 15_000 });
+    > 13 |     await expect(heading, 'unpaid visit must not be titled Payment successful').not.toHaveText(
+         |                                                                                     ^
+      14 |       /payment successful/i
+      15 |     );
+      16 |     await expect(page.getByText(/payment successful/i)).toHaveCount(0);
+        at /Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/e2e/journeys/j10-payment-success-no-session.spec.ts:13:85
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j10-payment-success-no-ses-f67a0-itor-that-payment-succeeded-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j10-payment-success-no-ses-f67a0-itor-that-payment-succeeded-desktop/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j10-payment-success-no-ses-f67a0-itor-that-payment-succeeded-desktop/trace.zip
+    Usage:
+
+        npx playwright show-trace docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j10-payment-success-no-ses-f67a0-itor-that-payment-succeeded-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [tablet] › e2e/journeys/j05-membership-landing.spec.ts:7:3 › J05 membership landing URL › /membership is a real membership page, not a 404 
+
+    Error: /membership HTTP status
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 400
+    Received:   404
+
+       7 |   test('/membership is a real membership page, not a 404', async ({ page }) => {
+       8 |     const res = await page.goto('/membership');
+    >  9 |     expect(res?.status(), '/membership HTTP status').toBeLessThan(400);
+         |                                                      ^
+      10 |     await expect(page.locator('h1').first()).toBeVisible();
+      11 |     await expect(page.locator('h1').first()).not.toHaveText(/page not found/i);
+      12 |     await expect(page.getByText(/page not found/i)).toHaveCount(0);
+        at /Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/e2e/journeys/j05-membership-landing.spec.ts:9:54
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j05-membership-landing-J05-fc1f2-l-membership-page-not-a-404-tablet/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j05-membership-landing-J05-fc1f2-l-membership-page-not-a-404-tablet/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j05-membership-landing-J05-fc1f2-l-membership-page-not-a-404-tablet/trace.zip
+    Usage:
+
+        npx playwright show-trace docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j05-membership-landing-J05-fc1f2-l-membership-page-not-a-404-tablet/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [tablet] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /subscribe/success without session_id does not claim a completed payment 
+
+    Error: /subscribe/success must not claim /welcome to carsi pro/i
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /welcome to carsi pro/i
+    Received string:      "Skip to main content
+    Welcome to CARSI Pro!
+    
+    Your subscription is now active. You have full access to all CARSI courses and resources.
+    
+    What's next
+    1.
+    Open the course catalogue and pick your first course — your subscription unlocks the full library.
+    2.
+    Start a lesson. Courses the IICRC has approved record CEC hours toward your renewal when you complete them.
+    3.
+    Use My learning to resume where you left off, and My credentials when you finish a course.
+    4.
+    Optional: appear on the monthly recognition board — off unless you turn it on from your profile, under a neutral identifier.
+    Browse courses
+    Go to My learning
+    
+    A receipt has been sent to your email. Your membership starts now.
+    
+    AUSTRALIAN RESTORATION TRAINING
+    
+    Cleaning and restoration training for Australian technicians.
+    24/7 online. CARSI is an IICRC Approved CEC Provider.
+    
+    BUILT FOR THE FIELD
+    
+    Self-paced learning that fits around the job site.
+    
+    IICRC CEC
+    24/7 ACCESS
+    DIGITAL CREDENTIALS
+    
+    PLATFORM
+    
+    Courses
+    Pathways
+    Training costs
+    CARSI Roadshow
+    Business Coaching
+    CARSI Workshop
+    Start Smart
+    Authority Hub
+    About
+    Testimonials
+    Podcast
+    For assistants
+    
+    INDUSTRIES
+    
+    Healthcare
+    Hotels & Resorts
+    Facility management
+    Government & Defence
+    
+    COMMUNITY & RESOURCES
+    
+    Industry News
+    Jobs Board
+    Industry Calendar
+    Research
+    YouTube Hub
+    Community Ideas
+    Submit Content
+    
+    EVENTS
+    
+    CARSI Roadshow
+    CCW Melbourne
+    CCW Sydney
+    Workshop Materials
+    
+    CONTACT
+    
+    PO Box 4309, Forest Lake QLD 4078
+    Contact CARSI support
+    support@carsi.com.au
+    Ask Margot, our online assistant, bottom right of every page
+    
+    FOLLOW CARSI
+    
+    Facebook
+    LinkedIn
+    YouTube
+    Instagram
+    Podcast
+    
+    JOB SOFTWARE
+    
+    RestoreAssist
+    Explainer videos
+    
+    © 2026 CARSI Pty Ltd. All rights reserved. · Privacy · Terms · Refund policy · Support · Cookie settings
+    
+    IICRC CEC continuing education, not an RTO
+    
+    Cookie settings
+    
+    Google Analytics and PostHog count public visits only if you accept. Nothing is sent until then, and account pages are never counted. Privacy policy
+    
+    Reject optional
+    Accept analytics"
+
+      30 |       const body = await page.locator('body').innerText();
+      31 |       for (const pattern of entry.forbidden) {
+    > 32 |         expect(body, `${entry.path} must not claim ${pattern}`).not.toMatch(pattern);
+         |                                                                     ^
+      33 |       }
+      34 |     });
+      35 |   }
+        at /Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/e2e/journeys/j06-unpaid-success-pages.spec.ts:32:69
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-76e50-t-claim-a-completed-payment-tablet/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-76e50-t-claim-a-completed-payment-tablet/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-76e50-t-claim-a-completed-payment-tablet/trace.zip
+    Usage:
+
+        npx playwright show-trace docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-76e50-t-claim-a-completed-payment-tablet/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [tablet] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /programs/owner-circle/success without session_id does not claim a completed payment 
+
+    Error: /programs/owner-circle/success must not claim /payment received/i
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /payment received/i
+    Received string:      "Skip to main content
+    Payment received
+    
+    Thank you. Stripe has processed your $22/seat Owner Circle booking. A confirmation email is on its way with session date, time, and venue details.
+    
+    Back to Owner Circle
+    
+    AUSTRALIAN RESTORATION TRAINING
+    
+    Cleaning and restoration training for Australian technicians.
+    24/7 online. CARSI is an IICRC Approved CEC Provider.
+    
+    BUILT FOR THE FIELD
+    
+    Self-paced learning that fits around the job site.
+    
+    IICRC CEC
+    24/7 ACCESS
+    DIGITAL CREDENTIALS
+    
+    PLATFORM
+    
+    Courses
+    Pathways
+    Training costs
+    CARSI Roadshow
+    Business Coaching
+    CARSI Workshop
+    Start Smart
+    Authority Hub
+    About
+    Testimonials
+    Podcast
+    For assistants
+    
+    INDUSTRIES
+    
+    Healthcare
+    Hotels & Resorts
+    Facility management
+    Government & Defence
+    
+    COMMUNITY & RESOURCES
+    
+    Industry News
+    Jobs Board
+    Industry Calendar
+    Research
+    YouTube Hub
+    Community Ideas
+    Submit Content
+    
+    EVENTS
+    
+    CARSI Roadshow
+    CCW Melbourne
+    CCW Sydney
+    Workshop Materials
+    
+    CONTACT
+    
+    PO Box 4309, Forest Lake QLD 4078
+    Contact CARSI support
+    support@carsi.com.au
+    Ask Margot, our online assistant, bottom right of every page
+    
+    FOLLOW CARSI
+    
+    Facebook
+    LinkedIn
+    YouTube
+    Instagram
+    Podcast
+    
+    JOB SOFTWARE
+    
+    RestoreAssist
+    Explainer videos
+    
+    © 2026 CARSI Pty Ltd. All rights reserved. · Privacy · Terms · Refund policy · Support · Cookie settings
+    
+    IICRC CEC continuing education, not an RTO
+    
+    Cookie settings
+    
+    Google Analytics and PostHog count public visits only if you accept. Nothing is sent until then, and account pages are never counted. Privacy policy
+    
+    Reject optional
+    Accept analytics"
+
+      30 |       const body = await page.locator('body').innerText();
+      31 |       for (const pattern of entry.forbidden) {
+    > 32 |         expect(body, `${entry.path} must not claim ${pattern}`).not.toMatch(pattern);
+         |                                                                     ^
+      33 |       }
+      34 |     });
+      35 |   }
+        at /Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/e2e/journeys/j06-unpaid-success-pages.spec.ts:32:69
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-bd1d8-t-claim-a-completed-payment-tablet/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-bd1d8-t-claim-a-completed-payment-tablet/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-bd1d8-t-claim-a-completed-payment-tablet/trace.zip
+    Usage:
+
+        npx playwright show-trace docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-bd1d8-t-claim-a-completed-payment-tablet/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [tablet] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /events/ccw-roadshow/success without session_id does not claim a completed payment 
+
+    Error: /events/ccw-roadshow/success must not claim /you are booked/i
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /you are booked/i
+    Received string:      "Skip to main content
+    
+    BOOKING CONFIRMED
+    
+    You are booked for CARSI Business Growth Days
+    
+    Payment has been sent through Stripe. Keep an eye on the booking email for your receipt and event details.
+    
+    Back to event page
+    Explore CARSI carpet cleaning courses
+    
+    AUSTRALIAN RESTORATION TRAINING
+    
+    Cleaning and restoration training for Australian technicians.
+    24/7 online. CARSI is an IICRC Approved CEC Provider.
+    
+    BUILT FOR THE FIELD
+    
+    Self-paced learning that fits around the job site.
+    
+    IICRC CEC
+    24/7 ACCESS
+    DIGITAL CREDENTIALS
+    
+    PLATFORM
+    
+    Courses
+    Pathways
+    Training costs
+    CARSI Roadshow
+    Business Coaching
+    CARSI Workshop
+    Start Smart
+    Authority Hub
+    About
+    Testimonials
+    Podcast
+    For assistants
+    
+    INDUSTRIES
+    
+    Healthcare
+    Hotels & Resorts
+    Facility management
+    Government & Defence
+    
+    COMMUNITY & RESOURCES
+    
+    Industry News
+    Jobs Board
+    Industry Calendar
+    Research
+    YouTube Hub
+    Community Ideas
+    Submit Content
+    
+    EVENTS
+    
+    CARSI Roadshow
+    CCW Melbourne
+    CCW Sydney
+    Workshop Materials
+    
+    CONTACT
+    
+    PO Box 4309, Forest Lake QLD 4078
+    Contact CARSI support
+    support@carsi.com.au
+    Ask Margot, our online assistant, bottom right of every page
+    
+    FOLLOW CARSI
+    
+    Facebook
+    LinkedIn
+    YouTube
+    Instagram
+    Podcast
+    
+    JOB SOFTWARE
+    
+    RestoreAssist
+    Explainer videos
+    
+    © 2026 CARSI Pty Ltd. All rights reserved. · Privacy · Terms · Refund policy · Support · Cookie settings
+    
+    IICRC CEC continuing education, not an RTO
+    
+    Cookie settings
+    
+    Google Analytics and PostHog count public visits only if you accept. Nothing is sent until then, and account pages are never counted. Privacy policy
+    
+    Reject optional
+    Accept analytics"
+
+      30 |       const body = await page.locator('body').innerText();
+      31 |       for (const pattern of entry.forbidden) {
+    > 32 |         expect(body, `${entry.path} must not claim ${pattern}`).not.toMatch(pattern);
+         |                                                                     ^
+      33 |       }
+      34 |     });
+      35 |   }
+        at /Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/e2e/journeys/j06-unpaid-success-pages.spec.ts:32:69
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-9f18e-t-claim-a-completed-payment-tablet/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-9f18e-t-claim-a-completed-payment-tablet/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-9f18e-t-claim-a-completed-payment-tablet/trace.zip
+    Usage:
+
+        npx playwright show-trace docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-9f18e-t-claim-a-completed-payment-tablet/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [tablet] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /ccw-training/success without session_id does not claim a completed payment 
+
+    Error: /ccw-training/success must not claim /payment succeeded/i
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /payment succeeded/i
+    Received string:      "Skip to main content
+    You're in — welcome to coaching
+    
+    Payment succeeded. A confirmation email is on its way with next steps. Phill will follow up with onboarding, your LMS track, and your first monthly planning session.
+    
+    Open coaching portal
+    Back to coaching page
+    
+    AUSTRALIAN RESTORATION TRAINING
+    
+    Cleaning and restoration training for Australian technicians.
+    24/7 online. CARSI is an IICRC Approved CEC Provider.
+    
+    BUILT FOR THE FIELD
+    
+    Self-paced learning that fits around the job site.
+    
+    IICRC CEC
+    24/7 ACCESS
+    DIGITAL CREDENTIALS
+    
+    PLATFORM
+    
+    Courses
+    Pathways
+    Training costs
+    CARSI Roadshow
+    Business Coaching
+    CARSI Workshop
+    Start Smart
+    Authority Hub
+    About
+    Testimonials
+    Podcast
+    For assistants
+    
+    INDUSTRIES
+    
+    Healthcare
+    Hotels & Resorts
+    Facility management
+    Government & Defence
+    
+    COMMUNITY & RESOURCES
+    
+    Industry News
+    Jobs Board
+    Industry Calendar
+    Research
+    YouTube Hub
+    Community Ideas
+    Submit Content
+    
+    EVENTS
+    
+    CARSI Roadshow
+    CCW Melbourne
+    CCW Sydney
+    Workshop Materials
+    
+    CONTACT
+    
+    PO Box 4309, Forest Lake QLD 4078
+    Contact CARSI support
+    support@carsi.com.au
+    Ask Margot, our online assistant, bottom right of every page
+    
+    FOLLOW CARSI
+    
+    Facebook
+    LinkedIn
+    YouTube
+    Instagram
+    Podcast
+    
+    JOB SOFTWARE
+    
+    RestoreAssist
+    Explainer videos
+    
+    © 2026 CARSI Pty Ltd. All rights reserved. · Privacy · Terms · Refund policy · Support · Cookie settings
+    
+    IICRC CEC continuing education, not an RTO
+    
+    Cookie settings
+    
+    Google Analytics and PostHog count public visits only if you accept. Nothing is sent until then, and account pages are never counted. Privacy policy
+    
+    Reject optional
+    Accept analytics"
+
+      30 |       const body = await page.locator('body').innerText();
+      31 |       for (const pattern of entry.forbidden) {
+    > 32 |         expect(body, `${entry.path} must not claim ${pattern}`).not.toMatch(pattern);
+         |                                                                     ^
+      33 |       }
+      34 |     });
+      35 |   }
+        at /Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/e2e/journeys/j06-unpaid-success-pages.spec.ts:32:69
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-99da1-t-claim-a-completed-payment-tablet/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-99da1-t-claim-a-completed-payment-tablet/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-99da1-t-claim-a-completed-payment-tablet/trace.zip
+    Usage:
+
+        npx playwright show-trace docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-99da1-t-claim-a-completed-payment-tablet/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [tablet] › e2e/journeys/j10-payment-success-no-session.spec.ts:8:3 › J10 course payment-success without a session › does not tell an unpaid visitor that payment succeeded 
+
+    Error: unpaid visit must not be titled Payment successful
+
+    expect(locator).not.toHaveText(expected) failed
+
+    Locator: locator('h1').first()
+    Expected pattern: not /payment successful/i
+    Received string: "Payment successful"
+    Timeout: 5000ms
+
+    Call log:
+      - unpaid visit must not be titled Payment successful locator('h1').first() with timeout 5000ms
+      - waiting for locator('h1').first()
+        14 × locator resolved to <h1 class="mb-2 text-2xl font-bold text-white">Payment successful</h1>
+           - unexpected value "Payment successful"
+
+
+      11 |     await expect(heading).toBeVisible({ timeout: 15_000 });
+      12 |     await expect(heading).not.toHaveText(/confirming enrolment/i, { timeout: 15_000 });
+    > 13 |     await expect(heading, 'unpaid visit must not be titled Payment successful').not.toHaveText(
+         |                                                                                     ^
+      14 |       /payment successful/i
+      15 |     );
+      16 |     await expect(page.getByText(/payment successful/i)).toHaveCount(0);
+        at /Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/e2e/journeys/j10-payment-success-no-session.spec.ts:13:85
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j10-payment-success-no-ses-f67a0-itor-that-payment-succeeded-tablet/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j10-payment-success-no-ses-f67a0-itor-that-payment-succeeded-tablet/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j10-payment-success-no-ses-f67a0-itor-that-payment-succeeded-tablet/trace.zip
+    Usage:
+
+        npx playwright show-trace docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j10-payment-success-no-ses-f67a0-itor-that-payment-succeeded-tablet/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) [mobile] › e2e/journeys/j05-membership-landing.spec.ts:7:3 › J05 membership landing URL › /membership is a real membership page, not a 404 
+
+    Error: /membership HTTP status
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 400
+    Received:   404
+
+       7 |   test('/membership is a real membership page, not a 404', async ({ page }) => {
+       8 |     const res = await page.goto('/membership');
+    >  9 |     expect(res?.status(), '/membership HTTP status').toBeLessThan(400);
+         |                                                      ^
+      10 |     await expect(page.locator('h1').first()).toBeVisible();
+      11 |     await expect(page.locator('h1').first()).not.toHaveText(/page not found/i);
+      12 |     await expect(page.getByText(/page not found/i)).toHaveCount(0);
+        at /Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/e2e/journeys/j05-membership-landing.spec.ts:9:54
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j05-membership-landing-J05-fc1f2-l-membership-page-not-a-404-mobile/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j05-membership-landing-J05-fc1f2-l-membership-page-not-a-404-mobile/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j05-membership-landing-J05-fc1f2-l-membership-page-not-a-404-mobile/trace.zip
+    Usage:
+
+        npx playwright show-trace docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j05-membership-landing-J05-fc1f2-l-membership-page-not-a-404-mobile/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14) [mobile] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /subscribe/success without session_id does not claim a completed payment 
+
+    Error: /subscribe/success must not claim /welcome to carsi pro/i
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /welcome to carsi pro/i
+    Received string:      "Skip to main content
+    Welcome to CARSI Pro!
+    
+    Your subscription is now active. You have full access to all CARSI courses and resources.
+    
+    What's next
+    1.
+    Open the course catalogue and pick your first course — your subscription unlocks the full library.
+    2.
+    Start a lesson. Courses the IICRC has approved record CEC hours toward your renewal when you complete them.
+    3.
+    Use My learning to resume where you left off, and My credentials when you finish a course.
+    4.
+    Optional: appear on the monthly recognition board — off unless you turn it on from your profile, under a neutral identifier.
+    Browse courses
+    Go to My learning
+    
+    A receipt has been sent to your email. Your membership starts now.
+    
+    AUSTRALIAN RESTORATION TRAINING
+    
+    Cleaning and restoration training for Australian technicians.
+    24/7 online. CARSI is an IICRC Approved CEC Provider.
+    
+    BUILT FOR THE FIELD
+    
+    Self-paced learning that fits around the job site.
+    
+    IICRC CEC
+    24/7 ACCESS
+    DIGITAL CREDENTIALS
+    
+    PLATFORM
+    
+    Courses
+    Pathways
+    Training costs
+    CARSI Roadshow
+    Business Coaching
+    CARSI Workshop
+    Start Smart
+    Authority Hub
+    About
+    Testimonials
+    Podcast
+    For assistants
+    
+    INDUSTRIES
+    
+    Healthcare
+    Hotels & Resorts
+    Facility management
+    Government & Defence
+    
+    COMMUNITY & RESOURCES
+    
+    Industry News
+    Jobs Board
+    Industry Calendar
+    Research
+    YouTube Hub
+    Community Ideas
+    Submit Content
+    
+    EVENTS
+    
+    CARSI Roadshow
+    CCW Melbourne
+    CCW Sydney
+    Workshop Materials
+    
+    CONTACT
+    
+    PO Box 4309, Forest Lake QLD 4078
+    Contact CARSI support
+    support@carsi.com.au
+    Ask Margot, our online assistant, bottom right of every page
+    
+    FOLLOW CARSI
+    
+    Facebook
+    LinkedIn
+    YouTube
+    Instagram
+    Podcast
+    
+    JOB SOFTWARE
+    
+    RestoreAssist
+    Explainer videos
+    
+    © 2026 CARSI Pty Ltd. All rights reserved. · Privacy · Terms · Refund policy · Support · Cookie settings
+    
+    IICRC CEC continuing education, not an RTO
+    
+    Cookie settings
+    
+    Google Analytics and PostHog count public visits only if you accept. Nothing is sent until then, and account pages are never counted. Privacy policy
+    
+    Reject optional
+    Accept analytics"
+
+      30 |       const body = await page.locator('body').innerText();
+      31 |       for (const pattern of entry.forbidden) {
+    > 32 |         expect(body, `${entry.path} must not claim ${pattern}`).not.toMatch(pattern);
+         |                                                                     ^
+      33 |       }
+      34 |     });
+      35 |   }
+        at /Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/e2e/journeys/j06-unpaid-success-pages.spec.ts:32:69
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-76e50-t-claim-a-completed-payment-mobile/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-76e50-t-claim-a-completed-payment-mobile/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-76e50-t-claim-a-completed-payment-mobile/trace.zip
+    Usage:
+
+        npx playwright show-trace docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-76e50-t-claim-a-completed-payment-mobile/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  15) [mobile] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /programs/owner-circle/success without session_id does not claim a completed payment 
+
+    Error: /programs/owner-circle/success must not claim /payment received/i
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /payment received/i
+    Received string:      "Skip to main content
+    Payment received
+    
+    Thank you. Stripe has processed your $22/seat Owner Circle booking. A confirmation email is on its way with session date, time, and venue details.
+    
+    Back to Owner Circle
+    
+    AUSTRALIAN RESTORATION TRAINING
+    
+    Cleaning and restoration training for Australian technicians.
+    24/7 online. CARSI is an IICRC Approved CEC Provider.
+    
+    BUILT FOR THE FIELD
+    
+    Self-paced learning that fits around the job site.
+    
+    IICRC CEC
+    24/7 ACCESS
+    DIGITAL CREDENTIALS
+    
+    PLATFORM
+    
+    Courses
+    Pathways
+    Training costs
+    CARSI Roadshow
+    Business Coaching
+    CARSI Workshop
+    Start Smart
+    Authority Hub
+    About
+    Testimonials
+    Podcast
+    For assistants
+    
+    INDUSTRIES
+    
+    Healthcare
+    Hotels & Resorts
+    Facility management
+    Government & Defence
+    
+    COMMUNITY & RESOURCES
+    
+    Industry News
+    Jobs Board
+    Industry Calendar
+    Research
+    YouTube Hub
+    Community Ideas
+    Submit Content
+    
+    EVENTS
+    
+    CARSI Roadshow
+    CCW Melbourne
+    CCW Sydney
+    Workshop Materials
+    
+    CONTACT
+    
+    PO Box 4309, Forest Lake QLD 4078
+    Contact CARSI support
+    support@carsi.com.au
+    Ask Margot, our online assistant, bottom right of every page
+    
+    FOLLOW CARSI
+    
+    Facebook
+    LinkedIn
+    YouTube
+    Instagram
+    Podcast
+    
+    JOB SOFTWARE
+    
+    RestoreAssist
+    Explainer videos
+    
+    © 2026 CARSI Pty Ltd. All rights reserved. · Privacy · Terms · Refund policy · Support · Cookie settings
+    
+    IICRC CEC continuing education, not an RTO
+    
+    Cookie settings
+    
+    Google Analytics and PostHog count public visits only if you accept. Nothing is sent until then, and account pages are never counted. Privacy policy
+    
+    Reject optional
+    Accept analytics"
+
+      30 |       const body = await page.locator('body').innerText();
+      31 |       for (const pattern of entry.forbidden) {
+    > 32 |         expect(body, `${entry.path} must not claim ${pattern}`).not.toMatch(pattern);
+         |                                                                     ^
+      33 |       }
+      34 |     });
+      35 |   }
+        at /Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/e2e/journeys/j06-unpaid-success-pages.spec.ts:32:69
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-bd1d8-t-claim-a-completed-payment-mobile/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-bd1d8-t-claim-a-completed-payment-mobile/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-bd1d8-t-claim-a-completed-payment-mobile/trace.zip
+    Usage:
+
+        npx playwright show-trace docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-bd1d8-t-claim-a-completed-payment-mobile/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  16) [mobile] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /events/ccw-roadshow/success without session_id does not claim a completed payment 
+
+    Error: /events/ccw-roadshow/success must not claim /you are booked/i
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /you are booked/i
+    Received string:      "Skip to main content
+    
+    BOOKING CONFIRMED
+    
+    You are booked for CARSI Business Growth Days
+    
+    Payment has been sent through Stripe. Keep an eye on the booking email for your receipt and event details.
+    
+    Back to event page
+    Explore CARSI carpet cleaning courses
+    
+    AUSTRALIAN RESTORATION TRAINING
+    
+    Cleaning and restoration training for Australian technicians.
+    24/7 online. CARSI is an IICRC Approved CEC Provider.
+    
+    BUILT FOR THE FIELD
+    
+    Self-paced learning that fits around the job site.
+    
+    IICRC CEC
+    24/7 ACCESS
+    DIGITAL CREDENTIALS
+    
+    PLATFORM
+    
+    Courses
+    Pathways
+    Training costs
+    CARSI Roadshow
+    Business Coaching
+    CARSI Workshop
+    Start Smart
+    Authority Hub
+    About
+    Testimonials
+    Podcast
+    For assistants
+    
+    INDUSTRIES
+    
+    Healthcare
+    Hotels & Resorts
+    Facility management
+    Government & Defence
+    
+    COMMUNITY & RESOURCES
+    
+    Industry News
+    Jobs Board
+    Industry Calendar
+    Research
+    YouTube Hub
+    Community Ideas
+    Submit Content
+    
+    EVENTS
+    
+    CARSI Roadshow
+    CCW Melbourne
+    CCW Sydney
+    Workshop Materials
+    
+    CONTACT
+    
+    PO Box 4309, Forest Lake QLD 4078
+    Contact CARSI support
+    support@carsi.com.au
+    Ask Margot, our online assistant, bottom right of every page
+    
+    FOLLOW CARSI
+    
+    Facebook
+    LinkedIn
+    YouTube
+    Instagram
+    Podcast
+    
+    JOB SOFTWARE
+    
+    RestoreAssist
+    Explainer videos
+    
+    © 2026 CARSI Pty Ltd. All rights reserved. · Privacy · Terms · Refund policy · Support · Cookie settings
+    
+    IICRC CEC continuing education, not an RTO
+    
+    Cookie settings
+    
+    Google Analytics and PostHog count public visits only if you accept. Nothing is sent until then, and account pages are never counted. Privacy policy
+    
+    Reject optional
+    Accept analytics"
+
+      30 |       const body = await page.locator('body').innerText();
+      31 |       for (const pattern of entry.forbidden) {
+    > 32 |         expect(body, `${entry.path} must not claim ${pattern}`).not.toMatch(pattern);
+         |                                                                     ^
+      33 |       }
+      34 |     });
+      35 |   }
+        at /Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/e2e/journeys/j06-unpaid-success-pages.spec.ts:32:69
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-9f18e-t-claim-a-completed-payment-mobile/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-9f18e-t-claim-a-completed-payment-mobile/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-9f18e-t-claim-a-completed-payment-mobile/trace.zip
+    Usage:
+
+        npx playwright show-trace docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-9f18e-t-claim-a-completed-payment-mobile/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  17) [mobile] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /ccw-training/success without session_id does not claim a completed payment 
+
+    Error: /ccw-training/success must not claim /payment succeeded/i
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /payment succeeded/i
+    Received string:      "Skip to main content
+    You're in — welcome to coaching
+    
+    Payment succeeded. A confirmation email is on its way with next steps. Phill will follow up with onboarding, your LMS track, and your first monthly planning session.
+    
+    Open coaching portal
+    Back to coaching page
+    
+    AUSTRALIAN RESTORATION TRAINING
+    
+    Cleaning and restoration training for Australian technicians.
+    24/7 online. CARSI is an IICRC Approved CEC Provider.
+    
+    BUILT FOR THE FIELD
+    
+    Self-paced learning that fits around the job site.
+    
+    IICRC CEC
+    24/7 ACCESS
+    DIGITAL CREDENTIALS
+    
+    PLATFORM
+    
+    Courses
+    Pathways
+    Training costs
+    CARSI Roadshow
+    Business Coaching
+    CARSI Workshop
+    Start Smart
+    Authority Hub
+    About
+    Testimonials
+    Podcast
+    For assistants
+    
+    INDUSTRIES
+    
+    Healthcare
+    Hotels & Resorts
+    Facility management
+    Government & Defence
+    
+    COMMUNITY & RESOURCES
+    
+    Industry News
+    Jobs Board
+    Industry Calendar
+    Research
+    YouTube Hub
+    Community Ideas
+    Submit Content
+    
+    EVENTS
+    
+    CARSI Roadshow
+    CCW Melbourne
+    CCW Sydney
+    Workshop Materials
+    
+    CONTACT
+    
+    PO Box 4309, Forest Lake QLD 4078
+    Contact CARSI support
+    support@carsi.com.au
+    Ask Margot, our online assistant, bottom right of every page
+    
+    FOLLOW CARSI
+    
+    Facebook
+    LinkedIn
+    YouTube
+    Instagram
+    Podcast
+    
+    JOB SOFTWARE
+    
+    RestoreAssist
+    Explainer videos
+    
+    © 2026 CARSI Pty Ltd. All rights reserved. · Privacy · Terms · Refund policy · Support · Cookie settings
+    
+    IICRC CEC continuing education, not an RTO
+    
+    Cookie settings
+    
+    Google Analytics and PostHog count public visits only if you accept. Nothing is sent until then, and account pages are never counted. Privacy policy
+    
+    Reject optional
+    Accept analytics"
+
+      30 |       const body = await page.locator('body').innerText();
+      31 |       for (const pattern of entry.forbidden) {
+    > 32 |         expect(body, `${entry.path} must not claim ${pattern}`).not.toMatch(pattern);
+         |                                                                     ^
+      33 |       }
+      34 |     });
+      35 |   }
+        at /Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/e2e/journeys/j06-unpaid-success-pages.spec.ts:32:69
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-99da1-t-claim-a-completed-payment-mobile/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-99da1-t-claim-a-completed-payment-mobile/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-99da1-t-claim-a-completed-payment-mobile/trace.zip
+    Usage:
+
+        npx playwright show-trace docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j06-unpaid-success-pages-J-99da1-t-claim-a-completed-payment-mobile/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  18) [mobile] › e2e/journeys/j10-payment-success-no-session.spec.ts:8:3 › J10 course payment-success without a session › does not tell an unpaid visitor that payment succeeded 
+
+    Error: unpaid visit must not be titled Payment successful
+
+    expect(locator).not.toHaveText(expected) failed
+
+    Locator: locator('h1').first()
+    Expected pattern: not /payment successful/i
+    Received string: "Payment successful"
+    Timeout: 5000ms
+
+    Call log:
+      - unpaid visit must not be titled Payment successful locator('h1').first() with timeout 5000ms
+      - waiting for locator('h1').first()
+        14 × locator resolved to <h1 class="mb-2 text-2xl font-bold text-white">Payment successful</h1>
+           - unexpected value "Payment successful"
+
+
+      11 |     await expect(heading).toBeVisible({ timeout: 15_000 });
+      12 |     await expect(heading).not.toHaveText(/confirming enrolment/i, { timeout: 15_000 });
+    > 13 |     await expect(heading, 'unpaid visit must not be titled Payment successful').not.toHaveText(
+         |                                                                                     ^
+      14 |       /payment successful/i
+      15 |     );
+      16 |     await expect(page.getByText(/payment successful/i)).toHaveCount(0);
+        at /Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/e2e/journeys/j10-payment-success-no-session.spec.ts:13:85
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j10-payment-success-no-ses-f67a0-itor-that-payment-succeeded-mobile/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j10-payment-success-no-ses-f67a0-itor-that-payment-succeeded-mobile/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j10-payment-success-no-ses-f67a0-itor-that-payment-succeeded-mobile/trace.zip
+    Usage:
+
+        npx playwright show-trace docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j10-payment-success-no-ses-f67a0-itor-that-payment-succeeded-mobile/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  18 failed
+    [desktop] › e2e/journeys/j05-membership-landing.spec.ts:7:3 › J05 membership landing URL › /membership is a real membership page, not a 404 
+    [desktop] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /subscribe/success without session_id does not claim a completed payment 
+    [desktop] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /programs/owner-circle/success without session_id does not claim a completed payment 
+    [desktop] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /events/ccw-roadshow/success without session_id does not claim a completed payment 
+    [desktop] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /ccw-training/success without session_id does not claim a completed payment 
+    [desktop] › e2e/journeys/j10-payment-success-no-session.spec.ts:8:3 › J10 course payment-success without a session › does not tell an unpaid visitor that payment succeeded 
+    [tablet] › e2e/journeys/j05-membership-landing.spec.ts:7:3 › J05 membership landing URL › /membership is a real membership page, not a 404 
+    [tablet] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /subscribe/success without session_id does not claim a completed payment 
+    [tablet] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /programs/owner-circle/success without session_id does not claim a completed payment 
+    [tablet] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /events/ccw-roadshow/success without session_id does not claim a completed payment 
+    [tablet] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /ccw-training/success without session_id does not claim a completed payment 
+    [tablet] › e2e/journeys/j10-payment-success-no-session.spec.ts:8:3 › J10 course payment-success without a session › does not tell an unpaid visitor that payment succeeded 
+    [mobile] › e2e/journeys/j05-membership-landing.spec.ts:7:3 › J05 membership landing URL › /membership is a real membership page, not a 404 
+    [mobile] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /subscribe/success without session_id does not claim a completed payment 
+    [mobile] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /programs/owner-circle/success without session_id does not claim a completed payment 
+    [mobile] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /events/ccw-roadshow/success without session_id does not claim a completed payment 
+    [mobile] › e2e/journeys/j06-unpaid-success-pages.spec.ts:27:5 › J06 unpaid success pages do not claim payment › /ccw-training/success without session_id does not claim a completed payment 
+    [mobile] › e2e/journeys/j10-payment-success-no-session.spec.ts:8:3 › J10 course payment-success without a session › does not tell an unpaid visitor that payment succeeded 
+NEW_SPECS_EXIT=1

@@ -2,7 +2,7 @@
   "version": 1,
   "courseSlug": "mould-remediation-fundamentals",
   "status": "draft",
-  "note": "DRAFT v1 practical task for the CARSI Mould Remediation Practitioner designation (prerequisite: level-2-mould-remediation-30ee3492). Instructor-graded against the rubric. Original CARSI task written for Australian conditions; no IICRC standard text reproduced or paraphrased. Criteria that depend on standard-set figures (pressure difference, air-change target, verification tolerance) are marked for the SME to set. SME review and sign-off required before it is published.",
+  "note": "DRAFT v1 practical task for the CARSI Mould Remediation Practitioner designation (prerequisite: level-2-mould-remediation-30ee3492). Instructor-graded against the rubric. Original CARSI task written for Australian conditions; no standard text reproduced or paraphrased. Criteria that depend on standard-set figures (pressure difference, air-change target, verification tolerance) are marked for the SME to set. SME review and sign-off required before it is published.",
   "assessment": {
     "id": "273d84da-c1f3-42db-b95f-af235793844b",
     "title": "CARSI Mould Remediation Practitioner — Practical task: plan and evidence a medium mould job",
@@ -12,7 +12,7 @@
     "criteria": [
       {
         "label": "Site reading, size and cause",
-        "description": "Every patch measured and totalled in square metres with the correct size band; each area decided on recorded evidence with reasons, taking the cautious call where evidence is mixed; moisture source identified with a fix; moisture map from a dry reference with instrument and mode recorded; air logged in degrees C, %RH, g/kg and dew point; asbestos check arranged for a pre-1990 building before any cutting.",
+        "description": "Every patch measured and totalled in square metres with the correct size band; each area decided on recorded evidence with reasons, taking the cautious call where evidence is mixed; moisture source identified with a fix; moisture map from a dry reference with instrument and mode recorded; air logged in degrees C, %RH, g/kg and dew point; asbestos check arranged before any cutting for a building from before 1990 in Australia, or before 1 January 2000 in New Zealand.",
         "maxPoints": 20
       },
       {

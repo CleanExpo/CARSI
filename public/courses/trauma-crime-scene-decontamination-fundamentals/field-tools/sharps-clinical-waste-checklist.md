@@ -27,7 +27,15 @@ Containers: AS/NZS 23907:2023 (replaced AS 4031 and AS/NZS 4261). Confirm the ed
 
 Two-thirds of a 72 L bag = 48 L. Label to AS/NZS 3816.
 
-## 3. Jurisdiction paperwork
+## 3. Classification and jurisdiction paperwork
+
+A blood stain alone does not settle what class of waste it is. Confirm before anything leaves the site.
+
+- [ ] Waste classification confirmed with the state regulator (NZ: the council) and the licensed contractor
+
+Class given: ____________ Confirmed by: ____________ Date and time: ____________
+
+Once the waste is classed as clinical waste:
 
 | Where | What to complete |
 | --- | --- |

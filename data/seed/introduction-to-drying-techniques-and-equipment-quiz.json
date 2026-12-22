@@ -1,0 +1,651 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-drying-techniques-and-equipment",
+  "disclaimer": "Educational assessment. This is a CARSI course, written as original Australian training.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own lessons (built 11/12/2026). Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "79e1956f-ac1d-444e-90f8-d23134816934",
+      "lessonTitle": "Module 1 check",
+      "title": "Introduction to Drying Techniques and Equipment — Module 1 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Which describes bound water in timber?",
+          "options": [
+            "Water on the surface",
+            "Held within cell walls",
+            "Liquid in cell cavities",
+            "Condensation on cold glass"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Where the water sits: surface, free and bound water",
+          "sourceQuote": "bound water as water held by intermolecular attraction within the cell walls",
+          "explanation": "Bound water is held by attraction inside the cell walls, so it leaves more slowly than free water in the cavities."
+        },
+        {
+          "questionText": "A sample weighs 540 g wet and 450 g oven-dry. What is its moisture content?",
+          "options": [
+            "10 percent",
+            "20 percent",
+            "17 percent",
+            "90 percent"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Where the water sits: surface, free and bound water",
+          "sourceQuote": "The wet mass minus the dry mass is the water; divide that by the dry mass and multiply by 100.",
+          "explanation": "The water is 90 g, and 90 divided by the 450 g dry mass times 100 gives 20 percent."
+        },
+        {
+          "questionText": "Why can a moisture content exceed 100 percent?",
+          "options": [
+            "Wet timber always weighs more",
+            "Oven drying removes some timber",
+            "The base is dry mass",
+            "Cell walls hold no water"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Where the water sits: surface, free and bound water",
+          "sourceQuote": "Because the base is the dry mass, the figure can pass 100%.",
+          "explanation": "The percentage is taken on the dry mass, so a sample holding more water than its dry mass reads over 100 percent."
+        },
+        {
+          "questionText": "Where is the dry reference for a job taken?",
+          "options": [
+            "From the wettest point nearby",
+            "From another material near leak",
+            "From the first wet reading",
+            "Same material in dry area"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Measuring moisture: meters, a dry reference and a map",
+          "sourceQuote": "Take readings on the same material in an unaffected area",
+          "explanation": "A meter number only means something against a reading on the same material where the building is dry."
+        },
+        {
+          "questionText": "Why are air temperature and relative humidity recorded with moisture readings?",
+          "options": [
+            "Meters only work above 20 degrees",
+            "The builder needs them for pricing",
+            "Air readings replace the dry reference",
+            "Timber exchanges moisture with the air"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Measuring moisture: meters, a dry reference and a map",
+          "sourceQuote": "Timber follows the air around it, so a moisture reading is incomplete without an air reading.",
+          "explanation": "Timber trades moisture with the air, and relative humidity depends on temperature, so the air readings explain the material readings."
+        },
+        {
+          "questionText": "The dry reference is 12 percent and a floor point reads 15 percent. How is the point treated on the map?",
+          "options": [
+            "Wet, outside the band",
+            "Dry, within two points",
+            "Dry, below the line",
+            "Reference must be reset"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Measuring moisture: meters, a dry reference and a map",
+          "sourceQuote": "a reading within 2 points of the reference is treated as dry",
+          "explanation": "The point is 3 points above the reference, outside the 2-point band, so it is mapped as wet."
+        }
+      ]
+    },
+    {
+      "quizId": "7e010566-f57b-4834-bcad-7e0fec48e602",
+      "lessonTitle": "Module 2 check",
+      "title": "Introduction to Drying Techniques and Equipment — Module 2 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Which factor does the Bureau of Meteorology list as setting the rate of evaporation?",
+          "options": [
+            "Wind speed",
+            "Soil colour",
+            "Moon phase",
+            "Rock type"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Evaporation: the four things that make water leave",
+          "sourceQuote": "the rate of evaporation depends on factors such as cloudiness, air temperature and wind speed",
+          "explanation": "The Bureau lists cloudiness, air temperature and wind speed, and indoors air movement and temperature carry over."
+        },
+        {
+          "questionText": "Air at 20 C holds the same water at 80 percent RH and at 40 percent RH after drying. Which has the wider vapour pressure gap?",
+          "options": [
+            "Neither, they match",
+            "Forty percent RH",
+            "Eighty percent RH",
+            "Cold wall only"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Evaporation: the four things that make water leave",
+          "sourceQuote": "A wide gap means fast evaporation, and a narrow gap means slow.",
+          "explanation": "Drier air leaves more room for water, so 40 percent RH gives a gap of 14.0 hPa against 4.7 hPa at 80 percent."
+        },
+        {
+          "questionText": "Why does warming a closed room with no extra water speed drying?",
+          "options": [
+            "RH falls, the gap widens",
+            "Water moves out of timber",
+            "The dew point also rises",
+            "Moisture meters then read higher"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Evaporation: the four things that make water leave",
+          "sourceQuote": "If air is warmed without adding any water, its relative humidity falls and the gap widens, so the same surface dries faster.",
+          "explanation": "Warmer air holds more water, so the same water is a smaller share of what it could hold."
+        },
+        {
+          "questionText": "Who sets the finish line for drying a wall?",
+          "options": [
+            "The technician alone",
+            "The adjuster only",
+            "The equipment maker",
+            "Builder, maker, guidance"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "The dry standard and when drying is finished",
+          "sourceQuote": "So three parties set limits",
+          "explanation": "The finish line comes from the builder, the lining maker and current guidance, and the technician records it on the file."
+        },
+        {
+          "questionText": "What does the QBCC say about re-lining wall framing?",
+          "options": [
+            "Wait until framing is below 16 percent",
+            "Re-line as soon as surfaces feel dry",
+            "Re-line once fans have run a day",
+            "Re-line when the builder is next free"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "The dry standard and when drying is finished",
+          "sourceQuote": "Re-lining should not be carried out until the moisture content in the timber wall framing has dropped below 16%",
+          "explanation": "The QBCC ties re-lining to the framing dropping below 16 percent and presenting as sound, not to how the surface feels."
+        },
+        {
+          "questionText": "A stud reads 18.0 percent after 19.5 percent yesterday, with a 16 percent line. The earliest crossing is about 1.3 days. Why is that optimistic?",
+          "options": [
+            "The meter slowly drifts upward",
+            "The daily drop keeps shrinking",
+            "Studs reabsorb water every night",
+            "The line moves each day"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "The dry standard and when drying is finished",
+          "sourceQuote": "Because the rate keeps slowing, dividing the remaining gap by today",
+          "explanation": "The daily drop shrinks as free water leaves, so dividing the gap by today's drop gives only the earliest date."
+        }
+      ]
+    },
+    {
+      "quizId": "0a86b14d-523d-4c08-b78e-ff6af0df28a2",
+      "lessonTitle": "Module 3 check",
+      "title": "Introduction to Drying Techniques and Equipment — Module 3 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "What does the coil in a refrigerant dehumidifier do?",
+          "options": [
+            "Warms air above dew point",
+            "Filters dust from room air",
+            "Cools air below dew point",
+            "Adds moisture to dry air"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Dehumidifiers: refrigerant and desiccant",
+          "sourceQuote": "Any air cooled below its dew point",
+          "explanation": "Air cooled below its dew point drops water onto the cold coil, and the water runs to a tank or drain."
+        },
+        {
+          "questionText": "Why does a refrigerant unit struggle in a cold room?",
+          "options": [
+            "Fan blades stop turning cold",
+            "Coil frost halts water removal",
+            "Tank freezes and cracks open",
+            "Power draw doubles in winter"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Dehumidifiers: refrigerant and desiccant",
+          "sourceQuote": "resulting in frost formation on the evaporator coil",
+          "explanation": "Cold air with a low dew point makes the coil frost, and the unit removes no water while it defrosts."
+        },
+        {
+          "questionText": "A 900 W unit and a 2,000 W unit share one 10 A outlet at 230 V. How does the load compare?",
+          "options": [
+            "Under the limit",
+            "Exactly the limit",
+            "Cannot be measured",
+            "Over the limit"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Dehumidifiers: refrigerant and desiccant",
+          "sourceQuote": "so the pair is over the limit",
+          "explanation": "Together they draw at least 2,900 / 230 = 12.6 A, which is over the 10 A one outlet supplies. Motors draw more, so the real figure is higher."
+        },
+        {
+          "questionText": "How far from all heating must drying items be kept, according to the Country Fire Authority?",
+          "options": [
+            "At least ten centimetres",
+            "At least two metres",
+            "At least one metre",
+            "Right beside the heater"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Air movers, heaters and injection systems",
+          "sourceQuote": "kept at least one metre away from all heating",
+          "explanation": "The Country Fire Authority gives one metre as the minimum distance for drying items from any heating."
+        },
+        {
+          "questionText": "What comes first before drilling a lining in a house built in 1975?",
+          "options": [
+            "Drill a trial hole",
+            "Switch on the heater",
+            "Check for asbestos first",
+            "Open every window wide"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Air movers, heaters and injection systems",
+          "sourceQuote": "built or renovated before 1990 it might contain asbestos",
+          "explanation": "A home built or renovated before 1990 might contain asbestos, so the lining is checked before any hole is drilled."
+        },
+        {
+          "questionText": "A 2,000 W heater runs at 230 V. About what current does it draw?",
+          "options": [
+            "10.4 A",
+            "8.7 A",
+            "5.9 A",
+            "14.6 A"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Air movers, heaters and injection systems",
+          "sourceQuote": "Dividing watts by 230 V gives the least current an item can draw",
+          "explanation": "Dividing 2,000 W by 230 V gives about 8.7 A. A heater has no motor, so its current is close to that figure."
+        }
+      ]
+    },
+    {
+      "quizId": "306fb8e6-0590-4f45-8fc7-aa988fe6d0fb",
+      "lessonTitle": "Module 4 check",
+      "title": "Introduction to Drying Techniques and Equipment — Module 4 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "How far up is waterlogged plasterboard removed, according to the QBCC?",
+          "options": [
+            "Only the visibly stained patch",
+            "Always to full wall height",
+            "To nearest joint above flood",
+            "Just below the flood mark"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Walls, ceilings and wall cavities",
+          "sourceQuote": "it will need to be removed to the nearest joint above the flood level",
+          "explanation": "The QBCC says delaminated or waterlogged plasterboard is removed to the nearest joint above the flood level."
+        },
+        {
+          "questionText": "What happens to glass fibre insulation saturated by contaminated water that cannot be cleaned?",
+          "options": [
+            "Left in",
+            "Brushed off",
+            "Disposed of",
+            "Kept dry"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Walls, ceilings and wall cavities",
+          "sourceQuote": "Absorbent items that have been saturated by contaminated water and cannot be cleaned must be disposed of",
+          "explanation": "The QBCC says such absorbent items, including wet insulation, must be disposed of, not dried in place."
+        },
+        {
+          "questionText": "Which checks come before cutting or drilling a wall?",
+          "options": [
+            "Quote signed and invoice sent out",
+            "Fans collected and skirting repainted today",
+            "Paint chosen and tiles ordered early",
+            "Power made safe and asbestos checked"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Walls, ceilings and wall cavities",
+          "sourceQuote": "Two safety checks come before any cutting or drilling.",
+          "explanation": "The two checks are power, made safe by disconnecting it, and asbestos, checked if the building dates from before 1990."
+        },
+        {
+          "questionText": "What does the QBCC say about timber laid on concrete?",
+          "options": [
+            "It dries within two days",
+            "It needs no further checking",
+            "It will not dry out",
+            "It always cups upward quickly"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Floors: timber, subfloor and concrete slab",
+          "sourceQuote": "timber on concrete will not dry out",
+          "explanation": "Timber laid directly on concrete cannot dry in place, so the plan is to lift it and seek expert advice."
+        },
+        {
+          "questionText": "What does condensation under the taped polyethylene sheet show?",
+          "options": [
+            "The slab is ready for carpet",
+            "The sheet is faulty or torn",
+            "The room is far too cold",
+            "The slab is too damp now"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Floors: timber, subfloor and concrete slab",
+          "sourceQuote": "If condensation forms on the underside of the polyethylene, the floor is too damp for laying vinyl or carpet with rubber underlay or backing.",
+          "explanation": "Condensation under the sheet shows the slab is releasing water, so a covering is not laid yet."
+        },
+        {
+          "questionText": "A 15 m2 floor of 19 mm boards at 700 kg/m3 dries from 20% to 12%. How much water leaves?",
+          "options": [
+            "8.0 kg",
+            "24.0 kg",
+            "32.0 kg",
+            "16.0 kg"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Floors: timber, subfloor and concrete slab",
+          "sourceQuote": "The sum is the dry mass of the boards multiplied by the moisture content to lose.",
+          "explanation": "Dry mass is 15 x 0.019 x 700 = 199.5 kg, and 8 percent of that is about 16.0 kg of water."
+        }
+      ]
+    },
+    {
+      "quizId": "24b7ca9b-aed9-4280-9088-9f83871f77c6",
+      "lessonTitle": "Module 5 check",
+      "title": "Introduction to Drying Techniques and Equipment — Module 5 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "What does the QBCC say about wet items in a flooded house?",
+          "options": [
+            "Leave inside to drip dry slowly",
+            "Take outside to clean and dry",
+            "Seal them in plastic bags overnight",
+            "Plug them in to test them"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Sorting contents: clean, restore or dispose",
+          "sourceQuote": "should be taken outside for cleaning and drying out when weather permits, or they should be disposed of",
+          "explanation": "Wet items go outside for cleaning and drying when the weather allows, or they are disposed of, so they do not hold moisture against the building."
+        },
+        {
+          "questionText": "How is a wet appliance treated?",
+          "options": [
+            "Plugged in briefly to test",
+            "Dried with a heater first",
+            "Run empty for an hour",
+            "Stays unplugged until checked safe"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Sorting contents: clean, restore or dispose",
+          "sourceQuote": "individually checked and tagged as safe or disconnected",
+          "explanation": "The QBCC says appliances are individually checked and tagged as safe or disconnected before use."
+        },
+        {
+          "questionText": "86 items are recorded at 6 minutes each. About how long does the recording take?",
+          "options": [
+            "4.3 hours",
+            "14.3 hours",
+            "8.6 hours",
+            "5.2 hours"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Sorting contents: clean, restore or dispose",
+          "sourceQuote": "Photograph each item before it moves, give it a tag, and list it with its group and where it went.",
+          "explanation": "The record takes 86 x 6 = 516 minutes, which is 8.6 hours for one person."
+        },
+        {
+          "questionText": "In what order does the National Archives of Australia say to salvage records?",
+          "options": [
+            "Alphabetical title order",
+            "Largest items first",
+            "Newest items first",
+            "Order of fragility"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Paper, books and photographs",
+          "sourceQuote": "you then have to salvage material in order of fragility",
+          "explanation": "The Archives says to salvage by fragility, so items that will be lost soonest and cannot be replaced come first."
+        },
+        {
+          "questionText": "Why are coated-paper books separated page by page while wet?",
+          "options": [
+            "Ink runs if pages touch air",
+            "Sizing becomes like glue when dry",
+            "The covers shrink on drying out",
+            "Mould only grows on glossy pages"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Paper, books and photographs",
+          "sourceQuote": "becomes like glue once it is wet and then allowed to dry",
+          "explanation": "The starch and clay sizing on coated paper fuses the pages like glue if they dry closed."
+        },
+        {
+          "questionText": "What must never be done to a wet photograph?",
+          "options": [
+            "Lay it face up gently",
+            "Place it on kitchen towel",
+            "Take a photo for records",
+            "Wipe the wet emulsion clean"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Paper, books and photographs",
+          "sourceQuote": "never wipe the wet emulsion of a photograph",
+          "explanation": "Wiping the wet emulsion of a photograph damages it permanently, so it is handled gently and laid face up."
+        }
+      ]
+    },
+    {
+      "quizId": "a1d74ae3-a7a6-4287-9f12-254ba1c768d9",
+      "lessonTitle": "Final knowledge check",
+      "title": "Introduction to Drying Techniques and Equipment — Final Knowledge Check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Fibre saturation point averages roughly what moisture content in timber?",
+          "options": [
+            "About 12%",
+            "About 30%",
+            "About 60%",
+            "About 100%"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Where the water sits: surface, free and bound water",
+          "sourceQuote": "averages about 30% moisture content",
+          "explanation": "The Wood Handbook says the point below which most wood properties start to change averages about 30 percent moisture content."
+        },
+        {
+          "questionText": "The ring around a wet floor area moves outwards the next day. What does that suggest?",
+          "options": [
+            "The meter needs fresh batteries now",
+            "There is still a water source",
+            "The dry reference was set wrongly",
+            "The air movers are too quiet"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Measuring moisture: meters, a dry reference and a map",
+          "sourceQuote": "If the edge moves outwards the next day, there is still a source",
+          "explanation": "A growing wet area means water is still entering, so a leak hunt comes before more equipment."
+        },
+        {
+          "questionText": "Which lever does pulling a skirting board mainly change?",
+          "options": [
+            "Room volume",
+            "Dew point",
+            "Meter scale",
+            "Exposed area"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Evaporation: the four things that make water leave",
+          "sourceQuote": "turns hidden wet surface into exposed wet surface",
+          "explanation": "Opening a skirting, plinth or lining exposes wet surface that was closed, which is the exposed-area lever."
+        },
+        {
+          "questionText": "On a New Zealand job, whose finish figure applies?",
+          "options": [
+            "Queensland guidance applies only",
+            "Maker, builder, NZ guidance",
+            "The meter default setting",
+            "Whatever the owner prefers"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "The dry standard and when drying is finished",
+          "sourceQuote": "A New Zealand job follows the figure set by the builder or lining maker",
+          "explanation": "The QBCC 16 percent figure is Queensland guidance, so a New Zealand job uses the figure the builder or lining maker sets."
+        },
+        {
+          "questionText": "Which dehumidifier class suits a cold room with a low dew point?",
+          "options": [
+            "Refrigerant unit",
+            "Water extractor",
+            "Air mover",
+            "Desiccant unit"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Dehumidifiers: refrigerant and desiccant",
+          "sourceQuote": "Because the drying does not depend on a cold coil, a desiccant unit keeps working in cool rooms.",
+          "explanation": "A desiccant unit does not rely on a cold coil, so it keeps working where a refrigerant coil would frost."
+        },
+        {
+          "questionText": "What maximum wattage does WorkSafe NZ say most domestic socket-outlets accept on a 10 A plug?",
+          "options": [
+            "1,000 W",
+            "3,600 W",
+            "2,300 W",
+            "5,000 W"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Air movers, heaters and injection systems",
+          "sourceQuote": "will only accept a 10 A plug with a maximum wattage of 2,300 W",
+          "explanation": "At 230 V a 10 A outlet supplies 2,300 W. For motor loads the plate amps are added against the 10 A limit."
+        },
+        {
+          "questionText": "In which year was asbestos banned in Australia, as the Agency states?",
+          "options": [
+            "1975",
+            "1990",
+            "2010",
+            "2003"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Air movers, heaters and injection systems",
+          "sourceQuote": "phased out by 1990 and banned in 2003",
+          "explanation": "The Asbestos Safety and Eradication Agency says asbestos was phased out by 1990 and banned in 2003."
+        },
+        {
+          "questionText": "Why is wet insulation removed from a wall?",
+          "options": [
+            "It makes the lining heavy",
+            "It stops air movers running",
+            "It holds water against framing",
+            "It always hides some asbestos"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Walls, ceilings and wall cavities",
+          "sourceQuote": "goes out because it holds water against the framing and cannot be dried in place",
+          "explanation": "Wet insulation cannot be dried in place and keeps the framing wet, so it is removed and replaced."
+        },
+        {
+          "questionText": "What is the most reliable test for concrete floor dryness, according to the QBCC?",
+          "options": [
+            "A tap-and-listen test",
+            "A flooring hygrometer",
+            "A sniff-and-look test",
+            "A thermometer reading"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Floors: timber, subfloor and concrete slab",
+          "sourceQuote": "the most reliable test for dryness is a flooring hygrometer",
+          "explanation": "The QBCC names a flooring hygrometer as the most reliable test, with a taped polyethylene sheet as a general indication."
+        },
+        {
+          "questionText": "In the worked contents job, how many of 86 items went to specialist restoration?",
+          "options": [
+            "31",
+            "33",
+            "14",
+            "22"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Sorting contents: clean, restore or dispose",
+          "sourceQuote": "Sorted: 31 clean and dry on site, 22 to specialist restoration, 33 to dispose.",
+          "explanation": "The groups were 31 on site, 22 specialist and 33 disposed, which add to 86."
+        },
+        {
+          "questionText": "What does mould do to paper, according to the National Archives of Australia?",
+          "options": [
+            "Makes the paper stronger now",
+            "Dries it out and flattens",
+            "Makes the ink fully permanent",
+            "Digests and stains it irreversibly"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Paper, books and photographs",
+          "sourceQuote": "Mould digests and stains paper, sometimes irreversibly",
+          "explanation": "The Archives says mould digests and stains paper, sometimes irreversibly, and is a health risk to those working with records."
+        },
+        {
+          "questionText": "Which step comes before anyone cuts or drills the lining of the 1985 townhouse?",
+          "options": [
+            "Painting the lining",
+            "Switching on heaters",
+            "Removing all contents",
+            "Checking for asbestos"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Whole-job review: a burst pipe in a Canberra townhouse",
+          "sourceQuote": "the lining is checked for asbestos before anyone cuts or drills it",
+          "explanation": "A building from 1985 might contain asbestos, so the lining is checked before any cutting or drilling."
+        }
+      ]
+    }
+  ]
+}

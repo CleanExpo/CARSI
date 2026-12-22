@@ -14,7 +14,7 @@
 | Feet | Waterproof boots that can be cleaned, or overboots | |
 | Cuts | Waterproof dressing before you start | |
 
-**Fit testing:** Australia — before first use and after a facial change (SafeWork SA). New Zealand — at first issue, then at least yearly or after a significant facial change (WorkSafe NZ). **Beard or stubble?** Use a respirator that does not rely on a face seal, such as a hood-type powered respirator. A dust mask is not a fitted respirator.
+**Fit testing:** Australia — before first use, for each new make, model or size, after a facial change, and repeated regularly by risk assessment (at least once a year in NSW; every one or two years in SA; CARSI practice is yearly) (SafeWork SA, SafeWork NSW, WorkSafe Victoria). New Zealand — at first issue, then at least yearly or after a significant facial change (WorkSafe NZ). **Beard or stubble?** Use a respirator that does not rely on a face seal, such as a hood-type powered respirator. A dust mask is not a fitted respirator.
 
 ## Three zones
 

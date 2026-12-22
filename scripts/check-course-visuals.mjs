@@ -189,7 +189,9 @@ if (isEntryPoint(import.meta.url)) {
     const unique = new Map();
     for (const { slug, lessonId, lessonTitle, missing } of gaps)
       unique.set(gapKey({ slug, lessonId, missing }), { slug, lessonId, lessonTitle, missing });
-    console.log(JSON.stringify({ gaps: [...unique.values()] }, null, 2));
+    // Wait for the write: on macOS, exiting now would cut a piped list at 64 KB (GP-857).
+    const list = JSON.stringify({ gaps: [...unique.values()] }, null, 2);
+    await new Promise((done) => process.stdout.write(`${list}\n`, done));
     process.exit(0);
   }
   let baseline;

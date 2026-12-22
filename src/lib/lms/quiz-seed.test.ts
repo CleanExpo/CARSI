@@ -204,8 +204,8 @@ describe('runQuizSeed --slug', () => {
 });
 
 describe('runQuizSeed --all', () => {
-  it('keeps the catalogue-wide behaviour: every QUIZ_FILES course, exit 0', async () => {
-    const r = run(['--all']);
+  it('with --allow-draft keeps the catalogue-wide behaviour: every QUIZ_FILES course, exit 0', async () => {
+    const r = run(['--all', '--allow-draft']);
     expect(await r.done).toBe(0);
     expect(r.db.lmsCourse.findUnique).toHaveBeenCalledTimes(QUIZ_FILES.length);
     expect(r.error).not.toHaveBeenCalled();

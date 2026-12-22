@@ -117,8 +117,9 @@ A course that misses any item below is not ready to launch or to sell. Make a to
 on every course build or upgrade. The same list is in `docs/content/COURSE_STANDARD.md` §4.1.
 
 1. **Cover image.** Generate it for the course with the OpenAI image model (`gpt_image_2_6` on the
-   Higgsfield plan, or `gpt-image-1` through `.github/workflows/generate-course-media.yml`), and
-   set it as `thumbnailUrl`. No stock images. Never let the model draw words or logos.
+   Higgsfield plan, or `npm run db:thumbnails:generate -- --slug=<slug>`, which runs the official
+   Codex CLI signed in with ChatGPT on DR4 or the Mini; there are no API credits and it cannot
+   run in GitHub Actions), and set it as `thumbnailUrl`. No stock images. Never let the model draw words or logos.
 2. **A lesson-specific OpenAI image in every teaching lesson.** Write each prompt from that
    lesson's own job, material or technique, set on an Australian or New Zealand site, so no two
    lessons share a generic scene. Store the image as webp in `public/courses/<slug>/images/`, and
@@ -235,6 +236,33 @@ Scan the content and reject on any hit:
   `GAP` on a substantive point, an unversioned standards citation, or a lesson source list that
   does not match its ledger.
 Fix all before the course goes live. Prod publish/unpublish remains founder-gated.
+
+## Course build loop
+One course, one writer, one observable state. Every command takes the course slug (`<slug>`).
+
+1. Claim the lock before the first edit: `npm run course:lock -- claim <slug> --holder <name>`. The holder token is saved at `<git-dir>/course-lock-tokens/<slug>` (`<git-dir>` is the output of `git rev-parse --git-dir` in your worktree); never print it, paste it or commit it.
+2. On the Mac Mini, run `npm run course:preflight` before a long run. It names the first failing condition and what it did not check. A pass covers only its moment.
+3. Edit. Iterate with a partial doctor (`npm run course:doctor -- <slug> --only <check>`); a partial run writes no receipt.
+4. Commit the course files.
+5. See where the course is at any time: `npm run course:status -- <slug>`. States are PASS, FAIL, STALE, NOT RUN and UNKNOWN; only PASS counts.
+
+## Release path
+Run these in order, one at a time, from the course worktree.
+
+1. Commit. Run one full doctor on the committed HEAD: `npm run course:doctor -- <slug>`.
+2. `npm run course:status -- <slug> --gate` must exit 0 (lock, doctor receipt and committed course inputs all PASS).
+3. `pr_release_gate.py issue`, with no other node job running.
+4. `git push -u origin <branch>`. The pre-push hook verifies; never run `pr_release_gate.py verify` on its own (it re-runs the whole suite, about 21 minutes, on a head that has not changed).
+5. `pr_release_gate.py pr-create`: the only step that dispatches ci.yml and waits.
+6. `npm run course:status -- <slug> --released` must exit 0 (pushed, CI on HEAD, draft PR on HEAD, all PASS). Release the lock only after that: `npm run course:lock -- release <slug> --holder <name>`.
+
+A GitHub run counts only when its `headSha` equals HEAD and the branch tip on origin. Locks held on another machine's clone are not visible here.
+
+Resume commands, by what `course:status` shows:
+- `--gate` shows doctor STALE `head_sha`: run a full doctor on HEAD, then `--gate` again.
+- The gate refused, or CI is red: fix, commit, restart at step 1.
+- Pushed without a PR: run `pr-create` again.
+- Status shows `no CI run <N> min after PR`: `gh workflow run ci.yml --ref <branch>` once, then watch with `course:status`.
 
 ## Governance
 Prod DB is unreachable locally; course data changes go via the founder's authed admin session (guarded

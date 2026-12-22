@@ -19,7 +19,7 @@ function buildHomeTiers(subscriptionsEnabled: boolean) {
   const yearlyBase = INDIVIDUAL_TIERS.find((t) => t.id === 'pro_annual');
   const yearlyLive =
     subscriptionsEnabled && yearlyBase
-      ? { ...yearlyBase, comingSoon: false, cta: 'Start membership', href: '/subscribe' }
+      ? { ...yearlyBase, comingSoon: false, cta: 'Start membership', href: '/membership/enrol' }
       : yearlyBase;
 
   return { perCourse, yearly: yearlyLive };
@@ -103,7 +103,7 @@ export function HomePricingSection({
         '100% access to all published CARSI courses for one learner for 12 months.',
       features: ['Every published course', 'One learner, 12 months', 'CEC tracking built in'],
       cta: yearly?.cta ?? 'Coming soon',
-      href: yearly?.href ?? '/subscribe',
+      href: yearly?.href ?? '/membership/enrol',
       featured: true,
       comingSoon: yearly?.comingSoon ?? true,
     },

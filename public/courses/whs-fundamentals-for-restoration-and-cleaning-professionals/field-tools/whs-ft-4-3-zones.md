@@ -1,0 +1,17 @@
+# Zone set-up and doffing check
+
+CARSI · WHS Fundamentals for Restoration and Cleaning · Lesson 4.3 · Field download
+
+Australian-produced, with New Zealand differences. Metric units. Educational material, not legal advice: check the current rule with your regulator (in New Zealand, WorkSafe New Zealand).
+
+Job address: ______________________   Date: ____/____/______   Technician: ______________________
+
+- [ ] Dirty zone marked and its area in m².
+- [ ] Transition zone set up between dirty and clean, with sealed floor covering and waste bins.
+- [ ] Clean zone for donning, rest and clean storage.
+- [ ] One-way movement explained to every worker.
+- [ ] Doffing order posted in the transition zone.
+- [ ] Products: clean first, then disinfect for the label contact time; TGA listing checked where a claim is made.
+- [ ] Waste: segregated, labelled, licensed pathway, records kept.
+
+Notes:

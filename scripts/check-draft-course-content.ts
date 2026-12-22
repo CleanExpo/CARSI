@@ -2,6 +2,9 @@
 /**
  * GP-740 — content checks for draft courses (data/courses/<slug>/v1-draft).
  *
+ * A course folder with no v1-draft keeps its lessons in data/seed only, so those are read instead
+ * (GP-831). Without that, a single-course run on such a course scanned nothing and could not pass.
+ *
  * Reads every draft's catalogue lessons, quiz and assessment files and markdown, and runs the
  * rules in src/lib/course-kit/draft-content-checks.ts: exposure-limit jurisdiction and dates,
  * workplace limits used as home levels, unsourced health claims, copied standard text.
@@ -9,10 +12,10 @@
  * Reports how many courses, lessons and quiz questions it scanned. Exits 2 when it finds no
  * draft course at all, so an empty scan never reads as a pass.
  *
- * Usage: npx tsx scripts/check-draft-course-content.ts [--root <dir>] [--enforce] [--json]
+ * Usage: npx tsx scripts/check-draft-course-content.ts [--root <dir>] [--seed <dir>] [--enforce] [--json]
  *   --enforce  exit 1 on any finding (default: report only, exit 0)
  */
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { htmlToText } from '../src/lib/course-kit/html-extract';
@@ -57,7 +60,12 @@ function questionsOf(json: unknown): Question[] {
   return out;
 }
 
-export function scanDraftCourses(root = 'data/courses'): DraftScanResult {
+/** The courses in a catalogue file: either a bare list or { courses: [...] }. */
+function coursesOf(json: unknown): Course[] {
+  return (Array.isArray(json) ? json : (json as { courses?: Course[] }).courses) ?? [];
+}
+
+export function scanDraftCourses(root = 'data/courses', seedDir = 'data/seed'): DraftScanResult {
   const result: DraftScanResult = {
     courses: 0,
     lessons: 0,
@@ -72,9 +80,49 @@ export function scanDraftCourses(root = 'data/courses'): DraftScanResult {
     return result;
   }
   const blocks: DraftTextBlock[] = [];
+  const addLessons = (path: string, list: Course[]) => {
+    for (const course of list) {
+      for (const mod of course.modules ?? []) {
+        for (const lesson of mod.lessons ?? []) {
+          result.lessons++;
+          const raw = lesson.contentBody ?? '';
+          blocks.push({
+            where: `${path} › ${mod.title ?? '?'} › ${lesson.title ?? lesson.id ?? '?'}`,
+            kind: 'lesson',
+            text: htmlToText(raw),
+            raw,
+          });
+        }
+      }
+    }
+  };
+  const addQuestions = (path: string, json: unknown) =>
+    questionsOf(json).forEach((q, i) => {
+      result.quizQuestions++;
+      const text = [q.questionText, ...(q.options ?? []), q.explanation]
+        .filter(Boolean)
+        .map((t) => htmlToText(String(t)))
+        .join(' ');
+      blocks.push({ where: `${path} › question ${i + 1}`, kind: 'quiz', text });
+    });
+
+  const seedPath = join(seedDir, 'courses-catalog.json');
+  const seedCourses = existsSync(seedPath)
+    ? coursesOf(JSON.parse(readFileSync(seedPath, 'utf8')) as unknown)
+    : [];
   for (const slug of slugs) {
     const dir = join(root, slug, 'v1-draft');
-    if (!isDir(dir)) continue;
+    if (!isDir(dir)) {
+      const seeded = isDir(join(root, slug)) ? seedCourses.filter((c) => c.slug === slug) : [];
+      if (seeded.length === 0) continue;
+      result.courses++;
+      addLessons(`${seedPath} › ${slug}`, seeded);
+      for (const kind of ['quiz', 'assessment']) {
+        const path = join(seedDir, `${slug}-${kind}.json`);
+        if (existsSync(path)) addQuestions(path, JSON.parse(readFileSync(path, 'utf8')) as unknown);
+      }
+      continue;
+    }
     result.courses++;
     for (const file of readdirSync(dir).sort()) {
       const path = join(dir, file);
@@ -96,31 +144,10 @@ export function scanDraftCourses(root = 'data/courses'): DraftScanResult {
       if (ext !== '.json') continue;
       const json = JSON.parse(readFileSync(path, 'utf8')) as unknown;
       if (file === 'courses-catalog.json') {
-        const list = (Array.isArray(json) ? json : (json as { courses?: Course[] }).courses) ?? [];
-        for (const course of list as Course[]) {
-          for (const mod of course.modules ?? []) {
-            for (const lesson of mod.lessons ?? []) {
-              result.lessons++;
-              const raw = lesson.contentBody ?? '';
-              blocks.push({
-                where: `${path} › ${mod.title ?? '?'} › ${lesson.title ?? lesson.id ?? '?'}`,
-                kind: 'lesson',
-                text: htmlToText(raw),
-                raw,
-              });
-            }
-          }
-        }
+        addLessons(path, coursesOf(json));
         continue;
       }
-      questionsOf(json).forEach((q, i) => {
-        result.quizQuestions++;
-        const text = [q.questionText, ...(q.options ?? []), q.explanation]
-          .filter(Boolean)
-          .map((t) => htmlToText(String(t)))
-          .join(' ');
-        blocks.push({ where: `${path} › question ${i + 1}`, kind: 'quiz', text });
-      });
+      addQuestions(path, json);
     }
   }
   result.hits = scanDraftBlocks(blocks);
@@ -130,8 +157,10 @@ export function scanDraftCourses(root = 'data/courses'): DraftScanResult {
 function main(argv: string[]): number {
   const rootIdx = argv.indexOf('--root');
   const root = rootIdx >= 0 ? argv[rootIdx + 1] : 'data/courses';
+  const seedIdx = argv.indexOf('--seed');
+  const seedDir = seedIdx >= 0 ? argv[seedIdx + 1] : 'data/seed';
   const enforce = argv.includes('--enforce');
-  const r = scanDraftCourses(root);
+  const r = scanDraftCourses(root, seedDir);
   if (argv.includes('--json')) {
     console.log(JSON.stringify(r, null, 2));
   } else {

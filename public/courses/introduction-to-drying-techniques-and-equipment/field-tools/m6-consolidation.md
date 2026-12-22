@@ -1,0 +1,26 @@
+# One-page drying routine and common mistakes
+
+**Introduction to Drying Techniques and Equipment, field tool (Module 6)**
+*Australian-produced: metric units, 230 V, 50 Hz.*
+
+## The routine
+
+1. Read the water: marked grid, dry reference, air readings.
+2. Set the finish line with the builder and lining maker.
+3. Choose equipment from the air; add the plate amps per circuit and keep under 10 A with a margin (watts / 230 is only the least current).
+4. Open the structure only after power and asbestos checks.
+5. Sort contents: photo, tag, group.
+6. Log the same points daily; release on two readings under the line; quote a range.
+
+## Six mistakes
+
+| Mistake | Fix |
+| --- | --- |
+| Surface reading only | Read framing at the same points daily |
+| No dry reference | Read the same material in a dry area |
+| Sealed and heated | Remove damp air; keep heat moderate and clear of anything that burns |
+| Circuit overloaded | Plate amps, under 10 A per outlet with a margin |
+| Drilled unchecked | Asbestos check if built or renovated before 1990 |
+| Date from one drop | Quote a range; confirm on two readings |
+
+New Zealand job: check WorkSafe NZ for the local position.

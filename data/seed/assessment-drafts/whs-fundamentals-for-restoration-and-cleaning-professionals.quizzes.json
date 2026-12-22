@@ -3,286 +3,839 @@
  "status": "DRAFT — NOT PUBLISHED — SME REVIEW REQUIRED",
  "courseSlug": "whs-fundamentals-for-restoration-and-cleaning-professionals",
  "disclaimer": "EDUCATIONAL & PRE-TRAINING USE ONLY — NOT LEGAL ADVICE. These questions test the best-practice educational content of the course. They are not legal advice or Australian/New Zealand legal representation. Always verify against current legislation, the official Codes of Practice, Australian Standards and your state or territory WHS regulator (in New Zealand, WorkSafe New Zealand) before acting.",
- "note": "DRAFT end-of-course knowledge check for the CARSI-original 'Work Health and Safety (WHS) Fundamentals for Restoration and Cleaning Professionals' course. Structured identically to the other files in data/seed/assessment-drafts/ (quizId binds to the course's quiz lesson; questions/options/correctIndex/points/sourceRef). Every factual answer is anchored to a Tier-1 source recorded in docs/courses/whs-fundamentals-restoration/source-register.md. DO NOT seed or publish until the founder (SME) has reviewed each question and confirmed currency (see officialSourceRecheck in the course meta). cecHours is null — this course makes no IICRC CEC claim.",
+ "note": "DRAFT knowledge checks for the CARSI-original 'Work Health and Safety (WHS) Fundamentals for Restoration and Cleaning Professionals' course (Wave 2, GP-853). Five module checks and a final knowledge check; 80% pass mark, 3 attempts. Options in each question share a word count. quizId binds to the course's quiz lesson. Every answer is taught in the lesson named in sourceRef and backed by the evidence ledger. DO NOT seed or publish until the founder (SME) has reviewed each question. cecHours is 0: no CEC claim is made.",
  "quizzes": [
   {
-   "quizId": "94af6268-0220-5ca7-a0b4-0bdc01665fae",
-   "lessonTitle": "Knowledge check",
-   "title": "WHS Fundamentals for Restoration and Cleaning — Knowledge Check",
-   "passPercentage": 70,
+   "quizId": "63019d5b-408e-5bb1-84fb-6ffbb8df449e",
+   "lessonTitle": "Module 1 check",
+   "title": "WHS Fundamentals for Restoration and Cleaning — Module 1 check",
+   "passPercentage": 80,
    "attemptsAllowed": 3,
    "questions": [
     {
-     "questionText": "How should you treat the guidance in this course?",
+     "questionText": "This course and your regulator's current guidance disagree. What should you do?",
      "options": [
-      "As educational, best-practice material that you must verify against current law and your WHS regulator before acting",
-      "As legally binding Australian legal advice you can rely on in court",
-      "As a licence to perform asbestos removal and confined-space entry",
-      "As a replacement for the Safety Data Sheet"
+      "Follow this course instead",
+      "Follow the regulator's guidance",
+      "Follow your employer's practice",
+      "Follow the principal contractor"
      ],
-     "correctIndex": 0,
+     "correctIndex": 1,
      "points": 1,
-     "sourceRef": "Module 0 — important notice; course disclaimer"
+     "explanation": "The official source always wins. The course is educational material and must be checked against current law and regulator guidance.",
+     "sourceRef": "Lesson 1.1"
     },
     {
-     "questionText": "In Australia, who ENFORCES work health and safety law (inspections, notices, prosecutions)?",
+     "questionText": "Does completing this course license you to remove asbestos?",
      "options": [
-      "Safe Work Australia",
-      "WorkSafe New Zealand",
-      "The Fair Work Commission",
-      "Your state or territory WHS regulator (e.g. SafeWork NSW, WorkSafe Victoria)"
+      "Only in New Zealand",
+      "Yes, for small areas",
+      "Yes, in every state",
+      "No, it is awareness"
      ],
      "correctIndex": 3,
      "points": 1,
-     "sourceRef": "Module 1; Safe Work Australia is the policy body and does not enforce — https://www.safeworkaustralia.gov.au/"
+     "explanation": "The course is general WHS awareness training. Licensed work needs the relevant units of competency and a regulator-issued licence.",
+     "sourceRef": "Lesson 1.1"
     },
     {
-     "questionText": "Which Australian jurisdiction has NOT adopted the model WHS laws and runs its own Occupational Health and Safety Act 2004?",
+     "questionText": "Which law and regulator apply to a restoration job in Christchurch?",
      "options": [
-      "New South Wales",
-      "Queensland",
-      "Victoria",
-      "Western Australia"
-     ],
-     "correctIndex": 2,
-     "points": 1,
-     "sourceRef": "Module 1; WorkSafe Victoria — https://www.worksafe.vic.gov.au/occupational-health-and-safety-act-and-regulations"
-    },
-    {
-     "questionText": "You are working on a restoration job in New Zealand. Which law and regulator govern work health and safety there?",
-     "options": [
-      "The model WHS Act, enforced by Safe Work Australia",
-      "Victoria’s Occupational Health and Safety Act 2004, enforced by WorkSafe Victoria",
-      "The Australian state WHS Act where your business is registered",
-      "The Health and Safety at Work Act 2015 (HSWA), regulated by WorkSafe New Zealand"
-     ],
-     "correctIndex": 3,
-     "points": 1,
-     "sourceRef": "Module 1; WorkSafe New Zealand — https://www.worksafe.govt.nz/laws-and-regulations/acts/hswa/"
-    },
-    {
-     "questionText": "When you apply the hierarchy of controls, where does personal protective equipment (PPE) sit?",
-     "options": [
-      "First — put PPE on before anything else",
-      "Last — after elimination, substitution, isolation, engineering and administrative controls",
-      "It is not part of the hierarchy",
-      "Equal first with elimination"
+      "Model WHS Act and SWA",
+      "HSWA 2015 and WorkSafe NZ",
+      "OHS Act and WorkSafe Victoria",
+      "NSW Act and SafeWork NSW"
      ],
      "correctIndex": 1,
      "points": 1,
-     "sourceRef": "Module 2; hierarchy of controls, PPE is the last line"
+     "explanation": "New Zealand's workplace law is the Health and Safety at Work Act 2015, and its main regulator is WorkSafe New Zealand.",
+     "sourceRef": "Lesson 1.1, 1.2"
     },
     {
-     "questionText": "You are removing 12 m² of non-friable (bonded) asbestos cement sheet from a factory. What is required (outside the ACT)?",
+     "questionText": "What is Safe Work Australia's role in the model WHS laws?",
      "options": [
-      "A Class B (or Class A) asbestos removal licence, because it is more than 10 m² of non-friable asbestos",
-      "No licence — it is bonded, not friable",
-      "Only a White Card",
-      "A Class A licence is the only option"
+      "It replaces each state regulator",
+      "It inspects sites and prosecutes",
+      "It maintains them, without enforcing",
+      "It licenses every restoration business"
+     ],
+     "correctIndex": 2,
+     "points": 1,
+     "explanation": "Safe Work Australia maintains the model WHS laws but does not regulate or enforce them. State and territory regulators enforce.",
+     "sourceRef": "Lesson 1.2"
+    },
+    {
+     "questionText": "Which Australian jurisdiction has not adopted the model WHS laws?",
+     "options": [
+      "Victoria state",
+      "Western Australia",
+      "Tasmania state",
+      "Queensland state"
      ],
      "correctIndex": 0,
      "points": 1,
-     "sourceRef": "Module 3; WHS Regulation 487 — https://www.safeworkaustralia.gov.au/safety-topic/hazards/asbestos/whs-duties (ACT: any amount needs a licence)"
+     "explanation": "Victoria runs its own Occupational Health and Safety Act 2004. Western Australia adopted the model laws from 31 March 2022.",
+     "sourceRef": "Lesson 1.2"
     },
     {
-     "questionText": "Since 1 July 2024, what is the status of engineered stone benchtops, panels and slabs in Australia?",
+     "questionText": "When did Western Australia's WHS Act 2020 and regulations commence?",
      "options": [
-      "Allowed if you wear a P2 respirator",
-      "Only banned in Victoria",
-      "Allowed for repairs but banned for new kitchens only",
-      "The manufacture, supply, processing and installation is prohibited; import prohibited from 1 January 2025"
+      "1 January 2020",
+      "1 July 2024",
+      "31 March 2022",
+      "16 September 2024"
+     ],
+     "correctIndex": 2,
+     "points": 1,
+     "explanation": "WA's Work Health and Safety Act 2020 and its regulations commenced on 31 March 2022.",
+     "sourceRef": "Lesson 1.2"
+    },
+    {
+     "questionText": "Under s 18, which factor is weighed last in deciding what is reasonably practicable?",
+     "options": [
+      "The available control methods",
+      "The degree of harm",
+      "The cost of controls",
+      "The likelihood of harm"
+     ],
+     "correctIndex": 2,
+     "points": 1,
+     "explanation": "Cost is weighed after the likelihood and severity of harm, knowledge of the hazard and the availability of controls, and counts only where grossly disproportionate.",
+     "sourceRef": "Lesson 1.3"
+    },
+    {
+     "questionText": "Several businesses share a duty on the same site. What must each do?",
+     "options": [
+      "Leave everything to builder",
+      "Notify the regulator daily",
+      "Write separate unrelated plans",
+      "Consult, cooperate and coordinate"
      ],
      "correctIndex": 3,
      "points": 1,
-     "sourceRef": "Module 3; https://www.safeworkaustralia.gov.au/safety-topic/hazards/silica/engineered-stone-ban"
+     "explanation": "Under s 46 of the model WHS Act (s 34 of HSWA), each duty holder must consult, cooperate and coordinate with the others.",
+     "sourceRef": "Lesson 1.3"
     },
     {
-     "questionText": "You must cut and grind concrete and fibre-cement during a strip-out, and the work is assessed as high-risk crystalline silica processing. Under the model WHS Regulations (outside Victoria), what must the PCBU do BEFORE work starts?",
+     "questionText": "A foreman tells an apprentice to strip sewage carpet without a respirator. What should the apprentice do?",
      "options": [
-      "Nothing extra — just wear a dust mask",
-      "Notify Safe Work Australia and wait for its approval",
-      "Prepare a written Silica Risk Control Plan, and arrange air monitoring, health monitoring and silica training",
-      "Only wet the surface"
-     ],
-     "correctIndex": 2,
-     "points": 1,
-     "sourceRef": "Module 3; crystalline silica substances regime from 1 Sep 2024 — https://www.safeworkaustralia.gov.au/media-centre/news/stronger-regulation-crystalline-silica-substances-1-september-2024"
-    },
-    {
-     "questionText": "What is the baseline respirator for mould and general fire/soot clean-up in Australia and New Zealand, and to which standard is it marked?",
-     "options": [
-      "A surgical mask, with no fit-test needed",
-      "A P2, marked to AS/NZS 1716 (fit-tested if tight-fitting)",
-      "A P1, marked to AS/NZS 1715",
-      "Any dust mask"
-     ],
-     "correctIndex": 1,
-     "points": 1,
-     "sourceRef": "Module 4; AS/NZS 1716:2012 (device), AS/NZS 1715:2009 (selection/use); specify P2 to AS/NZS 1716; WorkSafe New Zealand silica dust guidance (AS/NZS 1716 devices selected to AS/NZS 1715)"
-    },
-    {
-     "questionText": "You arrive at a flooded home with standing water and running extraction gear. What is the correct electrical-safety approach?",
-     "options": [
-      "Ensure all portable equipment and leads are protected by a 30 mA RCD — bring your own portable RCD and confirm isolation before entering standing water near live circuits",
-      "Trust the home's own power points and safety switches",
-      "Only use battery tools; mains is never safe",
-      "A 300 mA RCD on the switchboard is enough"
+      "Stop and raise it",
+      "Wear a dust mask",
+      "Finish then report it",
+      "Do as you're told"
      ],
      "correctIndex": 0,
      "points": 1,
-     "sourceRef": "Module 5; AS/NZS 3012 & AS/NZS 3760; 230 V/50 Hz; ~30 mA can be fatal"
+     "explanation": "Workers must take reasonable care for their own health and safety. An instruction that exposes them to harm is not a reasonable safety instruction.",
+     "sourceRef": "Lesson 1.3"
+    }
+   ]
+  },
+  {
+   "quizId": "457c5b0a-d6f6-5d2d-9a61-f4fddf7ae2d6",
+   "lessonTitle": "Module 2 check",
+   "title": "WHS Fundamentals for Restoration and Cleaning — Module 2 check",
+   "passPercentage": 80,
+   "attemptsAllowed": 3,
+   "questions": [
+    {
+     "questionText": "Why is PPE the last control in the hierarchy?",
+     "options": [
+      "It is the least comfortable",
+      "It replaces all engineering controls",
+      "It protects only the wearer",
+      "It costs the most overall"
+     ],
+     "correctIndex": 2,
+     "points": 1,
+     "explanation": "PPE protects only the person wearing it, and only if it is the right type, fits and is worn correctly. Higher controls do not rely on that.",
+     "sourceRef": "Lesson 2.1"
     },
     {
-     "questionText": "A saturated subfloor with sewage needs entry. What must be in place before anyone goes in?",
+     "questionText": "Which of these is a situation in which controls must be reviewed under r 38?",
      "options": [
-      "Just a P2 mask",
-      "Nothing if it is only a small space",
-      "A White Card",
-      "A confined-space risk assessment, entry permit, atmospheric testing, ventilation, a standby person and a rescue plan (AS/NZS 2865 + Confined Spaces COP)"
+      "The annual review date arrives",
+      "The insurer approves the scope",
+      "The job runs over budget",
+      "A new hazard is identified"
      ],
      "correctIndex": 3,
      "points": 1,
-     "sourceRef": "Module 5; AS/NZS 2865:2009 (Amd 1:2025) + Safe Work Australia Confined Spaces Code of Practice — no entry without a rescue plan"
+     "explanation": "Reviews are required when a control does not work, before a change likely to create a new risk, when a new hazard is identified, when consultation indicates, and on request by an HSR.",
+     "sourceRef": "Lesson 2.1"
     },
     {
-     "questionText": "Mould is present on a water-damaged job. What is the correct drying approach?",
+     "questionText": "In New Zealand, which regulations set the order of controls after elimination?",
      "options": [
-      "Run air movers immediately to dry fastest",
-      "Fog with antimicrobial and leave it",
-      "Use air-filtration devices and dehumidifiers, and do NOT run air movers (which aerosolise spores) until the area is contained and cleared to Condition 1",
-      "Open all windows and use pedestal fans"
-     ],
-     "correctIndex": 2,
-     "points": 1,
-     "sourceRef": "Module 5; WHS duty + enHealth guidance + ANSI/IICRC S520:2024 as industry method; contain first, HEPA negative air"
-    },
-    {
-     "questionText": "A worker is taken to hospital as an in-patient after an incident on site. What are your duties?",
-     "options": [
-      "Log it internally and continue work",
-      "Notify your state/territory WHS regulator immediately, keep records for at least 5 years, and preserve the incident site until an inspector or the regulator directs otherwise",
-      "Report to Safe Work Australia within 30 days",
-      "Only notify if the worker does not return the next day"
-     ],
-     "correctIndex": 1,
-     "points": 1,
-     "sourceRef": "Module 7; notifiable incidents (model WHS Act ss.35–39) + site preservation (s.39)"
-    },
-    {
-     "questionText": "On a New Zealand sewage clean-up, a worker contracts a serious infection from contact with bodily substances, and the work was a significant contributing factor. What applies under HSWA?",
-     "options": [
-      "Nothing — only physical injuries can be notifiable",
-      "Report it to Safe Work Australia within 30 days",
-      "It is a notifiable illness: notify WorkSafe New Zealand as soon as possible, preserve the site and keep a record for at least 5 years",
-      "Only notify if the worker is off work for 15 days or more"
-     ],
-     "correctIndex": 2,
-     "points": 1,
-     "sourceRef": "Module 7; HSWA ss 23, 25, 55–57 — https://www.legislation.govt.nz/act/public/2015/0070/latest/whole.html ; https://www.worksafe.govt.nz/notifications/what-events-need-to-be-notified/"
-    },
-    {
-     "questionText": "On the checklist, the answer for item 9 (access issues) is left blank. How should the record read?",
-     "options": [
-      "No, because nothing was reported",
-      "Not checked, and the item is open until someone looks on site",
-      "Yes, because blanks are treated as the safe answer",
-      "Not applicable"
-     ],
-     "correctIndex": 1,
-     "points": 1,
-     "explanation": "A blank is never a No. If nobody has looked, the record says not checked, and the job is not ready to plan around that item.",
-     "sourceRef": "Module 5; Site conditions checklist lesson (CARSI-original best practice; legal and guidance references in evidence ledger WHS-165 to WHS-171)"
-    },
-    {
-     "questionText": "At intake, the client says over the phone that the power is on. What do you record?",
-     "options": [
-      "Power on, confirmed",
-      "Power on, reported but not confirmed, until you check the switchboard on site",
-      "Nothing, because phone answers are not recorded",
-      "Power off, to be safe"
-     ],
-     "correctIndex": 1,
-     "points": 1,
-     "explanation": "A phone answer is a lead, not a fact. It stays reported, not confirmed, until you check it on site.",
-     "sourceRef": "Module 5; Site conditions checklist lesson (CARSI-original best practice; legal and guidance references in evidence ledger WHS-165 to WHS-171)"
-    },
-    {
-     "questionText": "A fire claim is booked for a house with ducted heating and ducted air conditioning. What does the checklist trigger?",
-     "options": [
-      "Nothing, because the fire was in the kitchen",
-      "Run the system to clear the smoke",
-      "A HVAC and duct inspection to assess the system, and do not run it until it is assessed",
-      "Clean only the rooms that burned"
-     ],
-     "correctIndex": 2,
-     "points": 1,
-     "explanation": "Ducts can carry soot and smoke residue to rooms the fire never touched. Suggest an inspection to assess the system and keep it switched off until then. Cleaning depends on what the inspection finds.",
-     "sourceRef": "Module 5; Site conditions checklist lesson (CARSI-original best practice; legal and guidance references in evidence ledger WHS-165 to WHS-171)"
-    },
-    {
-     "questionText": "The power to the property is off and the job needs drying equipment. What is the correct next step?",
-     "options": [
-      "Reconnect the supply yourself at the switchboard",
-      "Arrange a generator, and have an electrician check the installation before power is reconnected",
-      "Skip the drying equipment",
-      "Run leads from the neighbour's house"
-     ],
-     "correctIndex": 1,
-     "points": 1,
-     "explanation": "Power off plus power required means generator hire. Never reconnect a flooded or fire-damaged supply yourself: an electrician checks it first.",
-     "sourceRef": "Module 5; Site conditions checklist lesson (CARSI-original best practice; legal and guidance references in evidence ledger WHS-165 to WHS-171)"
-    },
-    {
-     "questionText": "At the initial inspection you see glassware, tubing, chemical containers and blacked-out windows. What do you do?",
-     "options": [
-      "Photograph everything up close and start the clean-up",
-      "Carry on with the inspection of the other rooms",
-      "Stop: leave, touch nothing, notify the police, phone the insurer directly, and do no work until a specialist assessment",
-      "Open the windows to ventilate the house"
-     ],
-     "correctIndex": 2,
-     "points": 1,
-     "explanation": "Signs of drug manufacture are a STOP item. Leave, touch nothing, notify the police and phone the insurer directly. Written reports never name what you saw; they state only that work is suspended pending a specialist contamination assessment.",
-     "sourceRef": "Module 5; Site conditions checklist lesson (CARSI-original best practice; legal and guidance references in evidence ledger WHS-165 to WHS-171)"
-    },
-    {
-     "questionText": "Neighbours tell you there have been several break-ins on this street recently. What does the checklist trigger, and where does it go?",
-     "options": [
-      "Two-person attendance and overnight equipment security, recorded in the internal job record only",
-      "A warning to the homeowner in the insurer report",
-      "Refusing the job",
-      "Nothing, because it is only a rumour"
+      "General Risk and Workplace Management Regulations",
+      "Hazardous Substances Classification and Labelling Notices",
+      "Residential Tenancies Methamphetamine Contamination Regulations 2026",
+      "Electricity Safety and Supply Standard Regulations"
      ],
      "correctIndex": 0,
      "points": 1,
-     "explanation": "A known higher-risk area triggers two-person attendance and overnight security. Item 17 is internal only, so it stays out of client and insurer reports. Say only the consequence, such as two-person attendance required.",
-     "sourceRef": "Module 5; Site conditions checklist lesson (CARSI-original best practice; legal and guidance references in evidence ledger WHS-165 to WHS-171)"
+     "explanation": "The Health and Safety at Work (General Risk and Workplace Management) Regulations 2016, r 6, set substitution, isolation, engineering, administrative controls, then PPE.",
+     "sourceRef": "Lesson 2.1"
     },
     {
-     "questionText": "The job includes fixing a roof leak and removing wet ceiling sheets from a stairwell. What is the first requirement before work starts?",
+     "questionText": "A SWMS is required before which work?",
      "options": [
-      "Start with the ceiling and use the roof later",
-      "Falls controls, plus a safe work method statement if it is high risk construction work; check your state or territory rule",
-      "A single ladder and a spotter",
-      "Nothing, if the roof is below 3 metres"
+      "Every office cleaning shift",
+      "Moving contents into storage",
+      "Any carpet cleaning job",
+      "High-risk construction work tasks"
+     ],
+     "correctIndex": 3,
+     "points": 1,
+     "explanation": "A PCBU must prepare a SWMS, or ensure one has been prepared, before high-risk construction work starts.",
+     "sourceRef": "Lesson 2.2"
+    },
+    {
+     "questionText": "What must happen if high-risk construction work is not being done as the SWMS describes?",
+     "options": [
+      "Continue but add a note",
+      "Finish then update the SWMS",
+      "Stop the work when safe",
+      "Supervise the crew more closely"
+     ],
+     "correctIndex": 2,
+     "points": 1,
+     "explanation": "Under r 300 the work must be stopped immediately or as soon as it is safe to do so.",
+     "sourceRef": "Lesson 2.2"
+    },
+    {
+     "questionText": "Under the model WHS Regulations, what fall distance makes construction work high-risk construction work?",
+     "options": [
+      "More than 3 metres",
+      "More than 2 metres",
+      "More than 5 metres",
+      "More than 1 metre"
      ],
      "correctIndex": 1,
      "points": 1,
-     "explanation": "Every height task needs falls controls before work begins. A safe work method statement is required where the task is high risk construction work, for example a fall risk of more than 2 metres (the model WHS Regulations rule, regulations 291 and 299; Victoria has the same trigger in its OHS Regulations 2017, regulations 322 and 327). In New Zealand any fall risk from any height must be managed. The falls rules differ by state and territory, so check the current rule for your jurisdiction.",
-     "sourceRef": "Module 5; Site conditions checklist lesson (CARSI-original best practice; legal and guidance references in evidence ledger WHS-165 to WHS-171)"
+     "explanation": "High-risk construction work includes construction work that involves a risk of a person falling more than 2 metres.",
+     "sourceRef": "Lesson 2.2"
     },
     {
-     "questionText": "There is no room on the property for a skip bin and the street is narrow. What do you do?",
+     "questionText": "What are the three possible states for every item on the site conditions checklist?",
      "options": [
-      "Place the skip on the road without checking",
-      "Plan an alternative such as a trailer or cage tipper, or check whether your local council requires a permit for a skip on the road",
-      "Cancel the job",
-      "Put the waste in the neighbour's bin"
+      "Checked, reported, not checked",
+      "Safe, unsafe, partly safe",
+      "Open, closed, pending review",
+      "Good, average, poor quality"
+     ],
+     "correctIndex": 0,
+     "points": 1,
+     "explanation": "Each item is Yes or No checked on site, reported but not confirmed, or not checked. A blank is never a No.",
+     "sourceRef": "Lesson 2.3"
+    },
+    {
+     "questionText": "Which three checklist items stop the job on the spot?",
+     "options": [
+      "Items 12, 13 and 14",
+      "Items 1, 8 and 19",
+      "Items 2, 3 and 15",
+      "Items 4, 6 and 10"
+     ],
+     "correctIndex": 2,
+     "points": 1,
+     "explanation": "Not safe to enter (2), not safe to work in (3) and signs of drug manufacture (15) trigger the STOP procedure.",
+     "sourceRef": "Lesson 2.3"
+    },
+    {
+     "questionText": "Where does information about a known higher-risk area (item 17) belong?",
+     "options": [
+      "Internal job record only",
+      "The insurer's written report",
+      "The homeowner's written summary",
+      "The client's written report"
+     ],
+     "correctIndex": 0,
+     "points": 1,
+     "explanation": "Items 15 to 17 are crew-safety information. Outward documents state only the consequence, such as two-person attendance required.",
+     "sourceRef": "Lesson 2.3"
+    }
+   ]
+  },
+  {
+   "quizId": "d6dc084a-2512-53d5-943c-9176e0c61c82",
+   "lessonTitle": "Module 3 check",
+   "title": "WHS Fundamentals for Restoration and Cleaning — Module 3 check",
+   "passPercentage": 80,
+   "attemptsAllowed": 3,
+   "questions": [
+    {
+     "questionText": "In Australia, a workplace in a building built before which date needs an asbestos register?",
+     "options": [
+      "31 December 2003",
+      "31 December 1979",
+      "1 July 2024",
+      "1 January 2000"
+     ],
+     "correctIndex": 0,
+     "points": 1,
+     "explanation": "Under the model regulations, workplaces in buildings constructed before 31 December 2003 need a register (in Queensland, before 31 December 1989).",
+     "sourceRef": "Lesson 3.1"
+    },
+    {
+     "questionText": "Outside the ACT, what is the most non-friable asbestos that may be removed without a licence?",
+     "options": [
+      "20 square metres",
+      "5 square metres",
+      "10 square metres",
+      "50 square metres"
+     ],
+     "correctIndex": 2,
+     "points": 1,
+     "explanation": "No licence is needed for 10 m² or less of non-friable asbestos, except in the ACT where any amount needs a licence. Friable asbestos always needs Class A.",
+     "sourceRef": "Lesson 3.1"
+    },
+    {
+     "questionText": "Why must fire-damaged cement sheet be treated as the higher risk?",
+     "options": [
+      "It contains more asbestos",
+      "It may become friable",
+      "The insurer requires it",
+      "Regulators must inspect it"
      ],
      "correctIndex": 1,
      "points": 1,
-     "explanation": "No skip space triggers an alternative or a permit check. Council permit rules vary, so check the current rule with the local council.",
-     "sourceRef": "Module 5; Site conditions checklist lesson (CARSI-original best practice; legal and guidance references in evidence ledger WHS-165 to WHS-171)"
+     "explanation": "WorkSafe Victoria warns that non-friable asbestos may become friable through work processes, chemical degradation or fire damage.",
+     "sourceRef": "Lesson 3.1"
+    },
+    {
+     "questionText": "Since what date has installing engineered stone benchtops been banned in Australia?",
+     "options": [
+      "1 December 2026",
+      "1 September 2024",
+      "1 July 2024",
+      "1 January 2025"
+     ],
+     "correctIndex": 2,
+     "points": 1,
+     "explanation": "The manufacture, supply, processing and installation of engineered stone has been prohibited since 1 July 2024. Imports were banned from 1 January 2025.",
+     "sourceRef": "Lesson 3.2"
+    },
+    {
+     "questionText": "What is New Zealand's workplace exposure standard for respirable crystalline silica?",
+     "options": [
+      "0.50 mg/m³",
+      "0.10 mg/m³",
+      "0.025 mg/m³",
+      "0.05 mg/m³"
+     ],
+     "correctIndex": 2,
+     "points": 1,
+     "explanation": "WorkSafe New Zealand lowered the WES for respirable crystalline silica to 0.025 mg/m³ in November 2023. Australia's limit stayed at 0.05 mg/m³.",
+     "sourceRef": "Lesson 3.2"
+    },
+    {
+     "questionText": "Why should a legacy engineered stone benchtop be removed whole rather than cut?",
+     "options": [
+      "Cutting voids the insurance",
+      "Cutting damages the cabinetry",
+      "Cutting makes silica dust",
+      "Cutting is always banned"
+     ],
+     "correctIndex": 2,
+     "points": 1,
+     "explanation": "Avoiding dry cutting removes the main source of respirable crystalline silica. Where cutting cannot be avoided, it must be controlled processing.",
+     "sourceRef": "Lesson 3.2"
+    },
+    {
+     "questionText": "In Australia, at what blood-lead level must a worker (not a female of reproductive capacity) be removed from lead-risk work?",
+     "options": [
+      "20 µg/dL",
+      "40 µg/dL",
+      "30 µg/dL",
+      "10 µg/dL"
+     ],
+     "correctIndex": 2,
+     "points": 1,
+     "explanation": "Removal is at 30 µg/dL (10 µg/dL for females of reproductive capacity). Return is allowed only below 20 µg/dL (5 µg/dL).",
+     "sourceRef": "Lesson 3.3"
+    },
+    {
+     "questionText": "What must a chemical you decant into a spray bottle on site carry?",
+     "options": [
+      "A handwritten name only",
+      "A GHS 7 label",
+      "A colour code only",
+      "The SDS taped on"
+     ],
+     "correctIndex": 1,
+     "points": 1,
+     "explanation": "Every container, including anything decanted or mixed on site, must be labelled under GHS 7.",
+     "sourceRef": "Lesson 3.3"
+    },
+    {
+     "questionText": "Which number gives poisons advice in New Zealand?",
+     "options": [
+      "0800 030 040",
+      "13 10 50",
+      "0800 764 766",
+      "13 11 26"
+     ],
+     "correctIndex": 2,
+     "points": 1,
+     "explanation": "The National Poisons Centre is 0800 POISON (0800 764 766). 13 11 26 is Australia's Poisons Information Centre; 0800 030 040 is WorkSafe New Zealand.",
+     "sourceRef": "Lesson 3.3"
+    }
+   ]
+  },
+  {
+   "quizId": "7af9f34f-6fef-5f0d-ba03-2864b6b6f24a",
+   "lessonTitle": "Module 4 check",
+   "title": "WHS Fundamentals for Restoration and Cleaning — Module 4 check",
+   "passPercentage": 80,
+   "attemptsAllowed": 3,
+   "questions": [
+    {
+     "questionText": "According to SafeWork SA, how is full P3 protection achieved?",
+     "options": [
+      "In any disposable mask",
+      "With two P2 masks",
+      "In a full-face respirator",
+      "With a cloth mask"
+     ],
+     "correctIndex": 2,
+     "points": 1,
+     "explanation": "SafeWork SA notes that P3 protection can only be achieved if the P3 filter is used in a full-face respirator.",
+     "sourceRef": "Lesson 4.1"
+    },
+    {
+     "questionText": "What is the difference between a fit test and a fit check?",
+     "options": [
+      "They are exactly the same thing",
+      "Test each day; check every year",
+      "Test before use; check each wear",
+      "Check before use; test each wear"
+     ],
+     "correctIndex": 2,
+     "points": 1,
+     "explanation": "A worker must pass a fit test before first wearing a tight-fitting respirator; a fit check is done every time it is put on.",
+     "sourceRef": "Lesson 4.1"
+    },
+    {
+     "questionText": "Do particulate filters protect against solvent vapour?",
+     "options": [
+      "No, vapours pass through",
+      "Only when kept wet",
+      "Yes, P2 stops vapours",
+      "Yes, P1 stops vapours"
+     ],
+     "correctIndex": 0,
+     "points": 1,
+     "explanation": "SafeWork SA says particulate filters do not protect against gases or vapours such as solvent vapour. A gas or vapour filter is chosen from the SDS.",
+     "sourceRef": "Lesson 4.1"
+    },
+    {
+     "questionText": "Who must provide PPE to workers under the model WHS Regulations?",
+     "options": [
+      "The insurer on each claim",
+      "The PCBU directing the work",
+      "Each worker for themselves only",
+      "The property owner every time"
+     ],
+     "correctIndex": 1,
+     "points": 1,
+     "explanation": "Under r 44 the PCBU that directs the work must provide the PPE, unless another PCBU has provided it.",
+     "sourceRef": "Lesson 4.2"
+    },
+    {
+     "questionText": "May a business charge a worker for a respirator in Australia?",
+     "options": [
+      "Only for casual workers",
+      "Yes, through payroll deductions",
+      "Yes, for replacement masks",
+      "No, levies are prohibited"
+     ],
+     "correctIndex": 3,
+     "points": 1,
+     "explanation": "Section 273 of the model WHS Act prohibits a PCBU imposing a levy or charge on a worker for anything done or provided for health and safety. New Zealand has the same rule.",
+     "sourceRef": "Lesson 4.2"
+    },
+    {
+     "questionText": "What does Safe Work Australia's heat guide say about heavy protective clothing and masks?",
+     "options": [
+      "They let sweat evaporate more freely",
+      "They reduce sweating and fluid loss",
+      "They trap heat near the body",
+      "They matter only above 35 °C"
+     ],
+     "correctIndex": 2,
+     "points": 1,
+     "explanation": "The guide notes heavy protective clothing and masks can trap heat close to the body, so heat controls are added to the job plan.",
+     "sourceRef": "Lesson 4.2"
+    },
+    {
+     "questionText": "Why do people and equipment move one way through the work zones?",
+     "options": [
+      "To keep contamination contained inside",
+      "To speed up equipment changeovers",
+      "To meet the insurer's requirements",
+      "To keep fire exits clear"
+     ],
+     "correctIndex": 0,
+     "points": 1,
+     "explanation": "One-way movement through a transition zone stops contamination walking into clean areas, common corridors and vehicles.",
+     "sourceRef": "Lesson 4.3"
+    },
+    {
+     "questionText": "What must happen before a surface is disinfected?",
+     "options": [
+      "Thorough drying first",
+      "Detergent cleaning first",
+      "Antimicrobial fogging first",
+      "Bleach pre-spray first"
+     ],
+     "correctIndex": 1,
+     "points": 1,
+     "explanation": "Australian infection-control guidance says disinfection should always follow, and be in addition to, detergent cleaning.",
+     "sourceRef": "Lesson 4.3"
+    },
+    {
+     "questionText": "According to the ACCC, what must a business be able to do with any claim it advertises?",
+     "options": [
+      "Register the claim",
+      "Prove the claim",
+      "Explain the claim",
+      "Footnote the claim"
+     ],
+     "correctIndex": 1,
+     "points": 1,
+     "explanation": "The ACCC says a business must be able to prove any claim it advertises, and claims should be true, accurate and based on reasonable grounds.",
+     "sourceRef": "Lesson 4.3"
+    }
+   ]
+  },
+  {
+   "quizId": "f43c58f0-e5af-53d5-a349-74492491a127",
+   "lessonTitle": "Module 5 check",
+   "title": "WHS Fundamentals for Restoration and Cleaning — Module 5 check",
+   "passPercentage": 80,
+   "attemptsAllowed": 3,
+   "questions": [
+    {
+     "questionText": "What is the maximum tripping current for an RCD protecting equipment in wet conditions under the WHS Regulations?",
+     "options": [
+      "300 milliamps",
+      "10 amps",
+      "100 milliamps",
+      "30 milliamps"
+     ],
+     "correctIndex": 3,
+     "points": 1,
+     "explanation": "Under r 164, equipment on a socket outlet of 20 A or less in wet or hostile conditions must be protected by an RCD tripping at no more than 30 mA.",
+     "sourceRef": "Lesson 5.1"
+    },
+    {
+     "questionText": "The lights work in one room of a flooded house. What does that tell you about the installation?",
+     "options": [
+      "The switchboard is dry",
+      "Nothing about its safety",
+      "The RCDs are working",
+      "That circuit is safe"
+     ],
+     "correctIndex": 1,
+     "points": 1,
+     "explanation": "Treat every circuit as live and unsafe until a licensed electrician has inspected and confirmed the installation.",
+     "sourceRef": "Lesson 5.1"
+    },
+    {
+     "questionText": "Where should a portable generator be run?",
+     "options": [
+      "Indoors with a large fan",
+      "Inside the garage, door open",
+      "In the subfloor, near pumps",
+      "Outdoors, well away from openings"
+     ],
+     "correctIndex": 3,
+     "points": 1,
+     "explanation": "NT WorkSafe advises generators should never run indoors or in enclosed or semi-enclosed areas, even if ventilated, because of carbon monoxide.",
+     "sourceRef": "Lesson 5.1"
+    },
+    {
+     "questionText": "Which set of controls must be in place before anyone enters a confined space?",
+     "options": [
+      "Radio, ladder, torch, gloves",
+      "Permit, testing, standby, rescue",
+      "Respirator, harness, lighting, radio",
+      "Permit, signage, fan, gloves"
+     ],
+     "correctIndex": 1,
+     "points": 1,
+     "explanation": "Entry needs a written permit, atmospheric testing, a standby person in communication and first aid and rescue procedures in place.",
+     "sourceRef": "Lesson 5.2"
+    },
+    {
+     "questionText": "What does the standby person do during confined space entry?",
+     "options": [
+      "Tests air once then departs",
+      "Works inside beside the entrant",
+      "Monitors and communicates from outside",
+      "Leaves to fetch more equipment"
+     ],
+     "correctIndex": 2,
+     "points": 1,
+     "explanation": "The system of work includes continuous communication with the worker from outside and monitoring by a standby person in the vicinity (r 69).",
+     "sourceRef": "Lesson 5.2"
+    },
+    {
+     "questionText": "What is the first step in dealing with mould on a water-damaged wall?",
+     "options": [
+      "Sand the wall lining",
+      "Run air movers directly",
+      "Spray it with bleach",
+      "Control the moisture source"
+     ],
+     "correctIndex": 3,
+     "points": 1,
+     "explanation": "Control moisture first, then contain the area, then remove the mould with methods that keep spores contained.",
+     "sourceRef": "Lesson 5.2"
+    },
+    {
+     "questionText": "What does Safe Work Australia's heat guide say about acclimatisation?",
+     "options": [
+      "It is not reliable",
+      "It replaces rest breaks",
+      "It takes one day",
+      "It lasts all summer"
+     ],
+     "correctIndex": 0,
+     "points": 1,
+     "explanation": "The guide says the body's ability to adapt is limited and acclimatisation is not a reliable control.",
+     "sourceRef": "Lesson 5.3"
+    },
+    {
+     "questionText": "What order of fall controls do the model WHS Regulations require where a fall risk remains?",
+     "options": [
+      "Positioning, arrest, then prevention",
+      "Prevention, positioning, then arrest",
+      "Arrest, positioning, then prevention",
+      "Arrest only, then signage"
+     ],
+     "correctIndex": 1,
+     "points": 1,
+     "explanation": "Regulation 79 requires a fall prevention device if reasonably practicable, otherwise a work positioning system, otherwise a fall arrest system.",
+     "sourceRef": "Lesson 5.3"
+    },
+    {
+     "questionText": "What are the two parts of the Australian noise exposure standard?",
+     "options": [
+      "70 dB(A) 8-hour, 120 dB(C) peak",
+      "85 dB(A) 8-hour, 140 dB(C) peak",
+      "90 dB(A) 4-hour, 150 dB(C) peak",
+      "80 dB(A) 1-hour, 100 dB(C) peak"
+     ],
+     "correctIndex": 1,
+     "points": 1,
+     "explanation": "The exposure standard is LAeq,8h 85 dB(A) and LC,peak 140 dB(C). New Zealand uses the same levels.",
+     "sourceRef": "Lesson 5.3"
+    }
+   ]
+  },
+  {
+   "quizId": "94af6268-0220-5ca7-a0b4-0bdc01665fae",
+   "lessonTitle": "Final knowledge check",
+   "title": "WHS Fundamentals for Restoration and Cleaning — Final knowledge check",
+   "passPercentage": 80,
+   "attemptsAllowed": 3,
+   "questions": [
+    {
+     "questionText": "What must a first aid arrangement provide under r 42 of the model WHS Regulations?",
+     "options": [
+      "A defibrillator on every job site",
+      "A first aid kit in vehicles",
+      "An emergency number posted on site",
+      "Equipment, access and trained first aiders"
+     ],
+     "correctIndex": 3,
+     "points": 1,
+     "explanation": "The PCBU must provide first aid equipment, ensure each worker can access it, and ensure an adequate number of workers are trained in first aid.",
+     "sourceRef": "Lesson 6.1"
+    },
+    {
+     "questionText": "Which of these must an emergency plan provide for under r 43?",
+     "options": [
+      "Return-to-work procedures",
+      "Evacuation procedures",
+      "Insurance-claim procedures",
+      "Waste-disposal procedures"
+     ],
+     "correctIndex": 1,
+     "points": 1,
+     "explanation": "The plan must provide for an effective response, evacuation, notifying emergency services at the earliest opportunity, medical treatment and assistance, and testing.",
+     "sourceRef": "Lesson 6.1"
+    },
+    {
+     "questionText": "Why does a remote farm job change the first aid plan?",
+     "options": [
+      "The farmer must provide it",
+      "Fewer first aiders are needed",
+      "Treatment may be far away",
+      "The client's kit covers everyone"
+     ],
+     "correctIndex": 2,
+     "points": 1,
+     "explanation": "Distance to treatment means a first aider may care for an injured person for an hour or more, which changes the kit, training and communications.",
+     "sourceRef": "Lesson 6.1"
+    },
+    {
+     "questionText": "Which are the three categories of notifiable incident under the model WHS Act?",
+     "options": [
+      "Death, serious injury, dangerous incident",
+      "Death, lost-time injury, near miss",
+      "Serious injury, near miss, damage",
+      "Death, first-aid injury, hazard report"
+     ],
+     "correctIndex": 0,
+     "points": 1,
+     "explanation": "The categories are the death of a person, a serious injury or illness, and a dangerous incident.",
+     "sourceRef": "Lesson 6.2"
+    },
+    {
+     "questionText": "When must an Australian PCBU notify the regulator of a notifiable incident?",
+     "options": [
+      "Once the client consents",
+      "Immediately after becoming aware",
+      "Within seven days afterwards",
+      "After all work ends"
+     ],
+     "correctIndex": 1,
+     "points": 1,
+     "explanation": "The PCBU must notify the regulator immediately after becoming aware of a notifiable incident.",
+     "sourceRef": "Lesson 6.2"
+    },
+    {
+     "questionText": "Before an inspector arrives, which action at an incident site is allowed?",
+     "options": [
+      "Helping an injured person",
+      "Restarting the drying equipment",
+      "Repairing the broken ladder",
+      "Cleaning up all debris"
+     ],
+     "correctIndex": 0,
+     "points": 1,
+     "explanation": "The site must be preserved, except to help an injured person, remove a deceased person, make the site safe, or as directed by police or the regulator.",
+     "sourceRef": "Lesson 6.2"
+    },
+    {
+     "questionText": "For how long must records of notifiable incidents be kept?",
+     "options": [
+      "At least 6 months",
+      "At least 5 years",
+      "At least 1 year",
+      "Until the job ends"
+     ],
+     "correctIndex": 1,
+     "points": 1,
+     "explanation": "Records of notifiable incidents must be kept for at least 5 years in Australia and New Zealand.",
+     "sourceRef": "Lesson 6.2"
+    },
+    {
+     "questionText": "Which work-related illness is notifiable in New Zealand and important for sewage work?",
+     "options": [
+      "A heat rash",
+      "A sprained wrist",
+      "A serious infection",
+      "A minor cut"
+     ],
+     "correctIndex": 2,
+     "points": 1,
+     "explanation": "HSWA s 23 includes a serious infection to which work is a significant contributing factor, including work with micro-organisms or human blood or bodily substances.",
+     "sourceRef": "Lesson 6.2"
+    },
+    {
+     "questionText": "Which number do you phone to notify WorkSafe New Zealand of a work death?",
+     "options": [
+      "13 10 50",
+      "13 11 26",
+      "0800 030 040",
+      "0800 764 766"
+     ],
+     "correctIndex": 2,
+     "points": 1,
+     "explanation": "For a work death, notify WorkSafe New Zealand immediately on 0800 030 040 (24/7). In an emergency call 111.",
+     "sourceRef": "Lesson 6.2"
+    },
+    {
+     "questionText": "Which of these rules is Australian only and does not apply in New Zealand?",
+     "options": [
+      "The engineered stone ban",
+      "Providing first aid equipment",
+      "Notifying a work death",
+      "Preserving an incident site"
+     ],
+     "correctIndex": 0,
+     "points": 1,
+     "explanation": "The engineered stone ban, the SWMS, the White Card and industrial manslaughter are Australian rules. In New Zealand, follow HSWA duties and WorkSafe guidance.",
+     "sourceRef": "Lesson 6.3"
+    },
+    {
+     "questionText": "What changed for Australian exposure standards on 1 December 2026?",
+     "options": [
+      "They moved into codes",
+      "They became exposure limits",
+      "They were all halved",
+      "They became optional guidance"
+     ],
+     "correctIndex": 1,
+     "points": 1,
+     "explanation": "Workplace exposure standards (WES) became workplace exposure limits (WEL) on 1 December 2026. The silica limit stayed at 0.05 mg/m³.",
+     "sourceRef": "Lesson 6.3"
+    },
+    {
+     "questionText": "Which training must a worker complete before doing construction work in Australia?",
+     "options": [
+      "Elevated work platform training",
+      "General construction induction training",
+      "Advanced asbestos removal training",
+      "Confined space rescue training"
+     ],
+     "correctIndex": 1,
+     "points": 1,
+     "explanation": "A person must not direct or allow a worker to do construction work unless they have completed general construction induction training (the White Card, CPCWHS1001).",
+     "sourceRef": "Lesson 2.2"
+    },
+    {
+     "questionText": "In New Zealand, buildings built before which date are likely to contain asbestos?",
+     "options": [
+      "31 December 2003",
+      "1 January 1990",
+      "1 October 2016",
+      "1 January 2000"
+     ],
+     "correctIndex": 3,
+     "points": 1,
+     "explanation": "WorkSafe New Zealand advises buildings built before 1 January 2000 are likely to contain asbestos.",
+     "sourceRef": "Lesson 3.1"
+    },
+    {
+     "questionText": "Under the model WHS Regulations, what makes a material a crystalline silica substance?",
+     "options": [
+      "At least 1% crystalline silica",
+      "Any material containing some cement",
+      "At least 5% crystalline silica",
+      "At least 10% crystalline silica"
+     ],
+     "correctIndex": 0,
+     "points": 1,
+     "explanation": "A crystalline silica substance is a material containing at least 1% crystalline silica, which includes concrete, brick, tile and natural stone.",
+     "sourceRef": "Lesson 3.2"
+    },
+    {
+     "questionText": "In New Zealand, at what fall height must construction work be notified to WorkSafe 24 hours ahead?",
+     "options": [
+      "10 metres or more",
+      "2 metres or more",
+      "1 metre or more",
+      "5 metres or more"
+     ],
+     "correctIndex": 3,
+     "points": 1,
+     "explanation": "Construction work with a risk of falling 5 m or more must be notified at least 24 hours before it starts, with exclusions and an emergency exception.",
+     "sourceRef": "Lesson 2.2, 5.3"
     }
    ]
   }

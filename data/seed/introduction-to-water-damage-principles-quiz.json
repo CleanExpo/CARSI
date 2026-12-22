@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-water-damage-principles",
+  "disclaimer": "Educational assessment. This is a CARSI course and a CARSI credential, written as original Australian training.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026). Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "c41b92f8-eb5b-46ee-a490-283e7f8edb4c",
+      "lessonTitle": "Course knowledge check",
+      "title": "Introduction to Water Damage Principles — Knowledge Check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "In the hierarchy of controls, which control comes first and which comes last?",
+          "options": [
+            "Substitution first, PPE last",
+            "Elimination first, training last",
+            "Elimination first, PPE last",
+            "Engineering first, PPE last"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M1 — Module 1: Safety and Health",
+          "sourceQuote": "You identify every hazard before commencing work, you assess the risk each one presents, and you apply controls from the hierarchy: elimination first, then substitution, isolation, engineering controls, administrative controls, and PPE last.",
+          "explanation": "Controls are applied from elimination first, then substitution, isolation, engineering and administrative controls, with PPE last."
+        },
+        {
+          "questionText": "You have used an antimicrobial product a hundred times. What must you still do in a new environment?",
+          "options": [
+            "Carry out a risk assessment first",
+            "Check the product's expiry date first",
+            "Reuse the PPE from last time",
+            "Apply a lower dose indoors only"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M1 — Module 1: Safety and Health",
+          "sourceQuote": "You must have a current SDS accessible for every product on site, you must carry out a risk assessment before using a product in a new environment, and you must use the PPE specified in that SDS.",
+          "explanation": "The environment changes the risk. A product that is low-risk outdoors may be a serious inhalation hazard in a small unventilated bathroom, so the SDS risk assessment is repeated."
+        },
+        {
+          "questionText": "On a Category 2 loss, what comes before the active drying phase?",
+          "options": [
+            "Running air movers to speed evaporation",
+            "Closing the job with clearance paperwork",
+            "Removing all contents from the property",
+            "Cleaning and antimicrobial treatment of surfaces"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M2 — Module 2: Remediation",
+          "sourceQuote": "The rule is clean before you dry, every time.",
+          "explanation": "Drying contaminated surfaces concentrates contaminants as moisture evaporates, so you clean and treat first."
+        },
+        {
+          "questionText": "Which marks the completion of remediation?",
+          "options": [
+            "Equipment collected and invoice sent today",
+            "Readings, air assessment, and clearance documentation",
+            "Floor surfaces that feel dry again",
+            "The homeowner confirming they are happy"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M2 — Module 2: Remediation",
+          "sourceQuote": "It is complete when your moisture readings across all affected materials confirm that pre-loss equilibrium moisture content has been achieved, when post-remediation air quality assessment confirms acceptable conditions, and when clearance documentation has been issued.",
+          "explanation": "Collecting equipment does not finish the job. Documented readings, air assessment and clearance prove it was done to standard."
+        },
+        {
+          "questionText": "Which reading shows the absolute moisture content of air, regardless of temperature?",
+          "options": [
+            "Dry bulb temperature",
+            "Grains per kilogram",
+            "Relative humidity percentage",
+            "Moisture content percentage"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M3 — Module 3: Psychrometrics",
+          "sourceQuote": "The three variables you will use most are dry bulb temperature (your standard air temp reading), relative humidity (how much moisture the air is holding as a percentage of the maximum it could hold at that temperature), and grains per kilogram (the absolute moisture content of the air, regardless of temperature).",
+          "explanation": "Relative humidity depends on temperature, while grains per kilogram measures the actual moisture the air holds."
+        },
+        {
+          "questionText": "What effect does raising the temperature in the drying zone have?",
+          "options": [
+            "It slows evaporation from wet materials",
+            "It removes the need for dehumidification",
+            "It reduces the vapour pressure gradient",
+            "It raises the air's moisture capacity"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M3 — Module 3: Psychrometrics",
+          "sourceQuote": "That means if you raise the temperature in the drying zone, you increase the air's capacity to absorb evaporating water before it becomes saturated.",
+          "explanation": "Warm air holds more moisture than cool air, so raising the temperature increases the air's capacity to absorb evaporating water. The dehumidifier still has to strip that moisture out."
+        },
+        {
+          "questionText": "Porous material has been wet for three days in warm conditions with no visible mould. How do you treat it?",
+          "options": [
+            "Treat as potentially contaminated",
+            "Dry in place regardless",
+            "Wait for visible mould",
+            "Leave until after drying"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M4 — Module 4: Microbial Concerns",
+          "sourceQuote": "Beyond 48 hours in warm conditions, you treat the material as potentially contaminated whether or not you can see a single spore.",
+          "explanation": "Visible mould is a lagging indicator, so the elapsed time since wetting is your trigger."
+        },
+        {
+          "questionText": "How does post-remediation air sampling support a clearance decision?",
+          "options": [
+            "Indoor spore counts compared with pre-loss baseline",
+            "Wall surface swabs compared with outdoor surfaces",
+            "Indoor spore counts compared with outdoor counts",
+            "Indoor spore counts compared with lab norms"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M4 — Module 4: Microbial Concerns",
+          "sourceQuote": "Post-remediation air quality verification using air sampling compares indoor mould spore concentrations to outdoor reference levels taken at the same time.",
+          "explanation": "Indoor spore concentrations are compared with outdoor reference levels taken at the same time. That comparison is the evidence base for the clearance decision."
+        },
+        {
+          "questionText": "A homeowner says only the laundry is wet. What do you do?",
+          "options": [
+            "Document the wet laundry",
+            "Trust the homeowner's description",
+            "Check the laundry subfloor",
+            "Measure all adjoining rooms"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M5 — Module 5: Damage Assessment",
+          "sourceQuote": "Document what the instruments tell you, not what the room looks like.",
+          "explanation": "Check adjoining rooms and cavities with your instruments. Hidden moisture is not visible to the naked eye, so document what the instruments tell you, not what the room looks like."
+        },
+        {
+          "questionText": "Where do you assess the category of water on a job?",
+          "options": [
+            "At contact with materials and occupants",
+            "At the origin of the leak",
+            "At the time the insurer notified",
+            "At the moment equipment is delivered"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M6 — Module 6: Water Categories and Contamination",
+          "sourceQuote": "You assess the category at the point of contact with materials and occupants, not at the origin.",
+          "explanation": "Clean water can become Category 3 as it migrates and sits, so the category is judged where it meets materials and people."
+        },
+        {
+          "questionText": "At the start of every job, what should you document in writing before work commences?",
+          "options": [
+            "Your estimate of the final invoice",
+            "The insurer's approved scope of works",
+            "Your category call and the reasoning",
+            "Your equipment selection and hire costs"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M6 — Module 6: Water Categories and Contamination",
+          "sourceQuote": "The practical habit to build is a category confirmation step at the start of every job, documented in writing before work commences.",
+          "explanation": "A clear category determination with its reasoning is the most useful entry in a job file, because PPE, cleaning sequence and material removal all flow from it."
+        },
+        {
+          "questionText": "Twenty air movers run alongside one small dehumidifier. What happens?",
+          "options": [
+            "Drying speeds up with airflow",
+            "Humidity climbs and drying slows",
+            "Moisture is driven deeper inside",
+            "The dehumidifier freezes and stops"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M7 — Module 7: Drying Systems and Equipment",
+          "sourceQuote": "The air movers are generating evaporation faster than the dehumidifier can remove it, relative humidity climbs, and the drying rate drops.",
+          "explanation": "The air movers generate evaporation faster than the dehumidifier can remove it, so relative humidity climbs and the drying rate drops."
+        }
+      ]
+    }
+  ]
+}

@@ -4,12 +4,17 @@ import { useState, type FormEvent } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { formSurfaceStyles } from '@/components/ui/form-surface';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
 import { ADMIN_EMAIL_PREFILL } from '@/lib/admin/admin-email-prefill';
 
 type LoginResponse = { ok?: boolean; detail?: string };
+
+// This card renders outside AdminShell, so nothing above it supplies light text. The shared
+// Input and Label set no colour of their own; give them the explicit dark surface (GP-829).
+const surface = formSurfaceStyles.dark;
 
 export function AdminAccessDenied() {
   const [email, setEmail] = useState(ADMIN_EMAIL_PREFILL);
@@ -46,11 +51,11 @@ export function AdminAccessDenied() {
 
   return (
     <div className="flex min-h-[60vh] items-center justify-center p-6">
-      <Card className="w-full max-w-md border-white/10 bg-white/[0.03]">
+      <Card className={`w-full max-w-md ${surface.card}`}>
         <CardContent className="space-y-5 p-6">
           <div className="space-y-1">
             <h1 className="text-2xl font-bold text-white">Access Denied</h1>
-            <p className="text-sm text-white/60">
+            <p className={`text-sm ${surface.help}`}>
               If you already signed in at the main login with an admin-capable account, try opening
               /admin again. Otherwise enter the dedicated admin email and password below.
             </p>
@@ -58,9 +63,12 @@ export function AdminAccessDenied() {
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="admin-email">Email</Label>
+              <Label htmlFor="admin-email" className={surface.label}>
+                Email
+              </Label>
               <Input
                 id="admin-email"
+                className={surface.input}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 autoComplete="username"
@@ -68,9 +76,12 @@ export function AdminAccessDenied() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="admin-password">Password</Label>
+              <Label htmlFor="admin-password" className={surface.label}>
+                Password
+              </Label>
               <Input
                 id="admin-password"
+                className={surface.input}
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -78,7 +89,7 @@ export function AdminAccessDenied() {
               />
             </div>
 
-            {error ? <p className="text-sm text-red-300">{error}</p> : null}
+            {error ? <p className={`text-sm ${surface.error}`}>{error}</p> : null}
 
             <Button type="submit" disabled={loading} className="w-full rounded-sm bg-[#2490ed]">
               {loading ? 'Checking…' : 'Enter Admin Dashboard'}
@@ -89,4 +100,3 @@ export function AdminAccessDenied() {
     </div>
   );
 }
-

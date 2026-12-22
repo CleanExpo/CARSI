@@ -84,16 +84,16 @@
           "explanation": "Personal items belong to the family. Ask first, set them aside safely, and never share images of a job."
         },
         {
-          "questionText": "What pass mark applies to the module checks, the practical task and the final designation exam?",
+          "questionText": "A neighbour on the stairwell asks what happened. What do you say?",
           "options": [
-            "70% for the module checks and 80% for the final exam only",
-            "50% for each, because the instructor reviews every attempt",
-            "100% for the practical task and 70% for the rest",
-            "80% for every module check, the practical task and the final exam"
+            "Confirm what happened so the rumours stop",
+            "You can’t discuss it; the manager takes questions",
+            "Describe the room so they know it is safe",
+            "Name the resident so neighbours can help"
           ],
-          "correctIndex": 3,
+          "correctIndex": 1,
           "points": 1,
-          "explanation": "All three assessments share one bar: 80%. A missed step on a trauma site can hurt someone, so a near miss in a check is a signal to revisit the lesson."
+          "explanation": "The job is confidential. Do not confirm a death, describe the room or name anyone; say you cannot discuss the job and that the property manager can take questions."
         }
       ]
     },
@@ -420,7 +420,7 @@
           "explanation": "AS/NZS 23907:2023 amalgamated and replaced the older single-use and reusable container standards. Check which edition your regulator names."
         },
         {
-          "questionText": "How full may a clinical waste bag be filled?",
+          "questionText": "Under NSW Health policy for health services, how full may a waste bag be filled?",
           "options": [
             "Right to the top, then compacted",
             "No more than two-thirds of its capacity",
@@ -429,7 +429,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "NSW Health policy says waste bags must not be filled beyond two-thirds, so they can be closed securely without compaction."
+          "explanation": "NSW Health policy says waste bags must not be filled beyond two-thirds, so they can be closed securely without compaction. Ask your contractor for the limit that applies to your job."
         },
         {
           "questionText": "In Victoria, a paid job produces 144 L of clinical waste. What does transport require?",
@@ -690,21 +690,21 @@
           "explanation": "WorkSafe ACT states used sharps cannot be placed in general rubbish or recycling at a workplace; NSW Health says never in waste bags."
         },
         {
-          "questionText": "A 72 L clinical waste bag may hold at most how much?",
+          "questionText": "You remove blood-stained carpet from a home in New South Wales. Is it automatically clinical waste?",
           "options": [
-            "72 L",
-            "36 L",
-            "60 L",
-            "48 L"
+            "Yes, any visible blood stain settles the classification on its own",
+            "Yes, because every material removed from a death scene is covered",
+            "No, waste from a private home can always go into general rubbish",
+            "No, confirm the class with the regulator and the waste contractor"
           ],
           "correctIndex": 3,
           "points": 1,
-          "explanation": "Two-thirds of 72 L is 48 L. Filling no further lets the bag close securely without compaction."
+          "explanation": "NSW law defines clinical waste by the clinical activity it comes from. A blood stain alone is not the test, so confirm the classification before the waste leaves the site."
         },
         {
           "questionText": "Which hazard does Safe Work Australia name that is central to trauma work?",
           "options": [
-            "Exposure to loud music",
+            "Lifting light equipment cases",
             "Long commutes to the depot",
             "Working with computers",
             "Exposure to traumatic events or materials"

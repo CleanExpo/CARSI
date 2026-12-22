@@ -5,119 +5,225 @@
     {
       "quizId": "9e586bc9-f573-4fa8-b5e7-d1ab58378c88",
       "lessonTitle": "Drying failures, secondary damage and the mould rule",
-      "title": "Carpet Cleaning Fundamentals — Knowledge Check",
+      "title": "Carpet Cleaning Fundamentals \u2014 Knowledge Check",
       "passPercentage": 80,
       "attemptsAllowed": 3,
       "questions": [
         {
-          "questionText": "Which carpet fibre is a natural protein fibre that is sensitive to high alkalinity, high heat and over-wetting?",
+          "questionText": "Which carpet fibre is a natural protein fibre that WoolSafe warns can yellow and weaken under high alkalinity?",
           "options": [
-            "Nylon",
-            "Polyester",
-            "Wool",
-            "Olefin (polypropylene)"
-          ],
-          "correctIndex": 2,
-          "points": 1
-        },
-        {
-          "questionText": "A carpet has a jute backing woven into its construction. What is the main risk if it is over-wet during cleaning?",
-          "options": [
-            "The pile will become permanently glossy",
-            "The jute backing can brown and wick moisture badly",
-            "The fibre will change colour to white",
-            "Over-wetting has no effect on woven carpet"
+            "Nylon fibre",
+            "Wool fibre",
+            "Polyester fibre",
+            "Olefin fibre"
           ],
           "correctIndex": 1,
-          "points": 1
+          "points": 1,
+          "explanation": "Wool is a natural protein fibre. WoolSafe links high alkalinity to dye bleeding and, in extreme cases, yellowing and weakening of wool, so wool needs low-alkalinity chemistry."
         },
         {
-          "questionText": "Oily and greasy soil in carpet is best broken down before extraction by:",
+          "questionText": "Polypropylene (olefin) has a lower melting point than nylon. What does that mean on the job?",
           "options": [
-            "Cold water alone",
-            "A surfactant-based pre-spray matched to oily soil",
-            "Increasing vacuum-only dry time",
-            "A strongly acidic rinse applied first"
+            "Use the hottest solution",
+            "Limit heat and friction",
+            "Never vacuum the carpet",
+            "Use bleach-based spotters only"
           ],
           "correctIndex": 1,
-          "points": 1
+          "points": 1,
+          "explanation": "Consumer NZ notes that polypropylene has a lower melting point than nylon. Keep heat and friction moderate: an overheated wand, a hot iron or a fast-spinning pad can glaze or melt it."
         },
         {
-          "questionText": "What is the correct practice regarding cleaning chemical products in carpet cleaning?",
+          "questionText": "Which vacuum tools does Godfrey Hirst advise against on loop and long-pile carpets?",
           "options": [
-            "Mix two compatible-sounding brands for a stronger result",
-            "Always use the strongest available concentration",
-            "Never mix cleaning chemical products, and always check the current label and SDS before use",
-            "Mixing is safe as long as both products are alkaline"
-          ],
-          "correctIndex": 2,
-          "points": 1
-        },
-        {
-          "questionText": "Which cleaning method introduces the most moisture and therefore needs the most careful drying management?",
-          "options": [
-            "Dry compound cleaning",
-            "Bonnet cleaning",
-            "Low-moisture encapsulation",
-            "Hot water extraction (steam)"
-          ],
-          "correctIndex": 3,
-          "points": 1
-        },
-        {
-          "questionText": "A commercial site needs a same-day appearance refresh on a low-pile carpet with minimal downtime. Which method best suits this situation?",
-          "options": [
-            "Hot water extraction with maximum solution",
-            "Bonnet cleaning",
-            "A strongly alkaline soak with no extraction",
-            "Leaving the carpet to air-dry for two days before any work"
-          ],
-          "correctIndex": 1,
-          "points": 1
-        },
-        {
-          "questionText": "Before applying a cleaning product across a visible area of carpet, what should a technician always do first?",
-          "options": [
-            "Apply it directly to the most visible area to check the result",
-            "Test it on a small, inconspicuous area for colourfastness and fibre reaction",
-            "Double the manufacturer&rsquo;s recommended dilution",
-            "Skip testing if the fibre looks like nylon"
-          ],
-          "correctIndex": 1,
-          "points": 1
-        },
-        {
-          "questionText": "What is the correct order of the core cleaning process for carpet?",
-          "options": [
-            "Extract, then vacuum, then pre-spray",
-            "Pre-spray, then vacuum, then groom, then extract",
-            "Vacuum, pre-spray and agitate, extract, then groom",
-            "Groom, agitate, vacuum, then pre-spray"
-          ],
-          "correctIndex": 2,
-          "points": 1
-        },
-        {
-          "questionText": "A standard Australian general power outlet (GPO) used to power drying equipment on a carpet cleaning job is rated at:",
-          "options": [
-            "10 A at 230 V",
-            "15 A at 230 V",
-            "20 A at 250 V",
-            "32 A at 400 V three-phase"
+            "Beater bars and rotating brushes",
+            "Plain suction-only vacuum floor tools",
+            "Narrow crevice and edge tools",
+            "Fine HEPA filter vacuum bags"
           ],
           "correctIndex": 0,
-          "points": 1
+          "points": 1,
+          "explanation": "Godfrey Hirst advises suction-only vacuuming on loop and long-pile carpets, with no powerheads, beater bars or rotating brushes."
         },
         {
-          "questionText": "Visible mould is found in the underlay beneath a carpet being cleaned. What is the correct approach to drying?",
+          "questionText": "Patches of cut pile that lie in a different direction and look lighter or darker are called:",
           "options": [
-            "Run air movers directly over the affected area to dry it as fast as possible",
-            "Do not run air movers across the affected area; contain, use AFDs and dehumidifiers first, and introduce air movers only after the area is cleaned and cleared",
-            "Increase airflow to blow the spores outside through an open window",
-            "Continue the normal drying plan unchanged"
+            "Wicking",
+            "Browning",
+            "Shading",
+            "Re-soiling"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "This is pile reversal. Godfrey Hirst notes that permanent pile reversal, also called shading, watermarking or puddling, can occur. It is a characteristic of the carpet, so note it at the pre-inspection and tell the client before you start."
+        },
+        {
+          "questionText": "Why is thorough vacuuming the first step of every professional clean?",
+          "options": [
+            "Dry soil turns to mud",
+            "It activates the pre-spray chemistry",
+            "It dries the carpet faster",
+            "It replaces any later extraction"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "Dry particulate soil comes out mechanically with a vacuum. Wetting it first turns it into mud that is harder to remove, which is why GH Commercial calls thorough vacuuming the most important part of carpet maintenance."
+        },
+        {
+          "questionText": "A milk spill is a protein soil. How should you treat it first?",
+          "options": [
+            "Hottest water available",
+            "Chlorine bleach spotter",
+            "Hard scrubbing brush",
+            "Cool water first"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "Proteins bind more firmly when heated, which can set the stain. Treat a known protein spot with cool water and a suitable protein spotter first, before any hot pass."
+        },
+        {
+          "questionText": "A label gives a dilution of 1:20 (1 part product to 20 parts water). About how much product goes into a 10 L tank?",
+          "options": [
+            "50 mL",
+            "200 mL",
+            "1 L",
+            "475 mL"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "1:20 means 1 part product in 21 parts of mix. 10 L \u00f7 21 = about 0.475 L, so about 475 mL of product, topped up with water to 10 L."
+        },
+        {
+          "questionText": "Health Canada warns that mixing bleach with a product containing ammonia or an acid can:",
+          "options": [
+            "Make the clean faster",
+            "Release deadly toxic gases",
+            "Neutralise both products safely",
+            "Only fade carpet colour"
           ],
           "correctIndex": 1,
-          "points": 1
+          "points": 1,
+          "explanation": "Health Canada warns that bleach reacts with any cleaning product containing ammonia or an acid, including vinegar, and the gases released can be deadly. Never mix products."
+        },
+        {
+          "questionText": "In New Zealand, which regulations cover hazardous substances in the workplace?",
+          "options": [
+            "Electricity (Safety) Regulations 2010",
+            "Building Code clause E2",
+            "Hazardous Substances Regulations 2017",
+            "Consumer Guarantees Act 1993"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "In New Zealand, hazardous substances at work are covered by the Health and Safety at Work (Hazardous Substances) Regulations 2017, with WorkSafe New Zealand as the workplace regulator."
+        },
+        {
+          "questionText": "CHOICE gives a drying time beyond which a carpet has been left with too much water. What is it?",
+          "options": [
+            "2 hours",
+            "6 hours",
+            "48 hours",
+            "24 hours"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "CHOICE says a carpet cleaned by hot water extraction should not take longer than six to eight hours to dry with proper ventilation, and a carpet taking longer than 24 hours to dry has been left with too much water."
+        },
+        {
+          "questionText": "Where must a truck-mounted unit's fuel engine run?",
+          "options": [
+            "Outside, exhaust away from openings",
+            "Inside the room being cleaned",
+            "In the garage, door shut",
+            "Anywhere with a window open"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "A fuel engine produces carbon monoxide. WorkSafe New Zealand warns that liquid-fuel engines should never run in confined or poorly ventilated spaces, because carbon monoxide builds up quickly and has no smell, taste or colour. Park so the exhaust blows away from doors, windows and air intakes."
+        },
+        {
+          "questionText": "Under the ACT Government's guidance for mobile carpet cleaners, where should cleaning wastewater go?",
+          "options": [
+            "Into the street gutter",
+            "Into the stormwater pit outside",
+            "Sewer, with utility approval",
+            "Into the nearest creek"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "The ACT guidance: to the sewer through the client's outside gully trap or laundry, with the water utility's approval (Icon Water) and filtered to its specification. Runoff must never leave the property or enter stormwater, which is for rain only."
+        },
+        {
+          "questionText": "When treating a stain, which way should you work?",
+          "options": [
+            "From the centre outwards",
+            "From outside towards middle",
+            "Fast circles, stiff brush",
+            "Direction does not matter"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Godfrey Hirst advises working from the outside of the stain towards the middle to avoid spreading it, and blotting rather than scrubbing."
+        },
+        {
+          "questionText": "An air mover is rated at 400 W. About how much current does it draw on 230 V mains?",
+          "options": [
+            "0.57 A",
+            "4.0 A",
+            "9.2 A",
+            "1.74 A"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "Current in amps = power in watts \u00f7 voltage: 400 \u00f7 230 = 1.74 A."
+        },
+        {
+          "questionText": "Two air movers (1.74 A each) and a dehumidifier (3.04 A) share one 10 A GPO. What is the total?",
+          "options": [
+            "6.52 A, within rating",
+            "10.5 A, over rating",
+            "3.48 A, within rating",
+            "16.96 A, over rating"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "1.74 + 1.74 + 3.04 = 6.52 A, inside the 10 A rating of a standard GPO. Add up every unit before you plug it in."
+        },
+        {
+          "questionText": "You find visible mould on the underlay under a wardrobe. What do you do?",
+          "options": [
+            "Add air movers to dry",
+            "Clean over it with extraction",
+            "Stop air movers, refer it",
+            "Pre-spray it and carry on"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "Air movers across mould spread spores and fragments through the building. Stop the clean in that area, turn off the air movers, keep people out, tell the client and refer it for mould remediation."
+        },
+        {
+          "questionText": "A client says the lounge carpet is pure wool, but there is no label. What is the best evidence of the fibre?",
+          "options": [
+            "How the pile feels when you rub it between your fingers",
+            "A sample, receipt, specification sheet or labelled offcut",
+            "A burn test by anyone on a tuft from the middle of the room",
+            "What the client remembers the salesperson told them"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Paperwork and labels are the best evidence. Look and feel is a lead, not proof. A burn test is done only by a trained technician, on a single tuft from a hidden place, outdoors."
+        },
+        {
+          "questionText": "You pre-test a spotter on a hidden spot, wait the dwell time and press a white cloth on it. Colour comes off on the cloth. What do you do?",
+          "options": [
+            "Stop: choose a gentler product or method and tell the client",
+            "Carry on, because dye transfer stops once the carpet is rinsed",
+            "Use more of the product so it works before the dye can move",
+            "Repeat the test in the middle of the room to be certain"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "GH Commercial advises always pre-testing a cleaning agent on an inconspicuous area. If a test fails, stop: choose a gentler product, a lower-moisture method or no treatment, and tell the client why."
         }
       ]
     }

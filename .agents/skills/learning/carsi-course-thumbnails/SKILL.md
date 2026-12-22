@@ -7,7 +7,7 @@ description: Generates on-brand, text-free course thumbnail backgrounds for the 
 
 ## When to use
 
-Trigger terms: `thumbnail`, `course image`, `catalogue art`, `gpt-image`.
+Trigger terms: `thumbnail`, `course image`, `catalogue art`, `codex image`.
 
 ## Engineering principle
 

@@ -77,6 +77,23 @@ export function SubscribeCta({
 
   const label = reason === 'lapsed' ? 'Renew membership' : 'Start membership';
   const priceLabel = `$${MEMBERSHIP_PRICE_AUD} / year`;
+  const controlClass =
+    'flex w-full items-center justify-center rounded-lg bg-[#0f5fa8] py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60';
+
+  // A visitor with no session cannot start checkout. The control is a real link so it is
+  // reachable without running the button's script, and it opens the same register-then-pay path.
+  if (reason == null) {
+    return (
+      <>
+        <Link href={membershipSignupPath()} className={controlClass}>
+          {`Start membership — ${priceLabel}`}
+        </Link>
+        <p className="text-center text-xs text-slate-600">
+          Secure checkout via Stripe. GST included.
+        </p>
+      </>
+    );
+  }
 
   return (
     <>
@@ -84,7 +101,7 @@ export function SubscribeCta({
         type="button"
         onClick={startCheckout}
         disabled={loading}
-        className="flex w-full items-center justify-center rounded-lg bg-[#0f5fa8] py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+        className={controlClass}
       >
         {loading ? 'Starting…' : `${label} — ${priceLabel}`}
       </button>

@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-project-management-for-water-losses",
+  "disclaimer": "Educational assessment. This is a CARSI course and a CARSI credential, written as original Australian training.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026). Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "08814782-141f-4a91-8322-90a37fbe2112",
+      "lessonTitle": "Course knowledge check",
+      "title": "Introduction to Project Management for Water Losses — Knowledge Check",
+      "description": "Twelve questions checking you can run a water loss from first call to final invoice.",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "On arrival at a water loss, what does the lesson say must come first?",
+          "options": [
+            "Photographing original conditions",
+            "Starting water extraction",
+            "Site safety assessment",
+            "Notifying the insurer"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M1 — Module 1: Initial Response",
+          "sourceQuote": "Safety assessment comes first, every single time.",
+          "explanation": "Safety assessment comes first, every time. Confirm power is isolated and wear PPE before anyone enters, then photograph, then start work."
+        },
+        {
+          "questionText": "Once the area is confirmed safe, when should you photograph the original conditions?",
+          "options": [
+            "Before moving any furniture or equipment",
+            "Straight after the first extraction pass",
+            "Once the demolition scope is agreed",
+            "When the assessor first requests them"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M1 — Module 1: Initial Response",
+          "sourceQuote": "Once the area is confirmed safe to enter, stop and photograph everything before you move a single piece of furniture or place a single piece of equipment.",
+          "explanation": "Photograph everything before you move a single piece of furniture or place any equipment, because once the original condition is gone it cannot be recreated."
+        },
+        {
+          "questionText": "The assessor calls on day three and asks if you are nearly finished. When is the drying job actually done?",
+          "options": [
+            "Equipment has been running for four days",
+            "The homeowner says the room feels dry",
+            "The dehumidifier tank has stopped filling up",
+            "Every affected material is back at target"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M2 — Module 2: Planning",
+          "sourceQuote": "The job is done when every affected material has returned to its target and you have the readings to prove it.",
+          "explanation": "Completion is measured against documented target moisture content, not days on site or how a room feels."
+        },
+        {
+          "questionText": "During demolition you find wet framing that was not in the original scope. What do you do next?",
+          "options": [
+            "Photograph it and proceed, supplement later",
+            "Stop, document it, contact the insurer",
+            "Tell the client and keep working",
+            "Dry the framing, report at closeout"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M2 — Module 2: Planning",
+          "sourceQuote": "Stop, document what you found with photos and moisture readings, and contact the insurer before you proceed.",
+          "explanation": "Additional damage is a scope change. Stop, document it with photos and moisture readings, and get the insurer's approval before proceeding."
+        },
+        {
+          "questionText": "Drying readings have barely moved overnight. Which dehumidifier part does the lesson say to check first?",
+          "options": [
+            "Water drainage line",
+            "Fan motor speed",
+            "Refrigerant gas level",
+            "The air filter"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M3 — Module 3: Execution",
+          "sourceQuote": "Check the filter on the dehumidifier first, because a blocked filter will kill output fast and it is the easiest thing to miss.",
+          "explanation": "A blocked filter cuts output quickly and is easy to overlook, so it is the first check before drainage and site conditions."
+        },
+        {
+          "questionText": "When should you take the final moisture readings that verify drying?",
+          "options": [
+            "Two days before removing equipment",
+            "At the first insurer call",
+            "On the day equipment leaves",
+            "After the final invoice posts"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M4 — Module 4: Closeout",
+          "sourceQuote": "On the day you pull the equipment, take final moisture readings across every monitored location and record them on the moisture map.",
+          "explanation": "The readings must be taken the same day the equipment is removed so the timestamp matches."
+        },
+        {
+          "questionText": "When should the invoice be submitted relative to the clearance report?",
+          "options": [
+            "Along with the clearance report",
+            "Ahead of the clearance report",
+            "Weeks after the clearance report",
+            "After the second payment reminder"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M4 — Module 4: Closeout",
+          "sourceQuote": "Invoice submission goes out with the clearance report, not before and not separately.",
+          "explanation": "The invoice and clearance report travel together so the documentation backs up the claim for payment."
+        },
+        {
+          "questionText": "A dehumidifier fails overnight on day three of a five-day dry. According to the lesson, what stops this being a disaster?",
+          "options": [
+            "More air movers already on site",
+            "A backup unit ready by morning",
+            "A signed timeline extension from insurer",
+            "A client willing to accept delays"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M5 — Module 5: Risk Management",
+          "sourceQuote": "A dehumidifier that stops working overnight on day three of a five-day dry is not a disaster if you have a backup unit you can put on site by morning.",
+          "explanation": "A failed dehumidifier is not a disaster if you have a backup unit that can be on site by morning. Confirmed backup availability is a basic risk control."
+        },
+        {
+          "questionText": "On a mid-job inspection the assessor asks why you added an extra dehumidifier on day three. What lets you answer easily?",
+          "options": [
+            "Photographs of the equipment taken on day one",
+            "A written project plan completed before drying starts",
+            "Daily readings and decisions logged as you go",
+            "A call to the insurer before every visit"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M6 — Module 6: What You Will Learn",
+          "sourceQuote": "If you have been documenting your daily readings and noting your decisions as you go, that question is easy to answer.",
+          "explanation": "Daily readings with the reason for each decision recorded at the time let you explain any equipment change. Without them you are scrambling."
+        },
+        {
+          "questionText": "Which practice meets the lesson's documentation standard for a risk event on site?",
+          "options": [
+            "Writing detailed notes when the job closes",
+            "Logging events from memory on Friday afternoons",
+            "Photographing the damage once a dispute starts",
+            "Recording photos and readings at the time"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M7 — Module 7: Documentation and Record Keeping",
+          "sourceQuote": "The standard you are working to is contemporaneous documentation, meaning you record it when it happens, not when you think there might be a problem.",
+          "explanation": "Contemporaneous documentation means recording the event when it happens, not when you think there might be a problem."
+        },
+        {
+          "questionText": "A plumber is booked to finish the source repair on day two. When should you confirm they are attending?",
+          "options": [
+            "The day before they attend",
+            "On the morning they attend",
+            "Two days before they attend",
+            "After they miss their slot"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M8 — Module 8: Stakeholder Communication",
+          "sourceQuote": "You need to confirm subcontractor attendance the day before, not assume it.",
+          "explanation": "Confirm subcontractor attendance the day before rather than assuming it, so any no-show can be reported and rescheduled the same day."
+        },
+        {
+          "questionText": "Your written supplement request to the assessor should answer which three questions without them having to ask?",
+          "options": [
+            "What you found, what it costs, when it finishes",
+            "What you found, what it costs, what if ignored",
+            "What you found, what it costs, who is liable",
+            "What you found, what it costs, how it happened"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M8 — Module 8: Stakeholder Communication",
+          "sourceQuote": "Your communication to the assessor should always answer three questions without them having to ask: what did you find, what does it cost, and what happens if it is not addressed.",
+          "explanation": "The assessor needs to know what you found, what it costs and what happens if it is not addressed, so a well-documented supplement can be approved quickly."
+        }
+      ]
+    }
+  ]
+}

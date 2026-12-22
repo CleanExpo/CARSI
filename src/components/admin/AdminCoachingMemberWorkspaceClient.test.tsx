@@ -12,6 +12,16 @@ import { AdminCoachingMemberWorkspaceClient } from './AdminCoachingMemberWorkspa
   globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT?: boolean }
 ).IS_REACT_ACT_ENVIRONMENT = true;
 
+vi.mock('next/link', () => ({
+  default: ({ children, href }: { children: React.ReactNode; href: string }) => (
+    <a href={href}>{children}</a>
+  ),
+}));
+
+vi.mock('next/navigation', () => ({
+  usePathname: () => '/admin/coaching-members',
+}));
+
 const MEMBER = '11111111-1111-4111-8111-111111111111';
 
 function json(body: unknown, ok = true): Response {
@@ -307,6 +317,65 @@ describe('AdminCoachingMemberWorkspaceClient: switching member', () => {
     expect(container.textContent).toContain('Request failed.');
     expect(container.textContent).not.toContain('Saved.');
     expect(saveButton()?.disabled).toBe(false);
+  });
+  // PR #1384 redesigned this screen (member summary card, metric grid, workflow rail, growth
+  // plan and brief sections). Every one of those surfaces reads the same guarded `workspace`, so
+  // a late answer for member A must never put A's name, plan or brief into any of them under B.
+  it("the redesigned workspace never shows member A's late load under member B", async () => {
+    const heldA: Pending[] = [];
+    const base = vi.mocked(fetch).getMockImplementation()!;
+    vi.mocked(fetch).mockImplementation(async (input, init) => {
+      if (!init?.method && String(input).includes(`userId=${A}`)) {
+        return new Promise<Response>((resolve) => heldA.push({ resolve }));
+      }
+      return base(input, init);
+    });
+    await act(async () => root.render(<AdminCoachingMemberWorkspaceClient />));
+    await flush();
+    await pick(B);
+
+    const chapterB = listCoachingChapterOptions().at(-1)!;
+    await act(async () => {
+      pendingB[0].resolve(
+        json({ workspace: workspaceFor('Member B', chapterB.slug, chapterB.coachUserId) })
+      );
+    });
+    await flush();
+    expect(container.textContent).toContain('Brief for Member B');
+
+    // Member A's load answers last, with data that would fill every redesigned surface.
+    const chapterA = listCoachingChapterOptions()[0];
+    await act(async () => {
+      heldA[0].resolve(
+        json({
+          workspace: {
+            ...workspaceFor('Member A', chapterA.slug, chapterA.coachUserId),
+            growthPlan: {
+              status: 'approved',
+              focusTitle: 'Plan for Member A',
+              focusDescription: 'A only',
+              approvedAt: '2026-01-03T00:00:00.000Z',
+            },
+            subscription: { status: 'active', startedAt: '2025-12-01T00:00:00.000Z' },
+          },
+        })
+      );
+    });
+    await flush();
+
+    const ws = container.querySelector('[data-testid="admin-coaching-member-workspace"]')!;
+    // Summary card, brief section and chapter section all still name member B.
+    expect(ws.textContent).toContain('Member B Co');
+    expect(ws.textContent).toContain('b@example.test');
+    expect(
+      container.querySelector('[data-testid="admin-coaching-member-brief"]')?.textContent
+    ).toContain('Brief for Member B');
+    expect(container.querySelector<HTMLSelectElement>('#chapter-slug')?.value).toBe(chapterB.slug);
+    // Nothing of member A anywhere on the redesigned screen.
+    expect(ws.textContent).not.toContain('Member A Co');
+    expect(ws.textContent).not.toContain('Brief for Member A');
+    expect(ws.textContent).not.toContain('Plan for Member A');
+    expect(container.querySelector('[data-testid="admin-coaching-member-plan"]')).toBeNull();
   });
 });
 

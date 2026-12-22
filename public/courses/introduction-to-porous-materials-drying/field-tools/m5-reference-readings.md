@@ -1,0 +1,23 @@
+# Reference reading and daily log card
+
+**Introduction to Porous Materials Drying, field tool (Module 5)**
+*Australian-produced: metric units.*
+
+## 1. Steps
+
+- [ ] Find unaffected material of the same type in the same building. Take the reference reading with the same meter and method.
+- [ ] Record room temperature and RH beside every reading.
+- [ ] Log affected material each day at the same points, at depth where you can.
+- [ ] Margin = affected reading - reference. Fall = yesterday - today.
+- [ ] Check any published guide figure as well, and use the stricter of the two.
+- [ ] Agree the finish line and the margin with the builder and adjuster in writing before you start.
+- [ ] Do not close up until hidden places have been opened and checked.
+
+## 2. Record line
+
+| Date | Point | Affected % | Reference % | Margin | Fall | Temp C / RH % |
+| --- | --- | --- | --- | --- | --- | --- |
+| | | | | | | |
+| | | | | | | |
+
+Example (CARSI arithmetic): reference 11%; affected 26, 21, 17, 14, 12, 11 over six days.

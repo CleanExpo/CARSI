@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-controlled-environment-drying-methods",
+  "disclaimer": "Educational assessment. This is a CARSI course and a CARSI credential, written as original Australian training.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026). Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "6d2aaae8-5f72-4dd5-bb6d-31126e78b5e5",
+      "lessonTitle": "Course knowledge check",
+      "title": "Introduction to Controlled Environment Drying Methods \u2014 Knowledge Check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "On a water loss, why is containment the first decision you make before placing equipment?",
+          "options": [
+            "It keeps tradespeople out of the affected rooms",
+            "It protects the equipment from dust and damage",
+            "It focuses equipment effect on the wet area",
+            "It lets outdoor air assist the drying process"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M1 \u2014 Module 1: Containment Systems",
+          "sourceQuote": "When you establish a physical barrier, you concentrate your equipment's effect on the actual problem area.",
+          "explanation": "A physical barrier means the dehumidifier works on the wet materials in the zone instead of fighting the whole connected building."
+        },
+        {
+          "questionText": "On a Category 3 loss, what creates negative pressure inside the containment zone (AFD means air filtration device)?",
+          "options": [
+            "An AFD exhausting filtered air outside",
+            "A dehumidifier venting warm air indoors",
+            "Air movers blowing toward the zipper",
+            "Extra poly layered across the ceiling"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M1 \u2014 Module 1: Containment Systems",
+          "sourceQuote": "The principle is straightforward: exhaust HEPA-filtered air from inside the containment to outside the building using an air filtration device, so the air pressure inside the zone is lower than the pressure in the surrounding clean areas.",
+          "explanation": "Exhausting HEPA-filtered air to the outside lowers the pressure inside the zone so any leakage flows inward, from the clean side into the contaminated zone."
+        },
+        {
+          "questionText": "Your anemometer reads 0.3 metres per second at a wet corner surface. What is the correct response?",
+          "options": [
+            "Accept the reading and recheck on day three",
+            "Raise the room temperature a few degrees more",
+            "Move the data logger closer to the corner",
+            "Redirect or add an air mover there now"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M2 \u2014 Module 2: Airflow Control",
+          "sourceQuote": "If you are reading below 0.5 metres per second at a wet surface, that surface is not drying effectively.",
+          "explanation": "Below 0.5 metres per second the surface is not drying effectively, so you correct the airflow on day one rather than waiting for a later reading."
+        },
+        {
+          "questionText": "Surface readings are dropping in a room, but the framing behind intact plasterboard stays wet. What is the practical answer?",
+          "options": [
+            "Add more air movers pointing at the wall",
+            "Open the assembly to get airflow onto framing",
+            "Raise the room temperature well above forty degrees",
+            "Wait for diffusion through the plasterboard to finish"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M2 \u2014 Module 2: Airflow Control",
+          "sourceQuote": "If the plasterboard is intact, airflow in the room is doing almost nothing for the wet framing and insulation behind it.",
+          "explanation": "Room airflow does almost nothing for wet framing behind intact plasterboard, so you open the assembly with a flood cut, drill holes or an access opening."
+        },
+        {
+          "questionText": "What is the target temperature range inside the zone for a standard refrigerant dehumidifier setup?",
+          "options": [
+            "10 to 15 degrees Celsius",
+            "21 to 32 degrees Celsius",
+            "35 to 43 degrees Celsius",
+            "15 to 21 degrees Celsius"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M3 \u2014 Module 3: Energy Control",
+          "sourceQuote": "The target range for a standard refrigerant dehumidifier setup is 21 to 32 degrees Celsius inside the drying zone.",
+          "explanation": "Within 21 to 32 degrees Celsius a refrigerant unit condenses moisture efficiently without heat damaging the materials."
+        },
+        {
+          "questionText": "A small laundry with three air movers reaches 43 degrees and the vinyl edges are lifting. What is the best response?",
+          "options": [
+            "Add another dehumidifier and close the room up",
+            "Log the temperature and review it tomorrow morning",
+            "Switch every machine off overnight to cool down",
+            "Remove some air movers and ventilate the zone"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M3 \u2014 Module 3: Energy Control",
+          "sourceQuote": "Pull one or two air movers out of the zone, check whether you can introduce some ventilation to bleed off heat, and document what you found and what you changed.",
+          "explanation": "Each air mover adds roughly 500 watts of heat, so you act immediately by removing movers and venting heat, then document the change."
+        },
+        {
+          "questionText": "At what interval should data loggers record temperature and relative humidity in the contained zone?",
+          "options": [
+            "Every 15 minutes",
+            "Every eight hours",
+            "Once each day",
+            "Once each visit"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M4 \u2014 Module 4: Monitoring Platforms",
+          "sourceQuote": "Set them to record temperature and relative humidity at fifteen-minute intervals.",
+          "explanation": "Fifteen-minute intervals give a continuous picture of conditions, including overnight when nobody is on site."
+        },
+        {
+          "questionText": "A monitoring point has not declined across three consecutive daily visits. What does this indicate?",
+          "options": [
+            "Normal behaviour needing no further follow-up",
+            "A faulty logger requiring immediate replacement",
+            "A drying problem at that location",
+            "Confirmation that the zone is dry"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M4 \u2014 Module 4: Monitoring Platforms",
+          "sourceQuote": "A monitoring point where readings have not declined across three consecutive daily visits is a drying problem at that location, full stop.",
+          "explanation": "A stalled point is a drying problem at that location, so you investigate, adjust and document rather than keep recording the same number."
+        },
+        {
+          "questionText": "You are drying an alpine lodge in near-zero temperatures. Which units should do the primary moisture removal?",
+          "options": [
+            "Refrigerant dehumidification units",
+            "Evaporative cooling units",
+            "Additional air movers",
+            "Desiccant dehumidification units"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M5 \u2014 Module 5: Special Considerations",
+          "sourceQuote": "Switch your primary moisture removal to desiccant dehumidification, which performs reliably in cold conditions, and use propane or electric heating to keep the contained drying zone above 15 degrees Celsius.",
+          "explanation": "Refrigerant units struggle in near-zero temperatures, while desiccant dehumidification performs reliably in the cold."
+        },
+        {
+          "questionText": "A negative air machine is running but the pressure differential will not hold. Which fault restricts the machine's airflow?",
+          "options": [
+            "A loaded HEPA filter",
+            "A full dehumidifier tank",
+            "A warm ambient temperature",
+            "A sealed pipe penetration"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M6 \u2014 Module 6: Containment Integrity Verification",
+          "sourceQuote": "A loaded HEPA filter reduces the volume of air the AFD can move, which directly reduces the negative pressure it can maintain.",
+          "explanation": "A clogged HEPA filter cuts the air the machine can exhaust, so the pressure differential drops until the filter is cleaned or replaced."
+        },
+        {
+          "questionText": "During a verification walk-around on a negative pressure job, the tissue at a seam moves outward. What does this show?",
+          "options": [
+            "Negative pressure holding at seam",
+            "The filter working perfectly well",
+            "A breach needing repair first",
+            "A correctly sealed zipper panel"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M6 \u2014 Module 6: Containment Integrity Verification",
+          "sourceQuote": "If it sits flat or moves outward, you have a breach.",
+          "explanation": "A tissue drawn inward shows negative pressure, while a tissue that sits flat or moves outward shows a breach to find and repair."
+        },
+        {
+          "questionText": "Why must you confirm the available electrical supply before committing to a large desiccant configuration?",
+          "options": [
+            "Desiccant units need constant outside air intake",
+            "Desiccant units draw more power than refrigerant",
+            "Insurers require supply checks before every job",
+            "Desiccant units trip safety switches more often"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M7 \u2014 Module 7: Equipment Selection and Configuration",
+          "sourceQuote": "Desiccant systems consume more power, so on a large project you need to confirm the available electrical supply before you commit to that configuration.",
+          "explanation": "Desiccant units use heat to regenerate the rotor, so they draw more power and can overload the supply and trip safety switches."
+        }
+      ]
+    }
+  ]
+}

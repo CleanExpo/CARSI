@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-water-damage-marketing-and-sales",
+  "disclaimer": "Educational assessment. This is a CARSI course and a CARSI credential, written as original Australian training.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026). Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "455130b1-ca12-4644-a094-063b3b8bab29",
+      "lessonTitle": "Course knowledge check",
+      "title": "Introduction to Water Damage Marketing and Sales — Knowledge Check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Which trade is described as the single best referral source for water damage work?",
+          "options": [
+            "Electricians",
+            "Carpenters",
+            "Plumbers",
+            "Landscapers"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M1 — Module 1: Lead Generation",
+          "sourceQuote": "Plumbers are the single best referral source in this industry because they are often the first trade on site when water damage is discovered.",
+          "explanation": "Plumbers are often first on site, so a referral from one is a job that is already confirmed."
+        },
+        {
+          "questionText": "Which lead source is described as your highest-intent source?",
+          "options": [
+            "Emergency Google search",
+            "Letterbox flyer drops",
+            "Vehicle signage only",
+            "Trade show stands"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M1 — Module 1: Lead Generation",
+          "sourceQuote": "Emergency search, meaning Google Ads and a well-maintained Google Business Profile, is your highest-intent lead source.",
+          "explanation": "Someone searching at 9 pm has already decided they need help and is choosing a provider, not researching."
+        },
+        {
+          "questionText": "A frightened client phones about a flooded laundry. What do you do first?",
+          "options": [
+            "Ask when the leak started",
+            "Give a firm arrival time",
+            "Explain your drying process clearly",
+            "Acknowledge what they are facing"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M2 — Module 2: Consultative Sales Approach",
+          "sourceQuote": "Before you say a single word about your equipment or your pricing, acknowledge what they are going through.",
+          "explanation": "Before you say a word about equipment or pricing, acknowledge what the client is going through. It turns you from a salesperson into a problem-solver."
+        },
+        {
+          "questionText": "A client worries their claim will not be covered. What is the right response?",
+          "options": [
+            "Reassure them the claim will be approved",
+            "Be honest and offer to guide them",
+            "Suggest they call the insurer themselves first",
+            "Stay focused on the drying scope only"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M2 — Module 2: Consultative Sales Approach",
+          "sourceQuote": "The right response is not to promise them a payout or to dodge the question.",
+          "explanation": "Do not promise a payout and do not dodge the question. Be honest, explain that you document everything correctly and offer to guide them through the claim."
+        },
+        {
+          "questionText": "Your arrival at a client's property will be delayed. What should you do?",
+          "options": [
+            "Apologise warmly once you arrive late",
+            "Call ahead before you are late",
+            "Message them once you are late",
+            "Offer a discount for the wait"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M3 — Module 3: Customer Service",
+          "sourceQuote": "If something changes, you call ahead, not when you are already late.",
+          "explanation": "If something changes, you call ahead rather than when you are already late. To a client sitting in a wet house, a short delay feels like abandonment."
+        },
+        {
+          "questionText": "Which simple step catches problems before they become complaints?",
+          "options": [
+            "Discount voucher sent after the invoice",
+            "Newsletter every month to former clients",
+            "Second equipment visit within one week",
+            "Follow-up message 48 hours after finishing"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M3 — Module 3: Customer Service",
+          "sourceQuote": "The practical step that catches most of these problems before they become complaints is a simple follow-up message sent 48 hours after you finish the job.",
+          "explanation": "A short check-in lets a client raise a concern while it is small and goodwill remains."
+        },
+        {
+          "questionText": "Most of your jobs come from two or three referrers. What is the risk?",
+          "options": [
+            "One lost relationship could stall work",
+            "Average job values will fall sharply",
+            "Competitors will copy your referral approach",
+            "Insurers will drop you from panels"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M4 — Module 4: Expanding Market Share",
+          "sourceQuote": "When 80 per cent of your jobs come from two or three referrers, you are not running a business with a referral network, you are running a business that is one bad relationship away from a very quiet month.",
+          "explanation": "A business that relies on two or three referrers is one bad relationship away from a very quiet month, so referral sources need broadening and deepening."
+        },
+        {
+          "questionText": "Where should you expand your service area first?",
+          "options": [
+            "Postcodes across the opposite city",
+            "Anywhere with the highest demand",
+            "Suburbs adjacent to current work",
+            "Regional towns two hours away"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M4 — Module 4: Expanding Market Share",
+          "sourceQuote": "A tech who is fully booked in three suburbs has a much stronger case for adding a fourth neighbouring suburb than for jumping to a postcode on the other side of the city.",
+          "explanation": "Geographic expansion is the last lever, and it should be incremental. Neighbouring suburbs are close enough for your reputation and response time to reach them."
+        },
+        {
+          "questionText": "When a claims assessor builds a preferred provider list, what is the first filter?",
+          "options": [
+            "Whether the operator owns a truck-mount",
+            "Whether the operator advertises on Google",
+            "Whether the operator quotes the cheapest",
+            "Whether the operator has certified staff"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "M5 — Module 5: Relevant Certifications",
+          "sourceQuote": "When a claims assessor is building a preferred provider list, the first filter is usually straightforward: does this operator have certified staff?",
+          "explanation": "Insurers cannot visit every job site, so they verify credentials. If the operator has no certified staff, the conversation is often over before it starts."
+        },
+        {
+          "questionText": "A caller wants a firm price by phone. What is the right approach?",
+          "options": [
+            "Assess the site, then quote it",
+            "Quote a range, then firm up",
+            "Quote from photos the client sends",
+            "Email last month's similar job quote"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "M6 — Module 6: Pricing and Quoting for Restoration Work",
+          "sourceQuote": "The discipline here is straightforward: do not quote until you have assessed.",
+          "explanation": "Do not quote until you have assessed. A phone quote before seeing the job is a guess dressed up as a number."
+        },
+        {
+          "questionText": "How should an insurance job quote present its costs?",
+          "options": [
+            "Only equipment and labour itemised",
+            "Only labour and consumables itemised",
+            "Equipment, labour and consumables itemised",
+            "Equipment, labour and consumables summarised"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "M6 — Module 6: Pricing and Quoting for Restoration Work",
+          "sourceQuote": "That means itemising your equipment, your labour hours, and your consumables separately rather than bundling everything into a single figure.",
+          "explanation": "Itemise equipment, labour hours and consumables separately rather than bundling them into one figure, so the assessor can review each line easily."
+        },
+        {
+          "questionText": "What should you record at every visit on an insurance job?",
+          "options": [
+            "Estimated invoice total for visit",
+            "Dated moisture readings by location",
+            "Equipment hire rates for units",
+            "Customer feedback about drying noise"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "M7 — Module 7: Managing Insurance Work",
+          "sourceQuote": "Every job needs a clear scope of works before you start, moisture readings recorded at every visit with the date, time, location, and instrument used, photographs of affected areas before extraction and after drying, and a final report that confirms the structure has returned to acceptable moisture levels.",
+          "explanation": "Record moisture readings at every visit with the date, time, location and instrument used, so the final report can show the structure returned to acceptable levels."
+        }
+      ]
+    }
+  ]
+}

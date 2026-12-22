@@ -10,6 +10,23 @@ export type PlatformRelatedLink = {
 
 /** Three contextual next steps per platform page — not a duplicate 8-up grid. */
 export const PLATFORM_RELATED_BY_HREF: Record<string, PlatformRelatedLink[]> = {
+  '/registrant-hub': [
+    {
+      href: '/iicrc-cec-courses',
+      label: 'Approved CEC courses',
+      detail: 'Courses with a current IICRC CEC approval',
+    },
+    {
+      href: '/calendar',
+      label: 'Industry calendar',
+      detail: 'Courses and events across Australia',
+    },
+    {
+      href: '/restoration-training-cost-australia',
+      label: 'Training costs',
+      detail: 'Certification cost beside CEC renewal',
+    },
+  ],
   '/restoration-training-cost-australia': [
     { href: '/courses', label: 'Course catalogue', detail: 'Browse published courses' },
     { href: '/pricing', label: 'Membership tiers', detail: 'Compare access options in one place' },

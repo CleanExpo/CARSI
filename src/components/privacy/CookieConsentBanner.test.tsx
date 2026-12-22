@@ -74,6 +74,12 @@ describe('CookieConsentBanner', () => {
     expect(reject?.className).toBe(accept?.className);
     expect(reject?.className).toContain('min-h-11');
     expect(region?.querySelector('a[href="/privacy#cookies"]')).not.toBeNull();
+    // A long paragraph was the largest paint on the public pages. The notice stays
+    // a short fixed bar so the page heading is larger.
+    expect(region?.className).toContain('fixed');
+    const notice = region?.querySelector('p')?.textContent ?? '';
+    expect(notice.length).toBeGreaterThan(40);
+    expect(notice.length).toBeLessThan(180);
   });
 
   it('"Accept analytics" stores a yes, closes, and announces it', () => {

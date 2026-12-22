@@ -25,11 +25,12 @@ tool. The only S700 fact used is publication metadata (first edition, 2025) from
   `iicrcDiscipline: null`, `cecHours: 0`. No IICRC discipline acronym is used anywhere.
 - **Optional foundation:** `asbestos-awareness-for-restoration-technicians` (per
   `data/seed/designations.json`), recommended in lesson 1.1.
-- **Price unchanged** (A$99). **Duration stays at 4 hours** (founder decision 2 November 2026,
-  FSP-122 now JUSTIFIED). The earlier draft cut it to 3 hours because only about 111 minutes were
+- **Price unchanged** (A$99). **Duration is 2 hours** (founder ruling 19/12/2026, recorded in
+  #1515; it replaces the 2 November 2026 decision to keep 4 hours, so do not restore 4; FSP-122).
+  History: the earlier draft cut it to 3 hours because only about 111 minutes were
   evidenced (46 % of 4 h). This revision adds about 3,750 words of worked AU/NZ scenarios, field
   walk-throughs, decision points and common mistakes, plus one question per module check:
-  evidenced time is now 57 % of 4 hours (audit 14/14).
+  evidenced time was then 57 % of 4 hours (audit 14/14).
 - **Four job types** run through the lessons: house fire, kitchen fire, bushfire-affected
   building, and commercial (café under apartments, office floor, commercial kitchen).
 - **Bushfire scope.** Bushfire ash and asbestos-in-bushfire content is taught only from AU/NZ
@@ -62,14 +63,14 @@ module-check quiz ids are new. The live seed had 7 modules (over the v1 maximum 
 | Law and regulator | HSWA 2015, WorkSafe NZ; PCBU duty | model WHS laws (not Victoria: OHS Act 2004) |
 | Asbestos build-date rule | built or renovated before **2000** | built or renovated before the **31 Dec 2003** ban (most likely before 1990); register for workplaces built before 31 Dec 2003 (Qld 1989) |
 | Fire-damaged asbestos | reclassify as friable → Class A | NSW EPA: friable, Class A; WorkSafe Vic: assume friable or competent-person inspection |
-| Licence classes | Class A / Class B; no licence ≤ 10 m² non-friable, cumulative over the project, no splitting (reg 56) | Class A / Class B; ≤ 10 m² non-friable (ACT: licence for any) |
+| Licence classes | Class A / Class B; no licence ≤ 10 m² non-friable, cumulative over the project, no splitting (reg 56) | Class A / Class B; ≤ 10 m² non-friable (ACT: licence for any; Victoria: also no more than 1 hour of removal in any 7 days) |
 | Emergency asbestos removal | licensed removalist notifies WorkSafe immediately by phone, writing within 24 h | — |
 | Lead paint | presume if built in the **1980s or earlier** (WorkSafe NZ, Health NZ) | many homes before **1970** |
 | Silica (RCS) | **0.025 mg/m³** since Nov 2023; WES advisory (MBIE) | **0.05 mg/m³**, mandatory, unchanged at the 1 Dec 2026 WEL switch |
 | CCA ash | EPA (ERMA) guidance: do not burn CCA; disposal → check council (GAP FSP-071) | up to 10 % metals; wet, shovel, bag, landfill |
 | Ozone | WES **ceiling 0.1 ppm (0.2 mg/m³)** | **peak 0.1 ppm (0.2 mg/m³)** |
-| Notifiable events | notify as soon as possible, fastest means (HSWA s56); keep records 5 years | notify immediately; preserve the site |
-| Electrical | 230 V / 50 Hz (Electricity (Safety) Regs 2010); RCD required in damp conditions; test-and-tag **not** a legal requirement | 230 V; RCD for portable gear (WorkSafe ACT); AS/NZS 3760:2022 |
+| Notifiable events | preserve the site until an inspector gives permission; notify as soon as possible, fastest means (HSWA s56); keep records 5 years | notify immediately; preserve the site (Vic: also a written report within 48 hours, record kept 5 years) |
+| Electrical | 230 V / 50 Hz (Electricity (Safety) Regs 2010); r 89 lists an RCD as one of several permitted controls for hand-held appliances in damp conditions, outdoors or on a building under construction; test-and-tag **not** a legal requirement | 230 V; RCD for portable gear (WorkSafe ACT); AS/NZS 3760:2022 |
 | Poisons / emergency | 0800 764 766 / 111 | 13 11 26 / 000 |
 | Consumer law | Consumer Guarantees Act 1993: reasonable care and skill, fit for purpose | ACL: acceptable care and skill, fit for stated purpose |
 | Insurance | Fair Insurance Code: acknowledge in 5 business days, decide in 10; ICNZ: contact the insurer before any work | General Insurance Code of Practice; insurer in breach if its service supplier does not comply |
@@ -79,7 +80,7 @@ module-check quiz ids are new. The live seed had 7 modules (over the v1 maximum 
 | Status | Entries | Meaning |
 | --- | ---: | --- |
 | VERIFIED | 106 | Source opened 02/11/2026 (Exa search/fetch), verbatim quote ≤ 25 words. 29 are New Zealand sources; 22 were reused from the Water, Mould and WHS Fundamentals ledgers (`reused_from`). FSP-130 to FSP-160 add the bushfire and scenario sources. |
-| JUSTIFIED | 24 | Our arithmetic (areas, volumes, P = V × I, psychrometrics, GST) on labelled illustrative figures, CARSI's AUD pricing policy, the nominative S700 citation, the Australian asbestos assumption rule (FSP-126), scenario applications of sourced rules (FSP-129, 151, 154), the bushfire-scope statement (FSP-128) and the 4-hour duration (FSP-122). |
+| JUSTIFIED | 24 | Our arithmetic (areas, volumes, P = V × I, psychrometrics, GST) on labelled illustrative figures, CARSI's AUD pricing policy, the nominative S700 citation, the Australian asbestos assumption rule (FSP-126), scenario applications of sourced rules (FSP-129, 151, 154), the bushfire-scope statement (FSP-128) and the 2-hour duration (FSP-122, founder ruling 19/12/2026). |
 | GAP | 31 | Not verifiable here. **17 are standards-related** (`standards_related: true`; 16 against S700, 1 against S520); 13 are field-practice claims (2 new: FSP-155 test patch judged dry, FSP-161 white-cloth wipe test); 1 is a founder decision (FSP-003). **Every GAP must be cleared before go-live.** |
 
 Grades: VERIFIED A1 ×6, A2 ×89, A3 ×7, B2 ×4; JUSTIFIED B2 ×21, B3 ×1, C3 ×2. No vendor page is used as
@@ -120,7 +121,7 @@ The checklist generator labels every standards claim "S700"; FSP-089 is the one 
 | FSP-094 | field | Do not power up contaminated electronics |
 | FSP-095 | field | Dehumidifying slows corrosion (no RH target given) |
 | FSP-097 | S700 | Three contents-triage groups; inventory first |
-| FSP-098 | field | Discard heavily affected food, cosmetics, medicines |
+| FSP-098 | field | Discard food, drinks and medicines exposed to fire, smoke or water (VERIFIED 19/12/2026: FSANZ, FENZ) |
 | FSP-099 | S700 | HVAC as a pathway; what to assess |
 | FSP-100 | S700 | Keep a contaminated HVAC system off until cleaned |
 | FSP-102 | S700 | Odour sequence: source, clean, seal, treat, verify |
@@ -167,7 +168,8 @@ management-plan duty. No copy states or implies a post-1990 Australian building 
 
 1. **Designation rule (FSP-003):** pass mark is now 80 % everywhere (decided 02/11/2026);
    still to confirm: completion = all module checks + final + practical, and the Practitioner tier.
-2. **Duration (FSP-122):** decided 02/11/2026: 4 hours kept, material added (57 % evidenced).
+2. **Duration (FSP-122):** decided 19/12/2026: 2 hours (replaces the 02/11/2026 decision to keep
+   4 hours; recorded in #1515).
 3. **S700 scope and bushfire:** decided 02/11/2026: bushfire content from AU/NZ regulators only,
    and lesson 1.1 claims the S700 alignment for the restoration method only, not for the bushfire
    material (FSP-128).
@@ -183,3 +185,12 @@ management-plan duty. No copy states or implies a post-1990 Australian building 
 - No standard text; standards named with edition; no absence claim about any standard.
 - Diagrams: 12 SVGs, CARSI logo embedded, `check:course-diagrams` 0 findings (and a planted
   out-of-bounds label was caught, exit 1).
+
+## Open for the electrician and SME (pairing round 1 on #1515, 21/12/2026)
+
+- **Regulation 89(1), wet and conductive locations.** The lesson gives only the damp, outdoor and
+  construction rule from Electricity (Safety) Regulations 2010 r 89. The #1515 reviewer reports that
+  r 89(1) is stricter where the user is partly immersed or in a substantially conductive situation
+  (an RCD alone is not enough there). The regulation text could not be fetched by this session
+  (legislation.govt.nz refused automated reads), so no wording was added to the lesson. A licensed
+  electrician or the SME confirms the r 89(1) text before a line is added to lesson 1.2.
