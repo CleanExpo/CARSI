@@ -97,28 +97,30 @@ export async function cecPackClassesHeld(
 }
 
 /**
- * The other order: a single class paid for after a pack already provided it. True when the class
+ * The other order: a single class paid for after a pack already provided it. 'pack' when the class
  * this payment is for sits in the learner's account under a different payment that covers several
- * classes. The caller keeps the payment on the admin list instead of marking it resolved.
+ * classes: the caller keeps it on the admin list. 'unknown' when the lookup failed: the caller
+ * leaves any record as it is, and the sale itself still succeeds.
  */
 export async function classAlreadyInPack(
   studentId: string,
   courseSlug: string,
   ref: string
-): Promise<boolean> {
+): Promise<'pack' | 'no' | 'unknown'> {
   try {
     const held = await prisma.lmsEnrollment.findFirst({
       where: { studentId, course: { slug: courseSlug } },
       select: { paymentReference: true },
     });
     const packRef = held?.paymentReference;
-    if (!packRef?.startsWith('cs_') || packRef === ref) return false;
-    return (
-      (await prisma.lmsEnrollment.count({ where: { studentId, paymentReference: packRef } })) > 1
-    );
+    if (!packRef?.startsWith('cs_') || packRef === ref) return 'no';
+    return (await prisma.lmsEnrollment.count({ where: { studentId, paymentReference: packRef } })) >
+      1
+      ? 'pack'
+      : 'no';
   } catch (error) {
     // Only a check for the admin list. The class is already delivered, so it never fails a sale.
     console.error('[cec-pack] could not check for a class already in a pack', { ref }, error);
-    return false;
+    return 'unknown';
   }
 }

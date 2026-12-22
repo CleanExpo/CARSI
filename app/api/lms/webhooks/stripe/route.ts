@@ -655,15 +655,12 @@ export async function POST(request: NextRequest) {
         teamSeatCount: Number.isFinite(teamSeatCount) ? teamSeatCount : undefined,
         amountPaid: checkoutAmountPaid(session),
       });
-      if (
-        fulfilled.alreadyEnrolled &&
-        purchaseMode === 'self' &&
-        (await classAlreadyInPack(claims.sub, slug, ref))
-      ) {
-        await recordUnfulfilledPayment(ref, 'fulfilment_failed');
-      } else {
-        await resolveUnfulfilledPayment(ref);
-      }
+      const inPack =
+        fulfilled.alreadyEnrolled && purchaseMode === 'self'
+          ? await classAlreadyInPack(claims.sub, slug, ref)
+          : 'no';
+      if (inPack === 'pack') await recordUnfulfilledPayment(ref, 'fulfilment_failed');
+      if (inPack === 'no') await resolveUnfulfilledPayment(ref);
 
       await recordAttributedStage(
         parseAttributionJourneyId(session.metadata?.attribution_journey_id),

@@ -163,15 +163,13 @@ export async function POST(request: NextRequest) {
       amountPaid,
     });
 
-    if (
-      sessionId &&
-      fulfilled.alreadyEnrolled &&
-      purchaseMode === 'self' &&
-      (await classAlreadyInPack(claims.sub, slug, sessionId))
-    ) {
-      await recordUnfulfilledPayment(sessionId, 'fulfilment_failed');
-    } else if (sessionId) {
-      await markUnfulfilledPaymentResolved(sessionId, '[enrollments/confirm]');
+    if (sessionId) {
+      const inPack =
+        fulfilled.alreadyEnrolled && purchaseMode === 'self'
+          ? await classAlreadyInPack(claims.sub, slug, sessionId)
+          : 'no';
+      if (inPack === 'pack') await recordUnfulfilledPayment(sessionId, 'fulfilment_failed');
+      if (inPack === 'no') await markUnfulfilledPaymentResolved(sessionId, '[enrollments/confirm]');
     }
 
     if (!fulfilled.alreadyEnrolled && fulfilled.enrollmentId && fulfilled.courseId) {

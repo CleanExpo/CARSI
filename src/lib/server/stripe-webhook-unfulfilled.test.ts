@@ -31,6 +31,7 @@ const h = vi.hoisted(() => ({
   updateOrg: vi.fn(),
   resolveOrgTeam: vi.fn(),
   upsertTeam: vi.fn(),
+  heldEnrolment: vi.fn(async (): Promise<{ paymentReference: string } | null> => null),
 }));
 
 vi.mock('@/lib/api/stripe', () => ({
@@ -53,6 +54,8 @@ vi.mock('@/lib/server/stripe-revocation', async (importOriginal) => ({
 vi.mock('@/lib/prisma', () => ({
   prisma: {
     lmsUser: { findUnique: vi.fn(async () => null) },
+    // The renewal-pack overlap check: the class is not in the account under another payment.
+    lmsEnrollment: { findFirst: h.heldEnrolment, count: vi.fn(async () => 1) },
     // GP-759: the refund step looks for team seat blocks on its transaction; these sessions have none.
     lmsTeamCoursePurchase: { findMany: vi.fn(async () => []) },
     stripeWebhookEvent: {
@@ -256,6 +259,23 @@ describe('GP-759 (b): paid checkout sessions that cannot be fulfilled are record
 
     expect(res.status).toBe(200);
     expect(record('cs_test_later')?.processedAt).toBeInstanceOf(Date);
+  });
+
+  it('a failed pack check never marks a payment resolved, and never fails the sale', async () => {
+    const paid = {
+      id: 'cs_test_unknown',
+      customer_email: 'later@unfulfilled-test.invalid',
+      metadata: { course_slug: 'paid-course' },
+    };
+    checkoutCompleted(paid);
+    await deliver();
+    h.claimsForUser.mockResolvedValue({ sub: 'user-later', email: 'later@unfulfilled-test.invalid' });
+    h.fulfill.mockResolvedValue({ alreadyEnrolled: true });
+    h.heldEnrolment.mockRejectedValueOnce(new Error('database away'));
+    checkoutCompleted({ ...paid, metadata: { course_slug: 'paid-course', student_id: 'user-later' } });
+    const res = await deliver();
+    expect(res.status).toBe(200);
+    expect(record('cs_test_unknown')?.processedAt).toBeNull();
   });
 
   it('team purchase by a buyer already on another team: recorded and acknowledged', async () => {
