@@ -10,7 +10,7 @@ export type CecPackClass = {
   shortDescription: string | null;
   category: string | null;
   /** Read from the approvals register, never typed in. */
-  cecHours: number;
+  resolvedCecHours: number;
   /** ISO date the IICRC approval ends. The class must be finished before it. */
   approvalExpiresAt: string;
 };
@@ -78,11 +78,11 @@ export async function getCecPackOffer(
       title: course.title,
       shortDescription: course.shortDescription,
       category: course.category,
-      cecHours: approval.approvedHours,
+      resolvedCecHours: approval.approvedHours,
       approvalExpiresAt: approval.expiresAt,
     });
   }
-  const totalCecs = classes.reduce((sum, c) => sum + c.cecHours, 0);
+  const totalCecs = classes.reduce((sum, c) => sum + c.resolvedCecHours, 0);
   if (totalCecs !== pack.credits) return no(`credits add up to ${totalCecs}, not ${pack.credits}`);
   if (Math.abs(sumCents - pack.priceCents) > CEC_PACK_PRICE_TOLERANCE_CENTS) {
     return no(`class prices add up to ${sumCents}, not ${pack.priceCents}`);

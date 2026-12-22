@@ -499,6 +499,56 @@ describe.runIf(TARGET.runnable)('CARSI Renewal Pack walk (real PostgreSQL)', () 
     expect((await confirm(s.id, users.overlap.id)).body).toMatchObject({ paid_twice: 1 });
   });
 
+  it('a single class paid for after the pack already gave it is flagged, in either route', async () => {
+    const slug = pack.courseSlugs[7]!;
+    for (const [n, route] of [
+      ['late_hook', 'hook'],
+      ['late_page', 'page'],
+    ] as const) {
+      const id = `${stripeFake.prefix}_${n}`;
+      const single = {
+        id,
+        customer_email: users.racer.email,
+        metadata: { course_slug: slug, student_id: users.racer.id, purchase_mode: 'self' },
+      };
+      stripeFake.sessions.set(id, single);
+      stripeFake.paid.add(id);
+      const status =
+        route === 'hook'
+          ? (await deliverPaid(n, single as unknown as FakeSession)).status
+          : (
+              await post(
+                courseConfirmPOST,
+                '/api/lms/enrollments/confirm',
+                { session_id: id },
+                users.racer.id
+              )
+            ).status;
+      expect(status).toBe(200);
+      expect(await openOnAdminList(id), n).toBe(true);
+    }
+    expect(await active(users.racer.id)).toHaveLength(14);
+  });
+
+  it('stops the sale when a membership lookup fails, whichever one it is', async () => {
+    const before = stripeFake.sessions.size;
+    for (const table of [
+      'lms_subscriptions',
+      'lms_team_members',
+      'lms_team_subscriptions',
+      'lms_org_subscriptions',
+    ]) {
+      await db.query(`ALTER TABLE ${table} RENAME TO ${table}_away`);
+      try {
+        // The team member's checkout reads all four tables.
+        expect((await checkout(users.seated.id)).status, table).toBe(503);
+      } finally {
+        await db.query(`ALTER TABLE ${table}_away RENAME TO ${table}`);
+      }
+    }
+    expect(stripeFake.sessions.size).toBe(before);
+  });
+
   it('a chargeback takes back all 14 and winning it gives them back', async () => {
     const s = [...stripeFake.sessions.values()].find(
       (x) => (x.metadata as Record<string, string>).student_id === users.midway.id

@@ -65,7 +65,7 @@ function ClassRow({ item }: { item: CecPackClass }) {
         {item.title}
       </Link>
       <span className="shrink-0 text-right text-sm text-slate-500">
-        {item.cecHours} CEC
+        {item.resolvedCecHours} CEC
         <span className="block text-xs">approved to {longDate(item.approvalExpiresAt)}</span>
       </span>
     </li>
@@ -133,7 +133,7 @@ export default async function CecRenewalPackPage() {
             src={`${VIEWS}/hero.webp`}
             alt="Australian brick veneer house sliced open at night: moisture contours in the walls, moving air and airborne particles are all visible"
             width={1600}
-            height={1200}
+            height={1060}
             priority
             sizes="(min-width: 1024px) 60vw, 100vw"
             className="order-first h-auto w-full max-w-none lg:order-none lg:w-[112%]"

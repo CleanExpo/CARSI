@@ -29,7 +29,7 @@ import {
 import { hasAnalyticsConsent } from '@/lib/server/analytics-consent';
 import { sendGa4PurchaseEvent } from '@/lib/server/ga4-measurement-protocol';
 import { cecPackFromSession, CEC_PACK_CHECKOUT_SOURCE } from '@/lib/cec-pack/pack';
-import { fulfilCecPack } from '@/lib/server/cec-pack-fulfillment';
+import { classAlreadyInPack, fulfilCecPack } from '@/lib/server/cec-pack-fulfillment';
 import { ensureGuestUserFromStripeEmail } from '@/lib/server/guest-checkout';
 import { sessionClaimsForUserId } from '@/lib/server/lms-auth';
 import {
@@ -655,7 +655,15 @@ export async function POST(request: NextRequest) {
         teamSeatCount: Number.isFinite(teamSeatCount) ? teamSeatCount : undefined,
         amountPaid: checkoutAmountPaid(session),
       });
-      await resolveUnfulfilledPayment(ref);
+      if (
+        fulfilled.alreadyEnrolled &&
+        purchaseMode === 'self' &&
+        (await classAlreadyInPack(claims.sub, slug, ref))
+      ) {
+        await recordUnfulfilledPayment(ref, 'fulfilment_failed');
+      } else {
+        await resolveUnfulfilledPayment(ref);
+      }
 
       await recordAttributedStage(
         parseAttributionJourneyId(session.metadata?.attribution_journey_id),

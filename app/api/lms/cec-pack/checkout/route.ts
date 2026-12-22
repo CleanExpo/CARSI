@@ -24,7 +24,6 @@ import {
   COURSE_CHECKOUT_MAX_NETWORK_RETRIES,
   createKeyedCheckoutSession,
 } from '@/lib/server/checkout-idempotency';
-import { prisma } from '@/lib/prisma';
 import {
   getEntitlements,
   getOrgEntitlements,
@@ -80,17 +79,12 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // The entitlement checks answer "no membership" when they cannot read the database. That is
-    // right for access but wrong for charging, so both tables are read here first: a failure
-    // throws and stops the sale below.
-    await Promise.all([
-      prisma.lmsSubscription.findUnique({ where: { userId: studentId }, select: { status: true } }),
-      prisma.lmsTeamMember.findFirst({ where: { userId: studentId }, select: { teamId: true } }),
-    ]);
+    // A failed lookup throws and stops the sale below: never charge on doubt.
+    const strict = { throwOnError: true };
     const [membership, team, org] = await Promise.all([
-      getEntitlements(studentId),
-      getTeamEntitlements(studentId),
-      getOrgEntitlements(studentId),
+      getEntitlements(studentId, strict),
+      getTeamEntitlements(studentId, strict),
+      getOrgEntitlements(studentId, strict),
     ]);
     const orgCategory = org.hasActiveOrg ? org.entitledCategory?.trim() : undefined;
     if (

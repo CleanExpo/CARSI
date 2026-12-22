@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 import { cecPackFromSession } from '@/lib/cec-pack/pack';
+import { classAlreadyInPack } from '@/lib/server/cec-pack-fulfillment';
 import { getStripeClient } from '@/lib/api/stripe';
 import type { TaxInvoiceCheckout } from '@/lib/billing/tax-invoice';
 import { prisma } from '@/lib/prisma';
@@ -10,6 +11,7 @@ import { notifyCrmEnrollmentCreated } from '@/lib/server/crm-enrollment-notify';
 import { sendEnrollmentWelcomeEmail } from '@/lib/server/enrollment-email';
 import {
   markUnfulfilledPaymentResolved,
+  recordUnfulfilledPayment,
   PAYMENT_REVERSED,
   PAYMENT_REVERSED_BODY,
 } from '@/lib/server/payment-integrity-ledger';
@@ -161,7 +163,14 @@ export async function POST(request: NextRequest) {
       amountPaid,
     });
 
-    if (sessionId) {
+    if (
+      sessionId &&
+      fulfilled.alreadyEnrolled &&
+      purchaseMode === 'self' &&
+      (await classAlreadyInPack(claims.sub, slug, sessionId))
+    ) {
+      await recordUnfulfilledPayment(sessionId, 'fulfilment_failed');
+    } else if (sessionId) {
       await markUnfulfilledPaymentResolved(sessionId, '[enrollments/confirm]');
     }
 

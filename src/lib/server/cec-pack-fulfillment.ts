@@ -5,6 +5,7 @@ import type { CecPack } from '@/lib/cec-pack/pack';
 import { prisma } from '@/lib/prisma';
 import { checkoutAmountPaid } from '@/lib/server/checkout-payment';
 import { notifyCrmEnrollmentCreated } from '@/lib/server/crm-enrollment-notify';
+import { recordUnfulfilledPayment } from '@/lib/server/payment-integrity-ledger';
 import { fulfilCecPackInStep, prepareCheckoutEnrolment } from '@/lib/server/seat-state';
 import { captureServerError } from '@/lib/server/sentry';
 import { sendCecPackWelcomeEmail } from '@/lib/server/transactional-email';
@@ -49,6 +50,7 @@ export async function fulfilCecPack(params: {
   if (paidTwice > 0) {
     // Refund part of THIS session, by hand. A full refund of the other payment would take back
     // the classes that one provided.
+    await recordUnfulfilledPayment(ref, 'fulfilment_failed');
     const error = new Error('CEC pack payment covers classes the buyer already had');
     console.error('[cec-pack]', error.message, { ref, paidTwice });
     void captureServerError(error, { route: 'cec-pack', tags: { packId: pack.id } });
@@ -92,4 +94,31 @@ export async function cecPackClassesHeld(
   });
   const { isEnrolmentAccessAllowed } = await import('@/lib/server/enrollment-access');
   return rows.filter((r) => isEnrolmentAccessAllowed(r.status)).map((r) => r.course.title);
+}
+
+/**
+ * The other order: a single class paid for after a pack already provided it. True when the class
+ * this payment is for sits in the learner's account under a different payment that covers several
+ * classes. The caller keeps the payment on the admin list instead of marking it resolved.
+ */
+export async function classAlreadyInPack(
+  studentId: string,
+  courseSlug: string,
+  ref: string
+): Promise<boolean> {
+  try {
+    const held = await prisma.lmsEnrollment.findFirst({
+      where: { studentId, course: { slug: courseSlug } },
+      select: { paymentReference: true },
+    });
+    const packRef = held?.paymentReference;
+    if (!packRef?.startsWith('cs_') || packRef === ref) return false;
+    return (
+      (await prisma.lmsEnrollment.count({ where: { studentId, paymentReference: packRef } })) > 1
+    );
+  } catch (error) {
+    // Only a check for the admin list. The class is already delivered, so it never fails a sale.
+    console.error('[cec-pack] could not check for a class already in a pack', { ref }, error);
+    return false;
+  }
 }

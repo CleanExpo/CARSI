@@ -1498,6 +1498,34 @@
       "source": "generated",
       "credit": "AI illustration made for CARSI with OpenAI's image model via the ChatGPT Pro login (Codex CLI), 4 December 2026; prompt in data/courses/wireless-environmental-monitoring-sensor-to-service/images.prompts.json",
       "alt": "A supervisor reviews a folder of printed reports and a laptop graph at a Christchurch office table, with a logger and gateway on shelves behind."
+    },
+    {
+      "src": "/images/cec-pack/hero.webp",
+      "kind": "render",
+      "source": "blender",
+      "credit": "CARSI original 3D scene, scripts/blender/carsi_cutaway.py",
+      "alt": "Australian brick veneer house sliced open at night: moisture contours in the walls, moving air and airborne particles are all visible"
+    },
+    {
+      "src": "/images/cec-pack/drying.webp",
+      "kind": "render",
+      "source": "blender",
+      "credit": "CARSI original 3D scene, scripts/blender/carsi_cutaway.py",
+      "alt": "Cutaway room with moisture contours glowing in the wet plaster, an air mover pushing air across the damp floor and up the wall, and a dehumidifier"
+    },
+    {
+      "src": "/images/cec-pack/jobs.webp",
+      "kind": "render",
+      "source": "blender",
+      "credit": "CARSI original 3D scene, scripts/blender/carsi_cutaway.py",
+      "alt": "Side-on section through the whole house, showing the drying room, the contained room, the subfloor and the stumps together"
+    },
+    {
+      "src": "/images/cec-pack/air.webp",
+      "kind": "render",
+      "source": "blender",
+      "credit": "CARSI original 3D scene, scripts/blender/carsi_cutaway.py",
+      "alt": "Contained room with airborne particles lit up as they drift from a damp wall towards a ducted air scrubber"
     }
   ]
 }
