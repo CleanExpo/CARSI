@@ -107,6 +107,7 @@ function requestDigest(request: Stripe.Checkout.SessionCreateParams): string {
  */
 export type CheckoutRequestKind =
   | 'course'
+  | 'cec-pack'
   | 'business-coaching'
   | 'coaching-monthly'
   | 'onboarding-one-off';

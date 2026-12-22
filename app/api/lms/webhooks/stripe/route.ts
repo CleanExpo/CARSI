@@ -28,6 +28,8 @@ import {
 } from '@/lib/server/event-attribution';
 import { hasAnalyticsConsent } from '@/lib/server/analytics-consent';
 import { sendGa4PurchaseEvent } from '@/lib/server/ga4-measurement-protocol';
+import { cecPackFromSession, CEC_PACK_CHECKOUT_SOURCE } from '@/lib/cec-pack/pack';
+import { fulfilCecPack } from '@/lib/server/cec-pack-fulfillment';
 import { ensureGuestUserFromStripeEmail } from '@/lib/server/guest-checkout';
 import { sessionClaimsForUserId } from '@/lib/server/lms-auth';
 import {
@@ -546,6 +548,47 @@ export async function POST(request: NextRequest) {
         // Paid but no address to fulfil to: a retry cannot fix it, so keep it for an admin.
         if (result.skipped === 'no_email') return { terminalSkip: result.skipped };
         return { retry: true };
+      });
+    }
+
+    // CARSI Renewal Pack: one payment, every class in the pack. Not behind the sales flag, so a
+    // paid pack is fulfilled even after the pack is taken off sale.
+    if (session.metadata?.source === CEC_PACK_CHECKOUT_SOURCE) {
+      return await sourceOutcome('carsi-cec-pack', async () => {
+        const pack = cecPackFromSession(session.metadata);
+        const buyerId = session.metadata?.student_id?.trim();
+        const claims = buyerId ? await sessionClaimsForUserId(buyerId) : null;
+        // Paid, but no pack or no usable account: a retry cannot fix it, so keep it for an admin.
+        if (!pack) return { terminalSkip: 'unknown_pack' };
+        await recordPartnerReferralSale(session, session.id, pack.id, new Date(event.created * 1000));
+        if (!claims) return { terminalSkip: 'learner_unmatched' };
+        try {
+          const done = await fulfilCecPack({ pack, claims, session, appOrigin: getAppOrigin() });
+          await recordAttributedStage(
+            parseAttributionJourneyId(session.metadata?.attribution_journey_id),
+            'purchase',
+            {
+              courseSlug: pack.id,
+              revenueCents: typeof session.amount_total === 'number' ? session.amount_total : undefined,
+              currency: session.currency,
+              transactionId: session.id,
+            }
+          );
+          if (done.newlyEnrolled > 0) {
+            void sendGa4PurchaseEvent({
+              clientId: session.id,
+              analyticsConsent: hasAnalyticsConsent(session.metadata),
+              courseSlug: pack.id,
+              valueAud: typeof session.amount_total === 'number' ? session.amount_total / 100 : 0,
+              transactionId: session.id,
+            }).catch((e) => console.error('[stripe webhook] ga4 purchase event', e));
+          }
+        } catch (e) {
+          // Refunded or charged back before this delivery: nothing is owed.
+          if (e instanceof Error && e.message === PAYMENT_REVERSED) return {};
+          throw e;
+        }
+        return {};
       });
     }
 

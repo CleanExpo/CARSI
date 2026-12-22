@@ -23,6 +23,8 @@ export const PUBLIC_ROUTES: readonly string[] = [
   '/ccw-training/partner-demo',
   '/ccw-training/success',
   '/ccw-truckmount-operations',
+  '/cec-renewal-pack',
+  '/cec-renewal-pack/success',
   '/contact',
   '/courses',
   '/courses/[slug]',

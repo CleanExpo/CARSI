@@ -249,6 +249,38 @@ export async function sendEnrollmentWelcomeEmail(params: {
   });
 }
 
+/** One email for a whole paid class pack, with its tax invoice, instead of one per class. */
+export async function sendCecPackWelcomeEmail(params: {
+  studentId: string;
+  packName: string;
+  firstCourseSlug: string;
+  appOrigin: string;
+  checkout: TaxInvoiceCheckout;
+}): Promise<SendEmailResult> {
+  const user = await prisma.lmsUser.findUnique({
+    where: { id: params.studentId },
+    select: { email: true, fullName: true, hashedPassword: true },
+  });
+  if (!user?.email) return { sent: false, reason: 'send_failed' };
+  const base = resolveAppOrigin(params.appOrigin);
+  const learnPath = (await getFirstLessonLearnPath(params.firstCourseSlug)) ?? '/dashboard/student';
+  const { html, text } = renderEnrollmentWelcomeEmail({
+    appOrigin: base,
+    name: user.fullName?.trim() || user.email.split('@')[0],
+    courseTitle: params.packName,
+    startUrl: `${base}${learnPath}`,
+    dashboardUrl: `${base}/dashboard/student`,
+    needsPasswordSetup: isProvisionalPasswordHash(user.hashedPassword ?? ''),
+    setPasswordUrl: `${base}${buildGuestPasswordSetupPath({ email: user.email, next: learnPath })}`,
+    taxInvoice: tryBuildTaxInvoice({
+      item: params.packName,
+      checkout: params.checkout,
+      issuedAt: new Date(),
+    }),
+  });
+  return sendEmail({ to: user.email, subject: `You're enrolled — ${params.packName}`, html, text });
+}
+
 export async function sendTeamMemberAddedEmail(params: {
   to: string;
   memberName: string;
