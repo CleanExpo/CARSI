@@ -1,0 +1,193 @@
+// @vitest-environment jsdom
+import { act, createElement } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import { afterEach, describe, expect, it } from 'vitest';
+
+import course from '../../../data/courses/introduction-to-psychrometry-science-and-calculations/v1-draft/courses-catalog.json';
+import { splitFieldLesson } from '@/lib/lms/field-lesson';
+import { parseLessonResources, isPsychrometricPractice } from '@/lib/lms/lesson-resources';
+import { parsePsychrometricPractice, valuesForMode } from '@/lib/lms/psychrometric-practice';
+import { LessonPlayer } from './LessonPlayer';
+import { practiceAnswer } from './PsychrometricPractice';
+
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
+const lessons = course.courses[0].modules
+  .flatMap((m) => m.lessons)
+  .filter((l) => l.contentType === 'text');
+
+let root: Root | null = null;
+let host: HTMLElement | null = null;
+function show(body: string, resources: unknown) {
+  host = document.createElement('div');
+  document.body.append(host);
+  root = createRoot(host);
+  act(() =>
+    root?.render(
+      createElement(LessonPlayer, {
+        enrolled: true,
+        resources: parseLessonResources(resources),
+        lesson: {
+          id: 'l1',
+          title: 'A lesson',
+          content_type: 'text',
+          content_body: body,
+          drive_file_id: null,
+          duration_minutes: null,
+          is_preview: false,
+          order_index: 0,
+          course_id: 'c1',
+        },
+      })
+    )
+  );
+  return host;
+}
+afterEach(() => {
+  act(() => root?.unmount());
+  host?.remove();
+});
+
+describe('field lesson layout', () => {
+  it('has the eight drafted lessons to check', () => expect(lessons).toHaveLength(8));
+
+  it.each(lessons.map((l) => [l.title, l] as const))(
+    'shows every part of "%s"',
+    (_title, lesson) => {
+      const page = show(lesson.contentBody, lesson.resources);
+      expect(page.querySelectorAll('h1')).toHaveLength(1);
+      const headings = [...page.querySelectorAll('h2')].map((h) => h.textContent);
+      for (const part of [
+        'On the job',
+        'The idea',
+        'See it',
+        'Do it in metric',
+        'Check yourself',
+        'Takeaway',
+      ]) {
+        expect(headings).toContain(part);
+      }
+      // The picture opens the lesson, the diagram follows, and neither is lost or repeated.
+      expect(page.querySelectorAll('img[src$=".webp"]')).toHaveLength(1);
+      expect(page.querySelectorAll('img[src$=".svg"]')).toHaveLength(1);
+      expect(page.querySelectorAll('[data-testid="psychrometric-practice"]')).toHaveLength(1);
+      expect(page.querySelector('a[href$=".pdf"]')).not.toBeNull();
+    }
+  );
+
+  it('moves the answer when a slider moves', () => {
+    const lesson = lessons.find((l) => l.title.startsWith('How much water is your'));
+    const page = show(lesson?.contentBody ?? '', lesson?.resources);
+    const practice = page.querySelector('[data-testid="psychrometric-practice"]');
+    expect(practice?.textContent).toContain('54 L/day');
+    const airflow = page.querySelector<HTMLInputElement>('input[id$="airflow"]');
+    act(() => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set?.call(
+        airflow,
+        '250'
+      );
+      airflow?.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    expect(practice?.textContent).toContain('27 L/day');
+  });
+
+  it('leaves a lesson without practice exactly as it was', () => {
+    const page = show(lessons[0].contentBody, [{ label: 'Card', url: '/card.pdf' }]);
+    expect(page.querySelector('article')).toBeNull();
+    expect(page.querySelector('h1')?.textContent).toBe('A lesson');
+    expect(page.textContent).toContain('On the job');
+  });
+
+  it('falls back to the ordinary page when a part is missing, with nothing lost', () => {
+    const body = lessons[0].contentBody.replace('<h3>Takeaway</h3>', '');
+    const page = show(body, lessons[0].resources);
+    expect(page.querySelector('article')).toBeNull();
+    expect(page.textContent).toContain('Run the job on g/kg');
+    expect(page.querySelector('[data-testid="psychrometric-practice"]')).not.toBeNull();
+  });
+
+  it('strips scripts from lesson copy before it is split', () => {
+    const body = lessons[0].contentBody.replace(
+      '<h3>The idea</h3>',
+      '<h3>The idea</h3><script>window.bad = 1</script><img src="x" onerror="window.bad = 1">'
+    );
+    const page = show(body, lessons[0].resources);
+    expect(page.querySelector('article')).not.toBeNull();
+    expect(page.innerHTML).not.toMatch(/<script|onerror/i);
+  });
+});
+
+describe('splitFieldLesson', () => {
+  it('refuses a repeated part rather than dropping one of them', () => {
+    expect(splitFieldLesson(`${lessons[0].contentBody}<h3>The idea</h3><p>Again</p>`)).toBeNull();
+  });
+});
+
+describe('practice resource', () => {
+  const good = {
+    kind: 'psychrometric-practice',
+    mode: 'removal',
+    presets: [{ label: 'A', values: { t: 26, rh: 62, t2: 40, rh2: 20, airflow: 500 } }],
+  };
+
+  it('is dropped, never shown broken, when a value is missing, out of range or not a number', () => {
+    for (const values of [
+      { t: 26, rh: 62 },
+      { ...good.presets[0].values, rh: 0 },
+      { ...good.presets[0].values, t: '26' },
+      null,
+    ]) {
+      expect(parsePsychrometricPractice({ ...good, presets: [{ label: 'A', values }] })).toBeNull();
+    }
+    expect(parsePsychrometricPractice({ ...good, mode: 'other' })).toBeNull();
+    expect(parsePsychrometricPractice(good)).not.toBeNull();
+  });
+
+  it('every drafted preset survives parsing', () => {
+    for (const lesson of lessons) {
+      const raw = lesson.resources.find((r) => r.kind === 'psychrometric-practice') as {
+        presets: unknown[];
+      };
+      const parsed = parseLessonResources(lesson.resources).find(isPsychrometricPractice);
+      expect(parsed?.presets).toHaveLength(raw.presets.length);
+    }
+  });
+});
+
+describe('practiceAnswer', () => {
+  const names: [string, string] = ['Inside', 'Outside'];
+  it('gives the answers the lessons print', () => {
+    expect(practiceAnswer({ mode: 'read', names }, { t: 24, rh: 72 }).headline).toBe('13.5 g/kg');
+    expect(practiceAnswer({ mode: 'vpd', names }, { t: 24, rh: 90 }).headline).toBe('0.30 kPa');
+    expect(practiceAnswer({ mode: 'vpd', names }, { t: 24, rh: 50 }).headline).toBe('1.49 kPa');
+    expect(practiceAnswer({ mode: 'read', names }, { t: 25, rh: 78 }).headline).toBe('15.6 g/kg');
+    expect(
+      practiceAnswer({ mode: 'removal', names }, { t: 24, rh: 58, t2: 32, rh2: 32, airflow: 400 })
+        .headline
+    ).toBe('14.5 L/day');
+    expect(
+      practiceAnswer({ mode: 'compare', names }, { t: 24, rh: 72, t2: 24, rh2: 66 }).headline
+    ).toBe('1.2 g/kg less');
+  });
+  it('separates wet, too close and dry surfaces', () => {
+    expect(
+      practiceAnswer({ mode: 'surface', names }, { t: 24, rh: 72, surface: 17 }).headline
+    ).toBe('It will be wet');
+    expect(
+      practiceAnswer({ mode: 'surface', names }, { t: 22, rh: 60, surface: 15 }).headline
+    ).toBe('Close: watch it');
+    expect(
+      practiceAnswer({ mode: 'surface', names }, { t: 24, rh: 50, surface: 17 }).headline
+    ).toBe('It stays dry');
+  });
+  it('never claims removal when the outlet is wetter', () => {
+    expect(
+      practiceAnswer({ mode: 'removal', names }, { t: 22, rh: 40, t2: 30, rh2: 60, airflow: 500 })
+        .headline
+    ).toBe('0 L/day');
+  });
+  it('knows which values each mode needs', () => {
+    expect(valuesForMode('surface')).toContain('surface');
+    expect(valuesForMode('read')).toEqual(['t', 'rh']);
+  });
+});
