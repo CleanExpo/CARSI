@@ -45,35 +45,32 @@ export function specificVolume(t: number, rh: number, pressure = SEA_LEVEL_HPA):
   return (R_DRY_AIR * (t + 273.15)) / ((pressure - vapourPressure(t, rh)) * 100);
 }
 
-const round = (value: number, places: number) => Number(value.toFixed(places));
-
 export interface WaterRemoval {
   inlet: number;
   outlet: number;
+  /** g/kg left behind in the machine. Negative when the outlet is wetter than the inlet. */
   depression: number;
   dryAirKgPerHour: number;
   litresPerDay: number;
 }
 
 /**
- * Water a dehumidifier removes, from the air on each side of it. Readings are rounded the way a
- * technician rounds them (g/kg to one place, m³/kg to two), so the calculator and the sum done by
- * hand in the lesson give the same answer. Never negative: no depression means no removal.
+ * Water a dehumidifier removes, from the air on each side of it. Full precision throughout; round
+ * only for display. Never negative: no depression means no removal.
  */
 export function waterRemoval(
   inlet: { t: number; rh: number },
   outlet: { t: number; rh: number },
   airflowM3PerHour: number
 ): WaterRemoval {
-  const a = round(humidityRatio(inlet.t, inlet.rh), 1);
-  const b = round(humidityRatio(outlet.t, outlet.rh), 1);
-  const depression = round(a - b, 1);
-  const dryAirKgPerHour = airflowM3PerHour / round(specificVolume(inlet.t, inlet.rh), 2);
+  const a = humidityRatio(inlet.t, inlet.rh);
+  const b = humidityRatio(outlet.t, outlet.rh);
+  const dryAirKgPerHour = airflowM3PerHour / specificVolume(inlet.t, inlet.rh);
   return {
     inlet: a,
     outlet: b,
-    depression,
+    depression: a - b,
     dryAirKgPerHour,
-    litresPerDay: Math.max(0, (dryAirKgPerHour * depression * 24) / 1000),
+    litresPerDay: Math.max(0, (dryAirKgPerHour * (a - b) * 24) / 1000),
   };
 }

@@ -66,27 +66,29 @@ export function practiceAnswer(
         detail: `Each kilogram of dry air is carrying ${first.toFixed(1)} grams of water vapour.`,
       };
     case 'surface': {
-      const dew = Number(dewPoint(v.t, v.rh).toFixed(1));
-      const gap = Number(((v.surface ?? 0) - dew).toFixed(1));
+      // Judge on the exact figures and round only what is shown, so rounding never flips the verdict.
+      const dew = dewPoint(v.t, v.rh);
+      const gap = (v.surface ?? 0) - dew;
       const surface = `The surface is ${v.surface} °C and the dew point is ${dew.toFixed(1)} °C.`;
-      if (gap <= 0)
-        return { headline: 'It will be wet', detail: `${surface} Water condenses on it.` };
+      if (gap < 0) {
+        return { headline: 'It will sweat', detail: `${surface} Water condenses on it.` };
+      }
       if (gap < 2) {
         return {
           headline: 'Close: watch it',
-          detail: `${surface} Only ${gap.toFixed(1)} °C to spare, which is within the error of most instruments.`,
+          detail: `${surface} That is under 2 °C to spare, which is within the error of many instruments.`,
         };
       }
       return {
-        headline: 'It stays dry',
-        detail: `${surface} There is ${gap.toFixed(1)} °C to spare.`,
+        headline: 'No condensation',
+        detail: `${surface} There is ${gap.toFixed(1)} °C to spare at these readings. Check the material separately.`,
       };
     }
     case 'vpd': {
       const pull = vapourPressureDeficit(v.t, v.rh);
       return {
         headline: `${pull.toFixed(2)} kPa`,
-        detail: `The air is carrying ${first.toFixed(1)} g/kg and has ${pull.toFixed(2)} kPa of room left for more water.`,
+        detail: `The air is carrying ${first.toFixed(1)} g/kg and has ${pull.toFixed(2)} kPa of room left at this temperature.`,
       };
     }
     case 'removal': {
@@ -175,6 +177,9 @@ function Chart({
   ];
   // Names sit on the outside of the pair so they never cover the line joining it.
   const leftmost = b && b.x < a.x ? 1 : 0;
+  const offChart = [[v.t, v.rh], ...(b ? [[v.t2 ?? 0, v.rh2 ?? 0]] : [])].some(
+    ([t, rh]) => humidityRatio(t, rh) > G_MAX
+  );
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className={cn('w-full', className)} aria-hidden="true">
       {[0, 5, 10, 15, 20, 25, 30].map((g) => (
@@ -286,6 +291,11 @@ function Chart({
           </g>
         );
       })}
+      {offChart ? (
+        <text x={W - PAD.right} y={H - PAD.bottom - 10} textAnchor="end" fill="#fff" fontSize="13">
+          Above the top of this chart
+        </text>
+      ) : null}
       <text x={PAD.left + 8} y={PAD.top + 8} fill="#c3d3e6" fontSize="13">
         Water in the air, g/kg
       </text>
@@ -329,7 +339,7 @@ export function PsychrometricPractice({ resource }: { resource: PsychrometricPra
         <div>
           <div className="space-y-3">
             {valuesForMode(resource.mode).map((key) => {
-              const [min, max] = PRACTICE_LIMITS[key];
+              const [min, max, step] = PRACTICE_LIMITS[key];
               const second = key === 't2' || key === 'rh2' || key === 'surface';
               return (
                 <div key={key}>
@@ -344,7 +354,7 @@ export function PsychrometricPractice({ resource }: { resource: PsychrometricPra
                     type="range"
                     min={min}
                     max={max}
-                    step={key === 'airflow' ? 50 : 1}
+                    step={step}
                     value={values[key]}
                     aria-valuetext={`${values[key]} ${UNITS[key]}`}
                     onChange={(event) => {

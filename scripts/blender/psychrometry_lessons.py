@@ -237,7 +237,7 @@ def balance():
 
 
 def instruments():
-    """Two meters in the same air that disagree by 6% RH, a logger, and a surface thermometer."""
+    """Two meters in the same air that disagree by 4% RH, a logger, and a surface thermometer."""
     M = bare(points=0.6)
     ink = c.mat("ink", (0, 0, 0, 1), .5, emit=(.55, .93, 1, 1), strength=3.2)
     lcd = c.mat("lcd", (.004, .02, .04, 1), .25, coat=.6)
@@ -263,7 +263,7 @@ def instruments():
         c.place([o for o in bpy.data.objects if o not in before], x, y, top, math.radians(yaw), 1.55)
 
     meter(2.12, 1.28, 8, ("24.0°C", "72.0%"), "REF 01")
-    meter(2.50, 1.22, -3, ("24.0°C", "66.0%"), "KIT 07")
+    meter(2.50, 1.22, -3, ("24.0°C", "68.0%"), "KIT 07")
     before = set(bpy.data.objects)                       # data logger
     c.box(-.06, .06, -.018, .018, 0, .085, label, .012)
     c.box(-.045, .045, -.0205, -.017, .03, .07, lcd, .003)

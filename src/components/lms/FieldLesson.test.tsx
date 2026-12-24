@@ -1,4 +1,6 @@
 // @vitest-environment jsdom
+import { existsSync } from 'node:fs';
+
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -117,6 +119,18 @@ describe('field lesson layout', () => {
   });
 });
 
+describe('lesson files', () => {
+  it('every picture, diagram and card a lesson points at is really there, with its size reserved', () => {
+    for (const lesson of lessons) {
+      const urls = [...lesson.contentBody.matchAll(/(?:src|href)="(\/[^"]+)"/g)].map((m) => m[1]);
+      expect(urls.length).toBeGreaterThanOrEqual(3);
+      for (const url of urls) expect(existsSync(`public${url}`), url).toBe(true);
+      const images = lesson.contentBody.match(/<img[^>]*>/g) ?? [];
+      for (const img of images) expect(img).toMatch(/width="\d+" height="\d+"/);
+    }
+  });
+});
+
 describe('splitFieldLesson', () => {
   it('refuses a repeated part rather than dropping one of them', () => {
     expect(splitFieldLesson(`${lessons[0].contentBody}<h3>The idea</h3><p>Again</p>`)).toBeNull();
@@ -134,6 +148,8 @@ describe('practice resource', () => {
     for (const values of [
       { t: 26, rh: 62 },
       { ...good.presets[0].values, rh: 0 },
+      { ...good.presets[0].values, t: 26.4 },
+      { ...good.presets[0].values, airflow: 520 },
       { ...good.presets[0].values, t: '26' },
       null,
     ]) {
@@ -164,21 +180,27 @@ describe('practiceAnswer', () => {
     expect(
       practiceAnswer({ mode: 'removal', names }, { t: 24, rh: 58, t2: 32, rh2: 32, airflow: 400 })
         .headline
-    ).toBe('14.5 L/day');
+    ).toBe('14.9 L/day');
     expect(
-      practiceAnswer({ mode: 'compare', names }, { t: 24, rh: 72, t2: 24, rh2: 66 }).headline
-    ).toBe('1.2 g/kg less');
+      practiceAnswer({ mode: 'compare', names }, { t: 24, rh: 72, t2: 24, rh2: 68 }).headline
+    ).toBe('0.8 g/kg less');
   });
   it('separates wet, too close and dry surfaces', () => {
     expect(
       practiceAnswer({ mode: 'surface', names }, { t: 24, rh: 72, surface: 17 }).headline
-    ).toBe('It will be wet');
+    ).toBe('It will sweat');
     expect(
       practiceAnswer({ mode: 'surface', names }, { t: 22, rh: 60, surface: 15 }).headline
     ).toBe('Close: watch it');
     expect(
       practiceAnswer({ mode: 'surface', names }, { t: 24, rh: 50, surface: 17 }).headline
-    ).toBe('It stays dry');
+    ).toBe('No condensation');
+  });
+  it('does not let rounding turn a warning into an all-clear', () => {
+    // Dew point 8.04 °C, so a 10 °C surface has 1.96 °C to spare: inside the 2 °C warning.
+    expect(
+      practiceAnswer({ mode: 'surface', names }, { t: 20, rh: 46, surface: 10 }).headline
+    ).toBe('Close: watch it');
   });
   it('never claims removal when the outlet is wetter', () => {
     expect(

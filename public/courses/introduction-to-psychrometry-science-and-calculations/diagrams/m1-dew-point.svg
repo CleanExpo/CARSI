@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
 <title id="t">Go straight left to find the dew point</title>
-<desc id="d">Air at 24 degrees and 72 percent carries 13.5 g/kg. Moving left at the same level meets the 100 percent curve at 18.6 degrees. A slab at 17 degrees is colder than that, so it is wet.</desc>
+<desc id="d">Air at 24 degrees and 72 percent carries 13.5 g/kg. Moving left at the same level meets the 100 percent curve at 18.6 degrees. A slab at 17 degrees is colder than that, so water condenses on it.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#40566f"/></marker></defs>
 <rect width="800" height="440" fill="#ffffff"/>
 <text x="24" y="38" font-size="21" font-weight="700" fill="#0f2036">Go straight left to find the dew point</text>
@@ -25,6 +25,6 @@
 <rect x="560" y="236" width="216" height="104" rx="6" fill="#ffffff" stroke="#b42318" stroke-width="1.5"/>
 <text x="574" y="264" font-size="15" font-weight="700" fill="#b42318" text-anchor="start">17 °C is below 18.6 °C</text>
 <text x="574" y="290" font-size="14" font-weight="400" fill="#0f2036" text-anchor="start">The slab is under the</text>
-<text x="574" y="310" font-size="14" font-weight="400" fill="#0f2036" text-anchor="start">dew point, so it is wet.</text>
+<text x="574" y="310" font-size="14" font-weight="400" fill="#0f2036" text-anchor="start">dew point, so it sweats.</text>
 <text x="24" y="426" font-size="11" fill="#616e7c">CARSI · Introduction to Psychrometry Science and Calculations · schematic, not to scale</text>
 </svg>

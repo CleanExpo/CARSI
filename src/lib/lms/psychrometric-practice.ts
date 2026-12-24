@@ -44,15 +44,18 @@ export interface PsychrometricPracticeResource {
   presets: PracticePreset[];
 }
 
-/** Slider limits. A stored value outside them is refused, so the chart can always draw it. */
+/**
+ * Slider minimum, maximum and step. A stored value the slider could not show is refused, so the
+ * number on the page and the position of the slider never disagree.
+ */
 export const PRACTICE_LIMITS = {
-  t: [5, 45],
-  rh: [10, 100],
-  t2: [5, 45],
-  rh2: [10, 100],
-  surface: [0, 40],
-  airflow: [100, 1000],
-} as const satisfies Record<keyof PracticeValues, readonly [number, number]>;
+  t: [5, 45, 1],
+  rh: [10, 100, 1],
+  t2: [5, 45, 1],
+  rh2: [10, 100, 1],
+  surface: [0, 40, 1],
+  airflow: [100, 1000, 50],
+} as const satisfies Record<keyof PracticeValues, readonly [number, number, number]>;
 
 const NEEDS: Record<PracticeMode, (keyof PracticeValues)[]> = {
   read: ['t', 'rh'],
@@ -73,8 +76,12 @@ function parseValues(raw: unknown, mode: PracticeMode): PracticeValues | null {
   const out: Partial<PracticeValues> = {};
   for (const key of NEEDS[mode]) {
     const value = source[key];
-    const [min, max] = PRACTICE_LIMITS[key];
-    if (typeof value !== 'number' || !Number.isFinite(value) || value < min || value > max) {
+    const [min, max, step] = PRACTICE_LIMITS[key];
+    if (
+      typeof value !== 'number' ||
+      !(value >= min && value <= max) ||
+      (value - min) % step !== 0
+    ) {
       return null;
     }
     out[key] = value;

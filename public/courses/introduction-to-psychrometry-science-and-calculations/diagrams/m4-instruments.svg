@@ -22,8 +22,8 @@
 <path d="M470.0,156.0 L484.0,156.0" stroke="#40566f" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
 <rect x="486" y="96" width="136" height="120" rx="6" fill="#eaf2fc" stroke="#146fc2" stroke-width="1.5"/>
 <text x="554" y="130" font-size="15" font-weight="700" fill="#0f2036" text-anchor="middle">Laboratory</text>
-<text x="554" y="162" font-size="13" font-weight="400" fill="#0f2036" text-anchor="middle">compares it with</text>
-<text x="554" y="184" font-size="13" font-weight="400" fill="#0f2036" text-anchor="middle">a better one</text>
+<text x="554" y="162" font-size="13" font-weight="400" fill="#0f2036" text-anchor="middle">checks against</text>
+<text x="554" y="184" font-size="13" font-weight="400" fill="#0f2036" text-anchor="middle">a reference</text>
 <path d="M624.0,156.0 L638.0,156.0" stroke="#40566f" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
 <rect x="640" y="96" width="136" height="120" rx="6" fill="#eaf2fc" stroke="#146fc2" stroke-width="1.5"/>
 <text x="708" y="130" font-size="15" font-weight="700" fill="#0f2036" text-anchor="middle">National</text>

@@ -45,10 +45,27 @@ describe('psychrometrics', () => {
   });
 
   it('gives the lesson answer for the townhouse dehumidifier', () => {
-    const r = waterRemoval({ t: 26, rh: 62 }, { t: 34, rh: 28 }, 500);
-    expect([r.inlet, r.outlet, r.depression]).toEqual([13.1, 9.3, 3.8]);
-    expect(Math.round(r.dryAirKgPerHour)).toBe(575);
-    expect(Math.round(r.litresPerDay)).toBe(52);
+    const r = waterRemoval({ t: 26, rh: 62 }, { t: 40, rh: 20 }, 500);
+    expect(r.inlet).toBeCloseTo(13.1, 1);
+    expect(r.outlet).toBeCloseTo(9.2, 1);
+    expect(r.depression).toBeCloseTo(3.9, 1);
+    expect(Math.round(r.litresPerDay)).toBe(54);
+  });
+
+  it('keeps full precision when the difference is small', () => {
+    expect(waterRemoval({ t: 24, rh: 58 }, { t: 32, rh: 32 }, 400).litresPerDay).toBeCloseTo(
+      14.9,
+      1
+    );
+  });
+
+  it('obeys the energy balance: the outlet cannot be cooler than its lost vapour makes it', () => {
+    // Heat in moist air, kJ per kg of dry air. The machine adds its electricity, so heat never falls.
+    const heat = (t: number, g: number) => 1.006 * t + (g / 1000) * (2501 + 1.86 * t);
+    const r = waterRemoval({ t: 26, rh: 62 }, { t: 40, rh: 20 }, 500);
+    const kw = (r.dryAirKgPerHour / 3600) * (heat(40, r.outlet) - heat(26, r.inlet));
+    expect(kw).toBeGreaterThan(0.6);
+    expect(kw).toBeLessThan(0.9);
   });
 
   it('never reports negative removal when the outlet carries more water', () => {
