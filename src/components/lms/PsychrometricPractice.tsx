@@ -66,17 +66,18 @@ export function practiceAnswer(
         detail: `Each kilogram of dry air is carrying ${first.toFixed(1)} grams of water vapour.`,
       };
     case 'surface': {
-      // Judge on the exact figures and round only what is shown, so rounding never flips the verdict.
-      const dew = dewPoint(v.t, v.rh);
-      const gap = (v.surface ?? 0) - dew;
+      // Judge on the figure the learner sees, so the verdict and the numbers can never disagree.
+      // Up to and including 2 °C is a warning, so rounding cannot turn a warning into an all-clear.
+      const dew = Number(dewPoint(v.t, v.rh).toFixed(1));
+      const gap = Number(((v.surface ?? 0) - dew).toFixed(1));
       const surface = `The surface is ${v.surface} °C and the dew point is ${dew.toFixed(1)} °C.`;
       if (gap < 0) {
         return { headline: 'It will sweat', detail: `${surface} Water condenses on it.` };
       }
-      if (gap < 2) {
+      if (gap <= 2) {
         return {
           headline: 'Close: watch it',
-          detail: `${surface} That leaves less than 2 °C. CARSI treats this as a warning: check your instrument and read it again.`,
+          detail: `${surface} That is ${gap.toFixed(1)} °C to spare. CARSI treats 2 °C or less as a warning: check your instrument and read it again.`,
         };
       }
       return {
@@ -124,13 +125,13 @@ export function practiceAnswer(
   }
 }
 
-/** Below this, in g/kg, a difference is smaller than any site instrument can show. */
+/** Below this, in g/kg, the exercise calls two readings the same. A teaching convention, not an instrument limit. */
 const SMALLEST_GAP = 0.1;
 
 function tooClose(readings: string): PracticeAnswer {
   return {
     headline: 'Too close to tell',
-    detail: `${readings} The difference is under 0.1 g/kg, which is less than your instruments can show.`,
+    detail: `${readings} The difference is under 0.1 g/kg, so this exercise treats it as too close to call. On site, check your instrument and repeat both readings.`,
   };
 }
 

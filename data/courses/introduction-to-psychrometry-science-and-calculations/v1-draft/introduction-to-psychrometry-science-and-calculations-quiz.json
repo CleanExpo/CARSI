@@ -94,7 +94,7 @@
           "points": 1,
           "sourceRef": "Which surface will be wet by morning?",
           "sourceQuote": "treat it as a warning. Your instruments are not perfect",
-          "explanation": "A gap under 2 °C is inside the range where instrument error or a cooler night can make it wet."
+          "explanation": "A gap of 2 °C or less is a warning. Instrument error or a cooler night could be enough to make it sweat."
         }
       ]
     },
@@ -373,10 +373,10 @@
           "points": 1,
           "sourceRef": "How do you prove it is dry?",
           "sourceQuote": "The water is trapped, or it is moving out slowly from deep inside.",
-          "explanation": "Falling litres with a high, steady material reading means water is held somewhere the air cannot reach."
+          "explanation": "Falling litres with a high, steady material reading suggests trapped water, or slow movement from deep inside. Check for both before you change the plan."
         },
         {
-          "questionText": "A room warms from 26 °C to 40 °C as it passes through a dehumidifier. Which reading still tells the truth about water?",
+          "questionText": "Air warms from 26 °C to 40 °C as it passes through a dehumidifier. Which reading still tells the truth about water?",
           "options": [
             "Its relative humidity reading",
             "Its humidity ratio reading",

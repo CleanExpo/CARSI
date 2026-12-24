@@ -219,12 +219,22 @@ describe('practiceAnswer', () => {
       practiceAnswer({ mode: 'surface', names }, { t: 20, rh: 46, surface: 10 }).headline
     ).toBe('Close: watch it');
   });
-  it('calls saturated air at its own dew point close, not sweating, at every temperature', () => {
-    for (let t = 5; t <= 38; t += 1) {
-      const at = (surface: number) =>
-        practiceAnswer({ mode: 'surface', names }, { t, rh: 100, surface }).headline;
-      expect(at(t)).toBe('Close: watch it');
-      expect(at(t + 2)).toBe('No condensation');
+  it('never shows a verdict its own numbers contradict, at any slider position', () => {
+    for (let t = 5; t <= 45; t += 1) {
+      for (let rh = 10; rh <= 100; rh += 1) {
+        for (let surface = 0; surface <= 40; surface += 1) {
+          const { headline, detail } = practiceAnswer(
+            { mode: 'surface', names },
+            { t, rh, surface }
+          );
+          const shown = Number(detail.match(/dew point is (-?[\d.]+)/)?.[1]);
+          const gap = Number((surface - shown).toFixed(1));
+          const expected =
+            gap < 0 ? 'It will sweat' : gap <= 2 ? 'Close: watch it' : 'No condensation';
+          if (headline !== expected)
+            throw new Error(`${t}/${rh}/${surface}: ${headline}, ${detail}`);
+        }
+      }
     }
   });
   it('gives the same verdict in both tools when two readings are almost equal', () => {
