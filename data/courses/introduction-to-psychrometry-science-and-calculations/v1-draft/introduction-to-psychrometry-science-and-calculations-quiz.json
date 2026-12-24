@@ -117,7 +117,7 @@
           "points": 1,
           "sourceRef": "How hard is the air pulling?",
           "sourceQuote": "there is little room left, because the air is humid, cold or both",
-          "explanation": "A low deficit means the air can take up little more, because it is humid, cold or both. Evaporation slows however hard the fans blow."
+          "explanation": "A low deficit means the air can take up little more, because it is humid, cold or both. That limits evaporation from a wet surface at the same temperature. Surface temperature and airflow matter too."
         },
         {
           "questionText": "You warm a wet room but run no dehumidifier. What have you done?",
@@ -145,7 +145,7 @@
           "points": 1,
           "sourceRef": "How hard is the air pulling?",
           "sourceQuote": "look for water trapped behind a coating, a vinyl or a skirting",
-          "explanation": "When the air has room but the material is slow, the material is setting the pace. Look for a sealed or covered layer."
+          "explanation": "Check that air is reaching the wet timber, then look for a coating, a covering or trapped moisture that is slowing it down."
         },
         {
           "questionText": "Which figure shows how much water each kilogram of air left in the machine?",
@@ -303,7 +303,7 @@
           "points": 1,
           "sourceRef": "Would your readings survive a hard question?",
           "sourceQuote": "Two that disagree tell you to stop and find out why.",
-          "explanation": "At a hot outlet that gap is worth 1.9 g/kg, enough to report about 26 litres a day that were never removed."
+          "explanation": "At 24 °C the gap is about 0.8 g/kg. The same 4-point error at a 40 °C outlet could overstate removal by about 26 litres a day in the worked example."
         },
         {
           "questionText": "Why does a data logger with the wrong clock matter?",

@@ -11,7 +11,7 @@
 <text x="118" y="316" font-size="14" font-weight="700" fill="#0f2036" text-anchor="middle">26.8 hPa</text>
 <text x="186" y="112" font-size="18" font-weight="700" fill="#b42318" text-anchor="start">0.30 kPa of room left</text>
 <text x="186" y="138" font-size="15" font-weight="700" fill="#0f2036" text-anchor="start">Stalled</text>
-<text x="186" y="160" font-size="14" font-weight="400" fill="#0f2036" text-anchor="start">Almost nothing leaves the floor</text>
+<text x="186" y="160" font-size="14" font-weight="400" fill="#0f2036" text-anchor="start">Little potential to evaporate</text>
 <text x="186" y="304" font-size="14" font-weight="400" fill="#40566f" text-anchor="start">Water already</text>
 <text x="186" y="324" font-size="14" font-weight="400" fill="#40566f" text-anchor="start">in the air</text>
 <rect x="420" y="96" width="96" height="240" rx="0" fill="#ffffff" stroke="#0f2036" stroke-width="1.5"/>

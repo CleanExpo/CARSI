@@ -31,6 +31,8 @@ export function humidityRatio(t: number, rh: number, pressure = SEA_LEVEL_HPA): 
 
 /** Dew point in °C. `rh` must be above zero. */
 export function dewPoint(t: number, rh: number): number {
+  // Saturated air is at its dew point. Say so exactly, rather than to within floating-point error.
+  if (rh === 100) return t;
   const x = Math.log10(vapourPressure(t, rh) / 6.11);
   return (237.3 * x) / (7.5 - x);
 }

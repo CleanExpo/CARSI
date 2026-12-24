@@ -76,7 +76,7 @@ export function practiceAnswer(
       if (gap < 2) {
         return {
           headline: 'Close: watch it',
-          detail: `${surface} That is under 2 °C to spare, which is within the error of many instruments.`,
+          detail: `${surface} That leaves less than 2 °C. CARSI treats this as a warning: check your instrument and read it again.`,
         };
       }
       return {
@@ -98,46 +98,58 @@ export function practiceAnswer(
         v.airflow ?? 0
       );
       const readings = `${a} ${r.inlet.toFixed(1)} g/kg, ${b.toLowerCase()} ${r.outlet.toFixed(1)} g/kg.`;
-      if (r.depression <= 0) {
+      if (Math.abs(r.depression) < SMALLEST_GAP) return tooClose(readings);
+      if (r.depression < 0) {
         return {
           headline: '0 L/day',
-          detail: `${readings} The air leaving carries as much water as the air going in, or more. Recheck both readings, then the machine.`,
+          detail: `${readings} The air leaving carries more water than the air going in. Recheck both readings, then the machine.`,
         };
       }
       const litres = r.litresPerDay < 20 ? r.litresPerDay.toFixed(1) : r.litresPerDay.toFixed(0);
       return {
         headline: `${litres} L/day`,
-        detail: `${readings} Each kilogram of air leaves ${r.depression.toFixed(1)} g of water behind.`,
+        detail: `${readings} Each kilogram of dry air leaves ${r.depression.toFixed(1)} g of water behind.`,
       };
     }
     case 'compare': {
       const second = humidityRatio(v.t2 ?? v.t, v.rh2 ?? v.rh);
-      const gap = Number((Number(second.toFixed(1)) - Number(first.toFixed(1))).toFixed(1));
+      const gap = second - first;
       const readings = `${a} ${first.toFixed(1)} g/kg, ${b.toLowerCase()} ${second.toFixed(1)} g/kg.`;
-      if (gap === 0) return { headline: 'No difference', detail: readings };
+      if (Math.abs(gap) < SMALLEST_GAP) return tooClose(readings);
       return {
         headline: `${Math.abs(gap).toFixed(1)} g/kg ${gap > 0 ? 'more' : 'less'}`,
-        detail: `${readings} ${b} is ${gap > 0 ? 'wetter' : 'drier'}, whatever the two RH figures look like.`,
+        detail: `${readings} ${b} carries ${gap > 0 ? 'more' : 'less'} water, whatever the two RH figures look like.`,
       };
     }
   }
 }
 
+/** Below this, in g/kg, a difference is smaller than any site instrument can show. */
+const SMALLEST_GAP = 0.1;
+
+function tooClose(readings: string): PracticeAnswer {
+  return {
+    headline: 'Too close to tell',
+    detail: `${readings} The difference is under 0.1 g/kg, which is less than your instruments can show.`,
+  };
+}
+
 // ---------------------------------------------------------------- chart geometry (viewBox units)
 const PAD = { left: 40, right: 14, top: 16, bottom: 48 };
 const T = [5, 45] as const;
-const G_MAX = 30;
 
-/** Two sizes of the same chart, so the lettering stays readable on a phone. */
-function geometry(width: number, height: number) {
+/**
+ * Two sizes of the same chart, so the lettering stays readable on a phone, and a taller scale for
+ * very wet air, so two different readings are never drawn at the same height.
+ */
+function geometry(width: number, height: number, gMax: 30 | 70) {
   const x = (t: number) => PAD.left + ((t - T[0]) / (T[1] - T[0])) * (width - PAD.left - PAD.right);
-  const y = (g: number) =>
-    height - PAD.bottom - (Math.min(g, G_MAX) / G_MAX) * (height - PAD.top - PAD.bottom);
+  const y = (g: number) => height - PAD.bottom - (g / gMax) * (height - PAD.top - PAD.bottom);
   const curves = [20, 40, 60, 80, 100].map((rh) => {
     const points: [number, number][] = [];
     for (let t = T[0]; t <= T[1]; t += 0.5) {
       const g = humidityRatio(t, rh);
-      if (g > G_MAX) break;
+      if (g > gMax) break;
       points.push([x(t), y(g)]);
     }
     const [lx, ly] = points[points.length - 1];
@@ -148,10 +160,11 @@ function geometry(width: number, height: number) {
       ly,
     };
   });
-  return { width, height, x, y, curves };
+  const grid = gMax === 30 ? [0, 5, 10, 15, 20, 25, 30] : [0, 10, 20, 30, 40, 50, 60, 70];
+  return { width, height, x, y, curves, grid };
 }
-const WIDE = geometry(560, 400);
-const NARROW = geometry(360, 330);
+const WIDE = { usual: geometry(560, 400, 30), wet: geometry(560, 400, 70) };
+const NARROW = { usual: geometry(360, 330, 30), wet: geometry(360, 330, 70) };
 
 function Chart({
   resource,
@@ -161,10 +174,14 @@ function Chart({
 }: {
   resource: PsychrometricPracticeResource;
   v: PracticeValues;
-  size: ReturnType<typeof geometry>;
+  size: typeof WIDE;
   className: string;
 }) {
-  const { width: W, height: H, x, y, curves } = size;
+  const wettest = Math.max(
+    humidityRatio(v.t, v.rh),
+    v.t2 === undefined || v.rh2 === undefined ? 0 : humidityRatio(v.t2, v.rh2)
+  );
+  const { width: W, height: H, x, y, curves, grid } = wettest > 30 ? size.wet : size.usual;
   const a = { x: x(v.t), y: y(humidityRatio(v.t, v.rh)) };
   const b =
     v.t2 === undefined || v.rh2 === undefined
@@ -177,12 +194,9 @@ function Chart({
   ];
   // Names sit on the outside of the pair so they never cover the line joining it.
   const leftmost = b && b.x < a.x ? 1 : 0;
-  const offChart = [[v.t, v.rh], ...(b ? [[v.t2 ?? 0, v.rh2 ?? 0]] : [])].some(
-    ([t, rh]) => humidityRatio(t, rh) > G_MAX
-  );
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className={cn('w-full', className)} aria-hidden="true">
-      {[0, 5, 10, 15, 20, 25, 30].map((g) => (
+      {grid.map((g) => (
         <g key={g}>
           <line x1={PAD.left} x2={W - PAD.right} y1={y(g)} y2={y(g)} stroke="#17324f" />
           <text x={PAD.left - 8} y={y(g) + 4} textAnchor="end" fill="#a9c1da" fontSize="13">
@@ -291,11 +305,6 @@ function Chart({
           </g>
         );
       })}
-      {offChart ? (
-        <text x={W - PAD.right} y={H - PAD.bottom - 10} textAnchor="end" fill="#fff" fontSize="13">
-          Above the top of this chart
-        </text>
-      ) : null}
       <text x={PAD.left + 8} y={PAD.top + 8} fill="#c3d3e6" fontSize="13">
         Water in the air, g/kg
       </text>

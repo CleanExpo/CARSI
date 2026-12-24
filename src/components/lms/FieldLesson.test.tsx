@@ -93,6 +93,23 @@ describe('field lesson layout', () => {
     expect(practice?.textContent).toContain('27 L/day');
   });
 
+  it('draws two very wet readings at different heights', () => {
+    const page = show(lessons[0].contentBody, [
+      {
+        kind: 'psychrometric-practice',
+        mode: 'compare',
+        presets: [{ label: 'Hot', values: { t: 45, rh: 100, t2: 45, rh2: 80 } }],
+      },
+    ]);
+    const chart = page.querySelector('[data-testid="psychrometric-practice"] svg');
+    const heights = [...(chart?.querySelectorAll('circle') ?? [])].map((c) =>
+      Number(c.getAttribute('cy'))
+    );
+    expect(heights).toHaveLength(2);
+    expect(heights[1] - heights[0]).toBeGreaterThan(30);
+    expect(Math.min(...heights)).toBeGreaterThan(0);
+  });
+
   it('leaves a lesson without practice exactly as it was', () => {
     const page = show(lessons[0].contentBody, [{ label: 'Card', url: '/card.pdf' }]);
     expect(page.querySelector('article')).toBeNull();
@@ -201,6 +218,19 @@ describe('practiceAnswer', () => {
     expect(
       practiceAnswer({ mode: 'surface', names }, { t: 20, rh: 46, surface: 10 }).headline
     ).toBe('Close: watch it');
+  });
+  it('calls saturated air at its own dew point close, not sweating, at every temperature', () => {
+    for (let t = 5; t <= 38; t += 1) {
+      const at = (surface: number) =>
+        practiceAnswer({ mode: 'surface', names }, { t, rh: 100, surface }).headline;
+      expect(at(t)).toBe('Close: watch it');
+      expect(at(t + 2)).toBe('No condensation');
+    }
+  });
+  it('gives the same verdict in both tools when two readings are almost equal', () => {
+    const v = { t: 20, rh: 56, t2: 31, rh2: 29, airflow: 500 };
+    expect(practiceAnswer({ mode: 'compare', names }, v).headline).toBe('Too close to tell');
+    expect(practiceAnswer({ mode: 'removal', names }, v).headline).toBe('Too close to tell');
   });
   it('never claims removal when the outlet is wetter', () => {
     expect(
