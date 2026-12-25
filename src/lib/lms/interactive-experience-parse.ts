@@ -1,4 +1,7 @@
-import { getInteractiveExperienceById, isOptionalExperience } from '@/lib/lms/interactive-experience-registry';
+import {
+  getInteractiveExperienceById,
+  isOptionalExperience,
+} from '@/lib/lms/interactive-experience-registry';
 import type {
   DiagramHotspot,
   InteractiveActivity,
@@ -270,12 +273,15 @@ export function parseInteractiveLessonResource(raw: unknown): ParsedInteractiveR
   const experienceId = (raw as InteractiveResource).experienceId;
   const inline = parseInlineExperience((raw as { experience?: unknown }).experience);
   // A stored copy never replaces a scenario we define ourselves, whichever field names it.
-  const experience =
+  const ours =
     getInteractiveExperienceById(experienceId) ??
-    (inline && getInteractiveExperienceById(inline.id)) ??
-    inline;
+    (inline && getInteractiveExperienceById(inline.id));
+  const experience = ours ?? inline;
   if (!experience) return null;
-  // Which scenarios are optional is fixed by id; a stored flag cannot change it.
-  const optional = isOptionalExperience(experience.id);
+  // Which of our scenarios are optional is fixed by id; a stored flag cannot change it. Progress
+  // on any other scenario cannot be saved to the account, so its own flag still applies.
+  const optional = ours
+    ? isOptionalExperience(ours.id)
+    : (raw as { optional?: unknown }).optional === true;
   return { kind: 'interactive', label, experience, ...(optional ? { optional } : {}) };
 }

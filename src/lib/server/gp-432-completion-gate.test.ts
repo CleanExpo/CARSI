@@ -400,6 +400,52 @@ describe('GP-432 path 2: the browser cannot mark a quiz lesson complete', () => 
     expect(state.progressWrites).toEqual([{ lessonId, completed: true }]);
   });
 
+  it.each([
+    [true, true],
+    [undefined, false],
+  ])(
+    'a stored scenario that is not ours, with an optional flag of %s, lets the lesson complete: %s',
+    async (optional, completes) => {
+      const lessonId = 'lesson-with-unknown-scenario';
+      const experience = {
+        id: 'not-in-our-registry',
+        title: 'Stored scenario',
+        disclaimer: 'Practice only.',
+        activities: [
+          {
+            id: 'only',
+            type: 'decision',
+            title: 'Only',
+            xp: 5,
+            scene: 'A wet hallway',
+            prompt: 'Pick one',
+            choices: [{ id: 'a', label: 'A', correct: true, feedback: 'Yes' }],
+          },
+        ],
+      };
+      reset({
+        enrollment: activeEnrollment('course-plain'),
+        courseSlug: 'another-course',
+        lessonIds: [lessonId],
+        lesson: {
+          contentType: 'text',
+          contentBody: '<p>Read</p>',
+          resources: [{ kind: 'interactive', experienceId: experience.id, experience, optional }],
+        },
+      });
+      const done = patchLessonProgress({
+        studentId: 'student-1',
+        lessonId,
+        enrollmentId: 'enr-1',
+        courseId: 'course-plain',
+        completed: true,
+      });
+      if (completes) await done;
+      else await expect(done).rejects.toMatchObject({ code: 'INTERACTIVE_NOT_COMPLETE' });
+      expect(state.progressWrites).toEqual(completes ? [{ lessonId, completed: true }] : []);
+    },
+  );
+
   it('control: accepts hazard lesson when server holds completed interactive practice', async () => {
     const { WATER_DAMAGE_HAZARD_LESSON_ID } = await import('@/lib/lms/append-interactive-pilot');
     const { WATER_DAMAGE_INTERACTIVE_PILOT } = await import('@/lib/lms/interactive-experience-data');

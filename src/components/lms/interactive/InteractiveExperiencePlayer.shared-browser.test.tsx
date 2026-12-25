@@ -48,7 +48,7 @@ const settle = () => act(async () => void (await new Promise((r) => setTimeout(r
 const mastered = (n: number) => screen.getByText(`${n} of ${ids.length} activities mastered`);
 
 beforeEach(() => {
-  put.mockClear();
+  put.mockReset().mockResolvedValue({});
   load.mockReset().mockResolvedValue({});
   window.localStorage.clear();
   Element.prototype.scrollIntoView = vi.fn();
@@ -129,6 +129,44 @@ it('restarts on this page only, and a later page update does not undo the restar
   await settle();
   mastered(0);
   expect(put).not.toHaveBeenCalled();
+});
+
+it('keeps unsaved work in this browser when a restart cannot reach the account', async () => {
+  put.mockRejectedValue(new Error('offline'));
+  writeInteractiveProgress(keyFor('learner-a'), everything);
+  render(player('learner-a'));
+  await settle();
+  fireEvent.click(screen.getByText('Restart experience'));
+  await settle();
+  mastered(0);
+  expect(stored('learner-a')).toEqual(ids);
+});
+
+it('clears the practice when there is no account to keep it', async () => {
+  writeInteractiveProgress(keyFor(), everything);
+  render(player('unused', { learnerUserId: undefined }));
+  await settle();
+  fireEvent.click(screen.getByText('Restart experience'));
+  mastered(0);
+  expect(
+    readInteractiveProgress(experience.id, 'lesson-1', experience)?.completedActivityIds
+  ).toEqual([]);
+});
+
+it('does not say work is saved when an older save finishes after a newer one failed', async () => {
+  let finishOlder = () => {};
+  put
+    .mockImplementationOnce(() => new Promise((resolve) => (finishOlder = () => resolve({}))))
+    .mockRejectedValueOnce(new Error('offline'));
+  render(player('learner-a'));
+  await settle();
+  fireEvent.click(screen.getByText('finish activity'));
+  fireEvent.click(screen.getByText('Restart experience'));
+  await settle();
+  finishOlder();
+  await settle();
+  expect(put).toHaveBeenCalledTimes(2);
+  expect(screen.queryByText(/saved to your account/)).toBeNull();
 });
 
 it('explains older practice with no owner instead of counting it', async () => {
