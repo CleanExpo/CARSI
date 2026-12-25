@@ -212,9 +212,12 @@ async function enrol() {
 
 async function openLesson() {
   db.claims = member;
-  return getLesson(new NextRequest('https://carsi.example.test/api/lms/lessons/les-1'), {
-    params: Promise.resolve({ lessonId: 'les-1' }),
-  });
+  return getLesson(
+    new NextRequest('https://carsi.example.test/api/lms/lessons/les-1', {
+      headers: { 'x-carsi-learner-id': member.sub },
+    }),
+    { params: Promise.resolve({ lessonId: 'les-1' }) }
+  );
 }
 
 beforeEach(() => {

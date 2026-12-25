@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import {
+  appendWaterDamageInteractivePilot,
   INTERACTIVE_PILOT_LESSON_IDS,
   mergeLessonInteractivePilots,
 } from '@/lib/lms/append-interactive-pilot';
@@ -109,7 +110,77 @@ describe('held material stored somewhere else', () => {
   });
 });
 
+describe('held files, however the stored address is written', () => {
+  const folder = `/courses/${PPE}/media/`;
+  const file = `${folder}m1.mp4`;
+  const link = (url: string) => ({ label: 'Video', url }) as LessonResource;
+  const shown = (stored: LessonResource[]) =>
+    mergeLessonInteractivePilots('another-course', 'another-lesson', stored);
+
+  it('keeps every watch-and-listen file in the folder that is held', () => {
+    for (const id of PPE_LESSON_IDS) {
+      const { video, audio } = released(id).find(isLessonMedia)!;
+      for (const path of [video.src, video.poster, video.captions, audio.src]) {
+        expect(path.startsWith(folder), path).toBe(true);
+      }
+    }
+  });
+
+  it.each([
+    file,
+    `${file}?v=9`,
+    `${file}#t=1`,
+    `${file}?back=../../../..`,
+    file.slice(1),
+    `https://carsi.com.au${file}`,
+    `HTTPS://WWW.CARSI.COM.AU${file.toUpperCase()}`,
+    `//cdn.example${file}`,
+    `${folder}%6d1.mp4`,
+    file.replaceAll('/', '%2F'),
+    file.replace('media', '%256dedia'),
+    `${folder}./m1.mp4`,
+    file.replace('/media/', '/./media/'),
+    `${folder}../media/m1.mp4`,
+    file.replaceAll('/', '//'),
+    file.replaceAll('/', '\\'),
+    file.replace('media', 'me\tdia'),
+    `/_next/image?url=${encodeURIComponent(file)}&w=640`,
+    `${folder}not-listed-yet.mp4`,
+  ])('removes %s', (url) => {
+    expect(shown([link(url)])).toEqual([]);
+  });
+
+  it('removes a held file inside any other kind of resource', () => {
+    const own = released(PPE_LESSON_IDS[0]!).find(isLessonMedia)!;
+    const elsewhere = { ...own, video: { ...own.video, src: '/other.mp4' } };
+    expect(shown([elsewhere])).toEqual([]);
+  });
+
+  it.each([
+    '/handout.pdf',
+    `/courses/${PPE}/field-tools/card.md`,
+    `/courses/another-course/media/m1.mp4`,
+    `${folder}../field-tools/card.md`,
+    'https://example.com/100%-cotton.pdf',
+  ])('keeps %s', (url) => {
+    expect(shown([link(url)])).toEqual([link(url)]);
+  });
+
+  it('keeps the files once nothing is held', () => {
+    expect(appendWatchListen('another-course', 'x', [link(file)], NONE_HELD)).toEqual([link(file)]);
+  });
+});
+
 describe('required scenarios stay required', () => {
+  it("keeps an optional scenario beside the lesson's own once it is released", () => {
+    const optional = released(PPE_LESSON_IDS[0]!).find(isInteractiveLessonResource)!;
+    expect(
+      appendWaterDamageInteractivePilot(WATER, WATER_DAMAGE_HAZARD_LESSON_ID, [optional]).map(
+        (r) => isInteractiveLessonResource(r) && r.experience.id
+      )
+    ).toEqual([optional.experience.id, 'water-damage-module-3-pilot']);
+  });
+
   const required = (stored: unknown[]) =>
     mergeLessonInteractivePilots(WATER, WATER_DAMAGE_HAZARD_LESSON_ID, parseLessonResources(stored))
       .filter(isInteractiveLessonResource)
@@ -121,6 +192,10 @@ describe('required scenarios stay required', () => {
     [
       'the scenario stored as optional',
       [{ kind: 'interactive', experienceId: 'water-damage-module-3-pilot', optional: true }],
+    ],
+    [
+      "another lesson's required scenario stored",
+      [{ kind: 'interactive', experienceId: 'fire-smoke-module-3-pilot' }],
     ],
     [
       'an optional PPE scenario stored',

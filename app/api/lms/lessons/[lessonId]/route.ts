@@ -41,8 +41,7 @@ export async function GET(request: NextRequest, ctx: Ctx) {
   }
 
   // The page names the learner it is showing; never hand it another account's progress.
-  const expectedLearner = request.headers.get('x-carsi-learner-id');
-  if (expectedLearner !== null && expectedLearner !== claims.sub) {
+  if (request.headers.get('x-carsi-learner-id') !== claims.sub) {
     return NextResponse.json({ detail: 'Unauthorized' }, { status: 401 });
   }
 
