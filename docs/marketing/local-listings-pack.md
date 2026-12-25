@@ -38,7 +38,7 @@ These values come from the live Organization schema on https://carsi.com.au/ (JS
 | Field | Value | Note |
 |---|---|---|
 | Name | **CARSI** | The real-world name. Do not add keywords or a tagline. Google: "Including unnecessary information in your business name isn't permitted". |
-| Long name | Centre for Australian Restoration and Standards Information | Use only where a field asks for the legal or long name. |
+| Long name | Cleaning and Restoration Science Institute | Use only where a field asks for the legal or long name. |
 | Website | https://carsi.com.au | |
 | Email | support@carsi.com.au | |
 | Address | Forest Lake QLD, Australia | The schema has **no street address**. Google needs a real street address to verify; a service-area business hides it from the public. The site footer shows **PO Box 4309, Forest Lake QLD 4078**: Google does not accept a PO box as a Business Profile address, so do not use it on any listing. |

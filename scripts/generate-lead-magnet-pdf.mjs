@@ -232,7 +232,7 @@ function buildDocument(bodyHtml) {
 <body>
   <div class="cover">
     <div class="brand">CARSI</div>
-    <div class="brand-sub">Cleaning &amp; Restoration Sciences Institute &middot; IICRC Approved CEC Provider</div>
+    <div class="brand-sub">Cleaning and Restoration Science Institute &middot; IICRC Approved CEC Provider</div>
     <h1>How to Get on Government Restoration Panels</h1>
     <p class="subtitle">A practical guide for Australian restoration contractors</p>
   </div>
@@ -270,7 +270,7 @@ async function main() {
       displayHeaderFooter: true,
       headerTemplate: '<span></span>',
       footerTemplate: `
-        <div style="width:100%;font-size:7.5pt;color:#64748b;padding:0 15mm;display:flex;justify-content:space-between;">
+        <div style="width:100%;font-family:Helvetica,Arial,sans-serif;font-size:7.5pt;color:#64748b;padding:0 15mm;display:flex;justify-content:space-between;">
           <span>&copy; CARSI &middot; carsi.com.au</span>
           <span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span>
         </div>`,

@@ -13,6 +13,8 @@ import { CARSI_PROVIDER_STATUS } from '@/lib/iicrc/approved-wording';
 export const CARSI_ENTITY = {
   name: 'CARSI',
   legalName: 'CARSI Pty Ltd',
+  /** What CARSI stands for (DECISIONS #62): the name the IICRC directory lists. Never retype it. */
+  longName: 'Cleaning and Restoration Science Institute',
   url: 'https://carsi.com.au',
   logo: 'https://carsi.com.au/logo.png',
   email: 'support@carsi.com.au',
@@ -32,6 +34,15 @@ export const CARSI_ENTITY = {
   /** Factual, no superlatives: answer engines quote this sentence. */
   description: `Australian online training for cleaning and restoration professionals, covering water, fire, mould and carpet cleaning. ${CARSI_PROVIDER_STATUS}`,
 } as const;
+
+/** Names CARSI no longer uses. Course text stored in the database can still carry them. */
+const RETIRED_LONG_NAMES =
+  /Centre for (?:Australian Restoration and Standards Information|Applied Restoration and Specialist Industries)/gi;
+
+/** Course text with any retired organisation name replaced by the current one. */
+export function withCurrentLongName(text: string): string {
+  return text.replace(RETIRED_LONG_NAMES, CARSI_ENTITY.longName);
+}
 
 /** "PO Box 4309, Forest Lake QLD 4078" — the form the footer and llms.txt print. */
 export function postalAddressLine(): string {

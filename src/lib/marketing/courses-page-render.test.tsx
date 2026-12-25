@@ -224,8 +224,10 @@ const REVIEWED_SOURCE_SHA256: Record<string, string> = {
   // GP-880 re-pin: the duration shown and the structured-data duration come from
   // courseDurationLabel/courseDurationIso, so 12 courses show estimated minutes. No IICRC, CEC or
   // credential copy changed in this file.
+  // GP-886 re-pin: stored course text that still has a retired CARSI name is shown with the current
+  // one. No IICRC, CEC, certification, accreditation or approval sentence was added or edited.
   'app/(public)/courses/[slug]/page.tsx':
-    '7b455bdc6e57d8057ffae74a629f43cfe784149a97f7a40ca069d3a4867d7ff8',
+    'fe1e7bed8d68177c839ebae07d29efa7d7050f219a307e372b6bb6f3d9d0521f',
   // Row 19 (NZ) re-pin: `locale: 'en_AU'` → `...OG_LOCALE_FIELDS` (en_AU + alternate en_NZ) and its
   // import. Metadata only; no IICRC, CEC, certification, accreditation or approval sentence changed.
   'app/(public)/pathways/[slug]/page.tsx':
