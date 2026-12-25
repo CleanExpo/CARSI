@@ -529,6 +529,11 @@ describe('deploy job when the gate refuses', () => {
       expect(run.log).not.toContain('jq:');
     });
 
+    it('never holds the reply in a shell variable, where a traced shell would print it', () => {
+      const script = steps.find((s) => s.id === 'release')?.run ?? '';
+      expect(script).toMatch(/get-deployment "\$DO_APP_ID" "\$dep" -o json \|\s+jq /);
+    });
+
     it('still cancels a wrong commit first seen after an unreadable reply', () => {
       const run = watch([failedRead, status('BUILDING', OTHER)]);
       expect(run.status).toBe(1);
@@ -536,8 +541,11 @@ describe('deploy job when the gate refuses', () => {
       expect(smokeRuns(run.status)).toBe(false);
     });
 
-    it('still cancels a wrong commit when the reply names it but has no phase', () => {
-      const run = watch([status('', OTHER)]);
+    it.each([
+      ['no phase', status('', OTHER)],
+      ['a phase that is not text', status('', OTHER).replace('"phase":""', '"phase":1')],
+    ])('still cancels a wrong commit when the reply names it but has %s', (_name, reply) => {
+      const run = watch([reply]);
       expect(run.status).toBe(1);
       expect(run.calls).toContain('/deployments/dep-2/cancel');
     });

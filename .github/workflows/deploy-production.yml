@@ -195,9 +195,9 @@ jobs:
               # An unreadable reply (doctl failed, or it is not a deployment with a phase or a commit) means
               # "ask again", never live and never failed: stopping here would leave the build unwatched
               # (GP-884, 25/12/2026). The 30 minutes below are the limit. The reply is never printed.
-              if reply=$(doctl apps get-deployment "$DO_APP_ID" "$dep" -o json) &&
-                info=$(jq -er '.[0] | [.phase // "", .services[0].source_commit_hash // ""]
-                  | select(all(type == "string") and any(. != "")) | @tsv' <<<"$reply" 2>/dev/null); then
+              if info=$(doctl apps get-deployment "$DO_APP_ID" "$dep" -o json |
+                jq -er '.[0] | [(.phase | strings) // "", (.services[0].source_commit_hash | strings) // ""]
+                  | select(any(. != "")) | @tsv' 2>/dev/null); then
                 phase=$(cut -f1 <<<"$info")
                 commit=$(cut -f2 <<<"$info")
                 [ "$info" != "$last" ] && echo "deployment $dep: phase=$phase commit=${commit:-unresolved}"
