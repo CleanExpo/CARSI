@@ -3,6 +3,7 @@
 // The two commits (2803603e before, 24de9f56 after) are on no branch a CI checkout can see, so
 // both course trees are vendored as a self-contained git bundle. A missing bundle is a failure.
 import './fixtures/course-doctor/spaced-tmp.mjs';
+import { doctorTestEnv } from './fixtures/course-doctor/storage.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -36,6 +37,7 @@ function overlayAt(tag, work) {
 function runDoctor(overlay, work) {
   const r = spawnSync(process.execPath, [path.join(HERE, 'course-doctor.mjs'), SLUG, '--overlay', overlay, '--receipt-dir', path.join(work, 'receipts')], {
     cwd: REPO,
+    env: doctorTestEnv(),
     encoding: 'utf8',
     timeout: 900000,
     maxBuffer: 64 * 1024 * 1024,

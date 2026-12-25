@@ -72,6 +72,7 @@ export const PUBLIC_ROUTES: readonly string[] = [
   '/jobs/[id]',
   '/jobs/submit',
   '/news',
+  '/pathway',
   '/pathways',
   '/pathways/[slug]',
   '/podcast',

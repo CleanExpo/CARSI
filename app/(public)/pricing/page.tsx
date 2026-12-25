@@ -131,7 +131,13 @@ export default async function PricingPage() {
                 >
                   What training costs in Australia
                 </Link>{' '}
-                (certification versus continuing education) is a separate page.
+                (certification versus continuing education) is a separate page.{' '}
+                <Link
+                  href="/pathway"
+                  className="font-medium text-[#7a3500] underline underline-offset-2 hover:text-[#5e2900]"
+                >
+                  Plan training for your role and compare annual costs
+                </Link>
               </p>
             </div>
             <Link
