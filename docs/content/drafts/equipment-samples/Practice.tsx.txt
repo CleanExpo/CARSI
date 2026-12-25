@@ -11,7 +11,7 @@ const BLUE = '#59b0ff', ORANGE = '#ff8a3d', SOFT = '#a9c1da', GRID = '#17324f';
 const SLIDERS: Record<string, S[]> = {
   ach: [
     { key: 'volume', label: 'Room volume', unit: 'm³', min: 12, max: 402, step: 6 },
-    { key: 'flow', label: 'Airflow you measured, all units', unit: 'm³/h', min: 100, max: 3000, step: 20 },
+    { key: 'flow', label: 'Airflow or clean air delivery, all units', unit: 'm³/h', min: 100, max: 3000, step: 20 },
     { key: 'plan', label: 'Air changes the plan asks for', unit: 'per hour', min: 2, max: 12, step: 1 },
   ],
   pull: [
@@ -33,9 +33,9 @@ export function answer(mode: string, v: V): { headline: string; detail: string }
     return { headline: `${one(a)} an hour`, detail: `${short <= 0 ? `That meets a plan of ${v.plan}.` : `That misses a plan of ${v.plan}. You are ${short} m³/h short.`} Clearing 99% takes about ${m < 90 ? `${Math.round(m)} minutes` : `${one(m / 60)} hours`}, if the air mixes evenly and nothing new is stirred up.` };
   }
   if (mode === 'pull') {
-    const p = Number(surfacePull(v.t, v.rh, v.surface).toFixed(2)), dew = one(dewPoint(v.t, v.rh));
-    if (p === 0) return { headline: 'No pull', detail: `The surface is at the dew point, ${dew} °C. A fan does nothing for it.` };
-    if (p < 0) return { headline: 'It is getting wetter', detail: `The surface is ${v.surface} °C and the dew point is ${dew} °C. Water moves from the air onto it, and a fan speeds that up.` };
+    const raw = surfacePull(v.t, v.rh, v.surface), p = Number(raw.toFixed(2)), dew = one(dewPoint(v.t, v.rh));
+    if (p === 0) return { headline: 'Too close to tell', detail: `The surface is ${v.surface} °C and the dew point is ${dew} °C. Check your instruments and read again before you decide.` };
+    if (raw < 0) return { headline: 'It is getting wetter', detail: `The surface is ${v.surface} °C and the dew point is ${dew} °C. Water moves from the air onto it, and a fan speeds that up.` };
     return { headline: `${p.toFixed(2)} kPa`, detail: `The pull from the wet surface into this air. The dew point is ${dew} °C. The fan does not change this number. It stops damp air sitting on the surface and using it up.` };
   }
   if (mode === 'drop') {
@@ -46,7 +46,7 @@ export function answer(mode: string, v: V): { headline: string; detail: string }
   return { headline: duration(s), detail: `To reach 0.1 ppm, the figure for workers in Australia and New Zealand. This much air may hold ${one(v.volume * 0.2)} mg. This is an average: beside the outlet it is faster. Nobody stays in.` };
 }
 
-const Txt = ({ x, y, children, a = 'start', c = SOFT, s = 15, w = 400 }: { x: number; y: number; children: ReactNode; a?: 'start' | 'middle' | 'end'; c?: string; s?: number; w?: number }) => (
+const Txt = ({ x, y, children, a = 'start', c = SOFT, s = 17, w = 400 }: { x: number; y: number; children: ReactNode; a?: 'start' | 'middle' | 'end'; c?: string; s?: number; w?: number }) => (
   <text x={x} y={y} textAnchor={a} fill={c} fontSize={s} fontWeight={w}>{children}</text>
 );
 
@@ -79,9 +79,9 @@ function Picture({ mode, v }: { mode: string; v: V }) {
     const times: [number, string][] = [[2, '2 s'], [10, '10 s'], [30, '30 s'], [60, '1 min'], [300, '5 min'], [1800, '30 min']], fall = fallSpeed(v.size), y = (h: number) => Y1 - (h / 2.4) * (Y1 - Y0);
     return (<>
       {[0, 1, 2].map((h) => <g key={h}><line x1={X0} x2={X1} y1={y(h)} y2={y(h)} stroke={h ? GRID : SOFT} /><Txt x={X0 - 8} y={y(h) + 5} a="end">{h} m</Txt></g>)}
-      <line x1={X0} x2={X1} y1={y(1.5)} y2={y(1.5)} stroke={ORANGE} strokeWidth="1.5" strokeDasharray="6 5" /><Txt x={X1} y={y(1.5) - 7} a="end" c={ORANGE}>Breathing height</Txt>
+      <line x1={X0} x2={X1} y1={y(1.5)} y2={y(1.5)} stroke={ORANGE} strokeWidth="1.5" strokeDasharray="6 5" /><Txt x={X1} y={22} a="end" c={ORANGE}>Dashed: breathing height</Txt>
       {times.map(([t, n], i) => { const x = X0 + 38 + i * 67; return <g key={n}><line x1={x} x2={x} y1={Y0} y2={y(Math.max(0, 2.4 - fall * t))} stroke={BLUE} strokeWidth="2" opacity="0.45" /><circle cx={x} cy={y(Math.max(0, 2.4 - fall * t))} r="8" fill={BLUE} stroke="#fff" strokeWidth="2" /><Txt x={x} y={Y1 + 26} a="middle">{n}</Txt></g>; })}
-      <Txt x={X0} y={22}>Where the drop is, after</Txt>
+      <Txt x={X0} y={22}>Where the drop is</Txt>
     </>);
   }
   const s = ozoneSeconds(v.volume, v.grams), end = [10, 60, 300, 1800, 7200].find((e) => s <= e * 0.6) ?? 7200, x = (t: number) => X0 + (t / end) * (X1 - X0), y = (p: number) => Y1 - (p / 0.2) * (Y1 - Y0), stop = Math.min(end, s * 2);
