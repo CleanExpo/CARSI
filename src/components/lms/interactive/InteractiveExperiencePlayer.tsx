@@ -80,6 +80,7 @@ function ExperiencePlayer({
   );
   const [hydrated, setHydrated] = useState(false);
   const [completionNotified, setCompletionNotified] = useState(false);
+  const [restarts, setRestarts] = useState(0);
   const [toast, setToast] = useState<string | null>(null);
   const [syncStatus, setSyncStatus] = useState<SyncStatus>('idle');
   const [unownedPractice, setUnownedPractice] = useState(false);
@@ -205,6 +206,7 @@ function ExperiencePlayer({
     if (syncStatus !== 'synced' && snapshot.completedActivityIds.length > 0) save(snapshot);
     const empty = normalizeInteractiveProgress(experience, null);
     setSnapshot(empty);
+    setRestarts((n) => n + 1);
     setCompletionNotified(false);
     writeInteractiveProgress(key, empty);
     announce(
@@ -367,7 +369,7 @@ function ExperiencePlayer({
         <h3 className="text-sm font-semibold text-slate-900">{activity.title}</h3>
         <div className="mt-3">
           <InteractiveActivityView
-            key={`${activity.id}-${currentDone ? 'done' : 'active'}`}
+            key={`${activity.id}-${restarts}`}
             activity={activity}
             mastered={currentDone}
             onComplete={(xp) => completeActivity(activity.id, xp)}

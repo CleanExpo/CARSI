@@ -21,7 +21,9 @@ interface ActivityViewProps {
 }
 
 export function InteractiveActivityView({ activity, mastered, onComplete }: ActivityViewProps) {
-  if (mastered) {
+  // Fixed when the activity opens, so finishing it leaves the explanation on screen.
+  const [alreadyMastered] = useState(mastered);
+  if (alreadyMastered) {
     return (
       <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
         You have already mastered this activity. Use{' '}
@@ -58,13 +60,15 @@ function ScenarioView({
 }) {
   const [step, setStep] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
+  const [finished, setFinished] = useState(false);
   const current = activity.steps[step];
   const choice = current.choices.find((c) => c.id === picked);
   const canAdvance = Boolean(choice?.correct);
 
   const advance = () => {
-    if (!canAdvance) return;
+    if (!canAdvance || finished) return;
     if (step + 1 >= activity.steps.length) {
+      setFinished(true);
       onComplete(activity.xp);
     } else {
       setStep(step + 1);
@@ -85,6 +89,7 @@ function ScenarioView({
           <li key={c.id}>
             <button
               type="button"
+              disabled={finished}
               onClick={() => setPicked(c.id)}
               className={cn(
                 'w-full rounded-lg border px-4 py-3 text-left text-sm transition',
@@ -103,7 +108,7 @@ function ScenarioView({
       {choice ? (
         <>
           <InteractiveFeedbackPanel tone={choice.correct ? 'ok' : 'warn'}>{choice.feedback}</InteractiveFeedbackPanel>
-          {choice.correct ? (
+          {finished ? null : choice.correct ? (
             <button
               type="button"
               onClick={advance}
@@ -301,8 +306,8 @@ function HazardSpotView({
       ) : (
         <>
           <InteractiveFeedbackPanel tone="warn">
-            Not quite — electrical, biological, slip, structural and on-site chemical hazards are
-            all in play on this job. Noise from traffic is not the focus inside the flooded room.
+            {activity.retryFeedback ??
+              'Not quite — electrical, biological, slip, structural and on-site chemical hazards are all in play on this job. Noise from traffic is not the focus inside the flooded room.'}
           </InteractiveFeedbackPanel>
           {/* Always offered: a wrong answer must never leave the learner with no way forward. */}
           <button
@@ -438,7 +443,8 @@ function SequenceView({
           <InteractiveFeedbackPanel tone={ok ? 'ok' : 'warn'}>
             {ok
               ? activity.successFeedback
-              : 'That order does not match the restoration arc. Safety and hazard control come first.'}
+              : (activity.retryFeedback ??
+                'That order does not match the restoration arc. Safety and hazard control come first.')}
           </InteractiveFeedbackPanel>
           {!ok ? (
             <button

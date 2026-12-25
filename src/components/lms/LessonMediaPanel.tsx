@@ -18,11 +18,17 @@ interface LessonMediaPanelProps {
   media: LessonMediaResource;
   /** In-page link to the lesson's job scenario, when it has one. */
   practiceHref?: string;
+  practiceOptional?: boolean;
 }
 
 /** Watch or listen to a lesson, for learners who would rather not read it. */
-export function LessonMediaPanel({ media, practiceHref }: LessonMediaPanelProps) {
+export function LessonMediaPanel({
+  media,
+  practiceHref,
+  practiceOptional = false,
+}: LessonMediaPanelProps) {
   const [mode, setMode] = useState<Mode>('watch');
+  const [videoFailed, setVideoFailed] = useState(false);
   const id = useId();
   const tabs = useRef<Record<Mode, HTMLButtonElement | null>>({ watch: null, listen: null });
 
@@ -79,33 +85,57 @@ export function LessonMediaPanel({ media, practiceHref }: LessonMediaPanelProps)
             href={practiceHref}
             className="inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-semibold text-[#146fc2] hover:underline"
           >
-            Try it on a job (optional)
+            {practiceOptional ? 'Try it on a job (optional)' : 'Go to the job practice'}
             <ArrowDown className="h-4 w-4" aria-hidden />
           </a>
         ) : null}
       </div>
 
-      {mode === 'watch' ? (
-        <div role="tabpanel" id={`${id}-watch`} aria-labelledby={`${id}-watch-tab`}>
-          <video
-            controls
-            playsInline
-            preload="none"
-            poster={media.video.poster}
-            src={media.video.src}
-            className="aspect-video w-full bg-black"
-          >
-            <track kind="captions" srcLang="en-AU" label="English" src={media.video.captions} />
-          </video>
-          <p className="px-4 py-3 text-sm text-slate-600">
-            AI illustrations, not site photos. Computer-generated voice.
-          </p>
-        </div>
-      ) : (
-        <div role="tabpanel" id={`${id}-listen`} aria-labelledby={`${id}-listen-tab`}>
-          <ListenView media={media} />
-        </div>
-      )}
+      <div
+        role="tabpanel"
+        id={`${id}-watch`}
+        aria-labelledby={`${id}-watch-tab`}
+        hidden={mode !== 'watch'}
+      >
+        {mode === 'watch' ? (
+          <>
+            <video
+              controls
+              playsInline
+              preload="none"
+              poster={media.video.poster}
+              src={media.video.src}
+              onError={() => setVideoFailed(true)}
+              onLoadedMetadata={() => setVideoFailed(false)}
+              className="aspect-video w-full bg-black"
+            >
+              <track
+                default
+                kind="captions"
+                srcLang="en-AU"
+                label="English"
+                src={media.video.captions}
+              />
+            </video>
+            {videoFailed ? (
+              <p role="alert" className="px-4 pt-3 text-sm font-medium text-amber-900">
+                The video did not load. Try again, or use Listen or the lesson text.
+              </p>
+            ) : null}
+            <p className="px-4 py-3 text-sm text-slate-600">
+              AI illustrations, not site photos. Computer-generated voice.
+            </p>
+          </>
+        ) : null}
+      </div>
+      <div
+        role="tabpanel"
+        id={`${id}-listen`}
+        aria-labelledby={`${id}-listen-tab`}
+        hidden={mode !== 'listen'}
+      >
+        {mode === 'listen' ? <ListenView media={media} /> : null}
+      </div>
     </section>
   );
 }
@@ -114,6 +144,7 @@ function ListenView({ media }: { media: LessonMediaResource }) {
   const audio = useRef<HTMLAudioElement>(null);
   const [active, setActive] = useState(0);
   const [speed, setSpeed] = useState<number>(1);
+  const [failed, setFailed] = useState(false);
   const { transcript } = media.audio;
 
   const jumpTo = (index: number) => {
@@ -121,7 +152,10 @@ function ListenView({ media }: { media: LessonMediaResource }) {
     if (!el) return;
     el.currentTime = transcript[index]!.start;
     setActive(index);
-    void el.play()?.catch(() => undefined);
+    void el.play()?.catch((error: unknown) => {
+      // Tapping another part or pausing interrupts play(); that is not a failure.
+      if (!(error instanceof DOMException && error.name === 'AbortError')) setFailed(true);
+    });
   };
 
   return (
@@ -132,10 +166,18 @@ function ListenView({ media }: { media: LessonMediaResource }) {
         preload="metadata"
         src={media.audio.src}
         className="w-full"
+        onError={() => setFailed(true)}
+        onPlaying={() => setFailed(false)}
+        onRateChange={(e) => setSpeed(e.currentTarget.playbackRate)}
         onTimeUpdate={(e) =>
           setActive(activeParagraphIndex(transcript, e.currentTarget.currentTime))
         }
       />
+      {failed ? (
+        <p role="alert" className="mt-2 text-sm font-medium text-amber-900">
+          The audio did not play. Read the words below, or try again.
+        </p>
+      ) : null}
       <div
         className="mt-3 flex flex-wrap items-center gap-2"
         role="group"

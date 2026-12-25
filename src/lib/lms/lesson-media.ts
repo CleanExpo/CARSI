@@ -44,6 +44,25 @@ function positive(value: unknown): number | null {
   return typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : null;
 }
 
+/**
+ * Every part needs text and a start time later than the part before it and inside the recording.
+ * One bad part refuses the whole transcript, so a learner never gets one with a piece missing.
+ */
+function parseTranscript(value: unknown, durationSeconds: number): LessonMediaParagraph[] | null {
+  if (!Array.isArray(value) || value.length === 0) return null;
+  const out: LessonMediaParagraph[] = [];
+  let previous = -1;
+  for (const part of value as (Partial<LessonMediaParagraph> | null)[]) {
+    const { start, text } = part ?? {};
+    if (typeof text !== 'string' || !text.trim()) return null;
+    if (typeof start !== 'number' || !Number.isFinite(start)) return null;
+    if (start < 0 || start <= previous || start >= durationSeconds) return null;
+    out.push({ start, text });
+    previous = start;
+  }
+  return out;
+}
+
 /** Returns null unless the video, its poster and captions, and the audio transcript are all present. */
 export function parseLessonMedia(raw: unknown): LessonMediaResource | null {
   if (!raw || typeof raw !== 'object') return null;
@@ -60,17 +79,8 @@ export function parseLessonMedia(raw: unknown): LessonMediaResource | null {
   const audioSeconds = positive(a.durationSeconds);
   if (!videoSrc || !poster || !captions || !videoSeconds || !audioSrc || !audioSeconds) return null;
 
-  const transcript = Array.isArray(a.transcript)
-    ? a.transcript.filter(
-        (p): p is LessonMediaParagraph =>
-          Boolean(p) &&
-          typeof p === 'object' &&
-          typeof (p as LessonMediaParagraph).start === 'number' &&
-          typeof (p as LessonMediaParagraph).text === 'string' &&
-          Boolean((p as LessonMediaParagraph).text.trim())
-      )
-    : [];
-  if (transcript.length === 0) return null;
+  const transcript = parseTranscript(a.transcript, audioSeconds);
+  if (!transcript) return null;
 
   return {
     kind: 'lesson-media',

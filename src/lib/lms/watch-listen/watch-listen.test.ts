@@ -233,6 +233,16 @@ describe('PPE scenarios can be completed', () => {
   );
 });
 
+describe('PPE scenario hints', () => {
+  it('gives every spotting and ordering task its own hint after a wrong answer', () => {
+    for (const a of PPE_EXPERIENCES.flatMap((e) => e.activities)) {
+      if (a.type === 'hazard-spot' || a.type === 'sequence') {
+        expect(a.retryFeedback, a.id).toBeTruthy();
+      }
+    }
+  });
+});
+
 describe('parseLessonMedia', () => {
   const valid = {
     kind: 'lesson-media',
@@ -250,6 +260,28 @@ describe('parseLessonMedia', () => {
     for (const src of ['https://elsewhere.example/a.mp4', '//elsewhere.example/a.mp4']) {
       expect(parseLessonMedia({ ...valid, video: { ...valid.video, src } })).toBeNull();
     }
+  });
+
+  it.each([
+    ['a negative start', [{ start: -1, text: 'a' }]],
+    ['a start that is not a number', [{ start: Number.NaN, text: 'a' }]],
+    ['a start past the end', [{ start: 120, text: 'a' }]],
+    [
+      'starts out of order',
+      [
+        { start: 5, text: 'a' },
+        { start: 5, text: 'b' },
+      ],
+    ],
+    [
+      'a part with no words',
+      [
+        { start: 0, text: ' ' },
+        { start: 5, text: 'b' },
+      ],
+    ],
+  ])('refuses a transcript with %s', (_name, transcript) => {
+    expect(parseLessonMedia({ ...valid, audio: { ...valid.audio, transcript } })).toBeNull();
   });
 
   it('finds the paragraph being spoken and formats times', () => {
