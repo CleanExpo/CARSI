@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 
 /**
  * GP-432: the server decides when an enrolment is complete, so a certificate cannot be
@@ -339,8 +339,44 @@ describe('GP-432 path 2: the browser cannot mark a quiz lesson complete', () => 
     expect(state.progressWrites).toEqual([]);
   });
 
+  it.each([
+    ['water-damage-restoration-fundamentals', 'WATER_DAMAGE_HAZARD_LESSON_ID', 'FIRE_SMOKE_INTERACTIVE_PILOT'],
+    ['fire-smoke-damage-restoration-fundamentals', 'FIRE_SMOKE_ASBESTOS_LESSON_ID', 'WATER_DAMAGE_INTERACTIVE_PILOT'],
+  ] as const)('on %s, finishing a different stored scenario is not enough', async (slug, lessonKey, otherKey) => {
+    const lessonId = (await import('@/lib/lms/append-interactive-pilot'))[lessonKey];
+    const other = (await import('@/lib/lms/interactive-experience-data'))[otherKey];
+    reset({
+      enrollment: activeEnrollment('course-plain'),
+      courseSlug: slug,
+      lessonIds: [lessonId],
+      lesson: {
+        contentType: 'text',
+        contentBody: '<p>Hazards</p>',
+        resources: [{ kind: 'interactive', experienceId: other.id }],
+      },
+      lessonInteractiveProgress: {
+        [other.id]: { activityIndex: 0, completedActivityIds: other.activities.map((a) => a.id), earnedXp: 0 },
+      },
+    });
+    await expect(
+      patchLessonProgress({
+        studentId: 'student-1',
+        lessonId,
+        enrollmentId: 'enr-1',
+        courseId: 'course-plain',
+        completed: true,
+      }),
+    ).rejects.toMatchObject({ code: 'INTERACTIVE_NOT_COMPLETE' });
+    expect(state.progressWrites).toEqual([]);
+  });
+
   it('accepts a lesson whose practice is optional and has not been started', async () => {
     const lessonId = 'lesson-optional';
+    // Lift the hold here, or the scenario is removed before the gate can see it.
+    const hold = (await import('@/lib/lms/interactive-lesson-ids')).WATCH_LISTEN_ON_HOLD as Set<string>;
+    const held = [...hold];
+    hold.clear();
+    onTestFinished(() => held.forEach((id) => hold.add(id)));
 
     reset({
       enrollment: activeEnrollment('course-plain'),

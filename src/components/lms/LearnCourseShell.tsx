@@ -389,7 +389,8 @@ export function LearnCourseShell({ slug }: { slug: string }) {
       setLessonError(null);
       try {
         const data = await apiClient.get<LessonDetailResponse>(
-          `/api/lms/lessons/${encodeURIComponent(lessonId)}`
+          `/api/lms/lessons/${encodeURIComponent(lessonId)}`,
+          { headers: { 'x-carsi-learner-id': learnerId } }
         );
         if (!currentScope.current.startsWith(`${learnerId}:${lessonId}:`)) return;
         setLessonDetail({ ...data, learner_id: learnerId });

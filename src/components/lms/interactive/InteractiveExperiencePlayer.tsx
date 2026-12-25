@@ -1,12 +1,13 @@
 'use client';
 
 import { CheckCircle2, Circle, Lock } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { InteractiveActivityView } from '@/components/lms/interactive/InteractiveActivityView';
 import type { InteractiveExperience } from '@/lib/lms/interactive-experience-types';
 import {
   canOpenActivityIndex,
+  hasUnownedInteractiveProgress,
   maxXpForExperience,
   nextActivityIndex,
   normalizeInteractiveProgress,
@@ -74,21 +75,18 @@ function ExperiencePlayer({
   const completionBannerRef = useRef<HTMLDivElement>(null);
   const liveRef = useRef<HTMLParagraphElement>(null);
 
-  const emptySnapshot = useMemo(
-    (): InteractiveProgressSnapshot =>
-      normalizeInteractiveProgress(experience, {
-        activityIndex: 0,
-        completedActivityIds: [],
-        earnedXp: 0,
-      }),
-    [experience]
+  const [snapshot, setSnapshot] = useState<InteractiveProgressSnapshot>(() =>
+    normalizeInteractiveProgress(experience, null)
   );
-
-  const [snapshot, setSnapshot] = useState<InteractiveProgressSnapshot>(emptySnapshot);
   const [hydrated, setHydrated] = useState(false);
   const [completionNotified, setCompletionNotified] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [syncStatus, setSyncStatus] = useState<SyncStatus>('idle');
+  const [unownedPractice, setUnownedPractice] = useState(false);
+
+  // The page passes new copies of these whenever the lesson saves a reading position. Loading
+  // again then would undo a restart, so progress is loaded once for each learner and lesson.
+  const [opened] = useState({ experience, initialServerProgress });
 
   const serverSyncEnabled = Boolean(syncLessonId && progressKey !== 'demo' && learnerUserId);
 
@@ -96,8 +94,9 @@ function ExperiencePlayer({
     let cancelled = false;
 
     async function hydrate() {
+      const { experience, initialServerProgress } = opened;
       const local = readInteractiveProgress(experience.id, progressKey, experience, learnerUserId);
-      let merged = local ?? emptySnapshot;
+      let merged = local ?? normalizeInteractiveProgress(experience, null);
 
       if (serverSyncEnabled && syncLessonId && learnerUserId) {
         setSyncStatus('loading');
@@ -107,7 +106,9 @@ function ExperiencePlayer({
             (await fetchLessonInteractiveProgress(syncLessonId, learnerUserId));
           const serverSnap = doc[experience.id] ?? null;
           merged = mergeInteractiveSnapshots(experience, local, serverSnap);
-          if (!cancelled) setSyncStatus('synced');
+          const onServer = new Set(serverSnap?.completedActivityIds ?? []);
+          const allSaved = merged.completedActivityIds.every((id) => onServer.has(id));
+          if (!cancelled) setSyncStatus(allSaved ? 'synced' : 'offline');
         } catch {
           if (!cancelled) setSyncStatus('offline');
         }
@@ -115,6 +116,11 @@ function ExperiencePlayer({
 
       if (cancelled) return;
       setSnapshot(merged);
+      setUnownedPractice(
+        Boolean(learnerUserId) &&
+          merged.completedActivityIds.length === 0 &&
+          hasUnownedInteractiveProgress(experience.id, progressKey)
+      );
       setHydrated(true);
     }
 
@@ -122,32 +128,28 @@ function ExperiencePlayer({
     return () => {
       cancelled = true;
     };
-  }, [
-    experience,
-    progressKey,
-    emptySnapshot,
-    serverSyncEnabled,
-    syncLessonId,
-    learnerUserId,
-    initialServerProgress,
-  ]);
+  }, [opened, progressKey, serverSyncEnabled, syncLessonId, learnerUserId]);
 
-  useEffect(() => {
-    if (!hydrated) return;
-    writeInteractiveProgress(key, snapshot);
-  }, [hydrated, key, snapshot]);
-
-  useEffect(() => {
-    if (!hydrated || !serverSyncEnabled || !syncLessonId) return;
-    if (!learnerUserId) return;
-    const timer = window.setTimeout(() => {
+  /**
+   * Keeps a change the learner just made. Opening a lesson never saves anything, and the server
+   * only adds to its record, so an older copy of this page cannot undo finished work.
+   */
+  const save = useCallback(
+    (next: InteractiveProgressSnapshot) => {
+      const stored = readInteractiveProgress(experience.id, progressKey, experience, learnerUserId);
+      const kept = normalizeInteractiveProgress(experience, {
+        ...mergeInteractiveSnapshots(experience, stored, next),
+        activityIndex: next.activityIndex,
+      });
+      writeInteractiveProgress(key, kept);
+      if (!serverSyncEnabled || !syncLessonId || !learnerUserId) return;
       setSyncStatus('syncing');
-      void putLessonInteractiveProgress(syncLessonId, learnerUserId, experience.id, snapshot)
+      void putLessonInteractiveProgress(syncLessonId, learnerUserId, experience.id, kept)
         .then(() => setSyncStatus('synced'))
         .catch(() => setSyncStatus('error'));
-    }, 700);
-    return () => window.clearTimeout(timer);
-  }, [hydrated, serverSyncEnabled, syncLessonId, learnerUserId, experience.id, snapshot]);
+    },
+    [experience, key, learnerUserId, progressKey, serverSyncEnabled, syncLessonId]
+  );
 
   const activity = experience.activities[snapshot.activityIndex];
   const allDone = snapshot.completedActivityIds.length >= experience.activities.length;
@@ -168,48 +170,48 @@ function ExperiencePlayer({
 
   const completeActivity = useCallback(
     (activityId: string, xp: number) => {
-      setSnapshot((prev) => {
-        if (prev.completedActivityIds.includes(activityId)) return prev;
-        const completedActivityIds = [...prev.completedActivityIds, activityId];
-        const act = experience.activities.find((a) => a.id === activityId);
-        const title = act?.title ?? 'Activity';
-        queueMicrotask(() => announce(`${title} complete. +${xp} XP.`));
-
-        const normalized = normalizeInteractiveProgress(experience, {
-          ...prev,
-          completedActivityIds,
-          earnedXp: prev.earnedXp + xp,
-          activityIndex: prev.activityIndex,
-        });
-        return normalized;
+      if (snapshot.completedActivityIds.includes(activityId)) return;
+      const next = normalizeInteractiveProgress(experience, {
+        ...snapshot,
+        completedActivityIds: [...snapshot.completedActivityIds, activityId],
       });
+      setSnapshot(next);
+      setUnownedPractice(false);
+      save(next);
+      const title = experience.activities.find((a) => a.id === activityId)?.title ?? 'Activity';
+      announce(`${title} complete. +${xp} XP.`);
     },
-    [announce, experience]
+    [announce, experience, save, snapshot]
   );
+
+  const openActivity = (index: number) => {
+    const next = { ...snapshot, activityIndex: index };
+    setSnapshot(next);
+    save(next);
+  };
 
   const selectActivity = (index: number) => {
     if (!canOpenActivityIndex(index, snapshot.completedActivityIds, experience)) return;
-    setSnapshot((prev) => ({ ...prev, activityIndex: index }));
+    openActivity(index);
   };
 
   const goToNextOpen = () => {
     const next = nextActivityIndex(experience, snapshot.completedActivityIds);
-    if (next === null) return;
-    setSnapshot((prev) => ({ ...prev, activityIndex: next }));
+    if (next !== null) openActivity(next);
   };
 
+  /** Starts the practice again on this page. Work already saved to the account is kept. */
   const reset = () => {
-    setSnapshot(emptySnapshot);
+    if (syncStatus !== 'synced' && snapshot.completedActivityIds.length > 0) save(snapshot);
+    const empty = normalizeInteractiveProgress(experience, null);
+    setSnapshot(empty);
     setCompletionNotified(false);
-    if (serverSyncEnabled && syncLessonId && learnerUserId) {
-      void putLessonInteractiveProgress(
-        syncLessonId,
-        learnerUserId,
-        experience.id,
-        emptySnapshot
-      ).catch(() => setSyncStatus('error'));
-    }
-    announce('Experience restarted.');
+    writeInteractiveProgress(key, empty);
+    announce(
+      serverSyncEnabled
+        ? 'Experience restarted. Your saved progress is kept.'
+        : 'Experience restarted.'
+    );
   };
 
   if (!hydrated) {
@@ -279,6 +281,13 @@ function ExperiencePlayer({
         ) : null}
         <p className="text-xs leading-relaxed text-slate-500">{experience.disclaimer}</p>
       </header>
+
+      {unownedPractice ? (
+        <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-950">
+          This browser has earlier practice for this activity, but it does not show whose it was.
+          Please work through the activity again so it counts for you.
+        </p>
+      ) : null}
 
       <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-slate-700">
         <span className="font-semibold text-[#146fc2]">

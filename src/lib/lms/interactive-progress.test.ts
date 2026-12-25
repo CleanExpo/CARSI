@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { WATER_DAMAGE_INTERACTIVE_PILOT } from '@/lib/lms/interactive-experience-data';
 import {
   canOpenActivityIndex,
+  hasUnownedInteractiveProgress,
   nextActivityIndex,
   normalizeInteractiveProgress,
   readInteractiveProgress,
@@ -117,5 +118,8 @@ describe('two learners sharing one browser', () => {
       readInteractiveProgress(experience.id, 'lesson-1', experience, learner);
     expect(read('learner-b')).toBeNull();
     expect(read('learner-a')?.completedActivityIds).toEqual(['arrival-scenario']);
+    // The older entry is noticed, so the page can explain it, and left untouched.
+    expect(hasUnownedInteractiveProgress(experience.id, 'lesson-1')).toBe(true);
+    expect(hasUnownedInteractiveProgress(experience.id, 'lesson-2')).toBe(false);
   });
 });

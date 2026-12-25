@@ -1,7 +1,6 @@
 import { parseInteractiveLessonResource } from '@/lib/lms/interactive-experience-parse';
-import { mayBeOptional } from '@/lib/lms/interactive-experience-registry';
 import { WATCH_LISTEN_ON_HOLD } from '@/lib/lms/interactive-lesson-ids';
-import { parseLessonMedia } from '@/lib/lms/lesson-media';
+import { parseLessonMedia, type LessonMediaResource } from '@/lib/lms/lesson-media';
 import {
   isInteractiveLessonResource,
   isLessonMedia,
@@ -22,10 +21,36 @@ const WATCH_LISTEN_COURSES: Record<string, readonly WatchListenLesson[]> = {
   'introduction-to-using-personal-protective-equipment': ppeLessons,
 };
 
+const ALL_LESSONS = Object.values(WATCH_LISTEN_COURSES).flat();
+
+const withoutQuery = (path: string) => path.split(/[?#]/)[0]!;
+
+function mediaFiles(media: LessonMediaResource): string[] {
+  const { video, audio } = media;
+  return [video.src, video.poster, video.captions, audio.src].map(withoutQuery);
+}
+
+/** Removes everything on hold, by scenario id and by file, wherever a copy has been stored. */
+function removeHeld(resources: LessonResource[], onHold: ReadonlySet<string>): LessonResource[] {
+  const held = ALL_LESSONS.filter((l) => onHold.has(l.lessonId));
+  const scenarios = new Set(held.map((l) => l.experienceId));
+  const files = new Set(
+    held.flatMap((l) => {
+      const media = parseLessonMedia(l.media);
+      return media ? mediaFiles(media) : [];
+    })
+  );
+  return resources.filter((r) => {
+    if (isInteractiveLessonResource(r)) return !scenarios.has(r.experience.id);
+    if (isLessonMedia(r)) return !mediaFiles(r).some((file) => files.has(file));
+    return !(r.url && files.has(withoutQuery(r.url)));
+  });
+}
+
 /**
  * Adds a lesson's video, audio and scenario without changing the stored lesson.
  * The scenario is optional: a learner can mark the lesson complete without it.
- * A held lesson gets none of them, even when the stored lesson carries a copy.
+ * Anything on hold is removed first, on every lesson of every course.
  */
 export function appendWatchListen(
   courseSlug: string,
@@ -33,18 +58,13 @@ export function appendWatchListen(
   resources: LessonResource[],
   onHold: ReadonlySet<string> = WATCH_LISTEN_ON_HOLD
 ): LessonResource[] {
-  if (!Object.hasOwn(WATCH_LISTEN_COURSES, courseSlug)) return resources;
+  const allowed = removeHeld(resources, onHold);
+  if (!Object.hasOwn(WATCH_LISTEN_COURSES, courseSlug)) return allowed;
   const lesson = WATCH_LISTEN_COURSES[courseSlug]?.find((l) => l.lessonId === lessonId);
-  if (!lesson) return resources;
+  if (!lesson) return allowed;
+  if (onHold.has(lessonId)) return allowed.filter((r) => !isLessonMedia(r));
 
-  if (onHold.has(lessonId)) {
-    return resources.filter(
-      (r) =>
-        !isLessonMedia(r) && !(isInteractiveLessonResource(r) && mayBeOptional(r.experience.id))
-    );
-  }
-
-  const out = [...resources];
+  const out = [...allowed];
   if (!out.some(isLessonMedia)) {
     const media = parseLessonMedia(lesson.media);
     if (media) out.push(media);
@@ -54,7 +74,6 @@ export function appendWatchListen(
       kind: 'interactive',
       label: lesson.practiceLabel,
       experienceId: lesson.experienceId,
-      optional: true,
     });
     if (practice) out.push(practice);
   }

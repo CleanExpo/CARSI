@@ -58,12 +58,16 @@ export function isInteractiveExperienceComplete(
   return normalized.completedActivityIds.length >= experience.activities.length;
 }
 
+/**
+ * Adds a snapshot to the stored record. It only ever adds: a late, repeated or older save can
+ * never remove an activity the learner has already completed.
+ */
 export function upsertExperienceSnapshot(
   doc: InteractiveProgressDocument,
   experience: InteractiveExperience,
   experienceId: string,
   snapshot: InteractiveProgressSnapshot
 ): InteractiveProgressDocument {
-  const normalized = normalizeInteractiveProgress(experience, snapshot);
-  return { ...doc, [experienceId]: normalized };
+  const existing = Object.hasOwn(doc, experienceId) ? doc[experienceId]! : null;
+  return { ...doc, [experienceId]: mergeInteractiveSnapshots(experience, snapshot, existing) };
 }
