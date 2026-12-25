@@ -90,6 +90,9 @@ ALLOWED_COLUMNS = {
     "id", "slug", "title", "status", "is_published", "price_aud", "course_id", "module_id",
     "lesson_id", "quiz_id", "order_index", "pass_percentage", "attempts_allowed", "created_at",
     "updated_at", "prerequisite_gated",
+    # Catalogue metadata shown on public course pages (GP-834): stored durations, CEC hours,
+    # the free flag and the lesson type. No learner data and no lesson or quiz content.
+    "is_free", "duration_hours", "cec_hours", "duration_minutes", "content_type",
     # _prisma_migrations and information_schema (schema metadata, no learner data)
     "migration_name", "finished_at", "rolled_back_at", "started_at", "applied_steps_count",
     "column_name", "data_type", "is_nullable", "column_default", "table_name", "table_schema",
