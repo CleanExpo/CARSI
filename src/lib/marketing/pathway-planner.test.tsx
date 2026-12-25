@@ -96,6 +96,12 @@ describe('restoration training planner', () => {
         'href="https://restoreassist.app/?utm_source=carsi&amp;utm_medium=referral&amp;utm_campaign=perspective_to_purchase&amp;utm_content=report_proof#overview"'
       );
       expect(html).not.toContain('href="https://restoreassist.app/report-check');
+      const referral = html.match(/<a\b[^>]*id="report-check"[^>]*>/)?.[0];
+      expect(referral).toContain('rel="noopener noreferrer"');
+      expect(Array.from(html.matchAll(/data-carsi-event="([^"]+)"/g), (m) => m[1])).toEqual([
+        'course_cta',
+        'course_cta',
+      ]);
       const contexts = Array.from(html.matchAll(/data-carsi-context="([^"]+)"/g), (m) => m[1]);
       expect(contexts).toEqual([
         'hub:pathway:catalogue',
@@ -126,6 +132,8 @@ describe('restoration training planner', () => {
       url.replace('perspective_to_purchase', 'other'),
       url + '&utm_source=other',
       url + '&utm_medium=cpc',
+      url + '&utm_campaign=other',
+      url + '&utm_content=other',
     ]) {
       expect(touch(unrelated)?.ch).toBe('direct');
     }
@@ -142,4 +150,16 @@ describe('restoration training planner', () => {
     expect(JSON.stringify(touch)).not.toContain('example');
     expect(safePathname('/pathway')).toBe('/pathway');
   });
+});
+
+it('ignores invisible letter fillers', () => {
+  for (const title of ['\u3164', '\u115f', '\u1160', '\uffa0']) {
+    expect(recommend(roles[0], false, [{ slug: roles[0].course, title }])).toEqual([]);
+  }
+});
+it('does not match absent or duplicate slugs', () => {
+  expect(recommend({} as never, false, [null] as never)).toEqual([]);
+  expect(recommend({} as never, false, [{ title: 'Study' }] as never)).toEqual([]);
+  const row = { slug: roles[0].course, title: 'Study' };
+  expect(recommend({ ...roles[0], next: row.slug } as never, true, [row])).toEqual([row]);
 });

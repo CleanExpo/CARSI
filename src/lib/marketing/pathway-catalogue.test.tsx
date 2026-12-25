@@ -3,13 +3,14 @@ import { afterEach, expect, it, vi } from 'vitest';
 import Page from '../../../app/(public)/pathway/page';
 import { courseSlugs } from './pathway-planner';
 
-const { query, planner } = vi.hoisted(() => ({
+const { query, planner, subscriptionsEnabled } = vi.hoisted(() => ({
   query: vi.fn(),
+  subscriptionsEnabled: vi.fn(() => false),
   planner: vi.fn((_props: unknown) => null),
 }));
 vi.mock('@/lib/prisma', () => ({ prisma: { lmsCourse: { findMany: query } } }));
 vi.mock('../../../app/(public)/pathway/PathwayPlanner', () => ({ PathwayPlanner: planner }));
-vi.mock('@/lib/server/subscriptions-flag', () => ({ subscriptionsEnabled: () => false }));
+vi.mock('@/lib/server/subscriptions-flag', () => ({ subscriptionsEnabled }));
 
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -69,4 +70,11 @@ it('omits onboarding redirects and strips category before sending courses to the
     enabled: false,
     courses: [{ slug: courseSlugs[1], title: 'Public' }],
   });
+});
+
+it('forwards enabled membership to the planner even without a catalogue', async () => {
+  vi.stubEnv('DATABASE_URL', '');
+  subscriptionsEnabled.mockReturnValueOnce(true);
+  renderToStaticMarkup(await Page());
+  expect(planner.mock.calls[0]?.[0]).toEqual({ enabled: true, courses: [] });
 });

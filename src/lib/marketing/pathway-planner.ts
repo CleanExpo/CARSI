@@ -62,10 +62,14 @@ export function recommend(
 ) {
   if (!role || !Array.isArray(courses)) return [];
   const order = independent ? [role.next, role.course] : [role.course, role.next];
-  return order
+  return [...new Set(order)]
+    .filter((slug) => typeof slug === 'string' && courseSlugs.includes(slug))
     .map((slug) =>
       courses.find(
-        (c) => c?.slug === slug && typeof c.title === 'string' && /[\p{L}\p{N}]/u.test(c.title)
+        (c) =>
+          c?.slug === slug &&
+          typeof c.title === 'string' &&
+          /[\p{L}\p{N}]/u.test(c.title.replace(/\p{Default_Ignorable_Code_Point}/gu, ''))
       )
     )
     .filter((c): c is PublishedOption => !!c);
@@ -93,7 +97,7 @@ export const startBudget: Budget = {
 
 // Parse fixed-point AUD and hours independently. Zero is intentional, a missing quote is not.
 export function hundredths(input: string) {
-  if (typeof input !== 'string' || !/^\d{1,6}(?:\.\d{1,2})?$/.test(input.trim())) return null;
+  if (typeof input !== 'string' || !/^0*\d{1,6}(?:\.\d{1,2})?$/.test(input.trim())) return null;
   const [whole, part = ''] = input.trim().split('.');
   return Number(whole) * 100 + Number(part.padEnd(2, '0'));
 }

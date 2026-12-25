@@ -4,7 +4,7 @@ import { hydrateRoot, type Root } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { PathwayPlanner } from '../../../app/(public)/pathway/PathwayPlanner';
-import { roles } from './pathway-planner';
+import { roles, courseSlugs } from './pathway-planner';
 import { INDIVIDUAL_MEMBERSHIP } from '@/lib/lms/membership-prices';
 
 const { inspectLink } = vi.hoisted(() => ({ inspectLink: vi.fn() }));
@@ -97,3 +97,88 @@ it('keeps batched edits and clears extras when reset and quote arrive together',
     new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD' }).format(dollars)
   );
 });
+
+it('renders each answer pair in the right order without speculative course requests', async () => {
+  await hydrate();
+  const courses = courseSlugs.map((slug) => ({ slug, title: slug }));
+  act(() => root!.render(<PathwayPlanner courses={courses} enabled={false} />));
+  for (const [index, role] of roles.entries()) {
+    act(() => edit('role', String(index)));
+    for (const level of ['0', '1', '2']) {
+      inspectLink.mockClear();
+      act(() => edit('confidence', level));
+      const order = level === '2' ? [role.next, role.course] : [role.course, role.next];
+      const links = Array.from(field('recommendation').querySelectorAll('ol a'));
+      expect(links.map((l) => l.getAttribute('href'))).toEqual(
+        order.map((slug) => '/courses/' + slug)
+      );
+      expect(links.map((l) => l.getAttribute('data-carsi-event'))).toEqual([
+        'course_cta',
+        'course_cta',
+      ]);
+      const calls = inspectLink.mock.calls.filter(([href]) => href.startsWith('/courses/'));
+      expect(calls.length).toBeGreaterThanOrEqual(2);
+      for (const [, prefetch] of calls) expect(prefetch).toBe(false);
+    }
+  }
+  act(() => root!.render(<PathwayPlanner courses={[]} enabled={false} />));
+  expect(field('recommendation').textContent).toContain(roles[roles.length - 1].task);
+  expect(field('recommendation').textContent).toContain('couldn’t confirm a published course');
+  expect(field('recommendation').querySelector('ol a')).toBeNull();
+});
+it('accepts the previous exam value when re-entered immediately after reset', async () => {
+  await hydrate();
+  act(() => edit('quote', '25'));
+  act(() => edit('exam', '30'));
+  act(() => {
+    document.querySelector('button')!.click();
+    edit('exam', '30');
+    edit('quote', '50');
+  });
+  expect(field('exam').value).toBe('30');
+  expect(field('external-total').textContent).toBe('$80.00');
+});
+it('keeps cents and identifies each provider, including edits after a prefilled zero', async () => {
+  await hydrate();
+  act(() => edit('quote', '20.21'));
+  act(() => edit('practice', '0.32'));
+  expect(field('external-total').textContent).toBe('$20.21');
+  expect(field('external-total').previousElementSibling?.textContent).toMatch(/^External training/);
+  expect(field('annual-total').textContent).toBe('$795.32');
+  expect(field('annual-total').previousElementSibling?.textContent).toMatch(/^CARSI/);
+  act(() => edit('exam', field('exam').value + '999999.99'));
+  expect(field('exam').getAttribute('aria-invalid')).toBe('false');
+  expect(field('external-total').textContent).toBe('$1,000,020.20');
+});
+it.each(['onlineHours', 'externalHours'])('explains the limit on %s', async (id) => {
+  await hydrate();
+  act(() => edit('quote', '0'));
+  act(() => edit(id, '8760.01'));
+  expect(field('annual-total')).toBeNull();
+  expect(field(id).getAttribute('aria-invalid')).toBe('true');
+  expect(field(id).getAttribute('aria-describedby')).toBe(id + '-error');
+  expect(field(id + '-error').textContent).toContain('8760');
+  act(() => edit(id, '8760'));
+  expect(field(id).getAttribute('aria-invalid')).toBe('false');
+  expect(field('annual-total')).not.toBeNull();
+});
+it.each(['paste', 'drop'])(
+  'rejects a multiline %s before the browser can join amounts',
+  async (kind) => {
+    await hydrate();
+    act(() => edit('quote', '12'));
+    const ev = new Event(kind, { bubbles: true, cancelable: true });
+    Object.defineProperty(ev, kind === 'paste' ? 'clipboardData' : 'dataTransfer', {
+      value: { getData: () => '10\r\n10' },
+    });
+    act(() => {
+      field('quote').dispatchEvent(ev);
+    });
+    expect(ev.defaultPrevented).toBe(true);
+    expect(field('external-total')).toBeNull();
+    expect(field('quote').getAttribute('aria-invalid')).toBe('true');
+    expect(field('quote-error').textContent).toMatch(/one amount/i);
+    act(() => edit('quote', '10'));
+    expect(field('external-total').textContent).toBe('$10.00');
+  }
+);

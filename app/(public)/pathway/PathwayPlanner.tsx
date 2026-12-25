@@ -43,10 +43,19 @@ export function PathwayPlanner({
   const [role, setRole] = useState('');
   const [confidence, setConfidence] = useState('');
   const [budget, setBudget] = useState(startBudget);
+  // A single-line input silently removes line breaks. Reject a column of amounts
+  // before it becomes one larger figure, without retaining pasted content.
+  type Field = keyof typeof fields;
+  const [multiline, setMultiline] = useState<Partial<Record<Field, boolean>>>({});
+  function checkTransfer(key: Field, text: string, event: { preventDefault(): void }) {
+    if (!/[\r\n\u2028\u2029]/.test(text)) return;
+    event.preventDefault();
+    setMultiline((previous) => ({ ...previous, [key]: true }));
+  }
   const selected = role === '' ? undefined : roles[Number(role)];
   const ready = confidence === '' ? undefined : readiness[Number(confidence)];
   const options = selected && ready ? recommend(selected, confidence === '2', courses) : [];
-  const totals = budgetEstimate(budget);
+  const totals = Object.values(multiline).some(Boolean) ? null : budgetEstimate(budget);
   return (
     <div className="space-y-8 pb-16">
       <noscript>
@@ -176,7 +185,8 @@ export function PathwayPlanner({
                 const n = hundredths(budget[k]);
                 const hours = k.endsWith('Hours');
                 const bad =
-                  !(k === 'quote' && budget[k] === '') && (n === null || (hours && n > 876000));
+                  !!multiline[k] ||
+                  (!(k === 'quote' && budget[k] === '') && (n === null || (hours && n > 876000)));
                 return (
                   <div key={k}>
                     <label htmlFor={k} className="font-medium">
@@ -193,15 +203,26 @@ export function PathwayPlanner({
                       placeholder={k === 'quote' ? 'Enter your quote' : undefined}
                       aria-invalid={bad}
                       aria-describedby={bad ? k + '-error' : undefined}
-                      onChange={(e) => {
+                      onPaste={(e) => checkTransfer(k, e.clipboardData.getData('text/plain'), e)}
+                      onDrop={(e) => checkTransfer(k, e.dataTransfer.getData('text/plain'), e)}
+                      onInput={(e) => {
                         const value = e.currentTarget.value;
+                        setMultiline((previous) =>
+                          previous[k] ? { ...previous, [k]: false } : previous
+                        );
                         setBudget((previous) => ({ ...previous, [k]: value }));
                       }}
                     />
                     {bad && (
                       <p id={k + '-error'} className="mt-1 text-sm text-red-800">
-                        Use 0 to {hours ? '8760' : '999999.99'} with up to two decimal places,
-                        without commas.
+                        {multiline[k] ? (
+                          'Enter one amount at a time. Edit this field or reset the budget.'
+                        ) : (
+                          <>
+                            Use 0 to {hours ? '8760' : '999999.99'} with up to two decimal places,
+                            without commas.
+                          </>
+                        )}
                       </p>
                     )}
                   </div>
@@ -211,7 +232,10 @@ export function PathwayPlanner({
             <button
               disabled={!interactive}
               type="button"
-              onClick={() => setBudget(startBudget)}
+              onClick={() => {
+                setBudget(startBudget);
+                setMultiline({});
+              }}
               className={link + ' mt-4 min-h-11'}
             >
               Reset budget
