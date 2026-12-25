@@ -1,0 +1,1279 @@
+{
+ "app": "CARSI",
+ "health_url": "TODO: the production URL that reports the deployed commit",
+ "roles": [],
+ "journeys": [
+  {
+   "id": "area-about",
+   "title": "Draft: everything a customer does in about",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/about"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-admin",
+   "title": "Draft: everything a customer does in admin",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/admin",
+     "/admin/analytics",
+     "/admin/business-coaching",
+     "/admin/ccw-roadshow",
+     "/admin/ccw-roadshow/sign-ins",
+     "/admin/coaching-accountability",
+     "/admin/coaching-actions",
+     "/admin/coaching-chapters",
+     "/admin/coaching-knowledge",
+     "/admin/coaching-learning-paths",
+     "/admin/coaching-members",
+     "/admin/coaching-monthly-review",
+     "/admin/coaching-questions",
+     "/admin/contacts",
+     "/admin/courses",
+     "/admin/courses/[id]",
+     "/admin/courses/[id]/edit",
+     "/admin/courses/[id]/optimize",
+     "/admin/courses/new",
+     "/admin/discounts",
+     "/admin/iicrc-cec",
+     "/admin/iicrc-cec/[id]",
+     "/admin/marketing",
+     "/admin/practical-assessments",
+     "/admin/practical-assessments/manage",
+     "/admin/retention",
+     "/admin/unfulfilled-payments",
+     "/admin/users",
+     "/admin/users/[userId]",
+     "/admin/yearly-membership"
+    ],
+    "api_routes": [
+     "/api/admin/analytics/cohorts",
+     "/api/admin/attribution/report",
+     "/api/admin/business-coaching",
+     "/api/admin/ccw-roadshow",
+     "/api/admin/ccw-roadshow/checkin-token",
+     "/api/admin/ccw-roadshow/comp-membership",
+     "/api/admin/ccw-roadshow/offer-pack",
+     "/api/admin/ccw-roadshow/promote",
+     "/api/admin/ccw-roadshow/provision",
+     "/api/admin/ccw-roadshow/sign-ins",
+     "/api/admin/ccw-roadshow/sync-calendar",
+     "/api/admin/coaching/accountability",
+     "/api/admin/coaching/corpus",
+     "/api/admin/coaching/corpus/[id]",
+     "/api/admin/coaching/gap-map",
+     "/api/admin/coaching/learning-path",
+     "/api/admin/coaching/member-workspace",
+     "/api/admin/coaching/monthly-review",
+     "/api/admin/coaching/onboarding-brief",
+     "/api/admin/coaching/proposed-actions",
+     "/api/admin/coaching/questions",
+     "/api/admin/contacts",
+     "/api/admin/contacts/reply",
+     "/api/admin/contacts/reply-drafts",
+     "/api/admin/courses",
+     "/api/admin/courses/[id]",
+     "/api/admin/courses/[id]/delivery-profile",
+     "/api/admin/courses/[id]/optimize",
+     "/api/admin/courses/[id]/optimize/apply",
+     "/api/admin/courses/[id]/workflow",
+     "/api/admin/crm/events",
+     "/api/admin/discounts",
+     "/api/admin/discounts/[id]",
+     "/api/admin/enrollments",
+     "/api/admin/enrollments/[enrollmentId]",
+     "/api/admin/enrollments/[enrollmentId]/certificate",
+     "/api/admin/enrollments/[enrollmentId]/quiz-attempts/reset",
+     "/api/admin/enrollments/complete",
+     "/api/admin/iicrc-cec-submissions",
+     "/api/admin/iicrc-cec-submissions/[id]",
+     "/api/admin/iicrc-cec-submissions/[id]/inbound-reply",
+     "/api/admin/iicrc-cec-submissions/[id]/notes",
+     "/api/admin/iicrc-cec-submissions/process",
+     "/api/admin/login",
+     "/api/admin/marketing-email",
+     "/api/admin/partner-referrals",
+     "/api/admin/practical-assessments",
+     "/api/admin/practical-assessments/[assessmentId]",
+     "/api/admin/practical-assessments/review-queue",
+     "/api/admin/practical-assessments/submissions/[submissionId]",
+     "/api/admin/reviews/summary",
+     "/api/admin/unfulfilled-payments",
+     "/api/admin/upload",
+     "/api/admin/users/[userId]/reset-password",
+     "/api/admin/users/search",
+     "/api/admin/yearly-membership"
+    ]
+   }
+  },
+  {
+   "id": "area-agents",
+   "title": "Draft: everything a customer does in agents",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/agents"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-ai-website",
+   "title": "Draft: everything a customer does in ai-website",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/ai-website"
+    ],
+    "api_routes": [
+     "/api/ai-website/advisor",
+     "/api/ai-website/lead"
+    ]
+   }
+  },
+  {
+   "id": "area-analytics",
+   "title": "Draft: everything a customer does in analytics",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/analytics/attribution",
+     "/api/analytics/metrics/overview"
+    ]
+   }
+  },
+  {
+   "id": "area-auth",
+   "title": "Draft: everything a customer does in auth",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/auth/forgot-password",
+     "/api/auth/login",
+     "/api/auth/logout",
+     "/api/auth/me",
+     "/api/auth/refresh",
+     "/api/auth/register",
+     "/api/auth/reset-password",
+     "/api/auth/verify-email"
+    ]
+   }
+  },
+  {
+   "id": "area-authority",
+   "title": "Draft: everything a customer does in authority",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/authority"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-avian-influenza-readiness",
+   "title": "Draft: everything a customer does in avian-influenza-readiness",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/avian-influenza-readiness"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-calendar",
+   "title": "Draft: everything a customer does in calendar",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/calendar",
+     "/calendar/[id]"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-case-studies",
+   "title": "Draft: everything a customer does in case-studies",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/case-studies/ccw"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-ccw-brisbane",
+   "title": "Draft: everything a customer does in ccw-brisbane",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/ccw-brisbane"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-ccw-melbourne",
+   "title": "Draft: everything a customer does in ccw-melbourne",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/ccw-melbourne"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-ccw-sydney",
+   "title": "Draft: everything a customer does in ccw-sydney",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/ccw-sydney"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-ccw-training",
+   "title": "Draft: everything a customer does in ccw-training",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/ccw-training",
+     "/ccw-training/partner-demo",
+     "/ccw-training/success"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-ccw-truckmount-operations",
+   "title": "Draft: everything a customer does in ccw-truckmount-operations",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/ccw-truckmount-operations"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-coaching",
+   "title": "Draft: everything a customer does in coaching",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/coaching/monthly/checkout",
+     "/api/coaching/portal/accountability",
+     "/api/coaching/portal/actions",
+     "/api/coaching/portal/ask-coach",
+     "/api/coaching/portal/assessment",
+     "/api/coaching/portal/billing",
+     "/api/coaching/portal/growth-quote",
+     "/api/coaching/portal/marketing-pack",
+     "/api/coaching/portal/marketing-pack/download",
+     "/api/coaching/portal/me",
+     "/api/coaching/portal/onboarding/packet",
+     "/api/coaching/portal/onboarding/submit",
+     "/api/coaching/portal/profile",
+     "/api/coaching/portal/session-prep",
+     "/api/coaching/portal/sessions"
+    ]
+   }
+  },
+  {
+   "id": "area-confirm-email",
+   "title": "Draft: everything a customer does in confirm-email",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/confirm-email"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-contact",
+   "title": "Draft: everything a customer does in contact",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/contact"
+    ],
+    "api_routes": [
+     "/api/contact"
+    ]
+   }
+  },
+  {
+   "id": "area-courses",
+   "title": "Draft: everything a customer does in courses",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/courses",
+     "/courses/[slug]",
+     "/courses/[slug]/enrol",
+     "/courses/[slug]/payment-success",
+     "/courses/water-damage-restoration-fundamentals/interactive-pilot"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-credentials",
+   "title": "Draft: everything a customer does in credentials",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/credentials/[credentialId]"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-cron",
+   "title": "Draft: everything a customer does in cron",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/cron/cleanup-old-runs",
+     "/api/cron/coaching-accountability",
+     "/api/cron/contact-reply-sla",
+     "/api/cron/daily-report",
+     "/api/cron/health-check",
+     "/api/cron/learner-lifecycle-nudges",
+     "/api/cron/live-cec-check",
+     "/api/cron/optimize-course-content",
+     "/api/cron/optimize-free-course-content",
+     "/api/cron/recert-reminders",
+     "/api/cron/revalidate-homepage",
+     "/api/cron/toolbox-talk-drip"
+    ]
+   }
+  },
+  {
+   "id": "area-dashboard",
+   "title": "Draft: everything a customer does in dashboard",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/dashboard",
+     "/dashboard/admin/courses",
+     "/dashboard/agent-runs",
+     "/dashboard/coaching",
+     "/dashboard/coaching/actions",
+     "/dashboard/coaching/billing",
+     "/dashboard/coaching/marketing",
+     "/dashboard/coaching/onboarding/assessment",
+     "/dashboard/coaching/onboarding/packet",
+     "/dashboard/coaching/onboarding/profile",
+     "/dashboard/coaching/onboarding/submit",
+     "/dashboard/coaching/plan",
+     "/dashboard/coaching/progress",
+     "/dashboard/coaching/resources",
+     "/dashboard/coaching/services",
+     "/dashboard/coaching/session",
+     "/dashboard/coaching/sessions",
+     "/dashboard/coaching/tradehall",
+     "/dashboard/courses",
+     "/dashboard/courses/[slug]",
+     "/dashboard/courses/[slug]/lessons/[lessonId]",
+     "/dashboard/courses/[slug]/quiz/[quizId]",
+     "/dashboard/credentials/[credentialId]",
+     "/dashboard/help",
+     "/dashboard/learn/[slug]",
+     "/dashboard/onboarding",
+     "/dashboard/onboarding/[slug]",
+     "/dashboard/onboarding/[slug]/supervisor",
+     "/dashboard/pathways",
+     "/dashboard/settings",
+     "/dashboard/settings/notifications",
+     "/dashboard/student",
+     "/dashboard/student/assessments",
+     "/dashboard/student/business-coaching",
+     "/dashboard/student/credentials",
+     "/dashboard/student/leaderboard",
+     "/dashboard/student/notes",
+     "/dashboard/student/profile",
+     "/dashboard/student/rpl",
+     "/dashboard/team",
+     "/dashboard/team/records"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-designations",
+   "title": "Draft: everything a customer does in designations",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/designations",
+     "/designations/[slug]"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-developers",
+   "title": "Draft: everything a customer does in developers",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/developers"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-events",
+   "title": "Draft: everything a customer does in events",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/events/ccw-roadshow",
+     "/events/ccw-roadshow/checkin",
+     "/events/ccw-roadshow/success"
+    ],
+    "api_routes": [
+     "/api/events/business-coaching/availability",
+     "/api/events/business-coaching/checkout",
+     "/api/events/ccw-roadshow/availability",
+     "/api/events/ccw-roadshow/checkin",
+     "/api/events/ccw-roadshow/checkout"
+    ]
+   }
+  },
+  {
+   "id": "area-forgot-password",
+   "title": "Draft: everything a customer does in forgot-password",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/forgot-password"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-health",
+   "title": "Draft: everything a customer does in health",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/health",
+     "/api/health/deep",
+     "/api/health/professional-directory",
+     "/api/health/ready",
+     "/api/health/routes"
+    ]
+   }
+  },
+  {
+   "id": "area-home",
+   "title": "Draft: everything a customer does in home",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-ideas",
+   "title": "Draft: everything a customer does in ideas",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/ideas"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-iicrc-cec-courses",
+   "title": "Draft: everything a customer does in iicrc-cec-courses",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/iicrc-cec-courses"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-iicrc-cec-hours-online-australia",
+   "title": "Draft: everything a customer does in iicrc-cec-hours-online-australia",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/iicrc-cec-hours-online-australia"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-image-proxy",
+   "title": "Draft: everything a customer does in image-proxy",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/image-proxy"
+    ]
+   }
+  },
+  {
+   "id": "area-indexnow-key-txt",
+   "title": "Draft: everything a customer does in indexnow-key-txt",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/indexnow-key.txt"
+    ]
+   }
+  },
+  {
+   "id": "area-industries",
+   "title": "Draft: everything a customer does in industries",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/industries",
+     "/industries/aged-care",
+     "/industries/caravan-parks",
+     "/industries/childcare",
+     "/industries/commercial-cleaning",
+     "/industries/construction",
+     "/industries/data-centres",
+     "/industries/education",
+     "/industries/emergency-management",
+     "/industries/facility-management",
+     "/industries/food-processing",
+     "/industries/government-defence",
+     "/industries/gyms-fitness",
+     "/industries/healthcare",
+     "/industries/hospitality",
+     "/industries/insurance",
+     "/industries/mining",
+     "/industries/museums-cultural",
+     "/industries/ndis-disability",
+     "/industries/plumbing-trades",
+     "/industries/property-management",
+     "/industries/real-estate",
+     "/industries/retail",
+     "/industries/strata",
+     "/industries/transport-logistics"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-instructor",
+   "title": "Draft: everything a customer does in instructor",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/instructor",
+     "/instructor/ai-builder",
+     "/instructor/analytics",
+     "/instructor/courses/[slug]/edit",
+     "/instructor/courses/new",
+     "/instructor/ideas"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-interactive-learning",
+   "title": "Draft: everything a customer does in interactive-learning",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/interactive-learning",
+     "/interactive-learning/[experienceId]"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-jobs",
+   "title": "Draft: everything a customer does in jobs",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/jobs",
+     "/jobs/[id]",
+     "/jobs/submit"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-lead-magnet",
+   "title": "Draft: everything a customer does in lead-magnet",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/lead-magnet/gov-guide"
+    ]
+   }
+  },
+  {
+   "id": "area-llms-txt",
+   "title": "Draft: everything a customer does in llms-txt",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/llms.txt"
+    ]
+   }
+  },
+  {
+   "id": "area-lms",
+   "title": "Draft: everything a customer does in lms",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/lms/[[...path]]",
+     "/api/lms/admin/ai-course-builder",
+     "/api/lms/auth/me",
+     "/api/lms/auth/onboarding",
+     "/api/lms/checkout",
+     "/api/lms/checkout/session",
+     "/api/lms/checkout/survey",
+     "/api/lms/courses",
+     "/api/lms/courses/[slug]",
+     "/api/lms/courses/[slug]/curriculum",
+     "/api/lms/courses/[slug]/prerequisites",
+     "/api/lms/courses/[slug]/pricing",
+     "/api/lms/courses/[slug]/reviews",
+     "/api/lms/courses/[slug]/reviews/[id]/publish",
+     "/api/lms/courses/[slug]/reviews/[id]/reply",
+     "/api/lms/courses/[slug]/reviews/[id]/reply/draft",
+     "/api/lms/credentials/[credentialId]",
+     "/api/lms/credentials/me",
+     "/api/lms/credentials/proof-pack",
+     "/api/lms/credentials/proof-pack/pdf",
+     "/api/lms/credentials/proof-pack/share",
+     "/api/lms/enrollments/[enrollmentId]/certificate",
+     "/api/lms/enrollments/confirm",
+     "/api/lms/enrollments/guest-complete",
+     "/api/lms/enrollments/guest-free",
+     "/api/lms/enrollments/me",
+     "/api/lms/gamification/leaderboard",
+     "/api/lms/gamification/me/level",
+     "/api/lms/gamification/me/renewal-summary",
+     "/api/lms/learner/resume",
+     "/api/lms/lessons/[lessonId]",
+     "/api/lms/lessons/[lessonId]/checkpoint",
+     "/api/lms/lessons/[lessonId]/interactive-progress",
+     "/api/lms/lessons/[lessonId]/progress",
+     "/api/lms/notes/[lessonId]",
+     "/api/lms/notes/me",
+     "/api/lms/notifications/[id]/read",
+     "/api/lms/notifications/email-preferences",
+     "/api/lms/notifications/me",
+     "/api/lms/notifications/me/read-all",
+     "/api/lms/onboarding/[slug]",
+     "/api/lms/onboarding/[slug]/checkout",
+     "/api/lms/onboarding/[slug]/enroll",
+     "/api/lms/onboarding/[slug]/supervisor",
+     "/api/lms/onboarding/programs",
+     "/api/lms/pathways",
+     "/api/lms/pathways/[slug]",
+     "/api/lms/pathways/me/progress",
+     "/api/lms/practical-assessments",
+     "/api/lms/practical-assessments/[assessmentId]",
+     "/api/lms/practical-assessments/me",
+     "/api/lms/quizzes/[quizId]",
+     "/api/lms/quizzes/[quizId]/attempt",
+     "/api/lms/recommendations/learning-journey",
+     "/api/lms/recommendations/next-course",
+     "/api/lms/search",
+     "/api/lms/subscription/checkout",
+     "/api/lms/subscription/enroll",
+     "/api/lms/subscription/org/checkout",
+     "/api/lms/subscription/org/enroll",
+     "/api/lms/subscription/org/status",
+     "/api/lms/subscription/portal",
+     "/api/lms/subscription/status",
+     "/api/lms/subscription/teams/checkout",
+     "/api/lms/subscription/teams/enroll",
+     "/api/lms/subscription/teams/expand-seats",
+     "/api/lms/subscription/teams/status",
+     "/api/lms/teams",
+     "/api/lms/teams/activate-purchase",
+     "/api/lms/teams/assignable-courses",
+     "/api/lms/teams/invite",
+     "/api/lms/teams/invite/accept",
+     "/api/lms/teams/me",
+     "/api/lms/teams/records",
+     "/api/lms/webhooks/stripe",
+     "/api/lms/workshops/carpet-cleaning/instructor-manual",
+     "/api/lms/workshops/carpet-cleaning/participant-manual"
+    ]
+   }
+  },
+  {
+   "id": "area-login",
+   "title": "Draft: everything a customer does in login",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/login"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-margot",
+   "title": "Draft: everything a customer does in margot",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/margot/action/confirm",
+     "/api/margot/chat",
+     "/api/margot/chat/history",
+     "/api/margot/chat/speech"
+    ]
+   }
+  },
+  {
+   "id": "area-mcp",
+   "title": "Draft: everything a customer does in mcp",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/mcp"
+    ]
+   }
+  },
+  {
+   "id": "area-mcp-server",
+   "title": "Draft: everything a customer does in mcp-server",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/mcp-server"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-md",
+   "title": "Draft: everything a customer does in md",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/md/cec",
+     "/md/courses",
+     "/md/courses/[slug]",
+     "/md/enrol/[slug]",
+     "/md/home",
+     "/md/membership"
+    ]
+   }
+  },
+  {
+   "id": "area-membership",
+   "title": "Draft: everything a customer does in membership",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/membership/enrol"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-news",
+   "title": "Draft: everything a customer does in news",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/news"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-pathways",
+   "title": "Draft: everything a customer does in pathways",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/pathways",
+     "/pathways/[slug]"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-podcast",
+   "title": "Draft: everything a customer does in podcast",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/podcast"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-pricing",
+   "title": "Draft: everything a customer does in pricing",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/pricing"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-privacy",
+   "title": "Draft: everything a customer does in privacy",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/privacy"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-professional-directory",
+   "title": "Draft: everything a customer does in professional-directory",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/professional-directory"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-programs",
+   "title": "Draft: everything a customer does in programs",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/programs/owner-circle",
+     "/programs/owner-circle/success"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-public",
+   "title": "Draft: everything a customer does in public",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/public/proof-pack",
+     "/api/public/proof-pack/pdf"
+    ]
+   }
+  },
+  {
+   "id": "area-refund-policy",
+   "title": "Draft: everything a customer does in refund-policy",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/refund-policy"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-register",
+   "title": "Draft: everything a customer does in register",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/register"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-registrant-hub",
+   "title": "Draft: everything a customer does in registrant-hub",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/registrant-hub"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-research",
+   "title": "Draft: everything a customer does in research",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/research",
+     "/research/[slug]"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-reset-password",
+   "title": "Draft: everything a customer does in reset-password",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/reset-password"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-resources",
+   "title": "Draft: everything a customer does in resources",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/resources",
+     "/resources/government-restoration-panels"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-restoration-training-cost-australia",
+   "title": "Draft: everything a customer does in restoration-training-cost-australia",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/restoration-training-cost-australia"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-review-policy",
+   "title": "Draft: everything a customer does in review-policy",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/review-policy"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-role-guides",
+   "title": "Draft: everything a customer does in role-guides",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/role-guides",
+     "/role-guides/commercial-cleaning-contractors",
+     "/role-guides/facility-managers",
+     "/role-guides/healthcare-facilities",
+     "/role-guides/insurance-claims-staff",
+     "/role-guides/nsw-builders",
+     "/role-guides/property-and-strata-managers"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-start-carpet-cleaning-business",
+   "title": "Draft: everything a customer does in start-carpet-cleaning-business",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/start-carpet-cleaning-business",
+     "/start-carpet-cleaning-business/[slug]"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-submit",
+   "title": "Draft: everything a customer does in submit",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/submit",
+     "/submit/[type]",
+     "/submit/[type]/success"
+    ],
+    "api_routes": [
+     "/api/submit"
+    ]
+   }
+  },
+  {
+   "id": "area-subscribe",
+   "title": "Draft: everything a customer does in subscribe",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/subscribe",
+     "/subscribe/success"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-support",
+   "title": "Draft: everything a customer does in support",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/support"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-tasks",
+   "title": "Draft: everything a customer does in tasks",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/tasks"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-teams",
+   "title": "Draft: everything a customer does in teams",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/teams/join"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-terms",
+   "title": "Draft: everything a customer does in terms",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/terms"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-testimonials",
+   "title": "Draft: everything a customer does in testimonials",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/testimonials"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-tools",
+   "title": "Draft: everything a customer does in tools",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/tools"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-unsubscribe",
+   "title": "Draft: everything a customer does in unsubscribe",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/unsubscribe"
+    ],
+    "api_routes": [
+     "/api/unsubscribe"
+    ]
+   }
+  },
+  {
+   "id": "area-v1",
+   "title": "Draft: everything a customer does in v1",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/v1/connections/status"
+    ]
+   }
+  },
+  {
+   "id": "area-verify",
+   "title": "Draft: everything a customer does in verify",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/verify/credential/[credentialId]",
+     "/verify/training-record"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-webhooks",
+   "title": "Draft: everything a customer does in webhooks",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/webhooks"
+    ]
+   }
+  },
+  {
+   "id": "area-workflows",
+   "title": "Draft: everything a customer does in workflows",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [],
+    "api_routes": [
+     "/api/workflows",
+     "/api/workflows/[id]",
+     "/api/workflows/[id]/execute",
+     "/api/workflows/[id]/executions",
+     "/api/workflows/[id]/executions/[executionId]"
+    ]
+   }
+  },
+  {
+   "id": "area-workshops",
+   "title": "Draft: everything a customer does in workshops",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/workshops/carpet-cleaning"
+    ],
+    "api_routes": []
+   }
+  },
+  {
+   "id": "area-youtube",
+   "title": "Draft: everything a customer does in youtube",
+   "draft": true,
+   "steps": [],
+   "covers": {
+    "pages": [
+     "/youtube"
+    ],
+    "api_routes": []
+   }
+  }
+ ]
+}

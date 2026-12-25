@@ -25,7 +25,14 @@ async function stubNetwork(page: Page, surveyStatus: number): Promise<Capture> {
     route.fulfill({ status: 401, json: { detail: 'not logged in' } })
   );
   await page.route('**/api/lms/checkout/session**', (route) =>
-    route.fulfill({ json: { email: 'guest@example.test', guest_checkout: true } })
+    // The route's real shape: it always returns the paid session's course_slug (UNI-4231).
+    route.fulfill({
+      json: {
+        email: 'guest@example.test',
+        guest_checkout: true,
+        course_slug: 'moisture-meters-readings-and-dry-standards',
+      },
+    })
   );
   await page.route('**/api/lms/checkout/survey', async (route) => {
     capture.survey.push(route.request().postDataJSON());

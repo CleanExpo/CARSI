@@ -292,3 +292,22 @@ test('an upper-case .SVG is not a diagram, because check:course-diagrams reads o
   assert.equal(r.code, 1, r.out);
   assert.match(r.out, /\ba\b.*missing diagram/);
 });
+
+test('--print-gaps gives a piped reader the whole list when it is longer than 64 KB (GP-857)', () => {
+  // A pipe holds 64 KB. On macOS a script that exits before its output drains loses the rest, and
+  // course-doctor reads this list through a pipe. On Linux pipe writes are synchronous, so the
+  // fault this guards against shows only on a Mac.
+  const c = course();
+  const ids = Array.from({ length: 800 }, (_, i) => `gap-${i}`);
+  c.modules[0].lessons = ids.map((id) => lesson(id, '<p>no image and no diagram</p>'));
+  const root = repo({ courses: [c] });
+  const r = spawnSync(process.execPath, [SCRIPT, `--root=${root}`, '--print-gaps'], {
+    encoding: 'utf8',
+    maxBuffer: 16 * 1024 * 1024,
+  });
+  assert.equal(r.status, 0, r.stderr);
+  assert.ok(r.stdout.length > 2 * 64 * 1024, `only ${r.stdout.length} characters arrived`);
+  const { gaps } = JSON.parse(r.stdout);
+  assert.equal(gaps.length, ids.length * 2); // image and diagram for every lesson
+  assert.deepEqual(new Set(gaps.map((g) => g.lessonId)), new Set(ids));
+});

@@ -3,30 +3,7 @@ function, the founder queue and the single work queue. All work comes from the t
 backlog; discoveries go to its bottom, not into the running session. [`../governance/ENGINE.md`](../governance/ENGINE.md) describes how
 a session starts and what only Phill may do.
 
-<!-- Unite-Hub (CleanExpo/Unite-Hub) held the cross-repo portfolio registry; decommissioned 2026-06-20. No active replacement registry is wired here. -->
-
-## Identity (SSOT)
-
-**Canonical name:** CARSI
-**Aliases:** "Online Training LMS"
-**Canonical local path:** `D:$canon`
-**GitHub:** `CleanExpo/CARSI`
-
-> Registry: previously `D:\Unite-Hub\.portfolio\PORTFOLIO.yaml` (single source of truth); Unite-Hub decommissioned 2026-06-20, no active replacement wired here.
-
----
-
-# CLAUDE.md
-
-Project-specific guidance for CARSI.
-
-## Compound Engineering loop
-
-Autonomous and semi-autonomous work follows the continuous ship loop in
-`docs/agent-framework/COMPOUND_ENGINEERING_LOOP.md` (Plan → Work → Review →
-Compound → Kanban movement). Every code-modifying pass must pass the
-`docs/agent-framework/CARSI_VERIFICATION_GATE.md` checklist, and `npm run
-type-check` is mandatory before any pass is marked Done.
+## Quality claims and guard evidence
 
 **Quality claims use the estate claim grammar.** "AAA" is a rung against a named bar, never an
 adjective — an unqualified `AAA` / `AAA+` is `[UNCONFIRMED]`. Doctrine:
@@ -190,61 +167,19 @@ Per the IICRC's published AI Use Policy and copyright terms on its official stan
   and the IICRC publicly enforces violations (its "Invalid Firms" list). CARSI currently uses no
   IICRC mark — keep it that way unless the founder holds written permission.
 
-## Continual Learning
+## Premium visuals: where the standard lives
 
-This repo emits signal to `.harness/learning/*.jsonl` for the weekly distillation routine (RA-1745). If you notice something the system should learn from, append a structured entry — do not stop work to reason about meta-rules. Schema and consumer per RA-1745.
+Every page a customer can see follows the Premium Visual & Motion Standard in `docs/agents/AGENTS.md`,
+which loads with this file, together with the Compound Engineering loop and the verification gate.
+`check-visuals` is report-only in CI today, and a clean run is not visual acceptance. New marketing
+pages start from `scripts/premium-visuals/marketing-page.template.tsx.txt`.
 
-## Sub-agent doctrine (persistent specialists)
+## More, on demand
 
-Multi-round agent work follows the global `persistent-subagents` skill: keep ONE warm,
-named specialist per domain per session and feed follow-ups via SendMessage resume —
-never re-spawn for a second task in the same domain. The main thread coordinates only;
-noisy collection (grep sweeps, web fan-outs, bulk reads) goes to throwaway children,
-which return distilled verdicts. Standing specialist domains for this repo:
-`course-content-carsi` (carsi-course-production rules still bind), `frontend-carsi-lms`, `ci-infra-carsi`. Name = `<type>-<durable-mission>`, frozen at spawn, must still be true on
-resume #8. Retire a specialist near ~300k context with a written handoff; domain
-change = fresh agent, always.
+These sections moved, word for word, to `docs/agent/claude-reference.md` so they no longer load into
+every session. Each line says when you must open it:
 
-## Vendor routing — Codex is the only second-vendor engine (founder order 2026-11-21)
-
-Phill McGurk, 21 Nov 2026: Cursor is removed from this estate altogether. This order replaces the
-expired 2026-09-12 Cursor routing order and overrides any document, skill, card or default that
-says otherwise.
-
-1. **Codex is the first and only adversarial / second-vendor slot.** Every cross-vendor review,
-   audit or release-gate pass runs on Codex.
-2. **Never invoke Cursor in any form**: no `agent`, `cursor-agent` or `cursor` CLI, no
-   `CURSOR_API_KEY`, no `--lane cursor`, and no Cursor GitHub App (Bugbot, Approval Agent,
-   Security Agent). Cursor is not a fallback either.
-3. Any tool whose default lane chain still lists Cursor (for example
-   `~/.claude/skills/pr-release-gate/scripts/independent_review.py`) must be called with
-   `--lane codex` explicitly.
-4. If Codex is unavailable (auth, quota or outage): wrap the call in a timeout, retry once after
-   measured recovery, then file a NAMED BLOCKER on the scoreboard. Never substitute another vendor,
-   and never skip the audit stage.
-5. Every cross-vendor pass records that Codex ran it.
-
-<!-- BEGIN:nextjs-agent-rules -->
-
-# This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
-
-## Premium Visual & Motion Standard (HARD RULE — Phill McGurk, 2 Nov 2026)
-
-This applies to every page a customer can see.
-
-**Current enforcement state (GP-667):** `check-visuals` runs in CI in **report-only** mode, because `visuals.config.json` sets `"mode": "report"`. It lists findings in the job summary and does not fail the PR. Switching to `"enforce"` is a separate, owner-approved change once the baseline findings are cleared. A configuration error (exit 2) fails in either mode. The scanner is a static text heuristic: a clean run, in either mode, is **not visual acceptance**. Rule 7's SDA evidence gate and the owner's review of the rendered page are still required, and manifest `credit`/`source` fields are declarations only, not verified rights. Runtime: Node 20 or later, no dependencies (`node scripts/premium-visuals/check-visuals.mjs --root .`; add `--json` for the full machine-readable report).
-
-1. **No code-drawn graphics.** Zero TypeScript/CSS/SVG/canvas illustrations, decorative shapes, conic/radial gradient "art", clip-path shapes or placeholder images. UI icons come from a real icon set (lucide-react); logos are marked `data-pv-allow="logo"`.
-2. **Real media only, in this order:** the client's own photos/video → licensed real stock (downloaded and self-hosted, never hot-linked) → Higgsfield photoreal images/video using the `cinematic-au-restoration` preset → Blender renders for products/equipment (offline turntables, never heavy runtime WebGL). Every file is listed in `media.manifest.json` with `source` (client|stock|generated|blender), `credit` and `alt`.
-3. **Every marketing page uses the standard package** `@cleanexpo/premium-visuals`: `<PremiumHero>` with a muted, looping, lazy-loaded video (AV1 MP4 + WebM + H.264 MP4, poster required) or a real photo; at least one `<MotionSection>`; `<Carousel>` (Embla) for galleries, testimonials, services/courses; page transitions via `navigateWithTransition`/View Transitions; all motion honours `prefers-reduced-motion`. Start new pages from `scripts/premium-visuals/marketing-page.template.tsx.txt`. The `@cleanexpo/premium-visuals` package is **not yet installed** in CARSI, so the scaffold does not compile until it is.
-4. **Premium type and layout:** Fraunces display + Manrope body + JetBrains Mono data via next/font (or the repo's approved brand system). No system/Inter/Roboto/Arial.
-5. **Media budgets:** AVIF/WebP images ≤ 450 KB, videos ≤ 6 MB, no PNG/JPG > 80 KB, no .mov.
-6. **Visibility pillars first:** Find → Crawl → Index → Ranking are set up before any SEO/AEO/GEO tactics.
-7. **Process:** plan the page with the **SPM** skill (`.agents/skills/product/carsi-spm/SKILL.md` — spec before build, include the media plan and prompt manifest), then pass the **SDA visual and commercial evidence gate** (`.agents/skills/quality/carsi-visual-qa/SKILL.md`; `scripts/quality/sda_evidence_gate.py` or `npm run quality:sda-gate`; optional `npm run quality:sda-capture` for Playwright screenshots at 390/768/1440 with reduced-motion). Non-zero = HOLD.
-8. Once the package is installed: generate media with `npx generate-media --prompts media.prompts.json` (dry run by default; `--go` uses the existing Higgsfield plan; keys from env, never printed) and render 3D with `npx blender-render model.glb --id <id>`. Neither command is available in CARSI today.
+- Next.js version notes: before writing or changing any Next.js code.
+- Sub-agent doctrine: before spawning or resuming a sub-agent.
+- Continual Learning: when you notice something the system should learn from.
+- Identity (SSOT): when you need CARSI's canonical name, alias or the retired portfolio registry.

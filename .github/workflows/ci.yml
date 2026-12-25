@@ -13,6 +13,12 @@ env:
   NODE_VERSION: '22'
   PYTHON_VERSION: '3.12'
 
+# A new push to a PR cancels that PR's older, now-superseded CI run. Pushes to main and
+# manual dispatches get a unique group (the run id), so they are never cancelled.
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   dependency-verification:
     name: Dependency Verification
@@ -39,6 +45,13 @@ jobs:
       - name: Verify dependencies
         run: npm ls --omit=dev --depth=0 > verify-output.log
 
+      # Guard enumeration self-test (~4 min): moved here from Frontend Tests so it runs beside
+      # the other jobs instead of lengthening the longest one. This job is a required check
+      # (REQUIRED_CHECKS in scripts/ci/production-deploy-gate.mjs), so a failure still blocks
+      # the PR. It needs only the installed tree; verify-output.log above is gitignored.
+      - name: Guard enumeration self-test
+        run: npm run test:guard-enumeration
+
       - name: Upload verification report
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -55,7 +68,6 @@ jobs:
 
   frontend-tests:
     name: Frontend Tests
-    needs: [dependency-verification]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -179,11 +191,20 @@ jobs:
       # its quiz is fixed (an enforced slug with no quiz file exits 2, so add slugs as they land).
       # Excluded: the NeoSan Labs product-training quiz (neosan-labs-product-training), which is
       # being rebuilt; enforce it once the rebuild ships.
+      # GP-864 small step: a fact a lesson states must also appear on the diagram, field sheet
+      # and quiz question that carry the same step (data/course-must-appear.json). Blocking;
+      # exits 2 if a listed file or quiz question cannot be read.
+      - name: Course must-appear terms self-test
+        run: npm run test:course-must-appear
+
+      - name: Course must-appear terms
+        run: npm run check:course-must-appear
+
       - name: Quiz option balance guard self-test
         run: npm run test:quiz-balance
 
       - name: Quiz option balance guard
-        run: npm run check:quiz-balance -- --enforce=psychrometry-building-science-for-drying,moisture-meters-readings-and-dry-standards
+        run: npm run check:quiz-balance -- --enforce=psychrometry-building-science-for-drying,moisture-meters-readings-and-dry-standards,fire-smoke-damage-restoration-fundamentals
 
       # GP-740: reads what draft courses say (data/courses/*/v1-draft): exposure-limit dates and
       # jurisdictions, workplace limits used as home levels, unsourced health claims, copied
@@ -247,9 +268,6 @@ jobs:
 
       - name: Live buy-path guard self-test (GP-638)
         run: npm run test:live-buy-path
-
-      - name: Guard enumeration self-test
-        run: npm run test:guard-enumeration
 
       # GP-680: the rule files moved to docs/agents/. Claude Code and Codex only auto-load
       # their own entry points, so .claude/CLAUDE.md and ./AGENTS.md
@@ -392,7 +410,6 @@ jobs:
   # The doctor excludes this command from its own run (class doctor-self-test).
   course-tools-tests:
     name: Course Tools Tests
-    needs: [dependency-verification]
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -439,7 +456,6 @@ jobs:
 
   unit-tests:
     name: Unit Tests
-    needs: [dependency-verification]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -485,7 +501,6 @@ jobs:
     name: Build Check
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    needs: [frontend-tests]
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -521,7 +536,6 @@ jobs:
     name: E2E Tests
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    needs: [frontend-tests]
 
     # Postgres service + DATABASE_URL aligned to CARSI's schema (not the
     # starter_db leftover from the NodeJS Starter V1 template). Without
@@ -719,7 +733,6 @@ jobs:
     name: Learner Data Protection
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    needs: [frontend-tests]
 
     services:
       postgres:

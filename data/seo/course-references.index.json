@@ -1,4 +1,119 @@
 {
+  "carpet-cleaning-fundamentals": {
+    "lessonsWithSources": 13,
+    "references": [
+      {
+        "label": "NSW Health, Mould fact sheet",
+        "url": "https://www.health.nsw.gov.au/environment/factsheets/Pages/mould.aspx",
+        "readOn": null
+      },
+      {
+        "label": "Health New Zealand, Mould after flooding: preventing and cleaning up (October 2024)",
+        "url": "https://info.health.nz/assets/Environmental-health/Mould-after-flooding-preventing-and-cleaning-up.docx",
+        "readOn": null
+      },
+      {
+        "label": "Godfrey Hirst, carpet care and maintenance guide",
+        "url": "https://res.cloudinary.com/gh/image/upload/v1/product-sub-types/duratuft-cpt/docs/care-and-maintenance/godfrey-hirst-carpets.pdf",
+        "readOn": null
+      },
+      {
+        "label": "GH Commercial, carpet cleaning and maintenance guide",
+        "url": "https://res.cloudinary.com/gh/image/upload/v1/product-sub-types/broadloom-cpt/docs/cleaning-and-maintenance/guide",
+        "readOn": null
+      },
+      {
+        "label": "WoolSafe Organisation, The cleaning and maintenance of wool carpets (2020)",
+        "url": "https://www.woolsafe.org/wp-content/uploads/2020/07/The-Cleaning-and-Maintenance-of-Wool-Carpets-2020-final-1.pdf",
+        "readOn": null
+      },
+      {
+        "label": "Consumer NZ, Carpet buying guide",
+        "url": "https://www.consumer.org.nz/articles/carpet",
+        "readOn": null
+      },
+      {
+        "label": "Safe Work Australia, Adoption of GHS 7",
+        "url": "https://www.safeworkaustralia.gov.au/safety-topic/hazards/chemicals/classifying-chemicals/transition-ghs7",
+        "readOn": null
+      },
+      {
+        "label": "Safe Work Australia, Using safety data sheets",
+        "url": "https://www.safeworkaustralia.gov.au/safety-topic/hazards/chemicals/safety-data-sheets/using-safety-data-sheets",
+        "readOn": null
+      },
+      {
+        "label": "WorkSafe New Zealand, Safety data sheets",
+        "url": "https://worksafe.govt.nz/topic-and-industry/hazardous-substances/managing/safety-data-sheets/",
+        "readOn": null
+      },
+      {
+        "label": "WorkSafe New Zealand, What the hazardous substances regulations mean for you",
+        "url": "https://www.worksafe.govt.nz/topic-and-industry/hazardous-substances/managing/what-the-hazardous-substances-regulations-mean-for-you/",
+        "readOn": null
+      },
+      {
+        "label": "Queensland Poisons Information Centre",
+        "url": "https://poisonsinfo.health.qld.gov.au/",
+        "readOn": null
+      },
+      {
+        "label": "National Poisons Centre (New Zealand)",
+        "url": "https://poisons.co.nz/feedback/",
+        "readOn": null
+      },
+      {
+        "label": "Health Canada, Never mix bleach with other cleaning products (public advisory)",
+        "url": "https://recalls-rappels.canada.ca/en/alert-recall/reduce-your-risk-toxic-gases-never-mix-bleach-other-cleaning-products",
+        "readOn": null
+      },
+      {
+        "label": "WorkSafe New Zealand, Carbon monoxide poisoning from small petrol engine plant",
+        "url": "https://www.worksafe.govt.nz/about-us/news-and-media/carbon-monoxide-poisoning-from-small-petrol-engine-plant/",
+        "readOn": null
+      },
+      {
+        "label": "WorkSafe Victoria, Preventing carbon monoxide poisoning from LPG-powered floor cleaners",
+        "url": "https://worksafe.vic.gov.au/preventing-carbon-monoxide-poisoning-lpg-powered-floor-cleaners",
+        "readOn": null
+      },
+      {
+        "label": "CHOICE, How to find the best carpet cleaning option for your needs",
+        "url": "https://www.choice.com.au/home-and-living/laundry-and-cleaning/carpet-cleaning/buying-guides/carpet-cleaning-options",
+        "readOn": null
+      },
+      {
+        "label": "Access Canberra (ACT Government), Mobile carpet cleaners",
+        "url": "https://www.accesscanberra.act.gov.au/__data/assets/pdf_file/0009/2297061/Mobile-carpet-cleaners.pdf",
+        "readOn": null
+      },
+      {
+        "label": "Otago Regional Council, Only drain rain",
+        "url": "https://www.orc.govt.nz/onlydrainrain",
+        "readOn": null
+      },
+      {
+        "label": "WorkSafe Queensland, Electrical safety in the cleaning industry (April 2026)",
+        "url": "https://www.worksafe.qld.gov.au/news-and-events/newsletters/esafe-newsletters/esafe-editions/esafe-electrical/2026-newsletters/april-2026/electrical-safety-in-the-cleaning-industry",
+        "readOn": null
+      },
+      {
+        "label": "WorkSafe New Zealand, Ensuring safety of plug-in electrical appliances",
+        "url": "https://worksafe.govt.nz/about-us/news-and-media/ensuring-safety-of-plug-in-electrical-appliances/",
+        "readOn": null
+      },
+      {
+        "label": "Safe Work Australia, Lifting, pushing and pulling (manual tasks)",
+        "url": "https://www.safeworkaustralia.gov.au/safety-topic/hazards/lifting-pushing-and-pulling-manual-tasks",
+        "readOn": null
+      },
+      {
+        "label": "Renew, Q&A: 230 V, 240 V, whatever",
+        "url": "https://renew.org.au/?p=8490",
+        "readOn": null
+      }
+    ]
+  },
   "moisture-meters-readings-and-dry-standards": {
     "lessonsWithSources": 31,
     "references": [

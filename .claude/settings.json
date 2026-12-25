@@ -21,5 +21,53 @@
         ]
       }
     ]
+  },
+  "permissions": {
+    "deny": [
+      "Bash(git push origin main:*)",
+      "Bash(git push origin HEAD:main:*)",
+      "Bash(git push -f:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push --force-with-lease:*)",
+      "Bash(git push origin --delete:*)",
+      "Bash(git push origin ::*)",
+      "Bash(gh pr merge:*)",
+      "Bash(gh api -X PUT repos/CleanExpo/CARSI/pulls:*)",
+      "Bash(gh workflow run:*)",
+      "Bash(gh run rerun:*)",
+      "Bash(npx prisma migrate deploy:*)",
+      "Bash(npx prisma migrate reset:*)",
+      "Bash(npx prisma db push:*)",
+      "Bash(npx prisma db execute:*)",
+      "Bash(prisma migrate deploy:*)",
+      "Bash(prisma migrate reset:*)",
+      "Bash(prisma db push:*)",
+      "Bash(npm run prisma:migrate:*)",
+      "Bash(npm run db::*)",
+      "Bash(npm run start:*)",
+      "Bash(npm run dev:with-migrate:*)",
+      "Bash(npm start:*)",
+      "Bash(bash scripts/do-migrate.sh:*)",
+      "Bash(bash scripts/start-production.sh:*)",
+      "Bash(npx tsx scripts/seed-:*)",
+      "Bash(npx tsx scripts/import-course-safe.ts:*)",
+      "Bash(npx tsx scripts/cleanup-:*)",
+      "Bash(npx tsx scripts/sync-specialty-modules-from-collection-txt.ts:*)",
+      "Bash(npm run video:demo:upload:*)",
+      "Bash(npm run video:trailers:publish:*)",
+      "Bash(npx tsx scripts/publish-voiced-trailers.ts:*)",
+      "Bash(npx tsx scripts/generate-demo-videos.ts --upload:*)",
+      "Bash(doctl:*)",
+      "Bash(docker push:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git clean -f:*)",
+      "Bash(git clean -fd:*)",
+      "Bash(git clean -fdx:*)",
+      "Bash(git branch -D:*)",
+      "Bash(gh repo delete:*)",
+      "Bash(gh release delete:*)",
+      "Bash(gh api -X DELETE:*)",
+      "Bash(gh api --method DELETE:*)"
+    ]
   }
 }

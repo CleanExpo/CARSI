@@ -12,10 +12,10 @@
 | Fire-damaged material | Treated as friable: NSW EPA says fire-impacted ACM is friable and Class A work; WorkSafe Victoria says assume friable or have a competent person inspect | Reclassify as friable; Class A removalist (WorkSafe NZ) |
 | Class A licence | all types, including friable and asbestos-contaminated dust and debris | any type or quantity, including friable and ACD |
 | Class B licence | non-friable | non-friable (over 10 m² needs Class B or A) |
-| No licence | 10 m² or less of non-friable (ACT: licence for any removal) | up to 10 m² of non-friable, counted over the whole project; no splitting into sectors |
+| No licence | 10 m² or less of non-friable (ACT: licence for any removal; Victoria: also no more than one hour of removal in any seven days) | up to 10 m² of non-friable, counted over the whole project; no splitting into sectors |
 | Emergency removal after a fire | check your state or territory regulator | licensed removalist notifies WorkSafe immediately by phone, in writing within 24 hours |
 
-**Restorer's rule, both countries:** a later build date never proves a building is asbestos-free, and you cannot tell asbestos by looking. On suspect fire-damaged material: **stop, do not disturb, keep people out, hand over** to a licensed assessor and Class A removalist. Clean that area only after clearance.
+**Restorer's rule, both countries:** a later build date never proves a building is asbestos-free, and you cannot tell asbestos by looking. On suspect fire-damaged material: **stop, do not disturb, keep people out, hand over** to a licensed assessor and Class A removalist (in Victoria, a Class B holder only where a competent person has found the material still non-friable). Clean that area only after clearance.
 
 ## Lead paint
 
@@ -29,7 +29,7 @@ Test or presume. No open-flame torches (lead fumes). No dry sanding or dry sweep
 
 | Australia | New Zealand |
 | --- | --- |
-| **0.05 mg/m³** 8-hour TWA; mandatory; unchanged at the 1 December 2026 move to Workplace Exposure Limits | **0.025 mg/m³** (from November 2023); WES are advisory, but the HSWA duty to eliminate or minimise still applies |
+| **0.05 mg/m³** 8-hour TWA; mandatory; a workplace exposure limit (WEL) since 1 December 2026, same value as the old standard | **0.025 mg/m³** (from November 2023); WES are advisory, but the HSWA duty to eliminate or minimise still applies |
 
 Wet cutting and on-tool extraction first. Respirators to AS/NZS 1716, selected under AS/NZS 1715, fit-tested before first use and fit-checked every time.
 

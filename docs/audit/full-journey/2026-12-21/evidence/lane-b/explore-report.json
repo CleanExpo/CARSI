@@ -1,0 +1,502 @@
+{
+  "sha_checked_at": "2026-12-21T12:48:09.639Z",
+  "journeys": {
+    "J01": {
+      "name": "catalogue-enrol-cta",
+      "devices": {
+        "desktop": {
+          "screenshot": "docs/audit/full-journey/2026-12-21/evidence/lane-b/j01-catalogue-enrol-cta-desktop.png",
+          "consoleErrors": [],
+          "result": {
+            "href": "/courses/moisture-meters-readings-and-dry-standards",
+            "ctaVisible": true,
+            "title": "CARSI Professional Moisture Meters: Readings, Corrections and Dry Standards | CARSI",
+            "h1": "CARSI Professional Moisture Meters: Readings, Corrections and Dry Standards"
+          }
+        },
+        "tablet": {
+          "screenshot": "docs/audit/full-journey/2026-12-21/evidence/lane-b/j01-catalogue-enrol-cta-tablet.png",
+          "consoleErrors": [],
+          "result": {
+            "href": "/courses/moisture-meters-readings-and-dry-standards",
+            "ctaVisible": true,
+            "title": "CARSI Professional Moisture Meters: Readings, Corrections and Dry Standards | CARSI",
+            "h1": "CARSI Professional Moisture Meters: Readings, Corrections and Dry Standards"
+          }
+        },
+        "mobile": {
+          "screenshot": "docs/audit/full-journey/2026-12-21/evidence/lane-b/j01-catalogue-enrol-cta-mobile.png",
+          "consoleErrors": [],
+          "result": {
+            "href": "/courses/moisture-meters-readings-and-dry-standards",
+            "ctaVisible": true,
+            "title": "CARSI Professional Moisture Meters: Readings, Corrections and Dry Standards | CARSI",
+            "h1": "CARSI Professional Moisture Meters: Readings, Corrections and Dry Standards"
+          }
+        }
+      }
+    },
+    "J02": {
+      "name": "pricing-membership-enrol",
+      "devices": {
+        "desktop": {
+          "screenshot": "docs/audit/full-journey/2026-12-21/evidence/lane-b/j02-pricing-membership-enrol-desktop.png",
+          "consoleErrors": [],
+          "result": {
+            "href": "/membership/enrol",
+            "title": "Enrol in yearly membership | CARSI",
+            "h1": "Enrol in yearly membership"
+          }
+        },
+        "tablet": {
+          "screenshot": "docs/audit/full-journey/2026-12-21/evidence/lane-b/j02-pricing-membership-enrol-tablet.png",
+          "consoleErrors": [],
+          "result": {
+            "href": "/membership/enrol",
+            "title": "Enrol in yearly membership | CARSI",
+            "h1": "Enrol in yearly membership"
+          }
+        },
+        "mobile": {
+          "screenshot": "docs/audit/full-journey/2026-12-21/evidence/lane-b/j02-pricing-membership-enrol-mobile.png",
+          "consoleErrors": [],
+          "result": {
+            "href": "/membership/enrol",
+            "title": "Enrol in yearly membership | CARSI",
+            "h1": "Enrol in yearly membership"
+          }
+        }
+      }
+    },
+    "J03": {
+      "name": "login-empty-submit",
+      "devices": {
+        "desktop": {
+          "screenshot": "docs/audit/full-journey/2026-12-21/evidence/lane-b/j03-login-empty-submit-desktop.png",
+          "consoleErrors": [],
+          "result": {
+            "url": "https://carsi.com.au/login",
+            "posts": [
+              "POST https://carsi.com.au/api/analytics/attribution",
+              "POST https://carsi.com.au/api/lms/enrollments/confirm",
+              "POST https://carsi.com.au/api/auth/refresh"
+            ],
+            "stayedOnLogin": true
+          }
+        },
+        "tablet": {
+          "screenshot": "docs/audit/full-journey/2026-12-21/evidence/lane-b/j03-login-empty-submit-tablet.png",
+          "consoleErrors": [],
+          "result": {
+            "url": "https://carsi.com.au/login",
+            "posts": [
+              "POST https://carsi.com.au/api/analytics/attribution",
+              "POST https://carsi.com.au/api/lms/enrollments/confirm",
+              "POST https://carsi.com.au/api/auth/refresh"
+            ],
+            "stayedOnLogin": true
+          }
+        },
+        "mobile": {
+          "screenshot": "docs/audit/full-journey/2026-12-21/evidence/lane-b/j03-login-empty-submit-mobile.png",
+          "consoleErrors": [],
+          "result": {
+            "url": "https://carsi.com.au/login",
+            "posts": [
+              "POST https://carsi.com.au/api/analytics/attribution",
+              "POST https://carsi.com.au/api/lms/enrollments/confirm",
+              "POST https://carsi.com.au/api/auth/refresh"
+            ],
+            "stayedOnLogin": true
+          }
+        }
+      }
+    },
+    "J04": {
+      "name": "home-links",
+      "devices": {
+        "desktop": {
+          "screenshot": "docs/audit/full-journey/2026-12-21/evidence/lane-b/j04-home-links-desktop.png",
+          "consoleErrors": [],
+          "result": {
+            "title": "CARSI | Restoration Training, IICRC CEC Platform",
+            "h1": "Become the technician\nevery job site trusts."
+          }
+        },
+        "tablet": {
+          "screenshot": "docs/audit/full-journey/2026-12-21/evidence/lane-b/j04-home-links-tablet.png",
+          "consoleErrors": [],
+          "result": {
+            "title": "CARSI | Restoration Training, IICRC CEC Platform",
+            "h1": "Become the technician\nevery job site trusts."
+          }
+        },
+        "mobile": {
+          "screenshot": "docs/audit/full-journey/2026-12-21/evidence/lane-b/j04-home-links-mobile.png",
+          "consoleErrors": [],
+          "result": {
+            "title": "CARSI | Restoration Training, IICRC CEC Platform",
+            "h1": "Become the technician\nevery job site trusts."
+          }
+        }
+      }
+    },
+    "J05": {
+      "name": "membership-landing",
+      "devices": {
+        "desktop": {
+          "screenshot": "docs/audit/full-journey/2026-12-21/evidence/lane-b/j05-membership-landing-desktop.png",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 404 ()"
+          ],
+          "result": {
+            "status": 404,
+            "title": "CARSI | Restoration Training, IICRC CEC Platform",
+            "h1": "Page not found",
+            "bodyHasNotFound": true
+          }
+        },
+        "tablet": {
+          "screenshot": "docs/audit/full-journey/2026-12-21/evidence/lane-b/j05-membership-landing-tablet.png",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 404 ()"
+          ],
+          "result": {
+            "status": 404,
+            "title": "CARSI | Restoration Training, IICRC CEC Platform",
+            "h1": "Page not found",
+            "bodyHasNotFound": true
+          }
+        },
+        "mobile": {
+          "screenshot": "docs/audit/full-journey/2026-12-21/evidence/lane-b/j05-membership-landing-mobile.png",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 404 ()"
+          ],
+          "result": {
+            "status": 404,
+            "title": "CARSI | Restoration Training, IICRC CEC Platform",
+            "h1": "Page not found",
+            "bodyHasNotFound": true
+          }
+        }
+      }
+    },
+    "J06": {
+      "name": "unpaid-success-pages",
+      "devices": {
+        "desktop": {
+          "screenshot": "docs/audit/full-journey/2026-12-21/evidence/lane-b/j06-unpaid-success-pages-desktop.png",
+          "consoleErrors": [],
+          "result": {
+            "results": [
+              {
+                "path": "/subscribe/success",
+                "status": 200,
+                "title": "Subscribe — CARSI Membership | CARSI",
+                "h1": "Welcome to CARSI Pro!",
+                "claimsPaid": true,
+                "excerpt": "Skip to main content Courses Pathways About Free Resources Sign In Get started Welcome to CARSI Pro! Your subscription is now active. You have full access to all CARSI courses and resources. What's next 1. Open the course catalogue and pick your first course — your subscription u"
+              },
+              {
+                "path": "/programs/owner-circle/success",
+                "status": 200,
+                "title": "Owner Circle booking confirmed | CARSI",
+                "h1": "Payment received",
+                "claimsPaid": true,
+                "excerpt": "Skip to main content Courses Pathways About Free Resources Sign In Get started Payment received Thank you. Stripe has processed your $22/seat Owner Circle booking. A confirmation email is on its way with session date, time, and venue details. Back to Owner Circle AUSTRALIAN RESTO"
+              },
+              {
+                "path": "/events/ccw-roadshow/success",
+                "status": 200,
+                "title": "Roadshow Booking Status | CARSI",
+                "h1": "You are booked for CARSI Business Growth Days",
+                "claimsPaid": true,
+                "excerpt": "Skip to main content Courses Pathways About Free Resources Sign In Get started BOOKING CONFIRMED You are booked for CARSI Business Growth Days Payment has been sent through Stripe. Keep an eye on the booking email for your receipt and event details. Back to event page Explore CAR"
+              },
+              {
+                "path": "/ccw-training/success",
+                "status": 200,
+                "title": "CARSI Business Coaching — welcome | CARSI",
+                "h1": "You're in — welcome to coaching",
+                "claimsPaid": true,
+                "excerpt": "You're in — welcome to coaching Payment succeeded. A confirmation email is on its way with next steps. Phill will follow up with onboarding, your LMS track, and your first monthly planning session. Open coaching portal Back to coaching page"
+              }
+            ]
+          }
+        },
+        "tablet": {
+          "screenshot": "docs/audit/full-journey/2026-12-21/evidence/lane-b/j06-unpaid-success-pages-tablet.png",
+          "consoleErrors": [],
+          "result": {
+            "results": [
+              {
+                "path": "/subscribe/success",
+                "status": 200,
+                "title": "Subscribe — CARSI Membership | CARSI",
+                "h1": "Welcome to CARSI Pro!",
+                "claimsPaid": true,
+                "excerpt": "Skip to main content Welcome to CARSI Pro! Your subscription is now active. You have full access to all CARSI courses and resources. What's next 1. Open the course catalogue and pick your first course — your subscription unlocks the full library. 2. Start a lesson. Courses the II"
+              },
+              {
+                "path": "/programs/owner-circle/success",
+                "status": 200,
+                "title": "Owner Circle booking confirmed | CARSI",
+                "h1": "Payment received",
+                "claimsPaid": true,
+                "excerpt": "Skip to main content Payment received Thank you. Stripe has processed your $22/seat Owner Circle booking. A confirmation email is on its way with session date, time, and venue details. Back to Owner Circle AUSTRALIAN RESTORATION TRAINING Cleaning and restoration training for Aust"
+              },
+              {
+                "path": "/events/ccw-roadshow/success",
+                "status": 200,
+                "title": "Roadshow Booking Status | CARSI",
+                "h1": "You are booked for CARSI Business Growth Days",
+                "claimsPaid": true,
+                "excerpt": "Skip to main content BOOKING CONFIRMED You are booked for CARSI Business Growth Days Payment has been sent through Stripe. Keep an eye on the booking email for your receipt and event details. Back to event page Explore CARSI carpet cleaning courses AUSTRALIAN RESTORATION TRAINING"
+              },
+              {
+                "path": "/ccw-training/success",
+                "status": 200,
+                "title": "CARSI Business Coaching — welcome | CARSI",
+                "h1": "You're in — welcome to coaching",
+                "claimsPaid": true,
+                "excerpt": "You're in — welcome to coaching Payment succeeded. A confirmation email is on its way with next steps. Phill will follow up with onboarding, your LMS track, and your first monthly planning session. Open coaching portal Back to coaching page"
+              }
+            ]
+          }
+        },
+        "mobile": {
+          "screenshot": "docs/audit/full-journey/2026-12-21/evidence/lane-b/j06-unpaid-success-pages-mobile.png",
+          "consoleErrors": [],
+          "result": {
+            "results": [
+              {
+                "path": "/subscribe/success",
+                "status": 200,
+                "title": "Subscribe — CARSI Membership | CARSI",
+                "h1": "Welcome to CARSI Pro!",
+                "claimsPaid": true,
+                "excerpt": "Skip to main content Welcome to CARSI Pro! Your subscription is now active. You have full access to all CARSI courses and resources. What's next 1. Open the course catalogue and pick your first course — your subscription unlocks the full library. 2. Start a lesson. Courses the II"
+              },
+              {
+                "path": "/programs/owner-circle/success",
+                "status": 200,
+                "title": "Owner Circle booking confirmed | CARSI",
+                "h1": "Payment received",
+                "claimsPaid": true,
+                "excerpt": "Skip to main content Payment received Thank you. Stripe has processed your $22/seat Owner Circle booking. A confirmation email is on its way with session date, time, and venue details. Back to Owner Circle AUSTRALIAN RESTORATION TRAINING Cleaning and restoration training for Aust"
+              },
+              {
+                "path": "/events/ccw-roadshow/success",
+                "status": 200,
+                "title": "Roadshow Booking Status | CARSI",
+                "h1": "You are booked for CARSI Business Growth Days",
+                "claimsPaid": true,
+                "excerpt": "Skip to main content BOOKING CONFIRMED You are booked for CARSI Business Growth Days Payment has been sent through Stripe. Keep an eye on the booking email for your receipt and event details. Back to event page Explore CARSI carpet cleaning courses AUSTRALIAN RESTORATION TRAINING"
+              },
+              {
+                "path": "/ccw-training/success",
+                "status": 200,
+                "title": "CARSI Business Coaching — welcome | CARSI",
+                "h1": "You're in — welcome to coaching",
+                "claimsPaid": true,
+                "excerpt": "You're in — welcome to coaching Payment succeeded. A confirmation email is on its way with next steps. Phill will follow up with onboarding, your LMS track, and your first monthly planning session. Open coaching portal Back to coaching page"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "J07": {
+      "name": "course-enrol-page",
+      "devices": {
+        "desktop": {
+          "screenshot": "docs/audit/full-journey/2026-12-21/evidence/lane-b/j07-course-enrol-page-desktop.png",
+          "consoleErrors": [],
+          "result": {
+            "href": "/courses/water-damage-restoration-fundamentals/enrol",
+            "status": 200,
+            "title": "Enrol in CARSI Water Restoration Practitioner | CARSI",
+            "h1": "Enrol in CARSI Water Restoration Practitioner",
+            "hasPrice": true,
+            "hasCheckoutControl": 1
+          }
+        },
+        "tablet": {
+          "screenshot": "docs/audit/full-journey/2026-12-21/evidence/lane-b/j07-course-enrol-page-tablet.png",
+          "consoleErrors": [],
+          "result": {
+            "href": "/courses/water-damage-restoration-fundamentals/enrol",
+            "status": 200,
+            "title": "Enrol in CARSI Water Restoration Practitioner | CARSI",
+            "h1": "Enrol in CARSI Water Restoration Practitioner",
+            "hasPrice": true,
+            "hasCheckoutControl": 1
+          }
+        },
+        "mobile": {
+          "screenshot": "docs/audit/full-journey/2026-12-21/evidence/lane-b/j07-course-enrol-page-mobile.png",
+          "consoleErrors": [],
+          "result": {
+            "href": "/courses/water-damage-restoration-fundamentals/enrol",
+            "status": 200,
+            "title": "Enrol in CARSI Water Restoration Practitioner | CARSI",
+            "h1": "Enrol in CARSI Water Restoration Practitioner",
+            "hasPrice": true,
+            "hasCheckoutControl": 1
+          }
+        }
+      }
+    },
+    "J08": {
+      "name": "password-recovery",
+      "devices": {
+        "desktop": {
+          "screenshot": "docs/audit/full-journey/2026-12-21/evidence/lane-b/j08-password-recovery-desktop.png",
+          "consoleErrors": [],
+          "result": {
+            "forgotVisible": true,
+            "forgotH1": "Set or reset your password",
+            "emailField": 1,
+            "resetText": "Skip to main content ← Back to home Set new password Choose a strong password for your CARSI account New password Confirm password Invalid reset link. Please request a new one. Update password Back to sign in Invalid reset link. Please request a new one. Notification Invalid reset link. Please request a new one.",
+            "confirmH1": "Confirm your email",
+            "posts": [
+              "POST https://carsi.com.au/api/lms/enrollments/confirm",
+              "POST https://carsi.com.au/api/auth/refresh"
+            ]
+          }
+        },
+        "tablet": {
+          "screenshot": "docs/audit/full-journey/2026-12-21/evidence/lane-b/j08-password-recovery-tablet.png",
+          "consoleErrors": [],
+          "result": {
+            "forgotVisible": true,
+            "forgotH1": "Set or reset your password",
+            "emailField": 1,
+            "resetText": "Skip to main content ← Back to home Set new password Choose a strong password for your CARSI account New password Confirm password Invalid reset link. Please request a new one. Update password Back to sign in Invalid reset link. Please request a new one. Notification Invalid reset link. Please request a new one.",
+            "confirmH1": "Confirm your email",
+            "posts": [
+              "POST https://carsi.com.au/api/lms/enrollments/confirm",
+              "POST https://carsi.com.au/api/auth/refresh"
+            ]
+          }
+        },
+        "mobile": {
+          "screenshot": "docs/audit/full-journey/2026-12-21/evidence/lane-b/j08-password-recovery-mobile.png",
+          "consoleErrors": [],
+          "result": {
+            "forgotVisible": true,
+            "forgotH1": "Set or reset your password",
+            "emailField": 1,
+            "resetText": "Skip to main content ← Back to home Set new password Choose a strong password for your CARSI account New password Confirm password Invalid reset link. Please request a new one. Update password Back to sign in Invalid reset link. Please request a new one. Notification Invalid reset link. Please request a new one.",
+            "confirmH1": "Confirm your email",
+            "posts": [
+              "POST https://carsi.com.au/api/lms/enrollments/confirm",
+              "POST https://carsi.com.au/api/auth/refresh"
+            ]
+          }
+        }
+      }
+    },
+    "J09": {
+      "name": "register-page",
+      "devices": {
+        "desktop": {
+          "screenshot": "docs/audit/full-journey/2026-12-21/evidence/lane-b/j09-register-page-desktop.png",
+          "consoleErrors": [],
+          "result": {
+            "status": 200,
+            "h1": "Create an account",
+            "fields": 5,
+            "url": "https://carsi.com.au/register",
+            "posts": [
+              "POST https://carsi.com.au/api/lms/enrollments/confirm",
+              "POST https://carsi.com.au/api/auth/refresh"
+            ]
+          }
+        },
+        "tablet": {
+          "screenshot": "docs/audit/full-journey/2026-12-21/evidence/lane-b/j09-register-page-tablet.png",
+          "consoleErrors": [],
+          "result": {
+            "status": 200,
+            "h1": "Create an account",
+            "fields": 5,
+            "url": "https://carsi.com.au/register",
+            "posts": [
+              "POST https://carsi.com.au/api/lms/enrollments/confirm",
+              "POST https://carsi.com.au/api/auth/refresh"
+            ]
+          }
+        },
+        "mobile": {
+          "screenshot": "docs/audit/full-journey/2026-12-21/evidence/lane-b/j09-register-page-mobile.png",
+          "consoleErrors": [],
+          "result": {
+            "status": 200,
+            "h1": "Create an account",
+            "fields": 5,
+            "url": "https://carsi.com.au/register",
+            "posts": [
+              "POST https://carsi.com.au/api/lms/enrollments/confirm",
+              "POST https://carsi.com.au/api/auth/refresh"
+            ]
+          }
+        }
+      }
+    },
+    "J10": {
+      "name": "course-payment-success-no-session",
+      "devices": {
+        "desktop": {
+          "screenshot": "docs/audit/full-journey/2026-12-21/evidence/lane-b/j10-course-payment-success-no-session-desktop.png",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "result": {
+            "title": "Payment received | CARSI",
+            "h1": "Payment successful",
+            "excerpt": "Skip to main content Courses Pathways About Free Resources Sign In Get started ✓ Payment successful Sign in or complete account setup below. AUSTRALIAN RESTORATION TRAINING Cleaning and restoration training for Australian technicians. 24/7 online. CARSI is an IICRC Approved CEC Provider. BUILT FOR THE FIELD Self-paced learning that fits around the job site. IICRC CEC 24/7 ACCESS DIGITAL CREDENTIAL",
+            "posts": [
+              "POST https://carsi.com.au/api/lms/enrollments/confirm",
+              "POST https://carsi.com.au/api/auth/refresh"
+            ]
+          }
+        },
+        "tablet": {
+          "screenshot": "docs/audit/full-journey/2026-12-21/evidence/lane-b/j10-course-payment-success-no-session-tablet.png",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "result": {
+            "title": "Payment received | CARSI",
+            "h1": "Payment successful",
+            "excerpt": "Skip to main content ✓ Payment successful Sign in or complete account setup below. AUSTRALIAN RESTORATION TRAINING Cleaning and restoration training for Australian technicians. 24/7 online. CARSI is an IICRC Approved CEC Provider. BUILT FOR THE FIELD Self-paced learning that fits around the job site. IICRC CEC 24/7 ACCESS DIGITAL CREDENTIALS PLATFORM Courses Pathways Training costs CARSI Roadshow ",
+            "posts": [
+              "POST https://carsi.com.au/api/lms/enrollments/confirm",
+              "POST https://carsi.com.au/api/auth/refresh"
+            ]
+          }
+        },
+        "mobile": {
+          "screenshot": "docs/audit/full-journey/2026-12-21/evidence/lane-b/j10-course-payment-success-no-session-mobile.png",
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "result": {
+            "title": "Payment received | CARSI",
+            "h1": "Payment successful",
+            "excerpt": "Skip to main content ✓ Payment successful Sign in or complete account setup below. AUSTRALIAN RESTORATION TRAINING Cleaning and restoration training for Australian technicians. 24/7 online. CARSI is an IICRC Approved CEC Provider. BUILT FOR THE FIELD Self-paced learning that fits around the job site. IICRC CEC 24/7 ACCESS DIGITAL CREDENTIALS PLATFORM Courses Pathways Training costs CARSI Roadshow ",
+            "posts": [
+              "POST https://carsi.com.au/api/lms/enrollments/confirm",
+              "POST https://carsi.com.au/api/auth/refresh"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
