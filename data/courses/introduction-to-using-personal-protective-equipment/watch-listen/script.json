@@ -25,14 +25,14 @@
       {
         "img": "11",
         "key": "Hard to breathe? Wet? Leave.",
-        "say": "If breathing gets harder, or the mask gets wet, leave, then change it in clean air. If you notice a chemical smell, leave and stay out until someone competent has checked the air and your protection. And no smell doesn't mean it's safe. Don't finish the wall first."
+        "say": "If breathing gets harder, or the mask gets wet, leave, then change it in clean air. If you notice a chemical smell, leave and stay out until someone competent has checked the air and your protection. No smell doesn't mean it's safe. And no filter gives you oxygen, so if oxygen could be low, stay out. Don't finish the wall first."
       }
     ],
     "listen": [
       "Protecting your lungs. Let's start with a homeowner. They open the front door wearing a blue mask from the chemist, and they offer you one too. It's kind. It's also the wrong tool. A surgical mask is there to catch droplets coming out of the person wearing it. It doesn't seal to your face, so when you breathe in, the air takes the easy way, around the edges.",
       "On a water job the air can carry mould spores, fine dust, and droplets from dirty water. You can't see most of it, so you can't use your eyes to judge the risk. You use the job. Cutting out mouldy plasterboard? You need a respirator that seals and filters. In Australia and New Zealand the common starting point is a P2. A P2 filter catches at least ninety four per cent of fine test particles. A P3 filter catches more, but you only get P3 protection when it's fitted to a full-face respirator.",
       "Here's a limit that catches people out. A particle filter stops particles. It does nothing for gas or vapour. If the safety data sheet warns about vapour, someone competent has to assess the air and choose the protection, including any cartridge and when to change it. And no filter or cartridge gives you oxygen. If oxygen could be low, or nobody knows what's in the air or how much, you stay out.",
-      "Now, two things that sound the same and aren't. A fit test and a fit check. A fit test is done by a trained person, with equipment, before you first rely on that make, model, style and size. It's repeated at least once a year, and whenever something could change the fit, like a different mask, big weight loss or dental work. It answers one question: can this mask ever seal on this face? A fit check is what you do yourself, every single time you put it on. It answers a different question: is it sealed right now? You need both. One never replaces the other.",
+      "Now, two things that sound the same and aren't. A fit test and a fit check. A fit test is done by a trained person, with equipment, before you first rely on that make, model, style and size. It's repeated at least once a year, and whenever something could change the fit, like a different mask, a large weight loss or gain, or dental work. It answers one question: can this mask ever seal on this face? A fit check is what you do yourself, every single time you put it on. It answers a different question: is it sealed right now? You need both. One never replaces the other.",
       "Let's do the check together, on a reusable mask with an outlet valve. Yours might be different, so follow the maker's check for your exact model. Straps first. Snug, flat, not twisted. Next, the breathe-out check. Cover the outlet valve with your palm and breathe out gently. The mask should puff out a little and hold, with no air rushing past your eyes. Now the breathe-in check. Cover the filters, breathe in gently, and hold for a few seconds. The mask should pull in and stay in. If it doesn't, adjust it and start again. If it still doesn't seal, you don't go in.",
       "What about a beard? Hair holds the mask off your skin, and even a day's growth can break the seal. The choices are to shave, or to use a powered respirator with a loose-fitting hood, which doesn't need to seal against your face.",
       "One more job to picture. You open a wall in an older house and see board that might be asbestos. This isn't a moment for a better mask. Stop. Don't touch it, don't sweep it, keep people away, and get it assessed.",
@@ -169,7 +169,7 @@
       {
         "img": "51",
         "key": "Thin gloves. Thick gloves.",
-        "say": "Thin nitrile gloves are for routine work. Use them once. Concentrated chemicals need the thicker glove named on the safety data sheet. The thin one can let some chemicals through before you feel a thing."
+        "say": "Thin nitrile gloves are for routine work. Use them once. For concentrated chemicals, use the glove material named in section eight of the safety data sheet. The wrong glove can let some chemicals through before you feel a thing."
       },
       {
         "img": "52",
@@ -218,7 +218,7 @@
       {
         "img": "53",
         "key": "Dirtiest off first",
-        "say": "Coming off, start with the dirtiest. Roll the suit and gloves away from you, and clean your hands. Then goggles, by the strap."
+        "say": "Coming off, start with the dirtiest. Wipe or gently rinse off the heavy dirt. Roll the suit and gloves down and inside out, and bag them. Clean your hands. Then goggles, by the strap. Your mask stays on."
       },
       {
         "img": "53",
@@ -234,7 +234,7 @@
       "Coming off is the risky part, because now the outside of everything is dirty. Do it in a set place, between the dirty area and the clean area. First, wipe or gently rinse off the heavy stuff, so nothing splashes into your hood or mask. Then undo the tape, and roll the suit down and inside out. The outer gloves can come away with it. Clean your hands. If you still need gloves, put fresh ones on over clean hands. Then take the goggles off by the strap at the back, not the front. Last, step into clean air, and lift the respirator off by its straps, without touching the front. Then wash your hands and face. Single-use gear gets bagged and thrown away. Gear you'll use again gets cleaned the way the maker says, in fresh gloves. Then wash your hands again.",
       "Why does the mask come last? Because rolling up a suit puts dust in the air. Think of a diver coming up. They don't let go of the air while they're still under the water. You're not out until you're in clean air.",
       "Your site might use a slightly different order for a particular suit or hazard. That's fine. Follow the site procedure and the maker's instructions. The two ideas don't change. The dirtiest things go first, and the mask goes last.",
-      "One more thing to watch. All of this gear holds heat. In summer, in a roof space or under a house, plan breaks and water before you start. If someone feels dizzy or sick from the heat, they stop, get out and cool down. If they're not better quickly, get medical help. If someone is confused, or collapses, that's an emergency. Call 000 in Australia or 111 in New Zealand straight away. Move them somewhere cooler if it's safe, start cooling them fast, and do what the call taker tells you."
+      "One more thing to watch. All of this gear holds heat. In summer, in a roof space or under a house, plan breaks and water before you start. Heat illness can turn serious fast, so don't wait to see if it passes. If someone working in the heat feels dizzy or sick, gets confused, stops sweating, or collapses, that's an emergency. Call 000 in Australia or 111 in New Zealand straight away. Move them somewhere cooler if it's safe, start cooling them fast, and do what the call taker tells you. Don't give them a drink unless they're fully awake and able to swallow."
     ]
   },
   "7": {

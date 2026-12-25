@@ -266,7 +266,7 @@ describe('parseLessonMedia', () => {
   });
 
   it.each([
-    ['a negative start', [{ start: -1, text: 'a' }]],
+    ['a negative start', [{ start: -0.5, text: 'a' }]],
     ['a start that is not a number', [{ start: Number.NaN, text: 'a' }]],
     ['a start past the end', [{ start: 120, text: 'a' }]],
     [
