@@ -86,6 +86,19 @@ expect(
   rows.map((r) => ({ ...r, from: r.to, to: r.from }))
 );
 
+// The course editor locks the course, then its lessons. The same order here means a save made at
+// the same moment cannot put the old wording back.
+for (const [name, sql] of [
+  ['08', fwd],
+  ['09', back],
+]) {
+  const course = sql.search(/PERFORM 1 FROM lms_courses[^;]*FOR UPDATE;/);
+  expect(
+    `${name} locks the course before any lesson`,
+    course > 0 && course < sql.indexOf('FOR UPDATE OF l')
+  );
+}
+
 const before = await snapshot(await seed('from'));
 const after = await snapshot(await seed('to'));
 
