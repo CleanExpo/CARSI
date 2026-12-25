@@ -282,13 +282,41 @@ describe('practiceAnswer', () => {
       'Check yourself',
       'Takeaway',
     ];
-    const body = `<h3>On the job</h3><pre>\n\n\nA</pre>${parts.map((h) => `<h3>${h}</h3><p>text</p>`).join('')}`;
+    const body = (pre: string) =>
+      `<h3>On the job</h3>${pre}${parts.map((h) => `<h3>${h}</h3><p>text</p>`).join('')}`;
     const read = (html: string) => {
       const box = document.createElement('div');
       box.innerHTML = html;
       return box.querySelector('pre')?.textContent;
     };
-    expect(read(splitFieldLesson(body)?.parts['On the job'] ?? '')).toBe(read(body));
+    const title = (html: string) => {
+      const box = document.createElement('div');
+      box.innerHTML = html;
+      return box.querySelector('pre')?.title;
+    };
+    for (const pre of [
+      '<pre>\n\n\nA</pre>',
+      '<pre title="a>b">\n\n\nA</pre>',
+      '<pre title="a>\nb">A</pre>',
+    ]) {
+      const split = splitFieldLesson(body(pre))?.parts['On the job'] ?? '';
+      expect(read(split)).toBe(read(pre));
+      expect(title(split)).toBe(title(pre));
+    }
+  });
+
+  it('shows the same dew point in the answer and the key', () => {
+    const page = show(lessons[0].contentBody, [
+      {
+        kind: 'psychrometric-practice',
+        mode: 'surface',
+        presets: [{ label: 'Cold', values: { t: 5, rh: 70, surface: 0 } }],
+      },
+    ]);
+    const key = page.querySelector('[data-testid="psychrometric-practice"] ul')?.textContent;
+    expect(key).toContain('Dew point 0.0 °C');
+    expect(page.textContent).toContain('the dew point is 0.0 °C');
+    expect(page.textContent).not.toContain('-0.0');
   });
 
   it('still accepts a surface at freezing point', () => {

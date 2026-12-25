@@ -52,6 +52,9 @@ export interface PracticeAnswer {
   detail: string;
 }
 
+/** The dew point as the learner sees it, to one decimal. Used by the answer, the key and the chart. */
+const shownDewPoint = (v: PracticeValues) => Number(dewPoint(v.t, v.rh).toFixed(1));
+
 /** The answer in words. Exported so each rule can be tested without a browser. */
 export function practiceAnswer(
   resource: Pick<PsychrometricPracticeResource, 'mode' | 'names'>,
@@ -68,7 +71,7 @@ export function practiceAnswer(
     case 'surface': {
       // Judge on the figure the learner sees, so the verdict and the numbers can never disagree.
       // Up to and including 2 °C is a warning, so rounding cannot turn a warning into an all-clear.
-      const dew = Number(dewPoint(v.t, v.rh).toFixed(1));
+      const dew = shownDewPoint(v);
       const gap = Number(((v.surface ?? 0) - dew).toFixed(1));
       const surface = `The surface is ${v.surface} °C and the dew point is ${dew.toFixed(1)} °C.`;
       if (gap < 0) {
@@ -188,7 +191,7 @@ function Chart({
     v.t2 === undefined || v.rh2 === undefined
       ? null
       : { x: x(v.t2), y: y(humidityRatio(v.t2, v.rh2)) };
-  const dew = resource.mode === 'surface' ? dewPoint(v.t, v.rh) : null;
+  const dew = resource.mode === 'surface' ? shownDewPoint(v) : null;
   const dots = [{ ...a, colour: FIRST }, ...(b ? [{ ...b, colour: SECOND }] : [])];
   const showDew = dew !== null && dew >= T[0];
   const surface =
@@ -312,7 +315,7 @@ function ChartKey({ resource, v }: { resource: PsychrometricPracticeResource; v:
     });
   }
   if (resource.mode === 'surface' && v.surface !== undefined) {
-    const dew = dewPoint(v.t, v.rh);
+    const dew = shownDewPoint(v);
     items.push(
       {
         name: 'Dew point',

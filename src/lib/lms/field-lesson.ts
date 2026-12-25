@@ -32,7 +32,9 @@ const FIRST_FIGURE = /<figure[^>]*>[\s\S]*?<\/figure>/i;
 
 /** A browser drops one line break after `<pre>` each time it reads HTML; put it back before we do. */
 const sanitisePart = (part: string) =>
-  sanitizeCourseHtml(part.replace(/(<pre[^>]*>)\n/gi, '$1\n\n')).trim();
+  sanitizeCourseHtml(
+    part.replace(/(<pre(?:\s+[^\s"'=<>]+(?:="[^"]*")?)*\s*>)\n/gi, '$1\n\n')
+  ).trim();
 
 /** Null when the seven parts are not all there; the caller then shows the lesson the ordinary way. */
 export function splitFieldLesson(html: string): FieldLessonSections | null {
