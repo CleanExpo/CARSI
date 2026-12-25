@@ -79,7 +79,7 @@ export function LessonMediaPanel({ media, practiceHref }: LessonMediaPanelProps)
             href={practiceHref}
             className="inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-semibold text-[#146fc2] hover:underline"
           >
-            Try it on a job
+            Try it on a job (optional)
             <ArrowDown className="h-4 w-4" aria-hidden />
           </a>
         ) : null}

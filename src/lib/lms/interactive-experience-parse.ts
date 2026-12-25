@@ -254,6 +254,8 @@ export interface ParsedInteractiveResource {
   kind: 'interactive';
   label: string;
   experience: InteractiveExperience;
+  /** Practice the learner may skip: the lesson can be marked complete without it. */
+  optional?: boolean;
 }
 
 export function parseInteractiveLessonResource(raw: unknown): ParsedInteractiveResource | null {
@@ -270,5 +272,6 @@ export function parseInteractiveLessonResource(raw: unknown): ParsedInteractiveR
   const fromRegistry = getInteractiveExperienceById(experienceId);
   const experience = inline ?? fromRegistry;
   if (!experience) return null;
-  return { kind: 'interactive', label, experience };
+  const optional = (raw as { optional?: unknown }).optional === true;
+  return { kind: 'interactive', label, experience, ...(optional ? { optional } : {}) };
 }

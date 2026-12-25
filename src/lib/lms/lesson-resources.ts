@@ -81,6 +81,8 @@ export interface InteractiveLessonResource {
   label: string;
   url?: undefined;
   experience: import('@/lib/lms/interactive-experience-types').InteractiveExperience;
+  /** Practice the learner may skip: the lesson can be marked complete without it. */
+  optional?: boolean;
 }
 
 export interface LinkResource {

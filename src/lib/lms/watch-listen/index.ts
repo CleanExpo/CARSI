@@ -16,7 +16,10 @@ const WATCH_LISTEN_COURSES: Record<string, readonly WatchListenLesson[]> = {
   'introduction-to-using-personal-protective-equipment': ppeLessons,
 };
 
-/** Adds a lesson's video, audio and scenario without changing the stored lesson. */
+/**
+ * Adds a lesson's video, audio and scenario without changing the stored lesson.
+ * The scenario is optional: a learner can mark the lesson complete without it.
+ */
 export function appendWatchListen(
   courseSlug: string,
   lessonId: string,
@@ -35,6 +38,7 @@ export function appendWatchListen(
       kind: 'interactive',
       label: lesson.practiceLabel,
       experienceId: lesson.experienceId,
+      optional: true,
     });
     if (practice) out.push(practice);
   }

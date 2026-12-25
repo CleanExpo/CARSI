@@ -40,6 +40,8 @@ interface InteractiveExperiencePlayerProps {
   label?: string;
   enterprise?: boolean;
   lessonCompleted?: boolean;
+  /** The lesson can be marked complete without this practice. */
+  optional?: boolean;
   onAllComplete?: () => void;
   /** Wider marketing layout on public demo pages. */
   layout?: 'default' | 'immersive';
@@ -54,6 +56,7 @@ export function InteractiveExperiencePlayer({
   label,
   enterprise,
   lessonCompleted,
+  optional = false,
   onAllComplete,
   layout = 'default',
 }: InteractiveExperiencePlayerProps) {
@@ -262,6 +265,11 @@ export function InteractiveExperiencePlayer({
         {experience.subtitle ? (
           <p className="text-sm text-slate-600">{experience.subtitle}</p>
         ) : null}
+        {optional ? (
+          <p className="text-sm font-medium text-slate-700">
+            Optional. You can mark this lesson complete without it.
+          </p>
+        ) : null}
         <p className="text-xs leading-relaxed text-slate-500">{experience.disclaimer}</p>
       </header>
 
@@ -367,7 +375,9 @@ export function InteractiveExperiencePlayer({
             <p className="mt-1">
               {lessonCompleted
                 ? 'You have finished this lesson and the interactive practice. Continue to the next lesson when ready.'
-                : 'You have practised hazard-led investigation end to end. Use Mark lesson complete below to record progress and continue the course.'}
+                : optional
+                  ? 'Good work. Use Mark lesson complete below when you are ready to move on.'
+                  : 'You have practised hazard-led investigation end to end. Use Mark lesson complete below to record progress and continue the course.'}
             </p>
           </div>
         ) : null}

@@ -27,6 +27,7 @@ describe('watch-and-listen lessons', () => {
       const resources = mergeLessonInteractivePilots(PPE, lessonId, []);
       expect(resources.filter(isLessonMedia)).toHaveLength(1);
       expect(resources.filter(isInteractiveLessonResource)).toHaveLength(1);
+      expect(resources.find(isInteractiveLessonResource)?.optional).toBe(true);
       expect(INTERACTIVE_PILOT_LESSON_IDS.has(lessonId)).toBe(true);
     }
   });

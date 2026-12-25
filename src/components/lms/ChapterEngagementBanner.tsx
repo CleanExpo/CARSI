@@ -19,6 +19,7 @@ export function ChapterEngagementBanner({ resources, lessonTitle, className = ''
   const interactive = resources.filter(isInteractiveLessonResource);
   const flashcards = resources.filter(isFlashcardResource);
   if (interactive.length === 0 && flashcards.length === 0) return null;
+  const practiceIsOptional = interactive.length > 0 && interactive.every((r) => r.optional);
 
   return (
     <div
@@ -39,7 +40,10 @@ export function ChapterEngagementBanner({ resources, lessonTitle, className = ''
       </p>
       <p className="mt-1 text-sm text-slate-600">
         <span className="font-medium text-slate-800">{lessonTitle}</span> includes practice beyond
-        reading — complete each activity below before marking the lesson complete.
+        reading
+        {practiceIsOptional
+          ? '. It is optional: you can mark the lesson complete without it.'
+          : ' — complete each activity below before marking the lesson complete.'}
       </p>
       <ul className="mt-3 flex flex-wrap gap-2 text-xs font-medium text-sky-800">
         {interactive.map((r) => {

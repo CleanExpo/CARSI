@@ -339,6 +339,28 @@ describe('GP-432 path 2: the browser cannot mark a quiz lesson complete', () => 
     expect(state.progressWrites).toEqual([]);
   });
 
+  it('accepts a lesson whose practice is optional and has not been started', async () => {
+    const { PPE_LESSON_IDS } = await import('@/lib/lms/interactive-lesson-ids');
+    const lessonId = PPE_LESSON_IDS[0]!;
+
+    reset({
+      enrollment: activeEnrollment('course-plain'),
+      courseSlug: 'introduction-to-using-personal-protective-equipment',
+      lessonIds: [lessonId],
+      lesson: { contentType: 'text', contentBody: '<p>Read</p>', resources: null },
+    });
+
+    await patchLessonProgress({
+      studentId: 'student-1',
+      lessonId,
+      enrollmentId: 'enr-1',
+      courseId: 'course-plain',
+      completed: true,
+    });
+
+    expect(state.progressWrites).toEqual([{ lessonId, completed: true }]);
+  });
+
   it('control: accepts hazard lesson when server holds completed interactive practice', async () => {
     const { WATER_DAMAGE_HAZARD_LESSON_ID } = await import('@/lib/lms/append-interactive-pilot');
     const { WATER_DAMAGE_INTERACTIVE_PILOT } = await import('@/lib/lms/interactive-experience-data');

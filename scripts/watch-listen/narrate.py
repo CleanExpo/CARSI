@@ -1,26 +1,94 @@
 #!/usr/bin/env python3
-"""Speak a course's lesson scripts with Kokoro, an open voice model that runs on this machine.
+"""Speak a course's lesson scripts with the ElevenLabs voice used across the products.
 
-Free to run: no key, no credits, nothing is sent anywhere.
 Reads  data/courses/<slug>/watch-listen/script.json and say-as.json
 Writes <work>/a/v<lesson>_<scene>.wav, l<lesson>.wav and l<lesson>.json (paragraph times).
 
+Every character uses plan credits, and this voice costs about two credits a character
+with this model. Run --dry-run first to see the estimate; --max-credits stops the run.
+Finished clips are kept in <work>/clips and reused while their words are unchanged.
+
 Usage: python3 scripts/watch-listen/narrate.py --slug <slug> --work <dir> [--lessons 1 2]
-Needs: kokoro-onnx, soundfile, and the model as <work>/kokoro.onnx and <work>/voices.bin
+           [--dry-run] [--max-credits 50000]
+Needs: ffmpeg, and ELEVENLABS_API_KEY in the environment.
 """
 import argparse
+import hashlib
 import json
-import re
+import os
+import subprocess
+import sys
+import urllib.error
+import urllib.request
+import wave
 from pathlib import Path
 
-import numpy as np
-import onnxruntime as rt
-import soundfile as sf
-from kokoro_onnx import Kokoro
-
-VOICE, SPEED = "bf_emma", 0.82
-SENTENCE_GAP, PARAGRAPH_GAP = 0.15, 0.7
+# "Emily - Australian Female", the voice Margot speaks with in every product.
+VOICE = "p43fx6U8afP2xoq1Ai9f"
+MODEL = "eleven_multilingual_v2"
+SETTINGS = {"stability": 0.5, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": True}
+CREDITS_PER_CHARACTER = 2.1
+RATE, PARAGRAPH_GAP = 44100, 0.7
 ROOT = Path(__file__).resolve().parents[2]
+
+
+class Narrator:
+    def __init__(self, clips, say_as, max_credits, dry_run):
+        self.clips, self.say_as, self.dry_run = clips, say_as, dry_run
+        self.max_credits, self.spent = max_credits, 0
+        self.key = os.environ.get("ELEVENLABS_API_KEY", "")
+        if not self.key and not dry_run:
+            sys.exit("ELEVENLABS_API_KEY is not set")
+
+    def pcm(self, text, before="", after=""):
+        """Mono 16-bit samples for one passage. Neighbouring text keeps the tone even."""
+        for written, spoken in self.say_as.items():
+            text = text.replace(written, spoken)
+        name = hashlib.sha256(json.dumps([VOICE, MODEL, SETTINGS, text]).encode()).hexdigest()[:20]
+        clip = self.clips / f"{name}.mp3"
+        if not clip.exists():
+            estimate = round(len(text) * CREDITS_PER_CHARACTER)
+            if self.spent + estimate > self.max_credits:
+                sys.exit(f"Stopped before passing --max-credits: {self.spent} used")
+            if self.dry_run:
+                self.spent += estimate
+                return b""
+            audio, cost = self.request(text, before, after)
+            self.spent += cost if cost is not None else estimate
+            clip.write_bytes(audio)
+        if self.dry_run:
+            return b""
+        return subprocess.run(
+            ["ffmpeg", "-v", "error", "-i", str(clip), "-ac", "1", "-ar", str(RATE), "-f", "s16le", "-"],
+            check=True,
+            capture_output=True,
+        ).stdout
+
+    def request(self, text, before, after):
+        body = {"text": text, "model_id": MODEL, "voice_settings": SETTINGS}
+        if before:
+            body["previous_text"] = before
+        if after:
+            body["next_text"] = after
+        request = urllib.request.Request(
+            f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE}?output_format=mp3_44100_128",
+            data=json.dumps(body).encode(),
+            headers={"xi-api-key": self.key, "Content-Type": "application/json"},
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=180) as response:
+                cost = response.headers.get("character-cost")
+                return response.read(), int(cost) if cost else None
+        except urllib.error.HTTPError as error:
+            sys.exit(f"ElevenLabs refused ({error.code}): {error.read().decode()[:300]}")
+
+
+def write_wav(path, samples):
+    with wave.open(str(path), "wb") as out:
+        out.setnchannels(1)
+        out.setsampwidth(2)
+        out.setframerate(RATE)
+        out.writeframes(samples)
 
 
 def main():
@@ -28,41 +96,38 @@ def main():
     ap.add_argument("--slug", required=True)
     ap.add_argument("--work", type=Path, required=True)
     ap.add_argument("--lessons", nargs="*")
-    ap.add_argument("--threads", type=int, default=2)
+    ap.add_argument("--max-credits", type=int, default=50000)
+    ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     source = ROOT / f"data/courses/{a.slug}/watch-listen"
     script = json.loads((source / "script.json").read_text())
     # How to speak phone numbers and standards that are written as figures on screen.
     say_as = json.loads((source / "say-as.json").read_text())
-    out = a.work / "a"
+    out, clips = a.work / "a", a.work / "clips"
     out.mkdir(parents=True, exist_ok=True)
+    clips.mkdir(parents=True, exist_ok=True)
+    narrator = Narrator(clips, say_as, a.max_credits, a.dry_run)
 
-    options = rt.SessionOptions()
-    options.intra_op_num_threads = a.threads
-    session = rt.InferenceSession(str(a.work / "kokoro.onnx"), options, providers=["CPUExecutionProvider"])
-    voice = Kokoro.from_session(session, str(a.work / "voices.bin"))
-
-    def say(text):
-        for written, spoken in say_as.items():
-            text = text.replace(written, spoken)
-        parts, rate = [], 24000
-        for sentence in re.split(r"(?<=[.?!])\s+", text):
-            audio, rate = voice.create(sentence, voice=VOICE, speed=SPEED, lang="en-gb")
-            parts += [audio, np.zeros(int(rate * SENTENCE_GAP), dtype=audio.dtype)]
-        return np.concatenate(parts), rate
+    def speak(passages):
+        for i, text in enumerate(passages):
+            before = passages[i - 1] if i else ""
+            after = passages[i + 1] if i + 1 < len(passages) else ""
+            yield narrator.pcm(text, before, after)
 
     for m in a.lessons or script:
-        for i, scene in enumerate(script[m]["scenes"]):
-            sf.write(out / f"v{m}_{i}.wav", *say(scene["say"]))
+        for i, samples in enumerate(speak([s["say"] for s in script[m]["scenes"]])):
+            if not a.dry_run:
+                write_wav(out / f"v{m}_{i}.wav", samples)
         parts, cues, t = [], [], 0.0
-        for paragraph in script[m]["listen"]:
-            audio, rate = say(paragraph)
-            cues.append([round(t, 2), round(t + len(audio) / rate, 2)])
-            parts += [audio, np.zeros(int(rate * PARAGRAPH_GAP), dtype=audio.dtype)]
-            t += len(audio) / rate + PARAGRAPH_GAP
-        sf.write(out / f"l{m}.wav", np.concatenate(parts), rate)
-        (out / f"l{m}.json").write_text(json.dumps(cues))
-        print(m, "done", round(t), flush=True)
+        for samples in speak(script[m]["listen"]):
+            length = len(samples) / 2 / RATE
+            cues.append([round(t, 2), round(t + length, 2)])
+            parts += [samples, bytes(2 * int(RATE * PARAGRAPH_GAP))]
+            t += length + PARAGRAPH_GAP
+        if not a.dry_run:
+            write_wav(out / f"l{m}.wav", b"".join(parts))
+            (out / f"l{m}.json").write_text(json.dumps(cues))
+        print(m, "done", f"{t:.0f}s,", narrator.spent, "credits so far", flush=True)
 
 
 if __name__ == "__main__":

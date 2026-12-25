@@ -184,6 +184,7 @@ export function LessonPlayer({
                 initialServerProgress={initialInteractiveProgress}
                 enterprise
                 lessonCompleted={completed}
+                optional={exp.optional}
                 onAllComplete={onInteractivePilotComplete}
               />
             ))}
@@ -258,6 +259,7 @@ export function LessonPlayer({
           learnerUserId={learnerUserId}
           initialServerProgress={initialInteractiveProgress}
           lessonCompleted={completed}
+          optional={exp.optional}
           onAllComplete={onInteractivePilotComplete}
         />
       ))}
