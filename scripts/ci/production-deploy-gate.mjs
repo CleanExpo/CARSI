@@ -101,7 +101,11 @@ export function mainPushRunVerdict(workflowRuns, sha) {
     .sort((a, b) => b.id - a.id)[0];
   if (!run) return { ok: false, reason: 'no CI run for a push to main at this commit', run: null };
   if (run.status !== 'completed' || run.conclusion !== 'success') {
-    return { ok: false, reason: `main push CI run ${run.id} is ${run.status}/${run.conclusion ?? 'none'}`, run };
+    return {
+      ok: false,
+      reason: `main push CI run ${run.id} is ${run.status}/${run.conclusion ?? 'none'}`,
+      run,
+    };
   }
   return { ok: true, reason: `main push CI run ${run.id} succeeded`, run };
 }
@@ -113,7 +117,8 @@ export function mainPushRunVerdict(workflowRuns, sha) {
  * @param {number} status HTTP status of GET /v2/apps/<id>
  */
 export function keyVerdict(status) {
-  if (status === 200) return { ok: true, code: 0, message: 'DigitalOcean accepts the release key.' };
+  if (status === 200)
+    return { ok: true, code: 0, message: 'DigitalOcean accepts the release key.' };
   if (status === 401) {
     return {
       ok: false,
@@ -129,7 +134,11 @@ export function keyVerdict(status) {
       message: `The release key works but cannot see the CARSI app (${status}). It needs the app permissions listed in .github/SECRETS.md, section 3.`,
     };
   }
-  return { ok: false, code: 2, message: `Could not check the release key: DigitalOcean answered ${status}.` };
+  return {
+    ok: false,
+    code: 2,
+    message: `Could not check the release key: DigitalOcean answered ${status}.`,
+  };
 }
 
 /** A DigitalOcean key is one unbroken word. Anything else was pasted wrongly and is never sent or shown. */
@@ -158,7 +167,10 @@ export function behindVerdict({ mainSha, liveSha, waitingSince, now }) {
     return { code: 2, message: 'Could not tell whether the live site is up to date.' };
   }
   if (minutes < RELEASE_GRACE_MINUTES) {
-    return { code: 3, message: `A merge from ${minutes} minutes ago is still on its way to the live site.` };
+    return {
+      code: 3,
+      message: `A merge from ${minutes} minutes ago is still on its way to the live site.`,
+    };
   }
   return {
     code: 1,
@@ -166,11 +178,28 @@ export function behindVerdict({ mainSha, liveSha, waitingSince, now }) {
   };
 }
 
-/** When GitHub recorded the first push to main among the commits that are not live yet, or null. */
-export function firstPushTime(waitingShas, mainPushRuns) {
-  const waiting = new Set(waitingShas);
-  const times = mainPushRuns.filter((run) => waiting.has(run.head_sha)).map((run) => run.created_at);
-  return times.sort()[0] ?? null;
+/** Pages of 100 main pushes to walk back before giving up. */
+export const MAX_RUN_PAGES = 20;
+
+/**
+ * When GitHub recorded the oldest push to main that is not live: the one straight after the live
+ * commit. Walks back, newest first, until it meets the live commit, and returns null (cannot tell)
+ * if it never does, so a half-read history can never pass for a recent merge.
+ *
+ * @param {string} liveSha
+ * @param {(page: number) => Promise<Array<{head_sha: string, created_at: string}>>} getPage
+ */
+export async function oldestWaitingPush(liveSha, getPage) {
+  let oldest = null;
+  for (let page = 1; page <= MAX_RUN_PAGES; page += 1) {
+    const runs = await getPage(page);
+    for (const run of runs) {
+      if (run.head_sha === liveSha) return oldest;
+      oldest = run.created_at;
+    }
+    if (runs.length === 0) return null;
+  }
+  return null;
 }
 
 async function getJson(url, token) {
@@ -195,7 +224,8 @@ async function listAll(url, key, token) {
 function report({ code, message }) {
   if (code === 0 || code === 3) console.log(message);
   else console.log(`::error::${message}`);
-  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### ${message}\n`);
+  if (process.env.GITHUB_STEP_SUMMARY)
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### ${message}\n`);
   return code;
 }
 
@@ -217,7 +247,10 @@ async function main([mode, sha, secs, ...rest]) {
       });
     } catch {
       // Never print the error itself: it can quote the request, and the request carries the key.
-      return report({ code: 2, message: 'Could not check the release key: DigitalOcean did not answer.' });
+      return report({
+        code: 2,
+        message: 'Could not check the release key: DigitalOcean did not answer.',
+      });
     }
     // The body carries the app's settings, so it is never read or printed.
     await res.body?.cancel();
@@ -226,7 +259,8 @@ async function main([mode, sha, secs, ...rest]) {
 
   if (mode === 'behind') {
     const { GITHUB_REPOSITORY: repo, GH_TOKEN: token, HEALTH_URL: url } = process.env;
-    if (!repo || !token || !url) throw new Error('GITHUB_REPOSITORY, GH_TOKEN and HEALTH_URL must be set');
+    if (!repo || !token || !url)
+      throw new Error('GITHUB_REPOSITORY, GH_TOKEN and HEALTH_URL must be set');
     const api = `https://api.github.com/repos/${repo}`;
     const mainSha = (await getJson(`${api}/commits/main`, token)).sha;
     let liveSha = null;
@@ -238,17 +272,17 @@ async function main([mode, sha, secs, ...rest]) {
     }
     let waitingSince = null;
     if (liveSha && liveSha !== mainSha) {
-      const { commits } = await getJson(`${api}/compare/${liveSha}...${mainSha}`, token);
-      const { workflow_runs: runs } = await getJson(
-        `${api}/actions/workflows/ci.yml/runs?event=push&branch=main&per_page=100`,
-        token,
+      const runs = `${api}/actions/workflows/ci.yml/runs?event=push&branch=main&per_page=100`;
+      waitingSince = await oldestWaitingPush(
+        liveSha,
+        async (page) => (await getJson(`${runs}&page=${page}`, token)).workflow_runs
       );
-      waitingSince = firstPushTime(commits.map((commit) => commit.sha), runs);
     }
     return report(behindVerdict({ mainSha, liveSha, waitingSince, now: Date.now() }));
   }
 
-  if (!SHA_RE.test(sha ?? '')) throw new Error(`expected a full 40-character commit SHA, got "${sha}"`);
+  if (!SHA_RE.test(sha ?? ''))
+    throw new Error(`expected a full 40-character commit SHA, got "${sha}"`);
 
   if (mode === 'decide') {
     const [phase, commit] = [secs, rest[0]];
@@ -263,7 +297,7 @@ async function main([mode, sha, secs, ...rest]) {
     const runs = await listAll(
       `${api}/actions/workflows/ci.yml/runs?head_sha=${sha}&event=push&branch=main`,
       'workflow_runs',
-      token,
+      token
     );
     const ci = mainPushRunVerdict(runs, sha);
     if (!ci.ok) {
@@ -273,7 +307,7 @@ async function main([mode, sha, secs, ...rest]) {
     const checkRuns = await listAll(
       `${api}/check-suites/${ci.run.check_suite_id}/check-runs?filter=latest`,
       'check_runs',
-      token,
+      token
     );
     const result = evaluateRequiredChecks(checkRuns);
     console.log(JSON.stringify({ sha, ci_run: ci.run.id, ...result }));
@@ -311,6 +345,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     (err) => {
       console.error(err.message);
       process.exit(2);
-    },
+    }
   );
 }

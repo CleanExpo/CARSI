@@ -17,6 +17,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read # the time each merge reached main
   contents: read
   issues: write
 

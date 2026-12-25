@@ -10,9 +10,9 @@ import {
   behindVerdict,
   deploymentDecision,
   evaluateRequiredChecks,
-  firstPushTime,
   healthCommit,
   keyLooksRight,
+  oldestWaitingPush,
   keyVerdict,
   mainPushRunVerdict,
 } from '../../../scripts/ci/production-deploy-gate.mjs';
@@ -581,14 +581,31 @@ describe('behindVerdict', () => {
     expect(at(-600).code).toBe(2);
   });
 
-  it('counts from the oldest merge that is not live, so a newer merge never restarts the clock', () => {
-    const runs = [
-      { head_sha: 'new', created_at: ago(1) },
-      { head_sha: 'old', created_at: ago(300) },
-      { head_sha: 'already-live', created_at: ago(9000) },
+  describe('the clock', () => {
+    /** `count` pushes waiting, newest first and a minute apart, then the live one. */
+    const history = (count: number) => [
+      ...Array.from({ length: count }, (_, n) => ({ head_sha: `m${n}`, created_at: ago(n + 1) })),
+      { head_sha: OTHER, created_at: ago(9000) },
+      { head_sha: 'older-than-live', created_at: ago(9999) },
     ];
-    expect(firstPushTime(['old', 'new'], runs)).toBe(ago(300));
-    expect(firstPushTime(['unknown'], runs)).toBeNull();
+    const pages = (runs: ReturnType<typeof history>) => async (page: number) =>
+      runs.slice((page - 1) * 100, page * 100);
+
+    it('counts from the oldest push that is not live, however many came after it', async () => {
+      expect(await oldestWaitingPush(OTHER, pages(history(1)))).toBe(ago(1));
+      expect(await oldestWaitingPush(OTHER, pages(history(100)))).toBe(ago(100));
+      expect(await oldestWaitingPush(OTHER, pages(history(251)))).toBe(ago(251));
+    });
+
+    it('cannot tell when it never meets the live version, and never guesses from half a history', async () => {
+      expect(await oldestWaitingPush('unknown', pages(history(101)))).toBeNull();
+      expect(await oldestWaitingPush('unknown', async () => history(1))).toBeNull();
+      const failing = async (page: number) => {
+        if (page > 1) throw new Error('GitHub API returned 502');
+        return history(150).slice(0, 100);
+      };
+      await expect(oldestWaitingPush(OTHER, failing)).rejects.toThrow('502');
+    });
   });
 });
 
@@ -604,17 +621,26 @@ describe('live-release-watch workflow', () => {
     }
   });
 
+  it('may read merges and write issues, and nothing else', () => {
+    expect(wf.permissions).toEqual({ actions: 'read', contents: 'read', issues: 'write' });
+    for (const job of [wf.jobs.behind, wf.jobs.key]) expect(job.permissions).toBeUndefined();
+  });
+
   const marker = (kind: string) => `<!-- carsi-release-watch:${kind} -->`;
   const bot = 'github-actions[bot]';
   type Issue = { number: number; login: string; body: string; pull_request?: object };
 
   /** Runs the alert script with a stub check and a stub `gh` that records what it was asked to do. */
-  function alert(code: number, open: Issue[]) {
+  function alert(code: number, open: Issue[], ghFails = false) {
     const dir = mkdtempSync(join(tmpdir(), 'release-alert-'));
     const calls = join(dir, 'calls');
     writeFileSync(calls, '');
     const issues = open.map(({ login, ...rest }) => ({ ...rest, user: { login } }));
-    writeFileSync(join(dir, 'issues.json'), JSON.stringify(issues));
+    // `gh api --paginate` prints one JSON array per page.
+    writeFileSync(
+      join(dir, 'issues.json'),
+      JSON.stringify(issues.slice(0, 1)) + JSON.stringify(issues.slice(1))
+    );
     writeFileSync(
       join(dir, 'node'),
       `#!/bin/sh\necho check >> '${calls}'\necho '::error::a problem'\nexit ${code}\n`,
@@ -624,7 +650,7 @@ describe('live-release-watch workflow', () => {
     );
     writeFileSync(
       join(dir, 'gh'),
-      `#!/bin/sh\nif [ "$1" = api ]; then cat '${dir}/issues.json'; exit; fi\n` +
+      `#!/bin/sh\nif [ "$1 $2" = 'api --paginate' ]; then cat '${dir}/issues.json'; exit ${ghFails ? 1 : 0}; fi\n` +
         `case "$2" in create) echo "create $6" >> '${calls}' ;; *) echo "$2 $3" >> '${calls}' ;; esac\n`,
       { mode: 0o755 }
     );
@@ -664,6 +690,11 @@ describe('live-release-watch workflow', () => {
       did: ['close 8', 'close 9'],
     });
     expect(alert(0, notOurs)).toEqual({ status: 0, checks: 1, did: [] });
+  });
+
+  it('neither opens nor closes anything when it cannot read every page of issues', () => {
+    expect(alert(1, [], true)).toEqual({ status: 2, checks: 1, did: [] });
+    expect(alert(0, [own], true)).toEqual({ status: 2, checks: 1, did: [] });
   });
 
   it('leaves a real problem open while a new merge is still on its way', () => {

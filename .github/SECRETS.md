@@ -332,7 +332,8 @@ After adding optional secrets, test by:
 ### Issue: Workflows still failing after adding secrets
 
 **Solution**:
-- Re-run workflow (secrets available immediately but may need retry)
+- For Deploy Production, start a new run from section 3, step 7. Never re-run an old release
+- For anything else, re-run the workflow
 - Check workflow logs for specific error
 - Verify service is accessible from GitHub Actions
 - Check if additional configuration needed in workflow file
@@ -375,7 +376,7 @@ Only add these if you need the specific features:
 - [ ] `DIGITALOCEAN_ACCESS_TOKEN` - Release key (required; `production-deploy` environment)
 - [ ] `VERCEL_TOKEN` - Frontend deployment (optional, can use GitHub integration or other platforms)
 
-**Remember**: The template works completely without any of these secrets.
+**Remember**: local development and the CI checks work without any of these. Releasing needs the key in section 3.
 
 ---
 
@@ -419,23 +420,23 @@ Track when you add/rotate optional secrets:
 
 ## 💡 FAQ
 
-**Q: Do I need any secrets to use this template?**
-A: No. The template works completely without any GitHub secrets.
+**Q: Do I need any secrets?**
+A: Not for local development or the CI checks. Releasing to carsi.com.au needs the release key in section 3.
 
 **Q: Can I run tests in CI without secrets?**
 A: Yes. All tests, linting, type checking, and security scanning work without secrets.
 
 **Q: What's the difference between required and optional secrets?**
-A: There are **zero required secrets**. All secrets listed here are optional and enable specific features.
+A: The release key in section 3 is required to put anything live. The rest are optional and enable specific features.
 
 **Q: Should I add all the secrets?**
-A: No. Only add secrets for features you actually use. Start with zero secrets.
+A: No. Beyond the release key, only add secrets for features you actually use.
 
 **Q: Can I deploy without secrets?**
-A: Yes. You can self-host using Docker Compose without any secrets. Deployment secrets are only needed for cloud platforms.
+A: Not to carsi.com.au. That needs the release key in section 3.
 
 **Q: Will my workflows fail if I don't add secrets?**
-A: No. Workflows are designed to work without secrets. Optional features (like Snyk) only run if their secrets exist.
+A: Deploy Production will. The CI checks will not, and optional features (like Snyk) only run if their secrets exist.
 
 ---
 
