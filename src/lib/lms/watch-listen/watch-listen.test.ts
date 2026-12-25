@@ -18,14 +18,17 @@ import {
 import { PPE_EXPERIENCES } from '@/lib/lms/watch-listen/ppe-experiences';
 
 const PPE = 'introduction-to-using-personal-protective-equipment';
+const HELD_LESSON_ID = '43f53d14-9c32-42aa-836f-f5faf4cf4752';
+const PLAYABLE_LESSON_IDS = PPE_LESSON_IDS.filter((id) => id !== HELD_LESSON_ID);
 const onDisk = (path: string) => join(process.cwd(), 'public', path);
 
 describe('watch-and-listen lessons', () => {
-  it('gives all seven PPE lessons a video, audio and a job scenario', () => {
+  it('gives all seven PPE lessons a job scenario, and all but the held one a video and audio', () => {
     expect(PPE_LESSON_IDS).toHaveLength(7);
+    expect(PLAYABLE_LESSON_IDS).toHaveLength(6);
     for (const lessonId of PPE_LESSON_IDS) {
       const resources = mergeLessonInteractivePilots(PPE, lessonId, []);
-      expect(resources.filter(isLessonMedia)).toHaveLength(1);
+      expect(resources.filter(isLessonMedia)).toHaveLength(lessonId === HELD_LESSON_ID ? 0 : 1);
       expect(resources.filter(isInteractiveLessonResource)).toHaveLength(1);
       expect(resources.find(isInteractiveLessonResource)?.optional).toBe(true);
       expect(INTERACTIVE_PILOT_LESSON_IDS.has(lessonId)).toBe(true);
@@ -41,7 +44,7 @@ describe('watch-and-listen lessons', () => {
   });
 
   it('points at files that exist and stay inside the media budget', () => {
-    for (const lessonId of PPE_LESSON_IDS) {
+    for (const lessonId of PLAYABLE_LESSON_IDS) {
       const media = mergeLessonInteractivePilots(PPE, lessonId, []).find(isLessonMedia)!;
       for (const path of [media.video.poster, media.video.captions, media.audio.src]) {
         expect(existsSync(onDisk(path)), path).toBe(true);
@@ -52,7 +55,7 @@ describe('watch-and-listen lessons', () => {
   });
 
   it('does not duplicate, and leaves other lessons and courses alone', () => {
-    const lessonId = PPE_LESSON_IDS[0]!;
+    const lessonId = PLAYABLE_LESSON_IDS[0]!;
     const once = mergeLessonInteractivePilots(PPE, lessonId, []);
     expect(mergeLessonInteractivePilots(PPE, lessonId, once)).toHaveLength(once.length);
     expect(mergeLessonInteractivePilots('another-course', lessonId, [])).toHaveLength(0);
