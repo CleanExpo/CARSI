@@ -53,7 +53,7 @@ export const PRACTICE_LIMITS = {
   rh: [10, 100, 1],
   t2: [5, 45, 1],
   rh2: [10, 100, 1],
-  surface: [5, 40, 1],
+  surface: [0, 40, 1],
   airflow: [100, 1000, 50],
 } as const satisfies Record<keyof PracticeValues, readonly [number, number, number]>;
 

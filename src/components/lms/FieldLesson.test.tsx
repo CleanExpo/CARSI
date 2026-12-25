@@ -101,13 +101,17 @@ describe('field lesson layout', () => {
         presets: [{ label: 'Hot', values: { t: 45, rh: 100, t2: 45, rh2: 80 } }],
       },
     ]);
-    const chart = page.querySelector('[data-testid="psychrometric-practice"] svg');
+    const chart = page.querySelector('[data-testid="psychrometric-practice"] svg.w-full');
     const heights = [...(chart?.querySelectorAll('circle') ?? [])].map((c) =>
       Number(c.getAttribute('cy'))
     );
     expect(heights).toHaveLength(2);
     expect(heights[1] - heights[0]).toBeGreaterThan(30);
     expect(Math.min(...heights)).toBeGreaterThan(0);
+    // Each mark is named, with its reading, in the key above the chart.
+    const key = page.querySelector('[data-testid="psychrometric-practice"] ul')?.textContent;
+    expect(key).toContain('In 45 °C, 65.0 g/kg');
+    expect(key).toContain('Out 45 °C, 50.9 g/kg');
   });
 
   it('leaves a lesson without practice exactly as it was', () => {
@@ -267,5 +271,31 @@ describe('practiceAnswer', () => {
     const sections = splitFieldLesson(`<p>hi</p><a href="/x" title="${hidden}">x</a>`);
     expect(sections?.parts['On the job']).toContain('<img');
     expect(JSON.stringify(sections)).not.toContain('onerror');
+  });
+
+  it('keeps the blank lines at the top of preformatted text', () => {
+    const parts = [
+      'The idea',
+      'See it',
+      'Do it in metric',
+      'Field download',
+      'Check yourself',
+      'Takeaway',
+    ];
+    const body = `<h3>On the job</h3><pre>\n\n\nA</pre>${parts.map((h) => `<h3>${h}</h3><p>text</p>`).join('')}`;
+    const read = (html: string) => {
+      const box = document.createElement('div');
+      box.innerHTML = html;
+      return box.querySelector('pre')?.textContent;
+    };
+    expect(read(splitFieldLesson(body)?.parts['On the job'] ?? '')).toBe(read(body));
+  });
+
+  it('still accepts a surface at freezing point', () => {
+    const raw = {
+      mode: 'surface',
+      presets: [{ label: 'Cold', values: { t: 20, rh: 50, surface: 0 } }],
+    };
+    expect(parsePsychrometricPractice(raw)?.presets).toHaveLength(1);
   });
 });

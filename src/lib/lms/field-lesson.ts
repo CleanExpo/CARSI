@@ -30,6 +30,10 @@ export interface FieldLessonSections {
 const HEADING = /<h3[^>]*>([\s\S]*?)<\/h3>/gi;
 const FIRST_FIGURE = /<figure[^>]*>[\s\S]*?<\/figure>/i;
 
+/** A browser drops one line break after `<pre>` each time it reads HTML; put it back before we do. */
+const sanitisePart = (part: string) =>
+  sanitizeCourseHtml(part.replace(/(<pre[^>]*>)\n/gi, '$1\n\n')).trim();
+
 /** Null when the seven parts are not all there; the caller then shows the lesson the ordinary way. */
 export function splitFieldLesson(html: string): FieldLessonSections | null {
   const marks: { part: FieldLessonPart; start: number; end: number }[] = [];
@@ -40,9 +44,7 @@ export function splitFieldLesson(html: string): FieldLessonSections | null {
   }
   const parts: FieldLessonSections['parts'] = {};
   marks.forEach((mark, i) => {
-    parts[mark.part] = sanitizeCourseHtml(
-      html.slice(mark.end, marks[i + 1]?.start ?? html.length)
-    ).trim();
+    parts[mark.part] = sanitisePart(html.slice(mark.end, marks[i + 1]?.start ?? html.length));
   });
   const required = FIELD_LESSON_PARTS.slice(0, 7);
   if (marks.length !== new Set(marks.map((m) => m.part)).size || !required.every((p) => parts[p])) {
@@ -50,5 +52,5 @@ export function splitFieldLesson(html: string): FieldLessonSections | null {
   }
   const hero = parts['See it']?.match(FIRST_FIGURE)?.[0] ?? '';
   if (hero) parts['See it'] = parts['See it']?.replace(hero, '').trim();
-  return { intro: sanitizeCourseHtml(html.slice(0, marks[0].start)).trim(), hero, parts };
+  return { intro: sanitisePart(html.slice(0, marks[0].start)), hero, parts };
 }

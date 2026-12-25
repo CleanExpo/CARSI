@@ -137,7 +137,7 @@ function tooClose(readings: string): PracticeAnswer {
 
 // ---------------------------------------------------------------- chart geometry (viewBox units)
 const PAD = { left: 40, right: 14, top: 16, bottom: 48 };
-const T = [5, 45] as const;
+const T = [0, 45] as const;
 
 /**
  * Two sizes of the same chart, so the lettering stays readable on a phone, and a taller scale for
@@ -189,12 +189,11 @@ function Chart({
       ? null
       : { x: x(v.t2), y: y(humidityRatio(v.t2, v.rh2)) };
   const dew = resource.mode === 'surface' ? dewPoint(v.t, v.rh) : null;
-  const dots = [
-    { ...a, colour: FIRST, name: b ? resource.names[0] : 'This air' },
-    ...(b ? [{ ...b, colour: SECOND, name: resource.names[1] }] : []),
-  ];
-  // Names sit on the outside of the pair so they never cover the line joining it.
-  const leftmost = b && b.x < a.x ? 1 : 0;
+  const dots = [{ ...a, colour: FIRST }, ...(b ? [{ ...b, colour: SECOND }] : [])];
+  const showDew = dew !== null && dew >= T[0];
+  const surface =
+    resource.mode === 'surface' && v.surface !== undefined && v.surface >= T[0] ? v.surface : null;
+
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className={cn('w-full', className)} aria-hidden="true">
       {grid.map((g) => (
@@ -205,7 +204,7 @@ function Chart({
           </text>
         </g>
       ))}
-      {[5, 10, 15, 20, 25, 30, 35, 40, 45].map((t) => (
+      {[0, 5, 10, 15, 20, 25, 30, 35, 40, 45].map((t) => (
         <text
           key={t}
           x={x(t)}
@@ -249,7 +248,7 @@ function Chart({
           <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#fff" strokeWidth="2.5" />
         </>
       ) : null}
-      {dew !== null && dew >= T[0] ? (
+      {dew !== null && showDew ? (
         <>
           <line
             x1={a.x}
@@ -261,59 +260,29 @@ function Chart({
             strokeDasharray="5 5"
           />
           <circle cx={x(dew)} cy={a.y} r="6" fill="#041426" stroke="#fff" strokeWidth="2" />
-          <text
-            x={x(dew) + (dew < 15 ? 0 : -11)}
-            y={a.y - 11}
-            textAnchor={dew < 15 ? 'start' : 'end'}
-            fill="#fff"
-            fontSize="14"
-          >
-            Dew point
-          </text>
         </>
       ) : null}
-      {resource.mode === 'surface' && v.surface !== undefined && v.surface >= T[0] ? (
-        <>
-          <line
-            x1={x(v.surface)}
-            x2={x(v.surface)}
-            y1={PAD.top + 22}
-            y2={H - PAD.bottom}
-            stroke={SECOND}
-            strokeWidth="2.5"
-          />
-          <text
-            x={x(v.surface) + (v.surface > 25 ? -8 : 8)}
-            y={H - PAD.bottom - 9}
-            textAnchor={v.surface > 25 ? 'end' : 'start'}
-            fill={SECOND}
-            fontSize="14"
-            fontWeight="600"
-          >
-            Surface
-          </text>
-        </>
+      {surface !== null ? (
+        <line
+          x1={x(surface)}
+          x2={x(surface)}
+          y1={PAD.top + 22}
+          y2={H - PAD.bottom}
+          stroke={SECOND}
+          strokeWidth="2.5"
+        />
       ) : null}
-      {dots.map((dot, i) => {
-        const left = b ? i === leftmost : false;
-        // Close to an edge of the chart the name turns inward, so it is never cut off.
-        const inward = left ? dot.x < PAD.left + 50 : dot.x > W - PAD.right - 70;
-        return (
-          <g key={dot.name}>
-            <circle cx={dot.x} cy={dot.y} r="8" fill={dot.colour} stroke="#fff" strokeWidth="2" />
-            <text
-              x={dot.x + (left ? -13 : 13) * (inward ? -0.5 : 1)}
-              y={dot.y + (left ? -9 : 20) + (inward ? (left ? -6 : 7) : 0)}
-              textAnchor={left === inward ? 'start' : 'end'}
-              fill="#fff"
-              fontSize="15"
-              fontWeight="600"
-            >
-              {dot.name}
-            </text>
-          </g>
-        );
-      })}
+      {dots.map((dot, i) => (
+        <circle
+          key={i}
+          cx={dot.x}
+          cy={dot.y}
+          r="8"
+          fill={dot.colour}
+          stroke="#fff"
+          strokeWidth="2"
+        />
+      ))}
       <text x={PAD.left + 8} y={PAD.top + 8} fill="#c3d3e6" fontSize="13">
         Water in the air, g/kg
       </text>
@@ -321,6 +290,56 @@ function Chart({
         Air temperature, °C
       </text>
     </svg>
+  );
+}
+
+/** Says what each mark is, with its reading. Kept outside the chart so it can never cover anything. */
+function ChartKey({ resource, v }: { resource: PsychrometricPracticeResource; v: PracticeValues }) {
+  const reading = (t: number, rh: number) => `${t} °C, ${humidityRatio(t, rh).toFixed(1)} g/kg`;
+  const two = v.t2 !== undefined && v.rh2 !== undefined;
+  const items = [
+    {
+      name: two ? resource.names[0] : 'This air',
+      value: reading(v.t, v.rh),
+      mark: <circle cx="8" cy="8" r="6.5" fill={FIRST} stroke="#fff" strokeWidth="1.5" />,
+    },
+  ];
+  if (v.t2 !== undefined && v.rh2 !== undefined) {
+    items.push({
+      name: resource.names[1],
+      value: reading(v.t2, v.rh2),
+      mark: <circle cx="8" cy="8" r="6.5" fill={SECOND} stroke="#fff" strokeWidth="1.5" />,
+    });
+  }
+  if (resource.mode === 'surface' && v.surface !== undefined) {
+    const dew = dewPoint(v.t, v.rh);
+    items.push(
+      {
+        name: 'Dew point',
+        value: `${dew.toFixed(1)} °C${dew < T[0] ? ', off the chart' : ''}`,
+        mark: <circle cx="8" cy="8" r="5" fill="#041426" stroke="#fff" strokeWidth="2" />,
+      },
+      {
+        name: 'Surface',
+        value: `${v.surface} °C`,
+        mark: <line x1="8" x2="8" y1="1" y2="15" stroke={SECOND} strokeWidth="3" />,
+      }
+    );
+  }
+  return (
+    <ul className="mb-3 flex flex-wrap gap-x-6 gap-y-1.5 text-sm">
+      {items.map((item) => (
+        <li key={item.name} className="flex items-center gap-2">
+          <svg viewBox="0 0 16 16" className="size-4 shrink-0" aria-hidden="true">
+            {item.mark}
+          </svg>
+          <span>
+            <strong className="font-semibold">{item.name}</strong>{' '}
+            <span className="text-[#c3d3e6] tabular-nums">{item.value}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -393,8 +412,11 @@ export function PsychrometricPractice({ resource }: { resource: PsychrometricPra
             <p className="mt-1 text-[#dbe8f6]">{answer.detail}</p>
           </div>
         </div>
-        <Chart resource={resource} v={values} size={NARROW} className="block @xl:hidden" />
-        <Chart resource={resource} v={values} size={WIDE} className="hidden @xl:block" />
+        <div>
+          <ChartKey resource={resource} v={values} />
+          <Chart resource={resource} v={values} size={NARROW} className="block @xl:hidden" />
+          <Chart resource={resource} v={values} size={WIDE} className="hidden @xl:block" />
+        </div>
       </div>
     </div>
   );
