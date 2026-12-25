@@ -1526,6 +1526,69 @@
       "source": "blender",
       "credit": "CARSI original 3D scene, scripts/blender/carsi_cutaway.py",
       "alt": "Contained room with airborne particles lit up as they drift from a damp wall towards a ducted air scrubber"
+    },
+    {
+      "src": "/courses/introduction-to-psychrometry-science-and-calculations/images/cover.webp",
+      "kind": "image",
+      "source": "blender",
+      "credit": "CARSI 3D model, scripts/blender/psychrometry_lessons.py",
+      "alt": "A cutaway room with wet floorboards: air sweeps across the floor and along the wall into a dehumidifier."
+    },
+    {
+      "src": "/courses/introduction-to-psychrometry-science-and-calculations/images/m1-read-the-air.webp",
+      "kind": "image",
+      "source": "blender",
+      "credit": "CARSI 3D model, scripts/blender/psychrometry_lessons.py",
+      "alt": "Two clear boxes of air on damp floorboards. The box at 18 °C holds far fewer water drops than the box at 28 °C, although both are at 70 percent relative humidity."
+    },
+    {
+      "src": "/courses/introduction-to-psychrometry-science-and-calculations/images/m1-dew-point.webp",
+      "kind": "image",
+      "source": "blender",
+      "credit": "CARSI 3D model, scripts/blender/psychrometry_lessons.py",
+      "alt": "An infrared thermometer on a stand aims a red dot at a window pane covered in condensation, with water running down the glass."
+    },
+    {
+      "src": "/courses/introduction-to-psychrometry-science-and-calculations/images/m2-vapour-pull.webp",
+      "kind": "image",
+      "source": "blender",
+      "credit": "CARSI 3D model, scripts/blender/psychrometry_lessons.py",
+      "alt": "A wet timber floor divided by a sheet of glass. On the left, under crowded water drops, short wisps of vapour rise. On the right, under clear air, tall streams of vapour rise."
+    },
+    {
+      "src": "/courses/introduction-to-psychrometry-science-and-calculations/images/m2-water-removed.webp",
+      "kind": "image",
+      "source": "blender",
+      "credit": "CARSI 3D model, scripts/blender/psychrometry_lessons.py",
+      "alt": "A blue dehumidifier on damp floorboards. Blue streams carrying water drops flow into it, orange streams flow out of the back, and a hose fills a clear container with water."
+    },
+    {
+      "src": "/courses/introduction-to-psychrometry-science-and-calculations/images/m3-windows.webp",
+      "kind": "image",
+      "source": "blender",
+      "credit": "CARSI 3D model, scripts/blender/psychrometry_lessons.py",
+      "alt": "A room at night with one window open. Blue streams of air carrying water drops pour in through the window and spread across the timber floor."
+    },
+    {
+      "src": "/courses/introduction-to-psychrometry-science-and-calculations/images/m3-balance.webp",
+      "kind": "image",
+      "source": "blender",
+      "credit": "CARSI 3D model, scripts/blender/psychrometry_lessons.py",
+      "alt": "A room seen from above. An air mover sweeps air across wet floorboards to a second air mover, which sends it along the wet wall into a dehumidifier."
+    },
+    {
+      "src": "/courses/introduction-to-psychrometry-science-and-calculations/images/m4-instruments.webp",
+      "kind": "image",
+      "source": "blender",
+      "credit": "CARSI 3D model, scripts/blender/psychrometry_lessons.py",
+      "alt": "Two handheld meters side by side on a timber bench, both showing 24.0 °C but one showing 72.0 percent and the other 68.0 percent, beside a data logger and an infrared thermometer."
+    },
+    {
+      "src": "/courses/introduction-to-psychrometry-science-and-calculations/images/m4-drying-log.webp",
+      "kind": "image",
+      "source": "blender",
+      "credit": "CARSI 3D model, scripts/blender/psychrometry_lessons.py",
+      "alt": "Five clear tanks in a row on damp floorboards, labelled day 1 to day 5, with the water level dropping steadily from full to almost empty."
     }
   ]
 }

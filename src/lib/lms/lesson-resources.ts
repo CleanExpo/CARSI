@@ -1,4 +1,8 @@
 import { parseInteractiveLessonResource } from '@/lib/lms/interactive-experience-parse';
+import {
+  parsePsychrometricPractice,
+  type PsychrometricPracticeResource,
+} from '@/lib/lms/psychrometric-practice';
 
 /**
  * Lesson resource types shared by the lesson detail API route and the LMS
@@ -22,6 +26,11 @@ import { parseInteractiveLessonResource } from '@/lib/lms/interactive-experience
  * Interactive restoration pilot — inline activities via registry id:
  *
  *   { "kind": "interactive", "label": "…", "experienceId": "water-damage-module-3-pilot" }
+ *
+ * Psychrometric practice: a live chart and calculator inside the lesson. A lesson that carries one
+ * is shown in the field lesson layout (`FieldLesson`); see `psychrometric-practice.ts`:
+ *
+ *   { "kind": "psychrometric-practice", "mode": "removal", "task": "…", "presets": [ … ] }
  *
  * Plain link resources carry no `kind` so existing data keeps working, and
  * `extractQuizIdFromLesson` (which only reads `url`) is unaffected.
@@ -72,7 +81,12 @@ export interface LinkResource {
   url?: string;
 }
 
-export type LessonResource = LinkResource | FlashcardResource | SlidesResource | InteractiveLessonResource;
+export type LessonResource =
+  | LinkResource
+  | FlashcardResource
+  | SlidesResource
+  | InteractiveLessonResource
+  | PsychrometricPracticeResource;
 
 export function isFlashcardResource(
   resource: LessonResource
@@ -101,6 +115,12 @@ export function isInteractiveLessonResource(
     (resource as InteractiveLessonResource).kind === 'interactive' &&
     Boolean((resource as InteractiveLessonResource).experience?.activities?.length)
   );
+}
+
+export function isPsychrometricPractice(
+  resource: LessonResource
+): resource is PsychrometricPracticeResource {
+  return (resource as PsychrometricPracticeResource).kind === 'psychrometric-practice';
 }
 
 function parseFlashcards(raw: unknown): FlashcardCard[] {
@@ -199,6 +219,11 @@ export function parseLessonResources(raw: unknown): LessonResource[] {
       if (parsed) {
         out.push(parsed);
       }
+      continue;
+    }
+    if (o.kind === 'psychrometric-practice') {
+      const practice = parsePsychrometricPractice(item);
+      if (practice) out.push(practice);
       continue;
     }
     if (typeof o.url === 'string' && o.url) {
