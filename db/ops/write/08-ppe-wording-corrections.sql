@@ -48,8 +48,13 @@ BEGIN
        $t$Gloves that stop short of the coverall cuff, leaving the wrist exposed.$t$),
       (10, 'add62c68-73e6-44d2-ac95-c739da3bfd69'::uuid,
        $t$run through the basics: respirator removed and bagged or disposed of correctly, eye protection wiped down and stored in a case, helmet inspected and stowed, hearing protection in its container, coveralls removed in the transition zone and bagged as contaminated waste, gloves off last using the inside-out technique.$t$,
-       $t$run through the basics. Follow the site decontamination procedure. Take the respirator off last, once you are in clean air, then wash your hands. Bag and dispose of single-use gear as the procedure says. For gear you will use again, wear fresh gloves and follow the maker's cleaning instructions. Never wash filters or cartridges. Store everything clean and dry, then wash your hands again.$t$)
+       $t$run through the basics. Follow the site decontamination procedure, and keep your respirator on until contaminated clothing and gloves are off and bagged and you are in clean air. Then wash your hands.$t$)
     ) AS v(row_no, lesson_id, old_text, new_text);
+
+  -- Lock the course before its lessons, the order the course editor uses, so a save made at the
+  -- same moment waits for this run or this run waits for it.
+  PERFORM 1 FROM lms_courses
+    WHERE slug = 'introduction-to-using-personal-protective-equipment' FOR UPDATE;
 
   FOR r IN SELECT * FROM ppe_wording LOOP
     SELECT l.content_body INTO body
