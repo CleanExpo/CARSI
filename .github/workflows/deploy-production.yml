@@ -16,7 +16,8 @@ name: Deploy Production
 #      required check in that run passed (PR or branch runs on the same SHA do not count),
 #   3. asks DigitalOcean to build main and watches the deployment: if DigitalOcean resolved
 #      any commit other than the checked one (main moved after the checks), the deployment is
-#      cancelled before it goes live and the job fails,
+#      cancelled before it goes live and the job fails. A status reply that cannot be read is
+#      asked for again until the 30-minute limit, then the job fails saying the state is unknown,
 #   4. waits until https://carsi.com.au/api/health reports the new commit,
 #   5. job live-smoke: runs the read-only Playwright smoke of the LIVE site
 #      (`npm run test:smoke:live`, e2e/live-smoke.live.ts, config/playwright.live.config.ts) at
@@ -191,15 +192,25 @@ jobs:
             deadline=$((SECONDS + 1800))
             last=""
             while :; do
-              info=$(doctl apps get-deployment "$DO_APP_ID" "$dep" -o json | jq -r '[.[0].phase // "", .[0].services[0].source_commit_hash // ""] | @tsv')
-              phase=$(cut -f1 <<<"$info")
-              commit=$(cut -f2 <<<"$info")
-              [ "$info" != "$last" ] && echo "deployment $dep: phase=$phase commit=${commit:-unresolved}"
+              # An unreadable reply (doctl failed, or it is not a deployment with a phase or a commit) means
+              # "ask again", never live and never failed: stopping here would leave the build unwatched
+              # (GP-884, 25/12/2026). The 30 minutes below are the limit. The reply is never printed.
+              if reply=$(doctl apps get-deployment "$DO_APP_ID" "$dep" -o json) &&
+                info=$(jq -er '.[0] | [.phase // "", .services[0].source_commit_hash // ""]
+                  | select(all(type == "string") and any(. != "")) | @tsv' <<<"$reply" 2>/dev/null); then
+                phase=$(cut -f1 <<<"$info")
+                commit=$(cut -f2 <<<"$info")
+                [ "$info" != "$last" ] && echo "deployment $dep: phase=$phase commit=${commit:-unresolved}"
+                decision=$(node scripts/ci/production-deploy-gate.mjs decide "$SHA" "$phase" "$commit")
+              else
+                info=unreadable
+                decision=unreadable
+                [ "$info" != "$last" ] && echo "::warning::DigitalOcean's status reply for deployment $dep could not be read; asking again."
+              fi
               last="$info"
-              decision=$(node scripts/ci/production-deploy-gate.mjs decide "$SHA" "$phase" "$commit")
               case "$decision" in
                 live) break ;;
-                wait) ;;
+                wait | unreadable) ;;
                 cancel)
                   echo "::error::DigitalOcean resolved $commit, not the checked commit $SHA (main moved after the checks). Cancelling deployment $dep before it goes live."
                   curl -fsS -o /dev/null -X POST -H "Authorization: Bearer $DO_TOKEN" \
@@ -211,6 +222,12 @@ jobs:
                   exit 1 ;;
               esac
               if [ "$SECONDS" -ge "$deadline" ]; then
+                if [ "$decision" = unreadable ]; then
+                  msg="RELEASE STATE UNKNOWN: after 30 minutes DigitalOcean's status reply for deployment $dep still cannot be read. It may or may not be live; check $HEALTH_URL and the DigitalOcean Activity tab."
+                  echo "### $msg" >> "$GITHUB_STEP_SUMMARY"
+                  echo "::error::$msg"
+                  exit 1
+                fi
                 echo "::error::deployment $dep still $phase after 30 minutes"
                 exit 1
               fi

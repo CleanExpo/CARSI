@@ -391,6 +391,188 @@ describe('deploy job when the gate refuses', () => {
     expect(run.doctl).not.toContain('create-deployment');
   });
 
+  // GP-884 (25/12/2026, run 51742512308): one status read during the build came back as doctl's error
+  // object instead of a list, jq stopped the step, and a release that did go live showed as failed
+  // with its live smoke skipped. These RUN the release step against a scripted list of replies.
+  describe('watching the deployment when DigitalOcean gives an unreadable reply (GP-884)', () => {
+    const OTHER = 'a'.repeat(40);
+    /** Reconstructed, not captured (the run's log holds no reply body): doctl's `-o json` error shape,
+     *  `outputErrors` in its commands/errors.go, printed on stdout with exit code 1. */
+    const ERROR_OBJECT =
+      '{"errors":[{"detail":"GET https://api.digitalocean.com/v2/apps/app-under-test/deployments/dep-2: 503 Service Unavailable"}]}';
+    const status = (phase: string, commit = '') =>
+      JSON.stringify([
+        { id: 'dep-2', phase, services: [{ name: 'carsi', source_commit_hash: commit }] },
+      ]);
+    type Reply = string | { body: string; exit: number };
+    const failedRead: Reply = { body: ERROR_OBJECT, exit: 1 };
+
+    /** Each read takes the next reply; the last one repeats. The time limit is `limitSeconds`. */
+    function watch(replies: Reply[], limitSeconds = 60) {
+      const script = steps.find((s) => s.id === 'release')?.run ?? '';
+      expect(script).toContain('SECONDS + 1800');
+      const dir = mkdtempSync(join(tmpdir(), 'deploy-watch-'));
+      const bin = join(dir, 'bin');
+      mkdirSync(bin);
+      const calls = join(dir, 'calls');
+      const reads = join(dir, 'reads');
+      const summary = join(dir, 'summary.md');
+      const output = join(dir, 'output');
+      for (const file of [calls, reads, summary, output]) writeFileSync(file, '');
+      replies.forEach((reply, i) => {
+        const { body, exit } = typeof reply === 'string' ? { body: reply, exit: 0 } : reply;
+        writeFileSync(join(dir, `reply-${i + 1}`), body);
+        writeFileSync(join(dir, `exit-${i + 1}`), String(exit));
+      });
+      const stub = (name: string, body: string) =>
+        writeFileSync(join(bin, name), `#!/bin/sh\n${body}\n`, { mode: 0o755 });
+      stub('gh', `echo ${HEAD}`);
+      stub('sleep', 'exit 0');
+      stub('curl', `echo "curl $*" >> '${calls}'`);
+      stub(
+        'doctl',
+        `case "$*" in
+          "apps get-deployment "*)
+            echo read >> '${reads}'
+            n=$(($(wc -l < '${reads}')))
+            [ "$n" -le ${replies.length} ] || n=${replies.length}
+            cat "${dir}/reply-$n"
+            exit "$(cat "${dir}/exit-$n")" ;;
+          "apps get "*) echo '[{"active_deployment":{"id":"dep-1","services":[{"source_commit_hash":"${OLD}"}]}}]' ;;
+          *) echo dep-2 ;;
+        esac`
+      );
+      // The real decision rules; only the wait for the live site is a stub.
+      stub(
+        'node',
+        `if [ "$2" = wait-health ]; then echo "wait-health $3" >> '${calls}'; exit 0; fi\nexec '${process.execPath}' "$@"`
+      );
+      const result = spawnSync(
+        'bash',
+        ['-e', '-c', script.replace('SECONDS + 1800', `SECONDS + ${limitSeconds}`)],
+        {
+          cwd: root,
+          encoding: 'utf8',
+          timeout: 14_000,
+          env: {
+            PATH: `${bin}:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin`,
+            SHA: HEAD,
+            FORCE: 'false',
+            DO_TOKEN: 'not-a-token',
+            GH_TOKEN: 'not-a-token',
+            DO_APP_ID: 'app-under-test',
+            HEALTH_URL: 'https://carsi.com.au/api/health',
+            GITHUB_REPOSITORY: 'CleanExpo/CARSI',
+            GITHUB_OUTPUT: output,
+            GITHUB_STEP_SUMMARY: summary,
+          },
+        }
+      );
+      return {
+        status: result.status,
+        log: result.stdout + result.stderr,
+        summary: readFileSync(summary, 'utf8'),
+        calls: readFileSync(calls, 'utf8'),
+        reads: readFileSync(reads, 'utf8').split('\n').length - 1,
+      };
+    }
+
+    /** GitHub's own rule for the live-smoke job, given how the release step ended. */
+    function smokeRuns(releaseStatus: number | null) {
+      const condition = String(wf.jobs['live-smoke'].if)
+        .replace('needs.deploy.result', JSON.stringify(releaseStatus === 0 ? 'success' : 'failure'))
+        .replace('needs.deploy.outputs.deploy', "'true'")
+        .replace(/==/g, '===');
+      expect(condition).toMatch(/^[\s\w"'=&]+$/);
+      return Function(`return (${condition});`)() as boolean;
+    }
+
+    it.each<[string, Reply]>([
+      ["doctl's error object, exit 1 (the fault of 25/12/2026)", failedRead],
+      ['an error object with exit 0', ERROR_OBJECT],
+      ['nothing at all', ''],
+      ['a failed read that prints nothing', { body: '', exit: 1 }],
+      ['text that is not JSON', '<html>502 Bad Gateway</html>'],
+      ['a reply cut short', '[{"phase":"ACTIVE","services":[{"source_com'],
+      ['an empty list', '[]'],
+      ['null', 'null'],
+      ['a list of the wrong thing', '["ACTIVE"]'],
+      ['a deployment with no phase or commit', '[{}]'],
+      ['a good-looking reply from a failed read', { body: status('ACTIVE', HEAD), exit: 1 }],
+    ])('asks again after an unreadable reply, then runs the live smoke: %s', (_name, bad) => {
+      const run = watch([status('BUILDING', HEAD), bad, status('ACTIVE', HEAD)]);
+      expect(run.log).toContain('could not be read');
+      expect(run.status).toBe(0);
+      expect(run.reads).toBe(3);
+      expect(run.calls).toBe(`wait-health ${HEAD}\n`);
+      expect(run.summary).toContain(`LIVE: https://carsi.com.au/api/health reports ${HEAD}`);
+      expect(smokeRuns(run.status)).toBe(true);
+    });
+
+    it('keeps watching through a long run of unreadable replies, and warns once for the run', () => {
+      const run = watch([...Array<Reply>(8).fill(failedRead), status('ACTIVE', HEAD)]);
+      expect(run.status).toBe(0);
+      expect(run.log.match(/::warning::/g)).toHaveLength(1);
+    });
+
+    it('never prints an unreadable reply: the real one carries the app settings', () => {
+      const run = watch([
+        `[{"phase":"BUILDING","spec":{"envs":[{"value":"PLANTED-VALUE"}]},"serv`,
+        '["PLANTED-VALUE"]',
+        '[{"phase":{"x":"PLANTED-VALUE"}}]',
+        { body: '[{"spec":"PLANTED-VALUE"}]', exit: 1 },
+        status('ACTIVE', HEAD),
+      ]);
+      expect(run.status).toBe(0);
+      expect(run.reads).toBe(5);
+      expect(run.log + run.summary).not.toContain('PLANTED-VALUE');
+      expect(run.log).not.toContain('jq:');
+    });
+
+    it('still cancels a wrong commit first seen after an unreadable reply', () => {
+      const run = watch([failedRead, status('BUILDING', OTHER)]);
+      expect(run.status).toBe(1);
+      expect(run.calls).toMatch(/^curl .*-X POST .*\/deployments\/dep-2\/cancel\n$/);
+      expect(smokeRuns(run.status)).toBe(false);
+    });
+
+    it('still cancels a wrong commit when the reply names it but has no phase', () => {
+      const run = watch([status('', OTHER)]);
+      expect(run.status).toBe(1);
+      expect(run.calls).toContain('/deployments/dep-2/cancel');
+    });
+
+    it.each([
+      ['ERROR', HEAD],
+      ['CANCELED', ''],
+      ['ACTIVE', OTHER],
+      ['ACTIVE', ''],
+    ])('still fails when the deployment is %s "%s" after an unreadable reply', (phase, commit) => {
+      const run = watch([failedRead, status(phase, commit)]);
+      expect(run.status).toBe(1);
+      expect(run.log).toContain(`ended as ${phase}`);
+      expect(run.calls).toBe('');
+      expect(smokeRuns(run.status)).toBe(false);
+    });
+
+    it('never counts unreadable replies as live: at the time limit it fails and says it does not know', () => {
+      const run = watch([failedRead], 3);
+      expect(run.status).toBe(1);
+      expect(run.reads).toBeGreaterThan(1);
+      expect(run.log).toContain('::error::RELEASE STATE UNKNOWN');
+      expect(run.summary).toContain('RELEASE STATE UNKNOWN');
+      expect(run.summary).not.toContain('LIVE:');
+      expect(run.calls).toBe('');
+      expect(smokeRuns(run.status)).toBe(false);
+    });
+
+    it('still names the phase when a readable deployment runs out of time', () => {
+      const run = watch([status('BUILDING', HEAD)], 3);
+      expect(run.status).toBe(1);
+      expect(run.log).toContain('still BUILDING after 30 minutes');
+    });
+  });
+
   it('names the commit whose CI finished in the run title, not the head of main (refused runs were misread)', () => {
     expect(String(wf['run-name'])).toContain('github.event.workflow_run.head_sha');
   });
