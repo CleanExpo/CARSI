@@ -7,7 +7,7 @@ name: Live Release Watch
 #   key     once a day, 7:47 am Brisbane: does DigitalOcean still accept the release key? Read only.
 #
 # A problem opens ONE GitHub issue, assigned to the owner, and the same check closes it when it is
-# fixed. Exit 2 ("could not look") turns the run red but opens no issue.
+# fixed. Not being able to look, three times in a row, opens an issue of its own.
 # It never deploys. The rules live in scripts/ci/production-deploy-gate.mjs and are unit-tested.
 
 on:
@@ -35,7 +35,7 @@ jobs:
     name: Live runs the newest merge
     if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 */3 * * *'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -48,7 +48,7 @@ jobs:
     name: DigitalOcean accepts the release key
     if: github.event_name == 'workflow_dispatch' || github.event.schedule == '47 21 * * *'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     # The only place the key can be read; its branch policy allows main only.
     environment: production-deploy
     steps:

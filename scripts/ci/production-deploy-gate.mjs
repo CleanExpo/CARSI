@@ -11,8 +11,8 @@
  *   decide <sha> <phase> <commit>   print wait|cancel|live|failed for an in-flight deployment
  *   wait-health <sha> [secs]        exit 0 once HEALTH_URL reports build.commit === <sha>
  *   key                             exit 0 only when DigitalOcean accepts DO_TOKEN for DO_APP_ID
- *   behind                          exit 0 when live runs the head of main, or main moved only
- *                                   recently; 1 when live has fallen behind; 2 when it cannot tell
+ *   behind                          exit 0 only when live runs the head of main; 1 when a merge has
+ *                                   waited too long; 2 when it cannot tell; 3 when still on its way
  *
  * Fail closed: a missing, skipped, cancelled or still-running check is not a pass, and an
  * unreachable or unparseable health response is not a match.
@@ -132,6 +132,11 @@ export function keyVerdict(status) {
   return { ok: false, code: 2, message: `Could not check the release key: DigitalOcean answered ${status}.` };
 }
 
+/** A DigitalOcean key is one unbroken word. Anything else was pasted wrongly and is never sent or shown. */
+export function keyLooksRight(token) {
+  return /^[\w-]{20,}$/.test(token ?? '');
+}
+
 /** Time a merge is given to pass CI and go live before live counts as behind. */
 export const RELEASE_GRACE_MINUTES = 120;
 
@@ -139,21 +144,33 @@ export const RELEASE_GRACE_MINUTES = 120;
  * Is the live site running the head of main? A failed or refused deploy leaves it behind, and the
  * red run is easy to miss, so this asks the live site itself.
  *
- * @param {{mainSha: string, liveSha: string|null, mergedAt: string, now: number}} state
+ * `waitingSince` is when GitHub recorded the push of the OLDEST merge that is not live, so a newer
+ * merge never restarts the clock.
+ *
+ * @param {{mainSha: string, liveSha: string|null, waitingSince: string|null, now: number}} state
  */
-export function behindVerdict({ mainSha, liveSha, mergedAt, now }) {
-  const minutes = Math.floor((now - Date.parse(mergedAt)) / 60_000);
-  if (!SHA_RE.test(mainSha ?? '') || !liveSha || !Number.isFinite(minutes)) {
+export function behindVerdict({ mainSha, liveSha, waitingSince, now }) {
+  if (SHA_RE.test(mainSha ?? '') && mainSha === liveSha) {
+    return { code: 0, message: `Live runs the newest merge (${mainSha.slice(0, 7)}).` };
+  }
+  const minutes = Math.floor((now - Date.parse(waitingSince ?? '')) / 60_000);
+  if (!SHA_RE.test(mainSha ?? '') || !liveSha || !(minutes >= -5)) {
     return { code: 2, message: 'Could not tell whether the live site is up to date.' };
   }
-  if (mainSha === liveSha) return { code: 0, message: `Live runs the newest merge (${mainSha.slice(0, 7)}).` };
   if (minutes < RELEASE_GRACE_MINUTES) {
-    return { code: 0, message: `Merge ${mainSha.slice(0, 7)} is ${minutes} minutes old and still on its way.` };
+    return { code: 3, message: `A merge from ${minutes} minutes ago is still on its way to the live site.` };
   }
   return {
     code: 1,
-    message: `LIVE IS BEHIND: ${mainSha.slice(0, 7)} was merged ${minutes} minutes ago, but carsi.com.au still runs ${liveSha.slice(0, 7)}. Open the newest "Deploy Production" run to see why.`,
+    message: `LIVE IS BEHIND: a merge has waited ${minutes} minutes and carsi.com.au still runs ${liveSha.slice(0, 7)}, not ${mainSha.slice(0, 7)}. Open the newest "Deploy Production" run to see why.`,
   };
+}
+
+/** When GitHub recorded the first push to main among the commits that are not live yet, or null. */
+export function firstPushTime(waitingShas, mainPushRuns) {
+  const waiting = new Set(waitingShas);
+  const times = mainPushRuns.filter((run) => waiting.has(run.head_sha)).map((run) => run.created_at);
+  return times.sort()[0] ?? null;
 }
 
 async function getJson(url, token) {
@@ -176,7 +193,7 @@ async function listAll(url, key, token) {
 
 /** Prints the verdict for people and for the run summary, and returns its exit code. */
 function report({ code, message }) {
-  if (code === 0) console.log(message);
+  if (code === 0 || code === 3) console.log(message);
   else console.log(`::error::${message}`);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### ${message}\n`);
   return code;
@@ -186,10 +203,22 @@ async function main([mode, sha, secs, ...rest]) {
   if (mode === 'key') {
     const { DO_TOKEN: token, DO_APP_ID: app } = process.env;
     if (!app) throw new Error('DO_APP_ID must be set');
-    // An empty secret is refused by DigitalOcean too; ask with it anyway so the answer is the same.
-    const res = await fetch(`https://api.digitalocean.com/v2/apps/${app}`, {
-      headers: { authorization: `Bearer ${token ?? ''}` },
-    });
+    if (!keyLooksRight(token)) {
+      return report({
+        code: 1,
+        message:
+          'The release key is missing or was pasted wrongly. Nothing can go live until Phill replaces it. Steps: .github/SECRETS.md, section 3.',
+      });
+    }
+    let res;
+    try {
+      res = await fetch(`https://api.digitalocean.com/v2/apps/${app}`, {
+        headers: { authorization: `Bearer ${token}` },
+      });
+    } catch {
+      // Never print the error itself: it can quote the request, and the request carries the key.
+      return report({ code: 2, message: 'Could not check the release key: DigitalOcean did not answer.' });
+    }
     // The body carries the app's settings, so it is never read or printed.
     await res.body?.cancel();
     return report(keyVerdict(res.status));
@@ -198,12 +227,25 @@ async function main([mode, sha, secs, ...rest]) {
   if (mode === 'behind') {
     const { GITHUB_REPOSITORY: repo, GH_TOKEN: token, HEALTH_URL: url } = process.env;
     if (!repo || !token || !url) throw new Error('GITHUB_REPOSITORY, GH_TOKEN and HEALTH_URL must be set');
-    const head = await getJson(`https://api.github.com/repos/${repo}/commits/main`, token);
-    const res = await fetch(url, { headers: { 'cache-control': 'no-cache' } });
-    const liveSha = res.ok ? healthCommit(await res.json()) : null;
-    return report(
-      behindVerdict({ mainSha: head.sha, liveSha, mergedAt: head.commit.committer.date, now: Date.now() })
-    );
+    const api = `https://api.github.com/repos/${repo}`;
+    const mainSha = (await getJson(`${api}/commits/main`, token)).sha;
+    let liveSha = null;
+    try {
+      const res = await fetch(url, { headers: { 'cache-control': 'no-cache' } });
+      liveSha = res.ok ? healthCommit(await res.json()) : null;
+    } catch {
+      // Unreadable: behindVerdict says it could not tell.
+    }
+    let waitingSince = null;
+    if (liveSha && liveSha !== mainSha) {
+      const { commits } = await getJson(`${api}/compare/${liveSha}...${mainSha}`, token);
+      const { workflow_runs: runs } = await getJson(
+        `${api}/actions/workflows/ci.yml/runs?event=push&branch=main&per_page=100`,
+        token,
+      );
+      waitingSince = firstPushTime(commits.map((commit) => commit.sha), runs);
+    }
+    return report(behindVerdict({ mainSha, liveSha, waitingSince, now: Date.now() }));
   }
 
   if (!SHA_RE.test(sha ?? '')) throw new Error(`expected a full 40-character commit SHA, got "${sha}"`);

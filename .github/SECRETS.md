@@ -1,6 +1,6 @@
 # GitHub Secrets Reference
 
-**Important**: NodeJS-Starter-V1 works completely without any GitHub secrets. This document lists optional secrets you can add to enable specific features.
+**Important**: local development and the CI checks work without any GitHub secrets. Releasing to carsi.com.au does not: it needs the release key in section 3. Everything else here is optional.
 
 ---
 
@@ -8,13 +8,13 @@
 
 | Secret | Status | Enables | When to Add |
 |--------|--------|---------|-------------|
-| *None required* | ✅ | Local development, CI/CD | **Never** - works without secrets |
+| *None required* | ✅ | Local development and CI checks | **Never** - works without secrets |
 | `SNYK_TOKEN` | 🟡 Optional | Advanced security scanning | When you want Snyk reports |
 | `CODECOV_TOKEN` | 🟡 Optional | Coverage trend tracking | When you want historical coverage |
 | `DIGITALOCEAN_ACCESS_TOKEN` | 🔴 Required | Every release to carsi.com.au | Now, and before it expires |
 | `VERCEL_TOKEN` | 🟡 Optional | Frontend deployment | When deploying frontend (if not using GitHub integration) |
 
-**Default behavior**: All workflows run successfully without any secrets.
+**Default behaviour**: the CI checks run without any secrets. Deploy Production needs the release key.
 
 ---
 
@@ -148,12 +148,17 @@ Release Watch checks this key every morning and opens a GitHub issue when it is 
 
 **To replace it (Phill only; agents never create, enter or see keys):**
 1. Open https://cloud.digitalocean.com/account/api/tokens and click **Generate New Token**.
-2. Name it `CARSI release`. Choose the longest expiration offered. Choose **Full Access**. (It must read
-   the app, start a deployment and cancel one. A narrower set has not been proven to do all three.)
-3. Click **Generate Token** and copy it. It is shown once.
-4. Open https://github.com/CleanExpo/CARSI/settings/environments and click **production-deploy**.
-5. Under Environment secrets, edit **DIGITALOCEAN_ACCESS_TOKEN**, paste, and save.
-6. Merge the next pull request, or open the failed "Deploy Production" run and click **Re-run jobs**.
+2. Name it `CARSI release`. For Expiration choose **1 year**, or the longest offered.
+3. For Scopes choose **Custom Scopes**, find **app**, and tick **read** and **update**. Accept anything it
+   says those two also need. (DigitalOcean's API specification asks for `app:read` to look at the app and
+   `app:update` to start or cancel a deployment. Nothing else is used.)
+4. Click **Generate Token** and copy it. It is shown once.
+5. Open https://github.com/CleanExpo/CARSI/settings/environments and click **production-deploy**.
+6. Under Environment secrets, edit **DIGITALOCEAN_ACCESS_TOKEN**, paste, and save.
+7. Open https://github.com/CleanExpo/CARSI/actions/workflows/deploy-production.yml, click **Run workflow**,
+   and click the green **Run workflow** button. (Do not re-run an old failed run: it can only release the
+   old commit, and is refused once main has moved on.)
+8. When that run is green the site is up to date. It says so on its summary: "LIVE: ... reports ...".
 
 ---
 

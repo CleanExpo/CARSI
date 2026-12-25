@@ -10,7 +10,9 @@ import {
   behindVerdict,
   deploymentDecision,
   evaluateRequiredChecks,
+  firstPushTime,
   healthCommit,
+  keyLooksRight,
   keyVerdict,
   mainPushRunVerdict,
 } from '../../../scripts/ci/production-deploy-gate.mjs';
@@ -532,6 +534,19 @@ describe('release key (25/12/2026: it had stopped working and a merge silently s
     );
   });
 
+  it('never sends or prints a key that was pasted wrongly', () => {
+    expect(keyLooksRight(`dop_v1_${'a1'.repeat(32)}`)).toBe(true);
+    const wrong = ['', undefined, 'short', `${'a'.repeat(40)}\nSECRET-LINE`, `${'a'.repeat(40)} b`];
+    for (const token of wrong) expect(keyLooksRight(token)).toBe(false);
+    const run = spawnSync('node', [join(root, 'scripts/ci/production-deploy-gate.mjs'), 'key'], {
+      encoding: 'utf8',
+      env: { PATH: process.env.PATH, DO_APP_ID: 'x', DO_TOKEN: `${'a'.repeat(40)}\nSECRET-LINE` },
+    });
+    expect(run.status).toBe(1);
+    expect(run.stdout + run.stderr).not.toContain('SECRET-LINE');
+    expect(run.stdout).toContain('pasted wrongly');
+  });
+
   it('is checked before the release tool is installed, and that tool is a fixed version', () => {
     const key = steps.findIndex((s) => s.run?.includes('production-deploy-gate.mjs key'));
     const doctl = steps.findIndex((s) => s.uses?.startsWith('digitalocean/action-doctl@'));
@@ -544,23 +559,36 @@ describe('release key (25/12/2026: it had stopped working and a merge silently s
 describe('behindVerdict', () => {
   const now = Date.parse('2026-12-25T06:00:00Z');
   const OTHER = 'b18fcc4f5f024cd9e2fa1a3483be1374a27fc0ea';
-  const merged = (minutes: number) => new Date(now - minutes * 60_000).toISOString();
+  const ago = (minutes: number) => new Date(now - minutes * 60_000).toISOString();
+  const at = (minutes: number) =>
+    behindVerdict({ mainSha: SHA, liveSha: OTHER, waitingSince: ago(minutes), now });
 
-  it('is fine when live runs the newest merge, however old', () => {
-    expect(behindVerdict({ mainSha: SHA, liveSha: SHA, mergedAt: merged(9999), now }).code).toBe(0);
+  it('is fine only when live runs the newest merge', () => {
+    expect(behindVerdict({ mainSha: SHA, liveSha: SHA, waitingSince: null, now }).code).toBe(0);
   });
 
-  it('allows a new merge time to go live, then calls it behind', () => {
-    const at = (minutes: number) =>
-      behindVerdict({ mainSha: SHA, liveSha: OTHER, mergedAt: merged(minutes), now });
-    expect(at(RELEASE_GRACE_MINUTES - 1).code).toBe(0);
-    expect(at(RELEASE_GRACE_MINUTES).code).toBe(1);
-    expect(at(RELEASE_GRACE_MINUTES).message).toContain('LIVE IS BEHIND');
+  it('gives a merge time to go live without calling it fine, then calls it behind', () => {
+    expect(at(RELEASE_GRACE_MINUTES - 1).code).toBe(3);
+    expect(at(RELEASE_GRACE_MINUTES)).toMatchObject({
+      code: 1,
+      message: expect.stringContaining('LIVE IS BEHIND'),
+    });
   });
 
-  it('never calls an unreadable site up to date', () => {
-    expect(behindVerdict({ mainSha: SHA, liveSha: null, mergedAt: merged(5), now }).code).toBe(2);
-    expect(behindVerdict({ mainSha: SHA, liveSha: OTHER, mergedAt: 'nonsense', now }).code).toBe(2);
+  it('never calls an unreadable site, or an impossible time, up to date', () => {
+    expect(behindVerdict({ mainSha: SHA, liveSha: null, waitingSince: ago(5), now }).code).toBe(2);
+    expect(behindVerdict({ mainSha: SHA, liveSha: OTHER, waitingSince: null, now }).code).toBe(2);
+    expect(at(-600).code).toBe(2);
+  });
+
+  it('counts from the oldest merge that is not live, so a newer merge never restarts the clock', () => {
+    const runs = [
+      { head_sha: 'new', created_at: ago(1) },
+      { head_sha: 'old', created_at: ago(300) },
+      { head_sha: 'already-live', created_at: ago(9000) },
+    ];
+    expect(firstPushTime(['old', 'new'], runs)).toBe(ago(300));
+    expect(firstPushTime(['unknown'], runs)).toBeNull();
   });
 });
 
@@ -576,21 +604,28 @@ describe('live-release-watch workflow', () => {
     }
   });
 
+  const marker = (kind: string) => `<!-- carsi-release-watch:${kind} -->`;
+  const bot = 'github-actions[bot]';
+  type Issue = { number: number; login: string; body: string; pull_request?: object };
+
   /** Runs the alert script with a stub check and a stub `gh` that records what it was asked to do. */
-  function alert(code: number, openTitles: string[]) {
+  function alert(code: number, open: Issue[]) {
     const dir = mkdtempSync(join(tmpdir(), 'release-alert-'));
     const calls = join(dir, 'calls');
     writeFileSync(calls, '');
+    const issues = open.map(({ login, ...rest }) => ({ ...rest, user: { login } }));
+    writeFileSync(join(dir, 'issues.json'), JSON.stringify(issues));
     writeFileSync(
-      join(dir, 'issues.json'),
-      JSON.stringify(openTitles.map((title, i) => ({ number: i + 7, title })))
+      join(dir, 'node'),
+      `#!/bin/sh\necho check >> '${calls}'\necho '::error::a problem'\nexit ${code}\n`,
+      {
+        mode: 0o755,
+      }
     );
-    writeFileSync(join(dir, 'node'), `#!/bin/sh\necho '::error::a problem'\nexit ${code}\n`, {
-      mode: 0o755,
-    });
     writeFileSync(
       join(dir, 'gh'),
-      `#!/bin/sh\ncase "$2" in list) cat '${dir}/issues.json' ;; *) echo "$2 $3" >> '${calls}' ;; esac\n`,
+      `#!/bin/sh\nif [ "$1" = api ]; then cat '${dir}/issues.json'; exit; fi\n` +
+        `case "$2" in create) echo "create $6" >> '${calls}' ;; *) echo "$2 $3" >> '${calls}' ;; esac\n`,
       { mode: 0o755 }
     );
     const result = spawnSync('bash', [join(root, 'scripts/ci/release-alert.sh'), 'key', 'Key'], {
@@ -599,22 +634,48 @@ describe('live-release-watch workflow', () => {
         PATH: `${dir}:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin`,
         GITHUB_REPOSITORY: 'CleanExpo/CARSI',
         RUN_URL: 'x',
+        RETRY_SECONDS: '0',
       },
     });
-    return { status: result.status, calls: readFileSync(calls, 'utf8').trim() };
+    const lines = readFileSync(calls, 'utf8').trim().split('\n');
+    return {
+      status: result.status,
+      checks: lines.filter((l) => l === 'check').length,
+      did: lines.filter((l) => l !== 'check'),
+    };
   }
+  const own = { number: 8, login: bot, body: `text ${marker('key')}` };
+  const ownUnreadable = { number: 9, login: bot, body: marker('key-unreadable') };
+  const notOurs = [
+    { number: 5, login: 'CleanExpo', body: marker('key') },
+    { number: 6, login: bot, body: 'Key' },
+    { number: 7, login: bot, body: marker('key'), pull_request: {} },
+  ];
 
   it('opens one issue for a problem, and never a second', () => {
-    expect(alert(1, [])).toEqual({ status: 1, calls: 'create --repo' });
-    expect(alert(1, ['Another', 'Key'])).toEqual({ status: 1, calls: '' });
+    expect(alert(1, notOurs)).toEqual({ status: 1, checks: 1, did: ['create Key'] });
+    expect(alert(1, [...notOurs, own])).toEqual({ status: 1, checks: 1, did: [] });
   });
 
-  it('closes its own issue when the check passes again, and no other', () => {
-    expect(alert(0, ['Another', 'Key'])).toEqual({ status: 0, calls: 'close 8' });
-    expect(alert(0, ['Another'])).toEqual({ status: 0, calls: '' });
+  it('closes only issues it opened itself when the check passes', () => {
+    expect(alert(0, [...notOurs, own, ownUnreadable])).toEqual({
+      status: 0,
+      checks: 1,
+      did: ['close 8', 'close 9'],
+    });
+    expect(alert(0, notOurs)).toEqual({ status: 0, checks: 1, did: [] });
   });
 
-  it('touches no issue when it could not look, but stays red', () => {
-    expect(alert(2, ['Key'])).toEqual({ status: 2, calls: '' });
+  it('leaves a real problem open while a new merge is still on its way', () => {
+    expect(alert(3, [own])).toEqual({ status: 0, checks: 1, did: [] });
+  });
+
+  it('tries three times, then says it cannot check, without touching the real problem', () => {
+    expect(alert(2, [own])).toEqual({
+      status: 2,
+      checks: 3,
+      did: ['create Release watch cannot check: Key'],
+    });
+    expect(alert(2, [own, ownUnreadable])).toEqual({ status: 2, checks: 3, did: [] });
   });
 });

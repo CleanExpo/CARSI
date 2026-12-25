@@ -34,6 +34,8 @@ then could not merge because #1545 touched the same files. So, every time:
   other, give one order, and say which will need a refresh after the one before it.
 - **After he merges:** follow "Deploy Production" to the end, then confirm `/api/health` reports the
   merged commit. Merged is not live. Then bring every other open PR of yours up to date with `main`.
+- **Pushing any branch can open a ready-to-merge PR by itself.** Open your own draft straight away, or
+  close the stray one.
 - **When a release fails:** read the log to the first real error before naming a cause or retrying.
 
 ## Rule files
