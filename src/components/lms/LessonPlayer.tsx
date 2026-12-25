@@ -12,6 +12,7 @@ import { DriveFileViewer } from '@/components/lms/DriveFileViewer';
 import { FieldLesson } from '@/components/lms/FieldLesson';
 import { FlashcardDeck } from '@/components/lms/FlashcardDeck';
 import { InteractiveExperiencePlayer } from '@/components/lms/interactive/InteractiveExperiencePlayer';
+import { LessonMediaPanel } from '@/components/lms/LessonMediaPanel';
 import { PsychrometricPractice } from '@/components/lms/PsychrometricPractice';
 import { SlideDeckViewer } from '@/components/lms/SlideDeckViewer';
 import { EnterpriseLessonContent } from '@/components/onboarding/EnterpriseLessonContent';
@@ -23,6 +24,7 @@ import { splitFieldLesson } from '@/lib/lms/field-lesson';
 import {
   isFlashcardResource,
   isInteractiveLessonResource,
+  isLessonMedia,
   isPsychrometricPractice,
   isSlidesResource,
   type LessonResource,
@@ -99,12 +101,21 @@ export function LessonPlayer({
   const slideResources = resources.filter(isSlidesResource);
   const interactiveExperiences = resources.filter(isInteractiveLessonResource);
   const practice = resources.filter(isPsychrometricPractice);
+  const lessonMedia = resources.filter(isLessonMedia);
+  const mediaPanels = lessonMedia.map((media) => (
+    <LessonMediaPanel
+      key={`${lesson.id}-${media.video.src}`}
+      media={media}
+      practiceHref={interactiveExperiences.length > 0 ? '#lesson-practice' : undefined}
+    />
+  ));
   const downloads = resources.filter(
     (r): r is { label?: string; url?: string } =>
       !isFlashcardResource(r) &&
       !isSlidesResource(r) &&
       !isInteractiveLessonResource(r) &&
       !isPsychrometricPractice(r) &&
+      !isLessonMedia(r) &&
       Boolean(r.url && r.label)
   );
   const enterprise = variant === 'enterprise';
@@ -135,6 +146,7 @@ export function LessonPlayer({
 
         <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,280px)] xl:items-start">
           <div className="min-w-0 space-y-6">
+            {mediaPanels}
             <div
               className={cn(
                 dash.panel,
@@ -160,6 +172,7 @@ export function LessonPlayer({
                 enterprise
               />
             ))}
+            {lessonMedia.length > 0 ? <div id="lesson-practice" className="scroll-mt-6" /> : null}
             {interactiveExperiences.map((exp, i) => (
               <InteractiveExperiencePlayer
                 key={`interactive-${i}`}
@@ -171,6 +184,7 @@ export function LessonPlayer({
                 initialServerProgress={initialInteractiveProgress}
                 enterprise
                 lessonCompleted={completed}
+                optional={exp.optional}
                 onAllComplete={onInteractivePilotComplete}
               />
             ))}
@@ -217,6 +231,8 @@ export function LessonPlayer({
         <ChapterEngagementBanner resources={resources} lessonTitle={lesson.title} />
       ) : null}
 
+      {mediaPanels}
+
       <PositionedContent lesson={lesson} initialPosition={initialPosition} onPositionChange={onPositionChange}>
         {field ? <FieldLesson title={lesson.title} sections={field} practice={practice} /> : null}
       </PositionedContent>
@@ -232,6 +248,7 @@ export function LessonPlayer({
       {flashcardDecks.map((deck, i) => (
         <FlashcardDeck key={`flashcards-${i}`} label={deck.label} cards={deck.cards} />
       ))}
+      {lessonMedia.length > 0 ? <div id="lesson-practice" className="scroll-mt-6" /> : null}
       {interactiveExperiences.map((exp, i) => (
         <InteractiveExperiencePlayer
           key={`interactive-${i}`}
@@ -242,6 +259,7 @@ export function LessonPlayer({
           learnerUserId={learnerUserId}
           initialServerProgress={initialInteractiveProgress}
           lessonCompleted={completed}
+          optional={exp.optional}
           onAllComplete={onInteractivePilotComplete}
         />
       ))}

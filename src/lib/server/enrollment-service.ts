@@ -140,7 +140,9 @@ async function assertLessonCompletionEvidence(
     if (!passed) throw new LessonCompletionEvidenceError('QUIZ_NOT_PASSED');
   }
 
-  const interactiveResources = mergedResources.filter(isInteractiveLessonResource);
+  const interactiveResources = mergedResources
+    .filter(isInteractiveLessonResource)
+    .filter((resource) => !resource.optional);
   if (interactiveResources.length === 0) return;
 
   const progressRow = await db.lmsLessonProgress.findUnique({

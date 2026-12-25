@@ -1,0 +1,279 @@
+{
+  "1": {
+    "title": "Protecting your lungs",
+    "scenes": [
+      {
+        "img": "11",
+        "key": "The danger is what you can't see",
+        "say": "This wall is full of mould, and the part that hurts you is floating in the air, too small to see. What sits on your face decides what ends up in your lungs."
+      },
+      {
+        "img": "13",
+        "key": "Surgical mask. P2. Half-face.",
+        "say": "Three things that look alike. The blue surgical mask catches what comes out of you. It doesn't seal, so dirty air slips around the sides. The P2 in the middle seals and filters. The half-face on the right does the same, with filters you can replace."
+      },
+      {
+        "img": "12",
+        "key": "Cover. Breathe in. It should hold.",
+        "say": "Now the check. Put both palms flat over the filters and breathe in gently. The mask should pull towards your face, and stay there. If it slips back, air is leaking in. Fix the straps and go again."
+      },
+      {
+        "img": "12",
+        "key": "One gap undoes the filter",
+        "say": "Think of a boat with one small hole. It doesn't matter how good the rest of the boat is. Stubble along your jaw is that hole. Clean shaven, or use a loose-fitting powered hood."
+      },
+      {
+        "img": "11",
+        "key": "Hard to breathe? Wet? Smell it? Out.",
+        "say": "If breathing gets harder, the mask gets wet, or you smell something you shouldn't, walk out and change it. Don't finish the wall first."
+      }
+    ],
+    "listen": [
+      "Protecting your lungs. Let's start with a homeowner. They open the front door wearing a blue mask from the chemist, and they offer you one too. It's kind. It's also the wrong tool. A surgical mask is there to catch droplets coming out of the person wearing it. It doesn't seal to your face, so when you breathe in, the air takes the easy way, around the edges.",
+      "On a water job the air can carry mould spores, fine dust, and droplets from dirty water. You can't see most of it, so you can't use your eyes to judge the risk. You use the job. Cutting out mouldy plasterboard? You need a respirator that seals and filters. In Australia and New Zealand the common starting point is a P2. A P2 filter catches at least ninety four per cent of fine test particles. A P3 filter catches more, but you only get P3 protection when it's fitted to a full-face respirator.",
+      "Here's a limit that catches people out. A particle filter stops particles. It does nothing for gas or vapour. If the safety data sheet for your product says vapour is a hazard, you need the cartridge it names, not just a better dust mask.",
+      "Now, two things that sound the same and aren't. A fit test and a fit check. A fit test is done by a trained person, with equipment, before you first rely on that make, model, style and size. It's repeated at least once a year, and whenever something could change the fit, like a different mask, big weight loss or dental work. It answers one question: can this mask ever seal on this face? A fit check is what you do yourself, every single time you put it on. It answers a different question: is it sealed right now? You need both. One never replaces the other.",
+      "Let's do the check together. Straps first. Snug, flat, not twisted. Next, the breathe-out check. Cover the outlet valve with your palm and breathe out gently. The mask should puff out a little and hold, with no air rushing past your eyes. Now the breathe-in check. Cover the filters, breathe in gently, and hold for a few seconds. The mask should pull in and stay in. If it doesn't, adjust it and start again. If it still doesn't seal, you don't go in.",
+      "What about a beard? Hair holds the mask off your skin, and even a day's growth can break the seal. The choices are to shave, or to use a powered respirator with a loose-fitting hood, which doesn't need to seal against your face.",
+      "One more job to picture. You open a wall in an older house and see board that might be asbestos. This isn't a moment for a better mask. Stop. Don't touch it, don't sweep it, keep people away, and get it assessed.",
+      "So, the short version. Pick the respirator for the job. Fit test once a year. Fit check every time. And when breathing gets harder, the mask gets wet, or you smell something you shouldn't, leave first, then change it."
+    ]
+  },
+  "2": {
+    "title": "Protecting your eyes and face",
+    "scenes": [
+      {
+        "img": "21",
+        "key": "Overhead work drips down",
+        "say": "You're under the house, spraying the joists above your head. Everything you spray up comes back down, and your eyes are right underneath."
+      },
+      {
+        "img": "22",
+        "key": "Glasses. Goggles. Face shield.",
+        "say": "Glasses stop things flying straight at you. Goggles seal all the way round, so splashes can't run in. A face shield covers your skin, but it's open underneath. That's why the shield goes over goggles, never instead of them."
+      },
+      {
+        "img": "21",
+        "key": "Choose for the worst moment",
+        "say": "Don't pick for the easy part of the job. Pick for the worst second of it, like the sprayer kicking back in a tight space."
+      },
+      {
+        "img": "23",
+        "key": "Splash? Rinse at least 15 minutes",
+        "say": "If a splash gets in, move fast. Start rinsing with cool running water, take contact lenses out, and keep going for at least fifteen minutes. Twenty is better. Time it, because fifteen minutes feels very long."
+      },
+      {
+        "img": "23",
+        "key": "AU 13 11 26 · NZ 0800 764 766",
+        "say": "While you rinse, someone else rings the Poisons line and reads them the label. In Australia it's 13 11 26. In New Zealand it's 0800 764 766."
+      }
+    ],
+    "listen": [
+      "Protecting your eyes and face. Picture rain on a car. Safety glasses are the windscreen. They stop what comes from the front. But if you lean your head out the side window, you still get wet. Glasses, even with side shields, are open at the edges. They suit light work where a splash is unlikely and low.",
+      "Goggles are the car with the windows up. They sit against your skin all the way round. Look for indirect vents. Those are vents with a little cover, so air can get out but liquid can't run straight in. Goggles are the choice when you're pouring concentrate, working above your head, or fogging.",
+      "A face shield is an umbrella. It's great for keeping splash off your cheeks and chin, but it's wide open underneath. Liquid can bounce up behind it. So a shield is an extra layer over goggles. It never replaces them.",
+      "How do you decide? Don't ask what the job is like most of the time. Ask what's the worst second in this job. You might spray for an hour with no trouble. Then the wand catches on a pipe in a crawl space and kicks back at your face. You're dressed for that second, not the other fifty nine minutes.",
+      "Now fogging up. It's the main reason people push goggles onto their forehead, and that's when the splash arrives. Clean the lens with water and a soft cloth, because dry wiping scratches it. Use an anti-fog product the maker allows. If they fog up anyway, step out of the area, then take them off and clear them.",
+      "If something does get in your eye, this is the order. Start rinsing straight away with cool, clean, running water. Take contact lenses out as soon as you can, unless the eye looks badly damaged. Let the water run from the nose side outwards, so it doesn't wash into the other eye. Keep going for at least fifteen minutes. Healthdirect in Australia advises twenty, so if you can, do twenty.",
+      "Have someone else make the calls while you rinse. Chemicals in the eye are serious. In Australia, healthdirect's advice is to call 000 for an ambulance. The Poisons Information Centre, on 13 11 26, will talk you through the first aid. In New Zealand the poisons number is 0800 764 766, and 111 is the ambulance. Either way, get the eye examined, even if it feels better. Take the label or the safety data sheet with you. Section four is first aid.",
+      "One habit makes all of this easier. Before you open the product, know where the water is. Say it out loud to your workmate. If the answer is, back at the van, two flights down, then bring water with you."
+    ]
+  },
+  "3": {
+    "title": "Protecting your head",
+    "scenes": [
+      {
+        "img": "31",
+        "key": "Wet plaster is heavy plaster",
+        "say": "The owner says the ceiling has been like that for years. But wet plasterboard gets heavier and weaker at the same time, and nobody can tell you the minute it lets go."
+      },
+      {
+        "img": "31",
+        "key": "A helmet doesn't fix the ceiling",
+        "say": "So the first move isn't the helmet. It's staying out from under it, and keeping everyone else out, until the ceiling is made safe."
+      },
+      {
+        "img": "33",
+        "key": "Level, low and snug",
+        "say": "When you do need the helmet, wear it level. The front edge sits about two fingers above your eyebrows. Tip it back and you've moved the protection away from your forehead."
+      },
+      {
+        "img": "32",
+        "key": "The harness does the work",
+        "say": "Turn it over. The shell gets the attention, but the harness inside stretches to soak up the hit. Look for frayed webbing, cracked clips, and the date."
+      },
+      {
+        "img": "32",
+        "key": "One big hit and it's finished",
+        "say": "Treat it like a car airbag. It works once. After a serious knock, replace it, even if it looks perfect."
+      }
+    ],
+    "listen": [
+      "Protecting your head. You're in a hallway, and the ceiling is sagging. There's a brown stain and a soft bulge the size of a serving plate. The owner walks straight under it and says, it's been like that for years. Maybe so. But it's wetter today than it was last week, and wet plasterboard is both heavier and weaker.",
+      "Here's the most important idea in this lesson. A helmet does not make the ceiling safe. It makes a small mistake less bad. So the order matters. First, stay out from underneath and keep others out. Second, make it safe, with the right person deciding how. Only then does the helmet do its job, covering you against what's left over.",
+      "So how does a helmet work? Think about catching a ball. If you hold your hand stiff, it stings. If you let your hand travel back with the ball, it doesn't. The straps inside the helmet are the hand that travels back. They stretch, and spread the hit over time and over more of your head. That's why there's a gap between the shell and your scalp, and why you never store gloves or a phone in there.",
+      "Wearing it. Level on your head, not tipped back. The front edge about two fingers above your eyebrows. Turn the dial until it's snug. Now lean forward and shake your head gently. If it slides, tighten it. If you're bending down or working at height, use a chin strap.",
+      "In Australia and New Zealand, look for the standard AS/NZS 1801 marked on it. The marking also tells you the type, because helmets are made for different kinds of work. Check that yours suits the job in front of you, and if you're not sure, ask before you start.",
+      "Before each use, take thirty seconds. Run your eye and your thumb around the shell. Cracks, dents, chalky or faded plastic. Then turn it over. Frayed webbing, broken clips, a dial that slips. Then find the date. Plastic ages in the sun, even when nothing has hit it. Follow the replacement time from the maker, and don't guess. Don't leave it on the dashboard, and don't paint it or put on stickers unless the maker says that's fine.",
+      "And after a real knock, retire it. Like an airbag, it has done its one job. The damage can be inside, where you can't see it. Cut the straps before you bin it, so nobody rescues it from the rubbish."
+    ]
+  },
+  "4": {
+    "title": "Protecting your hearing",
+    "scenes": [
+      {
+        "img": "41",
+        "key": "It doesn't hurt. That's the trap.",
+        "say": "A truck mount and a couple of air movers. It's loud, but it doesn't hurt, and that's the trap. Hearing goes quietly, and it doesn't come back."
+      },
+      {
+        "img": "41",
+        "key": "Every 3 decibels: half the time",
+        "say": "Think of noise like the sun. It's how strong, and how long. The limit is eighty five decibels, averaged over eight hours. Go up by just three, and your safe time halves. Eighty eight is four hours. Ninety one is two."
+      },
+      {
+        "img": "42",
+        "key": "Roll it thin",
+        "say": "Foam plugs only work if they go in properly. With clean hands, roll it into a thin, smooth tube, with no creases."
+      },
+      {
+        "img": "43",
+        "key": "Reach over, pull up, slide in, hold",
+        "say": "Reach over your head, and pull the top of your ear up and back. That straightens the canal. Slide the plug in, and hold it while it swells."
+      },
+      {
+        "img": "41",
+        "key": "Taking them off costs you",
+        "say": "And keep them in. Two minutes without them, six times a day, is twelve minutes of full noise. Those minutes count more than you'd think."
+      }
+    ],
+    "listen": [
+      "Protecting your hearing. Most injuries tell you straight away. You feel the cut, you feel the burn. Hearing loss doesn't. It's more like sunburn that never peels and never heals. One day you notice you're turning up the television, and by then it's done.",
+      "The sun is a useful way to think about noise. Two things decide how burnt you get. How strong it is, and how long you're in it. Noise is the same. In Australia and New Zealand the limit is eighty five decibels, averaged over an eight hour day. There's a second limit for sudden bangs, a peak of one hundred and forty.",
+      "Now here's the bit that surprises people. Decibels don't add up like dollars. Every three decibels is double the sound energy. So every three decibels cuts your safe time in half. Eighty five, eight hours. Eighty eight, four hours. Ninety one, two hours. Ninety four, one hour. By the time you reach one hundred, it's about fifteen minutes.",
+      "That matters in our work. Noise levels change with the machine and the room, so check the maker's figures or have it measured. But a simple test helps. If you have to raise your voice to someone a metre away, treat it as too loud.",
+      "The first fix isn't plugs. Can the machine go further away? Can you close the van door, or the room door? Can you take turns? Plugs and muffs cover what's left.",
+      "Let's put a foam plug in properly. Clean hands first. Roll the plug between your fingers into a thin, smooth tube. Now use your other hand. Reach over the top of your head and pull the top of your ear up and back. You're straightening a bendy tunnel. Slide the plug in while it's still thin. Then hold it there with a fingertip, for thirty seconds or more, while it swells. To check it, cup your hands over your ears. If the noise drops a lot, the plugs are leaking, so do them again.",
+      "Muffs are better when you're on and off all day, because they go on in one second. Check the cushions are soft, and that glasses or a hood aren't holding them open.",
+      "Last thing, and it's the big one. Picture someone who says, I'm only in here for two minutes. They do that six times. That's twelve minutes at full strength. Taking protection off for even a short part of the day throws away most of the benefit. So put it on before you walk into the noise, and take it off after you walk out. Keep a spare pair in your pocket, and use disposable plugs once."
+    ]
+  },
+  "5": {
+    "title": "Protecting your body and hands",
+    "scenes": [
+      {
+        "img": "51",
+        "key": "Two jobs: keep it off, keep it here",
+        "say": "Body protection has two jobs. The first is to keep the dirty stuff off you. The second is to stop you carrying it out to your van, your car, and your kitchen."
+      },
+      {
+        "img": "51",
+        "key": "Thin gloves. Thick gloves.",
+        "say": "Thin nitrile gloves are for routine work. Use them once. Concentrated chemicals need the thicker glove named on the safety data sheet. The thin one can let some chemicals through before you feel a thing."
+      },
+      {
+        "img": "52",
+        "key": "Glove over the cuff",
+        "say": "On water, sewage and mould jobs, pull the glove over the sleeve cuff, like roof tiles. The top one overlaps the one below, so drips run off the outside. Tape the join if there'll be splashing."
+      },
+      {
+        "img": "53",
+        "key": "Roll the dirt inside",
+        "say": "Coming out, roll the suit down from the shoulders, inside out. The dirty side ends up trapped in the middle, like a rolled-up rug. Don't shake it."
+      },
+      {
+        "img": "53",
+        "key": "No such thing as a quick look",
+        "say": "So when the assessor asks for a quick look under the house, the answer is yes, once you're suited up. The mould doesn't know it's quick."
+      }
+    ],
+    "listen": [
+      "Protecting your body and hands. Think about cooking with raw chicken. You're careful with your hands, not only because the chicken might make you sick, but because of everything you'd touch next. The tap, the fridge, the phone. Body protection on a dirty job works the same way. It keeps the contamination off your skin, and it stops you spreading it to everywhere you go next.",
+      "Start with gloves. Thin nitrile gloves are for routine work and light contact. Look for pinholes, wear them once, and change them when they tear or when you move from dirty work to clean work. For concentrated chemicals, open the safety data sheet at section eight. It tells you which glove material to use. That matters because some chemicals pass straight through the wrong glove, slowly, with no hole at all. The glove looks fine. Your skin doesn't.",
+      "Next, coveralls. Wear them for sewage, for heavy mould, and any time your clothes would carry the job home. Pick a size that lets you squat and reach up. Too small and the seam splits when you crouch. Then check the seams and the zip before you step in.",
+      "Now, how things overlap. Think about roof tiles. Each one covers the top of the tile below, so rain runs down the outside. Your suit works the same way. Coverall legs go over the boots, so splash doesn't run into them. Gloves go over the sleeve cuffs, and you tape the join if there'll be splashing. If you'll be reaching up a lot, tape matters even more, because now the drips run towards your elbow. Asbestos work is the exception. There, the sleeve cuff goes over the glove, and a loose cuff gets taped, so follow the procedure for that job.",
+      "Boots. Rubber boots for sewage and standing water, because you can wash them down. Safety toes when you're demolishing or lifting. Sometimes you need both in the one boot.",
+      "Taking it off is where most people get dirty. Unzip, and roll the suit down from your shoulders, turning it inside out as you go. You're rolling up a dirty rug with the dirt on the inside. Go slowly, don't shake it, and bag it there. Your mask stays on until the end. We'll go through the full order in the layering lesson.",
+      "Here's the test of whether you believe all this. The assessor is running late, wearing good shoes, and wants a quick look at the subfloor. You could wave them through. But mould and sewage don't check how long you're staying. Offer a suit, boots, gloves and a respirator that fits them, or show them your photos instead."
+    ]
+  },
+  "6": {
+    "title": "Making it all work together",
+    "scenes": [
+      {
+        "img": "61",
+        "key": "Good gear can still leave gaps",
+        "say": "Every piece here is the right one. But problems don't come through the gear. They come through the joins, where one piece meets the next."
+      },
+      {
+        "img": "63",
+        "key": "Check three joins",
+        "say": "Three joins to check. Glove to sleeve. Goggles to mask. Hood to mask. It's hard to see your own, so get a workmate to look, or use the van mirror."
+      },
+      {
+        "img": "62",
+        "key": "Boots, suit, mask, goggles, hood, gloves",
+        "say": "Going on, the order is boots, suit, respirator, goggles, hood, gloves. The respirator goes on bare skin, before the hood. Then you do your fit check, before anything covers it up."
+      },
+      {
+        "img": "53",
+        "key": "Dirtiest off first",
+        "say": "Coming off, start with the dirtiest. Roll the suit and gloves away from you, and clean your hands. Then goggles, by the strap."
+      },
+      {
+        "img": "53",
+        "key": "Mask comes off last",
+        "say": "The mask is always last, once you're away from the dirty air. Think of a diver. You don't take the air off until you're out of the water. Then wash your hands."
+      }
+    ],
+    "listen": [
+      "Making it all work together. Imagine a house with a brilliant front door and an open window next to it. That's how good protective gear fails. Not through the mask, or the suit, or the gloves. Through the gap where two of them meet.",
+      "There are three joins to know. First, glove to sleeve. Reach forward and a bare strip of wrist appears. Second, goggles to respirator. If the goggles sit on the nose of the mask, they can lift it and break the seal, or leave a gap themselves. Third, hood to respirator. Turn your head and the hood can pull back from your cheek. You can't see most of these on yourself. So stop at the van mirror, or have a workmate look. Then move. Reach up, squat, turn your head. A join that's closed while you stand still can open as soon as you start work.",
+      "Now the order for putting it on. Boots. Then the coverall, with the legs over the boots. Then the respirator, on bare, clean-shaven skin. Do your fit check now, while nothing is in the way. Then goggles, sitting flat, without touching the seal of the mask. Then pull the hood up and forward, over the straps. Gloves go on last, over the cuffs, and taped if there'll be splashing. The straps never go over the hood, because then you can't take the hood off without breaking the seal of your mask.",
+      "If you want a way to remember it, start at the ground and work up to your face, then finish with your hands.",
+      "Coming off is the risky part, because now the outside of everything is dirty. Do it in a set place, between the dirty area and the clean area. First, wipe or rinse off the heavy stuff. Then undo the tape, and roll the suit down and inside out. The outer gloves can come away with it. Clean your hands, or put on fresh gloves. Then take the goggles off by the strap at the back, not the front. Last, step into clean air, and lift the respirator off by its straps, without touching the front. Then wash your hands and face. Goggles and masks you'll use again still have to be cleaned. Put on fresh gloves for that, and wash your hands again when you finish.",
+      "Why does the mask come last? Because rolling up a suit puts dust in the air. Think of a diver coming up. They don't let go of the air while they're still under the water. You're not out until you're in clean air.",
+      "Your site might use a slightly different order for a particular suit or hazard. That's fine. Follow the site procedure and the maker's instructions. The two ideas don't change. The dirtiest things go first, and the mask goes last.",
+      "One more thing to watch. All of this gear holds heat. In summer, in a roof space or under a house, plan breaks and water before you start. If someone feels dizzy or confused, get them out and cool them down straight away."
+    ]
+  },
+  "7": {
+    "title": "Checking and storing your gear",
+    "scenes": [
+      {
+        "img": "71",
+        "key": "Two minutes before every job",
+        "say": "Gear doesn't fail on the shelf. It fails when you're halfway through the job. So give it two minutes before you start."
+      },
+      {
+        "img": "71",
+        "key": "Bend it, stretch it, look at it",
+        "say": "Bend the rubber and look for cracks. Stretch the straps and see if they spring back. Check the little valve is there, clean and flat."
+      },
+      {
+        "img": "73",
+        "key": "Hold the lens to the light",
+        "say": "Hold your goggles up to a window. Scratches you miss on the bench turn into glare under a work light."
+      },
+      {
+        "img": "72",
+        "key": "Clean, dry, sealed, shaded",
+        "say": "Then storage. Clean, dry, sealed, and out of the sun. A filter left in the open keeps working on the air in your van, all weekend, and wears itself out."
+      },
+      {
+        "img": "72",
+        "key": "Not sure? Swap it.",
+        "say": "And if you're not sure about a filter, it's like milk with no date on it. You don't taste it to find out. Swap it, or don't go in."
+      }
+    ],
+    "listen": [
+      "Checking and storing your gear. A pilot walks around the plane before every flight. It's the same plane as yesterday. They do it because the ground is the only good place to find a problem. Your van is your ground. Two minutes there saves you finding a cracked strap under a house.",
+      "Start with the respirator, and use your hands as well as your eyes. Bend the soft face piece. Look for cracks, and for rubber that's gone hard or sticky. Stretch each strap. It should spring back. Find the valves, and make sure they're there, clean, and lying flat. A tiny hair under a valve is enough to let dirty air in. Then check the filters. Right type for today's job, in date, not wet, not damaged.",
+      "Goggles. Hold them to the light. Scratches scatter light, and that turns into glare just when you need to see. Check the strap and the soft seal. Gloves. Look between the fingers and stretch them gently. Any hole, bin them. Coveralls. Run the zip, and look at the seams under the arms and between the legs, because that's where they split. Helmet. Shell, harness, date.",
+      "Now a story. You're at the job, and the filter is discoloured. Your workmate says, it's only twenty minutes. Think about that. The filter doesn't know it's only twenty minutes. If you can't trust it, you've really got no filter, just something that makes it hard to breathe. Put in a new one. If there isn't one, you don't go in. That isn't being difficult. That's the job.",
+      "Cleaning comes before storing, always. If you put it away dirty, you'll breathe that dirt next time. Wear gloves while you clean, and wash your hands after. Take the filters off first, because most of them must not get wet. Wash the face piece the way the maker says, usually warm water and mild soap. Rinse it, and let it air dry, away from the sun.",
+      "Then store it. Clean, dry, sealed, shaded. Four words. A hard case is best, so the face piece doesn't get squashed out of shape. Keep it away from chemicals, and off the dashboard. Keep filters in a sealed bag. The kind that catch vapour keep soaking it up from the air, even while they're just sitting in the van. Leave earplugs in their wrapper until you use them.",
+      "Finally, make it easy on yourself. Write the date on filters when you open them. Keep spares of the things that run out, so nobody is tempted to stretch one more job out of a dead filter. And if something fails a check, take it out of the van. A broken mask back in the box is a trap for the next person."
+    ]
+  }
+}

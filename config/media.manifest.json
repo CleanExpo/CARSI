@@ -1589,6 +1589,111 @@
       "source": "blender",
       "credit": "CARSI 3D model, scripts/blender/psychrometry_lessons.py",
       "alt": "Five clear tanks in a row on damp floorboards, labelled day 1 to day 5, with the water level dropping steadily from full to almost empty."
+    },
+    {
+      "src": "/courses/introduction-to-using-personal-protective-equipment/media/m1-poster.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "CARSI, AI illustrations made with OpenAI gpt_image on the Higgsfield plan, not site photos",
+      "alt": "Technician in a respirator beside a mould-damaged laundry wall"
+    },
+    {
+      "src": "/courses/introduction-to-using-personal-protective-equipment/media/m1.mp4",
+      "kind": "video",
+      "source": "generated",
+      "credit": "CARSI, AI illustrations made with OpenAI gpt_image on the Higgsfield plan, not site photos; ElevenLabs computer voice",
+      "alt": "Captioned lesson video: technician in a respirator beside a mould-damaged laundry wall",
+      "poster": "/courses/introduction-to-using-personal-protective-equipment/media/m1-poster.webp"
+    },
+    {
+      "src": "/courses/introduction-to-using-personal-protective-equipment/media/m2-poster.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "CARSI, AI illustrations made with OpenAI gpt_image on the Higgsfield plan, not site photos",
+      "alt": "Technician in goggles and respirator spraying under a floor"
+    },
+    {
+      "src": "/courses/introduction-to-using-personal-protective-equipment/media/m2.mp4",
+      "kind": "video",
+      "source": "generated",
+      "credit": "CARSI, AI illustrations made with OpenAI gpt_image on the Higgsfield plan, not site photos; ElevenLabs computer voice",
+      "alt": "Captioned lesson video: technician in goggles and respirator spraying under a floor",
+      "poster": "/courses/introduction-to-using-personal-protective-equipment/media/m2-poster.webp"
+    },
+    {
+      "src": "/courses/introduction-to-using-personal-protective-equipment/media/m3-poster.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "CARSI, AI illustrations made with OpenAI gpt_image on the Higgsfield plan, not site photos",
+      "alt": "Technician in a helmet shining a torch at a sagging, stained ceiling"
+    },
+    {
+      "src": "/courses/introduction-to-using-personal-protective-equipment/media/m3.mp4",
+      "kind": "video",
+      "source": "generated",
+      "credit": "CARSI, AI illustrations made with OpenAI gpt_image on the Higgsfield plan, not site photos; ElevenLabs computer voice",
+      "alt": "Captioned lesson video: technician in a helmet shining a torch at a sagging, stained ceiling",
+      "poster": "/courses/introduction-to-using-personal-protective-equipment/media/m3-poster.webp"
+    },
+    {
+      "src": "/courses/introduction-to-using-personal-protective-equipment/media/m4-poster.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "CARSI, AI illustrations made with OpenAI gpt_image on the Higgsfield plan, not site photos",
+      "alt": "Technician in earmuffs beside a running truck-mounted machine"
+    },
+    {
+      "src": "/courses/introduction-to-using-personal-protective-equipment/media/m4.mp4",
+      "kind": "video",
+      "source": "generated",
+      "credit": "CARSI, AI illustrations made with OpenAI gpt_image on the Higgsfield plan, not site photos; ElevenLabs computer voice",
+      "alt": "Captioned lesson video: technician in earmuffs beside a running truck-mounted machine",
+      "poster": "/courses/introduction-to-using-personal-protective-equipment/media/m4-poster.webp"
+    },
+    {
+      "src": "/courses/introduction-to-using-personal-protective-equipment/media/m5-poster.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "CARSI, AI illustrations made with OpenAI gpt_image on the Higgsfield plan, not site photos",
+      "alt": "Coverall, thin and thick gloves and rubber boots laid out"
+    },
+    {
+      "src": "/courses/introduction-to-using-personal-protective-equipment/media/m5.mp4",
+      "kind": "video",
+      "source": "generated",
+      "credit": "CARSI, AI illustrations made with OpenAI gpt_image on the Higgsfield plan, not site photos; ElevenLabs computer voice",
+      "alt": "Captioned lesson video: coverall, thin and thick gloves and rubber boots laid out",
+      "poster": "/courses/introduction-to-using-personal-protective-equipment/media/m5-poster.webp"
+    },
+    {
+      "src": "/courses/introduction-to-using-personal-protective-equipment/media/m6-poster.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "CARSI, AI illustrations made with OpenAI gpt_image on the Higgsfield plan, not site photos",
+      "alt": "Technician in a coverall checking their fit in a van mirror"
+    },
+    {
+      "src": "/courses/introduction-to-using-personal-protective-equipment/media/m6.mp4",
+      "kind": "video",
+      "source": "generated",
+      "credit": "CARSI, AI illustrations made with OpenAI gpt_image on the Higgsfield plan, not site photos; ElevenLabs computer voice",
+      "alt": "Captioned lesson video: technician in a coverall checking their fit in a van mirror",
+      "poster": "/courses/introduction-to-using-personal-protective-equipment/media/m6-poster.webp"
+    },
+    {
+      "src": "/courses/introduction-to-using-personal-protective-equipment/media/m7-poster.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "CARSI, AI illustrations made with OpenAI gpt_image on the Higgsfield plan, not site photos",
+      "alt": "Hands flexing a respirator facepiece to inspect it"
+    },
+    {
+      "src": "/courses/introduction-to-using-personal-protective-equipment/media/m7.mp4",
+      "kind": "video",
+      "source": "generated",
+      "credit": "CARSI, AI illustrations made with OpenAI gpt_image on the Higgsfield plan, not site photos; ElevenLabs computer voice",
+      "alt": "Captioned lesson video: hands flexing a respirator facepiece to inspect it",
+      "poster": "/courses/introduction-to-using-personal-protective-equipment/media/m7-poster.webp"
     }
   ]
 }

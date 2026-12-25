@@ -1,0 +1,44 @@
+[
+  {
+    "module": "1",
+    "lessonId": "43f53d14-9c32-42aa-836f-f5faf4cf4752",
+    "experienceId": "ppe-respiratory",
+    "practiceLabel": "Try it on a job"
+  },
+  {
+    "module": "2",
+    "lessonId": "489d8b32-ee41-4279-8e8b-3809a161010b",
+    "experienceId": "ppe-eyes",
+    "practiceLabel": "Try it on a job"
+  },
+  {
+    "module": "3",
+    "lessonId": "64e7f3e5-a120-4042-9d59-56e9ea5cec91",
+    "experienceId": "ppe-head",
+    "practiceLabel": "Try it on a job"
+  },
+  {
+    "module": "4",
+    "lessonId": "a16245d5-df41-4d85-91ba-5ad09cb7cabf",
+    "experienceId": "ppe-hearing",
+    "practiceLabel": "Try it on a job"
+  },
+  {
+    "module": "5",
+    "lessonId": "47c68a4c-5488-4d18-8c58-bbe8d46d89e5",
+    "experienceId": "ppe-body",
+    "practiceLabel": "Try it on a job"
+  },
+  {
+    "module": "6",
+    "lessonId": "7ecbe325-8258-4e04-86a7-bec0edfe5066",
+    "experienceId": "ppe-layering",
+    "practiceLabel": "Try it on a job"
+  },
+  {
+    "module": "7",
+    "lessonId": "c0457674-408f-4594-89d5-8079f2beaffe",
+    "experienceId": "ppe-inspection",
+    "practiceLabel": "Try it on a job"
+  }
+]
