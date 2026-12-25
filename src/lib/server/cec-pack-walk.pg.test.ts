@@ -38,7 +38,8 @@ type UserName =
   | 'disputed'
   | 'one'
   | 'books'
-  | 'lost';
+  | 'lost'
+  | 'again';
 
 type FakeSession = {
   id: string;
@@ -141,6 +142,7 @@ describe.runIf(TARGET.runnable)('CARSI Renewal Pack walk (real PostgreSQL)', () 
       'one',
       'books',
       'lost',
+      'again',
     ].map((n) => [n, { id: randomUUID(), email: `${n}-${run}@cec-pack.invalid` }])
   ) as Record<UserName, { id: string; email: string }>;
   const courseId = new Map(pack.courseSlugs.map((slug) => [slug, randomUUID()]));
@@ -510,6 +512,21 @@ describe.runIf(TARGET.runnable)('CARSI Renewal Pack walk (real PostgreSQL)', () 
     expect(await active(users.overlap.id)).toHaveLength(14);
     expect(await openOnAdminList(s.id)).toBe(true);
     expect((await confirm(s.id, users.overlap.id)).body).toMatchObject({ paid_twice: 1 });
+
+    // Someone returns the $29 in Stripe: it comes off the list, and stays off.
+    await deliver('overlap_part_refund', 'charge.refunded', {
+      id: `ch_overlap_${run}`,
+      payment_intent: `pi_${s.id}`,
+      amount: 40600,
+      amount_refunded: 2900,
+      currency: 'aud',
+      metadata: {},
+    });
+    expect(await openOnAdminList(s.id)).toBe(false);
+    await confirm(s.id, users.overlap.id);
+    expect((await deliverPaid('overlap_again', s)).status).toBe(200);
+    expect(await openOnAdminList(s.id)).toBe(false);
+    expect(await active(users.overlap.id)).toHaveLength(14);
   });
 
   it('a single class paid for after the pack already gave it is flagged, in either route', async () => {
@@ -619,6 +636,34 @@ describe.runIf(TARGET.runnable)('CARSI Renewal Pack walk (real PostgreSQL)', () 
     await deliver('lost_close', 'charge.dispute.closed', { ...dispute, status: 'lost' });
     expect(await openOnAdminList(s.id)).toBe(false);
     expect(await enrolments(users.lost.id)).toEqual([]);
+    // The checkout event again, after the loss: still settled, still no classes.
+    await deliverPaid('lost_paid_late', s);
+    expect(await openOnAdminList(s.id)).toBe(false);
+    expect((await confirm(s.id, users.lost.id)).status).toBe(403);
+    expect(await enrolments(users.lost.id)).toEqual([]);
+  });
+
+  it('a second payment is judged on its own dates, not those of the first', async () => {
+    const [a, b] = [await openCheckout(users.again.id), await openCheckout(users.again.id)];
+    stripeFake.paid.add(a.id).add(b.id);
+    const money = { amount: 40600, currency: 'aud', metadata: {} };
+    await deliverPaid('again_a', a);
+    await deliver('again_a_refund', 'charge.refunded', {
+      ...money,
+      id: `ch_again_${run}`,
+      payment_intent: `pi_${a.id}`,
+      amount_refunded: 40600,
+    });
+    await deliverPaid('again_b', b);
+    expect(await active(users.again.id)).toHaveLength(14);
+    // B was disputed before A was refunded, but Stripe told us late.
+    await deliver(
+      'again_b_dispute',
+      'charge.dispute.created',
+      { ...money, id: `dp_again_${run}`, payment_intent: `pi_${b.id}` },
+      -600
+    );
+    expect(await active(users.again.id)).toEqual([]);
   });
 
   it('a single class disputed before it is given stays listed; a refunded one does not', async () => {

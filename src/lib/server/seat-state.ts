@@ -649,6 +649,15 @@ export function applySubscriptionDisputeWon(
   return runReopeningSubscriptionStep(id, (tx) => clearSubscriptionDisputedReversal(tx, id, invoice));
 }
 
+/**
+ * A dispute the buyer won. They have their money back, so it is recorded as final, like a refund:
+ * nothing is owed, the admin record closes, and a late checkout event cannot open it again.
+ */
+export function applyDisputeLost(checkoutSessionId: string, eventTimestamp: Date): Promise<void> {
+  const ref = checkoutSessionId.trim();
+  return runSeatStateStep((tx) => recordCheckoutPaymentReversed(tx, ref, 'refunded', eventTimestamp));
+}
+
 /** A dispute won by the merchant: lift the dispute marker and restore the access it revoked. */
 export function applyDisputeWon(checkoutSessionId: string, eventTimestamp: Date): Promise<{ reactivated: number }> {
   const ref = checkoutSessionId.trim();

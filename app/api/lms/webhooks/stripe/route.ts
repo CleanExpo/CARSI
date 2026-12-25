@@ -68,6 +68,7 @@ import { fulfillCourseCheckoutForUser } from '@/lib/server/team-course-purchase'
 import { checkoutAmountPaid } from '@/lib/server/checkout-payment';
 import {
   applyCheckoutPaymentReversal,
+  applyDisputeLost,
   applyDisputeWon,
   applySubscriptionDisputeWon,
   applySubscriptionEnded,
@@ -220,6 +221,9 @@ async function handleStripeRevocation(event: Stripe.Event): Promise<void> {
     // racing this refund either sees the marker or has its seats taken back.
     if (revokeEntitlement) {
       await applyCheckoutPaymentReversal(ref, reason, eventTimestamp);
+    } else if (s.metadata?.source === CEC_PACK_CHECKOUT_SOURCE) {
+      // A part refund of a pack is a person returning what the buyer paid for twice: it is settled.
+      await resolveUnfulfilledPayment(ref);
     }
   }
 }
@@ -295,7 +299,10 @@ async function handleDisputeWonRegrant(event: Stripe.Event): Promise<void> {
       payment_intent: paymentIntentId,
       limit: 10,
     });
-    for (const s of lost.data) await resolveUnfulfilledPayment(s.id);
+    for (const s of lost.data) {
+      const ref = resolveStripePaymentReference(s.id);
+      if (ref) await applyDisputeLost(ref, new Date(event.created * 1000));
+    }
   }
   if (!isDisputeWon(dispute.status)) return;
 
@@ -510,7 +517,9 @@ export async function POST(request: NextRequest) {
       }
       if (outcome.terminalSkip) {
         console.warn(`[stripe webhook] ${label} not fulfilled`, { skipped: outcome.terminalSkip });
-        await recordUnfulfilledPayment(session.id, 'fulfilment_failed');
+        await recordUnfulfilledPayment(session.id, 'fulfilment_failed', {
+          keepResolved: outcome.terminalSkip === 'pack_classes_already_held',
+        });
         return await acknowledge();
       }
       await resolveUnfulfilledPayment(session.id);

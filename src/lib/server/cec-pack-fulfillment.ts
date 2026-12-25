@@ -76,8 +76,8 @@ export async function fulfilCecPack(params: {
   const paidTwice = Math.max(0, pack.courseSlugs.length - provided);
   if (paidTwice > 0) {
     // Refund part of THIS session, by hand. A full refund of the other payment would take back
-    // the classes that one provided.
-    await recordUnfulfilledPayment(ref, 'fulfilment_failed');
+    // the classes that one provided. That part refund closes the record (stripe webhook).
+    await recordUnfulfilledPayment(ref, 'fulfilment_failed', { keepResolved: true });
     const error = new Error('CEC pack payment covers classes the buyer already had');
     console.error('[cec-pack]', error.message, { ref, paidTwice });
     void captureServerError(error, { route: 'cec-pack', tags: { packId: pack.id } });
