@@ -59,10 +59,13 @@ export function FieldLesson({
             <h1 className="font-[family-name:var(--font-display)] text-[2rem] leading-[1.12] font-semibold text-balance @3xl:text-[2.6rem]">
               {title}
             </h1>
-            <Copy html={sections.intro} className="mt-4 text-[#dbe8f6]" />
+            <Copy html={sections.intro} className="mt-4 text-[#dbe8f6] [&_a]:text-[#8cc8ff]" />
           </div>
           {sections.hero ? (
-            <Copy html={sections.hero} className="[&_figcaption]:text-[#a9c1da]" />
+            <Copy
+              html={sections.hero}
+              className="[&_a]:text-[#8cc8ff] [&_figcaption]:text-[#a9c1da]"
+            />
           ) : null}
         </div>
       </header>
@@ -90,8 +93,8 @@ export function FieldLesson({
         <Copy html={part('Do it in metric')} className={worked} />
       </Band>
 
-      {practice.map((resource) => (
-        <Band key={resource.label} className="bg-[#041426]">
+      {practice.map((resource, i) => (
+        <Band key={`${title}-${i}`} className="bg-[#041426]">
           <h2 className={cn(heading, 'mb-2 text-white')}>{resource.label}</h2>
           <PsychrometricPractice resource={resource} />
         </Band>

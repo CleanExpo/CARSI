@@ -261,7 +261,13 @@ function Chart({
             strokeDasharray="5 5"
           />
           <circle cx={x(dew)} cy={a.y} r="6" fill="#041426" stroke="#fff" strokeWidth="2" />
-          <text x={x(dew) - 11} y={a.y - 9} textAnchor="end" fill="#fff" fontSize="14">
+          <text
+            x={x(dew) + (dew < 15 ? 0 : -11)}
+            y={a.y - 11}
+            textAnchor={dew < 15 ? 'start' : 'end'}
+            fill="#fff"
+            fontSize="14"
+          >
             Dew point
           </text>
         </>
@@ -290,13 +296,15 @@ function Chart({
       ) : null}
       {dots.map((dot, i) => {
         const left = b ? i === leftmost : false;
+        // Close to an edge of the chart the name turns inward, so it is never cut off.
+        const inward = left ? dot.x < PAD.left + 50 : dot.x > W - PAD.right - 70;
         return (
           <g key={dot.name}>
             <circle cx={dot.x} cy={dot.y} r="8" fill={dot.colour} stroke="#fff" strokeWidth="2" />
             <text
-              x={dot.x + (left ? -13 : 13)}
-              y={dot.y + (left ? -9 : 20)}
-              textAnchor={left ? 'end' : 'start'}
+              x={dot.x + (left ? -13 : 13) * (inward ? -0.5 : 1)}
+              y={dot.y + (left ? -9 : 20) + (inward ? (left ? -6 : 7) : 0)}
+              textAnchor={left === inward ? 'start' : 'end'}
               fill="#fff"
               fontSize="15"
               fontWeight="600"
