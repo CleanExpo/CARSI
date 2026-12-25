@@ -16,6 +16,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import urllib.error
@@ -29,6 +30,7 @@ MODEL = "eleven_multilingual_v2"
 SETTINGS = {"stability": 0.5, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": True}
 CREDITS_PER_CHARACTER = 2.1
 RATE, PARAGRAPH_GAP = 44100, 0.7
+LOUDNESS = -18.0  # LUFS. Clips arrive up to 9 dB apart, so each is brought to one level.
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -56,8 +58,16 @@ class Narrator:
             clip.write_bytes(audio)
         if self.dry_run:
             return b""
+        report = subprocess.run(
+            ["ffmpeg", "-hide_banner", "-nostats", "-i", str(clip), "-af", "ebur128", "-f", "null", "-"],
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stderr
+        gain = LOUDNESS - float(re.findall(r"I:\s+(-?[\d.]+) LUFS", report)[-1])
+        level = f"volume={gain:.2f}dB,alimiter=limit=0.89:level=false"
         return subprocess.run(
-            ["ffmpeg", "-v", "error", "-i", str(clip), "-ac", "1", "-ar", str(RATE), "-f", "s16le", "-"],
+            ["ffmpeg", "-v", "error", "-i", str(clip), "-af", level, "-ac", "1", "-ar", str(RATE), "-f", "s16le", "-"],
             check=True,
             capture_output=True,
         ).stdout
