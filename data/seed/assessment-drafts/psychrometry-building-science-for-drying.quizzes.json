@@ -41,7 +41,7 @@
           "options": [
             "The air's vapour pressure exceeds the material's",
             "The room is sealed and fully saturated",
-            "The air and the material are equal",
+            "Air and material have equal vapour pressures",
             "The material's vapour pressure exceeds the air's"
           ],
           "correctIndex": 3,
