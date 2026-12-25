@@ -2,7 +2,7 @@ import type Stripe from 'stripe';
 
 import type { SessionClaims } from '@/lib/auth/session-jwt';
 import { getStripeClient } from '@/lib/api/stripe';
-import { CEC_PACK_CHECKOUT_SOURCE, type CecPack } from '@/lib/cec-pack/pack';
+import { CEC_PACK_CHECKOUT_SOURCE, cecPackFromSession, type CecPack } from '@/lib/cec-pack/pack';
 import { prisma } from '@/lib/prisma';
 import { checkoutAmountPaid } from '@/lib/server/checkout-payment';
 import { notifyCrmEnrollmentCreated } from '@/lib/server/crm-enrollment-notify';
@@ -83,6 +83,20 @@ export async function fulfilCecPack(params: {
     void captureServerError(error, { route: 'cec-pack', tags: { packId: pack.id } });
   }
   return { newlyEnrolled: enrolled.length, total: pack.courseSlugs.length, paidTwice };
+}
+
+/**
+ * What a pack buyer is owed back, in cents: an even share of the price for every class this payment
+ * did not provide. The whole price when it provided none. Null when the session is not a pack.
+ */
+export async function cecPackOwedCents(session: Stripe.Checkout.Session): Promise<number | null> {
+  const pack = cecPackFromSession(session.metadata);
+  if (!pack) return null;
+  const provided = await prisma.lmsEnrollment.count({
+    where: { studentId: session.metadata?.student_id, paymentReference: session.id },
+  });
+  const classes = pack.courseSlugs.length;
+  return Math.ceil((pack.priceCents * (classes - provided)) / classes);
 }
 
 /** Titles of the pack classes this learner already has access to. */

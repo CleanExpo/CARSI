@@ -503,25 +503,31 @@ describe.runIf(TARGET.runnable)('CARSI Renewal Pack walk (real PostgreSQL)', () 
 
   it('a class bought while the pack checkout was open is flagged as paid for twice', async () => {
     const s = await openCheckout(users.overlap.id);
-    await db.query(
-      "INSERT INTO lms_enrollments (id, student_id, course_id, status, payment_reference) VALUES ($1, $2, $3, 'active', 'cs_test_single')",
-      [randomUUID(), users.overlap.id, courseId.get(pack.courseSlugs[5]!)]
-    );
+    for (const n of [5, 6]) {
+      await db.query(
+        "INSERT INTO lms_enrollments (id, student_id, course_id, status, payment_reference) VALUES ($1, $2, $3, 'active', 'cs_test_single')",
+        [randomUUID(), users.overlap.id, courseId.get(pack.courseSlugs[n]!)]
+      );
+    }
     stripeFake.paid.add(s.id);
     expect((await deliverPaid('overlap', s)).status).toBe(200);
     expect(await active(users.overlap.id)).toHaveLength(14);
     expect(await openOnAdminList(s.id)).toBe(true);
-    expect((await confirm(s.id, users.overlap.id)).body).toMatchObject({ paid_twice: 1 });
+    expect((await confirm(s.id, users.overlap.id)).body).toMatchObject({ paid_twice: 2 });
 
-    // Someone returns the $29 in Stripe: it comes off the list, and stays off.
-    await deliver('overlap_part_refund', 'charge.refunded', {
-      id: `ch_overlap_${run}`,
-      payment_intent: `pi_${s.id}`,
-      amount: 40600,
-      amount_refunded: 2900,
-      currency: 'aud',
-      metadata: {},
-    });
+    // Two classes at $29 are owed. One is not enough; both take it off the list, and it stays off.
+    const refunded = (name: string, cents: number) =>
+      deliver(name, 'charge.refunded', {
+        id: `ch_overlap_${run}`,
+        payment_intent: `pi_${s.id}`,
+        amount: 40600,
+        amount_refunded: cents,
+        currency: 'aud',
+        metadata: {},
+      });
+    await refunded('overlap_one_back', 2900);
+    expect(await openOnAdminList(s.id)).toBe(true);
+    await refunded('overlap_both_back', 5800);
     expect(await openOnAdminList(s.id)).toBe(false);
     await confirm(s.id, users.overlap.id);
     expect((await deliverPaid('overlap_again', s)).status).toBe(200);
