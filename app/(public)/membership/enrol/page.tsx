@@ -68,7 +68,7 @@ export default async function MembershipEnrolPage() {
           {annualPriceLabel(INDIVIDUAL_MEMBERSHIP)}
         </p>
         <p className={`mt-4 ${LANDING_LEAD_CLASS}`}>{TERMS} GST included.</p>
-        <div className="mt-8 flex max-w-sm flex-col gap-3">
+        <div className="mt-8 flex max-w-lg flex-col gap-3">
           <Suspense
             fallback={
               <span className="flex w-full items-center justify-center rounded-lg border border-slate-200 bg-slate-50 py-3 text-sm font-semibold text-slate-500">
