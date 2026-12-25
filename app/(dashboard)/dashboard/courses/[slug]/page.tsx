@@ -8,6 +8,7 @@ import { EnrolButton } from '@/components/lms/EnrolButton';
 import { PrerequisiteLockNotice } from '@/components/lms/PrerequisiteLockNotice';
 import { isLmsClaimsAllowedAdminPanel } from '@/lib/admin/admin-panel-access';
 import { dash } from '@/lib/dashboard-light-ui';
+import { courseDurationLabel } from '@/lib/course-duration-label';
 import { courseDetailPrimaryAction } from '@/lib/learner-course-cta';
 import { isOnboardingCourse } from '@/lib/onboarding/enterprise';
 import { getOnboardingLearnPath } from '@/lib/onboarding/navigation';
@@ -95,7 +96,12 @@ export default async function DashboardCourseDetailPage({
                   <dd>{course.cec_hours} CEC</dd>
                 </div>
               ) : null}
-              {course.duration_hours ? (
+              {course.duration_estimate ? (
+                <div>
+                  <dt className="sr-only">Estimated learning time</dt>
+                  <dd>{courseDurationLabel(null, course.duration_estimate)}</dd>
+                </div>
+              ) : course.duration_hours ? (
                 <div>
                   <dt className="sr-only">Duration</dt>
                   <dd>{course.duration_hours} hours</dd>

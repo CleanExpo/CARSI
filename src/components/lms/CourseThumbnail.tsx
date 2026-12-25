@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react';
 import { bypassNextImageOptimizer, normalizePublicAssetUrl } from '@/lib/remote-image';
 
 import { CourseTextThumbnail } from '@/components/lms/CourseTextThumbnail';
+import type { LearningTimeEstimate } from '@/lib/lms/learning-time-estimates';
 
 interface CourseThumbnailProps {
   src?: string | null;
@@ -20,6 +21,7 @@ interface CourseThumbnailProps {
   level?: string | null;
   cecHoursLabel?: string | null;
   durationHours?: string | null;
+  durationEstimate?: LearningTimeEstimate | null;
   shortDescription?: string | null;
   instructorName?: string | null;
   draft?: boolean;
@@ -38,6 +40,7 @@ export function CourseThumbnail({
   level,
   cecHoursLabel,
   durationHours,
+  durationEstimate,
   shortDescription,
   instructorName,
   draft,
@@ -84,6 +87,7 @@ export function CourseThumbnail({
           level={level}
           cecHoursLabel={cecHoursLabel}
           durationHours={durationHours}
+          durationEstimate={durationEstimate}
           shortDescription={shortDescription}
           instructorName={instructorName}
           draft={draft}

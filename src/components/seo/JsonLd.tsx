@@ -110,6 +110,7 @@ interface CourseSchemaProps {
   description: string;
   url: string;
   price?: number;
+  /** ISO 8601, e.g. `PT2H`. Build it with `courseDurationIso`. */
   duration?: string;
   educationalLevel?: string;
   teaches?: string[];
@@ -189,7 +190,7 @@ function selfPacedCourseInstance(name: string, url: string, duration?: string | 
   // Google requires courseWorkload as an ISO-8601 duration; emit it only when a
   // real duration is known, otherwise omit (free text is ignored/flagged).
   if (duration) {
-    instance.courseWorkload = `PT${duration}H`;
+    instance.courseWorkload = duration;
   }
   return instance;
 }
@@ -247,7 +248,7 @@ export function CourseSchema({
   if (price === 0) schema.isAccessibleForFree = true;
 
   if (duration) {
-    schema.timeRequired = `PT${duration}H`;
+    schema.timeRequired = duration;
   }
 
   if (educationalLevel) {
@@ -427,6 +428,7 @@ interface ItemListSchemaProps {
     offerUrl?: string;
     description?: string;
     price?: number;
+    /** ISO 8601, e.g. `PT2H`. Build it with `courseDurationIso`. */
     duration?: string | null;
     isFree?: boolean;
   }[];

@@ -1,5 +1,6 @@
 import { unstable_cache } from 'next/cache';
 
+import { getLearningTimeEstimate } from '@/lib/lms/learning-time-estimates';
 import { prisma } from '@/lib/prisma';
 import { resolveLmsCourseCecHours } from '@/lib/server/course-cec-hours';
 
@@ -229,6 +230,7 @@ The learner is in this course's context (overview, curriculum, or enrolment) but
   // stale WP-import `cecHours` column — that put "N IICRC CEC hours" into the assistant's mouth
   // for unapproved courses. CEC hours resolve solely from the approvals registry (by slug).
   const cec = resolveLmsCourseCecHours({ slug: course.slug });
+  const estimate = getLearningTimeEstimate(course.slug);
   const dur = course.durationHours != null ? Number(course.durationHours) : null;
 
   const lines: string[] = [
@@ -242,9 +244,11 @@ The learner is in this course's context (overview, curriculum, or enrolment) but
     cec != null && !Number.isNaN(cec)
       ? `IICRC CEC hours (course record): ${cec}`
       : 'IICRC CEC hours: not set on this course record',
-    dur != null && !Number.isNaN(dur)
-      ? `Catalog duration (hours, if set): ${dur}`
-      : null,
+    estimate
+      ? `Estimated learning time (an estimate, not timed): ${estimate.minMinutes} to ${estimate.maxMinutes} minutes`
+      : dur != null && !Number.isNaN(dur)
+        ? `Catalog duration (hours, if set): ${dur}`
+        : null,
     course.level?.trim() ? `Level: ${course.level.trim()}` : null,
     course.category?.trim() ? `Category: ${course.category.trim()}` : null,
     tagsLine ? `Tags: ${tagsLine}` : null,

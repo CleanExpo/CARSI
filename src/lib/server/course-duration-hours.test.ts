@@ -72,13 +72,20 @@ describe('formatLmsCourseDurationHoursLabel', () => {
   });
 
   it('rounds minute-based durations to the nearest half hour, minimum 0.5', () => {
-    // carpet-cleaning ("Approximately 25 minutes") via alias
     expect(
       formatLmsCourseDurationHoursLabel({
-        slug: 'introduction-to-basic-carpet-cleaning-and-drying',
+        slug: 'x',
         durationHours: null,
+        description: 'Approximately 10 minutes',
       })
     ).toBe('0.5');
+  });
+
+  it('gives no hours for an estimated course, whatever the row or old catalogue says', () => {
+    // The old catalogue prose says "Approximately 25 minutes" for this course.
+    const slug = 'introduction-to-basic-carpet-cleaning-and-drying';
+    expect(formatLmsCourseDurationHoursLabel({ slug, durationHours: null })).toBeNull();
+    expect(formatLmsCourseDurationHoursLabel({ slug, durationHours: 0.5 })).toBeNull();
   });
 
   it('keeps half-hour precision', () => {
