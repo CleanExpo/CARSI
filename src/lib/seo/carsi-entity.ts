@@ -35,13 +35,30 @@ export const CARSI_ENTITY = {
   description: `Australian online training for cleaning and restoration professionals, covering water, fire, mould and carpet cleaning. ${CARSI_PROVIDER_STATUS}`,
 } as const;
 
-/** Names CARSI no longer uses. Course text stored in the database can still carry them. */
-const RETIRED_LONG_NAMES =
-  /Centre for (?:Australian Restoration and Standards Information|Applied Restoration and Specialist Industries)/gi;
+/**
+ * Names CARSI no longer uses. Course text stored in the database can still carry them, with an
+ * ampersand, a line break or a non-breaking space inside.
+ */
+const RETIRED_LONG_NAMES = new RegExp(
+  [
+    'Centre for Australian Restoration and Standards Information',
+    'Centre for Applied Restoration and Specialist Industries',
+    'Centre for Accredited Restoration and Specialised Industry',
+    'Cleaning and Restoration Standards Institute(?: of Australia)?',
+    'Cleaning and Restoration (?:Sciences?|Skills) Institute',
+  ]
+    .join('|')
+    .replaceAll(' and ', ' (?:and|&amp;|&) ')
+    .replaceAll(' ', '(?:\\s|&nbsp;|<br\\s*/?>)+'),
+  'gi'
+);
 
-/** Course text with any retired organisation name replaced by the current one. */
-export function withCurrentLongName(text: string): string {
-  return text.replace(RETIRED_LONG_NAMES, CARSI_ENTITY.longName);
+/**
+ * Stored course text with any retired organisation name replaced by the current one. The shared
+ * course loaders call this, so no page or feed has to. GP-888 corrects the stored text itself.
+ */
+export function withCurrentLongName<T extends string | null | undefined>(text: T): T | string {
+  return text ? text.replace(RETIRED_LONG_NAMES, CARSI_ENTITY.longName) : text;
 }
 
 /** "PO Box 4309, Forest Lake QLD 4078" — the form the footer and llms.txt print. */

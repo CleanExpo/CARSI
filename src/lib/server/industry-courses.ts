@@ -1,5 +1,6 @@
 import { MAX_INDUSTRY_SLUGS } from '@/lib/marketing/industry-slugs';
 import { prisma } from '@/lib/prisma';
+import { withCurrentLongName } from '@/lib/seo/carsi-entity';
 import { lmsPublishedCourseWhere } from '@/lib/server/public-courses-list';
 
 export interface IndustryCourseItem {
@@ -38,7 +39,7 @@ function toIndustryCourseItem(c: {
     id: c.id,
     slug: c.slug,
     title: c.title,
-    short_description: c.shortDescription,
+    short_description: withCurrentLongName(c.shortDescription),
     price_aud: Number(c.priceAud),
     is_free: c.isFree,
     discipline: c.iicrcDiscipline,

@@ -11,7 +11,6 @@ import { getBackendOrigin, getPublicSiteUrl } from '@/lib/env/public-url';
 import { courseDurationIso } from '@/lib/course-duration-label';
 import type { LearningTimeEstimate } from '@/lib/lms/learning-time-estimates';
 import { stripLegacyPurchaseCta } from '@/lib/lms/format-course-body';
-import { withCurrentLongName } from '@/lib/seo/carsi-entity';
 import { getCourseReferences } from '@/lib/seo/course-references-index';
 import { hasPublicCoursePage } from '@/lib/seo/public-course-page';
 import { normalizePublicAssetUrl } from '@/lib/remote-image';
@@ -40,28 +39,15 @@ export const revalidate = 300;
  * Strip the legacy WooCommerce "Already Purchased This Course? → Access Here" lead block
  * (issue #126) from a loaded course so it leaks into neither the rendered hero nor the SEO
  * metadata / JSON-LD schema (which read `description` directly, bypassing CourseFormattedBody).
- * Also shows CARSI's current name where stored course text still has a retired one (GP-886).
  */
 function sanitizeCourseDetail<
-  T extends {
-    slug: string;
-    description?: string | null;
-    short_description?: string | null;
-    cec_hours?: string | null;
-  },
+  T extends { slug: string; description?: string | null; cec_hours?: string | null },
 >(course: T): T {
   // CEC hours are sold only while the IICRC approval is in force: an expired (or undated)
   // approval clears cec_hours here, so the stat, pill, outcome, audience line and schema all drop.
   const current = withCurrentCecHoursOnly(course);
-  return {
-    ...current,
-    ...(current.description
-      ? { description: withCurrentLongName(stripLegacyPurchaseCta(current.description)) }
-      : {}),
-    ...(current.short_description
-      ? { short_description: withCurrentLongName(current.short_description) }
-      : {}),
-  };
+  if (!current.description) return current;
+  return { ...current, description: stripLegacyPurchaseCta(current.description) };
 }
 
 interface CourseDetail {

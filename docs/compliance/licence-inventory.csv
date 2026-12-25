@@ -4010,6 +4010,7 @@ not-public,src/lib/seo/answer-engine.ts,174,certif,certification,"code: identifi
 not-public,src/lib/seo/carsi-entity.test.tsx,87,CEC,cec,test file,"cecCourses: [],"
 legitimate,src/lib/seo/carsi-entity.ts,28,CEC,CEC,provider-level CEC standing,"'Australian online training for cleaning and restoration professionals, covering water, fire, mould and carpet cleaning. CARSI is an IICRC CEC Accredited provid"
 legitimate,src/lib/seo/carsi-entity.ts,28,accredit,Accredited,provider-level CEC standing,"'Australian online training for cleaning and restoration professionals, covering water, fire, mould and carpet cleaning. CARSI is an IICRC CEC Accredited provid"
+legitimate,src/lib/seo/carsi-entity.ts,46,accredit,Accredited,reviewed (line): a retired CARSI name in the search pattern that replaces it in stored course text (GP-886); never shown to a visitor,"'Centre for Accredited Restoration and Specialised Industry',"
 not-public,src/lib/seo/course-marketing.test.ts,19,CEC,cec,test file,cecHours?: number | null;
 not-public,src/lib/seo/course-marketing.test.ts,33,CEC,cec,test file,const cecApprovals = (
 not-public,src/lib/seo/course-marketing.test.ts,34,CEC,cec,test file,"JSON.parse(readFileSync(join(ROOT, 'data', 'seed', 'cec-approvals.json'), 'utf8')) as {"

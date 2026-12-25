@@ -69,23 +69,6 @@ describe('course page SEO truth integration', () => {
     expect(schemaStrings(metadata).some(hasContradictoryPriceClaim)).toBe(false);
   });
 
-  it('shows the current CARSI name where stored course text has a retired one (GP-886)', async () => {
-    // Joined so identity-wording.test.ts does not read this fixture as live copy.
-    const old = ['By CARSI — the Centre for Applied', 'Restoration and Specialist Industries.'].join(' ');
-    courseRepository.getPublishedCourseDetailBySlugFromDatabase.mockResolvedValue({
-      ...paidCourse,
-      description: old,
-      short_description: old,
-    });
-    const metadata = await generateMetadata({ params: Promise.resolve({ slug }) });
-    const html = renderToStaticMarkup(await CourseDetailPage({ params: Promise.resolve({ slug }) }));
-
-    for (const text of [JSON.stringify(metadata), html]) {
-      expect(text).not.toContain('Centre for Applied');
-      expect(text).toContain('Cleaning and Restoration Science Institute');
-    }
-  });
-
   it('executes the page with exactly one valid, truthful FAQPage JSON-LD schema', async () => {
     const page = await CourseDetailPage({ params: Promise.resolve({ slug }) });
     const html = renderToStaticMarkup(page);
