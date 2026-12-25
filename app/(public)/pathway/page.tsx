@@ -5,6 +5,7 @@ import {
   PUBLIC_SHELL_INNER_CLASS,
 } from '@/components/landing/public-shell-width';
 import { courseSlugs, type PublishedOption } from '@/lib/marketing/pathway-planner';
+import { hasPublicCoursePage } from '@/lib/seo/public-course-page';
 import { prisma } from '@/lib/prisma';
 import { lmsPublishedCourseWhere } from '@/lib/server/public-courses-list';
 import { subscriptionsEnabled } from '@/lib/server/subscriptions-flag';
@@ -21,11 +22,12 @@ export const metadata: Metadata = {
 async function publishedOptions(): Promise<PublishedOption[]> {
   if (!process.env.DATABASE_URL?.trim()) return [];
   try {
-    return await prisma.lmsCourse.findMany({
+    const rows = await prisma.lmsCourse.findMany({
       where: { ...lmsPublishedCourseWhere, slug: { in: courseSlugs } },
-      select: { slug: true, title: true },
+      select: { slug: true, title: true, category: true },
       take: courseSlugs.length,
     });
+    return rows.filter(hasPublicCoursePage).map(({ slug, title }) => ({ slug, title }));
   } catch {
     // Never replace a failed live catalogue read with seed data.
     return [];

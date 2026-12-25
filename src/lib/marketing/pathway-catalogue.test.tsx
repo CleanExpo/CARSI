@@ -37,7 +37,7 @@ it('selects only matching published courses, independent of stale legacy flags',
   expect(query).toHaveBeenCalledWith({
     where: { status: { equals: 'published', mode: 'insensitive' }, slug: { in: courseSlugs } },
     take: courseSlugs.length,
-    select: { slug: true, title: true },
+    select: { slug: true, title: true, category: true },
   });
   expect(planner.mock.calls[0]?.[0]).toEqual({
     enabled: false,
@@ -57,3 +57,16 @@ it.each(['absent', 'unavailable'])(
     expect(planner.mock.calls[0]?.[0]).toEqual({ enabled: false, courses: [] });
   }
 );
+
+it('omits onboarding redirects and strips category before sending courses to the learner', async () => {
+  vi.stubEnv('DATABASE_URL', 'mock');
+  query.mockResolvedValue([
+    { slug: courseSlugs[0], category: 'CARSI Maintenance Company Onboarding', title: 'Private' },
+    { slug: courseSlugs[1], category: 'Restoration', title: 'Public' },
+  ]);
+  renderToStaticMarkup(await Page());
+  expect(planner.mock.calls[0]?.[0]).toEqual({
+    enabled: false,
+    courses: [{ slug: courseSlugs[1], title: 'Public' }],
+  });
+});

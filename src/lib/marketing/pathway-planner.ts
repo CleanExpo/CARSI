@@ -60,11 +60,13 @@ export function recommend(
   independent: boolean,
   courses: PublishedOption[]
 ) {
-  if (!role) return [];
+  if (!role || !Array.isArray(courses)) return [];
   const order = independent ? [role.next, role.course] : [role.course, role.next];
   return order
     .map((slug) =>
-      courses.find((c) => c?.slug === slug && typeof c.title === 'string' && c.title.trim())
+      courses.find(
+        (c) => c?.slug === slug && typeof c.title === 'string' && /[\p{L}\p{N}]/u.test(c.title)
+      )
     )
     .filter((c): c is PublishedOption => !!c);
 }
@@ -96,6 +98,7 @@ export function hundredths(input: string) {
   return Number(whole) * 100 + Number(part.padEnd(2, '0'));
 }
 export function budgetEstimate(input: Budget) {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) return null;
   const cents = {} as Record<keyof Budget, number>;
   for (const field of Object.keys(fields) as (keyof Budget)[]) {
     const n = hundredths(input[field]);

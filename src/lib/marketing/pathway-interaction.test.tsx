@@ -1,11 +1,37 @@
 // @vitest-environment jsdom
-import { act } from 'react';
+import { act, type ComponentProps } from 'react';
 import { hydrateRoot, type Root } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { PathwayPlanner } from '../../../app/(public)/pathway/PathwayPlanner';
 import { roles } from './pathway-planner';
 import { INDIVIDUAL_MEMBERSHIP } from '@/lib/lms/membership-prices';
+
+const { inspectLink } = vi.hoisted(() => ({ inspectLink: vi.fn() }));
+vi.mock('next/link', async (importOriginal) => {
+  const { default: Link } = await importOriginal<typeof import('next/link')>();
+  return {
+    default: (props: ComponentProps<typeof Link>) => {
+      inspectLink(props.href, props.prefetch);
+      return <Link {...props} />;
+    },
+  };
+});
+
+it('disables speculative requests for every answer-dependent course link', async () => {
+  inspectLink.mockClear();
+  await hydrate();
+  act(() => edit('role', '2'));
+  const study = () => inspectLink.mock.calls.filter(([href]) => href.startsWith('/courses/'));
+  expect(study()).toHaveLength(0);
+  act(() => edit('confidence', '1'));
+  act(() => edit('role', '0'));
+  expect(study().length).toBeGreaterThanOrEqual(2);
+  for (const [href, prefetch] of study()) {
+    expect(href).toBe('/courses/' + roles[2].course);
+    expect(prefetch).toBe(false);
+  }
+});
 
 let root: Root | undefined;
 const planner = (

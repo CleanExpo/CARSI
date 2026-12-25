@@ -7,6 +7,19 @@ import { INDIVIDUAL_MEMBERSHIP, annualPriceLabel } from '@/lib/lms/membership-pr
 import { budgetEstimate, recommend, roles, startBudget, courseSlugs } from './pathway-planner';
 
 describe('restoration training planner', () => {
+  it.each([null, undefined, {}])('handles missing course collections (%j)', (invalid) => {
+    expect(recommend(roles[0], false, invalid as never)).toEqual([]);
+  });
+  it.each([null, undefined])('handles missing budgets (%j)', (invalid) => {
+    expect(budgetEstimate(invalid as never)).toBeNull();
+  });
+  it('skips invisible course titles without losing a visible alternative', () => {
+    const role = roles[0];
+    const second = { slug: role.next, title: 'Técnica 2' };
+    expect(recommend(role, false, [{ slug: role.course, title: '\u200B\u2060' }, second])).toEqual([
+      second,
+    ]);
+  });
   it.each(roles)('orders available matches for $name', (role) => {
     const courses = courseSlugs.map((slug) => ({ slug, title: 'Example' }));
     expect(recommend(role, false, courses).map((c) => c.slug)).toEqual([role.course, role.next]);

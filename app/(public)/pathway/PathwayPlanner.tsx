@@ -43,8 +43,8 @@ export function PathwayPlanner({
   const [role, setRole] = useState('');
   const [confidence, setConfidence] = useState('');
   const [budget, setBudget] = useState(startBudget);
-  const selected = roles[Number(role)];
-  const ready = readiness[Number(confidence)];
+  const selected = role === '' ? undefined : roles[Number(role)];
+  const ready = confidence === '' ? undefined : readiness[Number(confidence)];
   const options = selected && ready ? recommend(selected, confidence === '2', courses) : [];
   const totals = budgetEstimate(budget);
   return (
@@ -119,6 +119,7 @@ export function PathwayPlanner({
                         <Link
                           className={link}
                           href={'/courses/' + c.slug}
+                          prefetch={false}
                           data-carsi-event={COURSE_CTA_EVENT}
                           data-carsi-context="hub:pathway:course"
                         >
