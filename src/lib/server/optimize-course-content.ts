@@ -341,6 +341,7 @@ export function draftFromApplyBody(body: unknown): OptimizedCourseDraft | null {
     title: typeof o.title === 'string' ? o.title : '',
     description: typeof o.description === 'string' ? o.description : '',
     modules,
+    ...(typeof o.sourceSha256 === 'string' ? { sourceSha256: o.sourceSha256 } : {}),
   };
 }
 
@@ -359,6 +360,7 @@ export function readOptimizeDraft(meta: unknown): OptimizedCourseDraft | null {
     title: d.title,
     description: typeof d.description === 'string' ? d.description : '',
     modules,
+    ...(typeof d.sourceSha256 === 'string' ? { sourceSha256: d.sourceSha256 } : {}),
   };
 }
 
@@ -664,6 +666,7 @@ export async function generateOptimizedCourseDraft(
     title: dto.title,
     description: dto.description,
     modules,
+    sourceSha256: dto.contentSha256,
   };
   const saved = await persistOptimizeDraft(courseId, draft, opts);
   if (!saved) {
@@ -677,6 +680,9 @@ export async function generateOptimizedCourseDraft(
   onProgress?.({ step: 'done', message: 'Draft ready to review.', percent: 100 });
   return draft;
 }
+
+const DRAFT_OUT_OF_DATE =
+  'Course content changed after this draft was written. Discard the draft and generate a new one.';
 
 export async function applyOptimizedCourseDraft(
   courseId: string,
@@ -697,6 +703,9 @@ export async function applyOptimizedCourseDraft(
   }
 
   const dto = legacyCourseDto(course);
+  if (draft.sourceSha256 !== dto.contentSha256) {
+    throw new OptimizeCourseError(DRAFT_OUT_OF_DATE, 409);
+  }
   const modules = draft.modules.map((m, i) => {
     const prev = dto.modules[i];
     return {
@@ -723,6 +732,12 @@ export async function applyOptimizedCourseDraft(
     level: dto.level,
     category: dto.category,
     modules,
+    contentDigest: dto.contentDigest,
+  }).catch((e: unknown) => {
+    if (e instanceof Error && e.message === 'COURSE_CONTENT_CHANGED') {
+      throw new OptimizeCourseError(DRAFT_OUT_OF_DATE, 409);
+    }
+    throw e;
   });
 
   const fresh = await prisma.lmsCourse.findUnique({ where: { id: courseId } });

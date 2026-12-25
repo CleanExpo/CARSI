@@ -28,7 +28,7 @@ vi.mock('@/lib/prisma', () => ({ prisma: {
 vi.mock('@/lib/server/course-catalog-sync', () => ({
   courseWithCurriculum: {}, DEFAULT_INSTRUCTOR_ID: 'instructor', ensureCatalogInstructor: mocks.ensure,
 }));
-const { adminCreateCourse, adminUpdateCourse, courseToAdminDto, parseAdminCourseWriteBody } =
+const { adminCreateCourse, adminUpdateCourse, courseEditorDigest, courseToAdminDto, parseAdminCourseWriteBody } =
   await import('./admin-courses-service');
 const { POST } = await import('../../../app/api/admin/courses/route');
 const { PATCH } = await import('../../../app/api/admin/courses/[id]/route');
@@ -70,7 +70,8 @@ beforeEach(() => {
   mocks.quizUpsert.mockImplementation(async ({ create }) => native.quizzes.push({ ...create, questions: [] }));
   mocks.questionCreate.mockImplementation(async ({ data }) => native.quizzes.find((q) => q.id === data.quizId)!.questions.push({ id: randomUUID(), ...data }));
   mocks.transaction.mockImplementation(async (run) => run({
-    lmsCourse: { create: mocks.courseCreate, update: mocks.courseUpdate },
+    $executeRaw: vi.fn(),
+    lmsCourse: { create: mocks.courseCreate, update: mocks.courseUpdate, findUnique: mocks.find },
     lmsModule: { create: mocks.moduleCreate, update: vi.fn() },
     lmsLesson: { create: mocks.lessonCreate, findMany: mocks.lessonFind, update: vi.fn(), delete: vi.fn() },
     lmsQuiz: { create: mocks.quizCreate, deleteMany: mocks.quizPrune, upsert: mocks.quizUpsert },
@@ -96,11 +97,11 @@ describe('structured HTTP responses', () => {
   it('returns 409 for structured and flattening PATCH, retaining auth precedence', async () => {
     vi.stubEnv('DATABASE_URL', 'unused-mocked-database');
     try {
-      await adminCreateCourse(input()); mocks.find.mockResolvedValue(native); mocks.transaction.mockClear();
+      await adminCreateCourse(input()); mocks.find.mockResolvedValue(native); mocks.courseUpdate.mockClear();
       const ctx = { params: Promise.resolve({ id: native.id }) };
       expect((await PATCH(request('PATCH', input()), ctx)).status).toBe(409);
       expect((await PATCH(request('PATCH', { ...input(), modules: [{ title: 'Legacy' }] }), ctx)).status).toBe(409);
-      expect(mocks.transaction).not.toHaveBeenCalled();
+      expect(mocks.courseUpdate).not.toHaveBeenCalled();
       mocks.session.mockResolvedValue(null);
       expect((await POST(request('POST', input()))).status).toBe(401);
       expect((await PATCH(request('PATCH', input()), ctx)).status).toBe(401);
@@ -263,11 +264,11 @@ describe('create-only structured native curriculum', () => {
       }));
     }
     mocks.find.mockResolvedValue(native);
-    mocks.transaction.mockClear();
+    mocks.courseUpdate.mockClear();
     const before = JSON.stringify(native);
     await expect(adminUpdateCourse(native.id, { ...input(), modules: [{ title: 'Flatten', textContent: 'Lost quizzes' }] }))
       .rejects.toThrow('STRUCTURED_CURRICULUM_EDIT_BLOCKED');
-    expect(mocks.transaction).not.toHaveBeenCalled();
+    expect(mocks.courseUpdate).not.toHaveBeenCalled();
     expect(JSON.stringify(native)).toBe(before);
   });
 
@@ -290,8 +291,10 @@ describe('create-only structured native curriculum', () => {
   });
 
   it('retains legacy updates for unmarked courses', async () => {
-    mocks.find.mockResolvedValue({ ...native, id: 'legacy', meta: null, modules: [] });
-    await adminUpdateCourse('legacy', { ...input(), modules: [{ title: 'Legacy module', textContent: 'Existing path' }] });
+    const legacy = { ...native, id: 'legacy', meta: null, modules: [] };
+    mocks.find.mockResolvedValue(legacy);
+    await adminUpdateCourse('legacy', { ...input(), contentDigest: courseEditorDigest(legacy),
+      modules: [{ title: 'Legacy module', textContent: 'Existing path' }] });
     expect(mocks.courseUpdate).toHaveBeenCalledTimes(1);
     expect(mocks.quizPrune).toHaveBeenCalledTimes(1);
     expect(mocks.lessonCreate.mock.calls[0][0].data.contentBody).toBe('<p>Existing path</p>');
@@ -300,14 +303,16 @@ describe('create-only structured native curriculum', () => {
   // Quiz-loop review round 7: a module's second quiz lesson (not shown in the editor) kept its
   // lesson but lost its quiz, questions and attempts to the orphan-quiz prune.
   it('a legacy update keeps every quiz a surviving lesson points to', async () => {
-    mocks.find.mockResolvedValue({ ...native, id: 'legacy', meta: null,
-      modules: [{ id: 'm1', title: 'Module', orderIndex: 0, lessons: [] }] });
+    const legacy = { ...native, id: 'legacy', meta: null,
+      modules: [{ id: 'm1', title: 'Module', orderIndex: 0, lessons: [] }] } as unknown as CourseWithCurriculum;
+    mocks.find.mockResolvedValue(legacy);
     mocks.lessonFind.mockResolvedValue([
       { id: 'l1', orderIndex: 0, contentType: 'text', contentBody: '<p>Reading</p>', isPreview: true },
       { id: 'l2', orderIndex: 1, contentType: 'quiz', contentBody: 'quiz-one', isPreview: false },
       { id: 'l3', orderIndex: 2, contentType: 'quiz', contentBody: 'quiz-two', isPreview: false },
     ]);
-    await adminUpdateCourse('legacy', { ...input(), modules: [{ id: 'm1', title: 'Module', textContent: 'Reading' }] });
+    await adminUpdateCourse('legacy', { ...input(), contentDigest: courseEditorDigest(legacy),
+      modules: [{ id: 'm1', title: 'Module', textContent: 'Reading' }] });
     expect(mocks.quizPrune).toHaveBeenCalledTimes(1);
     expect([...mocks.quizPrune.mock.calls[0][0].where.id.notIn].sort()).toEqual(['quiz-one', 'quiz-two']);
   });

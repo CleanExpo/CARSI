@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 
 import { Prisma } from '@/generated/prisma/client';
 
@@ -79,7 +79,24 @@ export type AdminCourseWriteInput = {
   level?: string | null;
   category?: string | null;
   modules: AdminModuleInput[];
+  /** `contentDigest` of the course the editor loaded. An update must send it. */
+  contentDigest?: string;
 };
+
+/**
+ * Fingerprint of everything the course editor can overwrite: the learner-visible content plus
+ * price, free flag and CEC hours. Publication state is left out, because the editor's own review
+ * buttons change it while the form stays open.
+ */
+export function courseEditorDigest(course: CourseWithCurriculum): string {
+  const parts = [
+    courseContentSha256(course),
+    Number(course.priceAud).toFixed(2),
+    course.isFree,
+    course.cecHours != null ? Number(course.cecHours) : null,
+  ];
+  return createHash('sha256').update(JSON.stringify(parts)).digest('hex');
+}
 
 function parseOptionalHours(raw: unknown): number | null | undefined {
   if (raw === null) return null;
@@ -206,6 +223,7 @@ export function parseAdminCourseWriteBody(body: unknown): AdminCourseWriteInput 
     level: parseOptionalTrimmedString(o.level),
     category: parseOptionalTrimmedString(o.category),
     modules,
+    contentDigest: typeof o.contentDigest === 'string' ? o.contentDigest : undefined,
   };
 }
 
@@ -630,6 +648,8 @@ export function courseToAdminDto(course: CourseWithCurriculum) {
       };
     }),
     updatedAt: course.updatedAt.toISOString(),
+    contentSha256: courseContentSha256(course),
+    contentDigest: courseEditorDigest(course),
   };
 }
 
@@ -964,16 +984,6 @@ export async function adminUpdateCourse(
   input: AdminCourseWriteInput
 ): Promise<CourseWithCurriculum> {
   if (hasStructuredModules(input)) throw new Error('STRUCTURED_CURRICULUM_EDIT_BLOCKED');
-  const existing = await prisma.lmsCourse.findUnique({
-    where: { id },
-    include: courseWithCurriculum,
-  });
-  if (!existing) {
-    throw new Error('NOT_FOUND');
-  }
-
-  if (hasCurriculumPersistence(existing)) throw new Error('STRUCTURED_CURRICULUM_EDIT_BLOCKED');
-
   const modules = normalizeModules(input.modules);
   if (modules.length === 0) {
     throw new Error('MODULES_REQUIRED');
@@ -981,27 +991,29 @@ export async function adminUpdateCourse(
 
   const priceAud = new Prisma.Decimal(Number.isFinite(input.priceAud) ? input.priceAud : 0);
   const published = Boolean(input.published);
-  // GP-776: saving the form never publishes. A course reaches published only through the
-  // workflow publish gate. A live course may stay published (published: true) or be taken down.
-  const wasPublished =
-    resolveCourseWorkflowStatus(existing.status, existing.isPublished) === 'published';
-  if (published && !wasPublished) throw new Error('COURSE_PUBLISH_REQUIRES_WORKFLOW');
-  // A live course's content was approved (or predates the gate). Changing what learners read
-  // while it stays published is refused; take it back to draft, edit, then review it again.
-  const guardLiveContent = published && wasPublished;
 
   await prisma.$transaction(
     async (tx) => {
-      let liveSha256: string | null = null;
-      if (guardLiveContent) {
-        await tx.$executeRaw`SELECT id FROM lms_courses WHERE id = ${id}::uuid FOR UPDATE`;
-        const before = await tx.lmsCourse.findUnique({ where: { id }, include: courseWithCurriculum });
-        if (!before) throw new Error('NOT_FOUND');
-        if (resolveCourseWorkflowStatus(before.status, before.isPublished) !== 'published') {
-          throw new Error('COURSE_PUBLISH_REQUIRES_WORKFLOW');
-        }
-        liveSha256 = courseContentSha256(before);
+      // Lock first, then read: every check and the save itself work from this one copy.
+      await tx.$executeRaw`SELECT id FROM lms_courses WHERE id = ${id}::uuid FOR UPDATE`;
+      const existing = await tx.lmsCourse.findUnique({ where: { id }, include: courseWithCurriculum });
+      if (!existing) throw new Error('NOT_FOUND');
+      if (hasCurriculumPersistence(existing)) throw new Error('STRUCTURED_CURRICULUM_EDIT_BLOCKED');
+
+      // GP-776: saving the form never publishes. A course reaches published only through the
+      // workflow publish gate. A live course may stay published (published: true) or be taken down.
+      const wasPublished =
+        resolveCourseWorkflowStatus(existing.status, existing.isPublished) === 'published';
+      if (published && !wasPublished) throw new Error('COURSE_PUBLISH_REQUIRES_WORKFLOW');
+      // The form replaces whole lessons, so it may only be saved over the content it loaded.
+      if (input.contentDigest !== courseEditorDigest(existing)) {
+        throw new Error('COURSE_CONTENT_CHANGED');
       }
+      // A live course's content was approved (or predates the gate). Changing what learners read
+      // while it stays published is refused; take it back to draft, edit, then review it again.
+      const guardLiveContent = published && wasPublished;
+      const liveSha256 = guardLiveContent ? courseContentSha256(existing) : null;
+
       await tx.lmsCourse.update({
         where: { id },
         data: {

@@ -92,6 +92,7 @@ function OptimizeCourseReviewContent({ courseId }: Props) {
           description: draft.description,
           generatedAt: draft.generatedAt,
           modules: draft.modules,
+          sourceSha256: draft.sourceSha256,
         }),
       });
       const data = (await res.json()) as { detail?: string };
