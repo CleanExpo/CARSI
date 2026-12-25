@@ -339,6 +339,27 @@ describe('GP-432 path 2: the browser cannot mark a quiz lesson complete', () => 
     expect(state.progressWrites).toEqual([]);
   });
 
+  it('refuses the fire and smoke hazard lesson while its scenario is unfinished', async () => {
+    const { FIRE_SMOKE_ASBESTOS_LESSON_ID } = await import('@/lib/lms/interactive-lesson-ids');
+    reset({
+      enrollment: activeEnrollment('course-plain'),
+      courseSlug: 'fire-smoke-damage-restoration-fundamentals',
+      lessonIds: [FIRE_SMOKE_ASBESTOS_LESSON_ID],
+      lesson: { contentType: 'text', contentBody: '<p>Read</p>', resources: null },
+    });
+
+    await expect(
+      patchLessonProgress({
+        studentId: 'student-1',
+        lessonId: FIRE_SMOKE_ASBESTOS_LESSON_ID,
+        enrollmentId: 'enr-1',
+        courseId: 'course-plain',
+        completed: true,
+      })
+    ).rejects.toMatchObject({ code: 'INTERACTIVE_NOT_COMPLETE' });
+    expect(state.progressWrites).toEqual([]);
+  });
+
   it('accepts a lesson whose practice is optional and has not been started', async () => {
     const lessonId = 'lesson-optional';
 

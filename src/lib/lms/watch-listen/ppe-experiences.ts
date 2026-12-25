@@ -85,16 +85,17 @@ export const PPE_RESPIRATORY = experience(
           choices: [
             {
               id: 'leave',
-              label: 'Leave the area, then change the filter or mask',
+              label:
+                'Leave the area, tell your supervisor, then change the filter or mask in clean air',
               correct: true,
               feedback:
-                'Right. Harder breathing means the filter is loading up. Leave first and change it in clean air.',
+                'Right. The filter may be clogging, but it could also be you. If you are still short of breath in clean air, get urgent medical help: 000 in Australia, 111 in New Zealand.',
             },
             {
               id: 'finish',
               label: 'Finish the last section, then change it',
               feedback:
-                'As the filter clogs, more air can be dragged in through the edges. The last section can wait.',
+                'If the filter is clogging, more air can be dragged in through the edges. The last section can wait.',
             },
             {
               id: 'lift',
@@ -219,14 +220,16 @@ export const PPE_EYES = experience(
       xp: 20,
       prompt: 'Your workmate gets product in one eye. Put these steps in order.',
       items: [
-        'Get medical help, and take the label or safety data sheet',
-        'Start rinsing with cool running water straight away',
-        'Keep rinsing for at least 15 minutes while someone rings the Poisons line',
-        'Take contact lenses out as soon as you can',
+        'Go and have the eye examined, and take the label or safety data sheet',
+        'Start rinsing with cool running water and call out for help',
+        'Keep rinsing for 20 minutes, even if it starts to feel better',
+        'While the water runs, a workmate calls for urgent medical help',
       ],
       correctOrder: [1, 3, 2, 0],
+      retryFeedback:
+        'Not quite. What helps the eye in the first second? And who can call for help while you are still doing it?',
       successFeedback:
-        'Right. Water first, lenses out, keep going, then get it looked at. Poisons Information is 13 11 26 in Australia and 0800 764 766 in New Zealand.',
+        'Right. Water first, help on the way while you rinse, then an examination. Call an ambulance on 000 in Australia or 111 in New Zealand. The Poisons line is 13 11 26 in Australia and 0800 764 766 in New Zealand. Take contact lenses out only if they come out easily, and never stop rinsing to do it.',
     },
     {
       id: 'why-goggles',
@@ -294,6 +297,8 @@ export const PPE_HEAD = experience(
         { id: 'loose', label: 'The dial needs a turn to make it snug' },
       ],
       correctIds: ['knock', 'fray', 'date'],
+      retryFeedback:
+        'Not quite. Check each helmet for three things: a hard knock, the condition of the harness, and the replacement date.',
       successFeedback:
         'Right. Hard knock, worn harness or past its date: take it out of use. Dust wipes off, and a dial just needs turning.',
     },
@@ -334,23 +339,26 @@ export const PPE_HEARING = experience(
         'Cup your hands over your ears to check for leaks',
       ],
       correctOrder: [1, 3, 2, 0, 4],
+      retryFeedback:
+        'Not quite. The plug has to be thin before it goes in, and your ear has to be ready for it.',
       successFeedback:
         'Right. Roll, reach, slide, hold, check. If cupping your hands makes it much quieter, refit the plugs.',
     },
     {
       id: 'halving',
       type: 'knowledge',
-      title: 'Work it out: how long is too long?',
+      title: 'Work it out: how fast does the limit arrive?',
       xp: 10,
       prompt:
-        'At 85 decibels the limit is 8 hours. Every extra 3 decibels halves the time. How long at 91 decibels without protection?',
+        'At 85 decibels, 8 hours of noise reaches the limit for the whole day. Every extra 3 decibels halves that time. With no other noise that day, how long at 91 decibels reaches the limit?',
       options: [
         { id: 'six', label: '6 hours' },
         { id: 'four', label: '4 hours' },
         { id: 'two', label: '2 hours' },
       ],
       correctId: 'two',
-      successFeedback: 'Yes. 85 is 8 hours, 88 is 4 hours, 91 is 2 hours.',
+      successFeedback:
+        'Yes. 85 is 8 hours, 88 is 4 hours, 91 is 2 hours. That is the limit for the whole day with every noisy job added up, not time you can safely spend without protection.',
       incorrectFeedback: 'Go up in steps of 3: 85, then 88, then 91. Halve the time at each step.',
     },
     {
@@ -408,17 +416,17 @@ export const PPE_BODY = experience(
                 'Shoes, sleeves and lungs all touch things. Contamination does not check the time.',
             },
             {
-              id: 'suit',
-              label:
-                '"Happy to. Suit, boots, gloves and a respirator that fits you, or I can show you photos."',
+              id: 'photos',
+              label: '"I can show you photos and video from out here."',
               correct: true,
-              feedback: 'Right. You are helpful and nobody carries the job back to their car.',
+              feedback:
+                'Right. The assessor gets the information and nobody extra goes in. Only trained, authorised people enter, after a risk assessment, with eye, skin and breathing protection and a respirator they have been fit tested for.',
             },
             {
-              id: 'no',
-              label: '"No one goes in." Then walk off.',
+              id: 'spare',
+              label: '"Here is a spare suit and mask. Follow me."',
               feedback:
-                'Safe, but the assessor still needs the information. Offer a way to get it.',
+                'Gear on its own is not enough. They have not been trained for this, and a mask they have not been fit tested for can leak.',
             },
           ],
         },
@@ -476,6 +484,8 @@ export const PPE_BODY = experience(
         { id: 'mask', label: 'Taking the mask off first so you can breathe easily' },
       ],
       correctIds: ['shake', 'van', 'mask'],
+      retryFeedback:
+        'Not quite. For each habit, ask where the dirt goes next, and whether you would breathe it in.',
       successFeedback:
         'Right. Roll it inside out, bag it there, and keep the mask on until you are in clean air.',
     },
@@ -502,6 +512,8 @@ export const PPE_LAYERING = experience(
         'Hood up, over the straps',
       ],
       correctOrder: [2, 4, 3, 0, 5, 1],
+      retryFeedback:
+        'Not quite. Start at your feet. The respirator needs bare skin, and the fit check needs nothing in the way.',
       successFeedback:
         'Right. Start at the ground, work up to your face, and finish with your hands.',
     },
@@ -543,10 +555,12 @@ export const PPE_LAYERING = experience(
         'Goggles off by the strap',
         'Wash your hands and face',
         'Roll the suit and outer gloves off, inside out',
-        'Clean your hands or put on fresh gloves',
+        'Clean your hands',
         'Move to clean air and take the respirator off by its straps',
       ],
       correctOrder: [2, 3, 0, 4, 1],
+      retryFeedback:
+        'Not quite. The dirtiest gear comes off first, and your airway stays protected until you are in clean air.',
       successFeedback:
         'Right. Dirtiest first, mask last. Follow your site procedure if it sets a different order for the hazard.',
     },
@@ -572,6 +586,8 @@ export const PPE_INSPECTION = experience(
         { id: 'filter', label: 'A sealed filter, in date, right type for the job' },
       ],
       correctIds: ['strap', 'valve', 'glove'],
+      retryFeedback:
+        'Not quite. For each item, ask if it could let the outside in: a poor seal, a leaking valve or a hole.',
       successFeedback:
         'Right. A tired strap, a curled valve and a pinhole all let the outside in. Take them out of the van.',
     },
@@ -617,7 +633,7 @@ export const PPE_INSPECTION = experience(
       correctId: 'case',
       successFeedback: 'Yes. Clean, dry, sealed, shaded.',
       incorrectFeedback:
-        'Sun hardens the rubber, and filters left in the open keep picking up what is in the air.',
+        'Sun hardens the rubber, and opened vapour cartridges keep soaking up what is in the air.',
     },
   ]
 );

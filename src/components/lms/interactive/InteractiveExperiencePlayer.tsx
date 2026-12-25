@@ -87,6 +87,7 @@ function ExperiencePlayer({
   const [snapshot, setSnapshot] = useState<InteractiveProgressSnapshot>(emptySnapshot);
   const [hydrated, setHydrated] = useState(false);
   const [completionNotified, setCompletionNotified] = useState(false);
+  const [restarts, setRestarts] = useState(0);
   const [toast, setToast] = useState<string | null>(null);
   const [syncStatus, setSyncStatus] = useState<SyncStatus>('idle');
 
@@ -200,6 +201,7 @@ function ExperiencePlayer({
 
   const reset = () => {
     setSnapshot(emptySnapshot);
+    setRestarts((n) => n + 1);
     setCompletionNotified(false);
     if (serverSyncEnabled && syncLessonId && learnerUserId) {
       void putLessonInteractiveProgress(
@@ -358,7 +360,7 @@ function ExperiencePlayer({
         <h3 className="text-sm font-semibold text-slate-900">{activity.title}</h3>
         <div className="mt-3">
           <InteractiveActivityView
-            key={`${activity.id}-${currentDone ? 'done' : 'active'}`}
+            key={`${activity.id}-${restarts}`}
             activity={activity}
             mastered={currentDone}
             onComplete={(xp) => completeActivity(activity.id, xp)}
