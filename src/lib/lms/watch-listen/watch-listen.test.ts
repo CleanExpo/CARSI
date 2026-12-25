@@ -4,48 +4,65 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import {
+  appendWaterDamageInteractivePilot,
   INTERACTIVE_PILOT_LESSON_IDS,
   mergeLessonInteractivePilots,
 } from '@/lib/lms/append-interactive-pilot';
-import { PPE_LESSON_IDS } from '@/lib/lms/interactive-lesson-ids';
+import {
+  FIRE_SMOKE_ASBESTOS_LESSON_ID,
+  PPE_LESSON_IDS,
+  WATER_DAMAGE_HAZARD_LESSON_ID,
+} from '@/lib/lms/interactive-lesson-ids';
 import type { InteractiveActivity } from '@/lib/lms/interactive-experience-types';
 import { activeParagraphIndex, formatMediaTime, parseLessonMedia } from '@/lib/lms/lesson-media';
 import {
   isInteractiveLessonResource,
   isLessonMedia,
   parseLessonResources,
+  type LessonResource,
 } from '@/lib/lms/lesson-resources';
+import { appendWatchListen } from '@/lib/lms/watch-listen';
 import { PPE_EXPERIENCES } from '@/lib/lms/watch-listen/ppe-experiences';
 
 const PPE = 'introduction-to-using-personal-protective-equipment';
-const HELD_LESSON_ID = '43f53d14-9c32-42aa-836f-f5faf4cf4752';
-const PLAYABLE_LESSON_IDS = PPE_LESSON_IDS.filter((id) => id !== HELD_LESSON_ID);
+const WATER = 'water-damage-restoration-fundamentals';
+const NONE_HELD: ReadonlySet<string> = new Set();
+/** What a lesson carries once its hold is lifted. */
+const released = (lessonId: string, stored: LessonResource[] = []) =>
+  appendWatchListen(PPE, lessonId, stored, NONE_HELD);
 const onDisk = (path: string) => join(process.cwd(), 'public', path);
 
-describe('watch-and-listen lessons', () => {
-  it('gives all seven PPE lessons a job scenario, and all but the held one a video and audio', () => {
+describe('held PPE lessons', () => {
+  it.each(PPE_LESSON_IDS)('adds nothing to %s and removes a stored copy', (lessonId) => {
+    expect(mergeLessonInteractivePilots(PPE, lessonId, [])).toEqual([]);
+    const stored = released(lessonId);
+    expect(stored).toHaveLength(2);
+    const handout = { label: 'Handout', url: '/handout.pdf' } as LessonResource;
+    expect(mergeLessonInteractivePilots(PPE, lessonId, [...stored, handout])).toEqual([handout]);
+    expect(INTERACTIVE_PILOT_LESSON_IDS.has(lessonId)).toBe(false);
+  });
+});
+
+describe('watch-and-listen lessons once released', () => {
+  it('gives all seven PPE lessons a video, an audio version and an optional scenario', () => {
     expect(PPE_LESSON_IDS).toHaveLength(7);
-    expect(PLAYABLE_LESSON_IDS).toHaveLength(6);
     for (const lessonId of PPE_LESSON_IDS) {
-      const resources = mergeLessonInteractivePilots(PPE, lessonId, []);
-      expect(resources.filter(isLessonMedia)).toHaveLength(lessonId === HELD_LESSON_ID ? 0 : 1);
-      expect(resources.filter(isInteractiveLessonResource)).toHaveLength(1);
-      expect(resources.find(isInteractiveLessonResource)?.optional).toBe(true);
-      expect(INTERACTIVE_PILOT_LESSON_IDS.has(lessonId)).toBe(true);
+      expect(released(lessonId).filter(isLessonMedia)).toHaveLength(1);
+      expect(released(lessonId).filter(isInteractiveLessonResource)).toHaveLength(1);
+      expect(released(lessonId).find(isInteractiveLessonResource)?.optional).toBe(true);
     }
   });
 
   it('gives each lesson its own scenario', () => {
     const ids = PPE_LESSON_IDS.map(
-      (id) =>
-        mergeLessonInteractivePilots(PPE, id, []).find(isInteractiveLessonResource)?.experience.id
+      (id) => released(id).find(isInteractiveLessonResource)?.experience.id
     );
     expect(new Set(ids).size).toBe(7);
   });
 
   it('points at files that exist and stay inside the media budget', () => {
-    for (const lessonId of PLAYABLE_LESSON_IDS) {
-      const media = mergeLessonInteractivePilots(PPE, lessonId, []).find(isLessonMedia)!;
+    for (const lessonId of PPE_LESSON_IDS) {
+      const media = released(lessonId).find(isLessonMedia)!;
       for (const path of [media.video.poster, media.video.captions, media.audio.src]) {
         expect(existsSync(onDisk(path)), path).toBe(true);
       }
@@ -55,11 +72,137 @@ describe('watch-and-listen lessons', () => {
   });
 
   it('does not duplicate, and leaves other lessons and courses alone', () => {
-    const lessonId = PLAYABLE_LESSON_IDS[0]!;
-    const once = mergeLessonInteractivePilots(PPE, lessonId, []);
-    expect(mergeLessonInteractivePilots(PPE, lessonId, once)).toHaveLength(once.length);
-    expect(mergeLessonInteractivePilots('another-course', lessonId, [])).toHaveLength(0);
-    expect(mergeLessonInteractivePilots(PPE, 'another-lesson', [])).toHaveLength(0);
+    const lessonId = PPE_LESSON_IDS[0]!;
+    const once = released(lessonId);
+    expect(released(lessonId, once)).toHaveLength(once.length);
+    for (const slug of ['another-course', 'constructor', '__proto__']) {
+      expect(appendWatchListen(slug, lessonId, [], NONE_HELD)).toEqual([]);
+    }
+    expect(released('another-lesson')).toEqual([]);
+  });
+});
+
+describe('held material stored somewhere else', () => {
+  const FIRE = 'fire-smoke-damage-restoration-fundamentals';
+  const held = PPE_LESSON_IDS.flatMap((id) => released(id));
+  const media = held.find(isLessonMedia)!;
+  const links = [
+    { label: 'Audio', url: media.audio.src },
+    { label: 'Video', url: `${media.video.src}?v=2` },
+  ] as LessonResource[];
+  const handout = { label: 'Handout', url: '/handout.pdf' } as LessonResource;
+  const shown = (slug: string, lessonId: string) =>
+    mergeLessonInteractivePilots(slug, lessonId, [...held, ...links, handout]);
+
+  it('is removed from every lesson, leaving only what belongs there', () => {
+    expect(held).toHaveLength(14);
+    expect(shown('another-course', 'another-lesson')).toEqual([handout]);
+    expect(shown(PPE, 'another-lesson')).toEqual([handout]);
+    for (const [slug, lessonId, id] of [
+      [WATER, WATER_DAMAGE_HAZARD_LESSON_ID, 'water-damage-module-3-pilot'],
+      [FIRE, FIRE_SMOKE_ASBESTOS_LESSON_ID, 'fire-smoke-module-3-pilot'],
+    ] as const) {
+      const [first, second, ...rest] = shown(slug, lessonId);
+      expect(first).toEqual(handout);
+      expect(second && isInteractiveLessonResource(second) && second.experience.id).toBe(id);
+      expect(rest).toEqual([]);
+    }
+  });
+});
+
+describe('held files, however the stored address is written', () => {
+  const folder = `/courses/${PPE}/media/`;
+  const file = `${folder}m1.mp4`;
+  const link = (url: string) => ({ label: 'Video', url }) as LessonResource;
+  const shown = (stored: LessonResource[]) =>
+    mergeLessonInteractivePilots('another-course', 'another-lesson', stored);
+
+  it('keeps every watch-and-listen file in the folder that is held', () => {
+    for (const id of PPE_LESSON_IDS) {
+      const { video, audio } = released(id).find(isLessonMedia)!;
+      for (const path of [video.src, video.poster, video.captions, audio.src]) {
+        expect(path.startsWith(folder), path).toBe(true);
+      }
+    }
+  });
+
+  it.each([
+    file,
+    `${file}?v=9`,
+    `${file}#t=1`,
+    `${file}?back=../../../..`,
+    file.slice(1),
+    `https://carsi.com.au${file}`,
+    `HTTPS://WWW.CARSI.COM.AU${file.toUpperCase()}`,
+    `//cdn.example${file}`,
+    `${folder}%6d1.mp4`,
+    file.replaceAll('/', '%2F'),
+    file.replace('media', '%256dedia'),
+    `${folder}./m1.mp4`,
+    file.replace('/media/', '/./media/'),
+    `${folder}../media/m1.mp4`,
+    file.replaceAll('/', '//'),
+    file.replaceAll('/', '\\'),
+    file.replace('media', 'me\tdia'),
+    `/_next/image?url=${encodeURIComponent(file)}&w=640`,
+    `${folder}not-listed-yet.mp4`,
+  ])('removes %s', (url) => {
+    expect(shown([link(url)])).toEqual([]);
+  });
+
+  it('removes a held file inside any other kind of resource', () => {
+    const own = released(PPE_LESSON_IDS[0]!).find(isLessonMedia)!;
+    const elsewhere = { ...own, video: { ...own.video, src: '/other.mp4' } };
+    expect(shown([elsewhere])).toEqual([]);
+  });
+
+  it.each([
+    '/handout.pdf',
+    `/courses/${PPE}/field-tools/card.md`,
+    `/courses/another-course/media/m1.mp4`,
+    `${folder}../field-tools/card.md`,
+    'https://example.com/100%-cotton.pdf',
+  ])('keeps %s', (url) => {
+    expect(shown([link(url)])).toEqual([link(url)]);
+  });
+
+  it('keeps the files once nothing is held', () => {
+    expect(appendWatchListen('another-course', 'x', [link(file)], NONE_HELD)).toEqual([link(file)]);
+  });
+});
+
+describe('required scenarios stay required', () => {
+  it("keeps an optional scenario beside the lesson's own once it is released", () => {
+    const optional = released(PPE_LESSON_IDS[0]!).find(isInteractiveLessonResource)!;
+    expect(
+      appendWaterDamageInteractivePilot(WATER, WATER_DAMAGE_HAZARD_LESSON_ID, [optional]).map(
+        (r) => isInteractiveLessonResource(r) && r.experience.id
+      )
+    ).toEqual([optional.experience.id, 'water-damage-module-3-pilot']);
+  });
+
+  const required = (stored: unknown[]) =>
+    mergeLessonInteractivePilots(WATER, WATER_DAMAGE_HAZARD_LESSON_ID, parseLessonResources(stored))
+      .filter(isInteractiveLessonResource)
+      .filter((r) => !r.optional)
+      .map((r) => r.experience.id);
+
+  it.each([
+    ['nothing stored', []],
+    [
+      'the scenario stored as optional',
+      [{ kind: 'interactive', experienceId: 'water-damage-module-3-pilot', optional: true }],
+    ],
+    [
+      "another lesson's required scenario stored",
+      [{ kind: 'interactive', experienceId: 'fire-smoke-module-3-pilot' }],
+    ],
+    [
+      'an optional PPE scenario stored',
+      [{ kind: 'interactive', experienceId: 'ppe-eyes', optional: true }],
+    ],
+  ])('water damage hazards, with %s', (_name, stored) => {
+    expect(required(stored)).toEqual(['water-damage-module-3-pilot']);
   });
 });
 
@@ -90,6 +233,16 @@ describe('PPE scenarios can be completed', () => {
   );
 });
 
+describe('PPE scenario hints', () => {
+  it('gives every spotting and ordering task its own hint after a wrong answer', () => {
+    for (const a of PPE_EXPERIENCES.flatMap((e) => e.activities)) {
+      if (a.type === 'hazard-spot' || a.type === 'sequence') {
+        expect(a.retryFeedback, a.id).toBeTruthy();
+      }
+    }
+  });
+});
+
 describe('parseLessonMedia', () => {
   const valid = {
     kind: 'lesson-media',
@@ -107,6 +260,28 @@ describe('parseLessonMedia', () => {
     for (const src of ['https://elsewhere.example/a.mp4', '//elsewhere.example/a.mp4']) {
       expect(parseLessonMedia({ ...valid, video: { ...valid.video, src } })).toBeNull();
     }
+  });
+
+  it.each([
+    ['a negative start', [{ start: -1, text: 'a' }]],
+    ['a start that is not a number', [{ start: Number.NaN, text: 'a' }]],
+    ['a start past the end', [{ start: 120, text: 'a' }]],
+    [
+      'starts out of order',
+      [
+        { start: 5, text: 'a' },
+        { start: 5, text: 'b' },
+      ],
+    ],
+    [
+      'a part with no words',
+      [
+        { start: 0, text: ' ' },
+        { start: 5, text: 'b' },
+      ],
+    ],
+  ])('refuses a transcript with %s', (_name, transcript) => {
+    expect(parseLessonMedia({ ...valid, audio: { ...valid.audio, transcript } })).toBeNull();
   });
 
   it('finds the paragraph being spoken and formats times', () => {

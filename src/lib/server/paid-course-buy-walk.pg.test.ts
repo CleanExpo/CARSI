@@ -258,10 +258,17 @@ describe.runIf(RUNNABLE)('GP-638 paid course buy walk (real PostgreSQL)', () => 
     return r.rows;
   }
 
-  async function openLesson(cookieHeader: string) {
+  async function learnerId(email: string): Promise<string> {
+    const r = await db.query<{ id: string }>('SELECT id FROM lms_users WHERE lower(email) = $1', [
+      email,
+    ]);
+    return r.rows[0]!.id;
+  }
+
+  async function openLesson(cookieHeader: string, learner: string) {
     return lessonGET(
       new NextRequest(`https://carsi.com.au/api/lms/lessons/${ids.lesson1}`, {
-        headers: { cookie: cookieHeader },
+        headers: { cookie: cookieHeader, 'x-carsi-learner-id': learner },
       }),
       { params: Promise.resolve({ lessonId: ids.lesson1 }) }
     );
@@ -328,7 +335,7 @@ describe.runIf(RUNNABLE)('GP-638 paid course buy walk (real PostgreSQL)', () => 
     expect(await enrolmentsFor(buyerEmail)).toHaveLength(1);
 
     // 4. The learn URL's lesson opens for the buyer.
-    const lesson = await openLesson(`auth_token=${cookie}`);
+    const lesson = await openLesson(`auth_token=${cookie}`, await learnerId(buyerEmail));
     const lessonBody = (await lesson.json()) as { lesson?: { id?: string; title?: string } };
     expect(lesson.status).toBe(200);
     expect(lessonBody.lesson).toMatchObject({ id: ids.lesson1, title: 'Lesson one' });
@@ -340,7 +347,7 @@ describe.runIf(RUNNABLE)('GP-638 paid course buy walk (real PostgreSQL)', () => 
       email: `nonpayer-${run}@buy-walk.invalid`,
       role: null,
     } as never);
-    const lesson = await openLesson(`auth_token=${token}`);
+    const lesson = await openLesson(`auth_token=${token}`, ids.nonPayer);
     expect(lesson.status).toBe(404);
   });
 

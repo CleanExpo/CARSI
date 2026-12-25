@@ -107,6 +107,7 @@ export function LessonPlayer({
       key={`${lesson.id}-${media.video.src}`}
       media={media}
       practiceHref={interactiveExperiences.length > 0 ? '#lesson-practice' : undefined}
+      practiceOptional={interactiveExperiences.every((exp) => exp.optional)}
     />
   ));
   const downloads = resources.filter(

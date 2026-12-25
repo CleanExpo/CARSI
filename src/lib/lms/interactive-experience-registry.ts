@@ -17,6 +17,11 @@ export function getInteractiveExperienceById(id: string): InteractiveExperience 
   return REGISTRY[key] ?? null;
 }
 
+/** The watch-and-listen scenarios are optional; every other experience is required. */
+export function isOptionalExperience(id: string): boolean {
+  return PPE_EXPERIENCES.some((e) => e.id === id);
+}
+
 export function listInteractiveExperienceIds(): string[] {
   return Object.keys(REGISTRY);
 }

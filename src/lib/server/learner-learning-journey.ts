@@ -1,4 +1,7 @@
-import { INTERACTIVE_PILOT_LESSON_IDS } from '@/lib/lms/append-interactive-pilot';
+import {
+  INTERACTIVE_PILOT_LESSON_IDS,
+  mergeLessonInteractivePilots,
+} from '@/lib/lms/append-interactive-pilot';
 import { getLiveInteractiveLearningOffers } from '@/lib/lms/interactive-learning-catalog';
 import { parseInteractiveProgressDocument } from '@/lib/lms/interactive-progress-store';
 import {
@@ -22,7 +25,7 @@ import {
 } from '@/types/learner-learning-journey';
 
 function lessonHasInteractive(resources: ReturnType<typeof parseLessonResources>): boolean {
-  return resources.some(isInteractiveLessonResource);
+  return resources.some((r) => isInteractiveLessonResource(r) && !r.optional);
 }
 
 type CurriculumSnapshot = {
@@ -98,7 +101,11 @@ async function loadCurriculumSnapshot(userId: string): Promise<CurriculumSnapsho
           continue;
         }
         if (!nextPushed) {
-          const resources = parseLessonResources(l.resources);
+          const resources = mergeLessonInteractivePilots(
+            e.course.slug,
+            l.id,
+            parseLessonResources(l.resources)
+          );
           nextLessons.push({
             course_slug: e.course.slug,
             course_title: e.course.title,

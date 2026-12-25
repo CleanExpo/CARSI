@@ -4,7 +4,7 @@ import {
   INTERACTIVE_PILOT_LESSON_IDS,
   WATER_DAMAGE_HAZARD_LESSON_ID,
 } from '@/lib/lms/interactive-lesson-ids';
-import type { LessonResource } from '@/lib/lms/lesson-resources';
+import { isInteractiveLessonResource, type LessonResource } from '@/lib/lms/lesson-resources';
 import { appendWatchListen } from '@/lib/lms/watch-listen';
 
 export {
@@ -25,8 +25,11 @@ const FIRE_PILOT_ATTACH = {
   experienceId: 'fire-smoke-module-3-pilot',
 } as const;
 
-function hasInteractivePilot(resources: LessonResource[]): boolean {
-  return resources.some((r) => r.kind === 'interactive');
+/** A required scenario that is not this lesson's own neither stands in for it nor adds to it. */
+function withoutOtherRequired(resources: LessonResource[], ownId: string): LessonResource[] {
+  return resources.filter(
+    (r) => !isInteractiveLessonResource(r) || r.optional || r.experience.id === ownId
+  );
 }
 
 type InteractivePilotAttach = {
@@ -45,10 +48,13 @@ function appendPilotIfNeeded(
 ): LessonResource[] {
   if (courseSlug !== expectedCourseSlug) return resources;
   if (lessonId !== expectedLessonId) return resources;
-  if (hasInteractivePilot(resources)) return resources;
+  const kept = withoutOtherRequired(resources, attach.experienceId);
+  if (kept.some((r) => isInteractiveLessonResource(r) && r.experience.id === attach.experienceId)) {
+    return kept;
+  }
   const parsed = parseInteractiveLessonResource(attach);
-  if (!parsed) return resources;
-  return [...resources, parsed];
+  if (!parsed) return kept;
+  return [...kept, parsed];
 }
 
 /**

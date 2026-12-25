@@ -44,4 +44,17 @@ describe('interactive-progress-store', () => {
     );
     expect(doc[WATER_DAMAGE_INTERACTIVE_PILOT.id]?.activityIndex).toBe(0);
   });
+
+  it('never loses finished work to a late or empty save, whatever order saves arrive in', () => {
+    const experience = WATER_DAMAGE_INTERACTIVE_PILOT;
+    const ids = experience.activities.map((a) => a.id);
+    const all = { activityIndex: ids.length - 1, completedActivityIds: ids, earnedXp: 0 };
+    const none = { activityIndex: 0, completedActivityIds: [], earnedXp: 0 };
+    const first = { activityIndex: 0, completedActivityIds: ids.slice(0, 1), earnedXp: 0 };
+    let doc = parseInteractiveProgressDocument({});
+    for (const snapshot of [first, all, none, first]) {
+      doc = upsertExperienceSnapshot(doc, experience, experience.id, snapshot);
+    }
+    expect(doc[experience.id]?.completedActivityIds).toHaveLength(ids.length);
+  });
 });

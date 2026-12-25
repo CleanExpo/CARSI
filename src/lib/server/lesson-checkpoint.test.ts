@@ -4,6 +4,8 @@ import { CheckpointError, parseCheckpointInput, parseStoredCheckpoint, type Chec
 
 vi.mock('@/lib/prisma', () => ({ prisma: {} }));
 vi.mock('@/lib/server/upstream-api', () => ({ getUpstreamBaseUrl: () => null }));
+import { mergeLessonInteractivePilots, WATER_DAMAGE_HAZARD_LESSON_ID } from '@/lib/lms/append-interactive-pilot';
+import { PPE_LESSON_IDS } from '@/lib/lms/interactive-lesson-ids';
 import { getLessonCheckpoint, saveLessonCheckpoint } from './lesson-checkpoint';
 
 const studentId = '10000000-0000-4000-8000-000000000001';
@@ -24,6 +26,8 @@ let foreignQuiz: boolean;
 let writes: string[];
 let attemptVersion: string | null;
 let durationMinutes: number | null;
+let courseSlug: string;
+let practice: unknown;
 // The enrolment status the owner's row lock sees (a revocation can commit after the graph read).
 let lockStatus: string;
 
@@ -35,12 +39,12 @@ const client = {
     const prior = stored;
     const oldPointer = pointer;
     const tx = {
-      $queryRaw: vi.fn(async (sql: TemplateStringsArray) => {
+      $queryRaw: vi.fn(async (sql: TemplateStringsArray, ...values: unknown[]) => {
         const query = sql.join('?');
         if (query.includes('JOIN lms_modules')) return granted ? [{ enrollmentId: '10000000-0000-4000-8000-000000000005',
           courseId: '10000000-0000-4000-8000-000000000006', moduleId: '10000000-0000-4000-8000-000000000007',
-          lessonId, title: 'Original synthetic lesson', contentType, contentBody: contentBody ?? (contentType === 'quiz' ? quizId : 'Original text'),
-          courseSlug: 'original-course', courseTitle: 'Original course',
+          lessonId: values[0], title: 'Original synthetic lesson', contentType, contentBody: contentBody ?? (contentType === 'quiz' ? quizId : 'Original text'),
+          courseSlug, courseTitle: 'Original course',
           resources, orderIndex: 0, isPreview: false, durationMinutes }] : [];
         if (query.includes('FROM lms_quizzes')) return [{ id: quizId, courseId: foreignQuiz ? 'foreign' : '10000000-0000-4000-8000-000000000006',
           title: 'Quiz', passPercentage: 80, timeLimitMinutes: null, attemptsAllowed: 2 }];
@@ -50,6 +54,7 @@ const client = {
         if (query.includes('FROM lms_enrollments') && query.includes('FOR UPDATE')) {
           return [{ id: '10000000-0000-4000-8000-000000000005', studentId, courseId: '10000000-0000-4000-8000-000000000006', status: lockStatus }];
         }
+        if (query.includes('interactive_progress')) return practice === null ? [] : [{ interactiveProgress: practice }];
         if (query.includes('FROM lms_lesson_progress')) return stored === null ? [] : [{ checkpoint: stored }];
         if (query.includes('COUNT(*)')) return [{ count: 1 }];
         if (query.includes('FROM lms_quiz_attempts')) {
@@ -86,9 +91,38 @@ beforeEach(() => {
   vi.stubEnv('JWT_SECRET', 'synthetic-secret-with-more-than-32-characters');
   stored = null; pointer = null; granted = true; failPointer = false; serializeOnce = false;
   executions = 0; contentType = 'quiz'; contentBody = undefined; resources = []; correctIndex = 1; foreignQuiz = false; writes = []; attemptVersion = null;
-  durationMinutes = null;
+  durationMinutes = null; courseSlug = 'original-course'; practice = null;
 });
 afterEach(() => vi.unstubAllEnvs());
+
+describe('lesson media and scenarios on text lessons', () => {
+  it.each(PPE_LESSON_IDS)('adds nothing to held PPE lesson %s', async (id) => {
+    contentType = 'text'; courseSlug = 'introduction-to-using-personal-protective-equipment';
+    expect((await getLessonCheckpoint(studentId, id, client)).content.resources).toEqual([]);
+  });
+  it('shows the water damage lesson what the completion gate sees, fresh and resumed', async () => {
+    const slug = 'water-damage-restoration-fundamentals'; const id = WATER_DAMAGE_HAZARD_LESSON_ID;
+    contentType = 'text'; courseSlug = slug;
+    const expected = mergeLessonInteractivePilots(slug, id, []);
+    expect(expected.length).toBeGreaterThan(0);
+    const fresh = await getLessonCheckpoint(studentId, id, client);
+    expect(fresh.content.resources).toEqual(expected);
+    expect(fresh.content.interactive_progress).toEqual({});
+    await saveLessonCheckpoint(studentId, id, { expectedRevision: 0, contentVersion: fresh.contentVersion,
+      position: { kind: 'reading', value: 0 }, answers: {} }, client);
+    const resumed = await getLessonCheckpoint(studentId, id, client);
+    expect(resumed).toMatchObject({ revision: 1, stale: false });
+    expect(resumed.content.resources).toEqual(expected);
+  });
+  it('returns saved scenario progress, and adds nothing to other courses', async () => {
+    contentType = 'text'; courseSlug = 'water-damage-restoration-fundamentals';
+    practice = { 'water-damage-module-3-pilot': { activityIndex: 1, completedActivityIds: ['a'], earnedXp: 5 } };
+    const water = await getLessonCheckpoint(studentId, WATER_DAMAGE_HAZARD_LESSON_ID, client);
+    expect(Object.keys(water.content.interactive_progress)).toEqual(['water-damage-module-3-pilot']);
+    courseSlug = 'original-course';
+    expect((await getLessonCheckpoint(studentId, lessonId, client)).content.resources).toEqual([]);
+  });
+});
 
 describe('durable checkpoint service', () => {
   it('preserves native lesson duration and binds duration edits to the content version', async () => {

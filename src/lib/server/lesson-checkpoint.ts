@@ -3,7 +3,9 @@ import { Prisma, type PrismaClient } from '@/generated/prisma/client';
 import { getSessionSecretBytes } from '@/lib/auth/jwt-secret';
 import { prisma } from '@/lib/prisma';
 import { extractQuizIdFromLesson } from '@/lib/lms/quiz-from-lesson';
-import { parseLessonResources } from '@/lib/lms/lesson-resources';
+import { mergeLessonInteractivePilots } from '@/lib/lms/append-interactive-pilot';
+import { parseInteractiveProgressDocument } from '@/lib/lms/interactive-progress-store';
+import { isInteractiveLessonResource, parseLessonResources } from '@/lib/lms/lesson-resources';
 import {
   CHECKPOINT_MAX_BYTES, CHECKPOINT_UUID, CheckpointError, parseCheckpointInput, parseStoredCheckpoint,
   type CheckpointInput, type CheckpointResponse, type LessonCheckpoint, type LessonCheckpointContent,
@@ -127,13 +129,21 @@ async function response(tx: Prisma.TransactionClient, studentId: string, graph: 
     ORDER BY COALESCE(content_version = ${version}, FALSE) DESC, created_at DESC, id DESC LIMIT 1` : [];
   const attemptsUsed = graph.quiz ? await countCountedQuizAttempts(tx, graph.quiz.id, studentId) : 0;
   const { context, quiz, questions } = graph;
+  // The same merge as the lesson GET and the completion gate, so a learner is shown whatever they
+  // can be asked to finish. It stays out of contentVersion: saved places survive a media change.
+  const resources = mergeLessonInteractivePilots(context.courseSlug, context.lessonId,
+    parseLessonResources(context.resources));
+  const practice = resources.some(isInteractiveLessonResource) ? await tx.$queryRaw<{ interactiveProgress: unknown }[]>`
+    SELECT interactive_progress AS "interactiveProgress" FROM lms_lesson_progress
+    WHERE student_id = ${studentId}::uuid AND lesson_id = ${context.lessonId}::uuid` : [];
   const content: LessonCheckpointContent = {
     lesson: { id: context.lessonId, title: context.title, content_type: context.contentType,
       content_body: context.contentBody,
       drive_file_id: context.contentType === 'drive_file' && context.contentBody ? context.contentBody.trim() : null,
       duration_minutes: context.durationMinutes ?? null,
       is_preview: context.isPreview, order_index: context.orderIndex, course_id: context.courseId },
-    resources: parseLessonResources(context.resources),
+    resources,
+    interactive_progress: parseInteractiveProgressDocument(practice[0]?.interactiveProgress),
     course: { id: context.courseId, slug: context.courseSlug, title: context.courseTitle },
     quiz: quiz ? { id: quiz.id, title: quiz.title, pass_percentage: quiz.passPercentage,
       time_limit_minutes: quiz.timeLimitMinutes, attempts_allowed: quiz.attemptsAllowed,

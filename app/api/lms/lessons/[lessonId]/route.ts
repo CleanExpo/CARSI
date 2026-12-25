@@ -40,6 +40,11 @@ export async function GET(request: NextRequest, ctx: Ctx) {
     return NextResponse.json({ detail: 'Unauthorized' }, { status: 401 });
   }
 
+  // The page names the learner it is showing; never hand it another account's progress.
+  if (request.headers.get('x-carsi-learner-id') !== claims.sub) {
+    return NextResponse.json({ detail: 'Unauthorized' }, { status: 401 });
+  }
+
   if (!process.env.DATABASE_URL?.trim()) {
     return NextResponse.json({ detail: 'Database not configured' }, { status: 503 });
   }
