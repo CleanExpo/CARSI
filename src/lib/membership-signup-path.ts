@@ -6,11 +6,17 @@
  * that user's id. Signing in instead keeps the same `next`, returning the buyer to `/subscribe`.
  */
 
+/** Full membership story and grace banners. */
 export const MEMBERSHIP_PATH = '/subscribe';
 
-/** Where a logged-out visitor goes when they click "Start membership". */
+/** Canonical Stripe checkout entry (campaign links). */
+export const MEMBERSHIP_ENROL_PATH = '/membership/enrol';
+
+const MEMBERSHIP_RESUME_PATHS = new Set([MEMBERSHIP_PATH, MEMBERSHIP_ENROL_PATH]);
+
+/** Where a logged-out visitor goes when they click Start yearly membership. */
 export function membershipSignupPath(): string {
-  return `/register?next=${encodeURIComponent(MEMBERSHIP_PATH)}`;
+  return `/register?next=${encodeURIComponent(MEMBERSHIP_ENROL_PATH)}`;
 }
 
 /** Sign-in link for the register page, preserving a safe same-origin `next`. */
@@ -38,5 +44,13 @@ export function isMembershipCheckoutResume(next: string | null | undefined): boo
   const safe = safeNextPath(next);
   if (!safe) return false;
   const path = safe.split(/[?#]/, 1)[0];
-  return path === MEMBERSHIP_PATH;
+  return MEMBERSHIP_RESUME_PATHS.has(path);
+}
+
+/** Land the buyer on the page they started from after a failed auto-checkout. */
+export function membershipResumeLandingPath(next: string | null | undefined): string {
+  const safe = safeNextPath(next);
+  if (!safe) return MEMBERSHIP_ENROL_PATH;
+  const path = safe.split(/[?#]/, 1)[0];
+  return MEMBERSHIP_RESUME_PATHS.has(path) ? path : MEMBERSHIP_ENROL_PATH;
 }
