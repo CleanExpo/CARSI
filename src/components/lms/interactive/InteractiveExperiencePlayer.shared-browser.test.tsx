@@ -142,6 +142,53 @@ it('keeps unsaved work in this browser when a restart cannot reach the account',
   expect(stored('learner-a')).toEqual(ids);
 });
 
+it('clears saved practice from this browser on a restart, and later saves leave it out', async () => {
+  writeInteractiveProgress(keyFor('learner-a'), everything);
+  render(player('learner-a', { initialServerProgress: { [experience.id]: everything } }));
+  await settle();
+  fireEvent.click(screen.getByText('Restart experience'));
+  expect(put).not.toHaveBeenCalled();
+  expect(stored('learner-a')).toEqual([]);
+  fireEvent.click(screen.getByText('finish activity'));
+  await settle();
+  expect(stored('learner-a')).toEqual([ids[0]]);
+});
+
+it('leaves out earlier work once a restart has saved it', async () => {
+  writeInteractiveProgress(keyFor('learner-a'), everything);
+  render(player('learner-a'));
+  await settle();
+  fireEvent.click(screen.getByText('Restart experience'));
+  await settle();
+  expect(put).toHaveBeenCalledTimes(1);
+  fireEvent.click(screen.getByText('finish activity'));
+  await settle();
+  expect(stored('learner-a')).toEqual([ids[0]]);
+});
+
+it('keeps unsaved work through later saves when the restart could not be saved', async () => {
+  put.mockRejectedValue(new Error('offline'));
+  writeInteractiveProgress(keyFor('learner-a'), everything);
+  render(player('learner-a'));
+  await settle();
+  fireEvent.click(screen.getByText('Restart experience'));
+  await settle();
+  fireEvent.click(screen.getByText('finish activity'));
+  await settle();
+  expect(stored('learner-a')).toEqual(ids);
+});
+
+it('keeps work another tab has not saved yet when this page restarts', async () => {
+  put.mockRejectedValue(new Error('offline'));
+  const first = { ...everything, activityIndex: 0, completedActivityIds: [ids[0]!] };
+  render(player('learner-a', { initialServerProgress: { [experience.id]: first } }));
+  await settle();
+  writeInteractiveProgress(keyFor('learner-a'), everything);
+  fireEvent.click(screen.getByText('Restart experience'));
+  await settle();
+  expect(stored('learner-a')).toEqual(ids);
+});
+
 it('clears the practice when there is no account to keep it', async () => {
   writeInteractiveProgress(keyFor(), everything);
   render(player('unused', { learnerUserId: undefined }));

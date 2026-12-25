@@ -557,8 +557,9 @@ export const PPE_LAYERING = experience(
         'Roll the suit and outer gloves off, inside out',
         'Clean your hands',
         'Move to clean air and take the respirator off by its straps',
+        'Wipe or gently rinse off the heavy dirt',
       ],
-      correctOrder: [2, 3, 0, 4, 1],
+      correctOrder: [5, 2, 3, 0, 4, 1],
       retryFeedback:
         'Not quite. The dirtiest gear comes off first, and your airway stays protected until you are in clean air.',
       successFeedback:

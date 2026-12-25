@@ -86,14 +86,7 @@ function OptimizeCourseReviewContent({ courseId }: Props) {
       const res = await fetch(`/api/admin/courses/${courseId}/optimize/apply`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          token: draft.token,
-          title: draft.title,
-          description: draft.description,
-          generatedAt: draft.generatedAt,
-          modules: draft.modules,
-          sourceSha256: draft.sourceSha256,
-        }),
+        body: JSON.stringify({ token: draft.token }),
       });
       const data = (await res.json()) as { detail?: string };
       if (!res.ok) throw new Error(data.detail || 'Save failed');

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
   adminGetCourse: vi.fn(),
@@ -17,11 +17,15 @@ vi.mock('@/lib/admin/admin-courses-service', () => ({
 vi.mock('@/lib/prisma', () => ({
   prisma: { lmsCourse: { findUnique: mocks.findUnique, update: mocks.update } },
 }));
+vi.mock('@/lib/admin/admin-session', () => ({ getAdminSessionOrNull: async () => ({ email: 'admin' }) }));
 vi.mock('./anthropic-client', () => ({
   resolveAnthropicConfig: () => ({ configured: true }), anthropicComplete: mocks.complete,
   AnthropicAPIError: class extends Error {},
 }));
 
+import { NextRequest } from 'next/server';
+
+import { POST } from '@/../app/api/admin/courses/[id]/optimize/apply/route';
 import { applyOptimizedCourseDraft, draftCourseOptimizationForReview, generateOptimizedCourseDraft } from './optimize-course-content';
 
 const draft = {
@@ -30,6 +34,7 @@ const draft = {
   title: 'Course',
   description: 'Course description',
   modules: [{ title: 'Draft module title', textContent: 'Rewritten practical lesson.' }],
+  sourceSha256: 'now',
 };
 
 beforeEach(() => {
@@ -67,6 +72,7 @@ describe('applying an optimised draft preserves CEC ownership', () => {
       priceAud: 49,
       published: true,
       ...hours,
+      contentSha256: 'now',
       durationHours: '2',
       iicrcDiscipline: null,
       level: 'beginner',
@@ -124,6 +130,13 @@ describe('a draft written from older course content', () => {
     expect(mocks.adminUpdateCourse).not.toHaveBeenCalled();
   });
 
+  it('is refused when neither the draft nor the course carries a content hash', async () => {
+    store(undefined);
+    mocks.courseToAdminDto.mockReturnValue({ ...dto, contentSha256: undefined });
+    await expect(applyOptimizedCourseDraft('course-id', draft.token)).rejects.toMatchObject({ status: 409 });
+    expect(mocks.adminUpdateCourse).not.toHaveBeenCalled();
+  });
+
   it('is applied over the content it was written from, and passes on that content', async () => {
     store('now');
     mocks.courseToAdminDto.mockReturnValue(dto);
@@ -137,5 +150,46 @@ describe('a draft written from older course content', () => {
     mocks.adminUpdateCourse.mockRejectedValue(new Error('COURSE_CONTENT_CHANGED'));
     await expect(applyOptimizedCourseDraft('course-id', draft.token)).rejects.toMatchObject({ status: 409 });
     expect(mocks.update).not.toHaveBeenCalled();
+  });
+});
+
+describe('the save request from the review page', () => {
+  const dto = { title: 'Course', description: '', modules: [], contentSha256: 'now', contentDigest: 'form-now' };
+  const typed = [{ title: 'Typed', textContent: 'Text sent with the request.' }];
+  const send = (body: unknown) =>
+    POST(
+      new NextRequest('https://example.test/apply', { method: 'POST', body: JSON.stringify(body) }),
+      { params: Promise.resolve({ id: 'course-id' }) }
+    );
+  const store = (optimizeDraft: unknown) =>
+    mocks.adminGetCourse.mockResolvedValue({ meta: { optimizeDraft }, modules: [] });
+
+  beforeEach(() => {
+    vi.stubEnv('DATABASE_URL', 'postgres://unused');
+    mocks.courseToAdminDto.mockReturnValue(dto);
+  });
+  afterEach(() => vi.unstubAllEnvs());
+
+  it.each([
+    ['another token', draft, 'other', 409],
+    ['no stored draft', undefined, draft.token, 409],
+    ['a stored draft with no content hash', { ...draft, sourceSha256: undefined }, draft.token, 409],
+    ['a stored draft from older content', { ...draft, sourceSha256: 'before' }, draft.token, 409],
+    ['no token', draft, undefined, 400],
+  ])('is refused with %s, whatever else it carries', async (_label, stored, token, status) => {
+    store(stored);
+    const res = await send({ ...draft, token, modules: typed, sourceSha256: 'now' });
+    expect(res.status).toBe(status);
+    expect(mocks.adminUpdateCourse).not.toHaveBeenCalled();
+    expect(mocks.update).not.toHaveBeenCalled();
+  });
+
+  it('applies the stored text, not text sent with the request', async () => {
+    store(draft);
+    const res = await send({ token: draft.token, modules: typed });
+    expect(res.status).toBe(200);
+    expect(mocks.adminUpdateCourse.mock.calls[0]![1].modules).toMatchObject([
+      { textContent: 'Rewritten practical lesson.' },
+    ]);
   });
 });

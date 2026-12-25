@@ -85,6 +85,9 @@ function ExperiencePlayer({
   const [syncStatus, setSyncStatus] = useState<SyncStatus>('idle');
   const [unownedPractice, setUnownedPractice] = useState(false);
   const latestSave = useRef(0);
+  /** Activities known to be on the learner's account, so this browser need not keep them. */
+  const onAccount = useRef(new Set<string>());
+  const restarted = useRef(false);
 
   // The page passes new copies of these whenever the lesson saves a reading position. Loading
   // again then would undo a restart, so progress is loaded once for each learner and lesson.
@@ -108,8 +111,8 @@ function ExperiencePlayer({
             (await fetchLessonInteractiveProgress(syncLessonId, learnerUserId));
           const serverSnap = doc[experience.id] ?? null;
           merged = mergeInteractiveSnapshots(experience, local, serverSnap);
-          const onServer = new Set(serverSnap?.completedActivityIds ?? []);
-          const allSaved = merged.completedActivityIds.every((id) => onServer.has(id));
+          for (const id of serverSnap?.completedActivityIds ?? []) onAccount.current.add(id);
+          const allSaved = merged.completedActivityIds.every((id) => onAccount.current.has(id));
           if (!cancelled) setSyncStatus(allSaved ? 'synced' : 'offline');
         } catch {
           if (!cancelled) setSyncStatus('offline');
@@ -134,13 +137,23 @@ function ExperiencePlayer({
 
   /**
    * Keeps a change the learner just made. Opening a lesson never saves anything, and the server
-   * only adds to its record, so an older copy of this page cannot undo finished work.
+   * only adds to its record, so an older copy of this page cannot undo finished work. After a
+   * restart, work already on the account is left out, so it does not come back in this browser.
    */
   const save = useCallback(
     (next: InteractiveProgressSnapshot) => {
       const stored = readInteractiveProgress(experience.id, progressKey, experience, learnerUserId);
+      const earlier =
+        stored && restarted.current
+          ? {
+              ...stored,
+              completedActivityIds: stored.completedActivityIds.filter(
+                (id) => !onAccount.current.has(id)
+              ),
+            }
+          : stored;
       const kept = normalizeInteractiveProgress(experience, {
-        ...mergeInteractiveSnapshots(experience, stored, next),
+        ...mergeInteractiveSnapshots(experience, earlier, next),
         activityIndex: next.activityIndex,
       });
       writeInteractiveProgress(key, kept);
@@ -152,7 +165,10 @@ function ExperiencePlayer({
       };
       setSyncStatus('syncing');
       void putLessonInteractiveProgress(syncLessonId, learnerUserId, experience.id, kept)
-        .then(() => report('synced'))
+        .then(() => {
+          for (const id of kept.completedActivityIds) onAccount.current.add(id);
+          report('synced');
+        })
         .catch(() => report('error'));
     },
     [experience, key, learnerUserId, progressKey, serverSyncEnabled, syncLessonId]
@@ -208,16 +224,26 @@ function ExperiencePlayer({
   };
 
   /**
-   * Starts the practice again on this page. A signed-in learner's copy in this browser stays, as
-   * it may be the only record of work that has not reached the account yet.
+   * Starts the practice again. Finished work stays on a signed-in learner's account. This browser
+   * keeps only work that has not reached the account yet, as it may be the only record of it.
    */
   const reset = () => {
-    if (syncStatus !== 'synced' && snapshot.completedActivityIds.length > 0) save(snapshot);
     const empty = normalizeInteractiveProgress(experience, null);
+    if (serverSyncEnabled) {
+      const stored = readInteractiveProgress(experience.id, progressKey, experience, learnerUserId);
+      const work = mergeInteractiveSnapshots(experience, stored, snapshot);
+      if (work.completedActivityIds.every((id) => onAccount.current.has(id))) {
+        writeInteractiveProgress(key, empty);
+      } else {
+        save(work);
+      }
+      restarted.current = true;
+    } else {
+      writeInteractiveProgress(key, empty);
+    }
     setSnapshot(empty);
     setRestarts((n) => n + 1);
     setCompletionNotified(false);
-    if (!serverSyncEnabled) writeInteractiveProgress(key, empty);
     announce(
       serverSyncEnabled
         ? 'Experience restarted. Your saved progress is kept.'

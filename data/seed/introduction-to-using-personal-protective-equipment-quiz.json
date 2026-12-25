@@ -60,14 +60,14 @@
           "options": [
             "Two minutes only",
             "Until stinging stops",
-            "15 minutes minimum",
+            "20 minutes, timed",
             "One minute rinse"
           ],
           "correctIndex": 2,
           "points": 1,
           "sourceRef": "M2 — Module 2: Eye and Face Protection",
           "sourceQuote": "Remove contact lenses immediately if worn, then irrigate with clean running water for a minimum of 15 minutes.",
-          "explanation": "Irrigation runs for at least 15 minutes and does not stop early because it seems to be improving."
+          "explanation": "Rinse for 20 minutes. Never stop before 15, and do not stop early because it seems to be improving."
         },
         {
           "questionText": "A helmet has taken a significant knock but shows no visible damage. What does the lesson say to do?",
@@ -157,7 +157,7 @@
           "questionText": "Your half-face respirator smells of chemicals and a cartridge is discoloured. A colleague says twenty minutes under the house is fine. What do you do before going in?",
           "options": [
             "Fit-check, then proceed",
-            "Replace the cartridges",
+            "Stay out and get it checked",
             "Wipe the facepiece",
             "Limit entry time"
           ],
@@ -165,7 +165,7 @@
           "points": 1,
           "sourceRef": "M7 — Module 7: PPE Inspection, Maintenance, and Storage",
           "sourceQuote": "Chemical breakthrough odour means the cartridge has reached or exceeded its service life.",
-          "explanation": "Chemical breakthrough odour means the cartridge has reached or exceeded its service life. Replace it before entry, however short the task is."
+          "explanation": "Chemical breakthrough odour means the cartridge has reached or exceeded its service life. Stay out until a competent person has checked the hazard and the right new cartridges are fitted, however short the task is."
         },
         {
           "questionText": "Where does the lesson say you should store a respirator between jobs?",
