@@ -37,7 +37,8 @@ type UserName =
   | 'overlap'
   | 'disputed'
   | 'one'
-  | 'books';
+  | 'books'
+  | 'lost';
 
 type FakeSession = {
   id: string;
@@ -139,6 +140,7 @@ describe.runIf(TARGET.runnable)('CARSI Renewal Pack walk (real PostgreSQL)', () 
       'disputed',
       'one',
       'books',
+      'lost',
     ].map((n) => [n, { id: randomUUID(), email: `${n}-${run}@cec-pack.invalid` }])
   ) as Record<UserName, { id: string; email: string }>;
   const courseId = new Map(pack.courseSlugs.map((slug) => [slug, randomUUID()]));
@@ -263,13 +265,18 @@ describe.runIf(TARGET.runnable)('CARSI Renewal Pack walk (real PostgreSQL)', () 
     return lastSession();
   }
 
-  async function deliver(name: string, type: string, object: Record<string, unknown>) {
+  async function deliver(
+    name: string,
+    type: string,
+    object: Record<string, unknown>,
+    secondsFromNow = 0
+  ) {
     const payload = JSON.stringify({
       id: `evt_pack_${run}_${name}`,
       object: 'event',
       livemode: false,
       type,
-      created: Math.floor(Date.now() / 1000),
+      created: Math.floor(Date.now() / 1000) + secondsFromNow,
       data: { object },
     });
     return webhookPOST(
@@ -567,7 +574,7 @@ describe.runIf(TARGET.runnable)('CARSI Renewal Pack walk (real PostgreSQL)', () 
     expect(page.body).toMatchObject({ ok: true, paid_twice: true });
   });
 
-  it('a dispute that lands before the classes do is never lost: listed, then given once won', async () => {
+  it('a dispute that lands before the classes do is never lost: listed, and the buyer can open them once won', async () => {
     const s = await openCheckout(users.disputed.id);
     stripeFake.paid.add(s.id);
     const dispute = {
@@ -587,9 +594,41 @@ describe.runIf(TARGET.runnable)('CARSI Renewal Pack walk (real PostgreSQL)', () 
     expect(await openOnAdminList(s.id)).toBe(true);
     const won = await deliver('early_won', 'charge.dispute.closed', { ...dispute, status: 'won' });
     expect(won.status).toBe(200);
+    expect(await openOnAdminList(s.id)).toBe(true);
+    // Won: the buyer's own page now gives the classes and clears the record.
+    expect((await confirm(s.id, users.disputed.id)).body).toMatchObject({
+      ok: true,
+      paid_twice: 0,
+    });
     expect(await active(users.disputed.id)).toHaveLength(14);
     expect(await openOnAdminList(s.id)).toBe(false);
     expect(packEmail).toHaveBeenCalledTimes(1);
+
+    // The old dispute event again, late: the classes stay.
+    await deliver('early_dispute_late', 'charge.dispute.created', dispute, -3600);
+    expect(await active(users.disputed.id)).toHaveLength(14);
+
+    // A full refund always takes access back, even one Stripe dated before the win.
+    const refund = { ...dispute, id: `ch_early_${run}`, amount_captured: 40600 };
+    await deliver(
+      'early_refund_late',
+      'charge.refunded',
+      { ...refund, amount_refunded: 40600, refunded: true },
+      -1800
+    );
+    expect(await active(users.disputed.id)).toEqual([]);
+  });
+
+  it('a lost dispute comes off the admin list', async () => {
+    const s = await openCheckout(users.lost.id);
+    stripeFake.paid.add(s.id);
+    const dispute = { id: `dp_lost_${run}`, payment_intent: `pi_${s.id}`, currency: 'aud' };
+    await deliver('lost_open', 'charge.dispute.created', { ...dispute, amount: 40600 });
+    await deliverPaid('lost_paid', s);
+    expect(await openOnAdminList(s.id)).toBe(true);
+    await deliver('lost_close', 'charge.dispute.closed', { ...dispute, status: 'lost' });
+    expect(await openOnAdminList(s.id)).toBe(false);
+    expect(await enrolments(users.lost.id)).toEqual([]);
   });
 
   it('a single class disputed before it is given stays listed; a refunded one does not', async () => {

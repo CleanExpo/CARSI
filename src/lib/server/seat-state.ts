@@ -511,6 +511,11 @@ export function applyCheckoutPaymentReversal(
   const ref = checkoutSessionId.trim();
   return runSeatStateStep(async (tx) => {
     await recordCheckoutPaymentReversed(tx, ref, reason, eventTimestamp);
+    // An old dispute event that arrives after the dispute was won is ignored by the ledger, so it
+    // must not take back classes given since.
+    if (reason === 'disputed' && !(await isCheckoutSessionReversed(tx, ref))) {
+      return { revoked: 0, blocks: 0, seatsRevoked: 0 };
+    }
     const { revoked } = await revokeEnrollmentsByPaymentReference(ref, reason, eventTimestamp, tx);
     const seats =
       reason === 'refunded' ? await revokeSeatBlocksForRefund(tx, ref, eventTimestamp) : { blocks: 0, seatsRevoked: 0 };

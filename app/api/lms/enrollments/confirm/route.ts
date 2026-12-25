@@ -170,7 +170,8 @@ export async function POST(request: NextRequest) {
           ? await classAlreadyInPack(claims.sub, slug, sessionId)
           : 'no';
       paidTwice = inPack === 'pack';
-      if (paidTwice) await recordUnfulfilledPayment(sessionId, 'fulfilment_failed');
+      // 'unknown' is listed too: a payment nobody could check must not disappear.
+      if (inPack !== 'no') await recordUnfulfilledPayment(sessionId, 'fulfilment_failed');
       if (inPack === 'no') await markUnfulfilledPaymentResolved(sessionId, '[enrollments/confirm]');
     }
 
