@@ -93,7 +93,7 @@
           ],
           "correctIndex": 0,
           "points": 1,
-          "explanation": "Asbestos was banned from 31 December 2003, so assume any home built or renovated before 2003 contains it. Do not cut, drill or break a suspect sheet: stop and have it identified by a competent or licensed person."
+          "explanation": "Asbestos was banned from 31 December 2003, so assume any home built or renovated before that date contains it. Do not cut, drill or break a suspect sheet: stop and have it identified by a competent or licensed person."
         },
         {
           "questionText": "An occupant asks whether the mould caused her child's cough. What is the right response?",
@@ -423,7 +423,7 @@
           ],
           "correctIndex": 2,
           "points": 1,
-          "explanation": "Dizziness and confusion are warning signs of heat illness. Stop work, cool the person and call 000 if symptoms are severe."
+          "explanation": "Confusion in the heat can mean heatstroke, which is a medical emergency (healthdirect, “Heatstroke”). Stop work, call 000 immediately and keep cooling the person until help arrives."
         },
         {
           "questionText": "A worker is seriously injured on a mould job. Under the WHS laws, what must happen?",

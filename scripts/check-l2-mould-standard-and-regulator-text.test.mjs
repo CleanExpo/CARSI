@@ -1,7 +1,7 @@
 // Guard (GP-853): Level 2 Mould Remediation, two kinds found by independent review.
 //
-// G1. No IICRC standard text restated. Naming ANSI/IICRC S520 or pointing the learner to it is
-//     allowed; restating its labels and decision rules is not (review brief, Tier 1 course content).
+// G1. No IICRC standard text restated. Restating its labels is refused (review brief, Tier 1
+//     course content); check:iicrc-scope refuses even the name in this course (GP-748).
 //     Fails on: the numbered contamination Conditions, the PRE/PRV labels and their long forms,
 //     clause numbers (the section sign), and "paraphrase/applies" notes.
 // G2. Regulator rules stated as they stand now, at their primary source.
@@ -16,6 +16,12 @@
 // files, its SEO card, and every text file under public/courses/<slug>/. Files are read from
 // disk (not git ls-files), so an untracked file is scanned too. The scan fails if any of these
 // is missing or if it read nothing.
+// G3. Safety instructions a technician would act on.
+//     - Heat: confusion can mean heatstroke, which is a call to 000 at once, never "if symptoms are
+//       severe" (healthdirect, "Heatstroke").
+//     - Asbestos: the cut-off is a building date before 31 December 2003, the date of the ban
+//       (SafeWork NSW, "Asbestos"). "Before 2003" leaves out buildings finished during 2003. The one
+//       allowed use is lesson 1.2, which reports what WorkSafe ACT's alert says.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
@@ -146,4 +152,21 @@ test('Level 2 Mould: the self-check and the independent check are still taught',
   assert.match(l52, /pass criteria/);
   // this course is not CEC-approved, so it may not name the IICRC or its standards at all (check:iicrc-scope, GP-748)
   assert.doesNotMatch(l52, /IICRC|S520/);
+});
+
+test('Level 2 Mould G3: heatstroke and asbestos-date instructions are the safe ones', () => {
+  const problems = [];
+  for (const [where, s] of courseTexts()) {
+    if (/call 000 if symptoms are severe/i.test(s)) problems.push(`${where}: 000 made conditional on severity`);
+    const rest = s.replace(/any property built before 2003 must be assumed to have asbestos/g, '');
+    const m = rest.match(/before 2003/i);
+    if (m) problems.push(`${where}: "before 2003": "...${rest.slice(Math.max(0, m.index - 50), m.index + 40)}..."`);
+  }
+  assert.deepEqual(problems, []);
+  // positive controls: the correct instructions are taught, not just the wrong ones removed
+  assert.match(lessonBody('3.4'), /heatstroke[\s\S]{0,120}call 000 immediately/);
+  assert.match(lessonBody('1.1'), /before 31 December 2003/);
+  assert.match(lessonBody('1.3'), /before 31 December 2003/);
+  const quiz = readFileSync(join(ROOT, `data/seed/${SLUG}-quiz.json`), 'utf8');
+  assert.match(quiz, /heatstroke[\s\S]{0,120}call 000 immediately/);
 });
