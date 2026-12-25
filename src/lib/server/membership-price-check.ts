@@ -40,7 +40,7 @@ export type PriceSpec = Pick<MembershipPrice, 'amountCents' | 'currency' | 'inte
 export function stripePriceMatches(
   price: StripePriceLike | null | undefined,
   spec: PriceSpec,
-  options: { allowArchived?: boolean } = {},
+  options: { allowArchived?: boolean } = {}
 ): boolean {
   if (!price) return false;
   if (price.active === false && !options.allowArchived) return false;
@@ -70,15 +70,17 @@ export async function resolveVerifiedMembershipPriceId(
   try {
     const stripe = getStripeClient();
     let price: StripePriceLike | undefined;
-    if (envId) {
-      price = (await stripe.prices.retrieve(envId)) as StripePriceLike;
-    } else if (spec.lookupKey) {
+    // Lookup key first (same operator workflow as the runbook). Env override is optional.
+    if (spec.lookupKey) {
       const prices = await stripe.prices.list({
         lookup_keys: [spec.lookupKey],
         active: true,
         limit: 1,
       });
       price = prices.data[0] as StripePriceLike | undefined;
+    }
+    if (!price?.id && envId) {
+      price = (await stripe.prices.retrieve(envId)) as StripePriceLike;
     }
     if (!price?.id) return null;
     if (!stripePriceMatches(price, spec)) {
