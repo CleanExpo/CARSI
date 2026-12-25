@@ -1,7 +1,7 @@
 import { existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import {
   appendWaterDamageInteractivePilot,
@@ -11,6 +11,7 @@ import {
 import {
   FIRE_SMOKE_ASBESTOS_LESSON_ID,
   PPE_LESSON_IDS,
+  WATCH_LISTEN_ON_HOLD,
   WATER_DAMAGE_HAZARD_LESSON_ID,
 } from '@/lib/lms/interactive-lesson-ids';
 import type { InteractiveActivity } from '@/lib/lms/interactive-experience-types';
@@ -27,19 +28,34 @@ import { PPE_EXPERIENCES } from '@/lib/lms/watch-listen/ppe-experiences';
 const PPE = 'introduction-to-using-personal-protective-equipment';
 const WATER = 'water-damage-restoration-fundamentals';
 const NONE_HELD: ReadonlySet<string> = new Set();
-/** What a lesson carries once its hold is lifted. */
+/** What a lesson carries while it is not on hold. */
 const released = (lessonId: string, stored: LessonResource[] = []) =>
   appendWatchListen(PPE, lessonId, stored, NONE_HELD);
 const onDisk = (path: string) => join(process.cwd(), 'public', path);
+/** Puts the PPE lessons on hold for one block of tests, to prove the switch still hides them. */
+const holdPpeLessons = () => {
+  const hold = WATCH_LISTEN_ON_HOLD as Set<string>;
+  beforeAll(() => PPE_LESSON_IDS.forEach((id) => hold.add(id)));
+  afterAll(() => PPE_LESSON_IDS.forEach((id) => hold.delete(id)));
+};
+
+describe('PPE lessons on the live course', () => {
+  it.each(PPE_LESSON_IDS)('shows the video, audio and optional scenario on %s', (lessonId) => {
+    const shown = mergeLessonInteractivePilots(PPE, lessonId, []);
+    expect(shown.filter(isLessonMedia)).toHaveLength(1);
+    expect(shown.find(isInteractiveLessonResource)?.optional).toBe(true);
+    expect(INTERACTIVE_PILOT_LESSON_IDS.has(lessonId)).toBe(true);
+  });
+});
 
 describe('held PPE lessons', () => {
+  holdPpeLessons();
   it.each(PPE_LESSON_IDS)('adds nothing to %s and removes a stored copy', (lessonId) => {
     expect(mergeLessonInteractivePilots(PPE, lessonId, [])).toEqual([]);
     const stored = released(lessonId);
     expect(stored).toHaveLength(2);
     const handout = { label: 'Handout', url: '/handout.pdf' } as LessonResource;
     expect(mergeLessonInteractivePilots(PPE, lessonId, [...stored, handout])).toEqual([handout]);
-    expect(INTERACTIVE_PILOT_LESSON_IDS.has(lessonId)).toBe(false);
   });
 });
 
@@ -83,6 +99,7 @@ describe('watch-and-listen lessons once released', () => {
 });
 
 describe('held material stored somewhere else', () => {
+  holdPpeLessons();
   const FIRE = 'fire-smoke-damage-restoration-fundamentals';
   const held = PPE_LESSON_IDS.flatMap((id) => released(id));
   const media = held.find(isLessonMedia)!;
@@ -111,6 +128,7 @@ describe('held material stored somewhere else', () => {
 });
 
 describe('held files, however the stored address is written', () => {
+  holdPpeLessons();
   const folder = `/courses/${PPE}/media/`;
   const file = `${folder}m1.mp4`;
   const link = (url: string) => ({ label: 'Video', url }) as LessonResource;

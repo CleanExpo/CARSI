@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
-import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 /**
  * GP-432: the server decides when an enrolment is complete, so a certificate cannot be
@@ -372,12 +372,6 @@ describe('GP-432 path 2: the browser cannot mark a quiz lesson complete', () => 
 
   it('accepts a lesson whose practice is optional and has not been started', async () => {
     const lessonId = 'lesson-optional';
-    // Lift the hold here, or the scenario is removed before the gate can see it.
-    const hold = (await import('@/lib/lms/interactive-lesson-ids')).WATCH_LISTEN_ON_HOLD as Set<string>;
-    const held = [...hold];
-    hold.clear();
-    onTestFinished(() => held.forEach((id) => hold.add(id)));
-
     reset({
       enrollment: activeEnrollment('course-plain'),
       courseSlug: 'another-course',

@@ -21,10 +21,10 @@ export const PPE_LESSON_IDS = [
 ] as const;
 
 /**
- * Lessons whose added video, audio and scenario are switched off. All seven PPE lessons are held
- * until the safety wording in their recordings and scenarios is corrected and reviewed.
+ * Lessons whose added video, audio and scenario are switched off, for example while a recording
+ * is corrected. Add a lesson id here to hide all three without a new recording. None are held.
  */
-export const WATCH_LISTEN_ON_HOLD: ReadonlySet<string> = new Set(PPE_LESSON_IDS);
+export const WATCH_LISTEN_ON_HOLD: ReadonlySet<string> = new Set<string>();
 
 export const INTERACTIVE_PILOT_LESSON_IDS: ReadonlySet<string> = new Set([
   WATER_DAMAGE_HAZARD_LESSON_ID,
