@@ -10,7 +10,15 @@ import { isInteractiveLessonResource } from '@/lib/lms/lesson-resources';
 import { AlertCircle, Check, ChevronRight, Cloud, Loader2, Save } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 
 import { CampusTopBar } from '@/components/layout/CampusTopBar';
 import { CourseCompletionBanner } from '@/components/lms/CourseCompletionBanner';
@@ -115,7 +123,14 @@ interface LessonNoteOut {
 
 type ViewMode = 'lesson' | 'module';
 
-export function LearnCourseShell({ slug }: { slug: string }) {
+export function LearnCourseShell({
+  slug,
+  startNotice,
+}: {
+  slug: string;
+  /** Shown on the first screen of the course (the IICRC disclaimer, DECISIONS #63). */
+  startNotice?: ReactNode;
+}) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const online = useOnlineStatus();
@@ -899,6 +914,10 @@ export function LearnCourseShell({ slug }: { slug: string }) {
     return { percent: total > 0 ? Math.round((done / total) * 100) : 0, done, total };
   }, [curriculum]);
   const onboardingProgressPct = courseProgress.percent;
+  // Lesson 1, the first module's overview, or any screen before a lesson is complete.
+  const atCourseStart =
+    courseProgress.done === 0 ||
+    (view === 'module' ? moduleIndex === 1 : lessonPosition?.current === 1);
 
   if (loadingCurriculum) {
     return (
@@ -999,6 +1018,7 @@ export function LearnCourseShell({ slug }: { slug: string }) {
           hubHref={`/dashboard/onboarding/${curriculum.course.slug}`}
         />
       ) : null}
+      {atCourseStart ? startNotice : null}
       {allLessonsComplete ? (
         <CourseCompletionBanner
           courseTitle={curriculum.course.title}
