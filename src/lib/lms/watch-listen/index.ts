@@ -30,18 +30,28 @@ const mediaFolder = (courseSlug: string) => `/courses/${courseSlug}/media/`;
  * full, protocol-relative and wrapped addresses all still contain the folder they point into.
  */
 function plainPaths(value: string): string[] {
-  let text = value;
-  for (let previous = ''; previous !== text;) {
-    previous = text;
-    text = text.replace(/%([0-9a-f]{2})/gi, (_, hex: string) =>
-      String.fromCharCode(parseInt(hex, 16))
-    );
-  }
-  return text
-    .replace(/[\t\n\r]/g, '')
-    .replace(/\\/g, '/')
-    .toLowerCase()
+  const decode = (part: string) => {
+    let text = part;
+    for (let previous = ''; previous !== text;) {
+      previous = text;
+      text = text.replace(/%([0-9a-f]{2})/gi, (_, hex: string) =>
+        String.fromCharCode(parseInt(hex, 16))
+      );
+    }
+    return text;
+  };
+  // An encoded `?` or `#` is part of a folder name, but inside a wrapped address it can end the
+  // path. Both readings are checked.
+  return value
     .split(/[?#]/)
+    .map(decode)
+    .flatMap((part) => [part, ...part.split(/[?#]/)])
+    .map((part) =>
+      part
+        .replace(/[\t\n\r]/g, '')
+        .replace(/\\/g, '/')
+        .toLowerCase()
+    )
     .map((part) => {
       const steps: string[] = [];
       for (const step of part.split('/')) {

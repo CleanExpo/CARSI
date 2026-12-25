@@ -84,6 +84,7 @@ function ExperiencePlayer({
   const [toast, setToast] = useState<string | null>(null);
   const [syncStatus, setSyncStatus] = useState<SyncStatus>('idle');
   const [unownedPractice, setUnownedPractice] = useState(false);
+  const latestSave = useRef(0);
 
   // The page passes new copies of these whenever the lesson saves a reading position. Loading
   // again then would undo a restart, so progress is loaded once for each learner and lesson.
@@ -144,10 +145,15 @@ function ExperiencePlayer({
       });
       writeInteractiveProgress(key, kept);
       if (!serverSyncEnabled || !syncLessonId || !learnerUserId) return;
+      // Saves can overlap. Only the newest one says whether the work has reached the account.
+      const thisSave = ++latestSave.current;
+      const report = (status: SyncStatus) => {
+        if (latestSave.current === thisSave) setSyncStatus(status);
+      };
       setSyncStatus('syncing');
       void putLessonInteractiveProgress(syncLessonId, learnerUserId, experience.id, kept)
-        .then(() => setSyncStatus('synced'))
-        .catch(() => setSyncStatus('error'));
+        .then(() => report('synced'))
+        .catch(() => report('error'));
     },
     [experience, key, learnerUserId, progressKey, serverSyncEnabled, syncLessonId]
   );
@@ -201,14 +207,17 @@ function ExperiencePlayer({
     if (next !== null) openActivity(next);
   };
 
-  /** Starts the practice again on this page. Work already saved to the account is kept. */
+  /**
+   * Starts the practice again on this page. A signed-in learner's copy in this browser stays, as
+   * it may be the only record of work that has not reached the account yet.
+   */
   const reset = () => {
     if (syncStatus !== 'synced' && snapshot.completedActivityIds.length > 0) save(snapshot);
     const empty = normalizeInteractiveProgress(experience, null);
     setSnapshot(empty);
     setRestarts((n) => n + 1);
     setCompletionNotified(false);
-    writeInteractiveProgress(key, empty);
+    if (!serverSyncEnabled) writeInteractiveProgress(key, empty);
     announce(
       serverSyncEnabled
         ? 'Experience restarted. Your saved progress is kept.'

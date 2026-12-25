@@ -58,6 +58,21 @@ describe('parseInteractiveLessonResource', () => {
     ).toBe('Stored copy');
   });
 
+  it('keeps a stored scenario that is not ours, with its own optional flag', () => {
+    for (const id of ['new-one', 'constructor']) {
+      const parse = (optional?: boolean) =>
+        parseInteractiveLessonResource({
+          kind: 'interactive',
+          experienceId: id,
+          experience: inline(id),
+          optional,
+        });
+      expect(parse()?.experience.title).toBe('Stored copy');
+      expect(parse()?.optional).toBeUndefined();
+      expect(parse(true)?.optional).toBe(true);
+    }
+  });
+
   it.each([
     ['water-damage-module-3-pilot', true, undefined],
     ['fire-smoke-module-3-pilot', true, undefined],

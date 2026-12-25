@@ -396,10 +396,13 @@ export function LearnCourseShell({
     });
   }, []);
 
+  const latestLessonLoad = useRef(0);
   const loadLesson = useCallback(
     async (lessonId: string) => {
       if (!user) return;
       const learnerId = user.id;
+      const isCurrent = () => currentScope.current.startsWith(`${learnerId}:${lessonId}:`);
+      const thisLoad = ++latestLessonLoad.current;
       setLoadingLesson(true);
       setLessonError(null);
       try {
@@ -407,11 +410,13 @@ export function LearnCourseShell({
           `/api/lms/lessons/${encodeURIComponent(lessonId)}`,
           { headers: { 'x-carsi-learner-id': learnerId } }
         );
-        if (!currentScope.current.startsWith(`${learnerId}:${lessonId}:`)) return;
+        if (!isCurrent()) return;
         setLessonDetail({ ...data, learner_id: learnerId });
         setQuizData(null);
         setQuizResult(null);
       } catch (e) {
+        // A late failure for an earlier learner or lesson must not replace what is showing now.
+        if (!isCurrent()) return;
         const msg =
           e instanceof ApiClientError
             ? e.message
@@ -421,7 +426,7 @@ export function LearnCourseShell({
         setLessonError(msg);
         setLessonDetail(null);
       } finally {
-        setLoadingLesson(false);
+        if (latestLessonLoad.current === thisLoad) setLoadingLesson(false);
       }
     },
     [user]

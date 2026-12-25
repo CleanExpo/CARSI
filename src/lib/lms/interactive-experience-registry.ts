@@ -13,8 +13,7 @@ const REGISTRY: Record<string, InteractiveExperience> = {
 
 export function getInteractiveExperienceById(id: string): InteractiveExperience | null {
   const key = id.trim();
-  if (!key) return null;
-  return REGISTRY[key] ?? null;
+  return Object.hasOwn(REGISTRY, key) ? REGISTRY[key]! : null;
 }
 
 /** The watch-and-listen scenarios are optional; every other experience is required. */
