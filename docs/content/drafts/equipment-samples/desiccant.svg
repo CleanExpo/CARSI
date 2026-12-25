@@ -31,6 +31,6 @@
 <path d="M482.0,148.0 L578.0,148.0" stroke="#40566f" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
 <path d="M222.0,292.0 L318.0,292.0" stroke="#40566f" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
 <path d="M482.0,292.0 L578.0,292.0" stroke="#40566f" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
-<text x="24" y="388" font-size="14" font-weight="700" fill="#0f2036" text-anchor="start">No tank and no drain. If the wet duct ends indoors, the water is back in the room.</text>
+<text x="24" y="388" font-size="14" font-weight="700" fill="#0f2036" text-anchor="start">Ducted machine: no tank. If the wet duct ends indoors, the water is back in the room.</text>
 <text x="24" y="416" font-size="11" fill="#616e7c">CARSI · Equipment lessons, draft · schematic, not to scale</text>
 </svg>

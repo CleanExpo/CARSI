@@ -139,10 +139,11 @@ The owner asks if it is broken. Maybe not. It may just be the wrong machine for 
 
 ## The idea
 A refrigerant machine makes a coil colder than the dew point, so water condenses on it. In a cold space the dew point is already low, so the coil has to run close to freezing, and it can ice up. ASHRAE warns of freezing when a room is below about 18 °C and 60% RH.
-A desiccant machine has no cold coil. Room air passes through a slowly turning wheel coated with a drying material, and the water sticks to it. Then the wheel turns into a small stream of very hot air, which drives the water off again. The US Department of Energy calls that part the reactivation section.
+A desiccant machine has no cold coil. This lesson is about the ducted, industrial kind used on drying jobs. Small home units work differently, and some have a tank.
+ Room air passes through a slowly turning wheel coated with a drying material, and the water sticks to it. Then the wheel turns into a small stream of very hot air, which drives the water off again. The US Department of Energy calls that part the reactivation section.
 So a desiccant has two air streams, and you must know which is which:
 Process air: large, in damp, out warm and very dry. This is what dries the job.
-Reactivation air: small, out hot and soaking wet. This carries the water away. It must be ducted outside. There is no tank and no drain.
+Reactivation air: small, out hot and soaking wet. This carries the water away. It must be ducted outside. A ducted machine has no tank to fill.
 
 Leave that wet duct inside and you have built a very expensive way of moving water around a room.
 Reach for a desiccant when the space is cold, when you need very dry air for dense materials such as hardwood or concrete, or when a refrigerant machine is icing up. Stay with a refrigerant when the room is warm and damp. It usually costs less to run, because a desiccant must heat its wheel.
@@ -164,7 +165,7 @@ Water left on the wheel | 6.5 − 2.9 | 3.6 g/kg |
 Dry air each hour | 500 ÷ 0.81 | 617 kg/h | 
 Water removed each hour | 617 × 3.6 = 2,221 g | 2.2 L/h | 
 Water removed each day | 2.221 × 24, if conditions hold | 53 L/day | 
-That is 53 litres a day out of air at 10 °C, going out through the duct as vapour. There is no tank to show the owner, so show them these two readings.
+That is 53 litres a day out of air at 10 °C, going out through the duct as vapour. A ducted machine has no tank to show the owner, so show them these two readings.
 The dew point down there was 7.6 °C. A coil has to be colder than that to catch water, which leaves little room above freezing. Before you swap a machine, check that its filter is clean, its defrost works and the maker rates it for this temperature.
 
 ## Field download
@@ -173,7 +174,7 @@ Find both air streams. Label the wet one.
 Wet duct: heat-rated, fixed, sloping to drain, ending outside and clear of people and anything that can burn.
 Gas appliances found and off. Replacement air can get in.
 Water-affected wiring checked by an electrician. Machine, plug and leads looked over. Safety switch on, circuit load added up, connections dry.
-Read g/kg in and out. There is no tank to check.
+Read g/kg in and out. A ducted machine has no tank to check.
 Check timber daily. Ease off as it nears the goal.
 
 
@@ -242,7 +243,7 @@ Room volume | 5 × 4 × 2.4 | 48 m³ |
 Ozone allowed in that air | 48 × 0.2 mg | 9.6 mg | 
 What the unit makes | 10 g | 10,000 mg an hour | 
 Time to reach the limit | 9.6 ÷ 10,000 × 3,600 | 3.5 seconds | 
-Three and a half seconds, as an average for the whole room. Beside the outlet it is faster. Never use this sum to decide how long someone can stay. It shows why nobody can. Use a timer or a switch outside. Put an ozone meter with an alarm in the hall, and shut the machine down from outside if it goes off.
+Three and a half seconds, as an average for the whole room. Beside the outlet it is faster. Never use this sum to decide how long someone can stay. It shows why nobody can. Use a timer or a switch outside. Put ozone meters with alarms wherever it could escape to: the hall, shared ducts, the units on each side. If one goes off, shut the machine down from outside. If you cannot stop it leaking, do not start.
 And the tenant? A bedroom door is not a seal. She leaves, and she comes back when a competent person has confirmed it is safe.
 
 ## Field download

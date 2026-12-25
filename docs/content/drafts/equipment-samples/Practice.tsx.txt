@@ -54,7 +54,7 @@ function Picture({ mode, v }: { mode: string; v: V }) {
   const X0 = 52, X1 = 466, Y0 = 44, Y1 = 270;
   if (mode === 'ach') {
     const a = airChanges(v.volume, v.flow), x = (m: number) => X0 + (m / 120) * (X1 - X0), y = (p: number) => Y1 - p * (Y1 - Y0);
-    const line = (k: number) => Array.from({ length: 61 }, (_, i) => `${x(i * 2).toFixed(1)} ${y(Math.exp((-k * i * 2) / 60)).toFixed(1)}`).join('L');
+    const line = (k: number) => Array.from({ length: 241 }, (_, i) => 120 * (i / 240) ** 2).map((m) => `${x(m).toFixed(2)} ${y(Math.exp((-k * m) / 60)).toFixed(2)}`).join('L');
     const m = clearMinutes(a);
     return (<>
       {[0, 0.5, 1].map((p) => <g key={p}><line x1={X0} x2={X1} y1={y(p)} y2={y(p)} stroke={GRID} /><Txt x={X0 - 8} y={y(p) + 5} a="end">{p * 100}%</Txt></g>)}
