@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { EnrolButton } from '@/components/lms/EnrolButton';
+import { IicrcDisclaimer } from '@/components/lms/IicrcDisclaimer';
 import {
   LANDING_EYEBROW_CLASS,
   LANDING_LEAD_CLASS,
@@ -104,6 +105,7 @@ export default async function CourseEnrolPage({
             {approval.expiresAt.slice(0, 10)}.
           </p>
         ) : null}
+        <IicrcDisclaimer slug={course.slug} className="mt-6" />
         <div className="mt-8 max-w-sm">
           <EnrolButton
             slug={course.slug}

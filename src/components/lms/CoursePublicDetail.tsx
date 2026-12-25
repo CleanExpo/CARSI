@@ -12,6 +12,7 @@ import { CourseHubContext } from '@/components/lms/CourseHubContext';
 import { CoursesIndexLink } from '@/components/lms/CoursesIndexLink';
 import { CourseThumbnail } from '@/components/lms/CourseThumbnail';
 import { EnrolButton } from '@/components/lms/EnrolButton';
+import { IicrcDisclaimer } from '@/components/lms/IicrcDisclaimer';
 import { ReviewPolicyLink } from '@/components/lms/ReviewPolicy';
 import { CARSI_PROVIDER_STATUS } from '@/lib/iicrc/approved-wording';
 import { courseDurationLabel } from '@/lib/course-duration-label';
@@ -96,6 +97,8 @@ export function CoursePublicDetail({
    * True only for a course approved in data/seed/cec-approvals.json (isCecApprovedCourse). Only
    * then does the page name the IICRC (the GP-704 disclaimer); every other course says only that
    * it is a CARSI course and credential (GP-748). Defaults to false: fail closed.
+   * One exception: a course CARSI is applying for carries the IICRC's own disclaimer
+   * (DECISIONS #63), which IicrcDisclaimer decides from the slug.
    */
   cecApproved?: boolean;
 }) {
@@ -200,6 +203,8 @@ export function CoursePublicDetail({
                 </Link>
                 .
               </p>
+
+              <IicrcDisclaimer slug={course.slug} className="mt-6" />
 
               {course.instructor ? (
                 <p className="mt-6 text-sm text-slate-500">

@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 
+import { IicrcDisclaimer } from '@/components/lms/IicrcDisclaimer';
 import { LearnCourseShell } from '@/components/lms/LearnCourseShell';
 
 export default async function LearnCoursePage({
@@ -18,7 +19,7 @@ export default async function LearnCoursePage({
           </div>
         }
       >
-        <LearnCourseShell slug={slug} />
+        <LearnCourseShell slug={slug} startNotice={<IicrcDisclaimer slug={slug} />} />
       </Suspense>
     </div>
   );

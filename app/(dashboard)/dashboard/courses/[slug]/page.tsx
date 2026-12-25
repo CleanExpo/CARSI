@@ -5,6 +5,7 @@ import { CourseDetailOutline } from '@/components/lms/CourseDetailOutline';
 import { CourseFormattedBody } from '@/components/lms/CourseFormattedBody';
 import { CourseReviews } from '@/components/lms/CourseReviews';
 import { EnrolButton } from '@/components/lms/EnrolButton';
+import { IicrcDisclaimer } from '@/components/lms/IicrcDisclaimer';
 import { PrerequisiteLockNotice } from '@/components/lms/PrerequisiteLockNotice';
 import { isLmsClaimsAllowedAdminPanel } from '@/lib/admin/admin-panel-access';
 import { dash } from '@/lib/dashboard-light-ui';
@@ -122,6 +123,7 @@ export default async function DashboardCourseDetailPage({
                 </div>
               ) : null}
             </dl>
+            <IicrcDisclaimer slug={course.slug} className="mt-4" />
           </header>
 
           {course.description ? (
