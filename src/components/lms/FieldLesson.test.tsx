@@ -252,4 +252,20 @@ describe('practiceAnswer', () => {
     expect(valuesForMode('surface')).toContain('surface');
     expect(valuesForMode('read')).toEqual(['t', 'rh']);
   });
+
+  it('never turns text hidden in an attribute into live markup', () => {
+    // How an older browser hands back sanitised HTML: `<` is not escaped inside the attribute.
+    const heads = [
+      'The idea',
+      'See it',
+      'Do it in metric',
+      'Field download',
+      'Check yourself',
+      'Takeaway',
+    ];
+    const hidden = `<h3>On the job</h3><img src=x onerror=alert(1)>A${heads.map((h) => `<h3>${h}</h3>text`).join('')}`;
+    const sections = splitFieldLesson(`<p>hi</p><a href="/x" title="${hidden}">x</a>`);
+    expect(sections?.parts['On the job']).toContain('<img');
+    expect(JSON.stringify(sections)).not.toContain('onerror');
+  });
 });

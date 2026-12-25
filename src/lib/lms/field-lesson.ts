@@ -1,7 +1,10 @@
+import { sanitizeCourseHtml } from '@/lib/lms/markdown-course-body';
+
 /**
  * Splits a Course Standard v1 lesson body into its seven parts so the field lesson layout can give
- * each one its own place. Input is HTML that has already been sanitised for students; every part
- * returned is a slice of that same string, so nothing new is introduced here.
+ * each one its own place. Input is HTML that has already been sanitised for students, but each part
+ * is sanitised again: older browsers leave `<` unescaped inside attributes, so a cut made in the
+ * middle of an attribute could otherwise turn its harmless text into live markup.
  */
 
 export const FIELD_LESSON_PARTS = [
@@ -37,7 +40,9 @@ export function splitFieldLesson(html: string): FieldLessonSections | null {
   }
   const parts: FieldLessonSections['parts'] = {};
   marks.forEach((mark, i) => {
-    parts[mark.part] = html.slice(mark.end, marks[i + 1]?.start ?? html.length).trim();
+    parts[mark.part] = sanitizeCourseHtml(
+      html.slice(mark.end, marks[i + 1]?.start ?? html.length)
+    ).trim();
   });
   const required = FIELD_LESSON_PARTS.slice(0, 7);
   if (marks.length !== new Set(marks.map((m) => m.part)).size || !required.every((p) => parts[p])) {
@@ -45,5 +50,5 @@ export function splitFieldLesson(html: string): FieldLessonSections | null {
   }
   const hero = parts['See it']?.match(FIRST_FIGURE)?.[0] ?? '';
   if (hero) parts['See it'] = parts['See it']?.replace(hero, '').trim();
-  return { intro: html.slice(0, marks[0].start).trim(), hero, parts };
+  return { intro: sanitizeCourseHtml(html.slice(0, marks[0].start)).trim(), hero, parts };
 }
