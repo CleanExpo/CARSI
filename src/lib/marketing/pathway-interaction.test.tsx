@@ -116,6 +116,11 @@ it('renders each answer pair in the right order without speculative course reque
         'course_cta',
         'course_cta',
       ]);
+      expect(links.map((l) => l.textContent)).toEqual(order);
+      expect(links.map((l) => l.getAttribute('data-carsi-context'))).toEqual([
+        'hub:pathway:course',
+        'hub:pathway:course',
+      ]);
       const calls = inspectLink.mock.calls.filter(([href]) => href.startsWith('/courses/'));
       expect(calls.length).toBeGreaterThanOrEqual(2);
       for (const [, prefetch] of calls) expect(prefetch).toBe(false);
@@ -182,3 +187,34 @@ it.each(['paste', 'drop'])(
     expect(field('external-total').textContent).toBe('$10.00');
   }
 );
+
+it('applies the hourly rate to each option and rounds to cents', async () => {
+  await hydrate();
+  for (const [id, value] of Object.entries({
+    quote: '100',
+    externalHours: '2.25',
+    onlineHours: '1.5',
+    rate: '25.50',
+  })) {
+    act(() => edit(id, value));
+  }
+  expect(field('external-total').textContent).toBe('$157.38');
+  expect(field('annual-total').textContent).toBe('$833.25');
+});
+it('resets rejected transfers and permits a single copied spreadsheet value', async () => {
+  await hydrate();
+  const paste = (text: string) => {
+    const ev = new Event('paste', { bubbles: true, cancelable: true });
+    Object.defineProperty(ev, 'clipboardData', { value: { getData: () => text } });
+    act(() => {
+      field('quote').dispatchEvent(ev);
+    });
+    return ev.defaultPrevented;
+  };
+  expect(paste('20\r\n30')).toBe(true);
+  act(() => document.querySelector('button')!.click());
+  expect(field('quote-error')).toBeNull();
+  expect(paste('20\r\n')).toBe(false);
+  act(() => edit('quote', '20'));
+  expect(field('external-total').textContent).toBe('$20.00');
+});

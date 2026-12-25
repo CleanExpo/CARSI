@@ -163,3 +163,47 @@ it('does not match absent or duplicate slugs', () => {
   const row = { slug: roles[0].course, title: 'Study' };
   expect(recommend({ ...roles[0], next: row.slug } as never, true, [row])).toEqual([row]);
 });
+
+describe('organic planner campaigns without a referrer', () => {
+  const campaign = (platform: string, story: string) =>
+    'https://carsi.com.au/pathway?utm_source=' +
+    platform +
+    '&utm_medium=organic_social&utm_campaign=perspective_to_purchase&utm_content=' +
+    story;
+  const touch = (landingUrl: string, referrer = '') =>
+    buildFirstTouch({ landingUrl, referrer, siteHost: 'carsi.com.au', now: new Date(0) });
+  it.each(['facebook', 'instagram', 'linkedin', 'youtube'])(
+    'attributes %s without storing URL fields',
+    (platform) => {
+      for (const story of ['career', 'training_cost', 'field_evidence']) {
+        expect(touch(campaign(platform, story) + '&private=not-for-storage')).toEqual({
+          ch: 'social',
+          ref: '',
+          lp: 'pathway',
+          at: '1970-01-01',
+        });
+      }
+    }
+  );
+  it('does not broaden the campaign, replace a known source or count internal navigation', () => {
+    const url = campaign('instagram', 'career');
+    for (const key of ['utm_source', 'utm_medium', 'utm_content', 'utm_campaign']) {
+      const copy = new URL(url);
+      copy.searchParams.append(key, copy.searchParams.get(key)!);
+      expect(touch(copy.href)?.ch).toBe('direct');
+      copy.searchParams.delete(key);
+      expect(touch(copy.href)?.ch).toBe('direct');
+    }
+    for (const other of [
+      campaign('other', 'career'),
+      campaign('instagram', 'job_cost'),
+      url.replace('perspective_to_purchase', 'other'),
+      url.replace('/pathway', '/courses'),
+    ]) {
+      expect(touch(other)?.ch).toBe('direct');
+    }
+    expect(touch(url, 'https://www.google.com/')?.ref).toBe('google');
+    expect(touch(url, 'https://carsi.com.au/courses')).toBeNull();
+    expect(touch(url.replace('organic_social', 'paid_social'))?.ch).toBe('paid');
+  });
+});

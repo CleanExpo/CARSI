@@ -48,7 +48,7 @@ export function PathwayPlanner({
   type Field = keyof typeof fields;
   const [multiline, setMultiline] = useState<Partial<Record<Field, boolean>>>({});
   function checkTransfer(key: Field, text: string, event: { preventDefault(): void }) {
-    if (!/[\r\n\u2028\u2029]/.test(text)) return;
+    if (!/[\r\n\u2028\u2029]/.test(text.trim())) return;
     event.preventDefault();
     setMultiline((previous) => ({ ...previous, [key]: true }));
   }

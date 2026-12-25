@@ -209,23 +209,32 @@ export function buildFirstTouch(input: {
   const medium = landing?.searchParams.get('utm_medium');
   if (medium) utm.utm_medium = medium;
 
-  // RestoreAssist deliberately omits Referer. Recognise only its fixed planner
-  // campaign, without retaining query values or changing other landing pages.
-  const plannerReferral =
-    !input.referrer &&
-    landing?.pathname === '/pathway' &&
-    [
-      ['utm_source', 'restoreassist'],
-      ['utm_medium', 'referral'],
-      ['utm_campaign', 'perspective_to_purchase'],
-      ['utm_content', 'report_proof'],
-    ].every(([key, value]) => {
-      const values = landing.searchParams.getAll(key);
-      return values.length === 1 && values[0] === value;
-    });
+  // Embedded social browsers and the RestoreAssist link can omit Referer.
+  // Only accept complete, unambiguous planner tags. Store the channel alone.
+  let ch = channelFor(ref, utm);
+  if (!input.referrer && landing?.pathname === '/pathway') {
+    const single = (name: string) => {
+      const values = landing.searchParams.getAll(name);
+      return values.length === 1 ? values[0] : '';
+    };
+    if (single('utm_campaign') === 'perspective_to_purchase') {
+      const source = single('utm_source');
+      const kind = single('utm_medium');
+      const content = single('utm_content');
+      if (kind === 'referral' && source === 'restoreassist' && content === 'report_proof') {
+        ch = 'referral';
+      } else if (
+        kind === 'organic_social' &&
+        ['facebook', 'instagram', 'linkedin', 'youtube'].includes(source) &&
+        ['career', 'training_cost', 'field_evidence'].includes(content)
+      ) {
+        ch = 'social';
+      }
+    }
+  }
 
   return {
-    ch: plannerReferral ? 'referral' : channelFor(ref, utm),
+    ch,
     ref,
     lp: landingSection(landing?.pathname ?? ''),
     at: input.now.toISOString().slice(0, 10),
