@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { ArrowRight, ClipboardCheck } from 'lucide-react';
 import { COURSE_CTA_EVENT } from '@/lib/analytics/carsi-events';
 import { INDIVIDUAL_MEMBERSHIP, annualPriceLabel } from '@/lib/lms/membership-prices';
@@ -27,6 +27,11 @@ const card = 'rounded-2xl border border-slate-200 bg-white p-5 sm:p-8';
 const button =
   'inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#095c9d] px-5 py-3 font-semibold text-white motion-safe:transition-colors hover:bg-[#064678] focus-visible:outline-2 focus-visible:outline-offset-4';
 
+// Controlled inputs cannot preserve edits made before React attaches handlers.
+const subscribeToHydration = () => () => {};
+const clientReady = () => true;
+const serverReady = () => false;
+
 export function PathwayPlanner({
   courses,
   enabled,
@@ -34,6 +39,7 @@ export function PathwayPlanner({
   courses: PublishedOption[];
   enabled: boolean;
 }) {
+  const interactive = useSyncExternalStore(subscribeToHydration, clientReady, serverReady);
   const [role, setRole] = useState('');
   const [confidence, setConfidence] = useState('');
   const [budget, setBudget] = useState(startBudget);
@@ -43,6 +49,9 @@ export function PathwayPlanner({
   const totals = budgetEstimate(budget);
   return (
     <div className="space-y-8 pb-16">
+      <noscript>
+        Enable JavaScript to use the planner or browse the course catalogue below.
+      </noscript>
       <section aria-labelledby="self-check" className="grid gap-5 lg:grid-cols-2">
         <div className={card}>
           <h2 className={heading} id="self-check">
@@ -52,6 +61,7 @@ export function PathwayPlanner({
             Which role fits you best?
           </label>
           <select
+            disabled={!interactive}
             className={control}
             value={role}
             id="role"
@@ -68,6 +78,7 @@ export function PathwayPlanner({
             Can you explain what was checked, what remains unknown and who follows up?
           </label>
           <select
+            disabled={!interactive}
             className={control}
             id="confidence"
             value={confidence}
@@ -171,6 +182,7 @@ export function PathwayPlanner({
                       {fields[k]} {hours ? '(h)' : '(AUD)'}
                     </label>
                     <input
+                      disabled={!interactive}
                       id={k}
                       autoComplete="off"
                       type="text"
@@ -180,7 +192,10 @@ export function PathwayPlanner({
                       placeholder={k === 'quote' ? 'Enter your quote' : undefined}
                       aria-invalid={bad}
                       aria-describedby={bad ? k + '-error' : undefined}
-                      onChange={(e) => setBudget({ ...budget, [k]: e.target.value })}
+                      onChange={(e) => {
+                        const value = e.currentTarget.value;
+                        setBudget((previous) => ({ ...previous, [k]: value }));
+                      }}
                     />
                     {bad && (
                       <p id={k + '-error'} className="mt-1 text-sm text-red-800">
@@ -193,6 +208,7 @@ export function PathwayPlanner({
               })}
             </div>
             <button
+              disabled={!interactive}
               type="button"
               onClick={() => setBudget(startBudget)}
               className={link + ' mt-4 min-h-11'}

@@ -7,7 +7,7 @@ import { INDIVIDUAL_MEMBERSHIP, annualPriceLabel } from '@/lib/lms/membership-pr
 import { budgetEstimate, recommend, roles, startBudget, courseSlugs } from './pathway-planner';
 
 describe('restoration training planner', () => {
-  it.each(roles)('uses only published matches for $name', (role) => {
+  it.each(roles)('orders available matches for $name', (role) => {
     const courses = courseSlugs.map((slug) => ({ slug, title: 'Example' }));
     expect(recommend(role, false, courses).map((c) => c.slug)).toEqual([role.course, role.next]);
     expect(recommend(role, true, courses).map((c) => c.slug)).toEqual([role.next, role.course]);
@@ -46,7 +46,28 @@ describe('restoration training planner', () => {
       expect(budgetEstimate({ ...startBudget, quote })).toBeNull();
     }
   );
+  it('rounds half a cent up on both learning options', () => {
+    expect(
+      budgetEstimate({
+        ...startBudget,
+        quote: '0',
+        onlineHours: '0.5',
+        externalHours: '0.5',
+        rate: '0.01',
+      })
+    ).toEqual({ annual: INDIVIDUAL_MEMBERSHIP.amountCents + 1, external: 1 });
+  });
+  it('rejects malformed values before parsing', () => {
+    expect(
+      budgetEstimate({ ...startBudget, quote: '25', rate: undefined as unknown as string })
+    ).toBeNull();
+    expect(
+      recommend(roles[0], false, [{ slug: roles[0].course, title: null as unknown as string }])
+    ).toEqual([]);
+    expect(recommend(undefined as unknown as (typeof roles)[0], false, [])).toEqual([]);
+  });
   it('rejects impossible annual hours', () => {
+    expect(budgetEstimate({ ...startBudget, quote: '0', onlineHours: '8760.01' })).toBeNull();
     expect(budgetEstimate({ ...startBudget, quote: '300', externalHours: '8760.01' })).toBeNull();
   });
   it.each([true, false])(
@@ -57,6 +78,10 @@ describe('restoration training planner', () => {
       expect(html.includes('href="/membership/enrol"')).toBe(enabled);
       expect(html).toContain(enabled ? 'Review yearly membership' : 'Check current pricing');
       expect(html).toContain('href="/courses"');
+      expect(html.includes('href="/pricing"')).toBe(!enabled);
+      expect(html).toContain(
+        'href="https://restoreassist.app/?utm_source=carsi&amp;utm_medium=referral&amp;utm_campaign=perspective_to_purchase&amp;utm_content=report_proof#overview"'
+      );
       expect(html).not.toContain('href="https://restoreassist.app/report-check');
       const contexts = Array.from(html.matchAll(/data-carsi-context="([^"]+)"/g), (m) => m[1]);
       expect(contexts).toEqual([
