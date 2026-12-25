@@ -12,8 +12,10 @@ import {
   checkoutLookupPath,
   checkoutSessionMatches,
   lookupFailureState,
+  PAYMENT_SUPPORT_EMAIL,
   type PaymentCheckState,
 } from '@/lib/payment-confirmation';
+import Link from 'next/link';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
@@ -49,6 +51,7 @@ function PaymentSuccessForSession({ surveyEnabled = false }: { surveyEnabled?: b
   const [password, setPassword] = useState('');
   const [learnUrl, setLearnUrl] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [paidTwice, setPaidTwice] = useState(false);
 
   const isTeamPurchase = searchParams.get('purchase') === 'team';
   const teamSeatsParam = searchParams.get('seats');
@@ -82,14 +85,17 @@ function PaymentSuccessForSession({ surveyEnabled = false }: { surveyEnabled?: b
       }
 
       try {
-        const data = await apiClient.post<{ learn_url?: string }>('/api/lms/enrollments/confirm', {
-          ...(sessionId ? { session_id: sessionId } : { slug }),
-        });
+        const data = await apiClient.post<{ learn_url?: string; paid_twice?: boolean }>(
+          '/api/lms/enrollments/confirm',
+          { ...(sessionId ? { session_id: sessionId } : { slug }) }
+        );
         if (!cancelled) {
           const dest = data.learn_url ?? nextPath;
           setLearnUrl(dest);
+          setPaidTwice(data.paid_twice === true);
           setPhase('done');
-          router.push(dest);
+          // Someone who paid twice must see the message first, so they open the class themselves.
+          if (!data.paid_twice) router.push(dest);
         }
         return;
       } catch (err) {
@@ -308,9 +314,30 @@ function PaymentSuccessForSession({ surveyEnabled = false }: { surveyEnabled?: b
                 course the buyer paid for, so say exactly that (UNI-4231). */}
             {phase === 'confirming' ? 'Confirming enrolment…' : 'You are enrolled'}
           </h1>
-          <p className="mb-2 text-white/60">
-            {phase === 'done' && learnUrl ? 'Taking you to your first lesson…' : 'Please wait a moment.'}
-          </p>
+          {paidTwice && learnUrl ? (
+            <>
+              <p className="mb-6 text-white/60">
+                You already had this class in your Renewal Pack, so you have paid for it twice. We
+                have flagged this payment. Please email{' '}
+                <a
+                  href={`mailto:${PAYMENT_SUPPORT_EMAIL}`}
+                  className="text-[#2490ed] underline underline-offset-2"
+                >
+                  {PAYMENT_SUPPORT_EMAIL}
+                </a>{' '}
+                so we can sort it out.
+              </p>
+              <Button asChild className="w-full bg-[#146fc2]">
+                <Link href={learnUrl}>Open the class</Link>
+              </Button>
+            </>
+          ) : (
+            <p className="mb-2 text-white/60">
+              {phase === 'done' && learnUrl
+                ? 'Taking you to your first lesson…'
+                : 'Please wait a moment.'}
+            </p>
+          )}
         </CardContent>
       </Card>
     </main>

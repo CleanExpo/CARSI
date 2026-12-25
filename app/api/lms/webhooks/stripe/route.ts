@@ -28,6 +28,8 @@ import {
 } from '@/lib/server/event-attribution';
 import { hasAnalyticsConsent } from '@/lib/server/analytics-consent';
 import { sendGa4PurchaseEvent } from '@/lib/server/ga4-measurement-protocol';
+import { cecPackFromSession, CEC_PACK_CHECKOUT_SOURCE } from '@/lib/cec-pack/pack';
+import { classAlreadyInPack, fulfilCecPack } from '@/lib/server/cec-pack-fulfillment';
 import { ensureGuestUserFromStripeEmail } from '@/lib/server/guest-checkout';
 import { sessionClaimsForUserId } from '@/lib/server/lms-auth';
 import {
@@ -66,6 +68,7 @@ import { fulfillCourseCheckoutForUser } from '@/lib/server/team-course-purchase'
 import { checkoutAmountPaid } from '@/lib/server/checkout-payment';
 import {
   applyCheckoutPaymentReversal,
+  applyDisputeLost,
   applyDisputeWon,
   applySubscriptionDisputeWon,
   applySubscriptionEnded,
@@ -218,6 +221,9 @@ async function handleStripeRevocation(event: Stripe.Event): Promise<void> {
     // racing this refund either sees the marker or has its seats taken back.
     if (revokeEntitlement) {
       await applyCheckoutPaymentReversal(ref, reason, eventTimestamp);
+    } else if (s.metadata?.source === CEC_PACK_CHECKOUT_SOURCE) {
+      // A part refund of a pack is a person returning what the buyer paid for twice: it is settled.
+      await resolveUnfulfilledPayment(ref);
     }
   }
 }
@@ -284,11 +290,21 @@ async function restoreReopenedSubscription(subscriptionId: string, result: Subsc
 
 async function handleDisputeWonRegrant(event: Stripe.Event): Promise<void> {
   const dispute = event.data.object as Stripe.Dispute;
-  if (!isDisputeWon(dispute.status)) return;
-
   const paymentIntentId =
     typeof dispute.payment_intent === 'string' ? dispute.payment_intent : null;
   if (!paymentIntentId) return;
+  if (dispute.status === 'lost') {
+    // The buyer has their money back, so nothing is owed: take it off the admin list.
+    const lost = await getStripeClient().checkout.sessions.list({
+      payment_intent: paymentIntentId,
+      limit: 10,
+    });
+    for (const s of lost.data) {
+      const ref = resolveStripePaymentReference(s.id);
+      if (ref) await applyDisputeLost(ref, new Date(event.created * 1000));
+    }
+  }
+  if (!isDisputeWon(dispute.status)) return;
 
   // Authoritative ordering key — the event time, not dispute.created (identical
   // across a dispute's created/closed events).
@@ -501,7 +517,9 @@ export async function POST(request: NextRequest) {
       }
       if (outcome.terminalSkip) {
         console.warn(`[stripe webhook] ${label} not fulfilled`, { skipped: outcome.terminalSkip });
-        await recordUnfulfilledPayment(session.id, 'fulfilment_failed');
+        await recordUnfulfilledPayment(session.id, 'fulfilment_failed', {
+          keepResolved: outcome.terminalSkip === 'pack_classes_already_held',
+        });
         return await acknowledge();
       }
       await resolveUnfulfilledPayment(session.id);
@@ -546,6 +564,53 @@ export async function POST(request: NextRequest) {
         // Paid but no address to fulfil to: a retry cannot fix it, so keep it for an admin.
         if (result.skipped === 'no_email') return { terminalSkip: result.skipped };
         return { retry: true };
+      });
+    }
+
+    // CARSI Renewal Pack: one payment, every class in the pack. Not behind the sales flag, so a
+    // paid pack is fulfilled even after the pack is taken off sale.
+    if (session.metadata?.source === CEC_PACK_CHECKOUT_SOURCE) {
+      return await sourceOutcome('carsi-cec-pack', async () => {
+        const pack = cecPackFromSession(session.metadata);
+        const buyerId = session.metadata?.student_id?.trim();
+        const claims = buyerId ? await sessionClaimsForUserId(buyerId) : null;
+        // Paid, but no pack or no usable account: a retry cannot fix it, so keep it for an admin.
+        if (!pack) return { terminalSkip: 'unknown_pack' };
+        await recordPartnerReferralSale(session, session.id, pack.id, new Date(event.created * 1000));
+        if (!claims) return { terminalSkip: 'learner_unmatched' };
+        try {
+          const done = await fulfilCecPack({ pack, claims, session, appOrigin: getAppOrigin() });
+          await recordAttributedStage(
+            parseAttributionJourneyId(session.metadata?.attribution_journey_id),
+            'purchase',
+            {
+              courseSlug: pack.id,
+              revenueCents: typeof session.amount_total === 'number' ? session.amount_total : undefined,
+              currency: session.currency,
+              transactionId: session.id,
+            }
+          );
+          if (done.newlyEnrolled > 0) {
+            void sendGa4PurchaseEvent({
+              clientId: session.id,
+              analyticsConsent: hasAnalyticsConsent(session.metadata),
+              courseSlug: pack.id,
+              valueAud: typeof session.amount_total === 'number' ? session.amount_total / 100 : 0,
+              transactionId: session.id,
+            }).catch((e) => console.error('[stripe webhook] ga4 purchase event', e));
+          }
+          // Keep it on the admin list until someone has returned the difference.
+          if (done.paidTwice > 0) return { terminalSkip: 'pack_classes_already_held' };
+        } catch (e) {
+          // Refunded or disputed before the classes were given. The admin list decides which: it
+          // closes a refund at once, and keeps a dispute until it is won or lost. Once it is won,
+          // the buyer's own success page gives the classes.
+          if (e instanceof Error && e.message === PAYMENT_REVERSED) {
+            return { terminalSkip: 'payment_reversed' };
+          }
+          throw e;
+        }
+        return {};
       });
     }
 
@@ -610,7 +675,13 @@ export async function POST(request: NextRequest) {
         teamSeatCount: Number.isFinite(teamSeatCount) ? teamSeatCount : undefined,
         amountPaid: checkoutAmountPaid(session),
       });
-      await resolveUnfulfilledPayment(ref);
+      const inPack =
+        fulfilled.alreadyEnrolled && purchaseMode === 'self'
+          ? await classAlreadyInPack(claims.sub, slug, ref)
+          : 'no';
+      // 'unknown' goes on the admin list too: a payment nobody could check must not disappear.
+      if (inPack === 'no') await resolveUnfulfilledPayment(ref);
+      else await recordUnfulfilledPayment(ref, 'fulfilment_failed');
 
       await recordAttributedStage(
         parseAttributionJourneyId(session.metadata?.attribution_journey_id),
@@ -663,8 +734,10 @@ export async function POST(request: NextRequest) {
       }
       // Terminal business condition — acknowledge so Stripe does not retry.
       if (msg === PAYMENT_REVERSED) {
-        // The session was refunded or charged back before this delivery; nothing is owed.
+        // Refunded: nothing is owed, and this closes the record. Disputed: it may yet be won, so it
+        // stays on the admin list.
         console.warn('[stripe webhook] checkout session payment was reversed; not enrolling');
+        await recordUnfulfilledPayment(ref, 'fulfilment_failed');
       } else {
         // ALREADY_ON_TEAM: the buyer paid but cannot be seated. Keep it on the admin list.
         console.warn('[stripe webhook] team purchase blocked: user on another team');

@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
 const REASON_LABELS: Record<string, string> = {
   learner_unmatched: 'Paid, but no CARSI account matches the buyer',
   already_on_team: 'Team purchase by a buyer already on another team',
-  fulfilment_failed: 'Roadshow or coaching fulfilment failed',
+  fulfilment_failed: 'Roadshow, coaching or renewal pack not fulfilled, or a pack class paid for twice',
   team_unresolved: 'Live team subscription with no CARSI team',
   org_not_provisioned: 'Live organisation subscription with no CARSI record yet',
   subscriber_unresolved: 'Live subscription with no matching CARSI account',

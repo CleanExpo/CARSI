@@ -153,16 +153,13 @@ describe('revoke ordering guard (eventTimestamp)', () => {
     });
   });
 
-  it('refunded revoke keeps the terminal OR AND adds the not-stale guard + stamp', async () => {
+  it('a refund is terminal: no not-stale guard, so a later-dated won dispute cannot keep access', async () => {
     mock.updateMany.mockResolvedValueOnce({ count: 1 });
     await revokeEnrollmentsByPaymentReference('cs_ord_2', 'refunded', T);
     expect(mock.updateMany).toHaveBeenCalledWith({
       where: {
         paymentReference: 'cs_ord_2',
-        AND: [
-          { OR: [{ status: { not: 'revoked' } }, { revokedReason: 'disputed' }] },
-          { OR: [{ statusEventAt: null }, { statusEventAt: { lte: T } }] },
-        ],
+        OR: [{ status: { not: 'revoked' } }, { revokedReason: 'disputed' }],
       },
       data: {
         status: 'revoked',

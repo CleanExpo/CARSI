@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 import { signSessionToken } from '@/lib/auth/session-jwt';
+import { cecPackFromSession } from '@/lib/cec-pack/pack';
 import { getStripeClient } from '@/lib/api/stripe';
 import { notifyCrmEnrollmentCreated } from '@/lib/server/crm-enrollment-notify';
 import { sendEnrollmentWelcomeEmail } from '@/lib/server/enrollment-email';
@@ -56,6 +57,11 @@ export async function POST(request: NextRequest) {
     const session = await stripe.checkout.sessions.retrieve(sessionId);
     if (session.payment_status !== 'paid') {
       return NextResponse.json({ detail: 'Payment not completed' }, { status: 400 });
+    }
+
+    // A renewal pack has its own confirmation page and always has a signed-in buyer.
+    if (cecPackFromSession(session.metadata)) {
+      return NextResponse.json({ detail: 'Invalid checkout session' }, { status: 400 });
     }
 
     // GP-790: a reversed (refunded, or disputed and not won) session never answers "ok". Read

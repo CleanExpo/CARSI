@@ -280,7 +280,7 @@ async function writeEnrolmentRow(
     where: {
       studentId_courseId: { studentId, courseId: course.id },
     },
-    select: { id: true, status: true },
+    select: { id: true, status: true, paymentReference: true },
   });
 
   // Prerequisite gate (DECISIONS #41) — applied only when an enrolment is ISSUED (a new
@@ -312,6 +312,11 @@ async function writeEnrolmentRow(
           completedAt: null,
           certificateIssuedAt: null,
           prerequisiteGated,
+          // A new payment starts clean: the last payment's refund date must not make a refund or
+          // dispute of this one look out of date.
+          ...(existing.paymentReference === paymentReference
+            ? {}
+            : { revokedReason: null, statusEventAt: null }),
         },
       });
       return { enrollmentId: existing.id, courseId: course.id };
