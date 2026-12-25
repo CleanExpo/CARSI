@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CalendarPlus, CheckCircle2, Clock, Download } from 'lucide-react';
+import type Stripe from 'stripe';
 
 import { MarketingPageShell } from '@/components/marketing/MarketingPageShell';
+import { PaymentCheckNotice } from '@/components/payment-confirmation/PaymentCheckNotice';
 import {
   marketingBtnPrimary,
   marketingBtnSecondary,
@@ -13,6 +15,7 @@ import {
 } from '@/lib/marketing/marketing-ui';
 
 import { getCheckoutSession } from '@/lib/api/stripe';
+import { checkCheckoutPayment } from '@/lib/payment-confirmation-check';
 import { processCcwRoadshowBookingConfirmation } from '@/lib/server/ccw-roadshow-booking-email';
 import { ccwRoadshowPath, ccwRoadshowTitle, getCcwRoadshowEvent } from '@/lib/marketing/ccw-roadshow';
 import {
@@ -36,22 +39,20 @@ type StripeBookingSummary = {
   email?: string | null;
 };
 
-async function getBookingSummary(sessionId: string | undefined): Promise<StripeBookingSummary | null> {
-  if (!sessionId || !process.env.STRIPE_SECRET_KEY?.trim()) return null;
+function bookingSummary(session: Stripe.Checkout.Session): StripeBookingSummary {
+  return {
+    city: session.metadata?.event_city,
+    dates: session.metadata?.event_dates,
+    ticketPackage: session.metadata?.ticket_package,
+    attendeeCount: session.metadata?.attendee_count,
+    attendeeName: session.metadata?.attendee_name,
+    email: session.customer_details?.email ?? session.customer_email ?? null,
+  };
+}
 
-  try {
-    const session = await getCheckoutSession(sessionId);
-    return {
-      city: session.metadata?.event_city,
-      dates: session.metadata?.event_dates,
-      ticketPackage: session.metadata?.ticket_package,
-      attendeeCount: session.metadata?.attendee_count,
-      attendeeName: session.metadata?.attendee_name,
-      email: session.customer_details?.email ?? session.customer_email ?? null,
-    };
-  } catch {
-    return null;
-  }
+/** A paid roadshow checkout carries its event in metadata; another product's session does not. */
+function isRoadshowCheckoutSession(session: Stripe.Checkout.Session): boolean {
+  return Boolean(session.metadata?.ticket_package || session.metadata?.event_city);
 }
 
 async function sendBookingConfirmationIfNeeded(sessionId: string | undefined) {
@@ -90,8 +91,37 @@ export default async function CcwRoadshowSuccessPage({
     status: registrationStatus,
   } = await searchParams;
   await sendBookingConfirmationIfNeeded(sessionId);
-  const booking = await getBookingSummary(sessionId);
   const hasFreeEntry = Boolean(freeEntryToken);
+
+  // UNI-4231: a free or waitlisted registration arrives with its token and no Stripe session.
+  // Without a token, the page may say "booked" only after Stripe confirms the session.
+  let booking: StripeBookingSummary | null = null;
+  if (!hasFreeEntry) {
+    const payment = await checkCheckoutPayment<Stripe.Checkout.Session>(sessionId, {
+      belongsHere: isRoadshowCheckoutSession,
+    });
+    if (payment.state !== 'confirmed' || !payment.session) {
+      return (
+        <MarketingPageShell className="flex items-center py-16 sm:py-20">
+          <div className="mx-auto w-full max-w-2xl">
+            <div className={`p-6 sm:p-8 ${marketingPanel}`}>
+              <PaymentCheckNotice
+                state={payment.state === 'confirmed' ? 'unavailable' : payment.state}
+                headingClassName={`text-3xl font-semibold tracking-tight ${marketingTextStrong}`}
+                bodyClassName={`mt-3 text-sm leading-relaxed ${marketingTextMuted}`}
+              />
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link href={ccwRoadshowPath} className={marketingBtnPrimary}>
+                  Back to event page
+                </Link>
+              </div>
+            </div>
+          </div>
+        </MarketingPageShell>
+      );
+    }
+    booking = bookingSummary(payment.session);
+  }
   const view = getRoadshowSuccessView({
     status: registrationStatus,
     hasToken: hasFreeEntry,

@@ -2,27 +2,33 @@
 
 import { Download } from 'lucide-react';
 import Link from 'next/link';
-import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from 'react';
 import type { LessonPosition } from '@/lib/lms/lesson-checkpoint';
 import { findScrollRoot, scrollLessonToTop } from '@/lib/lms/lesson-scroll';
 
 import { ChapterEngagementBanner } from '@/components/lms/ChapterEngagementBanner';
 import { CourseFormattedBody } from '@/components/lms/CourseFormattedBody';
 import { DriveFileViewer } from '@/components/lms/DriveFileViewer';
+import { FieldLesson } from '@/components/lms/FieldLesson';
 import { FlashcardDeck } from '@/components/lms/FlashcardDeck';
 import { InteractiveExperiencePlayer } from '@/components/lms/interactive/InteractiveExperiencePlayer';
+import { PsychrometricPractice } from '@/components/lms/PsychrometricPractice';
 import { SlideDeckViewer } from '@/components/lms/SlideDeckViewer';
 import { EnterpriseLessonContent } from '@/components/onboarding/EnterpriseLessonContent';
 import { EnterpriseLessonHeader } from '@/components/onboarding/EnterpriseLessonHeader';
 import { EnterpriseLessonSidebar } from '@/components/onboarding/EnterpriseLessonSidebar';
 import { Badge } from '@/components/ui/badge';
 import { dash } from '@/lib/dashboard-light-ui';
+import { splitFieldLesson } from '@/lib/lms/field-lesson';
 import {
   isFlashcardResource,
   isInteractiveLessonResource,
+  isPsychrometricPractice,
   isSlidesResource,
   type LessonResource,
 } from '@/lib/lms/lesson-resources';
+import type { PsychrometricPracticeResource } from '@/lib/lms/psychrometric-practice';
+import { sourceToStudentHtml } from '@/lib/lms/visual-course-html';
 import { cn } from '@/lib/utils';
 
 interface Lesson {
@@ -92,14 +98,24 @@ export function LessonPlayer({
   const flashcardDecks = resources.filter(isFlashcardResource);
   const slideResources = resources.filter(isSlidesResource);
   const interactiveExperiences = resources.filter(isInteractiveLessonResource);
+  const practice = resources.filter(isPsychrometricPractice);
   const downloads = resources.filter(
     (r): r is { label?: string; url?: string } =>
       !isFlashcardResource(r) &&
       !isSlidesResource(r) &&
       !isInteractiveLessonResource(r) &&
+      !isPsychrometricPractice(r) &&
       Boolean(r.url && r.label)
   );
   const enterprise = variant === 'enterprise';
+  // A lesson that carries practice uses the field layout; every other lesson is unchanged.
+  const field = useMemo(
+    () =>
+      practice.length > 0 && lesson.content_type === 'text'
+        ? splitFieldLesson(sourceToStudentHtml(lesson.content_body ?? ''))
+        : null,
+    [practice.length, lesson.content_type, lesson.content_body]
+  );
 
   if (enterprise) {
     return (
@@ -158,6 +174,7 @@ export function LessonPlayer({
                 onAllComplete={onInteractivePilotComplete}
               />
             ))}
+            <PracticePanels practice={practice} />
             {downloads.length > 0 ? <DownloadsPanel downloads={downloads} enterprise /> : null}
           </div>
           <aside className="xl:sticky xl:top-6">
@@ -180,8 +197,10 @@ export function LessonPlayer({
           Lesson {lessonNumber} of {totalLessons}
         </p>
       ) : null}
-      <div className="flex items-start gap-3">
-        <h1 className="flex-1 text-2xl font-bold text-slate-900">{lesson.title}</h1>
+      <div className={cn('flex items-start gap-3', field && 'justify-end')}>
+        {field ? null : (
+          <h1 className="flex-1 text-2xl font-bold text-slate-900">{lesson.title}</h1>
+        )}
         <div className="flex shrink-0 gap-2">
           {showPreviewBadge && (
             <Badge variant="outline" className="border-slate-300 text-slate-600">
@@ -198,7 +217,10 @@ export function LessonPlayer({
         <ChapterEngagementBanner resources={resources} lessonTitle={lesson.title} />
       ) : null}
 
-      <PositionedContent lesson={lesson} initialPosition={initialPosition} onPositionChange={onPositionChange} />
+      <PositionedContent lesson={lesson} initialPosition={initialPosition} onPositionChange={onPositionChange}>
+        {field ? <FieldLesson title={lesson.title} sections={field} practice={practice} /> : null}
+      </PositionedContent>
+      {field ? null : <PracticePanels practice={practice} />}
 
       {slideResources.map((slidesResource, i) => (
         <SlideDeckViewer
@@ -262,8 +284,8 @@ export function bindReadingPosition(element: HTMLElement, initialValue: number, 
   };
 }
 
-function PositionedContent({ lesson, enterprise, initialPosition, onPositionChange }: {
-  lesson: Lesson; enterprise?: boolean; initialPosition?: LessonPosition;
+function PositionedContent({ lesson, enterprise, initialPosition, onPositionChange, children }: {
+  lesson: Lesson; enterprise?: boolean; children?: ReactNode; initialPosition?: LessonPosition;
   onPositionChange?: (position: LessonPosition) => void;
 }) {
   const body = useRef<HTMLDivElement>(null);
@@ -289,7 +311,7 @@ function PositionedContent({ lesson, enterprise, initialPosition, onPositionChan
       </video>
     </div>
   );
-  return <div ref={body} data-testid="lesson-content" className="rounded-lg">{enterprise ? <EnterpriseLessonContent lesson={lesson} /> : renderDefaultContent(lesson)}</div>;
+  return <div ref={body} data-testid="lesson-content" className="rounded-lg">{children ?? (enterprise ? <EnterpriseLessonContent lesson={lesson} /> : renderDefaultContent(lesson))}</div>;
 }
 
 function renderDefaultContent(lesson: Lesson) {
@@ -319,6 +341,16 @@ function renderDefaultContent(lesson: Lesson) {
     default:
       return <CourseFormattedBody text={lesson.content_body} tone="light" layout="article" />;
   }
+}
+
+/** Practice for a lesson that is not shown in the field layout, so it is never silently lost. */
+function PracticePanels({ practice }: { practice: PsychrometricPracticeResource[] }) {
+  return practice.map((resource) => (
+    <section key={resource.label} className="@container rounded-xl bg-[#041426] p-5 sm:p-8">
+      <h2 className="mb-2 text-xl font-semibold text-white">{resource.label}</h2>
+      <PsychrometricPractice resource={resource} />
+    </section>
+  ));
 }
 
 function DownloadsPanel({

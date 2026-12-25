@@ -258,7 +258,7 @@
     "react": "$react",
     "react-dom": "$react-dom",
     "shell-quote": "1.8.4",
-    "mysql2": "3.24.3",
+    "mysql2": "3.27.0",
     "fast-uri": "3.1.9",
     "effect": "3.22.5"
   },

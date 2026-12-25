@@ -110,6 +110,10 @@ const nextConfig: NextConfig = {
       // (/ccw-melbourne and /ccw-sydney are real dedicated pages, not redirects.)
       { source: '/ccw-roadshow', destination: '/events/ccw-roadshow', permanent: false },
       { source: '/roadshow', destination: '/events/ccw-roadshow', permanent: false },
+      // /membership was a 404 (UNI-4231, LB-D1). The membership page is /subscribe: it renders
+      // MembershipLanding and /membership/enrol calls it "the membership page". Temporary, so
+      // a real /membership page can replace it later without a cached permanent redirect.
+      { source: '/membership', destination: '/subscribe', permanent: false },
       {
         source: '/programs/business-coaching',
         destination: '/ccw-training',
