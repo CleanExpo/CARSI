@@ -91,6 +91,32 @@ describe('restoration training planner', () => {
       expect(contexts.every(isValidCarsiContext)).toBe(true);
     }
   );
+  it('recognises the exact RestoreAssist report link without a Referer header', () => {
+    const url =
+      'https://carsi.com.au/pathway?utm_source=restoreassist&utm_medium=referral&utm_campaign=perspective_to_purchase&utm_content=report_proof';
+    const touch = (landingUrl: string, referrer = '') =>
+      buildFirstTouch({ referrer, landingUrl, now: new Date(0), siteHost: 'carsi.com.au' });
+    expect(touch(url + '&private=example')).toEqual({
+      ch: 'referral',
+      ref: '',
+      lp: 'pathway',
+      at: '1970-01-01',
+    });
+    expect(touch(url, 'https://carsi.com.au/')).toBeNull();
+    expect(touch(url, 'https://www.google.com/')?.ch).toBe('organic_search');
+    expect(touch(url.replace('referral', 'cpc'))?.ch).toBe('paid');
+    for (const unrelated of [
+      url.split('?')[0],
+      url.replace('/pathway?', '/courses?'),
+      url.replace('restoreassist', 'other'),
+      url.replace('report_proof', 'other'),
+      url.replace('perspective_to_purchase', 'other'),
+      url + '&utm_source=other',
+      url + '&utm_medium=cpc',
+    ]) {
+      expect(touch(unrelated)?.ch).toBe('direct');
+    }
+  });
   it('first touch preserves the section without storing raw visitor data', () => {
     const touch = buildFirstTouch({
       referrer: 'https://www.facebook.com/example',

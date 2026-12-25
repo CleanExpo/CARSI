@@ -209,8 +209,23 @@ export function buildFirstTouch(input: {
   const medium = landing?.searchParams.get('utm_medium');
   if (medium) utm.utm_medium = medium;
 
+  // RestoreAssist deliberately omits Referer. Recognise only its fixed planner
+  // campaign, without retaining query values or changing other landing pages.
+  const plannerReferral =
+    !input.referrer &&
+    landing?.pathname === '/pathway' &&
+    [
+      ['utm_source', 'restoreassist'],
+      ['utm_medium', 'referral'],
+      ['utm_campaign', 'perspective_to_purchase'],
+      ['utm_content', 'report_proof'],
+    ].every(([key, value]) => {
+      const values = landing.searchParams.getAll(key);
+      return values.length === 1 && values[0] === value;
+    });
+
   return {
-    ch: channelFor(ref, utm),
+    ch: plannerReferral ? 'referral' : channelFor(ref, utm),
     ref,
     lp: landingSection(landing?.pathname ?? ''),
     at: input.now.toISOString().slice(0, 10),
