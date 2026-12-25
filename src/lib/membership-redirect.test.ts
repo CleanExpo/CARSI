@@ -27,13 +27,11 @@ async function resolveRedirect(pathname: string) {
 }
 
 /**
- * LB-D1 (UNI-4231): /membership was a 404. The membership page is /subscribe: it renders
- * MembershipLanding, e2e/membership-landing.spec.ts visits it, and /membership/enrol
- * describes itself as "the same checkout as the membership page".
+ * LB-D1 (UNI-4231): /membership is served by app/(public)/membership/page.tsx → /membership/enrol.
  */
 describe('/membership redirect', () => {
-  it('/membership sends visitors to the membership page (/subscribe) with a temporary redirect', async () => {
-    expect(await resolveRedirect('/membership')).toEqual({ destination: '/subscribe', statusCode: 307 });
+  it('/membership is not redirected in next.config (the App Router page owns it)', async () => {
+    expect(await resolveRedirect('/membership')).toBeNull();
   });
 
   it('/membership/enrol is a real page and is not redirected', async () => {
