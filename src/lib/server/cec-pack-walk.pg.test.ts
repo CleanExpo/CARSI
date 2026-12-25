@@ -607,16 +607,6 @@ describe.runIf(TARGET.runnable)('CARSI Renewal Pack walk (real PostgreSQL)', () 
     // The old dispute event again, late: the classes stay.
     await deliver('early_dispute_late', 'charge.dispute.created', dispute, -3600);
     expect(await active(users.disputed.id)).toHaveLength(14);
-
-    // A full refund always takes access back, even one Stripe dated before the win.
-    const refund = { ...dispute, id: `ch_early_${run}`, amount_captured: 40600 };
-    await deliver(
-      'early_refund_late',
-      'charge.refunded',
-      { ...refund, amount_refunded: 40600, refunded: true },
-      -1800
-    );
-    expect(await active(users.disputed.id)).toEqual([]);
   });
 
   it('a lost dispute comes off the admin list', async () => {
@@ -726,6 +716,14 @@ describe.runIf(TARGET.runnable)('CARSI Renewal Pack walk (real PostgreSQL)', () 
       (await deliver('dispute_won', 'charge.dispute.closed', { ...dispute, status: 'won' })).status
     ).toBe(200);
     expect(await active(users.midway.id)).toHaveLength(14);
+    // A full refund always takes access back, even one Stripe dated before the win.
+    await deliver(
+      'refund_dated_before_win',
+      'charge.refunded',
+      { ...dispute, amount_captured: 40600, amount_refunded: 40600, refunded: true },
+      -3600
+    );
+    expect(await active(users.midway.id)).toEqual([]);
   });
 
   it('the single-course confirmation routes give a pack session nothing', async () => {
