@@ -7,7 +7,11 @@ import {
   INTERACTIVE_PILOT_LESSON_IDS,
   mergeLessonInteractivePilots,
 } from '@/lib/lms/append-interactive-pilot';
-import { PPE_LESSON_IDS, WATER_DAMAGE_HAZARD_LESSON_ID } from '@/lib/lms/interactive-lesson-ids';
+import {
+  FIRE_SMOKE_ASBESTOS_LESSON_ID,
+  PPE_LESSON_IDS,
+  WATER_DAMAGE_HAZARD_LESSON_ID,
+} from '@/lib/lms/interactive-lesson-ids';
 import type { InteractiveActivity } from '@/lib/lms/interactive-experience-types';
 import { activeParagraphIndex, formatMediaTime, parseLessonMedia } from '@/lib/lms/lesson-media';
 import {
@@ -74,6 +78,34 @@ describe('watch-and-listen lessons once released', () => {
       expect(appendWatchListen(slug, lessonId, [], NONE_HELD)).toEqual([]);
     }
     expect(released('another-lesson')).toEqual([]);
+  });
+});
+
+describe('held material stored somewhere else', () => {
+  const FIRE = 'fire-smoke-damage-restoration-fundamentals';
+  const held = PPE_LESSON_IDS.flatMap((id) => released(id));
+  const media = held.find(isLessonMedia)!;
+  const links = [
+    { label: 'Audio', url: media.audio.src },
+    { label: 'Video', url: `${media.video.src}?v=2` },
+  ] as LessonResource[];
+  const handout = { label: 'Handout', url: '/handout.pdf' } as LessonResource;
+  const shown = (slug: string, lessonId: string) =>
+    mergeLessonInteractivePilots(slug, lessonId, [...held, ...links, handout]);
+
+  it('is removed from every lesson, leaving only what belongs there', () => {
+    expect(held).toHaveLength(14);
+    expect(shown('another-course', 'another-lesson')).toEqual([handout]);
+    expect(shown(PPE, 'another-lesson')).toEqual([handout]);
+    for (const [slug, lessonId, id] of [
+      [WATER, WATER_DAMAGE_HAZARD_LESSON_ID, 'water-damage-module-3-pilot'],
+      [FIRE, FIRE_SMOKE_ASBESTOS_LESSON_ID, 'fire-smoke-module-3-pilot'],
+    ] as const) {
+      const [first, second, ...rest] = shown(slug, lessonId);
+      expect(first).toEqual(handout);
+      expect(second && isInteractiveLessonResource(second) && second.experience.id).toBe(id);
+      expect(rest).toEqual([]);
+    }
   });
 });
 

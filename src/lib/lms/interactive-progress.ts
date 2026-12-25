@@ -113,6 +113,22 @@ export function readInteractiveProgress(
   return normalized;
 }
 
+/**
+ * True when this browser holds practice from before progress was kept per learner. It does not
+ * say whose it was, so it is never used for a signed-in learner; the page explains why instead.
+ */
+export function hasUnownedInteractiveProgress(experienceId: string, lessonKey: string): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return [storageKey(experienceId, lessonKey), legacyStorageKey(experienceId, lessonKey)].some(
+      (key) =>
+        (tryParseSnapshot(window.localStorage.getItem(key))?.completedActivityIds.length ?? 0) > 0
+    );
+  } catch {
+    return false;
+  }
+}
+
 export function writeInteractiveProgress(key: string, snapshot: InteractiveProgressSnapshot): void {
   if (typeof window === 'undefined') return;
   try {

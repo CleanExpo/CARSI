@@ -1,87 +1,143 @@
 // @vitest-environment jsdom
 /**
- * Two learners on one browser: the second must start with nothing, and nothing the first learner
- * did may be saved to the second learner's record, where it would count as completion evidence.
+ * Scenario progress is completion evidence. Two learners can share one browser, one learner can
+ * have two tabs open, and opening a lesson must never save anything by itself.
  */
-import { act } from 'react';
-import { createRoot, type Root } from 'react-dom/client';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import type { ComponentProps } from 'react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 import { InteractiveExperiencePlayer } from '@/components/lms/interactive/InteractiveExperiencePlayer';
 import { WATER_DAMAGE_INTERACTIVE_PILOT as experience } from '@/lib/lms/interactive-experience-data';
-import { storageKey, writeInteractiveProgress } from '@/lib/lms/interactive-progress';
-
-(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+import {
+  readInteractiveProgress,
+  storageKey,
+  writeInteractiveProgress,
+} from '@/lib/lms/interactive-progress';
 
 const put = vi.hoisted(() => vi.fn(async (..._args: unknown[]) => ({})));
+const load = vi.hoisted(() => vi.fn(async (..._args: unknown[]): Promise<unknown> => ({})));
 vi.mock('@/lib/lms/interactive-progress-client', () => ({
-  fetchLessonInteractiveProgress: vi.fn(async () => ({})),
+  fetchLessonInteractiveProgress: load,
   putLessonInteractiveProgress: put,
 }));
+vi.mock('@/components/lms/interactive/InteractiveActivityView', () => ({
+  InteractiveActivityView: ({ onComplete }: { onComplete: (xp: number) => void }) => (
+    <button onClick={() => onComplete(1)}>finish activity</button>
+  ),
+}));
 
-const everything = {
-  activityIndex: experience.activities.length - 1,
-  completedActivityIds: experience.activities.map((a) => a.id),
-  earnedXp: 0,
-};
-const noServerProgress = {};
+const ids = experience.activities.map((a) => a.id);
+const everything = { activityIndex: ids.length - 1, completedActivityIds: ids, earnedXp: 0 };
+const keyFor = (learner?: string) => storageKey(experience.id, 'lesson-1', learner);
+const stored = (learner: string) =>
+  readInteractiveProgress(experience.id, 'lesson-1', experience, learner)?.completedActivityIds;
 
-let container: HTMLDivElement;
-let root: Root;
+type Props = Partial<ComponentProps<typeof InteractiveExperiencePlayer>>;
+const player = (learner: string, props: Props = {}) => (
+  <InteractiveExperiencePlayer
+    experience={experience}
+    progressKey="lesson-1"
+    syncLessonId="lesson-1"
+    learnerUserId={learner}
+    initialServerProgress={{}}
+    {...props}
+  />
+);
+const settle = () => act(async () => void (await new Promise((r) => setTimeout(r, 0))));
+const mastered = (n: number) => screen.getByText(`${n} of ${ids.length} activities mastered`);
 
 beforeEach(() => {
-  vi.useFakeTimers();
   put.mockClear();
+  load.mockReset().mockResolvedValue({});
   window.localStorage.clear();
   Element.prototype.scrollIntoView = vi.fn();
-  container = document.createElement('div');
-  root = createRoot(container);
 });
 afterEach(() => {
-  act(() => root.unmount());
+  cleanup();
   vi.useRealTimers();
 });
 
-async function show(learner: string, onAllComplete: () => void) {
-  await act(async () => {
-    root.render(
-      <InteractiveExperiencePlayer
-        experience={experience}
-        progressKey="lesson-1"
-        syncLessonId="lesson-1"
-        learnerUserId={learner}
-        initialServerProgress={noServerProgress}
-        onAllComplete={onAllComplete}
-      />
-    );
-  });
-  await act(async () => {
-    await vi.advanceTimersByTimeAsync(1000);
-  });
-}
-
 it('does not pass a finished scenario to the next learner', async () => {
-  writeInteractiveProgress(storageKey(experience.id, 'lesson-1', 'learner-a'), everything);
-
+  writeInteractiveProgress(keyFor('learner-a'), everything);
   const aDone = vi.fn();
-  await show('learner-a', aDone);
+  const view = render(player('learner-a', { onAllComplete: aDone }));
+  await settle();
   expect(aDone).toHaveBeenCalledTimes(1);
-  expect(put).toHaveBeenLastCalledWith(
-    'lesson-1',
-    'learner-a',
-    experience.id,
-    expect.objectContaining({ completedActivityIds: everything.completedActivityIds })
-  );
 
-  put.mockClear();
   const bDone = vi.fn();
-  await show('learner-b', bDone);
+  view.rerender(player('learner-b', { onAllComplete: bDone }));
+  await settle();
+  mastered(0);
   expect(bDone).not.toHaveBeenCalled();
-  for (const [, learner, , snapshot] of put.mock.calls) {
-    expect(learner).toBe('learner-b');
-    expect(snapshot).toMatchObject({ completedActivityIds: [] });
-  }
-  expect(
-    JSON.parse(window.localStorage.getItem(storageKey(experience.id, 'lesson-1', 'learner-b'))!)
-  ).toMatchObject({ completedActivityIds: [] });
+  expect(put).not.toHaveBeenCalled();
+});
+
+it("hides the first learner's work while the second learner's progress is still loading", async () => {
+  writeInteractiveProgress(keyFor('learner-a'), everything);
+  const view = render(player('learner-a'));
+  await settle();
+  mastered(ids.length);
+  load.mockReturnValue(new Promise(() => {}));
+  view.rerender(player('learner-b', { initialServerProgress: undefined }));
+  await settle();
+  expect(screen.queryByText(/activities mastered/)).toBeNull();
+  expect(screen.getByLabelText('Loading interactive experience')).toBeTruthy();
+});
+
+it('saves nothing when a lesson is only opened, however long it stays open', async () => {
+  vi.useFakeTimers();
+  writeInteractiveProgress(keyFor('learner-a'), everything);
+  render(player('learner-a'));
+  await act(async () => void (await vi.advanceTimersByTimeAsync(60_000)));
+  mastered(ids.length);
+  screen.getByText(/progress saved on this device/);
+  expect(put).not.toHaveBeenCalled();
+});
+
+it('saves a finished activity at once, with work finished in another tab', async () => {
+  render(player('learner-a'));
+  await settle();
+  // Another tab finishes the second activity while this page is open.
+  writeInteractiveProgress(keyFor('learner-a'), {
+    activityIndex: 1,
+    completedActivityIds: [ids[1]!],
+    earnedXp: 0,
+  });
+  fireEvent.click(screen.getByText('finish activity'));
+  expect(put).toHaveBeenCalledTimes(1);
+  const [lesson, learner, id, snapshot] = put.mock.calls[0]!;
+  expect([lesson, learner, id]).toEqual(['lesson-1', 'learner-a', experience.id]);
+  const sent = (snapshot as typeof everything).completedActivityIds;
+  expect([...sent].sort()).toEqual([ids[0]!, ids[1]!].sort());
+  expect([...stored('learner-a')!].sort()).toEqual([...sent].sort());
+  await settle();
+});
+
+it('restarts on this page only, and a later page update does not undo the restart', async () => {
+  const server = { [experience.id]: everything };
+  const view = render(player('learner-a', { initialServerProgress: server }));
+  await settle();
+  fireEvent.click(screen.getByText('Restart experience'));
+  mastered(0);
+  view.rerender(
+    player('learner-a', {
+      experience: structuredClone(experience),
+      initialServerProgress: structuredClone(server),
+    })
+  );
+  await settle();
+  mastered(0);
+  expect(put).not.toHaveBeenCalled();
+});
+
+it('explains older practice with no owner instead of counting it', async () => {
+  writeInteractiveProgress(keyFor(), everything);
+  render(player('learner-a'));
+  await settle();
+  mastered(0);
+  screen.getByText(/does not show whose it was/);
+  fireEvent.click(screen.getByText('finish activity'));
+  expect(screen.queryByText(/does not show whose it was/)).toBeNull();
+  await settle();
 });

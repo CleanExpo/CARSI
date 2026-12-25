@@ -25,9 +25,9 @@ const FIRE_PILOT_ATTACH = {
   experienceId: 'fire-smoke-module-3-pilot',
 } as const;
 
-/** An optional scenario never stands in for the one this lesson requires. */
-function hasInteractivePilot(resources: LessonResource[]): boolean {
-  return resources.some((r) => isInteractiveLessonResource(r) && !r.optional);
+/** Only this lesson's own scenario counts: no other one stands in for it. */
+function hasExperience(resources: LessonResource[], experienceId: string): boolean {
+  return resources.some((r) => isInteractiveLessonResource(r) && r.experience.id === experienceId);
 }
 
 type InteractivePilotAttach = {
@@ -46,7 +46,7 @@ function appendPilotIfNeeded(
 ): LessonResource[] {
   if (courseSlug !== expectedCourseSlug) return resources;
   if (lessonId !== expectedLessonId) return resources;
-  if (hasInteractivePilot(resources)) return resources;
+  if (hasExperience(resources, attach.experienceId)) return resources;
   const parsed = parseInteractiveLessonResource(attach);
   if (!parsed) return resources;
   return [...resources, parsed];
