@@ -1,0 +1,269 @@
+{
+  "verifier": "cursor",
+  "sha": "96b3afa0b7a9cefbc4e01b0387dc71978f6ddc0c",
+  "url": "https://carsi.com.au",
+  "model": "grok-4.7-high - Grok 4.7 High",
+  "journeys": {
+    "J01": {
+      "result": "PASS",
+      "evidence": [
+        "docs/audit/full-journey/2026-12-21/evidence/lane-b/results.json",
+        "docs/audit/full-journey/2026-12-21/evidence/lane-b/j01-catalogue-enrol-cta-desktop.png",
+        "docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J01--be94f-urse---enrol-call-to-action-desktop/trace.zip"
+      ],
+      "viewport_evidence": {
+        "desktop": [
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j01-catalogue-enrol-cta-desktop.png",
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J01--be94f-urse---enrol-call-to-action-desktop/trace.zip"
+        ],
+        "tablet": [
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j01-catalogue-enrol-cta-tablet.png",
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J01--be94f-urse---enrol-call-to-action-tablet/trace.zip"
+        ],
+        "mobile": [
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j01-catalogue-enrol-cta-mobile.png",
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J01--be94f-urse---enrol-call-to-action-mobile/trace.zip"
+        ]
+      },
+      "notes": "Suite passed on desktop, tablet and mobile. Independent browser run opened /courses, followed /courses/moisture-meters-readings-and-dry-standards, and saw a visible enrol call to action. No console errors. Checkout was not started."
+    },
+    "J02": {
+      "result": "PASS",
+      "evidence": [
+        "docs/audit/full-journey/2026-12-21/evidence/lane-b/results.json",
+        "docs/audit/full-journey/2026-12-21/evidence/lane-b/j02-pricing-membership-enrol-desktop.png",
+        "docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J02--d5f4c-ing---membership-enrol-page-desktop/trace.zip"
+      ],
+      "viewport_evidence": {
+        "desktop": [
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j02-pricing-membership-enrol-desktop.png",
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J02--d5f4c-ing---membership-enrol-page-desktop/trace.zip"
+        ],
+        "tablet": [
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j02-pricing-membership-enrol-tablet.png",
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J02--d5f4c-ing---membership-enrol-page-tablet/trace.zip"
+        ],
+        "mobile": [
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j02-pricing-membership-enrol-mobile.png",
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J02--d5f4c-ing---membership-enrol-page-mobile/trace.zip"
+        ]
+      },
+      "notes": "Pricing membership CTA goes to /membership/enrol, which returns 200 and shows 'Enrol in yearly membership' at $795 / year on all three devices. Checkout was not started. The separate /membership URL is covered as J05."
+    },
+    "J03": {
+      "result": "PASS",
+      "evidence": [
+        "docs/audit/full-journey/2026-12-21/evidence/lane-b/results.json",
+        "docs/audit/full-journey/2026-12-21/evidence/lane-b/j03-login-empty-submit-desktop.png",
+        "docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J03--52433-bmit-is-refused-on-the-page-desktop/trace.zip"
+      ],
+      "viewport_evidence": {
+        "desktop": [
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j03-login-empty-submit-desktop.png",
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J03--52433-bmit-is-refused-on-the-page-desktop/trace.zip"
+        ],
+        "tablet": [
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j03-login-empty-submit-tablet.png",
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J03--52433-bmit-is-refused-on-the-page-tablet/trace.zip"
+        ],
+        "mobile": [
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j03-login-empty-submit-mobile.png",
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J03--52433-bmit-is-refused-on-the-page-mobile/trace.zip"
+        ]
+      },
+      "notes": "Empty submit stays on /login on all three devices, with no console error. The form does not show an inline error after the empty submit; the journey spec only requires remaining on /login."
+    },
+    "J04": {
+      "result": "PASS",
+      "evidence": [
+        "docs/audit/full-journey/2026-12-21/evidence/lane-b/results.json",
+        "docs/audit/full-journey/2026-12-21/evidence/lane-b/j04-home-links-desktop.png",
+        "docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J04--0fd04-home-page-returns-under-400-desktop/trace.zip"
+      ],
+      "viewport_evidence": {
+        "desktop": [
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j04-home-links-desktop.png",
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J04--0fd04-home-page-returns-under-400-desktop/trace.zip"
+        ],
+        "tablet": [
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j04-home-links-tablet.png",
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J04--0fd04-home-page-returns-under-400-tablet/trace.zip"
+        ],
+        "mobile": [
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j04-home-links-mobile.png",
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J04--0fd04-home-page-returns-under-400-mobile/trace.zip"
+        ]
+      },
+      "notes": "Home page loads with the CARSI title and hero heading. The suite requested every same-site home link and all returned under 400 on desktop, tablet and mobile."
+    },
+    "J05": {
+      "result": "FAIL",
+      "evidence": [
+        "docs/audit/full-journey/2026-12-21/evidence/lane-b/j05-membership-landing-desktop.png",
+        "docs/audit/full-journey/2026-12-21/evidence/lane-b/new-specs-run.txt",
+        "e2e/journeys/j05-membership-landing.spec.ts",
+        "docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j05-membership-landing-J05-fc1f2-l-membership-page-not-a-404-desktop/trace.zip"
+      ],
+      "viewport_evidence": {
+        "desktop": [
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j05-membership-landing-desktop.png",
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j05-membership-landing-J05-fc1f2-l-membership-page-not-a-404-desktop/trace.zip"
+        ],
+        "tablet": [
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j05-membership-landing-tablet.png",
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j05-membership-landing-J05-fc1f2-l-membership-page-not-a-404-tablet/trace.zip"
+        ],
+        "mobile": [
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j05-membership-landing-mobile.png",
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j05-membership-landing-J05-fc1f2-l-membership-page-not-a-404-mobile/trace.zip"
+        ]
+      },
+      "notes": "GET /membership returns 404 and the branded Page not found screen on desktop, tablet and mobile. /membership/enrol and /subscribe both load. Spec j05-membership-landing.spec.ts failed on all three devices."
+    },
+    "J06": {
+      "result": "FAIL",
+      "evidence": [
+        "docs/audit/full-journey/2026-12-21/evidence/lane-b/j06-subscribe-success-desktop.png",
+        "docs/audit/full-journey/2026-12-21/evidence/lane-b/j06-owner-circle-success-desktop.png",
+        "docs/audit/full-journey/2026-12-21/evidence/lane-b/j06-roadshow-success-desktop.png",
+        "docs/audit/full-journey/2026-12-21/evidence/lane-b/j06-coaching-success-desktop.png",
+        "docs/audit/full-journey/2026-12-21/evidence/lane-b/explore-report.json",
+        "e2e/journeys/j06-unpaid-success-pages.spec.ts"
+      ],
+      "viewport_evidence": {
+        "desktop": [
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j06-subscribe-success-desktop.png",
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j06-owner-circle-success-desktop.png",
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j06-roadshow-success-desktop.png",
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j06-coaching-success-desktop.png"
+        ],
+        "tablet": [
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j06-subscribe-success-tablet.png",
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j06-owner-circle-success-tablet.png",
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j06-roadshow-success-tablet.png",
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j06-coaching-success-tablet.png"
+        ],
+        "mobile": [
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j06-subscribe-success-mobile.png",
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j06-owner-circle-success-mobile.png",
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j06-roadshow-success-mobile.png",
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j06-coaching-success-mobile.png"
+        ]
+      },
+      "notes": "Opened with no session_id, all four success URLs still claim a completed payment on every device: /subscribe/success says the subscription is active; Owner Circle says Payment received; roadshow says You are booked and Payment has been sent through Stripe; coaching says Payment succeeded. Spec failed 12/12."
+    },
+    "J07": {
+      "result": "PASS",
+      "evidence": [
+        "docs/audit/full-journey/2026-12-21/evidence/lane-b/j07-course-enrol-page-desktop.png",
+        "docs/audit/full-journey/2026-12-21/evidence/lane-b/explore-report.json"
+      ],
+      "viewport_evidence": {
+        "desktop": [
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j07-course-enrol-page-desktop.png"
+        ],
+        "tablet": [
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j07-course-enrol-page-tablet.png"
+        ],
+        "mobile": [
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j07-course-enrol-page-mobile.png"
+        ]
+      },
+      "notes": "Course page links to /courses/water-damage-restoration-fundamentals/enrol. The enrol page returns 200, shows the course title, $99 AUD, and a Continue to pay control. Pay was not clicked, so no checkout session was created."
+    },
+    "J08": {
+      "result": "PASS",
+      "evidence": [
+        "docs/audit/full-journey/2026-12-21/evidence/lane-b/j08-password-recovery-desktop.png",
+        "docs/audit/full-journey/2026-12-21/evidence/lane-b/explore-report.json"
+      ],
+      "viewport_evidence": {
+        "desktop": [
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j08-password-recovery-desktop.png"
+        ],
+        "tablet": [
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j08-password-recovery-tablet.png"
+        ],
+        "mobile": [
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j08-password-recovery-mobile.png"
+        ]
+      },
+      "notes": "Login shows Forgot your password. /forgot-password renders the email form. /reset-password with no token shows Invalid reset link. /confirm-email with no token says the confirmation link is incomplete. No reset email was sent. docs/audit/test-accounts.md is missing, so signed-in recovery was not run."
+    },
+    "J09": {
+      "result": "PASS",
+      "evidence": [
+        "docs/audit/full-journey/2026-12-21/evidence/lane-b/j09-register-page-desktop.png",
+        "docs/audit/full-journey/2026-12-21/evidence/lane-b/explore-report.json"
+      ],
+      "viewport_evidence": {
+        "desktop": [
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j09-register-page-desktop.png"
+        ],
+        "tablet": [
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j09-register-page-tablet.png"
+        ],
+        "mobile": [
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j09-register-page-mobile.png"
+        ]
+      },
+      "notes": "/register returns 200 with Create an account and the expected fields. Empty submit stays on /register and does not POST a registration. A real sign-up was not submitted."
+    },
+    "J10": {
+      "result": "FAIL",
+      "evidence": [
+        "docs/audit/full-journey/2026-12-21/evidence/lane-b/j10-course-payment-success-no-session-desktop.png",
+        "e2e/journeys/j10-payment-success-no-session.spec.ts",
+        "docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j10-payment-success-no-ses-f67a0-itor-that-payment-succeeded-desktop/trace.zip"
+      ],
+      "viewport_evidence": {
+        "desktop": [
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j10-course-payment-success-no-session-desktop.png",
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j10-payment-success-no-ses-f67a0-itor-that-payment-succeeded-desktop/trace.zip"
+        ],
+        "tablet": [
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j10-course-payment-success-no-session-tablet.png",
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j10-payment-success-no-ses-f67a0-itor-that-payment-succeeded-tablet/trace.zip"
+        ],
+        "mobile": [
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/j10-course-payment-success-no-session-mobile.png",
+          "docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j10-payment-success-no-ses-f67a0-itor-that-payment-succeeded-mobile/trace.zip"
+        ]
+      },
+      "notes": "Opening /courses/water-damage-restoration-fundamentals/payment-success with no session_id ends on heading Payment successful and copy Sign in or complete account setup below, after confirm returns 401. Spec failed on all three devices."
+    }
+  },
+  "new_defects": [
+    {
+      "id": "LB-D1",
+      "severity": "S2",
+      "journey": "J05",
+      "title": "/membership returns 404",
+      "detail": "https://carsi.com.au/membership is Page not found on desktop, tablet and mobile. Live membership entry is /subscribe and /membership/enrol.",
+      "spec": "e2e/journeys/j05-membership-landing.spec.ts"
+    },
+    {
+      "id": "LB-D2",
+      "severity": "S1",
+      "journey": "J06",
+      "title": "Unpaid success URLs claim payment completed",
+      "detail": "Without a Stripe session_id, /subscribe/success, /programs/owner-circle/success, /events/ccw-roadshow/success and /ccw-training/success tell the visitor that payment or booking succeeded.",
+      "spec": "e2e/journeys/j06-unpaid-success-pages.spec.ts"
+    },
+    {
+      "id": "LB-D3",
+      "severity": "S1",
+      "journey": "J10",
+      "title": "Course payment-success without a session says Payment successful",
+      "detail": "A direct visit to a course payment-success URL with no session_id ends on the heading Payment successful after /api/lms/enrollments/confirm returns 401.",
+      "spec": "e2e/journeys/j10-payment-success-no-session.spec.ts"
+    },
+    {
+      "id": "LB-B1",
+      "severity": "blocked",
+      "journey": "signed-in",
+      "title": "Signed-in and paid journeys not run",
+      "detail": "docs/audit/test-accounts.md is missing, so login, dashboard, paid checkout, receipt email and admin journeys were not run. No real charge, no email to a non-test address, no data deletion."
+    }
+  ]
+}

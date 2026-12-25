@@ -1,0 +1,807 @@
+{
+ "app": "carsi",
+ "production": {
+  "url": "https://carsi.com.au",
+  "sha": "96b3afa0b7a9cefbc4e01b0387dc71978f6ddc0c",
+  "sha_source": "https://carsi.com.au/api/health build.commit (CARSI_BUILD_SHA), read 21/12/2026 22:4x AEST before and after the lane B run (evidence/lane-b/production-health.json)"
+ },
+ "journeys": [
+  {
+   "id": "J01",
+   "roles": [
+    "anonymous"
+   ],
+   "viewports": [
+    "desktop",
+    "tablet",
+    "mobile"
+   ],
+   "handoffs": [
+    {
+     "from": "course page",
+     "to": "enrol / checkout",
+     "check": "not traced: would create a checkout session on production",
+     "status": "ui-only"
+    }
+   ],
+   "built_by": "claude",
+   "verdicts": {
+    "claude": {
+     "result": "PASS",
+     "sha": "96b3afa0b7a9cefbc4e01b0387dc71978f6ddc0c",
+     "url": "https://carsi.com.au",
+     "evidence": [
+      "evidence/lane-a-96b3afa0/run1.txt",
+      "evidence/lane-a-96b3afa0/run2.txt",
+      "evidence/lane-a-96b3afa0/run3.txt"
+     ],
+     "viewport_evidence": {
+      "desktop": [
+       "evidence/lane-a-96b3afa0/screens/j01-j04-revenue-entry-J01--be94f-urse---enrol-call-to-action-desktop.png"
+      ],
+      "mobile": [
+       "evidence/lane-a-96b3afa0/screens/j01-j04-revenue-entry-J01--be94f-urse---enrol-call-to-action-mobile.png"
+      ],
+      "tablet": [
+       "evidence/lane-a-96b3afa0/screens/j01-j04-revenue-entry-J01--be94f-urse---enrol-call-to-action-tablet.png"
+      ]
+     },
+     "notes": "PASS in 3 of 3 runs, retries 0, same result on desktop, tablet and mobile"
+    },
+    "cursor": {
+     "result": "PASS",
+     "sha": "96b3afa0b7a9cefbc4e01b0387dc71978f6ddc0c",
+     "url": "https://carsi.com.au",
+     "model": "grok-4.7-high",
+     "model_source": "cursor_verify.sh passed --model grok-4.7-high to cursor-agent; cursor-run.json has no model field; Cursor's own line: grok-4.7-high - Grok 4.7 High",
+     "evidence": [
+      "evidence/lane-b/results.json",
+      "evidence/lane-b/screens/j01-catalogue-enrol-cta-desktop.png"
+     ],
+     "viewport_evidence": {
+      "desktop": [
+       "evidence/lane-b/screens/j01-catalogue-enrol-cta-desktop.png"
+      ],
+      "tablet": [
+       "evidence/lane-b/screens/j01-catalogue-enrol-cta-tablet.png"
+      ],
+      "mobile": [
+       "evidence/lane-b/screens/j01-catalogue-enrol-cta-mobile.png"
+      ]
+     },
+     "evidence_local_only": [
+      {
+       "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J01--be94f-urse---enrol-call-to-action-desktop/trace.zip",
+       "sha256": "17f9a50b6285aa3c93a635d88e18a6d8d0f2a3b9b43b7fac96436d57567e157e",
+       "bytes": 13649611
+      },
+      {
+       "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J01--be94f-urse---enrol-call-to-action-tablet/trace.zip",
+       "sha256": "2e03d9108cdb091e5b872adb35fd4f453b415d8b74fb4249d32fe04575facc6a",
+       "bytes": 14310457
+      },
+      {
+       "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J01--be94f-urse---enrol-call-to-action-mobile/trace.zip",
+       "sha256": "a44c79416a75484d138bae1c23f44f4f001b79d08c3a6b33371966e9bb18e53c",
+       "bytes": 7408280
+      },
+      {
+       "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J01--be94f-urse---enrol-call-to-action-desktop/trace.zip",
+       "sha256": "17f9a50b6285aa3c93a635d88e18a6d8d0f2a3b9b43b7fac96436d57567e157e",
+       "bytes": 13649611
+      }
+     ],
+     "notes": "Suite passed on desktop, tablet and mobile. Independent browser run opened /courses, followed /courses/moisture-meters-readings-and-dry-standards, and saw a visible enrol call to action. No console errors. Checkout was not started."
+    }
+   },
+   "history": [
+    {
+     "claude": {
+      "result": "PASS",
+      "sha": "465ca6b74a16da43aa2603b343c836d1c138f112",
+      "url": "https://carsi.com.au",
+      "evidence": [
+       "evidence/lane-a/results.json"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "J02",
+   "roles": [
+    "anonymous"
+   ],
+   "viewports": [
+    "desktop",
+    "tablet",
+    "mobile"
+   ],
+   "handoffs": [
+    {
+     "from": "pricing",
+     "to": "membership enrol page",
+     "check": "page navigation only",
+     "status": "ui-only"
+    }
+   ],
+   "built_by": "claude",
+   "verdicts": {
+    "claude": {
+     "result": "PASS",
+     "sha": "96b3afa0b7a9cefbc4e01b0387dc71978f6ddc0c",
+     "url": "https://carsi.com.au",
+     "evidence": [
+      "evidence/lane-a-96b3afa0/run1.txt",
+      "evidence/lane-a-96b3afa0/run2.txt",
+      "evidence/lane-a-96b3afa0/run3.txt"
+     ],
+     "viewport_evidence": {
+      "desktop": [
+       "evidence/lane-a-96b3afa0/screens/j01-j04-revenue-entry-J02--d5f4c-ing---membership-enrol-page-desktop.png"
+      ],
+      "mobile": [
+       "evidence/lane-a-96b3afa0/screens/j01-j04-revenue-entry-J02--d5f4c-ing---membership-enrol-page-mobile.png"
+      ],
+      "tablet": [
+       "evidence/lane-a-96b3afa0/screens/j01-j04-revenue-entry-J02--d5f4c-ing---membership-enrol-page-tablet.png"
+      ]
+     },
+     "notes": "PASS in 3 of 3 runs, retries 0, same result on desktop, tablet and mobile"
+    },
+    "cursor": {
+     "result": "PASS",
+     "sha": "96b3afa0b7a9cefbc4e01b0387dc71978f6ddc0c",
+     "url": "https://carsi.com.au",
+     "model": "grok-4.7-high",
+     "model_source": "cursor_verify.sh passed --model grok-4.7-high to cursor-agent; cursor-run.json has no model field; Cursor's own line: grok-4.7-high - Grok 4.7 High",
+     "evidence": [
+      "evidence/lane-b/results.json",
+      "evidence/lane-b/screens/j02-pricing-membership-enrol-desktop.png",
+      "evidence/lane-b/traces/j01-j04-revenue-entry-J02--d5f4c-ing---membership-enrol-page-desktop-trace.zip"
+     ],
+     "viewport_evidence": {
+      "desktop": [
+       "evidence/lane-b/screens/j02-pricing-membership-enrol-desktop.png",
+       "evidence/lane-b/traces/j01-j04-revenue-entry-J02--d5f4c-ing---membership-enrol-page-desktop-trace.zip"
+      ],
+      "tablet": [
+       "evidence/lane-b/screens/j02-pricing-membership-enrol-tablet.png"
+      ],
+      "mobile": [
+       "evidence/lane-b/screens/j02-pricing-membership-enrol-mobile.png"
+      ]
+     },
+     "evidence_local_only": [
+      {
+       "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J02--d5f4c-ing---membership-enrol-page-tablet/trace.zip",
+       "sha256": "05b4f39143c3e248dcdc832d0fc4a1e19687ee8d5b498e279d83569eb6255b9a",
+       "bytes": 1797817
+      },
+      {
+       "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J02--d5f4c-ing---membership-enrol-page-mobile/trace.zip",
+       "sha256": "e88c46431b1a90342daabefe72dbf01ce1fa6c4d1ff2afa90185a27a2072daf0",
+       "bytes": 1274135
+      }
+     ],
+     "notes": "Pricing membership CTA goes to /membership/enrol, which returns 200 and shows 'Enrol in yearly membership' at $795 / year on all three devices. Checkout was not started. The separate /membership URL is covered as J05."
+    }
+   },
+   "history": [
+    {
+     "claude": {
+      "result": "PASS",
+      "sha": "465ca6b74a16da43aa2603b343c836d1c138f112",
+      "url": "https://carsi.com.au",
+      "evidence": [
+       "evidence/lane-a/results.json"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "J03",
+   "roles": [
+    "anonymous"
+   ],
+   "viewports": [
+    "desktop",
+    "tablet",
+    "mobile"
+   ],
+   "handoffs": [],
+   "built_by": "claude",
+   "verdicts": {
+    "claude": {
+     "result": "PASS",
+     "sha": "96b3afa0b7a9cefbc4e01b0387dc71978f6ddc0c",
+     "url": "https://carsi.com.au",
+     "evidence": [
+      "evidence/lane-a-96b3afa0/run1.txt",
+      "evidence/lane-a-96b3afa0/run2.txt",
+      "evidence/lane-a-96b3afa0/run3.txt"
+     ],
+     "viewport_evidence": {
+      "desktop": [
+       "evidence/lane-a-96b3afa0/screens/j01-j04-revenue-entry-J03--52433-bmit-is-refused-on-the-page-desktop.png"
+      ],
+      "mobile": [
+       "evidence/lane-a-96b3afa0/screens/j01-j04-revenue-entry-J03--52433-bmit-is-refused-on-the-page-mobile.png"
+      ],
+      "tablet": [
+       "evidence/lane-a-96b3afa0/screens/j01-j04-revenue-entry-J03--52433-bmit-is-refused-on-the-page-tablet.png"
+      ]
+     },
+     "notes": "PASS in 3 of 3 runs, retries 0, same result on desktop, tablet and mobile"
+    },
+    "cursor": {
+     "result": "PASS",
+     "sha": "96b3afa0b7a9cefbc4e01b0387dc71978f6ddc0c",
+     "url": "https://carsi.com.au",
+     "model": "grok-4.7-high",
+     "model_source": "cursor_verify.sh passed --model grok-4.7-high to cursor-agent; cursor-run.json has no model field; Cursor's own line: grok-4.7-high - Grok 4.7 High",
+     "evidence": [
+      "evidence/lane-b/results.json",
+      "evidence/lane-b/screens/j03-login-empty-submit-desktop.png",
+      "evidence/lane-b/traces/j01-j04-revenue-entry-J03--52433-bmit-is-refused-on-the-page-desktop-trace.zip"
+     ],
+     "viewport_evidence": {
+      "desktop": [
+       "evidence/lane-b/screens/j03-login-empty-submit-desktop.png",
+       "evidence/lane-b/traces/j01-j04-revenue-entry-J03--52433-bmit-is-refused-on-the-page-desktop-trace.zip"
+      ],
+      "tablet": [
+       "evidence/lane-b/screens/j03-login-empty-submit-tablet.png"
+      ],
+      "mobile": [
+       "evidence/lane-b/screens/j03-login-empty-submit-mobile.png",
+       "evidence/lane-b/traces/j01-j04-revenue-entry-J03--52433-bmit-is-refused-on-the-page-mobile-trace.zip"
+      ]
+     },
+     "evidence_local_only": [
+      {
+       "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J03--52433-bmit-is-refused-on-the-page-tablet/trace.zip",
+       "sha256": "cc480988687fde3a48b94eab3aa939491c5d7db00eb83170aee5e2ba2300809b",
+       "bytes": 1068371
+      }
+     ],
+     "notes": "Empty submit stays on /login on all three devices, with no console error. The form does not show an inline error after the empty submit; the journey spec only requires remaining on /login."
+    }
+   },
+   "history": [
+    {
+     "claude": {
+      "result": "PASS",
+      "sha": "465ca6b74a16da43aa2603b343c836d1c138f112",
+      "url": "https://carsi.com.au",
+      "evidence": [
+       "evidence/lane-a/results.json"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "J04",
+   "roles": [
+    "anonymous"
+   ],
+   "viewports": [
+    "desktop",
+    "tablet",
+    "mobile"
+   ],
+   "handoffs": [],
+   "built_by": "claude",
+   "verdicts": {
+    "claude": {
+     "result": "PASS",
+     "sha": "96b3afa0b7a9cefbc4e01b0387dc71978f6ddc0c",
+     "url": "https://carsi.com.au",
+     "evidence": [
+      "evidence/lane-a-96b3afa0/run1.txt",
+      "evidence/lane-a-96b3afa0/run2.txt",
+      "evidence/lane-a-96b3afa0/run3.txt"
+     ],
+     "viewport_evidence": {
+      "desktop": [
+       "evidence/lane-a-96b3afa0/screens/j01-j04-revenue-entry-J04--0fd04-home-page-returns-under-400-desktop.png"
+      ],
+      "mobile": [
+       "evidence/lane-a-96b3afa0/screens/j01-j04-revenue-entry-J04--0fd04-home-page-returns-under-400-mobile.png"
+      ],
+      "tablet": [
+       "evidence/lane-a-96b3afa0/screens/j01-j04-revenue-entry-J04--0fd04-home-page-returns-under-400-tablet.png"
+      ]
+     },
+     "notes": "PASS in 3 of 3 runs, retries 0, same result on desktop, tablet and mobile"
+    },
+    "cursor": {
+     "result": "PASS",
+     "sha": "96b3afa0b7a9cefbc4e01b0387dc71978f6ddc0c",
+     "url": "https://carsi.com.au",
+     "model": "grok-4.7-high",
+     "model_source": "cursor_verify.sh passed --model grok-4.7-high to cursor-agent; cursor-run.json has no model field; Cursor's own line: grok-4.7-high - Grok 4.7 High",
+     "evidence": [
+      "evidence/lane-b/results.json",
+      "evidence/lane-b/screens/j04-home-links-desktop.png"
+     ],
+     "viewport_evidence": {
+      "desktop": [
+       "evidence/lane-b/screens/j04-home-links-desktop.png"
+      ],
+      "tablet": [
+       "evidence/lane-b/screens/j04-home-links-tablet.png"
+      ],
+      "mobile": [
+       "evidence/lane-b/screens/j04-home-links-mobile.png"
+      ]
+     },
+     "evidence_local_only": [
+      {
+       "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J04--0fd04-home-page-returns-under-400-desktop/trace.zip",
+       "sha256": "b1c95f54be248ef57e310baaea3b6c2f1df38038855c6bbf2d5553023a0fda56",
+       "bytes": 7414566
+      },
+      {
+       "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J04--0fd04-home-page-returns-under-400-tablet/trace.zip",
+       "sha256": "6a76d5919439b182c65b4a8658fc186b3e34578c9213ee261bbc0a41dbcd5713",
+       "bytes": 8678117
+      },
+      {
+       "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J04--0fd04-home-page-returns-under-400-mobile/trace.zip",
+       "sha256": "f9bcee6ad2cee01e3350f9b1ea6fe722059382c082ed2116ef390a546bbc1298",
+       "bytes": 6962684
+      },
+      {
+       "path": "/Volumes/Mini Mini 2T Storage/worktrees/carsi-fja-laneb-96b3afa/docs/audit/full-journey/2026-12-21/evidence/lane-b/artifacts/j01-j04-revenue-entry-J04--0fd04-home-page-returns-under-400-desktop/trace.zip",
+       "sha256": "b1c95f54be248ef57e310baaea3b6c2f1df38038855c6bbf2d5553023a0fda56",
+       "bytes": 7414566
+      }
+     ],
+     "notes": "Home page loads with the CARSI title and hero heading. The suite requested every same-site home link and all returned under 400 on desktop, tablet and mobile."
+    }
+   },
+   "history": [
+    {
+     "claude": {
+      "result": "PASS",
+      "sha": "465ca6b74a16da43aa2603b343c836d1c138f112",
+      "url": "https://carsi.com.au",
+      "evidence": [
+       "evidence/lane-a/results.json"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "J05",
+   "title": "/membership landing URL (typed URL; no internal link points to it)",
+   "roles": [
+    "anonymous"
+   ],
+   "viewports": [
+    "desktop",
+    "tablet",
+    "mobile"
+   ],
+   "built_by": "cursor",
+   "handoffs": [
+    {
+     "from": "page",
+     "to": "none (read-only round 1)",
+     "check": "page content only",
+     "status": "ui-only"
+    }
+   ],
+   "verdicts": {
+    "cursor": {
+     "result": "FAIL",
+     "sha": "96b3afa0b7a9cefbc4e01b0387dc71978f6ddc0c",
+     "url": "https://carsi.com.au",
+     "model": "grok-4.7-high",
+     "model_source": "cursor_verify.sh passed --model grok-4.7-high to cursor-agent; cursor-run.json has no model field; Cursor's own line: grok-4.7-high - Grok 4.7 High",
+     "evidence": [
+      "evidence/lane-b/screens/j05-membership-landing-desktop.png",
+      "evidence/lane-b/new-specs-run.txt",
+      "../../../../e2e/journeys/j05-membership-landing.spec.ts",
+      "evidence/lane-b/traces/j05-membership-landing-J05-fc1f2-l-membership-page-not-a-404-desktop-trace.zip"
+     ],
+     "viewport_evidence": {
+      "desktop": [
+       "evidence/lane-b/screens/j05-membership-landing-desktop.png",
+       "evidence/lane-b/traces/j05-membership-landing-J05-fc1f2-l-membership-page-not-a-404-desktop-trace.zip"
+      ],
+      "tablet": [
+       "evidence/lane-b/screens/j05-membership-landing-tablet.png",
+       "evidence/lane-b/traces/j05-membership-landing-J05-fc1f2-l-membership-page-not-a-404-tablet-trace.zip"
+      ],
+      "mobile": [
+       "evidence/lane-b/screens/j05-membership-landing-mobile.png",
+       "evidence/lane-b/traces/j05-membership-landing-J05-fc1f2-l-membership-page-not-a-404-mobile-trace.zip"
+      ]
+     },
+     "evidence_local_only": [],
+     "notes": "GET /membership returns 404 and the branded Page not found screen on desktop, tablet and mobile. /membership/enrol and /subscribe both load. Spec j05-membership-landing.spec.ts failed on all three devices."
+    },
+    "claude": {
+     "result": "FAIL",
+     "sha": "96b3afa0b7a9cefbc4e01b0387dc71978f6ddc0c",
+     "url": "https://carsi.com.au",
+     "evidence": [
+      "evidence/lane-a-96b3afa0/run1.txt",
+      "evidence/lane-a-96b3afa0/run2.txt",
+      "evidence/lane-a-96b3afa0/run3.txt"
+     ],
+     "viewport_evidence": {
+      "desktop": [
+       "evidence/lane-a-96b3afa0/screens/j05-membership-landing-J05-fc1f2-l-membership-page-not-a-404-desktop.png"
+      ],
+      "mobile": [
+       "evidence/lane-a-96b3afa0/screens/j05-membership-landing-J05-fc1f2-l-membership-page-not-a-404-mobile.png"
+      ],
+      "tablet": [
+       "evidence/lane-a-96b3afa0/screens/j05-membership-landing-J05-fc1f2-l-membership-page-not-a-404-tablet.png"
+      ]
+     },
+     "notes": "FAIL in 3 of 3 runs, retries 0, same result on desktop, tablet and mobile"
+    }
+   }
+  },
+  {
+   "id": "J06",
+   "title": "Success pages opened without a Stripe session_id",
+   "roles": [
+    "anonymous"
+   ],
+   "viewports": [
+    "desktop",
+    "tablet",
+    "mobile"
+   ],
+   "built_by": "cursor",
+   "handoffs": [
+    {
+     "from": "page",
+     "to": "none (read-only round 1)",
+     "check": "page content only",
+     "status": "ui-only"
+    }
+   ],
+   "verdicts": {
+    "cursor": {
+     "result": "FAIL",
+     "sha": "96b3afa0b7a9cefbc4e01b0387dc71978f6ddc0c",
+     "url": "https://carsi.com.au",
+     "model": "grok-4.7-high",
+     "model_source": "cursor_verify.sh passed --model grok-4.7-high to cursor-agent; cursor-run.json has no model field; Cursor's own line: grok-4.7-high - Grok 4.7 High",
+     "evidence": [
+      "evidence/lane-b/screens/j06-subscribe-success-desktop.png",
+      "evidence/lane-b/screens/j06-owner-circle-success-desktop.png",
+      "evidence/lane-b/screens/j06-roadshow-success-desktop.png",
+      "evidence/lane-b/screens/j06-coaching-success-desktop.png",
+      "evidence/lane-b/explore-report.json",
+      "../../../../e2e/journeys/j06-unpaid-success-pages.spec.ts"
+     ],
+     "viewport_evidence": {
+      "desktop": [
+       "evidence/lane-b/screens/j06-subscribe-success-desktop.png",
+       "evidence/lane-b/screens/j06-owner-circle-success-desktop.png",
+       "evidence/lane-b/screens/j06-roadshow-success-desktop.png",
+       "evidence/lane-b/screens/j06-coaching-success-desktop.png"
+      ],
+      "tablet": [
+       "evidence/lane-b/screens/j06-subscribe-success-tablet.png",
+       "evidence/lane-b/screens/j06-owner-circle-success-tablet.png",
+       "evidence/lane-b/screens/j06-roadshow-success-tablet.png",
+       "evidence/lane-b/screens/j06-coaching-success-tablet.png"
+      ],
+      "mobile": [
+       "evidence/lane-b/screens/j06-subscribe-success-mobile.png",
+       "evidence/lane-b/screens/j06-owner-circle-success-mobile.png",
+       "evidence/lane-b/screens/j06-roadshow-success-mobile.png",
+       "evidence/lane-b/screens/j06-coaching-success-mobile.png"
+      ]
+     },
+     "evidence_local_only": [],
+     "notes": "Opened with no session_id, all four success URLs still claim a completed payment on every device: /subscribe/success says the subscription is active; Owner Circle says Payment received; roadshow says You are booked and Payment has been sent through Stripe; coaching says Payment succeeded. Spec failed 12/12."
+    },
+    "claude": {
+     "result": "FAIL",
+     "sha": "96b3afa0b7a9cefbc4e01b0387dc71978f6ddc0c",
+     "url": "https://carsi.com.au",
+     "evidence": [
+      "evidence/lane-a-96b3afa0/run1.txt",
+      "evidence/lane-a-96b3afa0/run2.txt",
+      "evidence/lane-a-96b3afa0/run3.txt"
+     ],
+     "viewport_evidence": {
+      "desktop": [
+       "evidence/lane-a-96b3afa0/screens/j06-unpaid-success-pages-J-76e50-t-claim-a-completed-payment-desktop.png",
+       "evidence/lane-a-96b3afa0/screens/j06-unpaid-success-pages-J-99da1-t-claim-a-completed-payment-desktop.png",
+       "evidence/lane-a-96b3afa0/screens/j06-unpaid-success-pages-J-9f18e-t-claim-a-completed-payment-desktop.png",
+       "evidence/lane-a-96b3afa0/screens/j06-unpaid-success-pages-J-bd1d8-t-claim-a-completed-payment-desktop.png"
+      ],
+      "mobile": [
+       "evidence/lane-a-96b3afa0/screens/j06-unpaid-success-pages-J-76e50-t-claim-a-completed-payment-mobile.png",
+       "evidence/lane-a-96b3afa0/screens/j06-unpaid-success-pages-J-99da1-t-claim-a-completed-payment-mobile.png",
+       "evidence/lane-a-96b3afa0/screens/j06-unpaid-success-pages-J-9f18e-t-claim-a-completed-payment-mobile.png",
+       "evidence/lane-a-96b3afa0/screens/j06-unpaid-success-pages-J-bd1d8-t-claim-a-completed-payment-mobile.png"
+      ],
+      "tablet": [
+       "evidence/lane-a-96b3afa0/screens/j06-unpaid-success-pages-J-76e50-t-claim-a-completed-payment-tablet.png",
+       "evidence/lane-a-96b3afa0/screens/j06-unpaid-success-pages-J-99da1-t-claim-a-completed-payment-tablet.png",
+       "evidence/lane-a-96b3afa0/screens/j06-unpaid-success-pages-J-9f18e-t-claim-a-completed-payment-tablet.png",
+       "evidence/lane-a-96b3afa0/screens/j06-unpaid-success-pages-J-bd1d8-t-claim-a-completed-payment-tablet.png"
+      ]
+     },
+     "notes": "FAIL in 3 of 3 runs, retries 0, same result on desktop, tablet and mobile"
+    }
+   }
+  },
+  {
+   "id": "J07",
+   "title": "Course enrol page (stops before Continue to pay)",
+   "roles": [
+    "anonymous"
+   ],
+   "viewports": [
+    "desktop",
+    "tablet",
+    "mobile"
+   ],
+   "built_by": "cursor",
+   "handoffs": [
+    {
+     "from": "page",
+     "to": "none (read-only round 1)",
+     "check": "page content only",
+     "status": "ui-only"
+    }
+   ],
+   "verdicts": {
+    "cursor": {
+     "result": "PASS",
+     "sha": "96b3afa0b7a9cefbc4e01b0387dc71978f6ddc0c",
+     "url": "https://carsi.com.au",
+     "model": "grok-4.7-high",
+     "model_source": "cursor_verify.sh passed --model grok-4.7-high to cursor-agent; cursor-run.json has no model field; Cursor's own line: grok-4.7-high - Grok 4.7 High",
+     "evidence": [
+      "evidence/lane-b/screens/j07-course-enrol-page-desktop.png",
+      "evidence/lane-b/explore-report.json"
+     ],
+     "viewport_evidence": {
+      "desktop": [
+       "evidence/lane-b/screens/j07-course-enrol-page-desktop.png"
+      ],
+      "tablet": [
+       "evidence/lane-b/screens/j07-course-enrol-page-tablet.png"
+      ],
+      "mobile": [
+       "evidence/lane-b/screens/j07-course-enrol-page-mobile.png"
+      ]
+     },
+     "evidence_local_only": [],
+     "notes": "Course page links to /courses/water-damage-restoration-fundamentals/enrol. The enrol page returns 200, shows the course title, $99 AUD, and a Continue to pay control. Pay was not clicked, so no checkout session was created."
+    }
+   }
+  },
+  {
+   "id": "J08",
+   "title": "Password recovery pages (no email sent)",
+   "roles": [
+    "anonymous"
+   ],
+   "viewports": [
+    "desktop",
+    "tablet",
+    "mobile"
+   ],
+   "built_by": "cursor",
+   "handoffs": [
+    {
+     "from": "page",
+     "to": "none (read-only round 1)",
+     "check": "page content only",
+     "status": "ui-only"
+    }
+   ],
+   "verdicts": {
+    "cursor": {
+     "result": "PASS",
+     "sha": "96b3afa0b7a9cefbc4e01b0387dc71978f6ddc0c",
+     "url": "https://carsi.com.au",
+     "model": "grok-4.7-high",
+     "model_source": "cursor_verify.sh passed --model grok-4.7-high to cursor-agent; cursor-run.json has no model field; Cursor's own line: grok-4.7-high - Grok 4.7 High",
+     "evidence": [
+      "evidence/lane-b/screens/j08-password-recovery-desktop.png",
+      "evidence/lane-b/explore-report.json"
+     ],
+     "viewport_evidence": {
+      "desktop": [
+       "evidence/lane-b/screens/j08-password-recovery-desktop.png"
+      ],
+      "tablet": [
+       "evidence/lane-b/screens/j08-password-recovery-tablet.png"
+      ],
+      "mobile": [
+       "evidence/lane-b/screens/j08-password-recovery-mobile.png"
+      ]
+     },
+     "evidence_local_only": [],
+     "notes": "Login shows Forgot your password. /forgot-password renders the email form. /reset-password with no token shows Invalid reset link. /confirm-email with no token says the confirmation link is incomplete. No reset email was sent. docs/audit/test-accounts.md is missing, so signed-in recovery was not run."
+    }
+   }
+  },
+  {
+   "id": "J09",
+   "title": "Register page refuses an empty submit (no sign-up)",
+   "roles": [
+    "anonymous"
+   ],
+   "viewports": [
+    "desktop",
+    "tablet",
+    "mobile"
+   ],
+   "built_by": "cursor",
+   "handoffs": [
+    {
+     "from": "page",
+     "to": "none (read-only round 1)",
+     "check": "page content only",
+     "status": "ui-only"
+    }
+   ],
+   "verdicts": {
+    "cursor": {
+     "result": "PASS",
+     "sha": "96b3afa0b7a9cefbc4e01b0387dc71978f6ddc0c",
+     "url": "https://carsi.com.au",
+     "model": "grok-4.7-high",
+     "model_source": "cursor_verify.sh passed --model grok-4.7-high to cursor-agent; cursor-run.json has no model field; Cursor's own line: grok-4.7-high - Grok 4.7 High",
+     "evidence": [
+      "evidence/lane-b/screens/j09-register-page-desktop.png",
+      "evidence/lane-b/explore-report.json"
+     ],
+     "viewport_evidence": {
+      "desktop": [
+       "evidence/lane-b/screens/j09-register-page-desktop.png"
+      ],
+      "tablet": [
+       "evidence/lane-b/screens/j09-register-page-tablet.png"
+      ],
+      "mobile": [
+       "evidence/lane-b/screens/j09-register-page-mobile.png"
+      ]
+     },
+     "evidence_local_only": [],
+     "notes": "/register returns 200 with Create an account and the expected fields. Empty submit stays on /register and does not POST a registration. A real sign-up was not submitted."
+    }
+   }
+  },
+  {
+   "id": "J10",
+   "title": "Course payment-success opened without a session_id",
+   "roles": [
+    "anonymous"
+   ],
+   "viewports": [
+    "desktop",
+    "tablet",
+    "mobile"
+   ],
+   "built_by": "cursor",
+   "handoffs": [
+    {
+     "from": "page",
+     "to": "none (read-only round 1)",
+     "check": "page content only",
+     "status": "ui-only"
+    }
+   ],
+   "verdicts": {
+    "cursor": {
+     "result": "FAIL",
+     "sha": "96b3afa0b7a9cefbc4e01b0387dc71978f6ddc0c",
+     "url": "https://carsi.com.au",
+     "model": "grok-4.7-high",
+     "model_source": "cursor_verify.sh passed --model grok-4.7-high to cursor-agent; cursor-run.json has no model field; Cursor's own line: grok-4.7-high - Grok 4.7 High",
+     "evidence": [
+      "evidence/lane-b/screens/j10-course-payment-success-no-session-desktop.png",
+      "../../../../e2e/journeys/j10-payment-success-no-session.spec.ts",
+      "evidence/lane-b/traces/j10-payment-success-no-ses-f67a0-itor-that-payment-succeeded-desktop-trace.zip"
+     ],
+     "viewport_evidence": {
+      "desktop": [
+       "evidence/lane-b/screens/j10-course-payment-success-no-session-desktop.png",
+       "evidence/lane-b/traces/j10-payment-success-no-ses-f67a0-itor-that-payment-succeeded-desktop-trace.zip"
+      ],
+      "tablet": [
+       "evidence/lane-b/screens/j10-course-payment-success-no-session-tablet.png",
+       "evidence/lane-b/traces/j10-payment-success-no-ses-f67a0-itor-that-payment-succeeded-tablet-trace.zip"
+      ],
+      "mobile": [
+       "evidence/lane-b/screens/j10-course-payment-success-no-session-mobile.png",
+       "evidence/lane-b/traces/j10-payment-success-no-ses-f67a0-itor-that-payment-succeeded-mobile-trace.zip"
+      ]
+     },
+     "evidence_local_only": [],
+     "notes": "Opening /courses/water-damage-restoration-fundamentals/payment-success with no session_id ends on heading Payment successful and copy Sign in or complete account setup below, after confirm returns 401. Spec failed on all three devices."
+    },
+    "claude": {
+     "result": "FAIL",
+     "sha": "96b3afa0b7a9cefbc4e01b0387dc71978f6ddc0c",
+     "url": "https://carsi.com.au",
+     "evidence": [
+      "evidence/lane-a-96b3afa0/run1.txt",
+      "evidence/lane-a-96b3afa0/run2.txt",
+      "evidence/lane-a-96b3afa0/run3.txt"
+     ],
+     "viewport_evidence": {
+      "desktop": [
+       "evidence/lane-a-96b3afa0/screens/j10-payment-success-no-ses-f67a0-itor-that-payment-succeeded-desktop.png"
+      ],
+      "mobile": [
+       "evidence/lane-a-96b3afa0/screens/j10-payment-success-no-ses-f67a0-itor-that-payment-succeeded-mobile.png"
+      ],
+      "tablet": [
+       "evidence/lane-a-96b3afa0/screens/j10-payment-success-no-ses-f67a0-itor-that-payment-succeeded-tablet.png"
+      ]
+     },
+     "notes": "FAIL in 3 of 3 runs, retries 0, same result on desktop, tablet and mobile"
+    }
+   }
+  }
+ ],
+ "defects": [
+  {
+   "id": "LB-D2",
+   "severity": "P2",
+   "journey": "J06",
+   "status": "open",
+   "found_by": "cursor",
+   "confirmed_by": "claude (3 of 3 runs)",
+   "title": "Success pages claim payment or booking without a Stripe session_id",
+   "detail": "/subscribe/success, /programs/owner-circle/success, /events/ccw-roadshow/success and /ccw-training/success tell a visitor who never paid that payment succeeded. No access is granted; the copy is wrong.",
+   "regression_test": "e2e/journeys/j06-unpaid-success-pages.spec.ts"
+  },
+  {
+   "id": "LB-D3",
+   "severity": "P2",
+   "journey": "J10",
+   "status": "open",
+   "found_by": "cursor",
+   "confirmed_by": "claude (3 of 3 runs)",
+   "title": "Course payment-success without a session says Payment successful",
+   "detail": "After /api/lms/enrollments/confirm returns 401 the page still shows the heading Payment successful.",
+   "regression_test": "e2e/journeys/j10-payment-success-no-session.spec.ts"
+  },
+  {
+   "id": "LB-D1",
+   "severity": "P3",
+   "journey": "J05",
+   "status": "open",
+   "found_by": "cursor",
+   "confirmed_by": "claude (3 of 3 runs)",
+   "title": "/membership returns 404",
+   "detail": "No page at /membership (only /membership/enrol); no internal link points to it, so only a typed or guessed URL reaches the 404.",
+   "regression_test": "e2e/journeys/j05-membership-landing.spec.ts"
+  }
+ ],
+ "disagreements": [],
+ "blocked_external": [
+  {
+   "item": "signed-in and paid journeys",
+   "needs": "answered by Phill 21/12 19:26 (DECISIONS section 21: learner + admin accounts, Stripe TEST MODE); round 2 is queue job 36"
+  }
+ ],
+ "history": [
+  {
+   "note": "round 1 lane A first ran J01-J04 on 465ca6b7 (21/12 06:40); production moved to 96b3afa0 before lane B, so lane A re-ran the suite 3 times on 96b3afa0 (21/12 23:0x)",
+   "old_sha": "465ca6b74a16da43aa2603b343c836d1c138f112"
+  }
+ ]
+}

@@ -1,0 +1,711 @@
+{
+  "config": {
+    "argv": [
+      "/Users/phill-mac/.local/node-v24.22.1-darwin-arm64/bin/node",
+      "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/node_modules/.bin/playwright",
+      "test"
+    ],
+    "configFile": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/playwright.config.ts",
+    "rootDir": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/journeys",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 3
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/evidence/lane-a/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/journeys",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/evidence/lane-a/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "id": "tablet",
+        "name": "tablet",
+        "testDir": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/journeys",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/evidence/lane-a/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "id": "mobile",
+        "name": "mobile",
+        "testDir": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/journeys",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/evidence/lane-a/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "name": "desktop",
+        "testDir": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/journeys",
+        "snapshotDir": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/journeys",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "https://carsi.com.au",
+          "trace": "on",
+          "screenshot": "on",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "desktop"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/evidence/lane-a/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "name": "tablet",
+        "testDir": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/journeys",
+        "snapshotDir": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/journeys",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "https://carsi.com.au",
+          "trace": "on",
+          "screenshot": "on",
+          "userAgent": "Mozilla/5.0 (iPad; CPU OS 12_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+          "viewport": {
+            "width": 834,
+            "height": 1194
+          },
+          "deviceScaleFactor": 2,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "webkit",
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "tablet"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/evidence/lane-a/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "name": "mobile",
+        "testDir": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/journeys",
+        "snapshotDir": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/journeys",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "https://carsi.com.au",
+          "trace": "on",
+          "screenshot": "on",
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+          "viewport": {
+            "width": 393,
+            "height": 659
+          },
+          "deviceScaleFactor": 3,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "webkit",
+          "screen": {
+            "width": 393,
+            "height": 852
+          },
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "mobile"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "evidence/lane-a/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 3,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "revenue-entry.spec.ts",
+      "file": "revenue-entry.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "J01 catalogue to course enrol page",
+          "file": "revenue-entry.spec.ts",
+          "line": 13,
+          "column": 6,
+          "specs": [
+            {
+              "title": "home -> courses -> a course -> enrol call to action",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9236,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-20T20:32:58.570Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/evidence/lane-a/artifacts/revenue-entry-J01-catalogu-f7d33-urse---enrol-call-to-action-desktop/test-finished-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/evidence/lane-a/artifacts/revenue-entry-J01-catalogu-f7d33-urse---enrol-call-to-action-desktop/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet",
+                  "projectName": "tablet",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 10175,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-20T20:32:58.673Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/evidence/lane-a/artifacts/revenue-entry-J01-catalogu-f7d33-urse---enrol-call-to-action-tablet/test-finished-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/evidence/lane-a/artifacts/revenue-entry-J01-catalogu-f7d33-urse---enrol-call-to-action-tablet/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile",
+                  "projectName": "mobile",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 8699,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-20T20:32:58.592Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/evidence/lane-a/artifacts/revenue-entry-J01-catalogu-f7d33-urse---enrol-call-to-action-mobile/test-finished-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/evidence/lane-a/artifacts/revenue-entry-J01-catalogu-f7d33-urse---enrol-call-to-action-mobile/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "412eeb05152c5b83b517-696234d5f859e06e49ce",
+              "file": "revenue-entry.spec.ts",
+              "line": 14,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "J02 pricing to membership enrol",
+          "file": "revenue-entry.spec.ts",
+          "line": 32,
+          "column": 6,
+          "specs": [
+            {
+              "title": "pricing -> membership enrol page",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 998,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-20T20:33:09.746Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/evidence/lane-a/artifacts/revenue-entry-J02-pricing--73cb8-ing---membership-enrol-page-desktop/test-finished-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/evidence/lane-a/artifacts/revenue-entry-J02-pricing--73cb8-ing---membership-enrol-page-desktop/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet",
+                  "projectName": "tablet",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1423,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-20T20:33:10.343Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/evidence/lane-a/artifacts/revenue-entry-J02-pricing--73cb8-ing---membership-enrol-page-tablet/test-finished-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/evidence/lane-a/artifacts/revenue-entry-J02-pricing--73cb8-ing---membership-enrol-page-tablet/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile",
+                  "projectName": "mobile",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 1108,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-20T20:33:09.022Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/evidence/lane-a/artifacts/revenue-entry-J02-pricing--73cb8-ing---membership-enrol-page-mobile/test-finished-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/evidence/lane-a/artifacts/revenue-entry-J02-pricing--73cb8-ing---membership-enrol-page-mobile/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "412eeb05152c5b83b517-f631bf7deee80abda453",
+              "file": "revenue-entry.spec.ts",
+              "line": 33,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "J03 login page guards empty input",
+          "file": "revenue-entry.spec.ts",
+          "line": 47,
+          "column": 6,
+          "specs": [
+            {
+              "title": "empty submit is refused on the page",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1994,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-20T20:33:10.812Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/evidence/lane-a/artifacts/revenue-entry-J03-login-pa-9ecf1-bmit-is-refused-on-the-page-desktop/test-finished-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/evidence/lane-a/artifacts/revenue-entry-J03-login-pa-9ecf1-bmit-is-refused-on-the-page-desktop/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet",
+                  "projectName": "tablet",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2328,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-20T20:33:11.868Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/evidence/lane-a/artifacts/revenue-entry-J03-login-pa-9ecf1-bmit-is-refused-on-the-page-tablet/test-finished-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/evidence/lane-a/artifacts/revenue-entry-J03-login-pa-9ecf1-bmit-is-refused-on-the-page-tablet/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile",
+                  "projectName": "mobile",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 2450,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-20T20:33:10.207Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/evidence/lane-a/artifacts/revenue-entry-J03-login-pa-9ecf1-bmit-is-refused-on-the-page-mobile/test-finished-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/evidence/lane-a/artifacts/revenue-entry-J03-login-pa-9ecf1-bmit-is-refused-on-the-page-mobile/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "412eeb05152c5b83b517-bba52fe38dbc3260b258",
+              "file": "revenue-entry.spec.ts",
+              "line": 48,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "J04 home page links all resolve",
+          "file": "revenue-entry.spec.ts",
+          "line": 62,
+          "column": 6,
+          "specs": [
+            {
+              "title": "every same-site link on the home page returns under 400",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 11995,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-20T20:33:12.877Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/evidence/lane-a/artifacts/revenue-entry-J04-home-pag-cb5be-home-page-returns-under-400-desktop/test-finished-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/evidence/lane-a/artifacts/revenue-entry-J04-home-pag-cb5be-home-page-returns-under-400-desktop/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "tablet",
+                  "projectName": "tablet",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 12889,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-20T20:33:14.333Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/evidence/lane-a/artifacts/revenue-entry-J04-home-pag-cb5be-home-page-returns-under-400-tablet/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile",
+                  "projectName": "mobile",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 13010,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-20T20:33:12.723Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/evidence/lane-a/artifacts/revenue-entry-J04-home-pag-cb5be-home-page-returns-under-400-mobile/test-finished-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/phill-mac/session-handoffs/work/fja-carsi/pw/evidence/lane-a/artifacts/revenue-entry-J04-home-pag-cb5be-home-page-returns-under-400-mobile/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "412eeb05152c5b83b517-cca4cb44193084ea89ba",
+              "file": "revenue-entry.spec.ts",
+              "line": 63,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-20T20:32:57.221Z",
+    "duration": 30607.793,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

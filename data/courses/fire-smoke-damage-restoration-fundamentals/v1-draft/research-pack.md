@@ -63,7 +63,7 @@ module-check quiz ids are new. The live seed had 7 modules (over the v1 maximum 
 | Law and regulator | HSWA 2015, WorkSafe NZ; PCBU duty | model WHS laws (not Victoria: OHS Act 2004) |
 | Asbestos build-date rule | built or renovated before **2000** | built or renovated before the **31 Dec 2003** ban (most likely before 1990); register for workplaces built before 31 Dec 2003 (Qld 1989) |
 | Fire-damaged asbestos | reclassify as friable → Class A | NSW EPA: friable, Class A; WorkSafe Vic: assume friable or competent-person inspection |
-| Licence classes | Class A / Class B; no licence ≤ 10 m² non-friable, cumulative over the project, no splitting (reg 56) | Class A / Class B; ≤ 10 m² non-friable (ACT: licence for any) |
+| Licence classes | Class A / Class B; no licence ≤ 10 m² non-friable, cumulative over the project, no splitting (reg 56) | Class A / Class B; ≤ 10 m² non-friable (ACT: licence for any; Victoria: also no more than 1 hour of removal in any 7 days) |
 | Emergency asbestos removal | licensed removalist notifies WorkSafe immediately by phone, writing within 24 h | — |
 | Lead paint | presume if built in the **1980s or earlier** (WorkSafe NZ, Health NZ) | many homes before **1970** |
 | Silica (RCS) | **0.025 mg/m³** since Nov 2023; WES advisory (MBIE) | **0.05 mg/m³**, mandatory, unchanged at the 1 Dec 2026 WEL switch |
@@ -80,7 +80,7 @@ module-check quiz ids are new. The live seed had 7 modules (over the v1 maximum 
 | Status | Entries | Meaning |
 | --- | ---: | --- |
 | VERIFIED | 106 | Source opened 02/11/2026 (Exa search/fetch), verbatim quote ≤ 25 words. 29 are New Zealand sources; 22 were reused from the Water, Mould and WHS Fundamentals ledgers (`reused_from`). FSP-130 to FSP-160 add the bushfire and scenario sources. |
-| JUSTIFIED | 24 | Our arithmetic (areas, volumes, P = V × I, psychrometrics, GST) on labelled illustrative figures, CARSI's AUD pricing policy, the nominative S700 citation, the Australian asbestos assumption rule (FSP-126), scenario applications of sourced rules (FSP-129, 151, 154), the bushfire-scope statement (FSP-128) and the 4-hour duration (FSP-122). |
+| JUSTIFIED | 24 | Our arithmetic (areas, volumes, P = V × I, psychrometrics, GST) on labelled illustrative figures, CARSI's AUD pricing policy, the nominative S700 citation, the Australian asbestos assumption rule (FSP-126), scenario applications of sourced rules (FSP-129, 151, 154), the bushfire-scope statement (FSP-128) and the 2-hour duration (FSP-122, founder ruling 19/12/2026). |
 | GAP | 31 | Not verifiable here. **17 are standards-related** (`standards_related: true`; 16 against S700, 1 against S520); 13 are field-practice claims (2 new: FSP-155 test patch judged dry, FSP-161 white-cloth wipe test); 1 is a founder decision (FSP-003). **Every GAP must be cleared before go-live.** |
 
 Grades: VERIFIED A1 ×6, A2 ×89, A3 ×7, B2 ×4; JUSTIFIED B2 ×21, B3 ×1, C3 ×2. No vendor page is used as
