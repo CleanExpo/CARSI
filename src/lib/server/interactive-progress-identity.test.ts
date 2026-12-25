@@ -91,11 +91,12 @@ describe('scenario progress is bound to the learner on the page', () => {
     }
   );
 
-  it('refuses to load a lesson page for a different account', async () => {
-    expect((await lesson.GET(request('GET', 'learner-a'), ctx)).status).toBe(401);
-    expect(mocks.touch).not.toHaveBeenCalled();
+  it.each([null, '', 'learner-a'])('refuses to load a lesson page naming %s', async (id) => {
+    expect((await lesson.GET(request('GET', id), ctx)).status).toBe(401);
+    for (const effect of [mocks.staff, mocks.context, mocks.touch, mocks.read]) {
+      expect(effect).not.toHaveBeenCalled();
+    }
     expect((await lesson.GET(request('GET', 'learner-b'), ctx)).status).toBe(200);
-    expect((await lesson.GET(request('GET', null), ctx)).status).toBe(200);
   });
 
   it('saves for the matching learner, and an older empty save removes nothing', async () => {

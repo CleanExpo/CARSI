@@ -25,9 +25,11 @@ const FIRE_PILOT_ATTACH = {
   experienceId: 'fire-smoke-module-3-pilot',
 } as const;
 
-/** Only this lesson's own scenario counts: no other one stands in for it. */
-function hasExperience(resources: LessonResource[], experienceId: string): boolean {
-  return resources.some((r) => isInteractiveLessonResource(r) && r.experience.id === experienceId);
+/** A required scenario that is not this lesson's own neither stands in for it nor adds to it. */
+function withoutOtherRequired(resources: LessonResource[], ownId: string): LessonResource[] {
+  return resources.filter(
+    (r) => !isInteractiveLessonResource(r) || r.optional || r.experience.id === ownId
+  );
 }
 
 type InteractivePilotAttach = {
@@ -46,10 +48,13 @@ function appendPilotIfNeeded(
 ): LessonResource[] {
   if (courseSlug !== expectedCourseSlug) return resources;
   if (lessonId !== expectedLessonId) return resources;
-  if (hasExperience(resources, attach.experienceId)) return resources;
+  const kept = withoutOtherRequired(resources, attach.experienceId);
+  if (kept.some((r) => isInteractiveLessonResource(r) && r.experience.id === attach.experienceId)) {
+    return kept;
+  }
   const parsed = parseInteractiveLessonResource(attach);
-  if (!parsed) return resources;
-  return [...resources, parsed];
+  if (!parsed) return kept;
+  return [...kept, parsed];
 }
 
 /**
