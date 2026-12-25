@@ -168,6 +168,12 @@ where a safe fallback exists, the deadline should do something rather than pass 
 | 58  | Certificate wording, signatory and site-wide name | **Certificate unchanged:** it keeps "Centre for Applied Restoration Science & Industry" and is not attached to the renewals. **Signatory: Philip McGurk**; CEC packs and emails to the IICRC say "Philip (Phill) McGurk" to match the IICRC record. **One name across the website: not now**; the site keeps its mixed names for the time being. |
 
 
+## Decided 2026-12-25 — one name for CARSI on the website (GP-886)
+
+| #   | Decision | Outcome |
+| --- | -------- | ------- |
+| 62  | What CARSI stands for | **"Cleaning and Restoration Science Institute"** everywhere, the name in the IICRC directory. Replaces the website part of #58 ("not now") and the 26/08/2026 name. The certificate wording in #58 is unchanged and needs its own ruling. Owner in code: `CARSI_ENTITY.longName` in `src/lib/seo/carsi-entity.ts`; enforced by `src/lib/seo/identity-wording.test.ts`. |
+
 ## Added 2026-12-04 — GP-809 Wireless Environmental Monitoring (draft course)
 
 | #   | Decision | Default if silent | Deadline | Status |

@@ -157,5 +157,19 @@
     "contains": "insurer’s own repairers.",
     "class": "legitimate",
     "reason": "third-person reference to an insurer's repairers under a proposed insurance Code; not a CARSI service, course or credential"
+  },
+  {
+    "file": "app/(public)/about/page.tsx",
+    "line": 48,
+    "contains": "Certified Forensic Operator (CFO) and a Certified Bio-Forensic Restoration Specialist (CBFRS)",
+    "class": "legitimate",
+    "reason": "the founder's own two personal credentials, spelled out (GP-886); not a CARSI course or a CARSI credential"
+  },
+  {
+    "file": "src/lib/seo/carsi-entity.ts",
+    "line": 46,
+    "contains": "Restoration and Specialised Industry'",
+    "class": "legitimate",
+    "reason": "a retired CARSI name in the search pattern that replaces it in stored course text (GP-886); never shown to a visitor"
   }
 ]

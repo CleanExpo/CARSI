@@ -14,6 +14,7 @@ import { AboutMissionPillars } from '@/components/marketing/about/AboutMissionPi
 import { MeetTheBoard } from '@/components/marketing/about/MeetTheBoard';
 import { getBoardMembers } from '@/lib/board-members';
 import { disciplinePillsFromCodes } from '@/lib/iicrc-discipline-display';
+import { CARSI_ENTITY } from '@/lib/seo/carsi-entity';
 import {
   formatCourseCountForCopy,
   getPublicCatalogueFacts,
@@ -35,7 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     // `absolute` skips the root layout's '%s | CARSI' template, which would name the brand twice.
     title: {
-      absolute: 'About CARSI | Centre for Australian Restoration and Standards Information',
+      absolute: `About CARSI | ${CARSI_ENTITY.longName}`,
     },
     description: `CARSI is an Australian online training platform for cleaning and restoration professionals. ${coursePhrase} across ${discPhrase}. 50+ years of combined industry experience.`,
   };
@@ -44,7 +45,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const credentials = [
   {
     title: 'CFO & CBFRS credentialed',
-    desc: 'Certified Flooring Organisation and Certified Building Flood Recovery Specialist — one of very few holders of both credentials in Australia.',
+    desc: 'Our founder, Phill McGurk, is a Certified Forensic Operator (CFO) and a Certified Bio-Forensic Restoration Specialist (CBFRS).',
   },
   {
     title: '50+ years combined experience',
@@ -95,11 +96,10 @@ export default async function AboutPage() {
             Raising the bar for restoration professionals
           </h1>
           <p className={`mt-5 max-w-3xl text-pretty ${LANDING_LEAD_CLASS}`}>
-            CARSI — the Centre for Australian Restoration and Standards Information — is
-            Australia&apos;s online training platform for cleaning and restoration professionals.
-            Beginner, intermediate and advanced courses for people starting out, updating their
-            knowledge, or maintaining continuing education without leaving the job site, from an{' '}
-            {IICRC_APPROVED_CEC_PROVIDER}.
+            CARSI — the {CARSI_ENTITY.longName} — is Australia&apos;s online training platform for
+            cleaning and restoration professionals. Beginner, intermediate and advanced courses for
+            people starting out, updating their knowledge, or maintaining continuing education
+            without leaving the job site, from an {IICRC_APPROVED_CEC_PROVIDER}.
           </p>
         </div>
       </section>

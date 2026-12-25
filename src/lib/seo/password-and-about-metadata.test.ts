@@ -76,7 +76,7 @@ it('forgot-password and reset-password do not share a title or description', () 
 describe('/about metadata', () => {
   it('names the brand once in the rendered title', async () => {
     const title = renderedTitle((await aboutMetadata()).title);
-    expect(title).toBe('About CARSI | Centre for Australian Restoration and Standards Information');
+    expect(title).toBe('About CARSI | Cleaning and Restoration Science Institute');
     expect(title.match(/\bCARSI\b/g)).toHaveLength(1);
   });
 

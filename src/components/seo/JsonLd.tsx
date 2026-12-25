@@ -27,7 +27,7 @@ export function OrganizationSchema({
     '@type': 'EducationalOrganization',
     '@id': 'https://carsi.com.au/#organization',
     name,
-    alternateName: 'Centre for Australian Restoration and Standards Information',
+    alternateName: CARSI_ENTITY.longName,
     url,
     logo,
     image: `${url}/og-image.png`,

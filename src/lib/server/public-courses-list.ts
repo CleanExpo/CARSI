@@ -7,6 +7,7 @@ import {
 import { prisma } from '@/lib/prisma';
 import { listCoursePrerequisiteLinks } from '@/lib/server/course-prerequisites';
 import { normalizePublicAssetUrl } from '@/lib/remote-image';
+import { withCurrentLongName } from '@/lib/seo/carsi-entity';
 import { isBuildPhase } from '@/lib/server/build-phase';
 import { formatCurrentCecHoursLabel } from '@/lib/server/course-cec-hours';
 import { getLearningTimeEstimate } from '@/lib/lms/learning-time-estimates';
@@ -128,7 +129,7 @@ function mapDashboardCourseRow(c: {
     id: c.id,
     slug: c.slug,
     title: c.title,
-    short_description: c.shortDescription,
+    short_description: withCurrentLongName(c.shortDescription),
     price_aud: Number(c.priceAud),
     is_free: c.isFree,
     discipline: c.iicrcDiscipline,
@@ -252,7 +253,7 @@ function mapLmsCourseToPublicListItem(c: LmsCoursePublicListRow): CourseListItem
     id: c.id,
     slug: c.slug,
     title: c.title,
-    short_description: c.shortDescription,
+    short_description: withCurrentLongName(c.shortDescription),
     price_aud: Number(c.priceAud),
     is_free: c.isFree,
     discipline: c.iicrcDiscipline,
@@ -446,7 +447,7 @@ export function previewBodyFor(lesson: {
   contentBody: string | null;
 }): string | null {
   if (!lesson.isPreview) return null;
-  return lesson.contentBody ?? null;
+  return withCurrentLongName(lesson.contentBody) ?? null;
 }
 
 export function summariseModuleDuration(
@@ -522,8 +523,8 @@ export async function getPublishedCourseDetailBySlugFromDatabase(slug: string) {
     slug: row.slug,
     title: row.title,
     prerequisites,
-    description: row.description ?? null,
-    short_description: row.shortDescription ?? null,
+    description: withCurrentLongName(row.description) ?? null,
+    short_description: withCurrentLongName(row.shortDescription) ?? null,
     price_aud: String(priceNum),
     is_free: row.isFree || priceNum === 0,
     level: row.level ?? null,

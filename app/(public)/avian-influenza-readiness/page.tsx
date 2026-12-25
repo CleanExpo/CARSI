@@ -286,7 +286,7 @@ export default function AvianInfluenzaReadinessPage() {
             </span>
             <div className="leading-tight">
               <p className="text-sm font-bold tracking-tight">CARSI</p>
-              <p className="text-xs text-slate-600">Cleaning &amp; Restoration Science Institute</p>
+              <p className="text-xs text-slate-600">Cleaning and Restoration Science Institute</p>
             </div>
           </div>
           <a
