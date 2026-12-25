@@ -10,7 +10,7 @@ Finished clips are kept in <work>/clips and reused while their words are unchang
 
 Usage: python3 scripts/watch-listen/narrate.py --slug <slug> --work <dir> [--lessons 1 2]
            [--dry-run] [--max-credits 50000]
-Needs: ffmpeg, and ELEVENLABS_API_KEY in the environment.
+Needs: ffmpeg, and ELEVENLABS_API_KEY in the environment for clips not made yet.
 """
 import argparse
 import hashlib
@@ -37,8 +37,6 @@ class Narrator:
         self.clips, self.say_as, self.dry_run = clips, say_as, dry_run
         self.max_credits, self.spent = max_credits, 0
         self.key = os.environ.get("ELEVENLABS_API_KEY", "")
-        if not self.key and not dry_run:
-            sys.exit("ELEVENLABS_API_KEY is not set")
 
     def pcm(self, text, before="", after=""):
         """Mono 16-bit samples for one passage. Neighbouring text keeps the tone even."""
@@ -65,6 +63,8 @@ class Narrator:
         ).stdout
 
     def request(self, text, before, after):
+        if not self.key:
+            sys.exit("ELEVENLABS_API_KEY is not set")
         body = {"text": text, "model_id": MODEL, "voice_settings": SETTINGS}
         if before:
             body["previous_text"] = before
