@@ -5,7 +5,7 @@ import { CheckpointError, parseCheckpointInput, parseStoredCheckpoint, type Chec
 vi.mock('@/lib/prisma', () => ({ prisma: {} }));
 vi.mock('@/lib/server/upstream-api', () => ({ getUpstreamBaseUrl: () => null }));
 import { mergeLessonInteractivePilots, WATER_DAMAGE_HAZARD_LESSON_ID } from '@/lib/lms/append-interactive-pilot';
-import { PPE_LESSON_IDS } from '@/lib/lms/interactive-lesson-ids';
+import { PPE_LESSON_IDS, WATCH_LISTEN_ON_HOLD } from '@/lib/lms/interactive-lesson-ids';
 import { getLessonCheckpoint, saveLessonCheckpoint } from './lesson-checkpoint';
 
 const studentId = '10000000-0000-4000-8000-000000000001';
@@ -96,9 +96,14 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllEnvs());
 
 describe('lesson media and scenarios on text lessons', () => {
-  it.each(PPE_LESSON_IDS)('adds nothing to held PPE lesson %s', async (id) => {
+  it.each(PPE_LESSON_IDS)('shows PPE lesson %s its media and scenario, and nothing while it is held', async (id) => {
     contentType = 'text'; courseSlug = 'introduction-to-using-personal-protective-equipment';
-    expect((await getLessonCheckpoint(studentId, id, client)).content.resources).toEqual([]);
+    const kinds = async () => (await getLessonCheckpoint(studentId, id, client)).content.resources
+      .map((r) => (r as { kind?: string }).kind).sort();
+    expect(await kinds()).toEqual(['interactive', 'lesson-media']);
+    const hold = WATCH_LISTEN_ON_HOLD as Set<string>;
+    hold.add(id);
+    try { expect(await kinds()).toEqual([]); } finally { hold.delete(id); }
   });
   it('shows the water damage lesson what the completion gate sees, fresh and resumed', async () => {
     const slug = 'water-damage-restoration-fundamentals'; const id = WATER_DAMAGE_HAZARD_LESSON_ID;
