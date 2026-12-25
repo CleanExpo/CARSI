@@ -1,0 +1,63 @@
+name: Live Release Watch
+
+# Two quiet failures this catches (25/12/2026: #1545 was merged, but the release key had stopped
+# working, so the live site stayed on the old commit):
+#   behind  every 3 hours: does carsi.com.au run the newest merge? Two hours are allowed for CI and
+#           the deploy.
+#   key     once a day, 7:47 am Brisbane: does DigitalOcean still accept the release key? Read only.
+#
+# A problem opens ONE GitHub issue, assigned to the owner, and the same check closes it when it is
+# fixed. Not being able to look, three times in a row, opens an issue of its own.
+# It never deploys. The rules live in scripts/ci/production-deploy-gate.mjs and are unit-tested.
+
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+    - cron: '47 21 * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: read # the time each merge reached main
+  contents: read
+  issues: write
+
+concurrency:
+  group: live-release-watch
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  DO_APP_ID: a9d718db-7961-4107-9477-96c72fcf620f
+  HEALTH_URL: https://carsi.com.au/api/health
+  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+jobs:
+  behind:
+    name: Live runs the newest merge
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 */3 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compare the live site with main
+        run: bash scripts/ci/release-alert.sh behind "Live site is behind the newest merge"
+
+  key:
+    name: DigitalOcean accepts the release key
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '47 21 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # The only place the key can be read; its branch policy allows main only.
+    environment: production-deploy
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Ask DigitalOcean
+        env:
+          DO_TOKEN: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
+        run: bash scripts/ci/release-alert.sh key "Release key needs replacing, nothing can go live"

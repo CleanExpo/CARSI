@@ -142,10 +142,20 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/ci/production-deploy-gate.mjs checks "${{ steps.target.outputs.sha }}"
 
+      # Says in plain words when the key is the problem (25/12/2026: the failure read "Install doctl").
+      - name: Check DigitalOcean accepts the release key
+        if: steps.target.outputs.deploy == 'true'
+        env:
+          DO_TOKEN: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
+        run: node scripts/ci/production-deploy-gate.mjs key
+
+      # A fixed version: "latest" is looked up without a login, and when that lookup is rate limited
+      # the action falls back to a much older doctl (25/12/2026: 1.98.1 instead of 2.20.0).
       - name: Install doctl
         if: steps.target.outputs.deploy == 'true'
         uses: digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f # v2.5.2
         with:
+          version: 2.20.0
           token: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
 
       - name: Deploy main, cancelling it before it goes live if it is not the checked commit

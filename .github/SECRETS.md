@@ -1,6 +1,6 @@
 # GitHub Secrets Reference
 
-**Important**: NodeJS-Starter-V1 works completely without any GitHub secrets. This document lists optional secrets you can add to enable specific features.
+**Important**: local development and the CI checks work without any GitHub secrets. Releasing to carsi.com.au does not: it needs the release key in section 3. Everything else here is optional.
 
 ---
 
@@ -8,13 +8,13 @@
 
 | Secret | Status | Enables | When to Add |
 |--------|--------|---------|-------------|
-| *None required* | ✅ | Local development, CI/CD | **Never** - works without secrets |
+| *None required* | ✅ | Local development and CI checks | **Never** - works without secrets |
 | `SNYK_TOKEN` | 🟡 Optional | Advanced security scanning | When you want Snyk reports |
 | `CODECOV_TOKEN` | 🟡 Optional | Coverage trend tracking | When you want historical coverage |
-| `DIGITALOCEAN_ACCESS_TOKEN` | 🟡 Optional | Backend deployment | When deploying backend |
+| `DIGITALOCEAN_ACCESS_TOKEN` | 🔴 Required | Every release to carsi.com.au | Now, and before it expires |
 | `VERCEL_TOKEN` | 🟡 Optional | Frontend deployment | When deploying frontend (if not using GitHub integration) |
 
-**Default behavior**: All workflows run successfully without any secrets.
+**Default behaviour**: the CI checks run without any secrets. Deploy Production needs the release key.
 
 ---
 
@@ -138,46 +138,27 @@ Uncomment in `.github/workflows/ci.yml`:
 
 ---
 
-### 3. DigitalOcean (Backend Deployment)
+### 3. DigitalOcean (the release key)
 
-**Secret Name**: `DIGITALOCEAN_ACCESS_TOKEN`
-**Status**: 🟡 **Optional**
-**Enables**: Automated backend deployment to DigitalOcean
+**Secret Name**: `DIGITALOCEAN_ACCESS_TOKEN`, in the `production-deploy` environment (not the repository secrets)
+**Status**: 🔴 **Required.** Without a working key, merges never reach carsi.com.au.
 
-**What You Get:**
-- Automated deployment on push to main
-- Managed PostgreSQL hosting
-- Auto-scaling capabilities
-- Production-ready backend hosting
+DigitalOcean keys can expire, and an expired key disappears from the DigitalOcean list. The Live
+Release Watch checks this key every morning and opens a GitHub issue when it is refused.
 
-**What Works Without It:**
-- ✅ Local development (Docker)
-- ✅ Self-hosting (Docker Compose)
-- ✅ Manual deployments
-
-**When to Add:**
-- You want to deploy backend to DigitalOcean
-- You need managed database hosting
-- You want automated deployments
-
-**How to Get:**
-1. Login to DigitalOcean
-2. Go to API → Tokens/Keys
-3. Generate New Token with "Write" scope
-4. Copy the token (shown only once)
-5. Add to GitHub: Settings → Secrets → Actions → New secret
-   - Name: `DIGITALOCEAN_ACCESS_TOKEN`
-   - Value: `<paste token>`
-
-**How to Use:**
-Copy example workflow:
-```bash
-cp .github/workflows/examples/deploy-backend.yml.example .github/workflows/deploy-backend.yml
-```
-
-**Cost:** Starts at $5/month for basic app + $15/month for managed PostgreSQL
-
-**Alternatives:** Railway, Fly.io, Render (see `docs/OPTIONAL_SERVICES.md`)
+**To replace it (Phill only; agents never create, enter or see keys):**
+1. Open https://cloud.digitalocean.com/account/api/tokens and click **Generate New Token**.
+2. Name it `CARSI release`. For Expiration choose **1 year**, or the longest offered.
+3. For Scopes choose **Custom Scopes**, find **app**, and tick **read** and **update**. Accept anything it
+   says those two also need. (DigitalOcean's API specification asks for `app:read` to look at the app and
+   `app:update` to start or cancel a deployment. Nothing else is used.)
+4. Click **Generate Token** and copy it. It is shown once.
+5. Open https://github.com/CleanExpo/CARSI/settings/environments and click **production-deploy**.
+6. Under Environment secrets, edit **DIGITALOCEAN_ACCESS_TOKEN**, paste, and save.
+7. Open https://github.com/CleanExpo/CARSI/actions/workflows/deploy-production.yml, click **Run workflow**,
+   and click the green **Run workflow** button. (Do not re-run an old failed run: it can only release the
+   old commit, and is refused once main has moved on.)
+8. When that run is green the site is up to date. It says so on its summary: "LIVE: ... reports ...".
 
 ---
 
@@ -269,7 +250,6 @@ gh secret set SNYK_TOKEN -b "your-snyk-token-here"
 gh secret set CODECOV_TOKEN -b "your-codecov-token-here"
 
 # Optional: Deployment secrets
-gh secret set DIGITALOCEAN_ACCESS_TOKEN -b "your-do-token-here"
 gh secret set VERCEL_TOKEN -b "your-vercel-token-here"
 ```
 
@@ -352,7 +332,8 @@ After adding optional secrets, test by:
 ### Issue: Workflows still failing after adding secrets
 
 **Solution**:
-- Re-run workflow (secrets available immediately but may need retry)
+- For Deploy Production, start a new run from section 3, step 7. Never re-run an old release
+- For anything else, re-run the workflow
 - Check workflow logs for specific error
 - Verify service is accessible from GitHub Actions
 - Check if additional configuration needed in workflow file
@@ -392,10 +373,10 @@ Only add these if you need the specific features:
 
 ### Deployment (Optional - Only if Deploying to Cloud)
 
-- [ ] `DIGITALOCEAN_ACCESS_TOKEN` - Backend deployment (optional, can self-host)
+- [ ] `DIGITALOCEAN_ACCESS_TOKEN` - Release key (required; `production-deploy` environment)
 - [ ] `VERCEL_TOKEN` - Frontend deployment (optional, can use GitHub integration or other platforms)
 
-**Remember**: The template works completely without any of these secrets.
+**Remember**: local development and the CI checks work without any of these. Releasing needs the key in section 3.
 
 ---
 
@@ -439,23 +420,23 @@ Track when you add/rotate optional secrets:
 
 ## 💡 FAQ
 
-**Q: Do I need any secrets to use this template?**
-A: No. The template works completely without any GitHub secrets.
+**Q: Do I need any secrets?**
+A: Not for local development or the CI checks. Releasing to carsi.com.au needs the release key in section 3.
 
 **Q: Can I run tests in CI without secrets?**
 A: Yes. All tests, linting, type checking, and security scanning work without secrets.
 
 **Q: What's the difference between required and optional secrets?**
-A: There are **zero required secrets**. All secrets listed here are optional and enable specific features.
+A: The release key in section 3 is required to put anything live. The rest are optional and enable specific features.
 
 **Q: Should I add all the secrets?**
-A: No. Only add secrets for features you actually use. Start with zero secrets.
+A: No. Beyond the release key, only add secrets for features you actually use.
 
 **Q: Can I deploy without secrets?**
-A: Yes. You can self-host using Docker Compose without any secrets. Deployment secrets are only needed for cloud platforms.
+A: Not to carsi.com.au. That needs the release key in section 3.
 
 **Q: Will my workflows fail if I don't add secrets?**
-A: No. Workflows are designed to work without secrets. Optional features (like Snyk) only run if their secrets exist.
+A: Deploy Production will. The CI checks will not, and optional features (like Snyk) only run if their secrets exist.
 
 ---
 

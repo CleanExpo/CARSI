@@ -5,10 +5,15 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import {
+  RELEASE_GRACE_MINUTES,
   REQUIRED_CHECKS,
+  behindVerdict,
   deploymentDecision,
   evaluateRequiredChecks,
   healthCommit,
+  keyLooksRight,
+  oldestWaitingPush,
+  keyVerdict,
   mainPushRunVerdict,
 } from '../../../scripts/ci/production-deploy-gate.mjs';
 
@@ -43,7 +48,11 @@ describe('deploy-production workflow', () => {
   const script = job.steps.map((s: { run?: string }) => s.run ?? '').join('\n');
 
   it('runs only after the CI workflow completes on main', () => {
-    expect(wf.on.workflow_run).toEqual({ workflows: ['CI'], types: ['completed'], branches: ['main'] });
+    expect(wf.on.workflow_run).toEqual({
+      workflows: ['CI'],
+      types: ['completed'],
+      branches: ['main'],
+    });
     expect(Object.keys(wf.on).sort()).toEqual(['workflow_dispatch', 'workflow_run']);
     expect(job.if).toContain("github.event.workflow_run.conclusion == 'success'");
     expect(job.if).toContain("github.event.workflow_run.event == 'push'");
@@ -76,7 +85,9 @@ describe('deploy-production workflow', () => {
     expect(job.environment).toBe('production-deploy');
     const text = readFileSync(join(root, '.github/workflows/deploy-production.yml'), 'utf8');
     expect(text).toContain('secrets.DIGITALOCEAN_ACCESS_TOKEN');
-    expect(text.match(/secrets\.[A-Z_]+/g)?.every((s) => s === 'secrets.DIGITALOCEAN_ACCESS_TOKEN')).toBe(true);
+    expect(
+      text.match(/secrets\.[A-Z_]+/g)?.every((s) => s === 'secrets.DIGITALOCEAN_ACCESS_TOKEN')
+    ).toBe(true);
   });
 
   describe('live-smoke job (Phill, 23/11/2026: Playwright on the live site after every deploy)', () => {
@@ -147,12 +158,12 @@ describe('deploy-production workflow', () => {
           .replace(/\bfailure\(\)/g, String(jobFailed))
           .replace(/\bsuccess\(\)/g, String(!jobFailed))
           .replace(/\balways\(\)/g, 'true')
-          .replace(/steps\.(\w+)\.outcome/g, (_m, id: string) => JSON.stringify(outcomes[id] ?? 'skipped'))
+          .replace(/steps\.(\w+)\.outcome/g, (_m, id: string) =>
+            JSON.stringify(outcomes[id] ?? 'skipped')
+          )
           .replace(/==/g, '===')
           .replace(/!===/g, '!==');
-        expect(cond, `unsupported expression in step "${step.name}"`).toMatch(
-          /^[\s\w"'!=&|()]+$/
-        );
+        expect(cond, `unsupported expression in step "${step.name}"`).toMatch(/^[\s\w"'!=&|()]+$/);
         const runs = Function(`return (${cond});`)() as boolean;
         if (!runs) {
           if (step.id) outcomes[step.id] = 'skipped';
@@ -169,7 +180,8 @@ describe('deploy-production workflow', () => {
     }
     const isUpload = (s: Step) =>
       Boolean((s as { uses?: string }).uses?.startsWith('actions/upload-artifact'));
-    const notChecked = (ran: string[]) => ran.some((n) => n.startsWith('Report that the live site was not checked'));
+    const notChecked = (ran: string[]) =>
+      ran.some((n) => n.startsWith('Report that the live site was not checked'));
     const rollback = (ran: string[]) => ran.some((n) => n.startsWith('Print rollback steps'));
 
     it('smoke passed but the screenshot upload failed: job is green and does not say "not checked"', () => {
@@ -202,7 +214,7 @@ describe('deploy-production workflow', () => {
 
   it('requires exactly the check names the CI workflow produces', () => {
     const ciNames = Object.values(readYaml('.github/workflows/ci.yml').jobs).map(
-      (j) => (j as { name?: string }).name,
+      (j) => (j as { name?: string }).name
     );
     for (const name of REQUIRED_CHECKS) expect(ciNames).toContain(name);
   });
@@ -214,8 +226,16 @@ describe('deploy-production workflow', () => {
 // refusal path, and require the job to fail with a plain summary line. DEPLOY_WORKFLOW_PATH points
 // them at another copy of the workflow (the Done negative control runs them against the old one).
 describe('deploy job when the gate refuses', () => {
-  type Step = { id?: string; name?: string; if?: string; run?: string; uses?: string; env?: Record<string, string> };
-  const wfPath = process.env.DEPLOY_WORKFLOW_PATH ?? join(root, '.github/workflows/deploy-production.yml');
+  type Step = {
+    id?: string;
+    name?: string;
+    if?: string;
+    run?: string;
+    uses?: string;
+    env?: Record<string, string>;
+  };
+  const wfPath =
+    process.env.DEPLOY_WORKFLOW_PATH ?? join(root, '.github/workflows/deploy-production.yml');
   const wf = parse(readFileSync(wfPath, 'utf8'));
   const steps: Step[] = wf.jobs.deploy.steps;
 
@@ -243,7 +263,13 @@ describe('deploy job when the gate refuses', () => {
         const actual = outputs[m[1]]?.[m[2]] ?? '';
         if ((actual === m[4]) !== (m[3] === '==')) continue;
         // A step on the deploy path needs GitHub, Node and DigitalOcean; the simulation stops here.
-        if (m[3] === '==' && m[4] === 'true') return { conclusion: 'reached-deploy', outputs, ran, summary: readFileSync(summary, 'utf8') };
+        if (m[3] === '==' && m[4] === 'true')
+          return {
+            conclusion: 'reached-deploy',
+            outputs,
+            ran,
+            summary: readFileSync(summary, 'utf8'),
+          };
       }
       const out = join(dir, `out-${ran.length}`);
       writeFileSync(out, '');
@@ -254,18 +280,27 @@ describe('deploy job when the gate refuses', () => {
         GITHUB_REPOSITORY: 'CleanExpo/CARSI',
       };
       for (const [k, v] of Object.entries(step.env ?? {})) env[k] = expr(String(v));
-      const result = spawnSync('bash', ['-e', '-c', expr(step.run ?? '')], { env, encoding: 'utf8' });
+      const result = spawnSync('bash', ['-e', '-c', expr(step.run ?? '')], {
+        env,
+        encoding: 'utf8',
+      });
       ran.push(step.name ?? step.id ?? '?');
       if (step.id) {
         outputs[step.id] = Object.fromEntries(
           readFileSync(out, 'utf8')
             .split('\n')
             .filter((l) => l.includes('='))
-            .map((l) => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1)]),
+            .map((l) => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1)])
         );
       }
       if (result.status !== 0) {
-        return { conclusion: 'failure', outputs, ran, summary: readFileSync(summary, 'utf8'), stdout: result.stdout };
+        return {
+          conclusion: 'failure',
+          outputs,
+          ran,
+          summary: readFileSync(summary, 'utf8'),
+          stdout: result.stdout,
+        };
       }
     }
     return { conclusion: 'success', outputs, ran, summary: readFileSync(summary, 'utf8') };
@@ -313,7 +348,7 @@ describe('deploy job when the gate refuses', () => {
       join(bin, 'doctl'),
       `#!/bin/sh\necho "$*" >> '${calls}'\n` +
         `case "$*" in "apps get "*) echo '[{"active_deployment":{"id":"dep-1","services":[{"source_commit_hash":"${live}"}]}}]' ;; *) echo dep-2 ;; esac\n`,
-      { mode: 0o755 },
+      { mode: 0o755 }
     );
     writeFileSync(join(bin, 'node'), '#!/bin/sh\nexit 0\n', { mode: 0o755 });
     const summary = join(dir, 'summary.md');
@@ -334,7 +369,11 @@ describe('deploy job when the gate refuses', () => {
         GITHUB_STEP_SUMMARY: summary,
       },
     });
-    return { status: result.status, summary: readFileSync(summary, 'utf8'), doctl: readFileSync(calls, 'utf8') };
+    return {
+      status: result.status,
+      summary: readFileSync(summary, 'utf8'),
+      doctl: readFileSync(calls, 'utf8'),
+    };
   }
 
   it('refuses before any DigitalOcean call when main moved after the checks (refusal reaches no build)', () => {
@@ -379,9 +418,15 @@ describe('evaluateRequiredChecks', () => {
   });
 
   it('uses the newest run of a re-run check', () => {
-    const failedThenPassed = [...allPass(), { id: 0, name: 'Unit Tests', status: 'completed', conclusion: 'failure' }];
+    const failedThenPassed = [
+      ...allPass(),
+      { id: 0, name: 'Unit Tests', status: 'completed', conclusion: 'failure' },
+    ];
     expect(evaluateRequiredChecks(failedThenPassed).ok).toBe(true);
-    const passedThenFailed = [...allPass(), { id: 99, name: 'Unit Tests', status: 'completed', conclusion: 'failure' }];
+    const passedThenFailed = [
+      ...allPass(),
+      { id: 99, name: 'Unit Tests', status: 'completed', conclusion: 'failure' },
+    ];
     expect(evaluateRequiredChecks(passedThenFailed).ok).toBe(false);
   });
 });
@@ -409,8 +454,13 @@ describe('mainPushRunVerdict', () => {
       run({ id: 4, event: 'workflow_dispatch' }),
     ];
     expect(mainPushRunVerdict(others, SHA).ok).toBe(false);
-    expect(mainPushRunVerdict([...others, run({ id: 5, status: 'in_progress', conclusion: null })], SHA).ok).toBe(false);
-    expect(mainPushRunVerdict([...others, run({ id: 5, conclusion: 'failure' })], SHA).ok).toBe(false);
+    expect(
+      mainPushRunVerdict([...others, run({ id: 5, status: 'in_progress', conclusion: null })], SHA)
+        .ok
+    ).toBe(false);
+    expect(mainPushRunVerdict([...others, run({ id: 5, conclusion: 'failure' })], SHA).ok).toBe(
+      false
+    );
   });
 
   it('does not count a run for another commit', () => {
@@ -418,8 +468,12 @@ describe('mainPushRunVerdict', () => {
   });
 
   it('uses the newest main push run', () => {
-    expect(mainPushRunVerdict([run({ id: 1 }), run({ id: 2, conclusion: 'failure' })], SHA).ok).toBe(false);
-    expect(mainPushRunVerdict([run({ id: 2 }), run({ id: 1, conclusion: 'failure' })], SHA).ok).toBe(true);
+    expect(
+      mainPushRunVerdict([run({ id: 1 }), run({ id: 2, conclusion: 'failure' })], SHA).ok
+    ).toBe(false);
+    expect(
+      mainPushRunVerdict([run({ id: 2 }), run({ id: 1, conclusion: 'failure' })], SHA).ok
+    ).toBe(true);
   });
 });
 
@@ -454,6 +508,205 @@ describe('healthCommit', () => {
     'returns null for %j',
     (body) => {
       expect(healthCommit(body)).toBeNull();
-    },
+    }
   );
+});
+
+describe('release key (25/12/2026: it had stopped working and a merge silently stayed off the site)', () => {
+  const steps = readYaml('.github/workflows/deploy-production.yml').jobs.deploy.steps as {
+    name?: string;
+    uses?: string;
+    run?: string;
+    with?: Record<string, string>;
+  }[];
+
+  it('passes only when DigitalOcean answers 200', () => {
+    expect(keyVerdict(200)).toMatchObject({ ok: true, code: 0 });
+    for (const status of [401, 403, 404])
+      expect(keyVerdict(status)).toMatchObject({ ok: false, code: 1 });
+    for (const status of [429, 500, 503])
+      expect(keyVerdict(status)).toMatchObject({ ok: false, code: 2 });
+  });
+
+  it('says in plain words that the key must be replaced, and where the steps are', () => {
+    expect(keyVerdict(401).message).toMatch(
+      /expired or been revoked.*Phill replaces it.*SECRETS\.md/
+    );
+  });
+
+  it('never sends or prints a key that was pasted wrongly', () => {
+    expect(keyLooksRight(`dop_v1_${'a1'.repeat(32)}`)).toBe(true);
+    const wrong = ['', undefined, 'short', `${'a'.repeat(40)}\nSECRET-LINE`, `${'a'.repeat(40)} b`];
+    for (const token of wrong) expect(keyLooksRight(token)).toBe(false);
+    const run = spawnSync('node', [join(root, 'scripts/ci/production-deploy-gate.mjs'), 'key'], {
+      encoding: 'utf8',
+      env: { PATH: process.env.PATH, DO_APP_ID: 'x', DO_TOKEN: `${'a'.repeat(40)}\nSECRET-LINE` },
+    });
+    expect(run.status).toBe(1);
+    expect(run.stdout + run.stderr).not.toContain('SECRET-LINE');
+    expect(run.stdout).toContain('pasted wrongly');
+  });
+
+  it('is checked before the release tool is installed, and that tool is a fixed version', () => {
+    const key = steps.findIndex((s) => s.run?.includes('production-deploy-gate.mjs key'));
+    const doctl = steps.findIndex((s) => s.uses?.startsWith('digitalocean/action-doctl@'));
+    expect(key).toBeGreaterThan(-1);
+    expect(doctl).toBeGreaterThan(key);
+    expect(steps[doctl].with?.version).toMatch(/^\d+\.\d+\.\d+$/);
+  });
+});
+
+describe('behindVerdict', () => {
+  const now = Date.parse('2026-12-25T06:00:00Z');
+  const OTHER = 'b18fcc4f5f024cd9e2fa1a3483be1374a27fc0ea';
+  const ago = (minutes: number) => new Date(now - minutes * 60_000).toISOString();
+  const at = (minutes: number) =>
+    behindVerdict({ mainSha: SHA, liveSha: OTHER, waitingSince: ago(minutes), now });
+
+  it('is fine only when live runs the newest merge', () => {
+    expect(behindVerdict({ mainSha: SHA, liveSha: SHA, waitingSince: null, now }).code).toBe(0);
+  });
+
+  it('gives a merge time to go live without calling it fine, then calls it behind', () => {
+    expect(at(RELEASE_GRACE_MINUTES - 1).code).toBe(3);
+    expect(at(RELEASE_GRACE_MINUTES)).toMatchObject({
+      code: 1,
+      message: expect.stringContaining('LIVE IS BEHIND'),
+    });
+  });
+
+  it('never calls an unreadable site, or an impossible time, up to date', () => {
+    expect(behindVerdict({ mainSha: SHA, liveSha: null, waitingSince: ago(5), now }).code).toBe(2);
+    expect(behindVerdict({ mainSha: SHA, liveSha: OTHER, waitingSince: null, now }).code).toBe(2);
+    expect(at(-600).code).toBe(2);
+  });
+
+  describe('the clock', () => {
+    /** `count` pushes waiting, newest first and a minute apart, then the live one. */
+    const history = (count: number) => [
+      ...Array.from({ length: count }, (_, n) => ({ head_sha: `m${n}`, created_at: ago(n + 1) })),
+      { head_sha: OTHER, created_at: ago(9000) },
+      { head_sha: 'older-than-live', created_at: ago(9999) },
+    ];
+    const pages = (runs: ReturnType<typeof history>) => async (page: number) =>
+      runs.slice((page - 1) * 100, page * 100);
+
+    it('counts from the oldest push that is not live, however many came after it', async () => {
+      expect(await oldestWaitingPush(OTHER, pages(history(1)))).toBe(ago(1));
+      expect(await oldestWaitingPush(OTHER, pages(history(100)))).toBe(ago(100));
+      expect(await oldestWaitingPush(OTHER, pages(history(251)))).toBe(ago(251));
+    });
+
+    it('cannot tell when it never meets the live version, and never guesses from half a history', async () => {
+      expect(await oldestWaitingPush('unknown', pages(history(101)))).toBeNull();
+      expect(await oldestWaitingPush('unknown', async () => history(1))).toBeNull();
+      const failing = async (page: number) => {
+        if (page > 1) throw new Error('GitHub API returned 502');
+        return history(150).slice(0, 100);
+      };
+      await expect(oldestWaitingPush(OTHER, failing)).rejects.toThrow('502');
+    });
+  });
+});
+
+describe('live-release-watch workflow', () => {
+  const wf = readYaml('.github/workflows/live-release-watch.yml');
+
+  it('reads the key only in the main-only environment, and runs each check on its own schedule', () => {
+    expect(wf.jobs.key.environment).toBe('production-deploy');
+    expect(JSON.stringify(wf.jobs.behind)).not.toContain('secrets.');
+    const crons = wf.on.schedule.map((s: { cron: string }) => s.cron);
+    for (const job of [wf.jobs.behind, wf.jobs.key]) {
+      expect(crons.some((cron: string) => job.if.includes(`'${cron}'`))).toBe(true);
+    }
+  });
+
+  it('may read merges and write issues, and nothing else', () => {
+    expect(wf.permissions).toEqual({ actions: 'read', contents: 'read', issues: 'write' });
+    for (const job of [wf.jobs.behind, wf.jobs.key]) expect(job.permissions).toBeUndefined();
+  });
+
+  const marker = (kind: string) => `<!-- carsi-release-watch:${kind} -->`;
+  const bot = 'github-actions[bot]';
+  type Issue = { number: number; login: string; body: string; pull_request?: object };
+
+  /** Runs the alert script with a stub check and a stub `gh` that records what it was asked to do. */
+  function alert(code: number, open: Issue[], ghFails = false) {
+    const dir = mkdtempSync(join(tmpdir(), 'release-alert-'));
+    const calls = join(dir, 'calls');
+    writeFileSync(calls, '');
+    const issues = open.map(({ login, ...rest }) => ({ ...rest, user: { login } }));
+    // `gh api --paginate` prints one JSON array per page.
+    writeFileSync(
+      join(dir, 'issues.json'),
+      JSON.stringify(issues.slice(0, 1)) + JSON.stringify(issues.slice(1))
+    );
+    writeFileSync(
+      join(dir, 'node'),
+      `#!/bin/sh\necho check >> '${calls}'\necho '::error::a problem'\nexit ${code}\n`,
+      {
+        mode: 0o755,
+      }
+    );
+    writeFileSync(
+      join(dir, 'gh'),
+      `#!/bin/sh\nif [ "$1 $2" = 'api --paginate' ]; then cat '${dir}/issues.json'; exit ${ghFails ? 1 : 0}; fi\n` +
+        `case "$2" in create) echo "create $6" >> '${calls}' ;; *) echo "$2 $3" >> '${calls}' ;; esac\n`,
+      { mode: 0o755 }
+    );
+    const result = spawnSync('bash', [join(root, 'scripts/ci/release-alert.sh'), 'key', 'Key'], {
+      encoding: 'utf8',
+      env: {
+        PATH: `${dir}:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin`,
+        GITHUB_REPOSITORY: 'CleanExpo/CARSI',
+        RUN_URL: 'x',
+        RETRY_SECONDS: '0',
+      },
+    });
+    const lines = readFileSync(calls, 'utf8').trim().split('\n');
+    return {
+      status: result.status,
+      checks: lines.filter((l) => l === 'check').length,
+      did: lines.filter((l) => l !== 'check'),
+    };
+  }
+  const own = { number: 8, login: bot, body: `text ${marker('key')}` };
+  const ownUnreadable = { number: 9, login: bot, body: marker('key-unreadable') };
+  const notOurs = [
+    { number: 5, login: 'CleanExpo', body: marker('key') },
+    { number: 6, login: bot, body: 'Key' },
+    { number: 7, login: bot, body: marker('key'), pull_request: {} },
+  ];
+
+  it('opens one issue for a problem, and never a second', () => {
+    expect(alert(1, notOurs)).toEqual({ status: 1, checks: 1, did: ['create Key'] });
+    expect(alert(1, [...notOurs, own])).toEqual({ status: 1, checks: 1, did: [] });
+  });
+
+  it('closes only issues it opened itself when the check passes', () => {
+    expect(alert(0, [...notOurs, own, ownUnreadable])).toEqual({
+      status: 0,
+      checks: 1,
+      did: ['close 8', 'close 9'],
+    });
+    expect(alert(0, notOurs)).toEqual({ status: 0, checks: 1, did: [] });
+  });
+
+  it('neither opens nor closes anything when it cannot read every page of issues', () => {
+    expect(alert(1, [], true)).toEqual({ status: 2, checks: 1, did: [] });
+    expect(alert(0, [own], true)).toEqual({ status: 2, checks: 1, did: [] });
+  });
+
+  it('leaves a real problem open while a new merge is still on its way', () => {
+    expect(alert(3, [own])).toEqual({ status: 0, checks: 1, did: [] });
+  });
+
+  it('tries three times, then says it cannot check, without touching the real problem', () => {
+    expect(alert(2, [own])).toEqual({
+      status: 2,
+      checks: 3,
+      did: ['create Release watch cannot check: Key'],
+    });
+    expect(alert(2, [own, ownUnreadable])).toEqual({ status: 2, checks: 3, did: [] });
+  });
 });
