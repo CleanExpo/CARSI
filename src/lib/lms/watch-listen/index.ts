@@ -17,6 +17,12 @@ const WATCH_LISTEN_COURSES: Record<string, readonly WatchListenLesson[]> = {
 };
 
 /**
+ * Lessons whose video and audio are held back; their scenario stays.
+ * PPE lesson 1 is held until its advice on smelling a chemical is re-recorded.
+ */
+const MEDIA_ON_HOLD: ReadonlySet<string> = new Set(['43f53d14-9c32-42aa-836f-f5faf4cf4752']);
+
+/**
  * Adds a lesson's video, audio and scenario without changing the stored lesson.
  * The scenario is optional: a learner can mark the lesson complete without it.
  */
@@ -29,7 +35,7 @@ export function appendWatchListen(
   if (!lesson) return resources;
 
   const out = [...resources];
-  if (!out.some((r) => r.kind === 'lesson-media')) {
+  if (!MEDIA_ON_HOLD.has(lessonId) && !out.some((r) => r.kind === 'lesson-media')) {
     const media = parseLessonMedia(lesson.media);
     if (media) out.push(media);
   }
