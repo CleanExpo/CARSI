@@ -29,8 +29,8 @@ const one = (n: number) => n.toFixed(1);
 
 export function answer(mode: string, v: V): { headline: string; detail: string } {
   if (mode === 'ach') {
-    const a = Number(one(airChanges(v.volume, v.flow))), m = clearMinutes(airChanges(v.volume, v.flow));
-    return { headline: `${one(a)} an hour`, detail: `${a >= v.plan ? 'That meets' : 'That misses'} a plan of ${v.plan}. Clearing 99% takes about ${m < 90 ? `${Math.round(m)} minutes` : `${one(m / 60)} hours`}, if the air mixes evenly and nothing new is stirred up.` };
+    const a = airChanges(v.volume, v.flow), m = clearMinutes(a), short = Math.ceil(v.volume * v.plan - v.flow);
+    return { headline: `${one(a)} an hour`, detail: `${short <= 0 ? `That meets a plan of ${v.plan}.` : `That misses a plan of ${v.plan}. You are ${short} m³/h short.`} Clearing 99% takes about ${m < 90 ? `${Math.round(m)} minutes` : `${one(m / 60)} hours`}, if the air mixes evenly and nothing new is stirred up.` };
   }
   if (mode === 'pull') {
     const p = Number(surfacePull(v.t, v.rh, v.surface).toFixed(2)), dew = one(dewPoint(v.t, v.rh));
@@ -43,7 +43,7 @@ export function answer(mode: string, v: V): { headline: string; detail: string }
     return { headline: duration(s), detail: `For a ${v.size} µm drop to fall 2.4 m. After 30 seconds it is ${at === 0 ? 'on the floor' : `still ${at.toFixed(2)} m above the floor`}.${v.size <= 10 ? ' Some drops this small can get deep into the lungs.' : ''}` };
   }
   const s = ozoneSeconds(v.volume, v.grams);
-  return { headline: duration(s), detail: `To reach 0.1 ppm, the limit in Australia and New Zealand. This much air may hold ${one(v.volume * 0.2)} mg. Run it with nobody inside.` };
+  return { headline: duration(s), detail: `To reach 0.1 ppm, the figure for workers in Australia and New Zealand. This much air may hold ${one(v.volume * 0.2)} mg. This is an average: beside the outlet it is faster. Nobody stays in.` };
 }
 
 const Txt = ({ x, y, children, a = 'start', c = SOFT, s = 15, w = 400 }: { x: number; y: number; children: ReactNode; a?: 'start' | 'middle' | 'end'; c?: string; s?: number; w?: number }) => (
@@ -87,7 +87,7 @@ function Picture({ mode, v }: { mode: string; v: V }) {
   const s = ozoneSeconds(v.volume, v.grams), end = [10, 60, 300, 1800, 7200].find((e) => s <= e * 0.6) ?? 7200, x = (t: number) => X0 + (t / end) * (X1 - X0), y = (p: number) => Y1 - (p / 0.2) * (Y1 - Y0), stop = Math.min(end, s * 2);
   return (<>
     {[0, 0.1, 0.2].map((p) => <g key={p}><line x1={X0} x2={X1} y1={y(p)} y2={y(p)} stroke={p === 0.1 ? ORANGE : GRID} strokeWidth={p === 0.1 ? 2 : 1} /><Txt x={X0 - 8} y={y(p) + 5} a="end">{p}</Txt></g>)}
-    <Txt x={X1} y={y(0.1) + 20} a="end" c={ORANGE} w={600}>Limit: 0.1 ppm</Txt>
+    <Txt x={X1} y={y(0.1) + 20} a="end" c={ORANGE} w={600}>Workers: 0.1 ppm</Txt>
     <line x1={x(0)} y1={y(0)} x2={x(stop)} y2={y((0.1 * stop) / s)} stroke={BLUE} strokeWidth="3.5" /><circle cx={x(s)} cy={y(0.1)} r="8" fill={BLUE} stroke="#fff" strokeWidth="2" />
     {[0, 0.5, 1].map((f) => <Txt key={f} x={x(f * end)} y={Y1 + 22} a="middle">{end <= 60 ? `${f * end} s` : `${(f * end) / 60} min`}</Txt>)}
     <Txt x={X0} y={22}>Ozone in the room, ppm</Txt>

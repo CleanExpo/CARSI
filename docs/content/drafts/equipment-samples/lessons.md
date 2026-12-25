@@ -11,11 +11,12 @@ An air filtration device (AFD) pulls room air through filters and blows it out c
 That is what happens to the air that goes through it. It says nothing about how much of your room's air gets there. For that, use air changes per hour (ACH): the airflow divided by the room volume.
 Use the airflow you are getting, not the number on the side. Headline figures are often measured with no ducting and clean filters. Add a loaded pre-filter and three metres of bent duct and the real figure can be far lower. Measure it, or use the maker's loaded figure.
 Know which job you have given it:
-Recirculating: cleaned air goes back into the same room. It lowers particles.
+Recirculating: cleaned air goes back into the same room. It lowers particles. Allow for what the unit misses: ask the maker for its clean air delivery rate, and use that figure instead of the airflow.
 Negative pressure: cleaned air is ducted outside, so air leaks into the work area, not out. It helps contain the work, and it needs a path for make-up air.
 
 Pulling a room negative can also pull exhaust back down a flue. Energy Safe Victoria warns that exhaust fans and poor ventilation can draw carbon monoxide from an open-flued gas heater. Find every gas appliance first and keep them off.
 What it will not do. A HEPA filter catches particles, not gases. It will not take out a solvent, ozone or most of a smell. That needs a filter made for gases, such as activated carbon. And no machine makes up for leaving the source in place.
+Power: check the machine, plug and leads, use a safety switch, and keep connections out of the wet. If water has reached the wiring, an electrician checks it first.
 
 ## See it
 [PICTURE: A blue air filtration unit in a sheeted room. Orange specks stream from the far wall into its grille and a ribbed duct carries clean air out through the wall.] CARSI 3D model, not a site photo. Dirty air goes in through the grille. Clean air leaves through the duct.
@@ -36,14 +37,14 @@ The 276 comes from the CDC's clearance formula. It assumes the air mixes perfect
 
 ## Field download
 Measure the room. Length × width × height is the volume.
-Get the real airflow: loaded filter, duct on.
+Get the real airflow: loaded filter, duct on. Recirculating? Use the clean air delivery rate.
 Airflow ÷ volume is your air changes. Compare it with the plan.
 Gas heaters and hot water off before you pull the room negative.
 Log the filter change, the airflow and the pressure reading at each visit.
 
 
 ## Check yourself
-A unit is delivering 500 m³ an hour in a room of 100 m³. How many air changes, and roughly how long to clear 99%?
+A unit ducted outside is pulling 500 m³ an hour from a room of 100 m³. How many air changes, and roughly how long to clear 99%?
 Five an hour. 276 ÷ 5 is about 55 minutes, if the air mixes well and nothing new is stirred up.
 The room still smells of solvent after four hours with a HEPA unit running. Is the unit faulty?
 Probably not. HEPA catches particles, not gases. Find the source, ventilate if it is safe, and use a filter made for gases.
@@ -56,6 +57,8 @@ US CDC, Guidelines for Environmental Infection Control, appendix B: Air (https:/
 US EPA, What is a HEPA filter? (https://www.epa.gov/node/217607). Read 25/12/2026.
 US EPA, Guide to Air Cleaners in the Home (https://www.epa.gov/node/274846). Read 25/12/2026.
 Energy Safe Victoria, Open-flued gas heaters and ventilation (https://www.energysafe.vic.gov.au/community-safety/frequently-asked-questions/open-flued-gas-space-heaters). Read 25/12/2026.
+WorkSafe Queensland, Staying safe after the floods (https://www.worksafe.qld.gov.au/news-and-events/newsletters/esafe-newsletters/esafe-editions/esafe/april-2025/staying-safe-after-the-north-west-and-western-queensland-floods). Read 25/12/2026.
+WorkSafe New Zealand, Safety with electricity and gas after a natural event or emergency (https://www.worksafe.govt.nz/topic-and-industry/natural-events-and-emergencies/safety-with-electricity-and-gas-after-a-natural-event-or-emergency/). Read 25/12/2026.
 Worked figures are CARSI arithmetic at sea-level pressure. The jobs and people are invented examples.
 
 
@@ -79,7 +82,8 @@ Lift or move anything that shades the surface from the air.
 
 Two things set the pull: how warm the wet surface is, and how much water is already in the air. The fan's job is to keep that pull working by never letting damp air settle. Evaporation cools a wet surface, so a wet floor usually sits below room temperature. Measure it. A cold floor pulls far less than the room reading suggests.
 More fans are not always better. Every one adds water to the air, which something else must remove. Every one adds heat, because all the electricity it uses ends up as warmth in the room. And as the material dries, the water has to come from deeper inside, so extra wind at the surface does less and less.
-Do not switch on until you know what the water is. The US EPA says not to use fans until you have established that the water is clean or sanitary. The same goes for visible mould: contain it first. A fan does not ask what it is blowing around. If water has reached the wiring or outlets, have an electrician check them first.
+Do not switch on until you know what the water is. The US EPA says not to use fans until you have established that the water is clean or sanitary. Never blow air across mould or dirty water. Those need assessing, containing and removing first, under the remediation plan. A fan does not ask what it is blowing around.
+Power: if water has reached the wiring or outlets, an electrician checks them first. Look over each machine, plug and lead. Use a safety switch, add up the load on each circuit, and keep connections out of the wet.
 
 ## See it
 [PICTURE: An air mover on wet floorboards lays streams of air along the floor and up a wet wall. Water drops are carried away, except in the back corner where they collect.] CARSI 3D model, not a site photo. The air sweeps the damp layer off the floor and up the wall. The far corner is missed.
@@ -98,7 +102,7 @@ The room reading alone suggested 1.49 kPa of pull. The floor was getting less th
 So turn the fans down off the ceiling and lay the air along the floor. Same four machines, now doing the job.
 
 ## Field download
-Water known to be clean, no visible mould, power checked. Then switch on.
+Water known to be clean, no mould in the airstream, power and leads checked. Then switch on.
 Low and along the surface, never at the ceiling.
 One circuit. Feel for still air in the corners.
 Read the wet surface temperature, not only the room.
@@ -131,7 +135,7 @@ By the end you can choose between the two, and set a desiccant up so the water a
 
 ## On the job
 July in Christchurch. A subfloor at 10 °C and 85% RH. The refrigerant dehumidifier has run all night. There is ice on the coil and half a cup in the tank.
-The owner asks if it is broken. It is not. It is the wrong machine.
+The owner asks if it is broken. Maybe not. It may just be the wrong machine for a space this cold.
 
 ## The idea
 A refrigerant machine makes a coil colder than the dew point, so water condenses on it. In a cold space the dew point is already low, so the coil has to go near or below freezing, and it ices. ASHRAE warns of freezing when a room is below about 18 °C and 60% RH.
@@ -142,7 +146,9 @@ Reactivation air: small, out hot and soaking wet. This carries the water away. I
 
 Leave that wet duct inside and you have built a very expensive way of moving water around a room.
 Reach for a desiccant when the space is cold, when you need very dry air for dense materials such as hardwood or concrete, or when a refrigerant machine is icing up. Stay with a refrigerant when the room is warm and damp. It usually costs less to run, because a desiccant must heat its wheel.
-Watch the dry end. Very dry, warm air can shrink timber, open joints and crack finishes. Keep checking the material and slow down as you near the goal. And the reactivation duct is hot: keep it clear of anything that can burn, and do not point it at people, plants or a neighbour's window.
+Watch the dry end. Very dry, warm air can shrink timber, open joints and crack finishes. Keep checking the material and slow down as you near the goal. 
+Set the wet duct up properly. It is hot and soaking inside. Use the heat-rated duct the maker specifies, fixed in place, sloping so that water drains away from the machine. Keep it clear of anything that can burn, and end it away from people and air intakes.
+Watch for gas. If the machine takes its reactivation air from inside and blows it outside, it pulls the building negative, just like an extraction fan. That can draw carbon monoxide back down an open flue. Find gas appliances first, keep them off, and let replacement air in.
 
 ## See it
 [PICTURE: A desiccant dehumidifier with clear sides. Damp blue air enters a honeycomb wheel from the right, warm dry air leaves on the left, and a glowing slice of the wheel feeds hot air into a duct that runs out through the wall.] CARSI 3D model, not a site photo. Two air streams, one wheel. The hot, wet stream must go outside.
@@ -159,12 +165,13 @@ Dry air each hour | 500 ÷ 0.81 | 617 kg/h |
 Water removed each hour | 617 × 3.6 = 2,221 g | 2.2 L/h | 
 Water removed each day | 2.221 × 24, if conditions hold | 53 L/day | 
 That is 53 litres a day out of air at 10 °C, going out through the duct as vapour. There is no tank to show the owner, so show them these two readings.
-The dew point down there was 7.6 °C. A refrigerant coil would have to sit well below that, which is why it froze.
+The dew point down there was 7.6 °C. A coil has to be colder than that to catch water, which leaves little room above freezing. Before you swap a machine, check that its filter is clean, its defrost works and the maker rates it for this temperature.
 
 ## Field download
 Cold space, dense material or an icing coil? Think desiccant.
 Find both air streams. Label the wet one.
-Duct the wet, hot air outside, clear of people and anything that can burn.
+Wet duct: heat-rated, fixed, sloping to drain, ending outside and clear of people and anything that can burn.
+Gas appliances found and off. Replacement air can get in. Power and leads checked.
 Read g/kg in and out. There is no tank to check.
 Check timber daily. Ease off as it nears the goal.
 
@@ -181,13 +188,17 @@ A refrigerant machine needs a cold coil. A desiccant needs a way out. Get the we
 ## Sources for this lesson
 ASHRAE Handbook, HVAC Systems and Equipment, chapter 25: Mechanical dehumidifiers (https://handbook.ashrae.org/Handbooks/S20/IP/s20_ch25/s20_ch25_ip.aspx). Read 25/12/2026.
 US Department of Energy, Thermally activated desiccant technology (https://www.energy.gov/sites/prod/files/2013/11/f4/thermally_activated_dessicantstatus.pdf). Read 11/12/2026.
+Munters, dehumidifier manual: ducting for wet air (https://manualshive.com/en/manual/munters/mcs300/1856915?page=11). Read 25/12/2026.
+Energy Safe Victoria, Open-flued gas heaters and ventilation (https://www.energysafe.vic.gov.au/community-safety/frequently-asked-questions/open-flued-gas-space-heaters). Read 25/12/2026.
 Which? Trusted Traders, How does a dehumidifier work? (https://trustedtraders.which.co.uk/reviews/dehumidifiers/article/how-does-a-dehumidifier-work-aynpr9t2A2ku). Read 25/12/2026.
 US National Weather Service, Vapor pressure calculation (https://www.weather.gov/media/epz/wxcalc/vaporPressure.pdf). Read 11/12/2026.
 US National Weather Service, Mixing ratio calculation (https://www.weather.gov/media/epz/wxcalc/mixingRatio.pdf). Read 11/12/2026.
+WorkSafe Queensland, Staying safe after the floods (https://www.worksafe.qld.gov.au/news-and-events/newsletters/esafe-newsletters/esafe-editions/esafe/april-2025/staying-safe-after-the-north-west-and-western-queensland-floods). Read 25/12/2026.
+WorkSafe New Zealand, Safety with electricity and gas after a natural event or emergency (https://www.worksafe.govt.nz/topic-and-industry/natural-events-and-emergencies/safety-with-electricity-and-gas-after-a-natural-event-or-emergency/). Read 25/12/2026.
 Worked figures are CARSI arithmetic at sea-level pressure. The jobs and people are invented examples.
 
 
-CALCULATORS: [{"kind": "psychrometric-practice", "label": "Put it through its paces", "mode": "removal", "task": "Start with the cold subfloor. Compare it with the same machine in a warm room, then with the wet duct left indoors.", "names": ["In", "Out"], "presets": [{"label": "Cold subfloor", "values": {"t": 10, "rh": 85, "t2": 30, "rh2": 11, "airflow": 500}}, {"label": "Warm room", "values": {"t": 26, "rh": 62, "t2": 45, "rh2": 11, "airflow": 500}}, {"label": "Wet duct left inside", "values": {"t": 20, "rh": 95, "t2": 40, "rh2": 22, "airflow": 500}}]}]
+CALCULATORS: [{"kind": "psychrometric-practice", "label": "Put it through its paces", "mode": "removal", "task": "Start with the cold subfloor. Compare it with a warm room, then with a job that is nearly dry. The answer is water taken from the air stream. If the wet duct ends indoors, the building has lost none of it.", "names": ["In", "Out"], "presets": [{"label": "Cold subfloor", "values": {"t": 10, "rh": 85, "t2": 30, "rh2": 11, "airflow": 500}}, {"label": "Warm room", "values": {"t": 26, "rh": 62, "t2": 45, "rh2": 11, "airflow": 500}}, {"label": "Nearly dry", "values": {"t": 20, "rh": 40, "t2": 36, "rh2": 10, "airflow": 500}}]}]
 
 # How long does it hang in the air?
 Group: Chemical application: spray, mist, fog, ozone and hydroxyl
@@ -198,28 +209,29 @@ A smoke-affected unit on the Gold Coast. The property manager has read that fogg
 Before you touch a machine, you need two answers. What does this put in the air? And how long does it stay there?
 
 ## The idea
-Every one of these devices puts a chemical into the air. What changes is the size of what comes out, and size decides how long it hangs.
+Every one of these devices puts a chemical into the air. What changes is the size of the drops, and size decides how long they hang.
 Device | What it makes | In the air | 
-Trigger or pump spray | Large drops, mostly 100 µm and up | Seconds | 
-Electrostatic sprayer | Charged drops that are drawn to surfaces | Seconds to minutes | 
-Mister | Fine drops, often around 50 µm | About half a minute, still air | 
-Fogger, dry fogger, thermal fogger | About 10 µm and smaller | Many minutes to hours | 
+Trigger or pump spray | Mostly large drops | Seconds | 
+Electrostatic sprayer | Charged drops, drawn to surfaces. They can still miss hidden faces. | Seconds to minutes | 
+Mister or cold fogger | Fine drops of mixed sizes | Seconds to many minutes | 
+Thermal or dry fogger | Very fine drops | Minutes to hours | 
 Ozone generator | A reactive gas | Never settles | 
 Hydroxyl generator | Short-lived radicals, plus whatever they form | While running, and after | 
-Some drops of 10 µm and smaller can get deep into your lungs. "Dry" fog is not dry chemical. It is drops too small to wet your hand. And water-based drops dry out as they fall, so they shrink and hang even longer than the chart says.
-These sizes are a guide. Your device's manual gives the real figure.
-Five steps, in this order:
-Remove the source and clean. No device works through soot, soil or wet, mouldy lining.
-Read the label. It must allow that way of applying it. The US EPA says that if a label has no directions for a method, no one has checked that it is safe or that it works that way.
-Read the safety data sheet. It sets the respirator and gloves.
-Everyone out. The UK safety regulator says to clear the area of people before you start. That includes pets and the tenant behind the door.
-Ventilate, then prove it. Go back in when the label time has passed and, for a gas, when your meter says so. Not when you cannot smell it.
+The name on the machine does not tell you the drop size. A US study of sprayers and foggers found most had a middle size of 40 µm or more. Every machine makes a mix, so ask the maker for the figures with your nozzle and product. Some drops of 10 µm and smaller can get deep into your lungs. And water-based drops shrink as they dry, so they hang longer still.
+Six steps, in this order:
+Clean first. No device works through soot, soil or wet, mouldy lining.
+Is it allowed? The label must cover that way of applying it. In Australia, a disinfectant that claims to kill viruses, spores or fungi must be listed with the TGA. In New Zealand, a hazardous product needs approval through the EPA.
+Could it burn? A fine mist of a flammable product can ignite. Check the product and the machine, and remove flames, sparks and hot surfaces. If it is flammable and the maker does not approve that exact use, stop.
+Where will it go? Find shared ducts, gaps and the unit next door. Isolate air systems that would spread it. Plan how you will air the place afterwards without walking through it.
+What could you breathe? Read the safety data sheet, then think about this job: how much, how long, how fine. A dust mask does not stop a gas. A tight-fitting respirator needs a fit test, and a seal check every time.
+Everyone out, then prove it is safe. People and pets leave. Keep the surface wet for the time on the label, and wipe or rinse where it says to. Air it out. Nobody comes back until a competent person confirms it is safe.
 
-Ozone has a hard limit. In Australia the peak limit is 0.1 ppm (0.2 mg/m³), and the list that took effect on 1 December 2026 kept it there. In New Zealand the ceiling is also 0.1 ppm. It must not be passed at any time. Hydroxyl is often sold as safe with people home. A 2021 study of a commercial unit in an office measured new chemicals and particles forming while it ran. Until your supplier shows you test results for your unit, keep people out.
+Ozone. Nobody stays in the room, respirator or not. In Australia the workplace peak limit is 0.1 ppm (0.2 mg/m³), and the list that began on 1 December 2026 kept it there. WorkSafe New Zealand gives the same figure as guidance. Those are limits for workers. They do not prove a home is safe for a child or someone with asthma. Ozone also leaves other chemicals behind, and an ozone meter cannot see them.
+Hydroxyl is often sold as safe with people home. A 2021 study of a commercial unit in an office measured new chemicals forming while it ran. A brochure does not settle it. Keep people out unless a competent person has assessed that unit in that building.
 
 ## See it
-[PICTURE: Four tall clear columns labelled spray 100 micrometres, mist 50, fog 10 and ozone gas. Drops lie at the bottom of the first two. The fog and the gas still fill their columns.] CARSI 3D model, not a site photo. Thirty seconds after release in still air: spray, mist, fog and gas.
-The four columns in the picture were filled at the same moment, 30 seconds ago. The spray has landed. Most of the mist has landed. The fog has fallen nine centimetres. The gas is not going to land at all.
+[PICTURE: Four tall clear columns labelled spray 100 micrometres, mist 50, fog 10 and ozone gas. Drops lie at the bottom of the first two. The fog and the gas still fill their columns.] CARSI 3D model, not a site photo. Thirty seconds after release in still air. Example drop sizes: real machines make a mix.
+The four columns in the picture were filled at the same moment, 30 seconds ago. The 100 µm drops have landed. Most of the 50 µm drops have too. The 10 µm drops have fallen nine centimetres. The gas is not going to land at all. Real machines make a mix of sizes.
 [PICTURE: time for a drop to fall 2.4 m in still air. 100 µm takes 10 seconds, 50 µm 34 seconds, 10 µm 13 minutes, 1 µm about 19 hours.] Diagram: time for a drop to fall 2.4 m in still air. 100 µm takes 10 seconds, 50 µm 34 seconds, 10 µm 13 minutes, 1 µm about 19 hours.
 
 ## Do it in metric
@@ -229,37 +241,45 @@ Room volume | 5 × 4 × 2.4 | 48 m³ |
 Ozone allowed in that air | 48 × 0.2 mg | 9.6 mg | 
 What the unit makes | 10,000 mg ÷ 3,600 s | 2.8 mg each second | 
 Time to reach the limit | 9.6 ÷ 2.8 | 3.5 seconds | 
-Three and a half seconds, if it mixes evenly and none is used up. In a real room some is, so allow a little longer. It makes no difference to the rule: nobody is in there, and nobody walks in to switch it off. Use a timer or a switch outside.
-And the tenant? A bedroom door is not a seal. She leaves, and she comes back when the label time has passed and the air has been checked.
+Three and a half seconds, as an average for the whole room. Beside the outlet it is faster. Never use this sum to decide how long someone can stay. It shows why nobody can. Use a timer or a switch outside, and watch for ozone leaking into the hall and the unit next door.
+And the tenant? A bedroom door is not a seal. She leaves, and she comes back when a competent person has confirmed it is safe.
 
 ## Field download
 Source out and surfaces cleaned first.
-Label allows this way of applying it? If not, stop.
-SDS read. Right respirator, gloves and eye protection on.
-People and pets out, doors signed, vents and air conditioning off.
-Remote switch or timer for ozone. Meter in hand before anyone goes back in.
-Log product, batch, dilution, device, time in, time out and the reading at re-entry.
+Product allowed here, and the label covers this way of applying it? If not, stop.
+Fire check done: product, machine, flames, sparks, hot surfaces.
+Shared ducts, gaps and neighbours checked. Plan made for airing it out.
+Respirator chosen for this job, fit-tested, seal checked. Gloves and eye protection on.
+People and pets out, doors signed. Ozone runs from a switch or timer outside.
+Contact time held. Hidden faces checked. Wiped or rinsed where the label says.
+Safe to return confirmed by a competent person. Log product, batch, dilution, device, times and readings.
 
 
 ## Check yourself
 The label says "apply with cloth, mop or coarse spray". The client wants it fogged. What do you tell them?
 No. The label does not cover fogging, so no one has shown it is safe or effective that way. Use it as labelled, or choose a product that is labelled for fogging.
 You cannot smell ozone any more. Is it safe to let people back in?
-Not proven. Your nose gets used to it. Use a meter, and check the reading against the limit before anyone returns.
+Not proven. Your nose gets used to it, and an ozone meter cannot see what the ozone turned into. Air the place out, take readings, and have a competent person confirm it before anyone returns.
 
 ## Takeaway
-Size decides how long it hangs. The label decides whether you may use it at all. Nobody breathes it but you, and only through the right respirator.
+Size decides how long it hangs. The label and the law decide whether you may use it. Nobody stays in with ozone, and nobody comes back until it is proved safe.
 
 ## Sources for this lesson
+Wood and others (2021), PLoS ONE: electrostatic sprayers and foggers for disinfectants (https://pmc.ncbi.nlm.nih.gov/articles/PMC8483385). Read 25/12/2026.
 US EPA, Particulate matter basics (https://www.epa.gov/node/146881/). Read 25/12/2026.
 US EPA, Can I apply a product using a method that is not on the label? (https://www.epa.gov/node/245439). Read 25/12/2026.
+Therapeutic Goods Administration, Disinfectants and specific claims (https://tga.gov.au/node/289498). Read 25/12/2026.
+WorkSafe New Zealand, About hazardous substances (https://www.worksafe.govt.nz/topic-and-industry/hazardous-substances/about-hazardous-substances/). Read 25/12/2026.
+WorkSafe Queensland, Controlling fire and explosion risks (https://www.worksafe.qld.gov.au/injury-prevention-safety/hazardous-chemicals/managing-hazchem-risks/fire-and-explosion-risks). Read 25/12/2026.
 UK Health and Safety Executive, SR3: Fogging and misting using space sprayers (https://www.hse.gov.uk/PUBNS/guidance/sr03.pdf). Read 25/12/2026.
 US CDC (archived), Use of electrostatic sprayers, foggers and similar devices (https://archive.cdc.gov/www_cdc_gov/coronavirus/2019-ncov/php/eh-practitioners/sprayers.html). Read 25/12/2026.
+WorkSafe New Zealand, Respirators: advice for workers (https://worksafe.govt.nz/topic-and-industry/respiratory-protective-equipment/rpe-advice-for-workers/). Read 25/12/2026.
 Safe Work Australia, Workplace exposure limits for airborne contaminants, November 2026 (https://www.safeworkaustralia.gov.au/sites/default/files/2026-11/workplace-exposure-limits-amended-november-2026.pdf). Read 25/12/2026.
 WorkSafe Victoria, Ozone exposure safety alert (https://www.worksafe.vic.gov.au/safety-alerts/ozone-exposure). Read 02/11/2026.
 WorkSafe New Zealand, Workplace exposure standard for ozone (https://www.worksafe.govt.nz/topic-and-industry/monitoring/workplace-exposure-standards-and-biological-exposure-indices/all-substances/view/ozone). Read 02/11/2026.
+WorkSafe New Zealand, Workplace exposure standards: legal requirements (https://www.worksafe.govt.nz/topic-and-industry/monitoring/workplace-exposure-standards-and-biological-exposure-indices/regulations-legal-requirements-and-rights/). Read 25/12/2026.
 Environmental Science and Technology Letters (2021), byproducts from a hydroxyl generator in an office (https://doi.org/10.1021/acs.estlett.1c00416). Read 02/11/2026.
 Worked figures are CARSI arithmetic at sea-level pressure. The jobs and people are invented examples.
 
 
-CALCULATORS: [{"kind": "psychrometric-practice", "label": "Watch a drop fall", "mode": "drop", "task": "Start with a spray, then a fog. Ceiling height is 2.4 m and the air is still. Real rooms have draughts, which keep small drops up for longer.", "names": ["In", "Out"], "presets": [{"label": "Spray", "values": {"size": 100}}, {"label": "Mist", "values": {"size": 50}}, {"label": "Fog", "values": {"size": 10}}, {"label": "Dry fog", "values": {"size": 5}}]}, {"kind": "psychrometric-practice", "label": "Time to the ozone limit", "mode": "ozone", "task": "Change the room and the generator. The answer assumes even mixing and no ozone used up.", "names": ["In", "Out"], "presets": [{"label": "Unit living room", "values": {"volume": 48, "grams": 10}}, {"label": "Car cabin", "values": {"volume": 4, "grams": 5}}, {"label": "Whole house", "values": {"volume": 400, "grams": 10}}]}]
+CALCULATORS: [{"kind": "psychrometric-practice", "label": "Watch a drop fall", "mode": "drop", "task": "Start at 100 µm, then try 10. The air is still and the drop starts at 2.4 m. Real rooms have draughts, so never use this to decide when a room is safe.", "names": ["In", "Out"], "presets": [{"label": "100 µm", "values": {"size": 100}}, {"label": "50 µm", "values": {"size": 50}}, {"label": "10 µm", "values": {"size": 10}}, {"label": "5 µm", "values": {"size": 5}}]}, {"kind": "psychrometric-practice", "label": "Time to the ozone limit", "mode": "ozone", "task": "Change the room and the generator. The answer is a room average. It is faster beside the outlet. It is never a time that someone can stay.", "names": ["In", "Out"], "presets": [{"label": "Unit living room", "values": {"volume": 48, "grams": 10}}, {"label": "Car cabin", "values": {"volume": 4, "grams": 5}}, {"label": "Whole house", "values": {"volume": 400, "grams": 10}}]}]

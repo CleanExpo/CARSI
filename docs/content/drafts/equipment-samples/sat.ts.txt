@@ -1,0 +1,1 @@
+export const saturationPressure = (t: number) => 6.11 * 10 ** ((7.5 * t) / (237.3 + t));
