@@ -2,7 +2,7 @@
   "version": 1,
   "status": "DRAFT — NOT PUBLISHED — SME REVIEW REQUIRED",
   "courseSlug": "level-2-mould-remediation",
-  "note": "DRAFT end-of-course assessment authored for RA-7001. Every question is grounded in this course's newly authored lesson bodies (data/wordpress-export/courses.json) and paraphrases/applies ANSI/IICRC S520:2024 with clause citations — it does not reproduce the Standard's copyrighted text. Australian English, metric units and AS/NZS context. sourceRef is a review aid only and is not consumed by the seed script. DO NOT seed or publish until a qualified subject-matter expert has reviewed both the course content and these questions for technical accuracy. Structured identically to data/seed/floor-care-quizzes.json. This course carries no IICRC CECs (pending IICRC approval).",
+  "note": "DRAFT end-of-course assessment, superseded by data/seed/level-2-mould-remediation-30ee3492-quiz.json, which is the course's quiz file. Its 12 questions are copies of questions 1 to 12 in that file's final check. Original CARSI questions; no standard text. DO NOT seed or publish. This course claims no CEC hours.",
   "quizzes": [
     {
       "quizId": "8050b8f0-97a5-4b2f-bf35-5305516b8b33",
@@ -12,148 +12,160 @@
       "attemptsAllowed": 3,
       "questions": [
         {
-          "questionText": "What is the right way to deal with mould that has grown into porous material?",
+          "questionText": "What is a goose-neck seal?",
           "options": [
-            "Wipe the surface, then paint over it",
-            "Remove it under containment and controlled conditions",
-            "Spray it and leave it in place",
-            "Ignore it until it spreads further"
+            "Fold the top once and leave it",
+            "Tie a loose knot in the top",
+            "Twist the neck, fold it, tape it",
+            "Staple the top of the bag shut"
           ],
-          "correctIndex": 1,
+          "correctIndex": 2,
           "points": 1,
-          "sourceRef": "Course module 1; S520:2024 §1.1–§1.5"
+          "explanation": "Twist the neck of the bag, fold it over and tape it. It gives a seal that will not open when the bag is carried.",
+          "sourceRef": "Live quiz, final check, question 1"
         },
         {
-          "questionText": "Why does physically removing mould-affected porous material take priority over treating it in place?",
+          "questionText": "Where is the outside of a waste bag cleaned before it leaves?",
           "options": [
-            "Because chemicals are more expensive than demolition",
-            "Because remediation physically removes the contamination rather than treating it in place",
-            "Because insurers will not pay for cleaning",
-            "Because antimicrobials are banned in Australia"
+            "In the van",
+            "In the airlock",
+            "In the kitchen",
+            "At the tip"
           ],
           "correctIndex": 1,
           "points": 1,
-          "sourceRef": "Course module 5; S520:2024 §1.4, §9.3.7"
+          "explanation": "In the airlock, HEPA vacuum and damp wipe the outside of the bag, then put it in a second clean bag and seal it. Nothing leaves the containment dirty on the outside.",
+          "sourceRef": "Live quiz, final check, question 2"
         },
         {
-          "questionText": "For respiratory protection on a residential mould job in Australia, which standards govern selection/use and the device itself?",
+          "questionText": "You paused work because of suspect asbestos. Can that material go in the mould waste bags?",
           "options": [
-            "OSHA 1910 and NIOSH 42 CFR 84",
-            "AS/NZS 1715 (selection, use, maintenance) and AS/NZS 1716 (the respiratory device)",
-            "AS/NZS 4849.1 and AS 1668.2",
-            "AS/NZS 3760 and AS 3000"
+            "Only the small pieces",
+            "No, asbestos rules apply",
+            "Yes, if double-bagged first",
+            "Yes, if wetted first"
           ],
           "correctIndex": 1,
           "points": 1,
-          "sourceRef": "Course module 2; AS/NZS 1715 / AS/NZS 1716"
+          "explanation": "Asbestos waste is never mixed with mould waste. It is handled under asbestos rules by people licensed or competent to do so.",
+          "sourceRef": "Live quiz, final check, question 3"
         },
         {
-          "questionText": "What is the purpose of running an air filtration device to create negative air pressure inside a containment?",
+          "questionText": "Your crew says the room looks clean. Is that the clearance?",
           "options": [
-            "To dry the structure faster",
-            "To keep contaminated air moving into the work area rather than escaping into clean parts of the home",
-            "To heat the work area for the technicians",
-            "To satisfy the insurer's paperwork only"
+            "Yes, a visual check is enough",
+            "Yes, if the client agrees too",
+            "Yes, if photos are taken too",
+            "No, it is your check only"
           ],
-          "correctIndex": 1,
+          "correctIndex": 3,
           "points": 1,
-          "sourceRef": "Course module 4; S520:2024 §9.1.3, §9.2"
+          "explanation": "Looking clean is one part of your crew's own check, with the cloth wipe, odour and dryness checks. Where an independent check is needed, the assessor reports against the pass criteria agreed before work started, and the clearance is the written result.",
+          "sourceRef": "Live quiz, final check, question 4"
         },
         {
-          "questionText": "Under Australian WHS law, how must risks on a mould job be managed?",
+          "questionText": "Who should verify a job with a newborn returning to the room?",
           "options": [
-            "Only if the client requests it",
-            "So far as is reasonably practicable, following the hierarchy of controls",
-            "By transferring all liability to the occupant",
-            "By relying on PPE alone with no risk assessment"
+            "The client's neighbour or friend",
+            "The insurer's call centre staff",
+            "The remediation crew's own supervisor",
+            "An independent assessor"
           ],
-          "correctIndex": 1,
+          "correctIndex": 3,
           "points": 1,
-          "sourceRef": "Course module 2; WHS Act 2011 and Regulations"
+          "explanation": "With a vulnerable occupant, verification should be done by an independent assessor who was not involved in the remediation.",
+          "sourceRef": "Live quiz, final check, question 5"
         },
         {
-          "questionText": "Which cleaning approach suits salvageable non-porous surfaces and framing?",
+          "questionText": "Verification fails. What happens to the containment?",
           "options": [
-            "Painting over the mould with a sealer",
-            "HEPA vacuuming to capture residue, followed by damp wiping with detergent solution",
-            "Dry brushing the mould off into the room air",
-            "Fogging the room with bleach and leaving it sealed"
+            "It is replaced with new film",
+            "It moves into the next room",
+            "It stays up while you re-clean",
+            "It comes down straight away, today"
           ],
-          "correctIndex": 1,
+          "correctIndex": 2,
           "points": 1,
-          "sourceRef": "Course module 6; S520:2024 §9.3.8, §9.1.5"
+          "explanation": "Keep the containment and air scrubber in place until verification passes. If it fails, clean again and re-verify.",
+          "sourceRef": "Live quiz, final check, question 6"
         },
         {
-          "questionText": "What is the correct view of antimicrobials and fungicidal/mould-resistant coatings?",
+          "questionText": "Which job-file note is most useful months later?",
           "options": [
-            "They replace the need for physical removal",
-            "They have a limited, defined role and are never a substitute for physical removal or moisture correction",
-            "They should be applied to every surface as the primary treatment",
-            "They permanently prevent all future mould regardless of moisture"
+            "\"Client was happy at the end\"",
+            "\"Bad mould, cleaned it all up\"",
+            "\"Board back 1.44 m², photo 07\"",
+            "\"Big job, took quite a while\""
           ],
-          "correctIndex": 1,
+          "correctIndex": 2,
           "points": 1,
-          "sourceRef": "Course module 6; S520:2024 §2.1.2, §2.2"
+          "explanation": "Measured facts with photo references answer questions months later. Vague notes do not.",
+          "sourceRef": "Live quiz, final check, question 7"
         },
         {
-          "questionText": "A reverse-cycle split system served the affected room. What should you do?",
+          "questionText": "The cause is a shower seal outside your scope. What do you do at handover?",
           "options": [
-            "Run it on high to dry the room quickly",
-            "Isolate or shut it down during works, protect/seal returns and supplies, and assess whether it is contaminated",
-            "Ignore it — HVAC is out of scope for mould work",
-            "Remove it and dispose of it in every case"
+            "Fix it without asking anyone",
+            "Say nothing about it, ever",
+            "Tell the client in writing",
+            "Mention it to the neighbour"
           ],
-          "correctIndex": 1,
+          "correctIndex": 2,
           "points": 1,
-          "sourceRef": "Course module 7; S520:2024 §10.2, §10.2.3"
+          "explanation": "If the cause is a maintenance or building issue outside your work, say so plainly and in writing at handover, and keep the note in the file.",
+          "sourceRef": "Live quiz, final check, question 8"
         },
         {
-          "questionText": "Principle §1.5 is 'prevent recontamination'. In practice, how is it delivered?",
+          "questionText": "When should the job file be built?",
           "options": [
-            "By applying two coats of fungicidal paint",
-            "By correcting the moisture source and drying the structure to a stable, dry state, verified with moisture readings",
-            "By running an ozone generator overnight",
-            "By sealing the room permanently"
+            "While the work is happening",
+            "After the invoice is paid",
+            "Only when someone asks later",
+            "At the end of year"
           ],
-          "correctIndex": 1,
+          "correctIndex": 0,
           "points": 1,
-          "sourceRef": "Course module 8; S520:2024 §1.5"
+          "explanation": "Build the job file as you go. Records made at the time are accurate and are the evidence if the job is questioned.",
+          "sourceRef": "Live quiz, final check, question 9"
         },
         {
-          "questionText": "What does post-remediation verification confirm?",
+          "questionText": "What is the main difference between Level 1 and Level 2 mould work?",
           "options": [
-            "That the invoice has been paid",
-            "That the work area has been returned to Condition 1",
-            "That no spores exist anywhere in the building",
-            "That the containment was the correct colour"
+            "Level 2 growth is inside material",
+            "Level 2 never needs any containment",
+            "Level 2 jobs are always commercial",
+            "Level 2 uses only chemical products"
           ],
-          "correctIndex": 1,
+          "correctIndex": 0,
           "points": 1,
-          "sourceRef": "Course module 9; S520:2024 §9.3.13, §12"
+          "explanation": "Level 2 starts when growth has colonised the material itself, which changes the scope and the controls.",
+          "sourceRef": "Live quiz, final check, question 10"
         },
         {
-          "questionText": "When independent post-remediation verification is used, who should carry it out?",
+          "questionText": "Put these in order: drying, removal, verification, containment.",
           "options": [
-            "The technician who performed the remediation",
-            "An Indoor Environmental Professional who did not perform the remediation, providing an arm's-length clearance",
-            "The occupant, using a home test kit",
-            "Anyone, provided they take a photo"
+            "Drying, containment, removal, verification",
+            "Containment, removal, drying, verification",
+            "Removal, containment, verification, drying",
+            "Verification, drying, removal, containment"
           ],
           "correctIndex": 1,
           "points": 1,
-          "sourceRef": "Course module 9; S520:2024 §7.1, §12"
+          "explanation": "Containment goes up first, then removal and cleaning, then drying to the goal, then verification. Containment stays until verification passes.",
+          "sourceRef": "Live quiz, final check, question 11"
         },
         {
-          "questionText": "Which document set best closes out a residential job?",
+          "questionText": "Which is the best evidence that drying is working?",
           "options": [
-            "A single after photo",
-            "Scope, before/after photos, moisture logs, equipment used and the verification result",
-            "A verbal summary to the occupant only",
-            "The insurer's claim number written on the invoice"
+            "Litres, g/kg and readings all falling",
+            "The client says it feels drier",
+            "The air movers are running loudly",
+            "The room smells of cleaning product"
           ],
-          "correctIndex": 1,
+          "correctIndex": 0,
           "points": 1,
-          "sourceRef": "Course module 10; S520:2024 §6.3, §6.3.4"
+          "explanation": "Falling daily litres removed, falling g/kg in the work area and readings moving towards the goal together show drying is working.",
+          "sourceRef": "Live quiz, final check, question 12"
         }
       ]
     }

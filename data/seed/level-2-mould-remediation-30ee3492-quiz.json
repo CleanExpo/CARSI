@@ -33,7 +33,7 @@
           ],
           "correctIndex": 2,
           "points": 1,
-          "explanation": "This course's scope is roughly 1–10 m² in a home or small building. The band sets what the course covers; the remediation response is set by the contamination Condition. Jobs well beyond the band are escalated and scoped as large-loss work."
+          "explanation": "This course's scope is roughly 1–10 m² in a home or small building. The band sets what the course covers; the remediation response is set by how far growth and settled residue have spread. Jobs well beyond the band are escalated and scoped as large-loss work."
         },
         {
           "questionText": "Which material is most likely to be colonised right through when it stays wet?",
@@ -93,7 +93,7 @@
           ],
           "correctIndex": 0,
           "points": 1,
-          "explanation": "Asbestos was banned from 31 December 2003, so assume any home built or renovated before 2003 contains it. Do not cut, drill or break a suspect sheet: stop and have it identified by a competent or licensed person."
+          "explanation": "Asbestos was banned from 31 December 2003, so assume any home built or renovated before that date contains it. Do not cut, drill or break a suspect sheet: stop and have it identified by a competent or licensed person."
         },
         {
           "questionText": "An occupant asks whether the mould caused her child's cough. What is the right response?",
@@ -273,7 +273,7 @@
           "explanation": "Writing the scope in work order (area, containment, air, removal, cleaning, drying, verification, waste) lets another technician do the job from it and an assessor check it."
         },
         {
-          "questionText": "Plasterboard at 10 mm weighs about 7 kg per m². Roughly how much does 2.43 m² weigh?",
+          "questionText": "Wet-area plasterboard at 10 mm weighs about 7 kg per m². Roughly how much does 2.43 m² weigh?",
           "options": [
             "About 170 kg",
             "About 17 kg",
@@ -282,7 +282,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "2.43 m² × 7 kg/m² = 17.0 kg. Estimating weight in the scope lets you plan bag numbers and safe lifting."
+          "explanation": "2.43 m² × 7 kg/m² = 17.0 kg. CSR Gyprock lists its 10 mm Aquachek wet-area board at 7.1 kg/m²; check the data sheet for the board on site. Estimating weight in the scope lets you plan bag numbers and safe lifting."
         }
       ]
     },
@@ -423,7 +423,7 @@
           ],
           "correctIndex": 2,
           "points": 1,
-          "explanation": "Dizziness and confusion are warning signs of heat illness. Stop work, cool the person and call 000 if symptoms are severe."
+          "explanation": "Confusion in the heat can mean heatstroke, which is a medical emergency (healthdirect, “Heatstroke”). Stop work, call 000 immediately and keep cooling the person until help arrives."
         },
         {
           "questionText": "A worker is seriously injured on a mould job. Under the WHS laws, what must happen?",
@@ -645,7 +645,7 @@
           ],
           "correctIndex": 3,
           "points": 1,
-          "explanation": "Looking clean is one part of your crew's own post-remediation evaluation (PRE), with the cloth wipe, odour and dryness checks. Where an independent post-remediation verification (PRV) is needed, the assessor confirms the area is back to Condition 1, and the clearance is the written result."
+          "explanation": "Looking clean is one part of your crew's own check, with the cloth wipe, odour and dryness checks. Where an independent check is needed, the assessor reports against the pass criteria agreed before work started, and the clearance is the written result."
         },
         {
           "questionText": "Who should verify a job with a newborn returning to the room?",
@@ -653,11 +653,11 @@
             "The client's neighbour or friend",
             "The insurer's call centre staff",
             "The remediation crew's own supervisor",
-            "An independent indoor environmental professional"
+            "An independent assessor"
           ],
           "correctIndex": 3,
           "points": 1,
-          "explanation": "With a vulnerable occupant, verification should be done by an independent indoor environmental professional who was not involved in the remediation."
+          "explanation": "With a vulnerable occupant, verification should be done by an independent assessor who was not involved in the remediation."
         },
         {
           "questionText": "Verification fails. What happens to the containment?",

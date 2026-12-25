@@ -29,6 +29,12 @@
       "reason": "Checker self-test on fixtures in a temp folder; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."
     },
     {
+      "command": "npm run test:l2-mould-guards",
+      "class": "not-course-content",
+      "reason": "Checks one published course (Level 2 Mould) in data/seed and its own public/courses folder; the read probe shows it reads nothing under the target course folder. Runs in CI on the full tree.",
+      "proof": "probe"
+    },
+    {
       "command": "npm run test:seed-guards",
       "class": "setup-or-checker-self-test",
       "reason": "Checker self-test on fixtures; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."
