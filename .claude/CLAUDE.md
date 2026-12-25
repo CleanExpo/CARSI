@@ -24,6 +24,18 @@ on this repository, by any route (GitHub API, a script, auto-merge). Only Phill 
 merges CARSI PRs: open a draft and leave it. `.claude/hooks/founder-merge-only.mjs` refuses
 both commands in every Claude Code session that loads this checkout, including cloud sessions.
 
+## A merge is not finished until it is live (Phill, 25/12/2026)
+
+#1545 was merged but never went live: the DigitalOcean key had expired or been revoked, and #1544
+then could not merge because #1545 touched the same files. So, every time:
+
+- **Before asking Phill to merge:** checks green on the newest commit, `mergeable_state` is `clean`, and
+  the last "Deploy Production" run did not fail on the key. If several PRs wait, check them against each
+  other, give one order, and say which will need a refresh after the one before it.
+- **After he merges:** follow "Deploy Production" to the end, then confirm `/api/health` reports the
+  merged commit. Merged is not live. Then bring every other open PR of yours up to date with `main`.
+- **When a release fails:** read the log to the first real error before naming a cause or retrying.
+
 ## Rule files
 
 The rule files live in `docs/agents/`. Claude Code only auto-loads this file, so it imports them.

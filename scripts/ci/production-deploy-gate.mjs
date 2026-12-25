@@ -10,10 +10,14 @@
  *                                   and every required check in that run passed
  *   decide <sha> <phase> <commit>   print wait|cancel|live|failed for an in-flight deployment
  *   wait-health <sha> [secs]        exit 0 once HEALTH_URL reports build.commit === <sha>
+ *   key                             exit 0 only when DigitalOcean accepts DO_TOKEN for DO_APP_ID
+ *   behind                          exit 0 when live runs the head of main, or main moved only
+ *                                   recently; 1 when live has fallen behind; 2 when it cannot tell
  *
  * Fail closed: a missing, skipped, cancelled or still-running check is not a pass, and an
  * unreachable or unparseable health response is not a match.
  */
+import { appendFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 /** The required status checks on main that come from GitHub Actions (branch protection). */
@@ -102,6 +106,56 @@ export function mainPushRunVerdict(workflowRuns, sha) {
   return { ok: true, reason: `main push CI run ${run.id} succeeded`, run };
 }
 
+/**
+ * What DigitalOcean's answer to a read of the app says about the release key. On 25/12/2026 the key
+ * had stopped working some time after the 21/12 release, and nobody knew until a merge failed to go live.
+ *
+ * @param {number} status HTTP status of GET /v2/apps/<id>
+ */
+export function keyVerdict(status) {
+  if (status === 200) return { ok: true, code: 0, message: 'DigitalOcean accepts the release key.' };
+  if (status === 401) {
+    return {
+      ok: false,
+      code: 1,
+      message:
+        'DigitalOcean REFUSED the release key (401): it has expired or been revoked. Nothing can go live until Phill replaces it. Steps: .github/SECRETS.md, section 3.',
+    };
+  }
+  if (status === 403 || status === 404) {
+    return {
+      ok: false,
+      code: 1,
+      message: `The release key works but cannot see the CARSI app (${status}). It needs the app permissions listed in .github/SECRETS.md, section 3.`,
+    };
+  }
+  return { ok: false, code: 2, message: `Could not check the release key: DigitalOcean answered ${status}.` };
+}
+
+/** Time a merge is given to pass CI and go live before live counts as behind. */
+export const RELEASE_GRACE_MINUTES = 120;
+
+/**
+ * Is the live site running the head of main? A failed or refused deploy leaves it behind, and the
+ * red run is easy to miss, so this asks the live site itself.
+ *
+ * @param {{mainSha: string, liveSha: string|null, mergedAt: string, now: number}} state
+ */
+export function behindVerdict({ mainSha, liveSha, mergedAt, now }) {
+  const minutes = Math.floor((now - Date.parse(mergedAt)) / 60_000);
+  if (!SHA_RE.test(mainSha ?? '') || !liveSha || !Number.isFinite(minutes)) {
+    return { code: 2, message: 'Could not tell whether the live site is up to date.' };
+  }
+  if (mainSha === liveSha) return { code: 0, message: `Live runs the newest merge (${mainSha.slice(0, 7)}).` };
+  if (minutes < RELEASE_GRACE_MINUTES) {
+    return { code: 0, message: `Merge ${mainSha.slice(0, 7)} is ${minutes} minutes old and still on its way.` };
+  }
+  return {
+    code: 1,
+    message: `LIVE IS BEHIND: ${mainSha.slice(0, 7)} was merged ${minutes} minutes ago, but carsi.com.au still runs ${liveSha.slice(0, 7)}. Open the newest "Deploy Production" run to see why.`,
+  };
+}
+
 async function getJson(url, token) {
   const res = await fetch(url, {
     headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json' },
@@ -120,7 +174,38 @@ async function listAll(url, key, token) {
   throw new Error(`more than 1000 ${key}; refusing to guess`);
 }
 
+/** Prints the verdict for people and for the run summary, and returns its exit code. */
+function report({ code, message }) {
+  if (code === 0) console.log(message);
+  else console.log(`::error::${message}`);
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### ${message}\n`);
+  return code;
+}
+
 async function main([mode, sha, secs, ...rest]) {
+  if (mode === 'key') {
+    const { DO_TOKEN: token, DO_APP_ID: app } = process.env;
+    if (!app) throw new Error('DO_APP_ID must be set');
+    // An empty secret is refused by DigitalOcean too; ask with it anyway so the answer is the same.
+    const res = await fetch(`https://api.digitalocean.com/v2/apps/${app}`, {
+      headers: { authorization: `Bearer ${token ?? ''}` },
+    });
+    // The body carries the app's settings, so it is never read or printed.
+    await res.body?.cancel();
+    return report(keyVerdict(res.status));
+  }
+
+  if (mode === 'behind') {
+    const { GITHUB_REPOSITORY: repo, GH_TOKEN: token, HEALTH_URL: url } = process.env;
+    if (!repo || !token || !url) throw new Error('GITHUB_REPOSITORY, GH_TOKEN and HEALTH_URL must be set');
+    const head = await getJson(`https://api.github.com/repos/${repo}/commits/main`, token);
+    const res = await fetch(url, { headers: { 'cache-control': 'no-cache' } });
+    const liveSha = res.ok ? healthCommit(await res.json()) : null;
+    return report(
+      behindVerdict({ mainSha: head.sha, liveSha, mergedAt: head.commit.committer.date, now: Date.now() })
+    );
+  }
+
   if (!SHA_RE.test(sha ?? '')) throw new Error(`expected a full 40-character commit SHA, got "${sha}"`);
 
   if (mode === 'decide') {
@@ -175,7 +260,7 @@ async function main([mode, sha, secs, ...rest]) {
     return 1;
   }
 
-  throw new Error(`unknown mode "${mode}"; use checks, decide or wait-health`);
+  throw new Error(`unknown mode "${mode}"; use checks, decide, wait-health, key or behind`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -11,7 +11,7 @@
 | *None required* | ✅ | Local development, CI/CD | **Never** - works without secrets |
 | `SNYK_TOKEN` | 🟡 Optional | Advanced security scanning | When you want Snyk reports |
 | `CODECOV_TOKEN` | 🟡 Optional | Coverage trend tracking | When you want historical coverage |
-| `DIGITALOCEAN_ACCESS_TOKEN` | 🟡 Optional | Backend deployment | When deploying backend |
+| `DIGITALOCEAN_ACCESS_TOKEN` | 🔴 Required | Every release to carsi.com.au | Now, and before it expires |
 | `VERCEL_TOKEN` | 🟡 Optional | Frontend deployment | When deploying frontend (if not using GitHub integration) |
 
 **Default behavior**: All workflows run successfully without any secrets.
@@ -138,46 +138,22 @@ Uncomment in `.github/workflows/ci.yml`:
 
 ---
 
-### 3. DigitalOcean (Backend Deployment)
+### 3. DigitalOcean (the release key)
 
-**Secret Name**: `DIGITALOCEAN_ACCESS_TOKEN`
-**Status**: 🟡 **Optional**
-**Enables**: Automated backend deployment to DigitalOcean
+**Secret Name**: `DIGITALOCEAN_ACCESS_TOKEN`, in the `production-deploy` environment (not the repository secrets)
+**Status**: 🔴 **Required.** Without a working key, merges never reach carsi.com.au.
 
-**What You Get:**
-- Automated deployment on push to main
-- Managed PostgreSQL hosting
-- Auto-scaling capabilities
-- Production-ready backend hosting
+DigitalOcean keys can expire, and an expired key disappears from the DigitalOcean list. The Live
+Release Watch checks this key every morning and opens a GitHub issue when it is refused.
 
-**What Works Without It:**
-- ✅ Local development (Docker)
-- ✅ Self-hosting (Docker Compose)
-- ✅ Manual deployments
-
-**When to Add:**
-- You want to deploy backend to DigitalOcean
-- You need managed database hosting
-- You want automated deployments
-
-**How to Get:**
-1. Login to DigitalOcean
-2. Go to API → Tokens/Keys
-3. Generate New Token with "Write" scope
-4. Copy the token (shown only once)
-5. Add to GitHub: Settings → Secrets → Actions → New secret
-   - Name: `DIGITALOCEAN_ACCESS_TOKEN`
-   - Value: `<paste token>`
-
-**How to Use:**
-Copy example workflow:
-```bash
-cp .github/workflows/examples/deploy-backend.yml.example .github/workflows/deploy-backend.yml
-```
-
-**Cost:** Starts at $5/month for basic app + $15/month for managed PostgreSQL
-
-**Alternatives:** Railway, Fly.io, Render (see `docs/OPTIONAL_SERVICES.md`)
+**To replace it (Phill only; agents never create, enter or see keys):**
+1. Open https://cloud.digitalocean.com/account/api/tokens and click **Generate New Token**.
+2. Name it `CARSI release`. Choose the longest expiration offered. Choose **Full Access**. (It must read
+   the app, start a deployment and cancel one. A narrower set has not been proven to do all three.)
+3. Click **Generate Token** and copy it. It is shown once.
+4. Open https://github.com/CleanExpo/CARSI/settings/environments and click **production-deploy**.
+5. Under Environment secrets, edit **DIGITALOCEAN_ACCESS_TOKEN**, paste, and save.
+6. Merge the next pull request, or open the failed "Deploy Production" run and click **Re-run jobs**.
 
 ---
 
@@ -269,7 +245,6 @@ gh secret set SNYK_TOKEN -b "your-snyk-token-here"
 gh secret set CODECOV_TOKEN -b "your-codecov-token-here"
 
 # Optional: Deployment secrets
-gh secret set DIGITALOCEAN_ACCESS_TOKEN -b "your-do-token-here"
 gh secret set VERCEL_TOKEN -b "your-vercel-token-here"
 ```
 
@@ -392,7 +367,7 @@ Only add these if you need the specific features:
 
 ### Deployment (Optional - Only if Deploying to Cloud)
 
-- [ ] `DIGITALOCEAN_ACCESS_TOKEN` - Backend deployment (optional, can self-host)
+- [ ] `DIGITALOCEAN_ACCESS_TOKEN` - Release key (required; `production-deploy` environment)
 - [ ] `VERCEL_TOKEN` - Frontend deployment (optional, can use GitHub integration or other platforms)
 
 **Remember**: The template works completely without any of these secrets.
