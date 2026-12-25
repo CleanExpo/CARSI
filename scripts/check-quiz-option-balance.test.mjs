@@ -5,7 +5,7 @@
  */
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync, symlinkSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import {
@@ -302,6 +302,21 @@ try {
     'an assessment-drafts quiz counts as a draft'
   );
   assert.equal(runAssess([]).status, 0, 'an assessment-drafts quiz is advisory unless enforced');
+  const planted = JSON.parse(
+    readFileSync(join(assess, 'data/seed/assessment-drafts/assess-course.quizzes.json'), 'utf8')
+  );
+  for (let n = 0; n < 900; n += 1) {
+    writeFileSync(
+      join(assess, `data/seed/assessment-drafts/later-course-${n}.quizzes.json`),
+      JSON.stringify({ ...planted, courseSlug: `later-course-${n}` })
+    );
+  }
+  assert.match(
+    runAssess(['--enforce=assess-course']).out,
+    /FAIL +\S+assess-course\.quizzes\.json[^\n]*\n( +- [^\n]*\n)+scanned 901 quizzes/,
+    'the failing quiz is named at the end, however many advisory ones there are'
+  );
+  assert.equal(JSON.parse(runAssess(['--json']).out).length, 901, 'a long report is not cut off');
 } finally {
   rmSync(assess, { recursive: true, force: true });
 }

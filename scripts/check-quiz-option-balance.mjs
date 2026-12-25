@@ -191,7 +191,9 @@ if (isEntryPoint()) {
   if (args.includes('--json')) {
     console.log(JSON.stringify(report, null, 2));
   } else {
-    for (const r of report) {
+    // Failures last, beside the summary: course-doctor shows only the end of this report.
+    const failed = (r) => r.enforced && r.problems.length > 0;
+    for (const r of [...report.filter((x) => !failed(x)), ...report.filter(failed)]) {
       const tag = r.problems.length ? (r.enforced ? 'FAIL' : 'advisory') : 'ok';
       console.log(
         `${tag.padEnd(8)} ${r.file} (${r.problems.length} problem${r.problems.length === 1 ? '' : 's'})`
@@ -202,5 +204,6 @@ if (isEntryPoint()) {
       `scanned ${report.length} quizzes (${report.length - drafts} seed, ${drafts} draft); ${failing} enforced quiz(zes) failing`
     );
   }
-  process.exit(failing ? 1 : 0);
+  // Not process.exit(): that cuts off a long report when it is piped.
+  process.exitCode = failing ? 1 : 0;
 }
