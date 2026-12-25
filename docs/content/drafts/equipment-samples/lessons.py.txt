@@ -1,0 +1,149 @@
+import sys; sys.path.insert(0,'/home/claude/psy')
+from lessons import V,VP,MR,EPAF,ESV,WHSQ,WSNZE,NWSP,BOM,ASHRAE,WHICH
+T="2026-12-25"
+CDCT=("US CDC, Guidelines for Environmental Infection Control, appendix B: Air","https://www.cdc.gov/infectioncontrol/guidelines/environmental/appendix/air.html",T)
+HEPA=("US EPA, What is a HEPA filter?","https://www.epa.gov/node/217607",T)
+EPAG=("US EPA, Guide to Air Cleaners in the Home","https://www.epa.gov/node/274846",T)
+DOE=("US Department of Energy, Thermally activated desiccant technology","https://www.energy.gov/sites/prod/files/2013/11/f4/thermally_activated_dessicantstatus.pdf","2026-12-11")
+HSE=("UK Health and Safety Executive, SR3: Fogging and misting using space sprayers","https://www.hse.gov.uk/PUBNS/guidance/sr03.pdf",T)
+CDCF=("US CDC (archived), Use of electrostatic sprayers, foggers and similar devices","https://archive.cdc.gov/www_cdc_gov/coronavirus/2019-ncov/php/eh-practitioners/sprayers.html",T)
+EPAL=("US EPA, Can I apply a product using a method that is not on the label?","https://www.epa.gov/node/245439",T)
+SWA=("Safe Work Australia, Workplace exposure limits for airborne contaminants, November 2026","https://www.safeworkaustralia.gov.au/sites/default/files/2026-11/workplace-exposure-limits-amended-november-2026.pdf",T)
+ESPRAY=("Wood and others (2021), PLoS ONE: electrostatic sprayers and foggers for disinfectants","https://pmc.ncbi.nlm.nih.gov/articles/PMC8483385",T)
+TGA=("Therapeutic Goods Administration, Disinfectants and specific claims","https://tga.gov.au/node/289498",T)
+FIRE=("WorkSafe Queensland, Controlling fire and explosion risks","https://www.worksafe.qld.gov.au/injury-prevention-safety/hazardous-chemicals/managing-hazchem-risks/fire-and-explosion-risks",T)
+WES=("WorkSafe New Zealand, Workplace exposure standards: legal requirements","https://www.worksafe.govt.nz/topic-and-industry/monitoring/workplace-exposure-standards-and-biological-exposure-indices/regulations-legal-requirements-and-rights/",T)
+RPE=("WorkSafe New Zealand, Respirators: advice for workers","https://worksafe.govt.nz/topic-and-industry/respiratory-protective-equipment/rpe-advice-for-workers/",T)
+WETD=("Munters, dehumidifier manual: ducting for wet air","https://manualshive.com/en/manual/munters/mcs300/1856915?page=11",T)
+NZEPA=("WorkSafe New Zealand, About hazardous substances","https://www.worksafe.govt.nz/topic-and-industry/hazardous-substances/about-hazardous-substances/",T)
+PM=("US EPA, Particulate matter basics","https://www.epa.gov/node/146881/",T)
+WSV=("WorkSafe Victoria, Ozone exposure safety alert","https://www.worksafe.vic.gov.au/safety-alerts/ozone-exposure","2026-11-02")
+WNZO=("WorkSafe New Zealand, Workplace exposure standard for ozone","https://www.worksafe.govt.nz/topic-and-industry/monitoring/workplace-exposure-standards-and-biological-exposure-indices/all-substances/view/ozone","2026-11-02")
+HYD=("Environmental Science and Technology Letters (2021), byproducts from a hydroxyl generator in an office","https://doi.org/10.1021/acs.estlett.1c00416","2026-11-02")
+LESSONS=[
+dict(key="afd",group="Air filtration units (AFDs)",title="How many air filtration units does this room need?",
+ objective="By the end you can work out air changes from the airflow you are really getting, and say how long the air takes to clear.",
+ job="""<p>A mould job in a Townsville bedroom. The sheeting is up and one air filtration unit is humming in the corner. The supervisor says, "One's plenty. It's a 900."</p><p>The remediation plan asks for six air changes an hour. Is one plenty?</p>""",
+ idea="""<p>An <strong>air filtration device</strong> (AFD) pulls room air through filters and blows it out clean. The final filter is usually HEPA. The US EPA describes a HEPA filter as able, in theory, to remove at least 99.97% of airborne particles of 0.3 microns, which is about the hardest size to catch.</p>
+<p>That is what happens to the air that goes <em>through</em> it. It says nothing about how much of your room's air gets there. For that, use <strong>air changes per hour</strong> (ACH): the airflow divided by the room volume.</p>
+<p><strong>Use the airflow you are getting, not the number on the side.</strong> Headline figures are often measured with no ducting and clean filters. Add a loaded pre-filter and three metres of bent duct and the real figure can be far lower. Measure it, or use the maker's loaded figure.</p>
+<p><strong>Know which job you have given it:</strong></p>
+<ul><li><strong>Recirculating:</strong> cleaned air goes back into the same room. It lowers particles. Allow for what the unit misses: ask the maker for its clean air delivery rate, and use that figure instead of the airflow.</li><li><strong>Negative pressure:</strong> cleaned air is ducted outside, so air leaks <em>into</em> the work area, not out. It helps contain the work, and it needs a path for make-up air.</li></ul>
+<p>Pulling a room negative can also pull exhaust back down a flue. Energy Safe Victoria warns that exhaust fans and poor ventilation can draw carbon monoxide from an open-flued gas heater. Find every gas appliance first and keep them off.</p>
+<p><strong>What it will not do.</strong> A HEPA filter catches particles, not gases. It will not take out a solvent, ozone or most of a smell. That needs a filter made for gases, such as activated carbon. And no machine makes up for leaving the source in place.</p><p><strong>Power:</strong> check the machine, plug and leads, use a safety switch, and keep connections out of the wet. If water has reached the wiring, an electrician checks it first.</p>""",
+ metric="""<p>The bedroom is 6 m by 5 m with a 2.4 m ceiling.</p>
+<table><thead><tr><th>Step</th><th>Working</th><th>Answer</th></tr></thead><tbody>
+<tr><td>Room volume</td><td>6 × 5 × 2.4</td><td>72 m³</td></tr>
+<tr><td>Airflow the plan needs</td><td>72 × 6 air changes</td><td>432 m³/h</td></tr>
+<tr><td>On the side of the unit</td><td>Clean filter, no duct</td><td>900 m³/h</td></tr>
+<tr><td>Measured today</td><td>Loaded pre-filter, 3 m of duct</td><td>380 m³/h</td></tr>
+<tr><td>Air changes you really have</td><td>380 ÷ 72</td><td>5.3 per hour</td></tr>
+<tr><td>Time to clear 99%</td><td>276 ÷ 5.3</td><td>52 min</td></tr></tbody></table>
+<p>One unit misses the plan today. A fresh pre-filter and a straighter duct may fix it. If not, add a second unit.</p>
+<p>The 276 comes from the CDC's clearance formula. It assumes the air mixes perfectly and that nothing new is being stirred up. A real room is slower, and while someone is scraping, the clock has not started.</p>""",
+ see="""<p>In the picture, orange specks are drawn into the grille and the cleaned air leaves through the duct. The diagram shows what each extra air change buys you.</p>""",
+ cap="CARSI 3D model, not a site photo. Dirty air goes in through the grille. Clean air leaves through the duct.",
+ alt="A blue air filtration unit in a sheeted room. Orange specks stream from the far wall into its grille and a ribbed duct carries clean air out through the wall.",
+ dcap="Diagram: minutes to clear 99% of particles from still, well-mixed air. 2 air changes an hour takes 138, 4 takes 69, 6 takes 46, 12 takes 23.",
+ calc=[dict(label="Is one unit enough?",mode="ach",task="Start with the bedroom. Drag the airflow down as the filter loads and watch the clearing time stretch. If the unit blows back into the same room, put in its clean air delivery rate, not its airflow.",presets=[("Bedroom, one unit",dict(volume=72,flow=380,plan=6)),("Bedroom, two units",dict(volume=72,flow=760,plan=6)),("Open-plan living",dict(volume=180,flow=760,plan=6))])],
+ cardlist=["Measure the room. Length × width × height is the volume.","Get the real airflow: loaded filter, duct on. Recirculating? Use the clean air delivery rate.","Airflow ÷ volume is your air changes. Compare it with the plan.","Gas heaters and hot water off before you pull the room negative.","Log the filter change, the airflow and the pressure reading at each visit."],
+ check=[("A unit ducted outside is pulling 500 m³ an hour from a room of 100 m³. How many air changes, and roughly how long to clear 99%?","Five an hour. 276 ÷ 5 is about 55 minutes, if the air mixes well and nothing new is stirred up."),("The room still smells of solvent after four hours with a HEPA unit running. Is the unit faulty?","Probably not. HEPA catches particles, not gases. But stop there: solvent vapour can catch fire. Switch nothing on or off, get people out, and have the fire risk assessed before you ventilate or bring in any machine. Then deal with the source.")],
+ take="Size it on the airflow you measure today, not the number on the side. And find the source first.",
+ src=[CDCT,HEPA,EPAG,ESV,WHSQ,WSNZE]),
+dict(key="airmover",group="Air movers",title="Where should this fan point?",
+ objective="By the end you can aim an air mover so it dries the wet material, and tell when more fans will not help.",
+ job="""<p>A burst pipe in a Hobart laundry. Your offsider has set four air movers in the middle of the room, all pointing at the ceiling. "Gets the air moving," he says.</p><p>The room feels like a wind tunnel. The floor is still wet.</p>""",
+ idea="""<p>Water leaves a wet surface and sits in a thin layer of damp air right against it. If that layer stays put, it fills up and drying slows. The air mover's job is to <strong>sweep that layer away</strong> and lay drier air in its place.</p>
+<p>So it is not about moving the room's air. It is about moving the air <strong>at the surface</strong>:</p>
+<ul><li>Aim along the wet floor or wall at a low angle, close to it, so the air stays attached.</li><li>Make one circuit around the room, each fan handing on to the next.</li><li>Check the corners. Still air collects there and stays damp.</li><li>Lift or move anything that shades the surface from the air.</li></ul>
+<p><strong>Two things set the pull:</strong> how warm the wet surface is, and how much water is already in the air. The fan's job is to keep that pull working by never letting damp air settle. Evaporation cools a wet surface, so a wet floor usually sits below room temperature. Measure it. A cold floor pulls far less than the room reading suggests.</p>
+<p><strong>More fans are not always better.</strong> Each one adds heat, because all the electricity it uses ends up as warmth in the room. Each one can also speed up evaporation, and that extra water has to be removed by something else. And as the material dries, the water has to come from deeper inside, so extra wind at the surface does less and less.</p>
+<p><strong>Do not switch on until you know what the water is.</strong> The US EPA says not to use fans until you have established that the water is clean or sanitary. Never blow air across mould or dirty water. Those need assessing, containing and removing first, under the remediation plan. A fan does not ask what it is blowing around.</p><p><strong>Power:</strong> if water has reached the wiring or outlets, an electrician checks them first. Look over each machine, plug and lead. Use a safety switch, add up the load on each circuit, and keep connections out of the wet.</p>""",
+ metric="""<p>Same laundry. The air is 24 °C and 50% RH. Your infrared thermometer reads 19 °C on the wet floor.</p>
+<table><thead><tr><th>Step</th><th>Working</th><th>Answer</th></tr></thead><tbody>
+<tr><td>Pressure of water at the wet floor</td><td>Full at 19 °C</td><td>2.20 kPa</td></tr>
+<tr><td>Pressure of water in the room air</td><td>2.98 × 0.50</td><td>1.49 kPa</td></tr>
+<tr><td>Pull at the floor</td><td>2.20 − 1.49</td><td>0.71 kPa</td></tr>
+<tr><td>Same, with the floor at 22 °C</td><td>2.64 − 1.49</td><td>1.15 kPa</td></tr>
+<tr><td>Heat from four 250 W air movers</td><td>4 × 250</td><td>1.0 kW</td></tr></tbody></table>
+<p>The room reading alone suggested 1.49 kPa of pull. The floor was getting less than half of that. Three degrees of warmth at the floor lifted it by more than 60%.</p>
+<p>So turn the fans down off the ceiling and lay the air along the floor. Same four machines, now doing the job.</p>""",
+ see="""<p>In the picture, the air hugs the floor, turns up the wet wall and carries the damp layer with it. Look at the back corner: the air misses it and the damp stays.</p>""",
+ cap="CARSI 3D model, not a site photo. The air sweeps the damp layer off the floor and up the wall. The far corner is missed.",
+ alt="An air mover on wet floorboards lays streams of air along the floor and up a wet wall. Water drops are carried away, except in the back corner where they collect.",
+ dcap="Diagram: pull at the wet floor is 0.71 kPa at 19 °C and 1.15 kPa at 22 °C, with the same room air.",
+ calc=[dict(label="Feel the pull at the surface",mode="pull",task="Start with the laundry floor. Warm it, then cool it to 12 °C and see what happens when the surface drops below the dew point.",presets=[("Laundry floor",dict(t=24,rh=50,surface=19)),("Warmed floor",dict(t=24,rh=50,surface=22)),("Cold slab",dict(t=24,rh=72,surface=17))])],
+ cardlist=["Water known to be clean, no mould in the airstream, power and leads checked. Then switch on.","Wet floor: aim low and along the surface. Wet ceiling: use a machine and position the maker approves for ceilings.","One circuit. Feel for still air in the corners.","Read the wet surface temperature, not only the room.","If the room's g/kg is climbing, add dehumidification, not fans."],
+ check=[("The room reads 24 °C and 72% RH, and the slab reads 17 °C. Will an air mover dry the slab?","No. The slab is below the dew point, so the air is putting water into it. Dry the air or warm the slab first."),("Day six. Fans are running hard, the air is dry and the timber reading barely moves. Add fans?","No. The water is now deep in the timber and moves at its own pace. Check for a sealed layer and give it time.")],
+ take="Aim at the surface, not the room. Know the water is clean before you switch on.",
+ src=[VP,BOM,EPAF,WHSQ,WSNZE]),
+dict(key="desiccant",group="Desiccant dehumidifiers",title="When does a desiccant beat a refrigerant machine?",
+ objective="By the end you can choose between the two, and set a desiccant up so the water actually leaves the building.",
+ job="""<p>July in Christchurch. A subfloor at 10 °C and 85% RH. The refrigerant dehumidifier has run all night. There is ice on the coil and half a cup in the tank.</p><p>The owner asks if it is broken. Maybe not. It may just be the wrong machine for a space this cold.</p>""",
+ idea="""<p>A <strong>refrigerant</strong> machine makes a coil colder than the dew point, so water condenses on it. In a cold space the dew point is already low, so the coil has to run close to freezing, and it can ice up. ASHRAE warns of freezing when a room is below about 18 °C and 60% RH.</p>
+<p>A <strong>desiccant</strong> machine has no cold coil. This lesson is about the ducted, industrial kind used on drying jobs. Small home units work differently, and some have a tank.</p>
+<p> Room air passes through a slowly turning wheel coated with a drying material, and the water sticks to it. Then the wheel turns into a small stream of very hot air, which drives the water off again. The US Department of Energy calls that part the reactivation section.</p>
+<p>So a desiccant has <strong>two air streams</strong>, and you must know which is which:</p>
+<ul><li><strong>Process air:</strong> large, in damp, out warm and very dry. This is what dries the job.</li><li><strong>Reactivation air:</strong> small, out hot and soaking wet. This carries the water away. It must be ducted <strong>outside</strong>. A ducted machine has no tank to fill.</li></ul>
+<p>Leave that wet duct inside and you have built a very expensive way of moving water around a room.</p>
+<p><strong>Reach for a desiccant when</strong> the space is cold, when you need very dry air for dense materials such as hardwood or concrete, or when a refrigerant machine is icing up. <strong>Stay with a refrigerant when</strong> the room is warm and damp. It usually costs less to run, because a desiccant must heat its wheel.</p>
+<p><strong>Watch the dry end.</strong> Very dry, warm air can shrink timber, open joints and crack finishes. Keep checking the material and slow down as you near the goal. </p><p><strong>Set the wet duct up properly.</strong> It is hot and soaking inside. Use the heat-rated duct the maker specifies, fixed in place, sloping so that water drains away from the machine. Keep it clear of anything that can burn, and end it away from people and air intakes.</p><p><strong>Watch for gas.</strong> If the machine takes its reactivation air from inside and blows it outside, it pulls the building negative, just like an extraction fan. That can draw carbon monoxide back down an open flue. Find gas appliances first, keep them off, and let replacement air in.</p>""",
+ metric="""<p>The replacement desiccant moves 500 m³/h of process air through the same subfloor.</p>
+<table><thead><tr><th>Step</th><th>Working</th><th>Answer</th></tr></thead><tbody>
+<tr><td>Air going in</td><td>10 °C and 85% RH</td><td>6.5 g/kg</td></tr>
+<tr><td>Process air coming out</td><td>30 °C and 11% RH</td><td>2.9 g/kg</td></tr>
+<tr><td>Water left on the wheel</td><td>6.5 − 2.9</td><td>3.6 g/kg</td></tr>
+<tr><td>Dry air each hour</td><td>500 ÷ 0.81</td><td>617 kg/h</td></tr>
+<tr><td>Water removed each hour</td><td>617 × 3.6 = 2,221 g</td><td>2.2 L/h</td></tr>
+<tr><td>Water removed each day</td><td>2.221 × 24, if conditions hold</td><td>53 L/day</td></tr></tbody></table>
+<p>That is 53 litres a day out of air at 10 °C, going out through the duct as vapour. A ducted machine has no tank to show the owner, so show them these two readings.</p>
+<p>The dew point down there was 7.6 °C. A coil has to be colder than that to catch water, which leaves little room above freezing. Before you swap a machine, check that its filter is clean, its defrost works and the maker rates it for this temperature.</p>""",
+ see="""<p>In the picture, damp air enters on the right, crosses the wheel and leaves on the left, warm and dry. The glowing slice is where hot air drives the water off the wheel and out through the duct.</p>""",
+ cap="CARSI 3D model, not a site photo. Two air streams, one wheel. The hot, wet stream must go outside.",
+ alt="A desiccant dehumidifier with clear sides. Damp blue air enters a honeycomb wheel from the right, warm dry air leaves on the left, and a glowing slice of the wheel feeds hot air into a duct that runs out through the wall.",
+ dcap="Diagram: at 10 °C and 85% RH the process air goes from 6.5 to 2.9 g/kg. The water leaves in the hot duct, which must end outside.",
+ psychro=dict(label="Put it through its paces",mode="removal",names=["In","Out"],task="Start with the cold subfloor. Compare it with a warm room, then with a job that is nearly dry. The answer is water taken from the air stream. If the wet duct ends indoors, the building has lost none of it.",presets=[("Cold subfloor",dict(t=10,rh=85,t2=30,rh2=11,airflow=500)),("Warm room",dict(t=26,rh=62,t2=45,rh2=11,airflow=500)),("Nearly dry",dict(t=20,rh=40,t2=36,rh2=10,airflow=500))]),
+ cardlist=["Cold space, dense material or an icing coil? Think desiccant.","Find both air streams. Label the wet one.","Wet duct: heat-rated, fixed, sloping to drain, ending outside and clear of people and anything that can burn.","Gas appliances found and off. Replacement air can get in.","Water-affected wiring checked by an electrician. Machine, plug and leads looked over. Safety switch on, circuit load added up, connections dry.","Read g/kg in and out. A ducted machine has no tank to check.","Check timber daily. Ease off as it nears the goal."],
+ check=[("Day two with a desiccant and the room's g/kg has gone up. What do you check first?","The reactivation duct. If it has come off or ends indoors, all the water is going straight back into the room."),("A 27 °C, 70% RH lounge room in Cairns. Desiccant or refrigerant?","Refrigerant, in most cases. It works well in warm, damp air and usually costs less to run.")],
+ take="A refrigerant machine needs a cold coil. A desiccant needs a way out. Get the wet duct outside or you have dried nothing.",
+ src=[ASHRAE,DOE,WETD,ESV,WHICH,VP,MR,WHSQ,WSNZE]),
+dict(key="hangtime",group="Chemical application: spray, mist, fog, ozone and hydroxyl",title="How long does it hang in the air?",
+ objective="By the end you can tell a spray from a fog from a gas, know what each one does to the air you breathe, and decide who may be in the room.",
+ job="""<p>A smoke-affected unit on the Gold Coast. The property manager has read that fogging "gets everywhere" and wants it done this afternoon. The tenant asks whether she can stay in the bedroom with the door shut.</p><p>Before you touch a machine, you need two answers. What does this put in the air? And how long does it stay there?</p>""",
+ idea="""<p>Every one of these devices puts a chemical into the air. What changes is the <strong>size</strong> of the drops, and size decides how long they hang.</p>
+<table><thead><tr><th>Device</th><th>What it makes</th><th>In the air</th></tr></thead><tbody>
+<tr><td>Trigger or pump spray</td><td>Mostly large drops</td><td>Seconds</td></tr>
+<tr><td>Electrostatic sprayer</td><td>Charged drops, drawn to surfaces. They can still miss hidden faces.</td><td>Seconds to minutes</td></tr>
+<tr><td>Mister or cold fogger</td><td>Fine drops of mixed sizes</td><td>Seconds to many minutes</td></tr>
+<tr><td>Thermal or dry fogger</td><td>Very fine drops</td><td>Minutes to hours</td></tr>
+<tr><td>Ozone generator</td><td>A reactive gas</td><td>Never settles</td></tr>
+<tr><td>Hydroxyl generator</td><td>Short-lived radicals, plus whatever they form</td><td>While running, and after</td></tr></tbody></table>
+<p>The name on the machine does not tell you the drop size. A US study of sprayers and foggers found most had a middle size of 40 µm or more. Every machine makes a mix, so ask the maker for the figures with your nozzle and product. Some drops of 10 µm and smaller can get deep into your lungs. And water-based drops shrink as they dry, so they hang longer still.</p>
+<p><strong>Six steps, in this order:</strong></p>
+<ol><li><strong>Protect yourself, then clean.</strong> Soot, sewage and mould can hurt you too. Assess them and gear up before you touch anything. Then remove the source and clean. No device works through soot, soil or wet, mouldy lining.</li>
+<li><strong>Is it allowed?</strong> The label must cover <em>that way</em> of applying it. In Australia, a disinfectant that claims to kill viruses, spores or fungi must be listed with the TGA. In New Zealand, a hazardous product needs approval through the EPA.</li>
+<li><strong>Could it burn?</strong> A fine mist of a flammable product can ignite. Check the product and the machine, and remove flames, sparks and hot surfaces. If it is flammable and the maker does not approve that exact use, stop.</li>
+<li><strong>Where will it go?</strong> Find shared ducts, gaps and the unit next door. Isolate air systems that would spread it. If you are spraying by hand, keep the fresh air you need while you work. Plan how you will air the place afterwards without walking through it.</li>
+<li><strong>What could you breathe?</strong> Read the safety data sheet, then think about this job: how much, how long, how fine. A dust mask does not stop a gas. A tight-fitting respirator needs a fit test, and a seal check every time.</li>
+<li><strong>Everyone out, then prove it is safe.</strong> People and pets leave. Keep the surface wet for the time on the label, and wipe or rinse where it says to. Air it out. Nobody comes back until a competent person confirms it is safe.</li></ol>
+<p><strong>Ozone.</strong> Nobody stays in the room, respirator or not. In Australia the workplace peak limit is 0.1 ppm (0.2 mg/m³), and the list that began on 1 December 2026 kept it there. WorkSafe New Zealand gives the same figure as guidance. Those are limits for workers. They do not prove a home is safe for a child or someone with asthma. Ozone also leaves other chemicals behind, and an ozone meter cannot see them.</p>
+<p><strong>Hydroxyl</strong> is often sold as safe with people home. A 2021 study of a commercial unit in an office measured new chemicals forming while it ran. A brochure does not settle it. Keep people out unless a competent person has assessed that unit in that building.</p>""",
+ metric="""<p>How fast can a small ozone generator pass the limit? The room is 5 m by 4 m by 2.4 m, sealed, with the unit rated at 10 grams an hour.</p>
+<table><thead><tr><th>Step</th><th>Working</th><th>Answer</th></tr></thead><tbody>
+<tr><td>Room volume</td><td>5 × 4 × 2.4</td><td>48 m³</td></tr>
+<tr><td>Ozone allowed in that air</td><td>48 × 0.2 mg</td><td>9.6 mg</td></tr>
+<tr><td>What the unit makes</td><td>10 g</td><td>10,000 mg an hour</td></tr>
+<tr><td>Time to reach the limit</td><td>9.6 ÷ 10,000 × 3,600</td><td>3.5 seconds</td></tr></tbody></table>
+<p>Three and a half seconds, as an average for the whole room. Beside the outlet it is faster. Never use this sum to decide how long someone can stay. It shows why nobody can. Use a timer or a switch outside. Put ozone meters with alarms wherever it could escape to: the hall, shared ducts, the units on each side. If one goes off, shut the machine down from outside. If you cannot stop it leaking, do not start.</p>
+<p>And the tenant? A bedroom door is not a seal. She leaves, and she comes back when a competent person has confirmed it is safe.</p>""",
+ see="""<p>The four columns in the picture were filled at the same moment, 30 seconds ago. The 100 µm drops have landed. Most of the 50 µm drops have too, though one let go at the top is still 25 cm up. The 10 µm drops have fallen nine centimetres. The gas is not going to land at all. Real machines make a mix of sizes.</p>""",
+ cap="CARSI 3D model, not a site photo. Thirty seconds after release in still air. Example drop sizes: real machines make a mix.",
+ alt="Four tall clear columns labelled spray 100 micrometres, mist 50, fog 10 and ozone gas. Drops lie at the bottom of the first two. The fog and the gas still fill their columns.",
+ dcap="Diagram: time for a drop to fall 2.4 m in still air. 100 µm takes 10 seconds, 50 µm 34 seconds, 10 µm 13 minutes, 1 µm about 19 hours.",
+ calc=[dict(label="Watch a drop fall",mode="drop",task="Start at 100 µm, then try 10. The air is still and the drop starts at 2.4 m. Real rooms have draughts, so never use this to decide when a room is safe.",presets=[("100 µm",dict(size=100)),("50 µm",dict(size=50)),("10 µm",dict(size=10)),("5 µm",dict(size=5))]),
+       dict(label="Time to the ozone limit",mode="ozone",task="Change the room and the generator. The answer is a room average. It is faster beside the outlet. It is never a time that someone can stay.",presets=[("Unit living room",dict(volume=48,grams=10)),("Car cabin",dict(volume=4,grams=5)),("Whole house",dict(volume=400,grams=10))])],
+ cardlist=["Hazards assessed and gear on. Then source out and surfaces cleaned.","Product allowed here, and the label covers this way of applying it? If not, stop.","Fire check done: product, machine, flames, sparks, hot surfaces.","Shared ducts, gaps and neighbours checked. Plan made for airing it out.","Respirator chosen for this job, fit-tested, seal checked. Gloves and eye protection on.","People and pets out, doors signed. Ozone runs from a switch or timer outside.","Contact time held. Hidden faces checked. Wiped or rinsed where the label says.","Safe to return confirmed by a competent person. Log product, batch, dilution, device, times and readings."],
+ check=[("The label says \"apply with cloth, mop or coarse spray\". The client wants it fogged. What do you tell them?","No. The label does not cover fogging, so no one has shown it is safe or effective that way. Use it as labelled, or choose a product that is labelled for fogging."),("You cannot smell ozone any more. Is it safe to let people back in?","Not proven. Your nose gets used to it, and an ozone meter cannot see what the ozone turned into. Air the place out, take readings, and have a competent person confirm it before anyone returns.")],
+ take="Size decides how long it hangs. The label and the law decide whether you may use it. Nobody stays in with ozone, and nobody comes back until it is proved safe.",
+ src=[ESPRAY,PM,EPAL,TGA,NZEPA,FIRE,HSE,CDCF,RPE,SWA,WSV,WNZO,WES,HYD]),
+]

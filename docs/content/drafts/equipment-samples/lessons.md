@@ -103,7 +103,7 @@ So turn the fans down off the ceiling and lay the air along the floor. Same four
 
 ## Field download
 Water known to be clean, no mould in the airstream, power and leads checked. Then switch on.
-Low and along the surface, never at the ceiling.
+Wet floor: aim low and along the surface. Wet ceiling: use a machine and position the maker approves for ceilings.
 One circuit. Feel for still air in the corners.
 Read the wet surface temperature, not only the room.
 If the room's g/kg is climbing, add dehumidification, not fans.
