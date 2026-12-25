@@ -155,6 +155,8 @@
     "test:unit": "vitest run --config config/vitest.config.ts",
     "test:pg": "vitest run --config config/vitest.pg.config.ts",
     "verify:membership-guard": "npx tsx scripts/verify-membership-claim-guard.ts",
+    "membership:stripe-test-clock": "npx tsx scripts/membership-stripe-test-clock.ts",
+    "membership:stripe-ensure-price": "npx tsx scripts/stripe-ensure-membership-price.ts",
     "voice:plan": "npx tsx scripts/generate-course-voiceover.ts --plan",
     "voice:generate": "npx tsx scripts/generate-course-voiceover.ts --generate",
     "video:brand:plan": "npx tsx scripts/automate-brand-videos.ts --plan",
