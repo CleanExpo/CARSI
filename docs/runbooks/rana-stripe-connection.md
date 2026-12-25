@@ -11,24 +11,26 @@ The code is already merged and deployed **dark**. It does nothing user-visible u
 
 ## Overview of what the code expects
 
-| Thing | Value the code looks for |
-|---|---|
-| Stripe Price lookup key | `carsi_pro_annual` |
-| Optional explicit Price env var | `STRIPE_PRICE_PRO_ANNUAL` (a `price_...` id) |
-| Feature flag env var | `SUBSCRIPTIONS_ENABLED=true` |
-| Teams + organisation flag (separate, leave off for a yearly-only launch) | `TEAMS_SUBSCRIPTIONS_ENABLED=true` |
-| Webhook endpoint (already exists) | `https://carsi.com.au/api/lms/webhooks/stripe` |
+| Thing                                                                    | Value the code looks for                                                                    |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| Stripe Price lookup key                                                  | `carsi_pro_annual`                                                                          |
+| Yearly Price lookup key (Dashboard)                                      | `carsi_pro_annual` — required; do **not** paste a `price_…` id into `.env` for normal setup |
+| Feature flag env var                                                     | `SUBSCRIPTIONS_ENABLED=true`                                                                |
+| Teams + organisation flag (separate, leave off for a yearly-only launch) | `TEAMS_SUBSCRIPTIONS_ENABLED=true`                                                          |
+| Webhook endpoint (already exists)                                        | `https://carsi.com.au/api/lms/webhooks/stripe`                                              |
 
 **Two switches.** `SUBSCRIPTIONS_ENABLED` turns on the individual yearly membership. Teams seat plans and the organisation monthly plan need **both** `SUBSCRIPTIONS_ENABLED` and `TEAMS_SUBSCRIPTIONS_ENABLED`. So the yearly membership can go on sale by itself while Teams and org stay "coming soon".
 
-| `SUBSCRIPTIONS_ENABLED` | `TEAMS_SUBSCRIPTIONS_ENABLED` | Yearly membership | Teams + org |
-|---|---|---|---|
-| off | off | coming soon | coming soon |
-| off | on | coming soon | coming soon |
-| on | off | **on sale** | coming soon (routes return 503) |
-| on | on | **on sale** | **on sale** |
+| `SUBSCRIPTIONS_ENABLED` | `TEAMS_SUBSCRIPTIONS_ENABLED` | Yearly membership | Teams + org                     |
+| ----------------------- | ----------------------------- | ----------------- | ------------------------------- |
+| off                     | off                           | coming soon       | coming soon                     |
+| off                     | on                            | coming soon       | coming soon                     |
+| on                      | off                           | **on sale**       | coming soon (routes return 503) |
+| on                      | on                            | **on sale**       | **on sale**                     |
 
-Price resolution order in code: **`STRIPE_PRICE_PRO_ANNUAL` if set, otherwise look up the active Price whose `lookup_key` is `carsi_pro_annual`.** So you can do either — setting the env var is optional if the lookup key is in place. If neither resolves, checkout fails **closed** with an honest "Membership purchasing is not yet available" message. It never charges against a wrong Price.
+Price resolution in code: **look up the active Stripe Price whose `lookup_key` is `carsi_pro_annual`** (A$795/year, GST inclusive). An env override exists for emergencies only; day-to-day setup is the lookup key, same as Teams/org prices. If nothing matches, checkout fails **closed** with a clear message and never bills the wrong amount.
+
+**Local Test mode shortcut:** `npm run membership:stripe-ensure-price` (uses `sk_test_…` only) creates the product/price and lookup key if missing.
 
 ---
 
@@ -55,6 +57,7 @@ Do this in **Test mode first**, verify (Step D), then repeat in **Live mode**.
    ```
 
    (Lower case, underscores, no spaces. The code matches this string exactly.)
+
 5. Copy the Price id (`price_...`). You will optionally use it as `STRIPE_PRICE_PRO_ANNUAL` in Step B.
 
 ### Option 2 — Stripe API (equivalent, read-only-safe to paraphrase)
@@ -86,7 +89,7 @@ Replace `prod_XXXXXXXX` with the id from step 1. Run in Test mode first (test-mo
 
 In the DigitalOcean App Platform console for the CARSI app → **Settings → App-Level Environment Variables**:
 
-1. `SUBSCRIPTIONS_ENABLED` = `true`  — **leave this OFF/unset until Steps A + D are done and verified.** This is the go/no-go switch.
+1. `SUBSCRIPTIONS_ENABLED` = `true` — **leave this OFF/unset until Steps A + D are done and verified.** This is the go/no-go switch.
 2. `STRIPE_PRICE_PRO_ANNUAL` = `price_...` — **optional.** Set it to the Price id from Step A if you want an explicit binding; otherwise the code resolves by lookup key `carsi_pro_annual` at runtime and caches it.
 3. Confirm the already-present Stripe vars are correct for the target mode: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`.
 4. `TEAMS_SUBSCRIPTIONS_ENABLED` — **leave unset (or `false`) for the yearly-only launch.** Setting it has no effect while `SUBSCRIPTIONS_ENABLED` is off.
@@ -134,10 +137,12 @@ The webhook route already exists and is signature-verified + idempotent. You onl
    - `charge.dispute.closed` — **required for the dispute-won re-grant**: when a chargeback is resolved in your favour (`status = won`), the route restores the one-off enrolment that `charge.dispute.created` revoked. The handler is inert until this event is enabled on the endpoint.
 
    > **Testing the dispute-won re-grant.** Unlike `charge.dispute.created` (which the test card `4000 0000 0000 0259` fires directly), `charge.dispute.closed` with `status = won` is **not** a built-in `stripe trigger` event and **cannot** be produced by a test card — you have to close a dispute. Two ways, in Test mode:
+   >
    > 1. **Dashboard (simplest):** create a test dispute with card `4000 0000 0000 0259`, then in **Payments → the disputed charge → dispute**, submit/close it **in your favour** so Stripe emits `charge.dispute.closed` with `status = won`.
-   > 2. **Custom fixture:** replay a hand-written `charge.dispute.closed` event (`status: won`, the original `payment_intent`) via the Stripe CLI's *Create and use fixtures* flow.
+   > 2. **Custom fixture:** replay a hand-written `charge.dispute.closed` event (`status: won`, the original `payment_intent`) via the Stripe CLI's _Create and use fixtures_ flow.
    >
    > Do **not** use `stripe-mock` for this — per Stripe's own guidance it returns hardcoded, behaviour-less responses and won't exercise the route. The re-grant + out-of-order-ordering logic is already unit-covered in `src/lib/server/stripe-revocation.test.ts`; this checklist is only for the end-to-end webhook wiring.
+
 4. Copy the endpoint's **Signing secret** (`whsec_...`) and confirm it matches `STRIPE_WEBHOOK_SECRET` in DigitalOcean for that mode. Test mode and Live mode have **different** signing secrets — use the right one per environment.
 
 ---
@@ -156,18 +161,19 @@ Australian Consumer Law practice: a subscriber must be reminded **before** an au
 
 What the app does with the event (`src/lib/server/renewal-reminder.ts`):
 
-| Situation | Result |
-|---|---|
+| Situation                                                                     | Result                                                                                                                                                                                                                                                                                                                                                    |
+| ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Yearly membership or Teams plan, invoice has an AUD amount and a payment date | One email to the billing email on the invoice (fallback: the member, or the team owner), showing plan, renewal date, amount (for example `A$795.00 incl. GST`), the GST in that amount as its own line (total / 11, for example `GST included: A$72.27`), how to cancel, and that no action is needed to continue. A matching bell notification is saved. |
-| The same renewal is delivered again (Stripe retry or a second event) | Nothing is sent. Dedupe key: `renewal_reminder:<subscription id>:<renewal date>` in `lms_notifications`. The record is saved as `renewal_reminder_pending` when a delivery claims the renewal, becomes `renewal_reminder_sending` just before the email is sent, and becomes `renewal_reminder` once it has gone. |
-| Amount or payment date missing, currency not AUD, or amount is zero | Nothing is sent. A warning is logged with the reason (`missing_amount`, `missing_renewal_date`, `non_aud_currency`, `zero_amount`). |
-| Subscription already set to cancel, or it is an organisation plan | Nothing is sent (`not_renewing`, `unsupported_plan`). |
-| Two deliveries for the same renewal arrive at the same time | Each tries to save the dedupe record first. Only the one whose save succeeds sends the email. A delivery that finds a pending record less than 5 minutes old sends nothing and returns 500, so Stripe tries again later. |
-| The email fails, or Mailtrap is not configured | The saved record is removed, the webhook returns 500, the error goes to Sentry, and Stripe retries, so the retry can send. |
+| The same renewal is delivered again (Stripe retry or a second event)          | Nothing is sent. Dedupe key: `renewal_reminder:<subscription id>:<renewal date>` in `lms_notifications`. The record is saved as `renewal_reminder_pending` when a delivery claims the renewal, becomes `renewal_reminder_sending` just before the email is sent, and becomes `renewal_reminder` once it has gone.                                         |
+| Amount or payment date missing, currency not AUD, or amount is zero           | Nothing is sent. A warning is logged with the reason (`missing_amount`, `missing_renewal_date`, `non_aud_currency`, `zero_amount`).                                                                                                                                                                                                                       |
+| Subscription already set to cancel, or it is an organisation plan             | Nothing is sent (`not_renewing`, `unsupported_plan`).                                                                                                                                                                                                                                                                                                     |
+| Two deliveries for the same renewal arrive at the same time                   | Each tries to save the dedupe record first. Only the one whose save succeeds sends the email. A delivery that finds a pending record less than 5 minutes old sends nothing and returns 500, so Stripe tries again later.                                                                                                                                  |
+| The email fails, or Mailtrap is not configured                                | The saved record is removed, the webhook returns 500, the error goes to Sentry, and Stripe retries, so the retry can send.                                                                                                                                                                                                                                |
 
 A record left `renewal_reminder_pending` (the server was killed after claiming, before it started the email) does not need a person: the next Stripe delivery for that renewal more than 5 minutes later takes it over and sends the email once (GP-595).
 
 A record left `renewal_reminder_sending` is never sent again automatically, because the app cannot tell whether that email went out. Every later delivery for that renewal returns 500, and once the record is more than 5 minutes old Sentry reports `renewal_reminder_send_unconfirmed`. A person checks the Mailtrap sending log for the subject "Your ... renews on ..." to that member:
+
 - If the email is there, set the record's `type` to `renewal_reminder`. Nothing more is sent.
 - If it is not there, delete the record and resend the `invoice.upcoming` event from the Stripe Dashboard. The resent event sends the email once.
 
@@ -176,6 +182,7 @@ This happens when the server is killed while sending, when the email went out bu
 Known limits: if Mailtrap accepts an email but the reply times out, the app counts it as failed, removes the record and Stripe's retry sends it again (the same as main). If Stripe has stopped retrying the event (after about three days), a pending record is not picked up again; resend the event from the Stripe Dashboard.
 
 **Open items for the founder:**
+
 - **Teams owners have no self-serve cancel button.** The billing portal route only serves individual members. The Teams reminder tells owners to reply or email `support@carsi.com.au`, and someone must then set that subscription to cancel at period end in the Stripe Dashboard. Decide who handles those requests before Teams goes on sale, or add a Teams portal.
 - **GST wording.** The email says "incl. GST". That is only true if each Price is GST-inclusive, or if Stripe Tax adds GST. The yearly membership is inclusive (Step A). Teams GST treatment is still an open decision (see the Teams notes below). If any plan ends up charged without GST, change the wording in `formatRenewalAmount` first.
 
@@ -247,10 +254,10 @@ webhook or new events are needed — the same five events from Step C cover E2/E
 
 ## Prices Rana must create (Test mode first, then Live)
 
-| Plan | Product name | Amount | Recurring | Lookup key | Optional env override | Metadata `plan` the app sets at checkout |
-|---|---|---|---|---|---|---|
-| Business owner plan (organisation and Teams base; GP-773) | CARSI Business Owner Plan | A$1,295.00 GST included | **Yearly** | `carsi_org_annual` | `STRIPE_PRICE_ORG_ANNUAL` | `org_monthly` (organisation checkout) or `business_owner` (Teams checkout) |
-| Teams extra staff seat (GP-773 seat billing) | CARSI Teams Extra Staff Seat | A$695.00 | Yearly | `carsi_teams_extra_seat` | `STRIPE_PRICE_TEAMS_EXTRA_SEAT` | (same subscription as the owner plan) |
+| Plan                                                      | Product name                 | Amount                  | Recurring  | Lookup key               | Optional env override           | Metadata `plan` the app sets at checkout                                   |
+| --------------------------------------------------------- | ---------------------------- | ----------------------- | ---------- | ------------------------ | ------------------------------- | -------------------------------------------------------------------------- |
+| Business owner plan (organisation and Teams base; GP-773) | CARSI Business Owner Plan    | A$1,295.00 GST included | **Yearly** | `carsi_org_annual`       | `STRIPE_PRICE_ORG_ANNUAL`       | `org_monthly` (organisation checkout) or `business_owner` (Teams checkout) |
+| Teams extra staff seat (GP-773 seat billing)              | CARSI Teams Extra Staff Seat | A$695.00                | Yearly     | `carsi_teams_extra_seat` | `STRIPE_PRICE_TEAMS_EXTRA_SEAT` | (same subscription as the owner plan)                                      |
 
 Only these two Prices are needed for Teams. The earlier Teams bundles (A$299 Starter, A$799
 Growth, A$2,499 Full Library, lookup keys `carsi_teams_starter`, `carsi_teams_growth`,
@@ -258,6 +265,7 @@ Growth, A$2,499 Full Library, lookup keys `carsi_teams_starter`, `carsi_teams_gr
 Do not create them; the app no longer reads them.
 
 Notes:
+
 - **Teams = the business owner plan + a separate seat item** (founder rulings 23/11/2026,
   "Build seat billing now" and "Your 20/10 prices only"). The base item is the same A$1,295
   yearly owner Price the organisation checkout uses, billed at quantity 1; it includes the
@@ -289,6 +297,7 @@ Notes:
   charges against a wrong Price.
 
 ## Env vars (DigitalOcean App-Level)
+
 Optional explicit bindings (the app resolves by lookup key without them):
 `STRIPE_PRICE_TEAMS_EXTRA_SEAT`, `STRIPE_PRICE_ORG_ANNUAL`. (The Teams bundle variables
 `STRIPE_PRICE_TEAMS_STARTER`, `_GROWTH` and `_FULL_LIBRARY` are no longer read.) (GP-773: `STRIPE_PRICE_ORG_MONTHLY`
@@ -312,6 +321,7 @@ below, then set `TEAMS_SUBSCRIPTIONS_ENABLED=true`. The pricing card still shows
 plan as "Coming soon" until that UI flag is changed in `src/lib/lms/pricing-tiers.ts`.
 
 ## E3 — flip the onboarding course off `isFree` (ops, LAST)
+
 Once the org Price exists, the flag is on, and at least one org is provisioned
 (or a grace window is agreed), run against the target DB (never in CI):
 `DATABASE_URL="..." npm run db:gate-onboarding-off-free -- --dry-run` then without
@@ -320,6 +330,7 @@ gated to active-org members (402 for everyone else), so this only removes the
 "free" affordance — it never strands an entitled org learner.
 
 ## Verify (Test mode), per plan
+
 - **Teams**: start a Teams checkout with 2 extra staff → Stripe shows A$1,295.00 per year
   once plus A$695.00 x 2 → 3 seats provisioned (the owner + 2); invite 2 staff → both seated;
   the **3rd staff invite is rejected 409 with a seat-expansion path**;
