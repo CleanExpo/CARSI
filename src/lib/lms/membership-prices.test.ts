@@ -22,6 +22,7 @@ import {
   BUSINESS_OWNER_PLAN,
   EXTRA_STAFF_SEAT,
   INDIVIDUAL_MEMBERSHIP,
+  INDIVIDUAL_MEMBERSHIP_TRIAL_DAYS,
   TEAMS_OWNER_PLAN_INCLUDED_SEATS,
   annualPriceLabel,
   extraSeatLabel,
@@ -31,6 +32,10 @@ import { RWR_MEMBERSHIP_ANNUAL_CENTS } from '@/lib/metrics/rwr';
 import { formatOnboardingPrice } from '@/lib/onboarding/enterprise';
 
 describe('the source of truth holds the founder prices', () => {
+  it('individual membership trial is 7 days in the shared constant', () => {
+    expect(INDIVIDUAL_MEMBERSHIP_TRIAL_DAYS).toBe(7);
+  });
+
   it('individual membership is A$795 per year', () => {
     expect(INDIVIDUAL_MEMBERSHIP.amountCents).toBe(79_500);
     expect(INDIVIDUAL_MEMBERSHIP.interval).toBe('year');

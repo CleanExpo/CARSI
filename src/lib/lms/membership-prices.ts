@@ -21,14 +21,17 @@
 
 export type MembershipInterval = 'year';
 
+/** Individual annual checkout trial length — must match Stripe `trial_period_days`. */
+export const INDIVIDUAL_MEMBERSHIP_TRIAL_DAYS = 7;
+
 export interface MembershipPrice {
   /** Price in cents, GST included. */
   amountCents: number;
   currency: 'aud';
   interval: MembershipInterval;
-  /** Env var holding an explicit Stripe Price id (optional; lookup key is the fallback). */
+  /** Optional env override for a Stripe Price id; normal ops use `lookupKey` only. */
   envVar: string | null;
-  /** Stripe Price lookup_key the operator sets on the Price. */
+  /** Stripe Price lookup_key set in the Dashboard (e.g. `carsi_pro_annual`). */
   lookupKey: string | null;
 }
 
