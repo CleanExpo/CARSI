@@ -1,10 +1,15 @@
 import type { Prisma } from '@/generated/prisma/client';
-import { normalizeCourseTags, type CheckoutCourse, type CourseListItem } from '@/lib/course-list-item';
+import {
+  normalizeCourseTags,
+  type CheckoutCourse,
+  type CourseListItem,
+} from '@/lib/course-list-item';
 import { prisma } from '@/lib/prisma';
 import { listCoursePrerequisiteLinks } from '@/lib/server/course-prerequisites';
 import { normalizePublicAssetUrl } from '@/lib/remote-image';
 import { isBuildPhase } from '@/lib/server/build-phase';
 import { formatCurrentCecHoursLabel } from '@/lib/server/course-cec-hours';
+import { getLearningTimeEstimate } from '@/lib/lms/learning-time-estimates';
 import { formatLmsCourseDurationHoursLabel } from '@/lib/server/course-duration-hours';
 
 /**
@@ -57,7 +62,7 @@ export function canSeeDraftCourses(role: string | null | undefined): boolean {
 /** The status the catalogue will actually query: what was asked for, unless the caller may not see drafts. */
 export function effectiveDashboardCourseStatus(
   requested: DashboardCourseStatusFilter,
-  role: string | null | undefined,
+  role: string | null | undefined
 ): DashboardCourseStatusFilter {
   return canSeeDraftCourses(role) ? requested : 'published';
 }
@@ -138,6 +143,7 @@ function mapDashboardCourseRow(c: {
     module_count: c._count.modules,
     cec_hours: cecHoursLabelForRow(c),
     duration_hours: durationHoursLabelForRow(c),
+    duration_estimate: getLearningTimeEstimate(c.slug),
   };
 }
 
@@ -260,6 +266,7 @@ function mapLmsCourseToPublicListItem(c: LmsCoursePublicListRow): CourseListItem
     instructor: c.instructor?.fullName ? { full_name: c.instructor.fullName } : null,
     cec_hours: cecHoursLabelForRow(c),
     duration_hours: durationHoursLabelForRow(c),
+    duration_estimate: getLearningTimeEstimate(c.slug),
   };
 }
 
@@ -404,7 +411,8 @@ export async function getPublishedCourseListItemsFromDatabase(options?: {
   const rows = await prisma.lmsCourse.findMany({
     where: publishedWhere,
     orderBy: { updatedAt: 'desc' },
-    take: options?.limit != null ? Math.min(options.limit, CATALOGUE_QUERY_CAP) : CATALOGUE_QUERY_CAP,
+    take:
+      options?.limit != null ? Math.min(options.limit, CATALOGUE_QUERY_CAP) : CATALOGUE_QUERY_CAP,
     include: publicListInclude,
   });
 
@@ -536,6 +544,7 @@ export async function getPublishedCourseDetailBySlugFromDatabase(slug: string) {
       shortDescription: row.shortDescription,
       description: row.description,
     }),
+    duration_estimate: getLearningTimeEstimate(row.slug),
     thumbnail_url: normalizePublicAssetUrl(row.thumbnailUrl),
     module_count: row._count.modules,
     // The bare module COUNT was the only curriculum signal this page had. Buyers comparing
@@ -583,9 +592,7 @@ function readIntroVideoUrlFromMeta(meta: unknown): string | null {
 /**
  * Stripe/checkout line item metadata from the published LMS catalogue.
  */
-export async function getPublishedCourseForCheckout(
-  slug: string
-): Promise<CheckoutCourse | null> {
+export async function getPublishedCourseForCheckout(slug: string): Promise<CheckoutCourse | null> {
   if (isBuildPhase() || !process.env.DATABASE_URL?.trim()) return null;
   const target = decodeURIComponent(slug).trim();
   if (!target) return null;

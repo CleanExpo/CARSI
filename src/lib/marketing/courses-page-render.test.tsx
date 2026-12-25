@@ -204,8 +204,11 @@ const REVIEWED_SOURCE_SHA256: Record<string, string> = {
   // ("Approved for IICRC CECs" link label, provider sentence). No other sentence changed.
   // Enrol-link re-pin: the course list item gains offerUrl (the enrol page). No IICRC, CEC,
   // certification, accreditation or approval sentence was added or edited.
+  // GP-880 re-pin: the duration shown and the structured-data duration come from
+  // courseDurationLabel/courseDurationIso, so 12 courses show estimated minutes. No IICRC, CEC or
+  // credential copy changed in this file.
   'app/(public)/courses/page.tsx':
-    '1f94239f525376ac1a17e53034f2c3f026dc65d980bdcce9ba44f9e8619e9a2b',
+    'fbff6261660ee2efbf0f0f21c733a8ae427cbaf62cedc01bb34de584a556252e',
   // BACKLOG #22 re-pin: adds the <CourseReferences> block only (import + one element). It adds no
   // IICRC, CEC, certification, accreditation or approval sentence: IICRC-naming sources are held
   // back from that block (src/lib/seo/course-references.ts NAMES_IICRC_RE) pending GP-639 review.
@@ -218,8 +221,11 @@ const REVIEWED_SOURCE_SHA256: Record<string, string> = {
   // #1205 review: the audience list now takes the same `cecApproved` flag (one argument added).
   // Enrol-link re-pin: Course JSON-LD gains offerUrl (the enrol page). Course.url is unchanged.
   // No IICRC, CEC, certification, accreditation or approval sentence was added or edited.
+  // GP-880 re-pin: the duration shown and the structured-data duration come from
+  // courseDurationLabel/courseDurationIso, so 12 courses show estimated minutes. No IICRC, CEC or
+  // credential copy changed in this file.
   'app/(public)/courses/[slug]/page.tsx':
-    '6f465eee25fb80b12c93a15ad5e3b3cc17aebf04b1b1e19ba53e0810e3b89f1f',
+    '7b455bdc6e57d8057ffae74a629f43cfe784149a97f7a40ca069d3a4867d7ff8',
   // Row 19 (NZ) re-pin: `locale: 'en_AU'` → `...OG_LOCALE_FIELDS` (en_AU + alternate en_NZ) and its
   // import. Metadata only; no IICRC, CEC, certification, accreditation or approval sentence changed.
   'app/(public)/pathways/[slug]/page.tsx':
@@ -229,8 +235,11 @@ const REVIEWED_SOURCE_SHA256: Record<string, string> = {
   // Accessibility re-pin: the result count gains role="status", the search and filter icons
   // gain aria-hidden, and one code comment is added. No visible text changed, and no IICRC, CEC,
   // certification, accreditation or approval sentence was added or edited.
+  // GP-880 re-pin: the duration shown and the structured-data duration come from
+  // courseDurationLabel/courseDurationIso, so 12 courses show estimated minutes. No IICRC, CEC or
+  // credential copy changed in this file.
   'src/components/lms/CourseGrid.tsx':
-    '97da1c0feb9581c663e52675996e21bbec1699e2ba9d72d0c76821761454e4ce',
+    '5609a67acc9c315c5cd630fac38cda2b9acd07bac4d1b68e77c264952c923b81',
   'src/components/lms/CourseSearchBar.tsx':
     'f6e00b2daabe277f1d7c887b1f5357b01ec994cf7d870f489a810b51e16f8e52',
   'src/lib/catalogue/discipline-param.ts':

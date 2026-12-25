@@ -15,6 +15,7 @@ import { BundlePricingCard } from '@/components/lms/BundlePricingCard';
 import { CourseGrid } from '@/components/lms/CourseGrid';
 import { IICRCDisciplineMap } from '@/components/lms/diagrams/IICRCDisciplineMap';
 import { FAQSchema, ItemListSchema } from '@/components/seo';
+import { courseDurationIso } from '@/lib/course-duration-label';
 import { INDIVIDUAL_TIERS } from '@/lib/lms/pricing-tiers';
 import { selectCurrentCecCourses } from '@/lib/seed/cec-approvals';
 import { catalogueFaqs } from '@/lib/seo/answer-engine';
@@ -176,7 +177,7 @@ export default async function CoursesPage({
       description:
         course.short_description ?? `${course.title} online restoration training course.`,
       price,
-      duration: course.duration_hours,
+      duration: courseDurationIso(course),
       isFree: course.is_free === true || price === 0,
     };
   });
