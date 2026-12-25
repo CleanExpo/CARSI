@@ -15,10 +15,10 @@
         {
           "questionText": "Dew point is the temperature at which…",
           "options": [
-            "Water boils",
-            "The air becomes saturated and moisture begins to condense",
-            "Mould dies",
-            "The dehumidifier switches off"
+            "Water boils away from the surface",
+            "Air becomes saturated and moisture condenses",
+            "Mould stops growing on damp timber",
+            "Relative humidity drops to zero percent"
           ],
           "correctIndex": 1,
           "points": 1,
@@ -27,60 +27,60 @@
         {
           "questionText": "The actual amount of water in the air is best expressed as…",
           "options": [
-            "Relative humidity alone",
-            "Specific humidity (e.g. grains per pound / g per kg)",
-            "Temperature",
-            "Air pressure"
+            "Specific humidity in grams per kilogram",
+            "Relative humidity as a percentage figure",
+            "Air temperature in degrees Celsius only",
+            "Barometric pressure shown in whole kilopascals"
           ],
-          "correctIndex": 1,
+          "correctIndex": 0,
           "points": 1,
           "sourceRef": "M2 — Specific humidity"
         },
         {
           "questionText": "Water moves from wet materials into the air when…",
           "options": [
-            "Vapour pressure is higher in the material than in the air",
-            "The air is more humid than the material",
-            "The temperature is below zero",
-            "There is no airflow"
+            "The air's vapour pressure exceeds the material's",
+            "The room is sealed and fully saturated",
+            "Air and material have equal vapour pressures",
+            "The material's vapour pressure exceeds the air's"
           ],
-          "correctIndex": 0,
+          "correctIndex": 3,
           "points": 1,
           "sourceRef": "M4 — Vapour pressure"
         },
         {
           "questionText": "The dry standard for a material is…",
           "options": [
-            "Always 0% moisture",
-            "The equilibrium moisture content of the same unaffected material",
-            "A fixed industry number",
-            "The reading on day one"
+            "A zero moisture reading in every material",
+            "The first reading taken on day one",
+            "The moisture content of matching unaffected material",
+            "One fixed industry number for all materials"
           ],
-          "correctIndex": 1,
+          "correctIndex": 2,
           "points": 1,
           "sourceRef": "M5 — Dry standard & EMC"
         },
         {
           "questionText": "To speed drying you generally…",
           "options": [
-            "Raise relative humidity",
-            "Lower the air's humidity and/or warm it to increase its capacity to hold vapour",
-            "Seal the room airtight and wait",
-            "Cool the air below dew point"
+            "Lower the air's humidity, or warm it",
+            "Raise the air's humidity and cool it",
+            "Seal the room airtight and then wait",
+            "Cool the room below its dew point"
           ],
-          "correctIndex": 1,
+          "correctIndex": 0,
           "points": 1,
           "sourceRef": "M6 — Proving drying works"
         },
         {
           "questionText": "Australian EMC targets vary with…",
           "options": [
-            "Nothing — one number nationwide",
-            "Climate — Bureau of Meteorology data and NCC climate zone",
-            "The client's postcode only",
-            "Brand of meter"
+            "The brand of moisture meter you use",
+            "The age of the building being dried",
+            "The local climate and its climate zone",
+            "The client's postcode and street address alone"
           ],
-          "correctIndex": 1,
+          "correctIndex": 2,
           "points": 1,
           "sourceRef": "M7 — Australian conditions"
         }
