@@ -86,6 +86,8 @@ export const PUBLIC_ROUTES: readonly string[] = [
   '/research/[slug]',
   '/resources',
   '/resources/government-restoration-panels',
+  '/resources/restoration-evidence-checklist',
+  '/resources/the-record-nobody-calls-a-report',
   '/restoration-training-cost-australia',
   '/review-policy',
   '/role-guides',

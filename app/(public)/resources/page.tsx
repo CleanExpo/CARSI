@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 
 import {
   LANDING_DISPLAY_H2_CLASS,
@@ -8,6 +9,7 @@ import {
 } from '@/components/landing/public-shell-width';
 import { RESOURCES_HEADING_ID, ResourcesBrowser } from '@/components/resources/ResourcesBrowser';
 import { ItemListSchema } from '@/components/seo/JsonLd';
+import { EVIDENCE_CHECKLIST_PATH } from '@/lib/resources/evidence-checklist';
 import { FREE_RESOURCES } from '@/lib/resources/free-resources';
 import { OG_LOCALE_FIELDS } from '@/lib/seo/locale';
 
@@ -75,6 +77,16 @@ export default function FreeResourcesPage() {
             Handbooks, fact sheets and codes from Australian and New Zealand government bodies,
             gathered in one place. Each one is openly licensed and links straight to the publisher.
             Use the filters to narrow the list by topic or by state.
+          </p>
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-700">
+            From CARSI:{' '}
+            <Link
+              href={EVIDENCE_CHECKLIST_PATH}
+              className="font-semibold text-[#146fc2] underline underline-offset-4"
+            >
+              a free one-page evidence checklist for restoration jobs
+            </Link>
+            .
           </p>
         </div>
       </section>
