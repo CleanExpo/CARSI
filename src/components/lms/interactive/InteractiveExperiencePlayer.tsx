@@ -47,7 +47,15 @@ interface InteractiveExperiencePlayerProps {
   layout?: 'default' | 'immersive';
 }
 
-export function InteractiveExperiencePlayer({
+/** Starts afresh for each learner, lesson and scenario, so no answers carry across. */
+export function InteractiveExperiencePlayer(props: InteractiveExperiencePlayerProps) {
+  const { experience, progressKey = 'demo', learnerUserId } = props;
+  return (
+    <ExperiencePlayer key={storageKey(experience.id, progressKey, learnerUserId)} {...props} />
+  );
+}
+
+function ExperiencePlayer({
   experience,
   progressKey = 'demo',
   syncLessonId,
@@ -61,7 +69,7 @@ export function InteractiveExperiencePlayer({
   layout = 'default',
 }: InteractiveExperiencePlayerProps) {
   const immersive = layout === 'immersive';
-  const key = useMemo(() => storageKey(experience.id, progressKey), [experience.id, progressKey]);
+  const key = storageKey(experience.id, progressKey, learnerUserId);
   const maxXp = maxXpForExperience(experience);
   const completionBannerRef = useRef<HTMLDivElement>(null);
   const liveRef = useRef<HTMLParagraphElement>(null);
@@ -88,7 +96,7 @@ export function InteractiveExperiencePlayer({
     let cancelled = false;
 
     async function hydrate() {
-      const local = readInteractiveProgress(experience.id, progressKey, experience);
+      const local = readInteractiveProgress(experience.id, progressKey, experience, learnerUserId);
       let merged = local ?? emptySnapshot;
 
       if (serverSyncEnabled && syncLessonId && learnerUserId) {
@@ -106,7 +114,6 @@ export function InteractiveExperiencePlayer({
       }
 
       if (cancelled) return;
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate after mount
       setSnapshot(merged);
       setHydrated(true);
     }

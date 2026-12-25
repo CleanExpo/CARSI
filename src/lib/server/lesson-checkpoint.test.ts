@@ -96,11 +96,12 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllEnvs());
 
 describe('lesson media and scenarios on text lessons', () => {
-  const ppe = 'introduction-to-using-personal-protective-equipment';
-  it.each([
-    ...PPE_LESSON_IDS.map((id) => [ppe, id] as const),
-    ['water-damage-restoration-fundamentals', WATER_DAMAGE_HAZARD_LESSON_ID] as const,
-  ])('shows %s %s what the completion gate sees, fresh and resumed', async (slug, id) => {
+  it.each(PPE_LESSON_IDS)('adds nothing to held PPE lesson %s', async (id) => {
+    contentType = 'text'; courseSlug = 'introduction-to-using-personal-protective-equipment';
+    expect((await getLessonCheckpoint(studentId, id, client)).content.resources).toEqual([]);
+  });
+  it('shows the water damage lesson what the completion gate sees, fresh and resumed', async () => {
+    const slug = 'water-damage-restoration-fundamentals'; const id = WATER_DAMAGE_HAZARD_LESSON_ID;
     contentType = 'text'; courseSlug = slug;
     const expected = mergeLessonInteractivePilots(slug, id, []);
     expect(expected.length).toBeGreaterThan(0);

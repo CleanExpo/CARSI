@@ -1,5 +1,6 @@
 import type { InteractiveExperience } from '@/lib/lms/interactive-experience-types';
 
+const LEARNER_PREFIX = 'carsi-interactive:v3:';
 const STORAGE_PREFIX = 'carsi-interactive:v2:';
 const LEGACY_PREFIX = 'carsi-interactive:v1:';
 
@@ -9,7 +10,13 @@ export interface InteractiveProgressSnapshot {
   earnedXp: number;
 }
 
-export function storageKey(experienceId: string, lessonKey: string): string {
+/**
+ * Where this browser keeps a scenario's progress. A signed-in learner's progress is kept under
+ * their own id, so two people sharing one browser never see, or save, each other's answers.
+ * Public demos have no learner and keep the older key.
+ */
+export function storageKey(experienceId: string, lessonKey: string, learnerId?: string): string {
+  if (learnerId) return `${LEARNER_PREFIX}${learnerId}:${experienceId}:${lessonKey}`;
   return `${STORAGE_PREFIX}${experienceId}:${lessonKey}`;
 }
 
@@ -80,16 +87,19 @@ export function canOpenActivityIndex(
 export function readInteractiveProgress(
   experienceId: string,
   lessonKey: string,
-  experience: InteractiveExperience
+  experience: InteractiveExperience,
+  learnerId?: string
 ): InteractiveProgressSnapshot | null {
   if (typeof window === 'undefined') return null;
-  const key = storageKey(experienceId, lessonKey);
+  const key = storageKey(experienceId, lessonKey, learnerId);
   const legacy = legacyStorageKey(experienceId, lessonKey);
   let migrated: InteractiveProgressSnapshot | null;
   try {
     // Reading `window.localStorage` itself throws when the browser blocks site data.
     const raw = tryParseSnapshot(window.localStorage.getItem(key));
-    migrated = raw ?? tryParseSnapshot(window.localStorage.getItem(legacy));
+    // Older entries do not say whose they are, so a signed-in learner never inherits one.
+    migrated =
+      raw ?? (learnerId ? null : tryParseSnapshot(window.localStorage.getItem(legacy)));
   } catch {
     return null;
   }

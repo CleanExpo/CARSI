@@ -650,21 +650,23 @@ export function LearnCourseShell({ slug }: { slug: string }) {
     setSavingComplete(true);
     try {
       if (completed && interactivePracticeReady && lessonDetail?.resources) {
-        const interactive = lessonDetail.resources.find(isInteractiveLessonResource);
-        if (interactive) {
+        for (const interactive of lessonDetail.resources.filter(isInteractiveLessonResource)) {
           const snap =
             readInteractiveProgress(
               interactive.experience.id,
               activeLessonId,
-              interactive.experience
+              interactive.experience,
+              user.id
             ) ?? null;
           if (snap) {
-            await flushInteractiveProgressForLesson({
+            const saved = flushInteractiveProgressForLesson({
               lessonId: activeLessonId,
               userId: user.id,
               experienceId: interactive.experience.id,
               snapshot: snap,
             });
+            // Optional practice is not completion evidence, so failing to save it must not block.
+            await (interactive.optional ? saved.catch(() => undefined) : saved);
           }
         }
       }

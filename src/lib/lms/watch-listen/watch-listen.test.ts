@@ -7,52 +7,57 @@ import {
   INTERACTIVE_PILOT_LESSON_IDS,
   mergeLessonInteractivePilots,
 } from '@/lib/lms/append-interactive-pilot';
-import { PPE_LESSON_IDS } from '@/lib/lms/interactive-lesson-ids';
+import { PPE_LESSON_IDS, WATER_DAMAGE_HAZARD_LESSON_ID } from '@/lib/lms/interactive-lesson-ids';
 import type { InteractiveActivity } from '@/lib/lms/interactive-experience-types';
 import { activeParagraphIndex, formatMediaTime, parseLessonMedia } from '@/lib/lms/lesson-media';
 import {
   isInteractiveLessonResource,
   isLessonMedia,
   parseLessonResources,
+  type LessonResource,
 } from '@/lib/lms/lesson-resources';
+import { appendWatchListen } from '@/lib/lms/watch-listen';
 import { PPE_EXPERIENCES } from '@/lib/lms/watch-listen/ppe-experiences';
 
 const PPE = 'introduction-to-using-personal-protective-equipment';
-const HELD_LESSON_ID = '43f53d14-9c32-42aa-836f-f5faf4cf4752';
-const PLAYABLE_LESSON_IDS = PPE_LESSON_IDS.filter((id) => id !== HELD_LESSON_ID);
+const WATER = 'water-damage-restoration-fundamentals';
+const NONE_HELD: ReadonlySet<string> = new Set();
+/** What a lesson carries once its hold is lifted. */
+const released = (lessonId: string, stored: LessonResource[] = []) =>
+  appendWatchListen(PPE, lessonId, stored, NONE_HELD);
 const onDisk = (path: string) => join(process.cwd(), 'public', path);
 
-describe('watch-and-listen lessons', () => {
-  it('gives all seven PPE lessons a job scenario, and all but the held one a video and audio', () => {
-    expect(PPE_LESSON_IDS).toHaveLength(7);
-    expect(PLAYABLE_LESSON_IDS).toHaveLength(6);
-    for (const lessonId of PPE_LESSON_IDS) {
-      const resources = mergeLessonInteractivePilots(PPE, lessonId, []);
-      expect(resources.filter(isLessonMedia)).toHaveLength(lessonId === HELD_LESSON_ID ? 0 : 1);
-      expect(resources.filter(isInteractiveLessonResource)).toHaveLength(1);
-      expect(resources.find(isInteractiveLessonResource)?.optional).toBe(true);
-      expect(INTERACTIVE_PILOT_LESSON_IDS.has(lessonId)).toBe(true);
-    }
+describe('held PPE lessons', () => {
+  it.each(PPE_LESSON_IDS)('adds nothing to %s and removes a stored copy', (lessonId) => {
+    expect(mergeLessonInteractivePilots(PPE, lessonId, [])).toEqual([]);
+    const stored = released(lessonId);
+    expect(stored).toHaveLength(2);
+    const handout = { label: 'Handout', url: '/handout.pdf' } as LessonResource;
+    expect(mergeLessonInteractivePilots(PPE, lessonId, [...stored, handout])).toEqual([handout]);
+    expect(INTERACTIVE_PILOT_LESSON_IDS.has(lessonId)).toBe(false);
   });
+});
 
-  it('keeps held media off the page even when the stored lesson carries a copy', () => {
-    const stored = mergeLessonInteractivePilots(PPE, PLAYABLE_LESSON_IDS[0]!, []);
-    expect(stored.filter(isLessonMedia)).toHaveLength(1);
-    const shown = mergeLessonInteractivePilots(PPE, HELD_LESSON_ID, stored);
-    expect(shown.filter(isLessonMedia)).toHaveLength(0);
+describe('watch-and-listen lessons once released', () => {
+  it('gives all seven PPE lessons a video, an audio version and an optional scenario', () => {
+    expect(PPE_LESSON_IDS).toHaveLength(7);
+    for (const lessonId of PPE_LESSON_IDS) {
+      expect(released(lessonId).filter(isLessonMedia)).toHaveLength(1);
+      expect(released(lessonId).filter(isInteractiveLessonResource)).toHaveLength(1);
+      expect(released(lessonId).find(isInteractiveLessonResource)?.optional).toBe(true);
+    }
   });
 
   it('gives each lesson its own scenario', () => {
     const ids = PPE_LESSON_IDS.map(
-      (id) =>
-        mergeLessonInteractivePilots(PPE, id, []).find(isInteractiveLessonResource)?.experience.id
+      (id) => released(id).find(isInteractiveLessonResource)?.experience.id
     );
     expect(new Set(ids).size).toBe(7);
   });
 
   it('points at files that exist and stay inside the media budget', () => {
-    for (const lessonId of PLAYABLE_LESSON_IDS) {
-      const media = mergeLessonInteractivePilots(PPE, lessonId, []).find(isLessonMedia)!;
+    for (const lessonId of PPE_LESSON_IDS) {
+      const media = released(lessonId).find(isLessonMedia)!;
       for (const path of [media.video.poster, media.video.captions, media.audio.src]) {
         expect(existsSync(onDisk(path)), path).toBe(true);
       }
@@ -62,11 +67,35 @@ describe('watch-and-listen lessons', () => {
   });
 
   it('does not duplicate, and leaves other lessons and courses alone', () => {
-    const lessonId = PLAYABLE_LESSON_IDS[0]!;
-    const once = mergeLessonInteractivePilots(PPE, lessonId, []);
-    expect(mergeLessonInteractivePilots(PPE, lessonId, once)).toHaveLength(once.length);
-    expect(mergeLessonInteractivePilots('another-course', lessonId, [])).toHaveLength(0);
-    expect(mergeLessonInteractivePilots(PPE, 'another-lesson', [])).toHaveLength(0);
+    const lessonId = PPE_LESSON_IDS[0]!;
+    const once = released(lessonId);
+    expect(released(lessonId, once)).toHaveLength(once.length);
+    for (const slug of ['another-course', 'constructor', '__proto__']) {
+      expect(appendWatchListen(slug, lessonId, [], NONE_HELD)).toEqual([]);
+    }
+    expect(released('another-lesson')).toEqual([]);
+  });
+});
+
+describe('required scenarios stay required', () => {
+  const required = (stored: unknown[]) =>
+    mergeLessonInteractivePilots(WATER, WATER_DAMAGE_HAZARD_LESSON_ID, parseLessonResources(stored))
+      .filter(isInteractiveLessonResource)
+      .filter((r) => !r.optional)
+      .map((r) => r.experience.id);
+
+  it.each([
+    ['nothing stored', []],
+    [
+      'the scenario stored as optional',
+      [{ kind: 'interactive', experienceId: 'water-damage-module-3-pilot', optional: true }],
+    ],
+    [
+      'an optional PPE scenario stored',
+      [{ kind: 'interactive', experienceId: 'ppe-eyes', optional: true }],
+    ],
+  ])('water damage hazards, with %s', (_name, stored) => {
+    expect(required(stored)).toEqual(['water-damage-module-3-pilot']);
   });
 });
 

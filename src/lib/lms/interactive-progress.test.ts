@@ -7,6 +7,7 @@ import {
   normalizeInteractiveProgress,
   readInteractiveProgress,
   storageKey,
+  writeInteractiveProgress,
 } from '@/lib/lms/interactive-progress';
 
 const experience = WATER_DAMAGE_INTERACTIVE_PILOT;
@@ -91,5 +92,30 @@ describe('readInteractiveProgress when browser storage is blocked', () => {
     expect(readInteractiveProgress(experience.id, 'lesson-1', experience)?.completedActivityIds).toEqual([
       'arrival-scenario',
     ]);
+  });
+});
+
+describe('two learners sharing one browser', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("never hands a learner another learner's progress, or an older entry with no owner", () => {
+    const store = new Map<string, string>();
+    vi.stubGlobal('window', {
+      localStorage: {
+        getItem: (k: string) => store.get(k) ?? null,
+        setItem: (k: string, v: string) => store.set(k, v),
+      },
+    });
+    const done = { activityIndex: 1, completedActivityIds: ['arrival-scenario'], earnedXp: 0 };
+    writeInteractiveProgress(storageKey(experience.id, 'lesson-1', 'learner-a'), done);
+    writeInteractiveProgress(storageKey(experience.id, 'lesson-1'), done);
+    writeInteractiveProgress(`carsi-interactive:v1:${experience.id}:lesson-1`, done);
+
+    const read = (learner: string) =>
+      readInteractiveProgress(experience.id, 'lesson-1', experience, learner);
+    expect(read('learner-b')).toBeNull();
+    expect(read('learner-a')?.completedActivityIds).toEqual(['arrival-scenario']);
   });
 });

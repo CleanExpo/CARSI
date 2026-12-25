@@ -4,7 +4,7 @@ import {
   INTERACTIVE_PILOT_LESSON_IDS,
   WATER_DAMAGE_HAZARD_LESSON_ID,
 } from '@/lib/lms/interactive-lesson-ids';
-import type { LessonResource } from '@/lib/lms/lesson-resources';
+import { isInteractiveLessonResource, type LessonResource } from '@/lib/lms/lesson-resources';
 import { appendWatchListen } from '@/lib/lms/watch-listen';
 
 export {
@@ -25,8 +25,9 @@ const FIRE_PILOT_ATTACH = {
   experienceId: 'fire-smoke-module-3-pilot',
 } as const;
 
+/** An optional scenario never stands in for the one this lesson requires. */
 function hasInteractivePilot(resources: LessonResource[]): boolean {
-  return resources.some((r) => r.kind === 'interactive');
+  return resources.some((r) => isInteractiveLessonResource(r) && !r.optional);
 }
 
 type InteractivePilotAttach = {

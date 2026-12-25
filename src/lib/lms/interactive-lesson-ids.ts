@@ -20,8 +20,14 @@ export const PPE_LESSON_IDS = [
   'c0457674-408f-4594-89d5-8079f2beaffe',
 ] as const;
 
+/**
+ * Lessons whose added video, audio and scenario are switched off. All seven PPE lessons are held
+ * until the safety wording in their recordings and scenarios is corrected and reviewed.
+ */
+export const WATCH_LISTEN_ON_HOLD: ReadonlySet<string> = new Set(PPE_LESSON_IDS);
+
 export const INTERACTIVE_PILOT_LESSON_IDS: ReadonlySet<string> = new Set([
   WATER_DAMAGE_HAZARD_LESSON_ID,
   FIRE_SMOKE_ASBESTOS_LESSON_ID,
-  ...PPE_LESSON_IDS,
+  ...PPE_LESSON_IDS.filter((id) => !WATCH_LISTEN_ON_HOLD.has(id)),
 ]);

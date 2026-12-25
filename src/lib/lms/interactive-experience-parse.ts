@@ -1,4 +1,4 @@
-import { getInteractiveExperienceById } from '@/lib/lms/interactive-experience-registry';
+import { getInteractiveExperienceById, mayBeOptional } from '@/lib/lms/interactive-experience-registry';
 import type {
   DiagramHotspot,
   InteractiveActivity,
@@ -272,6 +272,7 @@ export function parseInteractiveLessonResource(raw: unknown): ParsedInteractiveR
   const fromRegistry = getInteractiveExperienceById(experienceId);
   const experience = inline ?? fromRegistry;
   if (!experience) return null;
-  const optional = (raw as { optional?: unknown }).optional === true;
+  const optional = 
+    (raw as { optional?: unknown }).optional === true && mayBeOptional(experience.id);
   return { kind: 'interactive', label, experience, ...(optional ? { optional } : {}) };
 }

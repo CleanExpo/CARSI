@@ -340,14 +340,17 @@ describe('GP-432 path 2: the browser cannot mark a quiz lesson complete', () => 
   });
 
   it('accepts a lesson whose practice is optional and has not been started', async () => {
-    const { PPE_LESSON_IDS } = await import('@/lib/lms/interactive-lesson-ids');
-    const lessonId = PPE_LESSON_IDS[0]!;
+    const lessonId = 'lesson-optional';
 
     reset({
       enrollment: activeEnrollment('course-plain'),
-      courseSlug: 'introduction-to-using-personal-protective-equipment',
+      courseSlug: 'another-course',
       lessonIds: [lessonId],
-      lesson: { contentType: 'text', contentBody: '<p>Read</p>', resources: null },
+      lesson: {
+        contentType: 'text',
+        contentBody: '<p>Read</p>',
+        resources: [{ kind: 'interactive', experienceId: 'ppe-eyes', optional: true }],
+      },
     });
 
     await patchLessonProgress({
