@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { useCourseBrowseBase } from '@/components/lms/CourseBrowseContext';
 import { CourseTextThumbnail } from '@/components/lms/CourseTextThumbnail';
 import { catalogueCourseCta } from '@/lib/learner-course-cta';
+import type { LearningTimeEstimate } from '@/lib/lms/learning-time-estimates';
 import { isOnboardingCourse, ONBOARDING_BRAND } from '@/lib/onboarding/enterprise';
 import { getOnboardingLearnPath, resolveDashboardCourseHref } from '@/lib/onboarding/navigation';
 
@@ -35,6 +36,7 @@ interface CourseCardProps {
     instructor?: { full_name: string } | null;
     cec_hours?: string | null;
     duration_hours?: string | null;
+    duration_estimate?: LearningTimeEstimate | null;
   };
 }
 
@@ -111,6 +113,7 @@ export function CourseCard({ course, priorityImage, variant = 'catalog' }: Cours
           moduleCount={isPremium ? null : course.module_count}
           lessonCount={isPremium ? null : course.lesson_count}
           durationHours={isPremium ? null : course.duration_hours}
+          durationEstimate={isPremium ? null : course.duration_estimate}
           shortDescription={isPremium ? null : course.short_description}
           draft={course.catalog_status === 'draft'}
           backdropImageSrc={thumbSrc}

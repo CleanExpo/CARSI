@@ -15,6 +15,7 @@ import { EnrolButton } from '@/components/lms/EnrolButton';
 import { ReviewPolicyLink } from '@/components/lms/ReviewPolicy';
 import { CARSI_PROVIDER_STATUS } from '@/lib/iicrc/approved-wording';
 import { courseDurationLabel } from '@/lib/course-duration-label';
+import type { LearningTimeEstimate } from '@/lib/lms/learning-time-estimates';
 import { approvedCecHours } from '@/lib/courses/course-credential-copy';
 import { CARSI_CREDENTIAL_STATEMENT } from '@/components/seo/JsonLd';
 import type { DesignationDefinition } from '@/lib/designations/registry';
@@ -35,6 +36,7 @@ export type CoursePublicDetailModel = {
   category?: string | null;
   cec_hours?: string | null;
   duration_hours?: string | null;
+  duration_estimate?: LearningTimeEstimate | null;
   thumbnailUrl: string | null;
   module_count?: number | null;
   lesson_count?: number | null;
@@ -101,7 +103,7 @@ export function CoursePublicDetail({
     course.short_description ??
     'Australian-produced restoration training built for Southern-Hemisphere conditions.';
 
-  const durationLabel = courseDurationLabel(course.duration_hours);
+  const durationLabel = courseDurationLabel(course.duration_hours, course.duration_estimate);
   // GP-748: every IICRC/CEC line on this page reads these hours, and they exist only for a
   // CEC-approved course. One gate, so no branch can name the IICRC on a non-approved course
   // because its `cec_hours` happened to be set.
@@ -111,7 +113,7 @@ export function CoursePublicDetail({
     { value: priceLabel, label: course.is_free || priceNum === 0 ? 'No cost' : 'Price' },
     {
       value: durationLabel ?? 'Own pace',
-      label: 'Duration',
+      label: course.duration_estimate ? 'Learning time' : 'Duration',
     },
     // A course without an in-force IICRC approval shows no CEC stat at all: "CEC hours —"
     // beside a CEC audience line read as a contradiction.
@@ -261,6 +263,7 @@ export function CoursePublicDetail({
                     level={course.level}
                     cecHoursLabel={cecHours}
                     durationHours={course.duration_hours}
+                    durationEstimate={course.duration_estimate}
                   />
                 </div>
               )}

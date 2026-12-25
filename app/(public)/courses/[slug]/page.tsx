@@ -8,6 +8,8 @@ import {
   type DesignationDefinition,
 } from '@/lib/designations/registry';
 import { getBackendOrigin, getPublicSiteUrl } from '@/lib/env/public-url';
+import { courseDurationIso } from '@/lib/course-duration-label';
+import type { LearningTimeEstimate } from '@/lib/lms/learning-time-estimates';
 import { stripLegacyPurchaseCta } from '@/lib/lms/format-course-body';
 import { getCourseReferences } from '@/lib/seo/course-references-index';
 import { hasPublicCoursePage } from '@/lib/seo/public-course-page';
@@ -61,6 +63,7 @@ interface CourseDetail {
   iicrc_discipline?: string | null;
   cec_hours?: string | null;
   duration_hours?: string | null;
+  duration_estimate?: LearningTimeEstimate | null;
   thumbnail_url?: string | null;
   module_count?: number | null;
   lesson_count?: number | null;
@@ -273,7 +276,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
         url={`${siteUrl}/courses/${slug}`}
         offerUrl={`${siteUrl}/courses/${slug}/enrol`}
         price={priceNum}
-        duration={course.duration_hours ?? undefined}
+        duration={courseDurationIso(course)}
         educationalLevel={course.level ?? undefined}
         teaches={designation ? [designation.disciplineTopic] : undefined}
         aggregateRating={aggregateRating ?? undefined}
@@ -306,6 +309,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
           category: course.category,
           cec_hours: course.cec_hours,
           duration_hours: course.duration_hours,
+          duration_estimate: course.duration_estimate,
           thumbnailUrl,
           module_count: course.module_count,
           lesson_count: course.lesson_count,

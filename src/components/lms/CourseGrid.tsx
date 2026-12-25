@@ -11,6 +11,7 @@ import {
   type CataloguePageSizeChoice,
 } from '@/lib/catalogue-pagination';
 import { disciplineTabToParam } from '@/lib/catalogue/discipline-param';
+import type { LearningTimeEstimate } from '@/lib/lms/learning-time-estimates';
 import { isOnboardingCourse } from '@/lib/onboarding/enterprise';
 import { CataloguePagination } from './CataloguePagination';
 import { CourseCard } from './CourseCard';
@@ -78,6 +79,7 @@ interface Course {
   instructor?: { full_name: string } | null;
   cec_hours?: string | null;
   duration_hours?: string | null;
+  duration_estimate?: LearningTimeEstimate | null;
   tags?: string[] | null;
 }
 
@@ -228,13 +230,14 @@ function matchesTag(course: Course, tag: string): boolean {
 }
 
 function courseDurationHours(course: Course): number | null {
+  if (course.duration_estimate) return course.duration_estimate.maxMinutes / 60;
   const raw = course.duration_hours;
   if (!raw) return null;
   const n = Number.parseFloat(String(raw));
   return Number.isFinite(n) ? n : null;
 }
 
-function matchesDuration(course: Course, filter: DurationFilter): boolean {
+export function matchesDuration(course: Course, filter: DurationFilter): boolean {
   if (filter === 'all') return true;
   const hours = courseDurationHours(course);
   if (hours == null) return false;

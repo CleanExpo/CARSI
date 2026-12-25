@@ -31,6 +31,6 @@ describe('CoursePublicDetail duration rendering', () => {
   });
 
   it('formats the duration through courseDurationLabel', () => {
-    expect(source).toMatch(/courseDurationLabel\(course\.duration_hours\)/);
+    expect(source).toMatch(/courseDurationLabel\(\s*course\.duration_hours,\s*course\.duration_estimate\s*\)/);
   });
 });
