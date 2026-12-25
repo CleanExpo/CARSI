@@ -1,10 +1,10 @@
 /**
  * Resolve the Stripe Price id for the individual annual membership.
  *
- * Resolution order (founder-locked, GP-441):
- *  1. `STRIPE_PRICE_PRO_ANNUAL` env var if set — an explicit override.
- *  2. Otherwise look up by `lookup_key` = 'carsi_pro_annual' at runtime and
- *     cache the result for the lifetime of the server process.
+ * Resolution order (GP-441, operator runbook):
+ *  1. Active Stripe Price with `lookup_key` = 'carsi_pro_annual' (A$795/yr GST inclusive).
+ *  2. Optional `STRIPE_PRICE_PRO_ANNUAL` env override if lookup is absent.
+ *     Cache the verified id for the lifetime of the server process.
  *
  * GP-773: either way the Price must match `INDIVIDUAL_MEMBERSHIP` in
  * `src/lib/lms/membership-prices.ts` (amount, AUD, yearly). Until such a Price

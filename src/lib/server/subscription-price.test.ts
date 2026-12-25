@@ -25,36 +25,35 @@ describe('resolveProAnnualPriceId', () => {
     retrieveMock.mockReset();
   });
 
-  it('prefers STRIPE_PRICE_PRO_ANNUAL env override', async () => {
-    vi.stubEnv('STRIPE_SECRET_KEY', 'sk_test_x');
-    vi.stubEnv('STRIPE_PRICE_PRO_ANNUAL', 'price_env_override');
-    retrieveMock.mockResolvedValue({ id: 'price_env_override', ...MATCHING });
-    const { __resetSubscriptionPriceCache, resolveProAnnualPriceId } = await import(
-      './subscription-price'
-    );
-    __resetSubscriptionPriceCache();
-    await expect(resolveProAnnualPriceId()).resolves.toBe('price_env_override');
-    expect(listMock).not.toHaveBeenCalled();
-  });
-
-  it('resolves by lookup_key when env is unset', async () => {
+  it('resolves by lookup_key when present (runbook path)', async () => {
     vi.stubEnv('STRIPE_SECRET_KEY', 'sk_test_x');
     listMock.mockResolvedValue({ data: [{ id: 'price_lookup', ...MATCHING }] });
-    const { __resetSubscriptionPriceCache, resolveProAnnualPriceId } = await import(
-      './subscription-price'
-    );
+    const { __resetSubscriptionPriceCache, resolveProAnnualPriceId } =
+      await import('./subscription-price');
     __resetSubscriptionPriceCache();
     await expect(resolveProAnnualPriceId()).resolves.toBe('price_lookup');
     expect(listMock).toHaveBeenCalledWith(
-      expect.objectContaining({ lookup_keys: ['carsi_pro_annual'] }),
+      expect.objectContaining({ lookup_keys: ['carsi_pro_annual'] })
     );
+    expect(retrieveMock).not.toHaveBeenCalled();
+  });
+
+  it('uses STRIPE_PRICE_PRO_ANNUAL env override when lookup is empty', async () => {
+    vi.stubEnv('STRIPE_SECRET_KEY', 'sk_test_x');
+    vi.stubEnv('STRIPE_PRICE_PRO_ANNUAL', 'price_env_override');
+    listMock.mockResolvedValue({ data: [] });
+    retrieveMock.mockResolvedValue({ id: 'price_env_override', ...MATCHING });
+    const { __resetSubscriptionPriceCache, resolveProAnnualPriceId } =
+      await import('./subscription-price');
+    __resetSubscriptionPriceCache();
+    await expect(resolveProAnnualPriceId()).resolves.toBe('price_env_override');
+    expect(retrieveMock).toHaveBeenCalledWith('price_env_override');
   });
 
   it('returns null when Stripe is not configured', async () => {
     vi.stubEnv('STRIPE_SECRET_KEY', '');
-    const { __resetSubscriptionPriceCache, resolveProAnnualPriceId } = await import(
-      './subscription-price'
-    );
+    const { __resetSubscriptionPriceCache, resolveProAnnualPriceId } =
+      await import('./subscription-price');
     __resetSubscriptionPriceCache();
     await expect(resolveProAnnualPriceId()).resolves.toBeNull();
   });
