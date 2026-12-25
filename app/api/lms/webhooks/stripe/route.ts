@@ -29,7 +29,7 @@ import {
 import { hasAnalyticsConsent } from '@/lib/server/analytics-consent';
 import { sendGa4PurchaseEvent } from '@/lib/server/ga4-measurement-protocol';
 import { cecPackFromSession, CEC_PACK_CHECKOUT_SOURCE } from '@/lib/cec-pack/pack';
-import { classAlreadyInPack, fulfilCecPack } from '@/lib/server/cec-pack-fulfillment';
+import { cecPackOwedCents, classAlreadyInPack, fulfilCecPack } from '@/lib/server/cec-pack-fulfillment';
 import { ensureGuestUserFromStripeEmail } from '@/lib/server/guest-checkout';
 import { sessionClaimsForUserId } from '@/lib/server/lms-auth';
 import {
@@ -221,9 +221,12 @@ async function handleStripeRevocation(event: Stripe.Event): Promise<void> {
     // racing this refund either sees the marker or has its seats taken back.
     if (revokeEntitlement) {
       await applyCheckoutPaymentReversal(ref, reason, eventTimestamp);
-    } else if (s.metadata?.source === CEC_PACK_CHECKOUT_SOURCE) {
-      // A part refund of a pack is a person returning what the buyer paid for twice: it is settled.
-      await resolveUnfulfilledPayment(ref);
+    } else {
+      // A part refund settles a pack only when it covers every class the pack did not provide.
+      const owedCents = await cecPackOwedCents(s);
+      if (owedCents !== null && reversedRevenueCents >= owedCents) {
+        await resolveUnfulfilledPayment(ref);
+      }
     }
   }
 }

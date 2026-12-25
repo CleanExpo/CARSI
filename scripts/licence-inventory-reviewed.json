@@ -143,5 +143,19 @@
     "terms": ["certif"],
     "class": "legitimate",
     "reason": "government-contractor guide checklist of what a contractor's own staff must hold; IICRC certification is listed as a third-party requirement, not a CARSI offer (this line joins the IICRC item into one sentence)"
+  },
+  {
+    "file": "app/(public)/resources/the-record-nobody-calls-a-report/page.tsx",
+    "line": 95,
+    "contains": "directly authorised the repairer (paragraph 87).",
+    "class": "legitimate",
+    "reason": "third-person reference to an insurer's repairers under a proposed insurance Code; not a CARSI service, course or credential"
+  },
+  {
+    "file": "app/(public)/resources/the-record-nobody-calls-a-report/page.tsx",
+    "line": 103,
+    "contains": "insurer’s own repairers.",
+    "class": "legitimate",
+    "reason": "third-person reference to an insurer's repairers under a proposed insurance Code; not a CARSI service, course or credential"
   }
 ]
