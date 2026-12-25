@@ -1,0 +1,23 @@
+import { saturationPressure } from './sat';
+/** Room air cleaning, CDC appendix B: perfect mixing, no new source. Minutes to clear a share of particles. */
+export const airChanges = (volume: number, flow: number) => flow / volume;
+export const clearMinutes = (ach: number, share = 0.99) => (-Math.log(1 - share) / ach) * 60;
+/** Pull at a wet surface, kPa. Negative means the air is wetting it. */
+export const surfacePull = (t: number, rh: number, surface: number) => (saturationPressure(surface) - (saturationPressure(t) * rh) / 100) / 10;
+/** Steady fall speed of a water drop in still 20 °C air, m/s. Stokes with slip and Schiller-Naumann drag. */
+export function fallSpeed(micron: number) {
+  const d = micron * 1e-6, mu = 1.81e-5, rho = 1.204, path = 0.066e-6;
+  const slip = 1 + ((2 * path) / d) * (1.257 + 0.4 * Math.exp((-1.1 * d) / (2 * path)));
+  const v0 = (1000 * 9.81 * d * d * slip) / (18 * mu);
+  let v = v0;
+  for (let i = 0; i < 200; i++) v = (v + v0 / (1 + 0.15 * ((rho * v * d) / mu) ** 0.687)) / 2;
+  return v;
+}
+/** Seconds for a generator to bring a sealed, evenly mixed room to 0.2 mg/m³, with none used up. */
+export const ozoneSeconds = (volume: number, grams: number) => (volume * 0.2) / ((grams * 1000) / 3600);
+export function duration(s: number) {
+  if (s < 10) return `${s.toFixed(1)} seconds`;
+  if (s < 90) return `${Math.round(s)} seconds`;
+  if (s < 5400) { const m = s / 60; return `${m < 10 ? m.toFixed(1) : Math.round(m)} minutes`; }
+  return `${(s / 3600).toFixed(1)} hours`;
+}

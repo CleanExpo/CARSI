@@ -1,0 +1,122 @@
+import { useId, useState, type ReactNode } from 'react';
+import { PsychrometricPractice as Psychro } from '../../carsi/src/components/lms/PsychrometricPractice';
+import { cn } from '@/lib/utils';
+import { dewPoint } from '@/lib/psychrometrics/psychrometrics';
+import { airChanges, clearMinutes, duration, fallSpeed, ozoneSeconds, surfacePull } from './calc';
+import { saturationPressure } from './sat';
+
+type V = Record<string, number>;
+type S = { key: string; label: string; unit: string; min: number; max: number; step: number };
+const BLUE = '#59b0ff', ORANGE = '#ff8a3d', SOFT = '#a9c1da', GRID = '#17324f';
+const SLIDERS: Record<string, S[]> = {
+  ach: [
+    { key: 'volume', label: 'Room volume', unit: 'm³', min: 12, max: 402, step: 6 },
+    { key: 'flow', label: 'Airflow you measured, all units', unit: 'm³/h', min: 100, max: 3000, step: 20 },
+    { key: 'plan', label: 'Air changes the plan asks for', unit: 'per hour', min: 2, max: 12, step: 1 },
+  ],
+  pull: [
+    { key: 't', label: 'Room air temperature', unit: '°C', min: 5, max: 45, step: 1 },
+    { key: 'rh', label: 'Relative humidity', unit: '%', min: 10, max: 100, step: 1 },
+    { key: 'surface', label: 'Wet surface temperature', unit: '°C', min: 5, max: 40, step: 1 },
+  ],
+  drop: [{ key: 'size', label: 'Drop size', unit: 'µm', min: 1, max: 150, step: 1 }],
+  ozone: [
+    { key: 'volume', label: 'Room volume', unit: 'm³', min: 4, max: 400, step: 4 },
+    { key: 'grams', label: 'Generator output', unit: 'g/h', min: 1, max: 40, step: 1 },
+  ],
+};
+const one = (n: number) => n.toFixed(1);
+
+export function answer(mode: string, v: V): { headline: string; detail: string } {
+  if (mode === 'ach') {
+    const a = Number(one(airChanges(v.volume, v.flow))), m = clearMinutes(airChanges(v.volume, v.flow));
+    return { headline: `${one(a)} an hour`, detail: `${a >= v.plan ? 'That meets' : 'That misses'} a plan of ${v.plan}. Clearing 99% takes about ${m < 90 ? `${Math.round(m)} minutes` : `${one(m / 60)} hours`}, if the air mixes evenly and nothing new is stirred up.` };
+  }
+  if (mode === 'pull') {
+    const p = Number(surfacePull(v.t, v.rh, v.surface).toFixed(2)), dew = one(dewPoint(v.t, v.rh));
+    if (p === 0) return { headline: 'No pull', detail: `The surface is at the dew point, ${dew} °C. A fan does nothing for it.` };
+    if (p < 0) return { headline: 'It is getting wetter', detail: `The surface is ${v.surface} °C and the dew point is ${dew} °C. Water moves from the air onto it, and a fan speeds that up.` };
+    return { headline: `${p.toFixed(2)} kPa`, detail: `The pull from the wet surface into this air. The dew point is ${dew} °C. The fan does not change this number. It stops damp air sitting on the surface and using it up.` };
+  }
+  if (mode === 'drop') {
+    const s = 2.4 / fallSpeed(v.size), at = Math.max(0, 2.4 - fallSpeed(v.size) * 30);
+    return { headline: duration(s), detail: `For a ${v.size} µm drop to fall 2.4 m. After 30 seconds it is ${at === 0 ? 'on the floor' : `still ${at.toFixed(2)} m above the floor`}.${v.size <= 10 ? ' Some drops this small can get deep into the lungs.' : ''}` };
+  }
+  const s = ozoneSeconds(v.volume, v.grams);
+  return { headline: duration(s), detail: `To reach 0.1 ppm, the limit in Australia and New Zealand. This much air may hold ${one(v.volume * 0.2)} mg. Run it with nobody inside.` };
+}
+
+const Txt = ({ x, y, children, a = 'start', c = SOFT, s = 15, w = 400 }: { x: number; y: number; children: ReactNode; a?: 'start' | 'middle' | 'end'; c?: string; s?: number; w?: number }) => (
+  <text x={x} y={y} textAnchor={a} fill={c} fontSize={s} fontWeight={w}>{children}</text>
+);
+
+function Picture({ mode, v }: { mode: string; v: V }) {
+  const X0 = 52, X1 = 466, Y0 = 44, Y1 = 270;
+  if (mode === 'ach') {
+    const a = airChanges(v.volume, v.flow), x = (m: number) => X0 + (m / 120) * (X1 - X0), y = (p: number) => Y1 - p * (Y1 - Y0);
+    const line = (k: number) => Array.from({ length: 61 }, (_, i) => `${x(i * 2).toFixed(1)} ${y(Math.exp((-k * i * 2) / 60)).toFixed(1)}`).join('L');
+    const m = clearMinutes(a);
+    return (<>
+      {[0, 0.5, 1].map((p) => <g key={p}><line x1={X0} x2={X1} y1={y(p)} y2={y(p)} stroke={GRID} /><Txt x={X0 - 8} y={y(p) + 5} a="end">{p * 100}%</Txt></g>)}
+      {[0, 30, 60, 90, 120].map((t) => <Txt key={t} x={x(t)} y={Y1 + 22} a="middle">{t}</Txt>)}
+      <path d={`M${line(v.plan)}`} fill="none" stroke={SOFT} strokeWidth="2" strokeDasharray="5 5" />
+      <path d={`M${line(a)}`} fill="none" stroke={BLUE} strokeWidth="3.5" />
+      {m <= 120 ? <><line x1={x(m)} x2={x(m)} y1={Y1 - 74} y2={Y1} stroke={ORANGE} strokeWidth="2.5" /><Txt x={x(m) + (m > 70 ? -8 : 8)} y={Y1 - 62} a={m > 70 ? 'end' : 'start'} c={ORANGE} w={600}>99% gone</Txt></> : null}
+      <Txt x={X0} y={22}>Particles left in the air</Txt><Txt x={X1} y={22} a="end">Dashed: the plan</Txt><Txt x={(X0 + X1) / 2} y={Y1 + 46} a="middle">Minutes</Txt>
+    </>);
+  }
+  if (mode === 'pull') {
+    const s = saturationPressure(v.surface) / 10, a = (saturationPressure(v.t) * v.rh) / 1000, top = Math.max(s, a, 2) > 3.5 ? 10 : 4, y = (k: number) => Y1 - (k / top) * (Y1 - Y0);
+    return (<>
+      {[0, 0.25, 0.5, 0.75, 1].map((f) => <g key={f}><line x1={X0} x2={X1} y1={y(f * top)} y2={y(f * top)} stroke={GRID} /><Txt x={X0 - 8} y={y(f * top) + 5} a="end">{f * top}</Txt></g>)}
+      {[[110, s, ORANGE, 'Wet surface'], [300, a, BLUE, 'Room air']].map(([x, k, c, n]) => (
+        <g key={n as string}><rect x={x as number} y={y(k as number)} width="100" height={Y1 - y(k as number)} fill={c as string} rx="3" />
+          <Txt x={(x as number) + 50} y={y(k as number) - 9} a="middle" c="#fff" s={18} w={600}>{(k as number).toFixed(2)}</Txt><Txt x={(x as number) + 50} y={Y1 + 24} a="middle" c="#fff">{n as string}</Txt></g>))}
+      <Txt x={X0} y={22}>Pressure of the water vapour, kPa</Txt>
+    </>);
+  }
+  if (mode === 'drop') {
+    const times: [number, string][] = [[2, '2 s'], [10, '10 s'], [30, '30 s'], [60, '1 min'], [300, '5 min'], [1800, '30 min']], fall = fallSpeed(v.size), y = (h: number) => Y1 - (h / 2.4) * (Y1 - Y0);
+    return (<>
+      {[0, 1, 2].map((h) => <g key={h}><line x1={X0} x2={X1} y1={y(h)} y2={y(h)} stroke={h ? GRID : SOFT} /><Txt x={X0 - 8} y={y(h) + 5} a="end">{h} m</Txt></g>)}
+      <line x1={X0} x2={X1} y1={y(1.5)} y2={y(1.5)} stroke={ORANGE} strokeWidth="1.5" strokeDasharray="6 5" /><Txt x={X1} y={y(1.5) - 7} a="end" c={ORANGE}>Breathing height</Txt>
+      {times.map(([t, n], i) => { const x = X0 + 38 + i * 67; return <g key={n}><line x1={x} x2={x} y1={Y0} y2={y(Math.max(0, 2.4 - fall * t))} stroke={BLUE} strokeWidth="2" opacity="0.45" /><circle cx={x} cy={y(Math.max(0, 2.4 - fall * t))} r="8" fill={BLUE} stroke="#fff" strokeWidth="2" /><Txt x={x} y={Y1 + 26} a="middle">{n}</Txt></g>; })}
+      <Txt x={X0} y={22}>Where the drop is, after</Txt>
+    </>);
+  }
+  const s = ozoneSeconds(v.volume, v.grams), end = [10, 60, 300, 1800, 7200].find((e) => s <= e * 0.6) ?? 7200, x = (t: number) => X0 + (t / end) * (X1 - X0), y = (p: number) => Y1 - (p / 0.2) * (Y1 - Y0), stop = Math.min(end, s * 2);
+  return (<>
+    {[0, 0.1, 0.2].map((p) => <g key={p}><line x1={X0} x2={X1} y1={y(p)} y2={y(p)} stroke={p === 0.1 ? ORANGE : GRID} strokeWidth={p === 0.1 ? 2 : 1} /><Txt x={X0 - 8} y={y(p) + 5} a="end">{p}</Txt></g>)}
+    <Txt x={X1} y={y(0.1) + 20} a="end" c={ORANGE} w={600}>Limit: 0.1 ppm</Txt>
+    <line x1={x(0)} y1={y(0)} x2={x(stop)} y2={y((0.1 * stop) / s)} stroke={BLUE} strokeWidth="3.5" /><circle cx={x(s)} cy={y(0.1)} r="8" fill={BLUE} stroke="#fff" strokeWidth="2" />
+    {[0, 0.5, 1].map((f) => <Txt key={f} x={x(f * end)} y={Y1 + 22} a="middle">{end <= 60 ? `${f * end} s` : `${(f * end) / 60} min`}</Txt>)}
+    <Txt x={X0} y={22}>Ozone in the room, ppm</Txt>
+  </>);
+}
+
+function Equipment({ resource }: { resource: any }) {
+  const id = useId(), sliders = SLIDERS[resource.mode];
+  const [v, setV] = useState<V>(resource.presets[0].values);
+  const a = answer(resource.mode, v);
+  return (
+    <div className="text-white">
+      <p className="max-w-prose text-[#c3d3e6]">{resource.task}</p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        {resource.presets.map((p: any) => { const on = sliders.every((s) => v[s.key] === p.values[s.key]); return (
+          <button key={p.label} type="button" aria-pressed={on} onClick={() => setV(p.values)} className={cn('min-h-11 rounded-md border px-4 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white', on ? 'border-[#59b0ff] bg-[#59b0ff] text-[#041426]' : 'border-[#2c5379] text-white hover:bg-[#0f2f4d]')}>{p.label}</button>); })}
+      </div>
+      <div className="mt-6 grid gap-8 @3xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div>
+          <div className="space-y-3">{sliders.map((s) => (
+            <div key={s.key}><div className="flex justify-between gap-4 text-sm"><label htmlFor={id + s.key}>{s.label}</label><output htmlFor={id + s.key} className="whitespace-nowrap tabular-nums">{v[s.key]} {s.unit}</output></div>
+              <input id={id + s.key} type="range" min={s.min} max={s.max} step={s.step} value={v[s.key]} aria-valuetext={`${v[s.key]} ${s.unit}`} onChange={(e) => { const n = Number(e.target.value); setV((c) => ({ ...c, [s.key]: n })); }} className="h-8 w-full cursor-pointer" style={{ accentColor: BLUE }} /></div>))}</div>
+          <div aria-live="polite" className="mt-4 min-h-[9.5rem]"><p className="font-[family-name:var(--font-display)] text-4xl leading-tight font-semibold">{a.headline}</p><p className="mt-1 text-[#dbe8f6]">{a.detail}</p></div>
+        </div>
+        <svg viewBox="0 0 480 325" className="w-full" aria-hidden="true"><Picture mode={resource.mode} v={v} /></svg>
+      </div>
+    </div>
+  );
+}
+export function PsychrometricPractice({ resource }: { resource: any }) {
+  return SLIDERS[resource.mode] ? <Equipment resource={resource} /> : <Psychro resource={resource} />;
+}
