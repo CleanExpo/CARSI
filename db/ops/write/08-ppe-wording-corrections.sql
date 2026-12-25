@@ -21,7 +21,7 @@ BEGIN
     SELECT * FROM (VALUES
       (1, '43f53d14-9c32-42aa-836f-f5faf4cf4752'::uuid,
        $t$step up to a P3, which filters at 99.95%. And if you are doing extended work in a contained area, a half-face respirator with replaceable P100 cartridges will give you better protection and significantly more comfort over a long shift.$t$,
-       $t$step up to a P3, which has a higher filter rating than a P2. You only get P3 protection when the P3 filter is fitted to a full-face respirator. Keep the level of protection the risk assessment calls for through the whole job, even on a long shift. A reusable half-face respirator with P2 filters can be more comfortable, but only use one where the assessment allows P2. Particle filters do not stop gases or vapours. For those, the right cartridge depends on the chemical, how much of it is in the air and the oxygen level, so have that assessed first. Stay out if any of those is unknown.$t$),
+       $t$step up to a P3 filter fitted to a full-face respirator, because P3 protection needs both. The risk assessment sets the level of protection. Keep to it for the whole job, even on a long shift. No filter or cartridge supplies oxygen, so never use one where oxygen may be low, where the air could be immediately dangerous to life or health, or where the substance or its level is unknown. Particle filters do not stop gases or vapours. For those, have a competent person confirm that filtering is safe and choose the cartridge.$t$),
       (2, '43f53d14-9c32-42aa-836f-f5faf4cf4752'::uuid,
        $t$Your P2 or P3 respirator, fitted correctly, is the only appropriate choice for that environment.$t$,
        $t$For the mould, you need a P2 or P3 respirator that has been fit tested on you. For the wall sheeting, a better mask is not the answer. Stop, do not disturb it, keep people away, and have it assessed by a competent person before any work goes on.$t$),
@@ -48,7 +48,7 @@ BEGIN
        $t$Gloves that stop short of the coverall cuff, leaving the wrist exposed.$t$),
       (10, 'add62c68-73e6-44d2-ac95-c739da3bfd69'::uuid,
        $t$run through the basics: respirator removed and bagged or disposed of correctly, eye protection wiped down and stored in a case, helmet inspected and stowed, hearing protection in its container, coveralls removed in the transition zone and bagged as contaminated waste, gloves off last using the inside-out technique.$t$,
-       $t$run through the basics. In the transition zone, take off the gloves and coveralls inside out, bag them as contaminated waste and clean your hands. Take the goggles off by the strap. Once you are in clean air, take the respirator off last, by its straps, then wash your hands. Put on fresh gloves to clean the goggles, respirator, helmet and hearing protection, store them once they are dry, then wash your hands again. If the job has its own decontamination procedure, follow that.$t$)
+       $t$run through the basics. Follow the site decontamination procedure. Take the respirator off last, once you are in clean air, then wash your hands. Bag and dispose of single-use gear as the procedure says. For gear you will use again, wear fresh gloves and follow the maker's cleaning instructions. Never wash filters or cartridges. Store everything clean and dry, then wash your hands again.$t$)
     ) AS v(row_no, lesson_id, old_text, new_text);
 
   FOR r IN SELECT * FROM ppe_wording LOOP
