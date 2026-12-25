@@ -226,7 +226,7 @@
     "@ffmpeg-installer/ffmpeg": "^1.1.0",
     "@ffprobe-installer/ffprobe": "^2.1.2",
     "@playwright/test": "^1.66.1",
-    "@reticlehq/core": "^2.14.0",
+    "@reticlehq/core": "^4.3.0",
     "@reticlehq/next": "^4.3.0",
     "@reticlehq/react": "^4.3.0",
     "@tailwindcss/postcss": "^4.3.5",
