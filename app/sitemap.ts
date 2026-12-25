@@ -35,6 +35,7 @@ const staticPages = [
   { path: '/developers', priority: 0.4, changeFreq: 'monthly' as const },
   { path: '/registrant-hub', priority: 0.85, changeFreq: 'monthly' as const },
   { path: '/avian-influenza-readiness', priority: 0.92, changeFreq: 'daily' as const },
+  { path: '/pathway', priority: 0.8, changeFreq: 'weekly' as const },
   { path: '/pathways', priority: 0.8, changeFreq: 'weekly' as const },
   { path: '/industries', priority: 0.8, changeFreq: 'monthly' as const },
   { path: '/ccw-training', priority: 0.82, changeFreq: 'weekly' as const },

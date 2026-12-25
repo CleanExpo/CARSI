@@ -151,6 +151,7 @@ export const SITE_PAGE_PATTERNS: readonly string[] = [
   "/mcp-server",
   "/membership/enrol",
   "/news",
+  "/pathway",
   "/pathways",
   "/pathways/[slug]",
   "/podcast",

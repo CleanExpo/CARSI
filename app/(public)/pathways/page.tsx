@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { COURSE_CTA_EVENT } from '@/lib/analytics/carsi-events';
 import { Compass } from 'lucide-react';
 
 import { HomeFaqSection } from '@/components/landing/HomeFaqSection';
@@ -62,7 +63,7 @@ const faqs = [
   {
     question: 'How do pathways help with career progression?',
     answer:
-      'Structured pathways show systematic professional development to employers, clients, and industry bodies. Completing a CARSI pathway shows you have mastered an integrated body of knowledge, not isolated topics. Many insurance panels and government tenders in Australia now require evidence of ongoing professional development. Pathways help you organise your next learning steps. For business owners, enrolling a team in pathways keeps training standards consistent across technicians.',
+      'Structured pathways show systematic professional development to employers, clients, and industry bodies. Check any evidence requirements with the organisation requesting your training record. Pathways help you organise your next learning steps. For business owners, enrolling a team in pathways keeps training standards consistent across technicians.',
   },
 ];
 
@@ -86,6 +87,14 @@ export default async function PathwaysPage() {
             confidence.
             {total > 0 ? ` ${total} pathway${total !== 1 ? 's' : ''} available.` : ''}
           </p>
+          <Link
+            href="/pathway"
+            data-carsi-event={COURSE_CTA_EVENT}
+            data-carsi-context="hub:pathways:planner"
+            className="mt-5 inline-block font-semibold text-[#095c9d] underline underline-offset-4"
+          >
+            Find training for your role and compare costs
+          </Link>
         </div>
       </section>
 

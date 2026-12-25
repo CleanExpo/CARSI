@@ -70,6 +70,7 @@ export const LANDING_SECTIONS = [
   'resources',
   'news',
   'designations',
+  'pathway',
   'pathways',
   'iicrc-cec-courses',
 ] as const;
