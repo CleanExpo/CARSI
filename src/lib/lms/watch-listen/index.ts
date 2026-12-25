@@ -34,8 +34,9 @@ export function appendWatchListen(
   const lesson = WATCH_LISTEN_COURSES[courseSlug]?.find((l) => l.lessonId === lessonId);
   if (!lesson) return resources;
 
-  const out = [...resources];
-  if (!MEDIA_ON_HOLD.has(lessonId) && !out.some((r) => r.kind === 'lesson-media')) {
+  const onHold = MEDIA_ON_HOLD.has(lessonId);
+  const out = onHold ? resources.filter((r) => r.kind !== 'lesson-media') : [...resources];
+  if (!onHold && !out.some((r) => r.kind === 'lesson-media')) {
     const media = parseLessonMedia(lesson.media);
     if (media) out.push(media);
   }

@@ -35,6 +35,13 @@ describe('watch-and-listen lessons', () => {
     }
   });
 
+  it('keeps held media off the page even when the stored lesson carries a copy', () => {
+    const stored = mergeLessonInteractivePilots(PPE, PLAYABLE_LESSON_IDS[0]!, []);
+    expect(stored.filter(isLessonMedia)).toHaveLength(1);
+    const shown = mergeLessonInteractivePilots(PPE, HELD_LESSON_ID, stored);
+    expect(shown.filter(isLessonMedia)).toHaveLength(0);
+  });
+
   it('gives each lesson its own scenario', () => {
     const ids = PPE_LESSON_IDS.map(
       (id) =>
