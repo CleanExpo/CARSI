@@ -43,6 +43,8 @@ const staticPages = [
   { path: '/calendar', priority: 0.7, changeFreq: 'weekly' as const },
   { path: '/research', priority: 0.72, changeFreq: 'weekly' as const },
   { path: '/resources', priority: 0.7, changeFreq: 'weekly' as const },
+  { path: '/resources/restoration-evidence-checklist', priority: 0.7, changeFreq: 'monthly' as const },
+  { path: '/resources/the-record-nobody-calls-a-report', priority: 0.7, changeFreq: 'monthly' as const },
   { path: '/news', priority: 0.68, changeFreq: 'weekly' as const },
   { path: '/jobs', priority: 0.66, changeFreq: 'weekly' as const },
   { path: '/jobs/submit', priority: 0.5, changeFreq: 'monthly' as const },
