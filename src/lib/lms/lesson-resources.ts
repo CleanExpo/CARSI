@@ -1,5 +1,9 @@
 import { parseInteractiveLessonResource } from '@/lib/lms/interactive-experience-parse';
 import {
+  parseLessonMedia,
+  type LessonMediaResource,
+} from '@/lib/lms/lesson-media';
+import {
   parsePsychrometricPractice,
   type PsychrometricPracticeResource,
 } from '@/lib/lms/psychrometric-practice';
@@ -31,6 +35,10 @@ import {
  * is shown in the field lesson layout (`FieldLesson`); see `psychrometric-practice.ts`:
  *
  *   { "kind": "psychrometric-practice", "mode": "removal", "task": "…", "presets": [ … ] }
+ *
+ * Lesson media: a short captioned video and a spoken version of the lesson; see `lesson-media.ts`:
+ *
+ *   { "kind": "lesson-media", "video": { … }, "audio": { … } }
  *
  * Plain link resources carry no `kind` so existing data keeps working, and
  * `extractQuizIdFromLesson` (which only reads `url`) is unaffected.
@@ -86,7 +94,8 @@ export type LessonResource =
   | FlashcardResource
   | SlidesResource
   | InteractiveLessonResource
-  | PsychrometricPracticeResource;
+  | PsychrometricPracticeResource
+  | LessonMediaResource;
 
 export function isFlashcardResource(
   resource: LessonResource
@@ -121,6 +130,10 @@ export function isPsychrometricPractice(
   resource: LessonResource
 ): resource is PsychrometricPracticeResource {
   return (resource as PsychrometricPracticeResource).kind === 'psychrometric-practice';
+}
+
+export function isLessonMedia(resource: LessonResource): resource is LessonMediaResource {
+  return (resource as LessonMediaResource).kind === 'lesson-media';
 }
 
 function parseFlashcards(raw: unknown): FlashcardCard[] {
@@ -224,6 +237,11 @@ export function parseLessonResources(raw: unknown): LessonResource[] {
     if (o.kind === 'psychrometric-practice') {
       const practice = parsePsychrometricPractice(item);
       if (practice) out.push(practice);
+      continue;
+    }
+    if (o.kind === 'lesson-media') {
+      const media = parseLessonMedia(item);
+      if (media) out.push(media);
       continue;
     }
     if (typeof o.url === 'string' && o.url) {

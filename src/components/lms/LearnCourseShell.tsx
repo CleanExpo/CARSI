@@ -31,7 +31,7 @@ import { OnboardingModuleOverview } from '@/components/onboarding/OnboardingModu
 import { Button } from '@/components/ui/button';
 import { useOnlineStatus } from '@/hooks/use-online-status';
 import { apiClient, ApiClientError } from '@/lib/api/client';
-import { INTERACTIVE_PILOT_LESSON_IDS } from '@/lib/lms/append-interactive-pilot';
+import { INTERACTIVE_PILOT_LESSON_IDS } from '@/lib/lms/interactive-lesson-ids';
 import type { LessonResource } from '@/lib/lms/lesson-resources';
 import { scrollLessonToTop } from '@/lib/lms/lesson-scroll';
 import { applyNoteFormatting, type NoteFormatAction } from '@/lib/lms/note-formatting';

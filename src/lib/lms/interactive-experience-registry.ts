@@ -3,10 +3,12 @@ import {
   WATER_DAMAGE_INTERACTIVE_PILOT,
 } from '@/lib/lms/interactive-experience-data';
 import type { InteractiveExperience } from '@/lib/lms/interactive-experience-types';
+import { PPE_EXPERIENCES } from '@/lib/lms/watch-listen/ppe-experiences';
 
 const REGISTRY: Record<string, InteractiveExperience> = {
   [WATER_DAMAGE_INTERACTIVE_PILOT.id]: WATER_DAMAGE_INTERACTIVE_PILOT,
   [FIRE_SMOKE_INTERACTIVE_PILOT.id]: FIRE_SMOKE_INTERACTIVE_PILOT,
+  ...Object.fromEntries(PPE_EXPERIENCES.map((e) => [e.id, e])),
 };
 
 export function getInteractiveExperienceById(id: string): InteractiveExperience | null {
