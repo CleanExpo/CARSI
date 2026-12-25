@@ -49,7 +49,7 @@ export async function getCecPackOffer(
       category: true,
       priceAud: true,
       isFree: true,
-      quizzes: { where: { questions: { some: {} } }, select: { id: true }, take: 1 },
+      quizzes: { select: { _count: { select: { questions: true } } } },
     },
   });
   const bySlug = new Map(rows.map((r) => [r.slug, r]));
@@ -66,7 +66,10 @@ export async function getCecPackOffer(
     }
     // The page promises one, and a CEC class with nothing to pass can never be completed
     // (enrollment-service.ts).
-    if (course.quizzes.length === 0) return no(`no knowledge check: ${slug}`);
+    // Every quiz must be passed, so one with no questions blocks it just the same.
+    if (course.quizzes.length === 0 || course.quizzes.some((q) => q._count.questions === 0)) {
+      return no(`no knowledge check: ${slug}`);
+    }
     const cents = Math.round(Number(course.priceAud) * 100);
     if (course.isFree || !Number.isFinite(cents) || cents <= 0) return no(`no price: ${slug}`);
     sumCents += cents;

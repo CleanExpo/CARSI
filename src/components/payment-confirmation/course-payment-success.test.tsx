@@ -248,3 +248,22 @@ describe('course payment-success when the confirm call itself fails', () => {
     expect(text).not.toContain('Payment successful');
   });
 });
+
+describe('a class the buyer already had in a Renewal Pack', () => {
+  const confirmed = { ok: true, learn_url: '/dashboard/courses/x' };
+
+  it('says so, and waits for the buyer instead of moving on', async () => {
+    nav.confirm.mockResolvedValue({ ...confirmed, paid_twice: true });
+    const text = await render('session_id=cs_test_twice');
+    expect(text).toContain('you have paid for it twice');
+    expect(text).toContain('support@carsi.com.au');
+    expect(container.querySelector('a[href="/dashboard/courses/x"]')?.textContent).toBe('Open the class');
+    expect(nav.push).not.toHaveBeenCalled();
+  });
+
+  it('control: an ordinary purchase goes straight to the class', async () => {
+    nav.confirm.mockResolvedValue(confirmed);
+    expect(await render('session_id=cs_test_once')).not.toContain('twice');
+    expect(nav.push).toHaveBeenCalledWith('/dashboard/courses/x');
+  });
+});

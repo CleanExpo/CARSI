@@ -22,8 +22,8 @@ export async function POST(request: NextRequest) {
   if (credential.kind !== 'current')
     return NextResponse.json({ detail: 'Unauthorized' }, { status: 401 });
 
-  const body = (await request.json().catch(() => ({}))) as { session_id?: unknown };
-  const sessionId = typeof body.session_id === 'string' ? body.session_id.trim() : '';
+  const body = (await request.json().catch(() => null)) as { session_id?: unknown } | null;
+  const sessionId = typeof body?.session_id === 'string' ? body.session_id.trim() : '';
   if (!/^cs_[A-Za-z0-9_]{5,250}$/.test(sessionId)) {
     return NextResponse.json({ detail: 'session_id required' }, { status: 400 });
   }

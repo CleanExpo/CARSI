@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 import { apiClient, ApiClientError } from '@/lib/api/client';
 import { PAYMENT_SUPPORT_EMAIL } from '@/lib/payment-confirmation';
 
-type State = 'adding' | 'ready' | 'sign_in' | 'reversed' | 'delayed';
+type State = 'adding' | 'ready' | 'sign_in' | 'other_account' | 'reversed' | 'delayed';
 
 /** Shown only after the server has confirmed the payment with Stripe. */
 export function CecPackSuccessClient({
@@ -32,7 +32,10 @@ export function CecPackSuccessClient({
       .catch((error: unknown) => {
         if (!live) return;
         const status = error instanceof ApiClientError ? error.status : 0;
-        setState(status === 401 ? 'sign_in' : status === 403 ? 'reversed' : 'delayed');
+        // 404: signed in, but to an account that did not make this payment.
+        if (status === 401) setState('sign_in');
+        else if (status === 403) setState('reversed');
+        else setState(status === 404 ? 'other_account' : 'delayed');
       });
     return () => {
       live = false;
@@ -80,6 +83,13 @@ export function CecPackSuccessClient({
             Sign in
           </Link>
         </>
+      ) : null}
+      {state === 'other_account' ? (
+        <p className="text-lg text-slate-600">
+          We could not match this payment to the account you are signed in to. Sign out, sign in
+          with the account you paid with, then open this page again. Please do not pay again. If
+          that does not work, email {supportLink}.
+        </p>
       ) : null}
       {state === 'reversed' ? (
         <p className="text-lg text-slate-600">

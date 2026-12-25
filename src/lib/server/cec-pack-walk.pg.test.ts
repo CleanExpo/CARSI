@@ -34,7 +34,10 @@ type UserName =
   | 'midway'
   | 'half'
   | 'twice'
-  | 'overlap';
+  | 'overlap'
+  | 'disputed'
+  | 'one'
+  | 'books';
 
 type FakeSession = {
   id: string;
@@ -133,6 +136,9 @@ describe.runIf(TARGET.runnable)('CARSI Renewal Pack walk (real PostgreSQL)', () 
       'half',
       'twice',
       'overlap',
+      'disputed',
+      'one',
+      'books',
     ].map((n) => [n, { id: randomUUID(), email: `${n}-${run}@cec-pack.invalid` }])
   ) as Record<UserName, { id: string; email: string }>;
   const courseId = new Map(pack.courseSlugs.map((slug) => [slug, randomUUID()]));
@@ -530,6 +536,117 @@ describe.runIf(TARGET.runnable)('CARSI Renewal Pack walk (real PostgreSQL)', () 
     expect(await active(users.racer.id)).toHaveLength(14);
   });
 
+  it('still flags a later single class when the pack only had one class left to give', async () => {
+    const s = await openCheckout(users.one.id);
+    const [last, ...others] = pack.courseSlugs;
+    for (const slug of others) {
+      await db.query(
+        "INSERT INTO lms_enrollments (id, student_id, course_id, status, payment_reference) VALUES ($1, $2, $3, 'active', 'cs_test_single')",
+        [randomUUID(), users.one.id, courseId.get(slug)]
+      );
+    }
+    stripeFake.paid.add(s.id);
+    expect((await deliverPaid('one', s)).status).toBe(200);
+    const id = `${stripeFake.prefix}_one_late`;
+    const single = {
+      id,
+      customer_email: users.one.email,
+      metadata: { course_slug: last!, student_id: users.one.id, purchase_mode: 'self' },
+    };
+    stripeFake.sessions.set(id, single);
+    stripeFake.paid.add(id);
+    expect((await deliverPaid('one_late', single as unknown as FakeSession)).status).toBe(200);
+    expect(await openOnAdminList(id)).toBe(true);
+    // The buyer is told, not sent straight past it.
+    const page = await post(
+      courseConfirmPOST,
+      '/api/lms/enrollments/confirm',
+      { session_id: id },
+      users.one.id
+    );
+    expect(page.body).toMatchObject({ ok: true, paid_twice: true });
+  });
+
+  it('a dispute that lands before the classes do is never lost: listed, then given once won', async () => {
+    const s = await openCheckout(users.disputed.id);
+    stripeFake.paid.add(s.id);
+    const dispute = {
+      id: `dp_pack_early_${run}`,
+      object: 'dispute',
+      payment_intent: `pi_${s.id}`,
+      amount: 40600,
+      currency: 'aud',
+      metadata: {},
+    };
+    await deliver('early_dispute', 'charge.dispute.created', {
+      ...dispute,
+      status: 'needs_response',
+    });
+    expect((await deliverPaid('early_paid', s)).status).toBe(200);
+    expect(await enrolments(users.disputed.id)).toEqual([]);
+    expect(await openOnAdminList(s.id)).toBe(true);
+    const won = await deliver('early_won', 'charge.dispute.closed', { ...dispute, status: 'won' });
+    expect(won.status).toBe(200);
+    expect(await active(users.disputed.id)).toHaveLength(14);
+    expect(await openOnAdminList(s.id)).toBe(false);
+    expect(packEmail).toHaveBeenCalledTimes(1);
+  });
+
+  it('a single class disputed before it is given stays listed; a refunded one does not', async () => {
+    for (const [n, type, listed] of [
+      ['single_dispute', 'charge.dispute.created', true],
+      ['single_refund', 'charge.refunded', false],
+    ] as const) {
+      const id = `${stripeFake.prefix}_${n}`;
+      const single = {
+        id,
+        customer_email: users.member.email,
+        metadata: {
+          course_slug: pack.courseSlugs[0]!,
+          student_id: users.member.id,
+          purchase_mode: 'self',
+        },
+      };
+      stripeFake.sessions.set(id, single);
+      stripeFake.paid.add(id);
+      const reversal = await deliver(`${n}_first`, type, {
+        id: `x_${n}_${run}`,
+        payment_intent: `pi_${id}`,
+        amount: 2900,
+        amount_captured: 2900,
+        amount_refunded: 2900,
+        refunded: true,
+        status: 'needs_response',
+        currency: 'aud',
+        metadata: {},
+      });
+      expect(reversal.status).toBe(200);
+      expect((await deliverPaid(n, single as unknown as FakeSession)).status).toBe(200);
+      expect(await enrolments(users.member.id)).toEqual([]);
+      expect(await openOnAdminList(id), n).toBe(listed);
+    }
+  });
+
+  it('the email still goes when the bookkeeping after it fails', async () => {
+    const count = vi.spyOn(prisma.lmsEnrollment, 'count').mockRejectedValueOnce(new Error('down'));
+    const extra = await openCheckout(users.books.id);
+    stripeFake.paid.add(extra.id);
+    try {
+      expect((await deliverPaid('bookkeeping', extra)).status).toBeGreaterThanOrEqual(500);
+    } finally {
+      count.mockRestore();
+    }
+    expect(packEmail).toHaveBeenCalledTimes(1);
+    expect((await deliverPaid('bookkeeping', extra)).status).toBe(200);
+    expect(packEmail).toHaveBeenCalledTimes(1);
+  });
+
+  it('answers a broken request with 400, not a crash', async () => {
+    expect(
+      (await post(confirmPOST, '/api/lms/cec-pack/confirm', null, users.other.id)).status
+    ).toBe(400);
+  });
+
   it('stops the sale when a membership lookup fails, whichever one it is', async () => {
     const before = stripeFake.sessions.size;
     for (const table of [
@@ -622,6 +739,7 @@ describe.runIf(TARGET.runnable)('CARSI Renewal Pack walk (real PostgreSQL)', () 
     expect((await confirm(s.id, users.buyer.id)).status).toBe(403);
     expect((await deliverPaid('after_refund', s)).status).toBe(200);
     expect(await active(users.buyer.id)).toEqual([]);
+    expect(await openOnAdminList(s.id)).toBe(false); // refunded: nothing is owed
     // Someone else's pack is untouched.
     expect(await active(users.racer.id)).toHaveLength(14);
   });

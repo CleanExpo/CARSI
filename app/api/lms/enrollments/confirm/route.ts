@@ -163,12 +163,14 @@ export async function POST(request: NextRequest) {
       amountPaid,
     });
 
+    let paidTwice = false;
     if (sessionId) {
       const inPack =
         fulfilled.alreadyEnrolled && purchaseMode === 'self'
           ? await classAlreadyInPack(claims.sub, slug, sessionId)
           : 'no';
-      if (inPack === 'pack') await recordUnfulfilledPayment(sessionId, 'fulfilment_failed');
+      paidTwice = inPack === 'pack';
+      if (paidTwice) await recordUnfulfilledPayment(sessionId, 'fulfilment_failed');
       if (inPack === 'no') await markUnfulfilledPaymentResolved(sessionId, '[enrollments/confirm]');
     }
 
@@ -197,6 +199,7 @@ export async function POST(request: NextRequest) {
       already_enrolled: fulfilled.alreadyEnrolled,
       learn_url: fulfilled.redirectPath,
       team_purchase: fulfilled.kind === 'team',
+      ...(paidTwice ? { paid_twice: true } : {}),
     });
   } catch (e) {
     if (isPrerequisiteNotMetError(e)) {

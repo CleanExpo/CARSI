@@ -19,7 +19,7 @@ const rows = () =>
     category: null,
     priceAud: 29,
     isFree: false,
-    quizzes: [{ id: 'q' }],
+    quizzes: [{ _count: { questions: 5 } }],
   }));
 
 afterEach(() => vi.unstubAllEnvs());
@@ -59,6 +59,10 @@ describe('CARSI Renewal Pack', () => {
     expect(await refused((r) => r.map((c, i) => (i ? c : { ...c, priceAud: 39 })))).toBe(false);
     // A class with nothing to pass can never be completed, so it must never be sold.
     expect(await refused((r) => r.map((c, i) => (i ? c : { ...c, quizzes: [] })))).toBe(false);
+    const withEmptyQuiz = [{ _count: { questions: 5 } }, { _count: { questions: 0 } }];
+    expect(
+      await refused((r) => r.map((c, i) => (i ? c : { ...c, quizzes: withEmptyQuiz })))
+    ).toBe(false);
     // The first approval ends in May 2027: sales stop 60 days before, with no one having to act.
     expect(await refused((r) => r, new Date('2027-03-15T00:00:00Z'))).toBe(false);
   });

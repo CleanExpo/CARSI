@@ -275,6 +275,52 @@ function subscriptionInvoiceRef(
   return { id: invoiceId, createdAt: invoiceCreatedAt ?? fallback };
 }
 
+/** Give a paid Renewal Pack session its classes. Safe to repeat; throws when Stripe should retry. */
+async function fulfilPackSession(
+  session: Stripe.Checkout.Session,
+  event: Stripe.Event,
+): Promise<{ terminalSkip?: string }> {
+  const pack = cecPackFromSession(session.metadata);
+  const buyerId = session.metadata?.student_id?.trim();
+  const claims = buyerId ? await sessionClaimsForUserId(buyerId) : null;
+  // Paid, but no pack or no usable account: a retry cannot fix it, so keep it for an admin.
+  if (!pack) return { terminalSkip: 'unknown_pack' };
+  await recordPartnerReferralSale(session, session.id, pack.id, new Date(event.created * 1000));
+  if (!claims) return { terminalSkip: 'learner_unmatched' };
+  try {
+    const done = await fulfilCecPack({ pack, claims, session, appOrigin: getAppOrigin() });
+    await recordAttributedStage(
+      parseAttributionJourneyId(session.metadata?.attribution_journey_id),
+      'purchase',
+      {
+        courseSlug: pack.id,
+        revenueCents: typeof session.amount_total === 'number' ? session.amount_total : undefined,
+        currency: session.currency,
+        transactionId: session.id,
+      }
+    );
+    if (done.newlyEnrolled > 0) {
+      void sendGa4PurchaseEvent({
+        clientId: session.id,
+        analyticsConsent: hasAnalyticsConsent(session.metadata),
+        courseSlug: pack.id,
+        valueAud: typeof session.amount_total === 'number' ? session.amount_total / 100 : 0,
+        transactionId: session.id,
+      }).catch((e) => console.error('[stripe webhook] ga4 purchase event', e));
+    }
+    // Keep it on the admin list until someone has returned the difference.
+    if (done.paidTwice > 0) return { terminalSkip: 'pack_classes_already_held' };
+  } catch (e) {
+    // Refunded or disputed before the classes were given. The admin list decides which: it closes
+    // a refund at once, and keeps a dispute open until it is won or lost.
+    if (e instanceof Error && e.message === PAYMENT_REVERSED) {
+      return { terminalSkip: 'payment_reversed' };
+    }
+    throw e;
+  }
+  return {};
+}
+
 /**
  * GP-641: a step turned a blocked subscription back into one that gives access. While it was
  * blocked, guarded writes stamped the row with newer event times, so the restore must not be
@@ -342,6 +388,11 @@ async function handleDisputeWonRegrant(event: Stripe.Event): Promise<void> {
       });
     }
     await applyDisputeWon(ref, eventTimestamp);
+    // A pack disputed before its classes were given has no rows to restore: give them now.
+    if (s.payment_status === 'paid' && s.metadata?.source === CEC_PACK_CHECKOUT_SOURCE) {
+      const { terminalSkip } = await fulfilPackSession(s, event);
+      if (!terminalSkip) await resolveUnfulfilledPayment(ref);
+    }
   }
 }
 
@@ -554,44 +605,7 @@ export async function POST(request: NextRequest) {
     // CARSI Renewal Pack: one payment, every class in the pack. Not behind the sales flag, so a
     // paid pack is fulfilled even after the pack is taken off sale.
     if (session.metadata?.source === CEC_PACK_CHECKOUT_SOURCE) {
-      return await sourceOutcome('carsi-cec-pack', async () => {
-        const pack = cecPackFromSession(session.metadata);
-        const buyerId = session.metadata?.student_id?.trim();
-        const claims = buyerId ? await sessionClaimsForUserId(buyerId) : null;
-        // Paid, but no pack or no usable account: a retry cannot fix it, so keep it for an admin.
-        if (!pack) return { terminalSkip: 'unknown_pack' };
-        await recordPartnerReferralSale(session, session.id, pack.id, new Date(event.created * 1000));
-        if (!claims) return { terminalSkip: 'learner_unmatched' };
-        try {
-          const done = await fulfilCecPack({ pack, claims, session, appOrigin: getAppOrigin() });
-          await recordAttributedStage(
-            parseAttributionJourneyId(session.metadata?.attribution_journey_id),
-            'purchase',
-            {
-              courseSlug: pack.id,
-              revenueCents: typeof session.amount_total === 'number' ? session.amount_total : undefined,
-              currency: session.currency,
-              transactionId: session.id,
-            }
-          );
-          if (done.newlyEnrolled > 0) {
-            void sendGa4PurchaseEvent({
-              clientId: session.id,
-              analyticsConsent: hasAnalyticsConsent(session.metadata),
-              courseSlug: pack.id,
-              valueAud: typeof session.amount_total === 'number' ? session.amount_total / 100 : 0,
-              transactionId: session.id,
-            }).catch((e) => console.error('[stripe webhook] ga4 purchase event', e));
-          }
-          // Keep it on the admin list until someone has returned the difference.
-          if (done.paidTwice > 0) return { terminalSkip: 'pack_classes_already_held' };
-        } catch (e) {
-          // Refunded or charged back before this delivery: nothing is owed.
-          if (e instanceof Error && e.message === PAYMENT_REVERSED) return {};
-          throw e;
-        }
-        return {};
-      });
+      return await sourceOutcome('carsi-cec-pack', () => fulfilPackSession(session, event));
     }
 
     const slug = session.metadata?.course_slug?.trim().toLowerCase();
@@ -714,8 +728,10 @@ export async function POST(request: NextRequest) {
       }
       // Terminal business condition — acknowledge so Stripe does not retry.
       if (msg === PAYMENT_REVERSED) {
-        // The session was refunded or charged back before this delivery; nothing is owed.
+        // Refunded: nothing is owed, and this closes the record. Disputed: it may yet be won, so it
+        // stays on the admin list.
         console.warn('[stripe webhook] checkout session payment was reversed; not enrolling');
+        await recordUnfulfilledPayment(ref, 'fulfilment_failed');
       } else {
         // ALREADY_ON_TEAM: the buyer paid but cannot be seated. Keep it on the admin list.
         console.warn('[stripe webhook] team purchase blocked: user on another team');
