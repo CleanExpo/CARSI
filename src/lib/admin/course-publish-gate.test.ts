@@ -401,6 +401,34 @@ describe('other publish paths', () => {
     expect(db.course!.status).toBe('draft');
   });
 
+  it('PATCH refuses a save made over content the form did not load', async () => {
+    db.course = course({ status: 'draft' });
+    const digest = service.courseEditorDigest(db.course as never);
+    const save = async (contentDigest?: string) => {
+      const res = await courseRoute.PATCH(post(`/api/admin/courses/${COURSE_ID}`, {
+        title: 'Old title', published: false, isFree: false, priceAud: 99, contentDigest,
+        modules: [{ title: 'Goals', textContent: 'Old text' }],
+      }, 'PATCH'), ctx);
+      return { status: res.status, body: await res.json() };
+    };
+    const refused = { status: 409, body: { detail: 'Course content changed. Reload before saving.' } };
+    expect(await save()).toEqual(refused);
+    db.course = course({ status: 'draft' }, `${GOOD_BODY}<p>Corrected.</p>`);
+    expect(await save(digest)).toEqual(refused);
+    expect(db.course!.title).toBe('Drying goals');
+    expect((await save(service.courseEditorDigest(db.course as never))).status).toBe(200);
+    expect(db.course!.title).toBe('Old title');
+  });
+
+  it('the digest follows everything the form can overwrite, and not the review state', () => {
+    const digest = (c: Row) => service.courseEditorDigest(c as never);
+    const base = digest(course());
+    for (const change of [{ priceAud: 120 }, { isFree: true }, { cecHours: 1 }, { title: 'New' }, { level: 'Advanced' }]) {
+      expect(digest(course(change)), JSON.stringify(change)).not.toBe(base);
+    }
+    expect(digest(course({ status: 'draft', updatedAt: new Date(0), meta: { optimizeDraft: {} } }))).toBe(base);
+  });
+
   it('bulk PATCH refuses to publish', async () => {
     const res = await coursesRoute.PATCH(post('/api/admin/courses', { courseIds: [COURSE_ID], published: true }, 'PATCH'));
     expect(res.status).toBe(409);
@@ -408,7 +436,8 @@ describe('other publish paths', () => {
 
   it('blocks a content edit to a published course and allows a price-only save', async () => {
     db.course = course({ status: 'published', isPublished: true });
-    const base = { published: true, isFree: false, priceAud: 120, thumbnailUrl: `/courses/${SLUG}/cover.png`,
+    const contentDigest = service.courseEditorDigest(db.course as never);
+    const base = { contentDigest, published: true, isFree: false, priceAud: 120, thumbnailUrl: `/courses/${SLUG}/cover.png`,
       // Unchanged lesson text, so only the price differs. The mock does not rewrite lessons;
       // the real editor path is proven against PostgreSQL in course-publish-gate.pg.test.ts.
       modules: [{ id: '22222222-2222-4222-8222-222222222222', title: 'Goals', textContent: GOOD_BODY }] };

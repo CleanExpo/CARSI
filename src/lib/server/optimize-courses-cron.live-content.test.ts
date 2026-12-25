@@ -98,6 +98,7 @@ beforeEach(() => {
     priceAud: 0,
     isFree: false,
     published: true,
+    contentSha256: 'content-read-at-the-start',
     modules: LIVE_MODULES,
   }));
   mocks.adminUpdateCourse.mockResolvedValue({ id: 'fresh', title: 'Course fresh' });
@@ -152,7 +153,10 @@ describe('optimiser cron leaves live course content unchanged (GP-758)', () => {
 
     const { optimizeDraft, ...rest } = courses.fresh.meta;
     expect(rest).toEqual({ keep: 'yes' });
-    expect(optimizeDraft).toMatchObject({ modules: expect.any(Array) });
+    expect(optimizeDraft).toMatchObject({
+      modules: expect.any(Array),
+      sourceSha256: 'content-read-at-the-start',
+    });
   });
 
   it('does not overwrite a draft that is already waiting for review', async () => {

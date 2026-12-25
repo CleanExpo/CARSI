@@ -111,3 +111,31 @@ describe('applying an optimised draft preserves CEC ownership', () => {
     expect(savedMeta).not.toHaveProperty('optimizeDraft');
   });
 });
+
+describe('a draft written from older course content', () => {
+  const dto = { title: 'Course', description: '', modules: [], contentSha256: 'now', contentDigest: 'form-now' };
+  const store = (sourceSha256?: string) =>
+    mocks.adminGetCourse.mockResolvedValue({ meta: { optimizeDraft: { ...draft, sourceSha256 } }, modules: [] });
+
+  it.each(['before', undefined])('is refused when written from %s', async (source) => {
+    store(source);
+    mocks.courseToAdminDto.mockReturnValue(dto);
+    await expect(applyOptimizedCourseDraft('course-id', draft.token)).rejects.toMatchObject({ status: 409 });
+    expect(mocks.adminUpdateCourse).not.toHaveBeenCalled();
+  });
+
+  it('is applied over the content it was written from, and passes on that content', async () => {
+    store('now');
+    mocks.courseToAdminDto.mockReturnValue(dto);
+    await applyOptimizedCourseDraft('course-id', draft.token);
+    expect(mocks.adminUpdateCourse.mock.calls[0]![1]).toMatchObject({ contentDigest: 'form-now' });
+  });
+
+  it('is refused, and kept, when the course changes at the moment of saving', async () => {
+    store('now');
+    mocks.courseToAdminDto.mockReturnValue(dto);
+    mocks.adminUpdateCourse.mockRejectedValue(new Error('COURSE_CONTENT_CHANGED'));
+    await expect(applyOptimizedCourseDraft('course-id', draft.token)).rejects.toMatchObject({ status: 409 });
+    expect(mocks.update).not.toHaveBeenCalled();
+  });
+});

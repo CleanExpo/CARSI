@@ -49,6 +49,7 @@ type CourseDto = {
   cecMissing?: boolean;
   cecExcluded?: boolean;
   resolvedDurationHours?: string | null;
+  contentDigest: string;
   modules: {
     id: string;
     title: string;
@@ -127,6 +128,8 @@ function CourseEditorFormContent({ courseId }: { courseId?: string }) {
   );
   const [uploading, setUploading] = useState(false);
   const [savedFingerprint, setSavedFingerprint] = useState('');
+  // Identifies the content this form was filled from, so a save cannot replace a newer version.
+  const [contentDigest, setContentDigest] = useState<string>();
 
   useEffect(() => {
     const controller = new AbortController();
@@ -139,6 +142,7 @@ function CourseEditorFormContent({ courseId }: { courseId?: string }) {
         const data = (await res.json()) as { course: CourseDto };
         if (signal.aborted) return;
         const c = data.course;
+        setContentDigest(c.contentDigest);
         setSlugReadOnly(c.slug);
         setTitle(c.title);
         setDescription(c.description);
@@ -371,6 +375,7 @@ function CourseEditorFormContent({ courseId }: { courseId?: string }) {
           textContent: m.textContent.trim() || undefined,
           videoUrl: m.videoUrl.trim() || undefined,
         })),
+        contentDigest,
       };
 
       if (!payload.title) {

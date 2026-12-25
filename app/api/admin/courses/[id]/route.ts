@@ -77,6 +77,12 @@ export async function PATCH(request: NextRequest, ctx: Ctx) {
     if (msg === 'MODULES_REQUIRED') {
       return NextResponse.json({ detail: 'At least one module is required' }, { status: 400 });
     }
+    if (msg === 'COURSE_CONTENT_CHANGED') {
+      return NextResponse.json(
+        { detail: 'Course content changed. Reload before saving.' },
+        { status: 409 }
+      );
+    }
     if (msg === 'COURSE_PUBLISH_REQUIRES_WORKFLOW') {
       return NextResponse.json(
         {
