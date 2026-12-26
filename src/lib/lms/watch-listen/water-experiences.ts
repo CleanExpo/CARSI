@@ -49,7 +49,7 @@ export const WATER_EXPERIENCES: readonly InteractiveExperience[] = [
             {
               id: 'boots',
               label: 'Put on rubber boots, then go in',
-              feedback: 'Work boots are not a way to make a wet switchboard safe. Stay out.',
+              feedback: 'Rubber boots do not make a wet switchboard safe. Stay out.',
             },
           ],
         },
@@ -113,7 +113,7 @@ export const WATER_EXPERIENCES: readonly InteractiveExperience[] = [
           id: 'new',
           label: 'Cut it. A 1988 house is too new for asbestos.',
           feedback:
-            'It is not. In Australia be suspicious of anything built or renovated before 1990, and in New Zealand before 2000.',
+            'It is not. In Australia be suspicious before 1990, and still check up to the ban at the end of 2003. In New Zealand, before 2000.',
         },
         {
           id: 'test',
@@ -232,7 +232,7 @@ export const WATER_EXPERIENCES: readonly InteractiveExperience[] = [
         'A pipe under the kitchen sink has been leaking. The owner turned the valve, and the dripping stopped.',
       steps: [
         {
-          prompt: 'Is the source dealt with?',
+          prompt: 'Is the leak fixed?',
           choices: [
             {
               id: 'yes',
@@ -360,7 +360,7 @@ export const WATER_EXPERIENCES: readonly InteractiveExperience[] = [
           ],
         },
         {
-          prompt: 'The carpet next door is soaked. What comes before you start extracting?',
+          prompt: 'The carpet in the next room is soaked. What comes before you start extracting?',
           choices: [
             {
               id: 'photos',
@@ -454,7 +454,8 @@ export const WATER_EXPERIENCES: readonly InteractiveExperience[] = [
             },
             {
               id: 'both',
-              label: 'They move the damp air. The dehumidifier takes the water out of it.',
+              label:
+                'Not on their own. They move the damp air, and the dehumidifier takes the water out of it.',
               correct: true,
               feedback: 'Right. Two jobs, two machines.',
             },
@@ -544,7 +545,7 @@ export const WATER_EXPERIENCES: readonly InteractiveExperience[] = [
               id: 'close',
               label: 'Take them. It is close enough.',
               feedback:
-                'That corner is still wet. Closed up, it can stay damp where nobody sees it.',
+                'That corner is not at the goal yet. Closed up, it can stay damp where nobody sees it.',
             },
             {
               id: 'explain',
@@ -660,7 +661,8 @@ export const WATER_EXPERIENCES: readonly InteractiveExperience[] = [
             },
             {
               id: 'record',
-              label: 'Photograph and measure the swelling, and put its removal in your scope',
+              label:
+                'Photograph and measure the swelling, check for asbestos, and put its removal in your scope',
               correct: true,
               feedback: 'Right. You have a reason, and you can show it.',
             },
