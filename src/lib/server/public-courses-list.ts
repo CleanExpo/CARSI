@@ -12,6 +12,7 @@ import { isBuildPhase } from '@/lib/server/build-phase';
 import { formatCurrentCecHoursLabel } from '@/lib/server/course-cec-hours';
 import { getLearningTimeEstimate } from '@/lib/lms/learning-time-estimates';
 import { formatLmsCourseDurationHoursLabel } from '@/lib/server/course-duration-hours';
+import { isWithheldCourseVideo } from '@/lib/video/course-video-claims';
 
 /**
  * Same filter as the public `/courses` catalogue when loaded from Prisma.
@@ -582,12 +583,14 @@ export async function getPublishedCourseDetailBySlugFromDatabase(slug: string) {
  * The admin editor stores the course intro/marketing video under `meta.introVideoUrl`
  * (see admin-courses-service). Surface it to the public course page so it can render a
  * hero player and emit VideoObject JSON-LD (video rich results + GEO). Returns null unless
- * a non-empty string URL is present.
+ * a non-empty string URL is present, and null for a video withheld for its credit or
+ * accreditation claim (data/video/course-video-claims.json).
  */
 function readIntroVideoUrlFromMeta(meta: unknown): string | null {
   if (!meta || typeof meta !== 'object' || Array.isArray(meta)) return null;
   const value = (meta as Record<string, unknown>).introVideoUrl;
-  return typeof value === 'string' && value.trim() ? value.trim() : null;
+  if (typeof value !== 'string' || !value.trim()) return null;
+  return isWithheldCourseVideo(value) ? null : value.trim();
 }
 
 /**
