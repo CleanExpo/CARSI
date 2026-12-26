@@ -120,9 +120,9 @@
           "explanation": "The Bureau lists cloudiness, air temperature and wind speed, and indoors air movement and temperature carry over."
         },
         {
-          "questionText": "Air at 20 C holds the same water at 80 percent RH and at 40 percent RH after drying. Which has the wider vapour pressure gap?",
+          "questionText": "Air at 20 C is dried from 80 percent RH to 40 percent RH. At which reading is the vapour pressure gap wider?",
           "options": [
-            "Neither, they match",
+            "Neither, both match",
             "Forty percent RH",
             "Eighty percent RH",
             "Cold wall only"

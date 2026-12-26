@@ -26,4 +26,4 @@
 - [ ] Target met on two consecutive visits and the material presents as sound.
 - [ ] Builder or lining maker's limit confirmed.
 
-Example (illustration): readings 17.0 on day 5, forecast day 7 below 16, release day 8; plates 6.0 A + 3 x 0.8 A = 8.4 A.
+Example (illustration): readings 17.0 on day 5, forecast day 7 below 16, confirmed and released day 8; plates 6.0 A + 3 x 0.8 A = 8.4 A.

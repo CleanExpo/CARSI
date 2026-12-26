@@ -5,6 +5,7 @@
 
 | Step | Number to write down |
 | --- | --- |
+| Before you start | Water source: clean, or contaminated? Lining checked for asbestos? |
 | 1. Air | Room and outside: dry-bulb, RH, g/kg, dew point |
 | 2. Target | Room g/kg below outside; dew point below coldest surface |
 | 3. Equipment | Water per hour; circuit amps at 230 V |

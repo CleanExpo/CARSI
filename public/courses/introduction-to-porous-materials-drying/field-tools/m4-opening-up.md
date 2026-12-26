@@ -6,9 +6,10 @@
 ## 1. Steps
 
 - [ ] Find where the water went: wall cavity, ceiling void, subfloor.
+- [ ] Asbestos check first: built or renovated before 1990 (New Zealand: built before 2000). Nothing cut or removed until it is clear.
+- [ ] Ask: is this lining bracing? If unclear, stop and ask the builder or engineer.
 - [ ] Open those spaces: wedge out bottom weatherboards, remove a lining strip, open vents and access doors.
 - [ ] Remove wet insulation and any lining that cannot dry in place.
-- [ ] Ask: is this lining bracing? If unclear, stop and ask the builder or engineer.
 - [ ] Dry the rest with air, dehumidification and moderate heat. Read before closing up.
 
 ## 2. Record line

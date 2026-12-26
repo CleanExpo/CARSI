@@ -5,9 +5,10 @@
 
 ## 1. The six steps
 
+- [ ] Before you start: water source recorded, gloves and boots on, wet circuits isolated.
 - [ ] 1. Know the materials. Take a reference reading from unaffected material first.
 - [ ] 2. Power and safety: RCD, test tags, split the load. NZ: check WorkSafe NZ.
-- [ ] 3. Open up and remove: rubber underlay, delaminated lining, kickers, weep holes. Check for bracing.
+- [ ] 3. Open up and remove: rubber underlay, delaminated lining, kickers, weep holes. Check for asbestos and bracing first.
 - [ ] 4. Drive evaporation: dehumidifier in a closed room, air along surfaces, heat near 20 C, hardwood slowly.
 - [ ] 5. Read each day against the reference. Slab: hygrometer or taped sheet. Open and check hidden places.
 - [ ] 6. Report the reference, the readings and the trend. Give a range with reasons.

@@ -6,7 +6,7 @@
 ## 1. The five-step routine
 
 - [ ] 1. Know the material: porosity, where the water sits.
-- [ ] 2. Open and clear: cavities, layers, kickers, wet insulation. Check bracing.
+- [ ] 2. Open and clear: cavities, layers, kickers, wet insulation. Check asbestos and bracing first.
 - [ ] 3. Drive evaporation: dry air, moving air, moderate heat. Dry hardwood slowly.
 - [ ] 4. Read daily against a reference reading from unaffected material.
 - [ ] 5. Agree the finish line in writing. Report the trend.

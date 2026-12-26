@@ -6,7 +6,7 @@
 ## 1. Steps
 
 - [ ] Understand and look: measure, record and check the building age.
-- [ ] People and health: refer health questions to a doctor.
+- [ ] People and health: refer health questions to a doctor. Anyone at higher risk stays away while work is under way.
 - [ ] Duty and protection: plan fit-tested respirators and breaks.
 - [ ] Control and remove: fix the water, contain, remove and wrap.
 - [ ] Finish and check: final clean, inspection, referral if unclear.

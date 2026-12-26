@@ -6,7 +6,7 @@
 ## 1. Before any cutting
 
 - [ ] Power disconnected and outlets made safe by a licensed electrician.
-- [ ] Built or renovated before 1990? Lining checked for asbestos before cutting or drilling (Asbestos Safety and Eradication Agency).
+- [ ] Built or renovated before 1990 (New Zealand: built before 2000)? Lining checked for asbestos before cutting or drilling (Asbestos Safety and Eradication Agency).
 - [ ] Wet areas cleaned, and disinfected if necessary, before drying starts (QBCC).
 - [ ] New Zealand job: check WorkSafe NZ.
 

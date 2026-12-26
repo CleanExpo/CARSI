@@ -614,20 +614,20 @@
           "correctIndex": 1,
           "points": 1,
           "sourceRef": "Scope, schedule and reporting drying progress",
-          "sourceQuote": "probably day 7, confirmed by readings on days 6 and 7",
+          "sourceQuote": "probably day 8, confirmed by readings on days 7 and 8",
           "explanation": "Drying slows near the end, so a date is a forecast with a range, and later readings confirm it."
         },
         {
           "questionText": "Why do the windows stay shut in the Brisbane whole-job review?",
           "options": [
-            "Windows are always unsafe in flooded units",
+            "Windows are always unsafe in wet units",
             "Outside air is colder than the room",
             "Windows let in too much natural light",
             "February outside air is wetter than target"
           ],
           "correctIndex": 3,
           "points": 1,
-          "sourceRef": "Whole-job review: a flood-affected unit in Brisbane",
+          "sourceRef": "Whole-job review: a burst pipe in a Brisbane unit",
           "sourceQuote": "February is humid, so the windows stay shut.",
           "explanation": "Outside air at 14.2 g/kg is wetter than the 12.6 g/kg target, so ventilation would add water."
         },

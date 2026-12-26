@@ -6,6 +6,7 @@
 ## 1. Steps
 
 - [ ] Do a final clean for settled dust inside and near the work area.
+- [ ] Protective equipment off at the edge of the work area, respirator last, then bagged.
 - [ ] Check the moisture problem is fixed.
 - [ ] Look and smell for visible mould or mouldy odour.
 - [ ] Inspect the area after the clean and note any new water damage.
