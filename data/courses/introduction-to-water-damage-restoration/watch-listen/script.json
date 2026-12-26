@@ -23,7 +23,7 @@
       },
       {
         "img": "14",
-        "centre": [0.5, 0.2],
+        "centre": [0.5, 0],
         "focus": [0.5, 0],
         "zoom": [1, 1.03],
         "key": "Dress for the water, not the weather",
@@ -67,10 +67,11 @@
       },
       {
         "img": "24",
-        "centre": [0.5, 0],
-        "focus": [0.5, 0],
+        "centre": [0.5, 0.13],
+        "focus": [0.5, 0.13],
         "key": "Work outwards until it is dry",
-        "say": "Start at the stain and work outwards, until your readings match the same material somewhere dry. That line is the real edge of the job."
+        "say": "Start at the stain and work outwards, until your readings match the same material somewhere dry. That line is the real edge of the job.",
+        "zoom": [1, 1.02]
       },
       {
         "img": "25",
@@ -178,7 +179,10 @@
       {
         "img": "51",
         "key": "Air moves it. The dehumidifier takes it.",
-        "say": "A clothes line dries washing because the wind carries the damp away. Inside a closed room, there is nowhere for it to go. So you need two machines, not one."
+        "say": "A clothes line dries washing because the wind carries the damp away. Inside a closed room, there is nowhere for it to go. So you need two machines, not one.",
+        "centre": [0.5, 1],
+        "focus": [0.5, 1],
+        "zoom": [1, 1.03]
       },
       {
         "img": "52",
