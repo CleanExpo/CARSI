@@ -20,7 +20,7 @@
 | No dry reference | Read the same material in a dry area |
 | Sealed and heated | Remove damp air; keep heat moderate and clear of anything that burns |
 | Circuit overloaded | Plate amps, under 10 A per outlet with a margin |
-| Drilled unchecked | Asbestos check if built or renovated before 1990 |
+| Drilled unchecked | Asbestos check if built or renovated before 2004 (New Zealand: built or renovated before 2000, or not sure) |
 | Date from one drop | Quote a range; confirm on two readings |
 
 New Zealand job: check WorkSafe NZ for the local position.

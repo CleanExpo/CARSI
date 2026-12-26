@@ -51,7 +51,7 @@ function enrolment(
 }
 
 // Registry-approved (1 CEC hour each in data/seed/cec-approvals.json).
-const APPROVED_A = 'introduction-to-porous-materials-drying';
+const APPROVED_A = 'introduction-to-water-damage-estimating';
 const APPROVED_B = 'introduction-to-odour-control-and-removal-techniques';
 const APPROVED_OLD = 'introduction-to-structural-drying-concepts';
 // Not in the registry, with a polluted stored CEC value.

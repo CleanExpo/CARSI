@@ -1,54 +1,54 @@
 {
-  "m1-read-the-chart.webp": {
-    "alt": "A technician in plain workwear holds a thermo-hygrometer in a humid Brisbane townhouse lounge after a storm leak, with an air mover running on the tiled floor.",
-    "prompt": "Photorealistic documentary photograph inside a humid Brisbane townhouse lounge after a storm leak. A technician in plain grey workwear holds a handheld thermo-hygrometer at chest height, an air mover runs on the tiled floor, a damp patch darkens the base of a rendered wall. Warm afternoon light through a sliding door, subtropical garden outside. No text, no logos, no labels, no writing."
-  },
-  "m1-dew-point.webp": {
-    "alt": "A technician in a thick jumper holds an infrared thermometer against a cold single-glazed window with droplets running down it in a weatherboard bedroom in Melbourne on a winter morning.",
-    "prompt": "Photorealistic documentary photograph of a Melbourne weatherboard bedroom on a cold winter morning. A technician in a thick jumper holds an infrared thermometer against a single-glazed window with water droplets running down the glass, damp curtains beside it, grey light outside. No text, no logos, no writing."
-  },
-  "m2-set-targets.webp": {
-    "alt": "A restoration supervisor in a Gold Coast unit holds a tablet and a thermo-hygrometer beside a closed sliding door while a dehumidifier runs near a wet kitchen cabinet base.",
-    "prompt": "Photorealistic documentary photograph in a Gold Coast ground-floor unit. A restoration supervisor holds a tablet and a thermo-hygrometer beside a closed sliding door while a dehumidifier runs near a wet kitchen cabinet base. Bright humid coastal light, palm trees outside. No text, no logos, no writing on any screen."
-  },
-  "m2-equipment.webp": {
-    "alt": "A technician in a Perth laundry connects a dehumidifier lead to a power board while an air mover blows across a wet tiled floor, with a safety switch tester on the bench.",
-    "prompt": "Photorealistic documentary photograph in a Perth brick-and-tile laundry after a flood. A technician plugs a dehumidifier lead into a power board with a tag on the cable while an air mover blows across a wet tiled floor. A safety switch tester sits on a bench. No text, no logos, no writing, no readable labels."
-  },
-  "m3-evaporation.webp": {
-    "alt": "A technician in a Newcastle laundry drags a water extractor across a tiled floor beside an open timber hall doorway while a fan is set up to blow along the wet surface.",
-    "prompt": "Photorealistic documentary photograph in a Newcastle terrace laundry. A technician drags a water extractor across a tiled floor beside an open doorway to a timber hall floor, standing water glistening, a fan being positioned to blow along the wet surface. Soft overcast coastal light. No text, no logos, no writing."
-  },
-  "m3-hygroscopic.webp": {
-    "alt": "A technician in a Hobart cottage crouches at an opened floor hatch with a torch and a moisture meter, checking the timber joists under a floor that looks dry on top.",
-    "prompt": "Photorealistic documentary photograph in a Hobart weatherboard cottage. A technician crouches at an open floor hatch with a torch and a handheld moisture meter, checking timber joists beneath a floorboard surface that looks dry. Cool light, dusty subfloor. No text, no logos, no writing on the meter display."
-  },
-  "m4-moisture-content.webp": {
-    "alt": "A technician in a Brisbane Queenslander workshop weighs a small timber offcut on a precision scale beside a plain paper bag, with a stud wall opened up behind.",
-    "prompt": "Photorealistic documentary photograph in a Brisbane Queenslander workshop. A technician weighs a small timber offcut on a precision scale next to an unlabelled paper bag, with a stud wall opened up behind and high-set windows letting in warm light. No text, no logos, no digits on the scale display."
-  },
-  "m4-drying-rate.webp": {
-    "alt": "A technician in a Sydney terrace bedroom reads a moisture meter on a stud in an opened wall cavity and writes the reading and time on a clipboard log.",
-    "prompt": "Photorealistic documentary photograph in a Sydney terrace bedroom. A technician reads a handheld moisture meter on a timber stud in an opened wall cavity while writing on a clipboard. Terrace house details, exposed brick party wall, daylight from a sash window. No text, no logos, no readable writing."
-  },
-  "m5-secondary-damage.webp": {
-    "alt": "A technician in a Sunshine Coast bedroom shines a torch along a wall base where a dark patch of mould has started on painted plasterboard while an air-conditioner runs overhead.",
-    "prompt": "Photorealistic documentary photograph in a Sunshine Coast rental bedroom. A technician shines a torch along the base of a painted plasterboard wall where a small dark patch of mould has started, an air-conditioner mounted above. Humid coastal light. No text, no logos, no writing."
-  },
-  "m5-scope-schedule.webp": {
-    "alt": "A supervisor in a Christchurch hallway shows a builder a tablet with a drying log beside an opened wall frame and a dehumidifier running on a tagged power lead.",
-    "prompt": "Photorealistic documentary photograph in a Christchurch 1990s hallway. A supervisor shows a builder a tablet beside an opened wall frame, a dehumidifier running on a power lead with a test tag attached. Overcast New Zealand light. No text, no logos, no readable writing on the tablet."
-  },
-  "m6-whole-job.webp": {
-    "alt": "A supervisor in a Brisbane ground-floor unit checks a clipboard beside a dehumidifier and three air movers set along the lower wall of a bedroom after flooding.",
-    "prompt": "Photorealistic documentary photograph in a Brisbane ground-floor unit bedroom after flooding. A supervisor checks a clipboard beside a dehumidifier and three air movers set along the lower wall, bare floor, subtropical light. No text, no logos, no writing visible."
-  },
-  "m6-consolidation.webp": {
-    "alt": "A trainee technician in a Melbourne basement room reads a thermo-hygrometer and writes numbers on a laminated one-page card clipped to a clipboard beside a dehumidifier.",
-    "prompt": "Photorealistic documentary photograph in a Melbourne basement room. A trainee technician reads a thermo-hygrometer while holding a clipboard with a laminated card, a dehumidifier running beside a brick wall, cool light from a small window. No text, no logos, no readable writing."
-  },
-  "cover.webp": {
-    "alt": "A restoration technician in a humid Australian home reads a thermo-hygrometer beside a dehumidifier and air mover on a tiled floor.",
-    "prompt": "Photorealistic wide documentary photograph of a restoration technician in a humid Queensland home after a leak, reading a thermo-hygrometer beside a dehumidifier and an air mover on a tiled floor, warm window light, subtropical garden outside. Leave clear space at the top. No text, no logos, no writing."
-  }
+ "m1-read-the-chart.webp": {
+  "alt": "A technician in plain workwear reads a thermo-hygrometer in a humid Brisbane townhouse lounge after a storm leak, with the sliding door closed and a dry tiled floor.",
+  "prompt": "Photorealistic documentary photograph. Brisbane townhouse living room in humid summer light. The glass sliding door is fully closed and the tropical garden outside is wet from rain. A technician in plain grey workwear holds up a handheld digital thermo-hygrometer and reads it. The tiled floor is dry and matt, with a rolled-up rug to one side and a faint tide mark low on the wall. No machines, no fans, no electrical leads, no puddles. No text, no logos."
+ },
+ "m1-dew-point.webp": {
+  "alt": "A technician in a thick jumper holds an infrared thermometer against a cold single-glazed window with droplets running down it in a weatherboard bedroom in Melbourne on a winter morning.",
+  "prompt": "Photorealistic documentary photograph of a Melbourne weatherboard bedroom on a cold winter morning. A technician in a thick jumper holds an infrared thermometer against a single-glazed window with water droplets running down the glass, damp curtains beside it, grey light outside. No text, no logos, no writing."
+ },
+ "m2-set-targets.webp": {
+  "alt": "A restoration supervisor in a Gold Coast unit holds a tablet and a thermo-hygrometer beside a closed sliding door while a dehumidifier stands near a water-stained kitchen cabinet base.",
+  "prompt": "Photorealistic documentary photograph. Gold Coast apartment kitchen, glass sliding door fully closed, skyline outside. A male restoration supervisor in a hi-vis vest holds a tablet in one hand and a small thermo-hygrometer in the other. Behind him a grey portable commercial dehumidifier stands on a completely dry matt tiled floor near a kitchen cabinet whose lower kickboard has been removed and shows water staining. The floor is dry with no puddles or shine. No cables, no plugs, no sockets visible. No text, no logos."
+ },
+ "m2-equipment.webp": {
+  "alt": "A technician in a dry Perth laundry crouches beside an unplugged dehumidifier and checks the test tag on its coiled lead, with an air mover standing ready on the tiles.",
+  "prompt": "Photorealistic documentary photograph. A dry, bright Perth laundry with brick walls and dry matt floor tiles, no washing machine. A technician in hi-vis work shirt and trousers crouches beside an unplugged portable dehumidifier and reads the yellow test tag on its coiled lead, held in the hand. An air mover stands ready on the dry floor. No water, no shine on the floor, no plugs in sockets, no sockets. No readable text, no logos."
+ },
+ "m3-evaporation.webp": {
+  "alt": "A technician in rubber boots and long waterproof gloves pushes a water extraction wand across the wet tiles of a Newcastle laundry, with the hose running out through a doorway to a timber hall.",
+  "prompt": "Photorealistic documentary photograph. An empty Newcastle laundry with white cupboards and a sink, no appliances at all. A technician in rubber boots, long waterproof gloves and hi-vis shirt pushes a water extraction wand across wet floor tiles, the hose running out through an open doorway to a dry timber hall. No washing machine, no machines, no plugs, no sockets, no cables. No text, no logos."
+ },
+ "m3-hygroscopic.webp": {
+  "alt": "A technician in safety glasses and gloves kneels in the hallway of a Hobart cottage and presses a pin moisture meter into a timber floor that looks dry on top, with a torch beside them.",
+  "prompt": "Photorealistic documentary photograph. The hallway of an old Hobart timber cottage. A technician with smooth skin kneels on a timber floor that is fully closed and dry on top and presses a handheld pin moisture meter into a floorboard, a torch lying beside. No opening in the floor, no hatch, no holes. Work shirt, gloves, safety glasses. No plugs, no sockets, no cables. No readable text, no logos."
+ },
+ "m4-moisture-content.webp": {
+  "alt": "A technician in a Brisbane Queenslander workshop weighs a small timber offcut on a precision scale beside a plain paper bag, with a stud wall opened up behind.",
+  "prompt": "Photorealistic documentary photograph in a Brisbane Queenslander workshop. A technician weighs a small timber offcut on a precision scale next to an unlabelled paper bag, with a stud wall opened up behind and high-set windows letting in warm light. No text, no logos, no digits on the scale display."
+ },
+ "m4-drying-rate.webp": {
+  "alt": "A technician in a Sydney terrace bedroom reads a moisture meter on a stud in an opened wall cavity and writes the reading and time on a clipboard log.",
+  "prompt": "Photorealistic documentary photograph in a Sydney terrace bedroom. A technician reads a handheld moisture meter on a timber stud in an opened wall cavity while writing on a clipboard. Terrace house details, exposed brick party wall, daylight from a sash window. No text, no logos, no readable writing."
+ },
+ "m5-secondary-damage.webp": {
+  "alt": "A technician in a Sunshine Coast bedroom wears a P2 respirator, goggles and gloves and stands back from the wall, shining a torch at a small patch of mould above the skirting board.",
+  "prompt": "Photorealistic documentary photograph, wide shot. A tidy bedroom in a Sunshine Coast house. A woman restoration technician with smooth skin and dark hair tied back stands about one and a half metres from a painted plasterboard wall and shines a torch at a small patch of dark mould low on the wall, just above the skirting board. She does not touch the wall. She wears a navy long-sleeved work shirt and trousers, a white cup-shaped disposable respirator that covers her nose and chin with both straps around the back of her head, clear sealed goggles, and blue nitrile gloves pulled over her sleeve cuffs. A made bed is at the left, closed curtains behind. No machines, no fans, no plugs, no sockets, no cables, no water. No text, no logos."
+ },
+ "m5-scope-schedule.webp": {
+  "alt": "A supervisor in a Christchurch hallway shows a builder a tablet with a drying log beside an opened wall frame and a dehumidifier running on a tagged power lead.",
+  "prompt": "Photorealistic documentary photograph in a Christchurch 1990s hallway. A supervisor shows a builder a tablet beside an opened wall frame, a dehumidifier running on a power lead with a test tag attached. Overcast New Zealand light. No text, no logos, no readable writing on the tablet."
+ },
+ "m6-whole-job.webp": {
+  "alt": "A supervisor in a Brisbane ground-floor unit checks a clipboard beside a dehumidifier and three air movers placed along the lower wall of a bedroom after a burst pipe.",
+  "prompt": "Photorealistic documentary photograph in a clean Brisbane ground-floor unit bedroom after a burst clean water pipe. In the foreground, waist up, a supervisor in a hi-vis shirt checks a clipboard. Behind, a white portable dehumidifier and three blue air movers stand in a row along the lower wall, with a damp darker patch at the base of the plasterboard. The machines are not yet connected: no cables, no cords, no plugs and no power sockets anywhere in the picture. Bare clean dry concrete floor, no mud, no standing water. Subtropical daylight through a window. No text, no logos, no writing."
+ },
+ "m6-consolidation.webp": {
+  "alt": "A trainee technician in a Melbourne basement room reads a thermo-hygrometer and writes numbers on a laminated one-page card clipped to a clipboard beside a dehumidifier.",
+  "prompt": "Photorealistic documentary photograph in a Melbourne basement room. A trainee technician reads a thermo-hygrometer while holding a clipboard with a laminated card, a dehumidifier running beside a brick wall, cool light from a small window. No text, no logos, no readable writing."
+ },
+ "cover.webp": {
+  "alt": "A restoration technician in a humid Queensland home reads a thermo-hygrometer, with a dehumidifier on a dry tiled floor and the sliding door closed.",
+  "prompt": "Photorealistic documentary photograph, wide course cover composition with calm empty wall on the left for a title. Bright Queensland living room with tropical garden outside a fully closed glass sliding door. A female restoration technician in a yellow and navy hi-vis work shirt stands and reads a small handheld digital thermo-hygrometer. Behind her a grey portable commercial dehumidifier stands on a completely dry, matt pale tiled floor. The floor is dry with no puddles, no shine and no reflections. Walls intact and clean. No cables, no plugs, no sockets, no fans. No text, no logos."
+ }
 }

@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "status": "draft",
+  "status": "approved",
   "courseSlug": "introduction-to-porous-materials-drying",
   "disclaimer": "Educational assessment. This is a CARSI course, written as original Australian training.",
-  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own lessons (built 11/12/2026). Founder to review before wiring live.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own lessons (built 11/12/2026). Approved for release by the founder on 27/12/2026.",
   "quizzes": [
     {
       "quizId": "b12f6fe7-2156-44aa-a5ff-92f466ee51dd",
@@ -437,18 +437,18 @@
           "explanation": "Both BRANZ and the QBCC warn that heat can warp and split wood, so aim near the guide level."
         },
         {
-          "questionText": "What does CCAA say rapid surface drying with heaters and blowers risks in concrete?",
+          "questionText": "What does CCAA say can happen when a slab surface is dried quickly?",
           "options": [
-            "Early age shrinkage cracking",
-            "Faster slab strength gain",
-            "A permanent dry reading",
-            "Condensation inside the slab"
+            "It can look dry early",
+            "The whole slab dries evenly",
+            "The slab gains extra strength",
+            "The slab never dries further"
           ],
           "correctIndex": 0,
           "points": 1,
           "sourceRef": "Hidden moisture, layers and drying too fast",
-          "sourceQuote": "if the surface is dried rapidly with heaters and blowers, there is an increased risk of shrinkage cracking",
-          "explanation": "CCAA cautions that rapid surface drying increases the risk of shrinkage cracking at an early concrete age."
+          "sourceQuote": "drying the surface quickly can also give a misleading reading that makes the slab look dry enough",
+          "explanation": "CCAA says quick surface drying can give a misleading reading, so the slab can look dry enough while it is still wet below."
         },
         {
           "questionText": "What does BRANZ say about finishing work?",
@@ -476,7 +476,7 @@
           "points": 1,
           "sourceRef": "Hidden moisture, layers and drying too fast",
           "sourceQuote": "The second is underneath layers: vinyl, tiles, sealed boards and carpet.",
-          "explanation": "Layers such as vinyl hold water against the floor beneath, so lifting them is part of drying."
+          "explanation": "Moisture can hide inside wall cavities and underneath layers such as vinyl, where it is not visible from the room."
         }
       ]
     },
@@ -718,7 +718,7 @@
           "points": 1,
           "sourceRef": "Moisture meters: what they measure and what they miss",
           "sourceQuote": "the most reliable test for dryness of a concrete floor is a flooring hygrometer",
-          "explanation": "A hygrometer reads the humidity within the slab, where a surface meter reads only the surface layer."
+          "explanation": "The QBCC names the flooring hygrometer as the most reliable test. A surface meter reads only the surface layer."
         },
         {
           "questionText": "In the QBCC sheet check, what does condensation under the taped plastic show?",
@@ -870,7 +870,7 @@
           "explanation": "Above this range water lies in the cavities as free water. Below it only bound water remains in the cell walls."
         },
         {
-          "questionText": "The QBCC says a particleboard floor has swollen by more than 4 mm at a joint. What does it advise?",
+          "questionText": "A particleboard floor has swollen by 5 mm at a joint. What does the QBCC guide advise?",
           "options": [
             "Replace the wall lining",
             "Ignore it until winter",
@@ -950,8 +950,8 @@
           "correctIndex": 1,
           "points": 1,
           "sourceRef": "Opening up: cavities, floors and the dry or replace decision",
-          "sourceQuote": "First, find where the water went and open those spaces.",
-          "explanation": "Water in closed cavities cannot leave until the space is opened, so locating it comes first."
+          "sourceQuote": "First, find where the water went.",
+          "explanation": "Find the water first. Then check for asbestos and bracing before any space is opened."
         },
         {
           "questionText": "What does the Wisconsin Extension guide say can heavily influence a non-pin meter?",

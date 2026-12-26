@@ -8,7 +8,8 @@
 <rect x="24" y="66" width="300" height="50" rx="8" fill="#e6f0fa" stroke="#2b6cb0" stroke-width="1.5"/>
 <text x="34" y="92" font-size="14" font-weight="700" fill="#1f2933">1. Know the material</text>
 <rect x="24" y="132" width="300" height="50" rx="8" fill="#fdf0e6" stroke="#b45309" stroke-width="1.5"/>
-<text x="34" y="158" font-size="14" font-weight="700" fill="#1f2933">2. Open and clear</text>
+<text x="34" y="158" font-size="14" font-weight="700" fill="#1f2933">2. Check, then open and clear</text>
+<text x="34" y="174" font-size="12" fill="#3e4c59">Asbestos and bracing first</text>
 <rect x="24" y="198" width="300" height="50" rx="8" fill="#e8f5ec" stroke="#2f855a" stroke-width="1.5"/>
 <text x="34" y="224" font-size="14" font-weight="700" fill="#1f2933">3. Drive evaporation</text>
 <rect x="24" y="264" width="300" height="50" rx="8" fill="#e6f0fa" stroke="#2b6cb0" stroke-width="1.5"/>
@@ -27,7 +28,7 @@
 <rect x="360" y="280" width="416" height="36" rx="6" fill="#f3f5f7" stroke="#52606d" stroke-width="1.5"/>
 <text x="372" y="303" font-size="12" fill="#1f2933">New-concrete times: give a range</text>
 <rect x="360" y="324" width="416" height="36" rx="6" fill="#f3f5f7" stroke="#52606d" stroke-width="1.5"/>
-<text x="372" y="347" font-size="12" fill="#1f2933">Outlet overload: stay under 10 A</text>
+<text x="372" y="347" font-size="12" fill="#1f2933">Outlet overload: add the plates, keep a margin, split the load</text>
 <rect x="360" y="368" width="416" height="36" rx="6" fill="#f3f5f7" stroke="#52606d" stroke-width="1.5"/>
 <text x="372" y="391" font-size="12" fill="#1f2933">Closing up early: check hidden places</text>
 <rect x="360" y="412" width="416" height="36" rx="6" fill="#f3f5f7" stroke="#52606d" stroke-width="1.5"/>

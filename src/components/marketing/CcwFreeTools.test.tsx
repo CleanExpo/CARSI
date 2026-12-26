@@ -82,7 +82,7 @@ describe('Free CCW tools', () => {
       .map((c) => c.slug);
     // CCW-CARSI product training cites the tools by design (NeoSan's dilution lesson).
     expect(carrying).toEqual(['ccw-carsi-truckmount-operations', 'neosan-labs-product-training']);
-    expect(cecApproved.size).toBe(38);
+    expect(cecApproved.size).toBe(34);
     expect(carrying.filter((slug) => cecApproved.has(slug))).toEqual([]);
   });
 });

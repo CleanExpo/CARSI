@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
 <title id="t">Moisture content: the finish-line scale</title>
-<desc id="d">A scale of moisture content in percent of oven-dry mass. In-service timber in houses is 9 to 13 percent. The average in-service moisture content in the tropics can be 14 percent. Re-lining waits until framing is below 16 percent. The worked sample reads 24.8 percent. Fibre saturation is near 30 percent.</desc>
+<desc id="d">A scale of moisture content in percent of oven-dry mass. In-service timber in houses is 9 to 13 percent. The average in-service moisture content in the tropics can be 14 percent. In the Queensland flood guide, re-lining waits until framing is below 16 percent. In New Zealand, ask the builder or lining maker. The worked sample reads 24.8 percent. Fibre saturation is near 30 percent.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#52606d"/></marker></defs>
 <rect width="800" height="440" fill="#ffffff"/>
 <text x="24" y="36" font-size="20" font-weight="700" fill="#1f2933">Moisture content: the finish-line scale</text>
@@ -31,10 +31,12 @@
 <text x="50" y="304" font-size="12" fill="#3e4c59">Average in-service</text>
 <text x="50" y="320" font-size="12" fill="#3e4c59">level for timber in the</text>
 <text x="50" y="336" font-size="12" fill="#3e4c59">tropics</text>
-<rect x="225" y="260" width="170" height="76" rx="8" fill="#fdf0e6" stroke="#b45309" stroke-width="1.5"/>
+<rect x="225" y="260" width="170" height="108" rx="8" fill="#fdf0e6" stroke="#b45309" stroke-width="1.5"/>
 <text x="235" y="286" font-size="14" font-weight="700" fill="#1f2933">16%</text>
 <text x="235" y="304" font-size="12" fill="#3e4c59">Re-lining waits until</text>
 <text x="235" y="320" font-size="12" fill="#3e4c59">framing is below this</text>
+<text x="235" y="336" font-size="12" fill="#3e4c59">(Queensland flood guide).</text>
+<text x="235" y="352" font-size="12" fill="#3e4c59">NZ: ask the lining maker.</text>
 <rect x="410" y="260" width="170" height="76" rx="8" fill="#fff6f5" stroke="#b42318" stroke-width="1.5"/>
 <text x="420" y="286" font-size="14" font-weight="700" fill="#1f2933">24.8%</text>
 <text x="420" y="304" font-size="12" fill="#3e4c59">Worked sample: 62.4 g</text>

@@ -8,7 +8,8 @@
 - [ ] Confirm the water source has been fixed.
 - [ ] Shut doors, seal vents or shut down the HVAC for the area.
 - [ ] Hang floor-to-ceiling plastic sheeting with sealed edges.
-- [ ] Keep occupants, especially children, out of the work area.
+- [ ] Ask occupants to stay elsewhere until the final clean is done, above all children, pregnant women, people over 65, and people with weakened immune systems, allergies, severe asthma or chronic lung disease.
+- [ ] Dust: H-class industrial vacuum. Wet vacuum for leftover water only.
 - [ ] Check each lead has a test-and-tag label and use a safety switch (RCD).
 - [ ] Add the plate amps of the equipment and compare with 10 A for an outlet, keeping a margin. Watts / 230 V is only the least current.
 

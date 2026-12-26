@@ -27,5 +27,5 @@ Water to remove (kg) = dry mass x (MC now - MC target) / 100.
 
 ## 4. Rules
 
-- [ ] Do not straighten warped or buckled timber until the whole house has dried and the timber is below 16%.
+- [ ] Do not straighten warped or buckled timber until the whole house has dried and the timber is below the figure agreed with the builder (16% is Queensland guidance). Agreed figure: ______ %
 - [ ] Moderate heat only.

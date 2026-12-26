@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "status": "draft",
+  "status": "approved",
   "courseSlug": "introduction-to-drying-techniques-and-equipment",
   "disclaimer": "Educational assessment. This is a CARSI course, written as original Australian training.",
-  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own lessons (built 11/12/2026). Founder to review before wiring live.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own lessons (built 11/12/2026). Approved for release by the founder on 27/12/2026.",
   "quizzes": [
     {
       "quizId": "79e1956f-ac1d-444e-90f8-d23134816934",
@@ -85,16 +85,16 @@
         {
           "questionText": "The dry reference is 12 percent and a floor point reads 15 percent. How is the point treated on the map?",
           "options": [
-            "Wet, outside the band",
-            "Dry, within two points",
+            "Wet, 3 points above",
+            "Dry, it's close enough",
             "Dry, below the line",
             "Reference must be reset"
           ],
           "correctIndex": 0,
           "points": 1,
           "sourceRef": "Measuring moisture: meters, a dry reference and a map",
-          "sourceQuote": "a reading within 2 points of the reference is treated as dry",
-          "explanation": "The point is 3 points above the reference, outside the 2-point band, so it is mapped as wet."
+          "sourceQuote": "a reading less than 2 points above the reference is treated as dry",
+          "explanation": "The point is 3 points above the reference. Only a reading less than 2 points above it is treated as dry, so it is mapped as wet."
         }
       ]
     },
@@ -120,9 +120,9 @@
           "explanation": "The Bureau lists cloudiness, air temperature and wind speed, and indoors air movement and temperature carry over."
         },
         {
-          "questionText": "Air at 20 C holds the same water at 80 percent RH and at 40 percent RH after drying. Which has the wider vapour pressure gap?",
+          "questionText": "Air at 20 C is dried from 80 percent RH to 40 percent RH. At which reading is the vapour pressure gap wider?",
           "options": [
-            "Neither, they match",
+            "Neither, both match",
             "Forty percent RH",
             "Eighty percent RH",
             "Cold wall only"
@@ -134,7 +134,7 @@
           "explanation": "Drier air leaves more room for water, so 40 percent RH gives a gap of 14.0 hPa against 4.7 hPa at 80 percent."
         },
         {
-          "questionText": "Why does warming a closed room with no extra water speed drying?",
+          "questionText": "Heat is added and the damp air can leave. Why does a wet surface dry faster?",
           "options": [
             "RH falls, the gap widens",
             "Water moves out of timber",
@@ -265,8 +265,8 @@
           "correctIndex": 2,
           "points": 1,
           "sourceRef": "Air movers, heaters and injection systems",
-          "sourceQuote": "built or renovated before 1990 it might contain asbestos",
-          "explanation": "A home built or renovated before 1990 might contain asbestos, so the lining is checked before any hole is drilled."
+          "sourceQuote": "any Australian building from before 2004 gets the check",
+          "explanation": "Asbestos was banned in Australia in 2003, and a 1975 house is well before that, so the lining is checked before any hole is drilled."
         },
         {
           "questionText": "A 2,000 W heater runs at 230 V. About what current does it draw?",
@@ -331,7 +331,7 @@
           "points": 1,
           "sourceRef": "Walls, ceilings and wall cavities",
           "sourceQuote": "Two safety checks come before any cutting or drilling.",
-          "explanation": "The two checks are power, made safe by disconnecting it, and asbestos, checked if the building dates from before 1990."
+          "explanation": "The two checks are power, made safe by disconnecting it, and asbestos, checked if the building dates from before 2004 (before 2000 in New Zealand)."
         },
         {
           "questionText": "What does the QBCC say about timber laid on concrete?",
@@ -413,7 +413,7 @@
           "explanation": "The QBCC says appliances are individually checked and tagged as safe or disconnected before use."
         },
         {
-          "questionText": "86 items are recorded at 6 minutes each. About how long does the recording take?",
+          "questionText": "One person records 86 items at 6 minutes each. About how long does the recording take?",
           "options": [
             "4.3 hours",
             "14.3 hours",
@@ -623,7 +623,7 @@
             "Makes the paper stronger now",
             "Dries it out and flattens",
             "Makes the ink fully permanent",
-            "Digests and stains it irreversibly"
+            "Digests it and stains it"
           ],
           "correctIndex": 3,
           "points": 1,
@@ -643,7 +643,7 @@
           "points": 1,
           "sourceRef": "Whole-job review: a burst pipe in a Canberra townhouse",
           "sourceQuote": "the lining is checked for asbestos before anyone cuts or drills it",
-          "explanation": "A building from 1985 might contain asbestos, so the lining is checked before any cutting or drilling."
+          "explanation": "A building from 1985 might contain asbestos, so the lining is tested before any cutting or drilling. If it is asbestos, a licensed asbestos removalist takes over."
         }
       ]
     }

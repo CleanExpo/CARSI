@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "status": "draft",
+  "status": "approved",
   "courseSlug": "introduction-to-psychrometry-and-the-drying-process",
   "disclaimer": "Educational assessment. This is a CARSI course, written as original Australian training.",
-  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own lessons (built 11/12/2026). Founder to review before wiring live.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own lessons (built 11/12/2026). Approved for release by the founder on 27/12/2026.",
   "quizzes": [
     {
       "quizId": "ecdf444c-a78e-44d3-9d64-f1b6eb2b7c12",
@@ -109,7 +109,7 @@
           "questionText": "Why is RH alone a weak drying goal?",
           "options": [
             "RH cannot be measured inside rooms",
-            "RH changes with temperature, not water",
+            "RH shifts when the temperature changes",
             "RH only matters above eighty percent",
             "RH is identical in every room"
           ],
@@ -145,7 +145,7 @@
           "points": 1,
           "sourceRef": "Setting drying goals and monitoring conditions",
           "sourceQuote": "Target: hold the room at 26 \u00b0C and 60% RH, which is",
-          "explanation": "The target sits below the outside value of 14.2 g/kg so that the room is drier than the air outside."
+          "explanation": "Hana set 26 °C and 60% RH so that the dew point, 17.6 °C, sits below the 20 °C slab. The outside figure only tells her to keep the windows shut."
         },
         {
           "questionText": "Which figures give the water removed per hour by a dehumidifier?",
@@ -482,7 +482,7 @@
           "options": [
             "Relative humidity of the air",
             "The humidity ratio in g/kg",
-            "Dew point margin to surfaces",
+            "Wet-bulb reading of the air",
             "Vapour pressure at saturation point"
           ],
           "correctIndex": 1,
@@ -506,9 +506,9 @@
           "explanation": "The air reaches 100% RH when the saturation vapour pressure falls to 11.7 hPa, at 9.3 \u00b0C."
         },
         {
-          "questionText": "What is a practical drying target for a room?",
+          "questionText": "What is a practical target for the air in a drying room?",
           "options": [
-            "Room g/kg below outside, dew point below surfaces",
+            "Dew point below surfaces, g/kg and RH falling",
             "Room RH held exactly at 50% all day",
             "Room temperature held above 35 \u00b0C all day",
             "Windows kept open whenever the day is sunny"
@@ -516,8 +516,8 @@
           "correctIndex": 0,
           "points": 1,
           "sourceRef": "Setting drying goals and monitoring conditions",
-          "sourceQuote": "room g/kg below the outside g/kg, the dew point below the temperature of every surface in the room",
-          "explanation": "The target combines the g/kg comparison with outside air and the dew point check so that surfaces stay dry."
+          "sourceQuote": "the dew point below the temperature of every surface in the room, and g/kg and RH falling on every visit",
+          "explanation": "The dew point check keeps surfaces dry, and falling g/kg and RH show that water is leaving. The job itself finishes on the moisture content of the materials."
         },
         {
           "questionText": "How much power does a 10 A outlet supply at 230 V?",
@@ -614,20 +614,20 @@
           "correctIndex": 1,
           "points": 1,
           "sourceRef": "Scope, schedule and reporting drying progress",
-          "sourceQuote": "probably day 7, confirmed by readings on days 6 and 7",
+          "sourceQuote": "probably day 8, confirmed by readings on days 7 and 8",
           "explanation": "Drying slows near the end, so a date is a forecast with a range, and later readings confirm it."
         },
         {
           "questionText": "Why do the windows stay shut in the Brisbane whole-job review?",
           "options": [
-            "Windows are always unsafe in flooded units",
+            "Windows are always unsafe in wet units",
             "Outside air is colder than the room",
             "Windows let in too much natural light",
             "February outside air is wetter than target"
           ],
           "correctIndex": 3,
           "points": 1,
-          "sourceRef": "Whole-job review: a flood-affected unit in Brisbane",
+          "sourceRef": "Whole-job review: a burst pipe in a Brisbane unit",
           "sourceQuote": "February is humid, so the windows stay shut.",
           "explanation": "Outside air at 14.2 g/kg is wetter than the 12.6 g/kg target, so ventilation would add water."
         },

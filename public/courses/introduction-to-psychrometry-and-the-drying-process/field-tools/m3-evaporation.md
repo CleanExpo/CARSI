@@ -5,6 +5,8 @@
 
 ## 1. Steps
 
+- [ ] Clean water only. Sewage, floodwater or not sure? Stop: protect, remove and clean before any fan runs.
+- [ ] Wet circuits off; wet appliances unplugged until an electrician has checked them.
 - [ ] Remove standing water first (extraction beats evaporation every time).
 - [ ] Start airflow across wet surfaces; keep air moving over them.
 - [ ] Start dehumidification; keep windows and doors shut unless outside g/kg is lower than room g/kg.

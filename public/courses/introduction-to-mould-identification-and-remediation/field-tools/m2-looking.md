@@ -5,10 +5,12 @@
 
 ## 1. Steps
 
+- [ ] Sewage or floodwater, or possible asbestos? Stop and get advice first.
+- [ ] Protective equipment on, and occupants out of the room, before going close to significant growth.
 - [ ] Photograph each patch before touching it.
 - [ ] Measure length and width in metres.
 - [ ] Multiply to get the area of each patch, then add the patches.
-- [ ] Look behind linings, under carpet and in ceiling spaces only if it is safe and you have the right protection.
+- [ ] Look behind linings, under carpet and in ceiling spaces only where you can see in without opening or cutting. No lining is opened until the asbestos check is done and you have the right protection.
 - [ ] Note any smell with no visible source.
 - [ ] Place the total against your regulator's size bands and note the band.
 

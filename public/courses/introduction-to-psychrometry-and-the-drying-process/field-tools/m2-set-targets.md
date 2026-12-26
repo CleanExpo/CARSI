@@ -9,8 +9,9 @@
 | --- | --- |
 | Room dry-bulb target (°C) | |
 | Room RH target (%) | |
-| Room g/kg target (below outside g/kg) | |
+| Room g/kg (falling each visit) | |
 | Dew point target (below the coldest surface) | |
+| Finish line: material moisture content agreed with the builder (%) | |
 
 ## 2. Daily air log
 

@@ -39,7 +39,7 @@
  *   assessment-drafts, flashcards, slides, audio-overview) and every other JSON file directly in
  *   data/courses/<slug>/v1-draft/ or v1/
  *     file:     disclaimer
- *     quiz:     title, lessonTitle; question: questionText, options[], explanation, unit
+ *     quiz:     title, lessonTitle; question: questionText, options[], explanation, unit, sourceQuote
  *     assessment: title, instructions, every string under criteria
  *     decks / segments (flashcards, slides, audio overview): every string
  *   Course files served from public/courses/<folder>/ (field tools, diagrams, course packs): every
@@ -163,7 +163,7 @@ const FILE_LEARNER = new Set(['disclaimer', 'quizzes', 'assessment', 'decks', 's
 const FILE_INTERNAL = new Set(['courseSlug', 'version', 'status', 'note']);
 const QUIZ_LEARNER = new Set(['title', 'lessonTitle', 'questions']);
 const QUIZ_INTERNAL = new Set(['quizId', 'attemptsAllowed', 'passPercentage']);
-const QUESTION_LEARNER = new Set(['questionText', 'options', 'explanation', 'unit']);
+const QUESTION_LEARNER = new Set(['questionText', 'options', 'explanation', 'unit', 'sourceQuote']);
 const QUESTION_INTERNAL = new Set(['correctIndex', 'points', 'sourceRef']);
 const ASSESSMENT_LEARNER = new Set(['title', 'instructions', 'criteria']);
 const ASSESSMENT_INTERNAL = new Set(['id', 'isPublished', 'passThreshold']);

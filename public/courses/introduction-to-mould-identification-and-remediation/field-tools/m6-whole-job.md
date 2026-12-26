@@ -6,7 +6,7 @@
 ## 1. Steps
 
 - [ ] Understand and look: measure, record and check the building age.
-- [ ] People and health: refer health questions to a doctor.
+- [ ] People and health: refer health questions to a doctor. Occupants, above all anyone at higher risk, stay somewhere else until the final clean is done.
 - [ ] Duty and protection: plan fit-tested respirators and breaks.
 - [ ] Control and remove: fix the water, contain, remove and wrap.
 - [ ] Finish and check: final clean, inspection, referral if unclear.
@@ -19,4 +19,4 @@
 |  |  |  |  |  |
 |  |  |  |  |  |
 
-Example (CARSI arithmetic): 4.2 m2 of 14 m2 is 30%; 4.2 x 0.010 = 0.042 m3.
+Example (CARSI arithmetic): 2.4 + 1.8 = 4.2 m2, a medium job on the WorkSafe Queensland bands; 4.2 x 0.010 = 0.042 m3.

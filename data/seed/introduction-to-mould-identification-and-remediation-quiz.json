@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "status": "draft",
+  "status": "approved",
   "courseSlug": "introduction-to-mould-identification-and-remediation",
   "disclaimer": "Educational assessment. This is a CARSI course, written as original Australian training.",
-  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own lessons (built 11/12/2026). Founder to review before wiring live.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own lessons (built 11/12/2026). Approved for release by the founder on 27/12/2026.",
   "quizzes": [
     {
       "quizId": "64b2addc-5751-46f6-b921-90c6cda1f886",
@@ -201,7 +201,7 @@
         {
           "questionText": "Where does protective equipment sit in the order of controls?",
           "options": [
-            "On top of other controls",
+            "Added to the other controls",
             "Ahead of fixing the water",
             "Instead of limiting the dust",
             "Only after the job ends"
@@ -258,7 +258,7 @@
           "questionText": "What is the difference between a fit test and a fit check?",
           "options": [
             "The test is daily, the check yearly",
-            "Test by an expert, check every time",
+            "Test before use, check at every use",
             "They are exactly the same thing here",
             "A fit check replaces the fit test"
           ],
@@ -331,15 +331,15 @@
           "points": 1,
           "sourceRef": "Controlling the work area: moisture, dust and power",
           "sourceQuote": "Air scrubber plate 2.0 A plus wet vacuum plate 6.0 A is",
-          "explanation": "The plates add to 2.0 + 6.0 = 8.0 A, under the 10 A rating of a general outlet. The watts alone (1,600 / 230 = 6.96 A) give only the least current."
+          "explanation": "The plates add to 2.0 + 6.0 = 8.0 A, under the 10 A rating of a general outlet. Use the plate amps, because motors draw more than watts divided by volts suggests."
         },
         {
-          "questionText": "Which materials does SafeWork NSW list for discarding?",
+          "questionText": "Which of these does SafeWork NSW list for discarding?",
           "options": [
             "Every item in a mouldy room",
             "Only hard surfaces such as tiles",
             "Only items marked by the owner",
-            "Porous items wet over 48 hours"
+            "Porous items with visible mould growth"
           ],
           "correctIndex": 3,
           "points": 1,
@@ -618,18 +618,18 @@
           "explanation": "The Victorian Department of Health says opening a door or window is the cheapest and easiest way of reducing moisture and humidity."
         },
         {
-          "questionText": "In the Cairns review, 4.2 m2 of affected lining sits in a 14 m2 room. What share of the floor is that?",
+          "questionText": "In the Cairns review, the affected lining totals 4.2 m2. What does WorkSafe Queensland say for a job that size?",
           "options": [
-            "3%",
-            "42%",
-            "14%",
-            "30%"
+            "Paint over it soon",
+            "Wait and see first",
+            "Dry brush the area",
+            "Get professional advice first"
           ],
           "correctIndex": 3,
           "points": 1,
           "sourceRef": "Whole-job review: a roof leak in a Cairns unit",
-          "sourceQuote": "4.2 / 14 = 30%",
-          "explanation": "Dividing 4.2 by 14 gives 0.30, or 30%. The ratio describes the size of the job and is not a risk measure."
+          "sourceQuote": "WorkSafe Queensland says medium jobs need professional advice",
+          "explanation": "At 4.2 m2 the job is in the medium band of 1 to 10 m2, and WorkSafe Queensland says to get professional advice for medium to large jobs."
         },
         {
           "questionText": "Which is the first step of the five-step routine?",

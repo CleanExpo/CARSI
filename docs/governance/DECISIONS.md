@@ -187,3 +187,9 @@ where a safe fallback exists, the deadline should do something rather than pass 
 | #   | Decision | Outcome |
 | --- | -------- | ------- |
 | 63  | Who submits new-course CEC applications, and the IICRC disclaimer | **Agents may submit, for the CEC application job only** (Phill McGurk, 19/12/2026, by voice): that job may sign in to the IICRC's application form and submit new-course applications for CARSI. It supersedes, for that job only, the 14/12/2026 line in `docs/agents/CLAUDE.md` that submitting is Phill's action alone. **The IICRC's disclaimer shows on every CEC-approved course and every course CARSI is applying for** (`src/lib/iicrc/cec-application-courses.ts`, 34 courses), before enrolment and on the first screen of the course. It narrows the 21/11/2026 ruling "Drop IICRC entirely" (GP-748) for those 34 pages only: they carry the disclaimer and a line saying the course is not approved, and nothing else that names the IICRC. Everything else stands: `cecHours` stays 0 until the IICRC approves and Phill records it, 1 hour = 1 CEC, AS-IICRC S500:2025 named only, no IICRC standard text in AI tools, no credit quantity on an unapproved course. |
+
+## Decided 2026-12-27 — IICRC credit held on four rewritten courses
+
+| #   | Decision | Outcome |
+| --- | -------- | ------- |
+| 64  | IICRC credit on the four rewritten courses (Porous Materials Drying; Drying Techniques and Equipment; Mould Identification and Remediation; Psychrometry and the Drying Process) | **Hold the credit** (Phill McGurk, 27/12/2026, on a decision card). The IICRC approved the old versions on 18/01/2024 and the lessons have been rewritten since. The courses may go live and be sold, with no CEC claim. `data/seed/cec-approvals.json` lists them as `not_submitted`, with the 2024 record kept in the note. Credit returns only when the IICRC confirms the new text in writing. |
