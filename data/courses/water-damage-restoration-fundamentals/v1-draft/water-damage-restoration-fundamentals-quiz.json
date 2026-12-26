@@ -178,12 +178,12 @@
           "options": [
             "Reach in and unplug the leads quickly",
             "Start extracting the water immediately",
-            "Isolate the circuit at the board and confirm it is dead",
+            "Keep everyone out until an electrician confirms the power is off",
             "Throw a towel over the board"
           ],
           "correctIndex": 2,
           "points": 1,
-          "explanation": "Water and 230 V mains are a fatal mix. Isolate the circuit at the switchboard and confirm it is dead before any contact — never reach into energised standing water."
+          "explanation": "Water and 230 V mains can kill. Nobody enters the water until the supply is off and a licensed electrician has confirmed it. Switch off at the board yourself only if you can reach it dry-footed and there is no chance water has got into it."
         },
         {
           "questionText": "Under the model WHS laws, who holds the primary duty to control risks on the job?",
@@ -550,12 +550,12 @@
           "options": [
             "Start extracting and watch for sparks",
             "Wear thicker gloves and carry on",
-            "Isolate and confirm the power is dead, and use an RCD",
+            "Power off, confirmed by an electrician, then use an RCD",
             "Nothing special is required"
           ],
           "correctIndex": 2,
           "points": 1,
-          "explanation": "Isolate the circuit, confirm it is dead, and run portable equipment through an RCD on tested-and-tagged leads. Water and 230 V mains can be fatal."
+          "explanation": "A licensed electrician confirms the supply is off before anyone works near the water. Then run portable equipment through an RCD on tested-and-tagged leads. Water and 230 V mains can kill."
         },
         {
           "questionText": "Which instrument reading is the honest measure of how much water the air carries?",

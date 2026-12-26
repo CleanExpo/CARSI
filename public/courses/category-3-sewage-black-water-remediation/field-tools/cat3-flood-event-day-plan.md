@@ -5,7 +5,7 @@
 
 ## Start of every site (before anyone goes in)
 
-- [ ] Switchboard checked from a dry, safe spot. Any sign of water damage: keep clear, warn others, call a licensed electrician
+- [ ] Switchboard checked from a dry, safe spot. Any chance water got into it: keep clear, warn others, call a licensed electrician
 - [ ] Who has made the installation safe, and when: ____________________
 - [ ] Our own equipment that was in water: out of service until checked
 - [ ] Every lead tested and tagged, on an RCD
