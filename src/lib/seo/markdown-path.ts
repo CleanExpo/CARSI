@@ -19,7 +19,7 @@ const REWRITES: { re: RegExp; to: (match: RegExpMatchArray) => string }[] = [
   { re: /^\/courses$/, to: () => '/md/courses' },
   { re: new RegExp(`^/courses/${SLUG}/enrol$`, 'i'), to: (m) => `/md/enrol/${m[1].toLowerCase()}` },
   { re: new RegExp(`^/courses/${SLUG}$`, 'i'), to: (m) => `/md/courses/${m[1].toLowerCase()}` },
-  { re: /^\/(?:pricing|subscribe|membership\/enrol)$/, to: () => '/md/membership' },
+  { re: /^\/(?:pricing|subscribe|membership(?:\/enrol)?)$/, to: () => '/md/membership' },
   {
     re: /^\/(?:iicrc-cec-courses|iicrc-cec-hours-online-australia)$/,
     to: () => '/md/cec',

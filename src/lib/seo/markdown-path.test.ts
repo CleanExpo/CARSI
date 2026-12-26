@@ -16,6 +16,7 @@ describe('classifyMarkdownPath', () => {
     });
     expect(classifyMarkdownPath('/pricing')).toEqual({ kind: 'rewrite', pathname: '/md/membership' });
     expect(classifyMarkdownPath('/subscribe')).toEqual({ kind: 'rewrite', pathname: '/md/membership' });
+    expect(classifyMarkdownPath('/membership')).toEqual({ kind: 'rewrite', pathname: '/md/membership' });
     expect(classifyMarkdownPath('/membership/enrol')).toEqual({
       kind: 'rewrite',
       pathname: '/md/membership',

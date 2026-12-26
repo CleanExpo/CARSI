@@ -50,7 +50,7 @@ const staticPages = [
   { path: '/youtube', priority: 0.64, changeFreq: 'weekly' as const },
   { path: '/ideas', priority: 0.62, changeFreq: 'monthly' as const },
   { path: '/submit', priority: 0.58, changeFreq: 'monthly' as const },
-  { path: '/subscribe', priority: 0.7, changeFreq: 'monthly' as const },
+  { path: '/membership', priority: 0.75, changeFreq: 'monthly' as const },
   { path: '/about', priority: 0.6, changeFreq: 'monthly' as const },
   { path: '/contact', priority: 0.6, changeFreq: 'monthly' as const },
   { path: '/testimonials', priority: 0.5, changeFreq: 'monthly' as const },
