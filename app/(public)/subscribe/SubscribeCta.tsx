@@ -3,8 +3,14 @@
 import Link from 'next/link';
 import { useState } from 'react';
 
+import { MembershipCommercialBlock } from '@/components/membership/MembershipCommercialBlock';
 import { apiClient, ApiClientError } from '@/lib/api/client';
-import { createMembershipCheckout, MEMBERSHIP_PRICE_AUD } from '@/lib/membership-checkout';
+import {
+  MEMBERSHIP_CHECKOUT_TRY_AGAIN_DETAIL,
+  MEMBERSHIP_STRIPE_PRICE_NOT_READY_DETAIL,
+} from '@/lib/lms/membership-checkout-messages';
+import { membershipPrimaryCtaLabel } from '@/lib/lms/membership-offer-copy';
+import { createMembershipCheckout } from '@/lib/membership-checkout';
 import { membershipSignupPath } from '@/lib/membership-signup-path';
 import type { MembershipDecisionReason } from '@/lib/server/entitlements';
 
@@ -12,9 +18,7 @@ import type { MembershipDecisionReason } from '@/lib/server/entitlements';
  * Membership CTA. When the feature flag is off it renders the exact WS0
  * "coming soon" affordance. When on, it reflects the learner's real status and
  * starts a `mode: 'subscription'` Stripe Checkout for those who need to
- * subscribe or renew. There is one price: A$795/yr. The `?offer=ccw-attendee`
- * A$295 attendee special was removed by the founder on 2026-08-25 (its Stripe
- * coupon was never created, so it had only ever failed closed).
+ * subscribe or renew.
  */
 export function SubscribeCta({
   enabled,
@@ -25,6 +29,8 @@ export function SubscribeCta({
 }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [operatorHint, setOperatorHint] = useState<string | null>(null);
+  const ctaLabel = membershipPrimaryCtaLabel(reason);
 
   if (!enabled) {
     return (
@@ -50,66 +56,60 @@ export function SubscribeCta({
   async function startCheckout() {
     setLoading(true);
     setError(null);
+    setOperatorHint(null);
     try {
-      // The shared boundary fires membership_checkout_started once, on a real Stripe URL.
       const url = await createMembershipCheckout();
       if (url) {
         window.location.href = url;
         return;
       }
-      setError('Membership checkout is not available yet. Please try again later.');
+      setError(MEMBERSHIP_STRIPE_PRICE_NOT_READY_DETAIL);
     } catch (err) {
       if (err instanceof ApiClientError && err.status === 401) {
-        // Most buyers here have no account yet: register in-flow, then the register form
-        // resumes this checkout as the new user (see membership-signup-path).
         window.location.href = membershipSignupPath();
         return;
       }
-      const msg =
-        err instanceof ApiClientError && err.message
-          ? err.message
-          : 'Membership purchasing is not yet available.';
+      let msg = MEMBERSHIP_CHECKOUT_TRY_AGAIN_DETAIL;
+      if (err instanceof ApiClientError && err.message) {
+        msg = err.message;
+      }
       setError(msg);
+      if (err instanceof ApiClientError && typeof err.payload?.operator_hint === 'string') {
+        setOperatorHint(err.payload.operator_hint);
+      }
     } finally {
       setLoading(false);
     }
   }
 
-  const label = reason === 'lapsed' ? 'Renew membership' : 'Start membership';
-  const priceLabel = `$${MEMBERSHIP_PRICE_AUD} / year`;
   const controlClass =
-    'flex w-full items-center justify-center rounded-lg bg-[#0f5fa8] py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60';
+    'flex min-h-12 w-full items-center justify-center rounded-lg bg-[#0f5fa8] py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f5fa8] disabled:cursor-not-allowed disabled:opacity-60';
 
-  // A visitor with no session cannot start checkout. The control is a real link so it is
-  // reachable without running the button's script, and it opens the same register-then-pay path.
   if (reason == null) {
     return (
-      <>
-        <Link href={membershipSignupPath()} className={controlClass}>
-          {`Start membership — ${priceLabel}`}
-        </Link>
-        <p className="text-center text-xs text-slate-600">
-          Secure checkout via Stripe. GST included.
-        </p>
-      </>
+      <div className="space-y-6">
+        <MembershipCommercialBlock />
+        <div className="space-y-3">
+          <Link href={membershipSignupPath()} className={controlClass}>
+            {ctaLabel}
+          </Link>
+          <p className="text-center text-xs text-slate-600">
+            Secure checkout via Stripe. GST included.
+          </p>
+        </div>
+      </div>
     );
   }
 
   return (
-    <>
-      <button
-        type="button"
-        onClick={startCheckout}
-        disabled={loading}
-        className={controlClass}
-      >
-        {loading ? 'Starting…' : `${label} — ${priceLabel}`}
-      </button>
-      {error ? <p className="text-center text-sm text-red-600">{error}</p> : null}
-      <p className="text-center text-xs text-slate-600">
-        Secure checkout via Stripe. GST included.
-      </p>
-    </>
+    <div className="space-y-6">
+      <MembershipCommercialBlock />
+      <div className="space-y-3">
+        <button type="button" onClick={startCheckout} disabled={loading} className={controlClass}>
+          {loading ? 'Starting…' : ctaLabel}
+        </button>
+        {error ? <p className="text-center text-sm text-red-600">{error}</p> : null}
+        {operatorHint ? <p className="text-center text-xs text-slate-600">{operatorHint}</p> : null}
   );
 }
 
@@ -142,14 +142,14 @@ function ActiveMembershipActions() {
     <>
       <Link
         href="/dashboard/courses"
-        className="flex w-full items-center justify-center rounded-lg bg-[#1b7f48] py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+        className="flex min-h-12 w-full items-center justify-center rounded-lg bg-[#1b7f48] py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
       >
         Browse your included courses
       </Link>
-      <button
-        type="button"
-        onClick={openPortal}
-        disabled={portalLoading}
+        href="/dashboard/membership"
+        className="flex min-h-12 w-full items-center justify-center rounded-lg bg-[#1b7f48] py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+      >
+        Open Member HQ
         className="text-center text-sm text-[#146fc2] underline hover:text-[#0f5fa8] disabled:opacity-60"
       >
         {portalLoading ? 'Opening billing portal…' : 'Manage billing & payment method'}

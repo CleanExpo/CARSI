@@ -45,8 +45,8 @@ describe('SubscribeCta "Start membership"', () => {
   it('logged out: is a link into register, and does not call checkout', () => {
     renderCta(null);
     const link = container.querySelector('a');
-    expect(link?.textContent).toContain('Start membership');
-    expect(link?.getAttribute('href')).toBe('/register?next=%2Fsubscribe');
+    expect(link?.textContent).toContain('Start yearly membership');
+    expect(link?.getAttribute('href')).toBe('/register?next=%2Fmembership%2Fenrol');
     expect(container.querySelector('button')).toBeNull();
     expect(post).not.toHaveBeenCalled();
   });
