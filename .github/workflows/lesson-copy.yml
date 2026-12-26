@@ -1,0 +1,93 @@
+# Private lesson copy: the lesson text of 17 named courses, from the live site to the Mac mini (GP-853).
+#
+# Why: the IICRC applications for these courses need the lesson text as it stands on the live site.
+# Phill approved one read-only copy (ruling 23.2, 25/12/2026): lessons and course settings, no people.
+#
+# How to use it: merging this file starts the run. It waits for approval in production-db, then runs
+# once. Every run, and every re-run, needs its own approval. "Run workflow" on main repeats it.
+#
+#   This repository, its logs and its artifacts are PUBLIC and the lessons are paid content. The text
+#   stays in memory; the only file ever written is already encrypted with the key below, whose
+#   private half is in the Mac mini's Keychain. The log shows course slugs and counts only.
+#   db/ops/lesson_copy.py never prints a database message, because one can hold a login.
+#
+# db/ops/README.md has the rules. db/ops/test_lesson_copy.py fails if this file stops matching them.
+
+name: Private lesson copy
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lesson-copy.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One database job at a time, shared with DB ops and Course load. queue: max makes this run wait its
+# turn instead of cancelling a run already waiting.
+concurrency:
+  group: db-ops
+  cancel-in-progress: false
+  queue: max
+
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  # SHA-256 of the certificate in db/ops/lesson-copy-recipient.pem. A swapped key stops the job.
+  RECIPIENT_SHA256: '2f79fc2e8ed2c88db9a9cbb270cbd7ff51097408988c524e2b277ce71ea0bb83'
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Check the branch, the public key and the encryption
+        run: python3 db/ops/lesson_copy.py check
+
+  copy:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production-db
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      # Everything is installed and checked before the firewall opens, and no step here holds a secret.
+      - name: Install the database driver from its hash lock
+        run: 'python3 -m pip install --quiet --disable-pip-version-check --require-hashes --only-binary :all: -r db/ops/lesson-copy-requirements.txt'
+      - name: Check the branch, the public key and the encryption
+        run: python3 db/ops/lesson_copy.py check
+      - name: Let this runner through Trusted sources
+        env:
+          DIGITALOCEAN_TOKEN: ${{ secrets.DIGITALOCEAN_TOKEN }}
+          DB_CLUSTER_NAME: carsi-db
+        run: python3 db/ops/do_firewall.py open
+      - name: Copy and encrypt (reads only)
+        id: copy
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: python3 db/ops/lesson_copy.py copy
+      - name: Remove this runner from Trusted sources
+        if: always()
+        env:
+          DIGITALOCEAN_TOKEN: ${{ secrets.DIGITALOCEAN_TOKEN }}
+          DB_CLUSTER_NAME: carsi-db
+        run: python3 db/ops/do_firewall.py close
+      # A failed firewall clean-up still turns the run red, but does not waste an approved copy.
+      - name: Upload the encrypted file only
+        if: ${{ !cancelled() && steps.copy.outcome == 'success' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: carsi-lesson-copy-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/carsi-lesson-copy.cms
+          if-no-files-found: error
+          retention-days: 1
