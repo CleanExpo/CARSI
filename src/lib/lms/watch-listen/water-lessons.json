@@ -14,7 +14,7 @@
       },
       "audio": {
         "src": "/courses/introduction-to-water-damage-restoration/media/m1.mp3",
-        "durationSeconds": 144,
+        "durationSeconds": 151,
         "transcript": [
           {
             "start": 0,
@@ -29,11 +29,11 @@
             "text": "The third question tells you what to wear. Clean water from a tap still means gloves and eye protection. Water from a washing machine can mean a coverall too, and a P2 respirator if you'll be spraying it or stirring it into the air. Sewage or floodwater means everything: coverall, rubber boots, sealed goggles, P2 and waterproof gloves. A P2 only works if it seals to your skin, so be clean-shaven. The amount doesn't matter. A toilet that's backed up, even a little bit, is still sewage."
           },
           {
-            "start": 72.87,
+            "start": 81,
             "text": "Some places need more than gear. A tight space under a house can be a confined space, so stay out until a competent person has checked it. If it is one, you need a permit, and someone outside who stays there and watches. Old wall sheeting can hold asbestos. In Australia, be suspicious of anything built or renovated before 1990, and still check up to the ban at the end of 2003. In New Zealand, before the year 2000. If you're not sure, don't cut it or break it. Get it tested."
           },
           {
-            "start": 108.87,
+            "start": 116.35,
             "text": "If someone's hurt, stay out of the danger yourself. Don't touch a person who may still be live, and don't crawl in after them. Call 000 in Australia, or 111 in New Zealand. Then tell your supervisor. A death, a serious injury, or a dangerous incident has to be reported to the regulator straight away, and the scene left alone except to help someone or make it safe. After any electric shock, get a medical check, even if you feel fine. It may need reporting too."
           }
         ]
@@ -55,7 +55,7 @@
       },
       "audio": {
         "src": "/courses/introduction-to-water-damage-restoration/media/m2.mp3",
-        "durationSeconds": 121,
+        "durationSeconds": 122,
         "transcript": [
           {
             "start": 0,
@@ -74,11 +74,11 @@
             "text": "Know what each tool can and can't tell you. The thermal camera sees temperature, not water. A pinless meter reads just below the surface, and metal behind the wall can fool it. A pin meter reads between its two points, and only at that spot. Each one makes up for what another misses. And before any pins go in, make sure there's no cable or pipe behind, and no asbestos in the sheeting."
           },
           {
-            "start": 95.87,
+            "start": 95.45,
             "text": "Take one more reading that people forget: the same material, in a part of the house that never got wet. That's what normal looks like in this building. Without it, a number on a screen doesn't mean much."
           },
           {
-            "start": 108.59,
+            "start": 109.01,
             "text": "Now picture someone who's never been to the house, opening your photos next month. Could they see where each reading was taken, what it said, and when? If they could, you've inspected it properly."
           }
         ]
@@ -190,7 +190,7 @@
       },
       "audio": {
         "src": "/courses/introduction-to-water-damage-restoration/media/m5.mp3",
-        "durationSeconds": 119,
+        "durationSeconds": 120,
         "transcript": [
           {
             "start": 0,
@@ -201,19 +201,19 @@
             "text": "The air mover shifts the damp air sitting against a wet surface and replaces it with drier air. The dehumidifier takes the water out of the air. Run only air movers, and you fill the room with damp air that can settle somewhere else. Run only a dehumidifier, and the wet surfaces give up their water slowly. They work as a pair."
           },
           {
-            "start": 45.19,
+            "start": 45.38,
             "text": "Where you put them matters. Walk the room and picture the air as water flowing around it. You want it to sweep along the walls and across the floor, all going the same way round, without a dead corner. The dehumidifier sits where the damp air can reach it, with its dry air feeding back into the flow. Then close the room up, so you're not trying to dry the whole street."
           },
           {
-            "start": 70.88,
+            "start": 71.06,
             "text": "There's a time not to switch on the air movers. If there's sewage, floodwater or visible mould, moving air can spread it through the house. Get the contamination dealt with first, and ask your supervisor before you start any fan."
           },
           {
-            "start": 87,
+            "start": 87.18,
             "text": "Then do the boring checks, because they're the ones that cause call-backs. Is the drain hose fixed in place? Are the leads off the floor, tagged, and on a safety switch? Can the family get past safely? Do they know not to turn it off at night because of the noise?"
           },
           {
-            "start": 106.88,
+            "start": 107.06,
             "text": "Last, take your readings before you leave: temperature, humidity, and moisture at each marked spot. If you don't know where you started, tomorrow's numbers can't tell you if it's working."
           }
         ]
@@ -235,7 +235,7 @@
       },
       "audio": {
         "src": "/courses/introduction-to-water-damage-restoration/media/m6.mp3",
-        "durationSeconds": 145,
+        "durationSeconds": 147,
         "transcript": [
           {
             "start": 0,
@@ -259,10 +259,10 @@
           },
           {
             "start": 111.84,
-            "text": "Closing up walls has its own check. Queensland's building regulator tells contractors that timber framing should be below sixteen per cent before new linings go on. New Zealand building research guidance says below twenty. Those are limits for lining a wall in that country, and you still need to meet your drying goal as well."
+            "text": "Closing up walls has its own check. Queensland's building regulator tells contractors that timber framing should be below sixteen per cent before new linings go on. New Zealand building research guidance says below twenty. Those are limits for lining a wall in that place, and you still need to meet your drying goal as well."
           },
           {
-            "start": 133.44,
+            "start": 135.76,
             "text": "Finish with final readings, final photos and a sign-off. Someone should be able to open that file in two years, and see that it was dry, and how you knew."
           }
         ]

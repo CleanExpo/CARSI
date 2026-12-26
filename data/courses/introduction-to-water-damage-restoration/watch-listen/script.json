@@ -182,8 +182,8 @@
       },
       {
         "img": "52",
-        "centre": [0.5, 0],
-        "focus": [0.5, 0],
+        "centre": [0.5, 1],
+        "focus": [0.5, 1],
         "key": "Sewage, flood or mould? Ask first.",
         "say": "If there is sewage, floodwater, mould or broken old sheeting, no fans until your supervisor says so. Otherwise, point the air mover at a low angle along the wall, so the air runs along where the wall meets the floor."
       },
@@ -253,7 +253,7 @@
       "Then go back each day to the same marked spots. Read the moisture, and read the air as well: the temperature and humidity in the wet area, in a dry area, and outside. Put them side by side with yesterday's.",
       "Now, what's the trend telling you? If it's falling, leave the set-up as it is and keep checking. If it's stuck above your goal, ask why. Did someone turn a machine off, or open a window? Is the hose blocked? Is there wet material behind that you haven't found? Is the source leaking again? Change something, write down what you changed, and see what happens tomorrow.",
       "Here's day seven of a job. The goal's twelve per cent. Every spot is there, except one corner, at fourteen. The owner's tired of the noise and wants the machines gone. It's tempting. But that corner is still drying, and if it gets sealed up, it can stay damp where no one can see it. So you explain it, show them the numbers, and keep that corner going.",
-      "Closing up walls has its own check. Queensland's building regulator tells contractors that timber framing should be below sixteen per cent before new linings go on. New Zealand building research guidance says below twenty. Those are limits for lining a wall in that country, and you still need to meet your drying goal as well.",
+      "Closing up walls has its own check. Queensland's building regulator tells contractors that timber framing should be below sixteen per cent before new linings go on. New Zealand building research guidance says below twenty. Those are limits for lining a wall in that place, and you still need to meet your drying goal as well.",
       "Finish with final readings, final photos and a sign-off. Someone should be able to open that file in two years, and see that it was dry, and how you knew."
     ]
   },
@@ -310,8 +310,7 @@
       },
       {
         "img": "83",
-        "centre": [0.5, 0],
-        "focus": [0.5, 0],
+        "zoom": [1, 1.03],
         "key": "Two machines, two questions",
         "say": "For air movers, ask how much wet surface there is, walls included. For a dehumidifier, ask how much air there is, and how much water is in the job."
       },
