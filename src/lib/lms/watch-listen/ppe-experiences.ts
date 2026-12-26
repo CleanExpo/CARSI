@@ -223,7 +223,7 @@ export const PPE_EYES = experience(
       items: [
         'Go and have the eye examined, and take the label or safety data sheet',
         'Start rinsing with cool running water and call out for help',
-        'Keep that water running for the full 20 minutes, even if it feels better',
+        'Finish the full 20 minutes of rinsing, even if it feels better',
         'While the water runs, a workmate calls for urgent medical help',
       ],
       correctOrder: [1, 3, 2, 0],

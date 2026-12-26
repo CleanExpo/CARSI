@@ -69,7 +69,7 @@
       },
       {
         "img": "25",
-        "key": "Call while you rinse: AU 000 · NZ 111",
+        "key": "AU: 000, 13 11 26 · NZ: 111, 0800 764 766",
         "say": "While you rinse, someone else calls for help. That's an ambulance, on 000 in Australia or 111 in New Zealand. The Poisons line can talk you through it too. It's 13 11 26 in Australia, and 0800 764 766 in New Zealand. Have the label ready."
       }
     ],
@@ -133,7 +133,7 @@
       },
       {
         "img": "44",
-        "key": "3 decibels up: the limit in half the time",
+        "key": "85 dB: 8 hours · 88: 4 hours · 91: 2 hours",
         "say": "Think of noise like the sun. It's how strong, and how long. The limit for a whole day is eighty five decibels, averaged over eight hours. Go up by just three, and you hit that limit in half the time. At eighty eight it's four hours. At ninety one it's two. Those times are the limit, not a target. Protect your ears from the start."
       },
       {
@@ -150,7 +150,7 @@
       },
       {
         "img": "45",
-        "key": "Taking them off costs you",
+        "key": "Keep them in",
         "say": "And keep them in. Two minutes without them, six times a day, is twelve minutes of full noise. Those minutes count more than you'd think."
       }
     ],
@@ -223,7 +223,7 @@
       },
       {
         "img": "62",
-        "key": "Boots, suit, mask, goggles, hood, gloves",
+        "key": "Boots, suit, mask, fit check, goggles, hood, gloves",
         "say": "Going on, the order is boots, suit, respirator, goggles, hood, gloves. The respirator goes on bare skin, before the hood. Then you do your fit check, before anything covers it up."
       },
       {
