@@ -1,6 +1,6 @@
 /**
- * LB-D1: `/membership` redirects to the canonical yearly membership enrolment surface.
- * Query parameters are preserved for campaign attribution.
+ * Legacy helper: some flows still need a membership landing URL with query preserved.
+ * The marketing page lives at `/membership`; checkout entry remains `/membership/enrol`.
  */
 export function membershipRootRedirectTarget(
   searchParams: Record<string, string | string[] | undefined>,
@@ -15,5 +15,5 @@ export function membershipRootRedirectTarget(
     }
   }
   const query = qs.toString();
-  return query ? `/membership/enrol?${query}` : '/membership/enrol';
+  return query ? `/membership?${query}` : '/membership';
 }
