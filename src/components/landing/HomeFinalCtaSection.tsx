@@ -9,6 +9,10 @@ import {
   LANDING_LEAD_CLASS,
   PUBLIC_SHELL_INNER_CLASS,
 } from '@/components/landing/public-shell-width';
+import {
+  YEARLY_MEMBERSHIP_EXPLORE_CTA,
+  YEARLY_MEMBERSHIP_HREF,
+} from '@/lib/membership-marketing';
 import { ccwRoadshowPath } from '@/lib/marketing/ccw-roadshow';
 
 const spring = { type: 'spring' as const, stiffness: 120, damping: 22 };
@@ -79,6 +83,12 @@ export function HomeFinalCtaSection() {
             >
               <Compass className="h-4 w-4" aria-hidden />
               Find my pathway
+            </Link>
+            <Link
+              href={YEARLY_MEMBERSHIP_HREF}
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#146fc2]/25 bg-[#e8f3fc]/80 px-7 text-sm font-semibold text-[#146fc2] transition hover:border-[#146fc2]/45 hover:bg-[#e8f3fc] focus-visible:ring-2 focus-visible:ring-[#2490ed]/35 focus-visible:outline-none"
+            >
+              {YEARLY_MEMBERSHIP_EXPLORE_CTA}
             </Link>
           </div>
         </motion.div>
