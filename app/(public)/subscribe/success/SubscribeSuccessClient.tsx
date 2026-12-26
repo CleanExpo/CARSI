@@ -28,7 +28,13 @@ function makeConfetti(viewportHeight: number): ConfettiPiece[] {
  * The welcome screen. Rendered by page.tsx only after the server has confirmed a paid
  * subscription checkout with Stripe (UNI-4231).
  */
-export function SubscribeSuccessClient({ sessionId }: { sessionId: string }) {
+export function SubscribeSuccessClient({
+  sessionId,
+  trialStart = false,
+}: {
+  sessionId: string;
+  trialStart?: boolean;
+}) {
   // The confetti exists only in the browser, after mount: this screen is server rendered,
   // where `window` does not exist, and random pieces made during render would not match
   // between server and client (hydration).
@@ -100,10 +106,13 @@ export function SubscribeSuccessClient({ sessionId }: { sessionId: string }) {
 
         {/* Heading */}
         <div>
-          <h1 className="font-mono text-3xl font-bold text-white">Welcome to CARSI Pro!</h1>
+          <h1 className="font-mono text-3xl font-bold text-white">
+            {trialStart ? 'Your trial has started' : 'Welcome to CARSI Pro!'}
+          </h1>
           <p className="mt-3 text-white/60">
-            Your subscription is now active. You have full access to all CARSI courses and
-            resources.
+            {trialStart
+              ? 'You can enrol in published courses during your free trial. Stripe will show the date of your first yearly charge in your confirmation email and billing portal.'
+              : 'Your yearly membership is active. Enrol in each course you want to take — membership covers access, one enrol action per course.'}
           </p>
         </div>
 
@@ -142,10 +151,10 @@ export function SubscribeSuccessClient({ sessionId }: { sessionId: string }) {
         {/* CTA buttons */}
         <div className="flex w-full flex-col gap-3">
           <Link
-            href="/dashboard/courses"
+            href="/dashboard/membership?welcome=1"
             className="w-full rounded-sm bg-[#00F5FF] py-3 font-mono text-sm font-semibold text-[#050505] transition-opacity hover:opacity-90"
           >
-            Browse courses
+            Open Member HQ
           </Link>
           <Link
             href="/dashboard/student"
@@ -157,7 +166,9 @@ export function SubscribeSuccessClient({ sessionId }: { sessionId: string }) {
 
         {/* Receipt note */}
         <p className="text-xs text-white/70">
-          A receipt has been sent to your email. Your membership starts now.
+          {trialStart
+            ? 'Stripe has sent a confirmation email. No yearly charge until your trial ends.'
+            : 'Stripe has sent a receipt for your yearly membership payment.'}
           {sessionId && (
             <span className="mt-1 block">
               Session: <code className="text-white/55">{sessionId.slice(0, 16)}...</code>

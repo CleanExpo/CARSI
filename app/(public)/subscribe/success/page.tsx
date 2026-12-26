@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import { PaymentCheckNotice } from '@/components/payment-confirmation/PaymentCheckNotice';
+import { isTrialMembershipCheckout } from '@/lib/payment-confirmation';
 import { checkCheckoutPayment } from '@/lib/payment-confirmation-check';
 
 import { SubscribeSuccessClient } from './SubscribeSuccessClient';
@@ -28,8 +29,9 @@ export default async function SubscribeSuccessPage({
       session.mode === 'subscription' && session.metadata?.source === MEMBERSHIP_CHECKOUT_SOURCE,
   });
 
-  if (payment.state === 'confirmed' && sessionId) {
-    return <SubscribeSuccessClient sessionId={sessionId} />;
+  if (payment.state === 'confirmed' && sessionId && payment.session) {
+    const trialStart = isTrialMembershipCheckout(payment.session);
+    return <SubscribeSuccessClient sessionId={sessionId} trialStart={trialStart} />;
   }
 
   return (
