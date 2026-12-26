@@ -17,6 +17,9 @@ export function isDashboardNavActive(pathname: string, href: string): boolean {
   if (h === '/dashboard/onboarding') {
     return p === '/dashboard/onboarding' || p.startsWith('/dashboard/onboarding/');
   }
+  if (h === '/dashboard/membership') {
+    return p === '/dashboard/membership' || p.startsWith('/dashboard/membership/');
+  }
   if (h === '/dashboard/courses')
     return p === '/dashboard/courses' || p.startsWith('/dashboard/courses/');
   if (h === '/dashboard/student/profile') {

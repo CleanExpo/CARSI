@@ -6,6 +6,7 @@ import {
   Home,
   ListOrdered,
   Settings,
+  Sparkles,
   User,
 } from 'lucide-react';
 
@@ -16,6 +17,13 @@ export type LearnerNavItem = {
 };
 
 /** Primary learner IA. Pathway/team entries use {@link LearnerContextualNavBlock} (entitlement + explainers). */
+/** Shown in the sidebar when the learner has an active individual yearly membership. */
+export const LEARNER_NAV_MEMBER_HQ: LearnerNavItem = {
+  href: '/dashboard/membership',
+  label: 'Member HQ',
+  icon: Sparkles,
+};
+
 export const LEARNER_NAV_PRIMARY: LearnerNavItem[] = [
   { href: '/dashboard', label: 'Home', icon: Home },
   { href: '/dashboard/student', label: 'My Learning', icon: GraduationCap },
