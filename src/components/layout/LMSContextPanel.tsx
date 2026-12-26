@@ -19,12 +19,22 @@ import {
   campusNavLinkClassName,
 } from '@/lib/campus-shell';
 import { getDashboardSectionLabel } from '@/lib/dashboard-nav-active';
-import { LEARNER_NAV_ACCOUNT, LEARNER_NAV_PRIMARY, LEARNER_NAV_RECORDS } from '@/lib/learner-nav';
+import { useLearnerContextualNavEntitlements } from '@/components/layout/LearnerContextualNavProvider';
+import {
+  LEARNER_NAV_ACCOUNT,
+  LEARNER_NAV_MEMBER_HQ,
+  LEARNER_NAV_PRIMARY,
+  LEARNER_NAV_RECORDS,
+} from '@/lib/learner-nav';
 
 export function LMSContextPanel() {
   const pathname = usePathname();
   const { user } = useAuth();
+  const ent = useLearnerContextualNavEntitlements();
   const section = getDashboardSectionLabel(pathname);
+  const primaryNav = ent.showMemberHqLink
+    ? [LEARNER_NAV_PRIMARY[0], LEARNER_NAV_MEMBER_HQ, ...LEARNER_NAV_PRIMARY.slice(1)]
+    : LEARNER_NAV_PRIMARY;
 
   return (
     <aside className={CAMPUS_ASIDE_CLASS}>
@@ -39,7 +49,7 @@ export function LMSContextPanel() {
 
       <div className={CAMPUS_SIDEBAR_SCROLL_CLASS}>
         <nav className="flex flex-col gap-0.5" aria-label="Learner navigation">
-          {LEARNER_NAV_PRIMARY.map((item) => (
+          {primaryNav.map((item) => (
             <CampusSidebarNavLink key={item.href} item={item} pathname={pathname} />
           ))}
 

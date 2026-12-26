@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 
 import { useAuth } from '@/components/auth/auth-provider';
 import { LearnerContextualNavBlock } from '@/components/layout/LearnerContextualNavBlock';
+import { useLearnerContextualNavEntitlements } from '@/components/layout/LearnerContextualNavProvider';
 import { ViewModeToggle } from '@/components/layout/ViewModeToggle';
 import {
   CAMPUS_FOCUS_RING_CLASS,
@@ -20,6 +21,7 @@ import { getDashboardSectionLabel, isDashboardNavActive } from '@/lib/dashboard-
 import {
   LEARNER_MOBILE_TABS,
   LEARNER_NAV_ACCOUNT,
+  LEARNER_NAV_MEMBER_HQ,
   LEARNER_NAV_PRIMARY,
   LEARNER_NAV_RECORDS,
 } from '@/lib/learner-nav';
@@ -29,6 +31,7 @@ export function DashboardMobileNav() {
   const pathname = usePathname();
   const { user, signOut } = useAuth();
   const [open, setOpen] = useState(false);
+  const ent = useLearnerContextualNavEntitlements();
   const section = getDashboardSectionLabel(pathname);
 
   const [prevPathname, setPrevPathname] = useState(pathname);
@@ -51,7 +54,10 @@ export function DashboardMobileNav() {
     window.location.assign(new URL('/login', window.location.origin).href);
   }
 
-  const menuItems = [...LEARNER_NAV_PRIMARY, ...LEARNER_NAV_RECORDS];
+  const primaryNav = ent.showMemberHqLink
+    ? [LEARNER_NAV_PRIMARY[0], LEARNER_NAV_MEMBER_HQ, ...LEARNER_NAV_PRIMARY.slice(1)]
+    : LEARNER_NAV_PRIMARY;
+  const menuItems = [...primaryNav, ...LEARNER_NAV_RECORDS];
 
   return (
     <>
