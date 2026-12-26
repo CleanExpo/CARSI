@@ -52,6 +52,20 @@ export async function GET(request: NextRequest) {
     });
   } catch (error) {
     console.error('[subscription/status] failed (fail-closed):', error);
-    return NextResponse.json(NO_SUBSCRIPTION);
+    return NextResponse.json(
+      {
+        detail: 'Could not verify membership status.',
+        status_check_failed: true,
+        has_subscription: false,
+        status: null,
+        plan: null,
+        current_period_end: null,
+        trial_end: null,
+        reason: 'none' as const,
+        cancel_at_period_end: false,
+        in_grace: false,
+      },
+      { status: 503 }
+    );
   }
 }
