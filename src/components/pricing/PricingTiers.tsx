@@ -1,6 +1,10 @@
 import Link from 'next/link';
 
 import {
+  YEARLY_MEMBERSHIP_PLAN_HREF,
+  YEARLY_MEMBERSHIP_START_CTA,
+} from '@/lib/membership-marketing';
+import {
   INDIVIDUAL_TIERS,
   TEAM_TIERS,
   type IndividualTier,
@@ -21,13 +25,18 @@ export function tierCtaTestId(tierId: string, comingSoon: boolean | undefined): 
 /**
  * When SUBSCRIPTIONS_ENABLED is on (passed from the server page), the individual
  * `pro_annual` tier becomes purchasable: its coming-soon lock is lifted and the
- * CTA links to /membership/enrol. Teams tiers have their own switch, see resolveTeamTiers.
+ * CTA links to the yearly membership plan on /membership. Teams tiers have their own switch.
  */
 function resolveIndividualTiers(subscriptionsEnabled: boolean): IndividualTier[] {
   if (!subscriptionsEnabled) return INDIVIDUAL_TIERS;
   return INDIVIDUAL_TIERS.map((tier) =>
     tier.id === 'pro_annual'
-      ? { ...tier, comingSoon: false, cta: 'Start membership', href: '/membership/enrol' }
+      ? {
+          ...tier,
+          comingSoon: false,
+          cta: YEARLY_MEMBERSHIP_START_CTA,
+          href: YEARLY_MEMBERSHIP_PLAN_HREF,
+        }
       : tier,
   );
 }
