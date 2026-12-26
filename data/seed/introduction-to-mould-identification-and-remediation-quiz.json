@@ -258,7 +258,7 @@
           "questionText": "What is the difference between a fit test and a fit check?",
           "options": [
             "The test is daily, the check yearly",
-            "Test before use, check every time",
+            "Test before use, check at every use",
             "They are exactly the same thing here",
             "A fit check replaces the fit test"
           ],
@@ -623,7 +623,7 @@
             "Paint over it soon",
             "Wait and see first",
             "Dry brush the area",
-            "Get expert advice"
+            "Get professional advice first"
           ],
           "correctIndex": 3,
           "points": 1,

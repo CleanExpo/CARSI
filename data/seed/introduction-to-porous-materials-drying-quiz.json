@@ -153,7 +153,7 @@
             "Sand the floor flat",
             "Paint over with sealer",
             "Leave it, swelling normal",
-            "Replace the floor"
+            "Replace the whole floor"
           ],
           "correctIndex": 3,
           "points": 1,
@@ -439,7 +439,7 @@
         {
           "questionText": "What does CCAA say can happen when a slab surface is dried quickly?",
           "options": [
-            "It can look dry too early",
+            "It can look dry early",
             "The whole slab dries evenly",
             "The slab gains extra strength",
             "The slab never dries further"

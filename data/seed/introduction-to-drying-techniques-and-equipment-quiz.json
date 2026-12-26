@@ -86,7 +86,7 @@
           "questionText": "The dry reference is 12 percent and a floor point reads 15 percent. How is the point treated on the map?",
           "options": [
             "Wet, 3 points above",
-            "Dry, close enough",
+            "Dry, it's close enough",
             "Dry, below the line",
             "Reference must be reset"
           ],
@@ -623,7 +623,7 @@
             "Makes the paper stronger now",
             "Dries it out and flattens",
             "Makes the ink fully permanent",
-            "Digests and stains it, sometimes for good"
+            "Digests it and stains it"
           ],
           "correctIndex": 3,
           "points": 1,
