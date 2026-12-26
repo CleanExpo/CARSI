@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 716" width="640" height="716" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
+<title id="t">Who does what</title>
+<desc id="d">Two panels. The client’s doctor confirms allergens and handles diagnosis and medication. You ask which allergens are confirmed and reduce exposure in the home. Below: house dust mites, pollen and animal dander, named by ASCIA as major triggers.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#52606d"/></marker></defs>
+<rect width="640" height="716" fill="#ffffff"/>
+<text x="24" y="52" font-size="32" font-weight="700" fill="#0b1f3a" text-anchor="start">Who does what</text>
+<rect x="24" y="80" width="288" height="330" rx="10" fill="#f3f5f7" stroke="#9aa5b1" stroke-width="2"/>
+<rect x="328" y="80" width="288" height="330" rx="10" fill="#e6f1fb" stroke="#146fc2" stroke-width="2"/>
+<g transform="translate(110 96) scale(1.15)">
+<rect x="14" y="10" width="72" height="88" rx="8" fill="#c8a27a"/>
+<rect x="22" y="22" width="56" height="68" rx="3" fill="#ffffff"/>
+<rect x="36" y="3" width="28" height="16" rx="5" fill="#52606d"/>
+<rect x="30" y="34" width="40" height="6" rx="3" fill="#b9c6d3"/>
+<rect x="30" y="50" width="40" height="6" rx="3" fill="#b9c6d3"/>
+<rect x="30" y="66" width="26" height="6" rx="3" fill="#b9c6d3"/>
+<path d="M66 66 h8 v8 h8 v8 h-8 v8 h-8 v-8 h-8 v-8 h8 z" fill="#b42318" />
+</g>
+<g transform="translate(412 96) scale(1.15)">
+<path d="M30 82 C 4 60, 30 20, 74 22" fill="none" stroke="#0b1f3a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M74 22 L92 84" fill="none" stroke="#52606d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M76 84 h26 v10 h-34 z" fill="#0b1f3a" />
+<path d="M12 58 h40 a12 12 0 0 1 12 12 v20 h-60 v-20 a12 12 0 0 1 8 -12 z" fill="#146fc2" />
+<circle cx="16" cy="92" r="8" fill="#0b1f3a"/>
+<circle cx="52" cy="92" r="8" fill="#0b1f3a"/>
+</g>
+<text x="168" y="250" font-size="27" font-weight="700" fill="#0b1f3a" text-anchor="middle">The client’s doctor</text>
+<text x="168" y="296" font-size="26" font-weight="400" fill="#1f2933" text-anchor="middle">Confirms allergens</text>
+<text x="168" y="336" font-size="26" font-weight="400" fill="#1f2933" text-anchor="middle">Diagnosis</text>
+<text x="168" y="376" font-size="26" font-weight="400" fill="#1f2933" text-anchor="middle">Medication</text>
+<text x="472" y="250" font-size="27" font-weight="700" fill="#146fc2" text-anchor="middle">You</text>
+<text x="472" y="290" font-size="26" font-weight="400" fill="#1f2933" text-anchor="middle">Ask which allergens</text>
+<text x="472" y="320" font-size="26" font-weight="400" fill="#1f2933" text-anchor="middle">are confirmed</text>
+<text x="472" y="362" font-size="26" font-weight="400" fill="#1f2933" text-anchor="middle">Reduce exposure</text>
+<text x="472" y="392" font-size="26" font-weight="400" fill="#1f2933" text-anchor="middle">in the home</text>
+<text x="24" y="456" font-size="27" font-weight="700" fill="#0b1f3a" text-anchor="start">Major triggers</text>
+<g transform="translate(78 474) scale(0.84)">
+<path d="M30 38 L8 20.4 M70 38 L92 20.4" fill="none" stroke="#b45309" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M30 50 L8 42 M70 50 L92 42" fill="none" stroke="#b45309" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M30 62 L8 63.6 M70 62 L92 63.6" fill="none" stroke="#b45309" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M50 20 C 78 20, 82 80, 50 84 C 18 80, 22 20, 50 20 z" fill="#e3b172" />
+<circle cx="50" cy="27" r="11" fill="#b45309"/>
+</g>
+<text x="120" y="594" font-size="24" font-weight="400" fill="#1f2933" text-anchor="middle">House dust mites</text>
+<g transform="translate(286 474) scale(0.84)">
+<circle cx="86" cy="52" r="6" fill="#d99a00"/>
+<circle cx="81.1769" cy="70" r="6" fill="#d99a00"/>
+<circle cx="68" cy="83.1769" r="6" fill="#d99a00"/>
+<circle cx="50" cy="88" r="6" fill="#d99a00"/>
+<circle cx="32" cy="83.1769" r="6" fill="#d99a00"/>
+<circle cx="18.8231" cy="70" r="6" fill="#d99a00"/>
+<circle cx="14" cy="52" r="6" fill="#d99a00"/>
+<circle cx="18.8231" cy="34" r="6" fill="#d99a00"/>
+<circle cx="32" cy="20.8231" r="6" fill="#d99a00"/>
+<circle cx="50" cy="16" r="6" fill="#d99a00"/>
+<circle cx="68" cy="20.8231" r="6" fill="#d99a00"/>
+<circle cx="81.1769" cy="34" r="6" fill="#d99a00"/>
+<circle cx="50" cy="52" r="34" fill="#f5c542"/>
+<circle cx="40" cy="42" r="4" fill="#d99a00"/>
+<circle cx="60" cy="44" r="4" fill="#d99a00"/>
+<circle cx="48" cy="62" r="4" fill="#d99a00"/>
+<circle cx="64" cy="62" r="4" fill="#d99a00"/>
+</g>
+<text x="328" y="594" font-size="24" font-weight="400" fill="#1f2933" text-anchor="middle">Pollen</text>
+<g transform="translate(478 474) scale(0.84)">
+<circle cx="22" cy="44" r="11" fill="#8a6d52"/>
+<circle cx="40" cy="26" r="11" fill="#8a6d52"/>
+<circle cx="62" cy="26" r="11" fill="#8a6d52"/>
+<circle cx="80" cy="44" r="11" fill="#8a6d52"/>
+<path d="M51 46 C 70 46, 82 70, 74 82 C 66 92, 60 82, 51 82 C 42 82, 36 92, 28 82 C 20 70, 32 46, 51 46 z" fill="#8a6d52" />
+</g>
+<text x="520" y="594" font-size="24" font-weight="400" fill="#1f2933" text-anchor="middle">Animal dander</text>
+<text x="24" y="636" font-size="24" font-weight="400" fill="#52606d" text-anchor="start">Source: Allergen Minimisation FAQ, ASCIA, April 2024</text>
+<image x="24" y="666" width="140" height="36" href="data:image/png;base64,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"/>
+<text x="616" y="693" font-size="24" fill="#52606d" text-anchor="end">CARSI · Asthma and Allergy</text>
+</svg>
