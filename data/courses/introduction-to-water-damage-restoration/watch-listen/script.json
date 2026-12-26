@@ -1,0 +1,307 @@
+{
+  "1": {
+    "title": "Health and Safety",
+    "scenes": [
+      {
+        "img": "11",
+        "key": "Stop at the door",
+        "say": "The riskiest minute on a water job is the first one. Before you carry anything in, stop at the door and look. What is wet? What is near the power? Where did the water come from?"
+      },
+      {
+        "img": "12",
+        "key": "Wet switchboard? Stay away.",
+        "say": "Power comes first. If the switchboard or any power point might be wet, stay away and keep everyone else away. A licensed electrician makes it safe. You do not reach in to switch it off."
+      },
+      {
+        "img": "13",
+        "key": "Not sure? Treat it as dirty.",
+        "say": "Next, the water. If nobody can tell you where it came from, treat it as dirty until you know. Clear water can still be dirty water."
+      },
+      {
+        "img": "14",
+        "key": "Dress for the water, not the weather",
+        "say": "Floodwater or sewage means a coverall, rubber boots, sealed goggles, a P2 respirator, and waterproof gloves over the cuffs. All of it goes on before you step in."
+      },
+      {
+        "img": "15",
+        "key": "No quick looks",
+        "say": "And no quick looks under the house, in the roof, or behind old sheeting. Those places need a plan first."
+      }
+    ],
+    "listen": [
+      "Health and safety. Picture two technicians arriving at the same house. One grabs a hose and walks straight in. The other stands at the door for a minute and looks. The second one isn't slow. They're finding the thing that could hurt them while they're still on dry ground.",
+      "There are three questions to ask at the door. What's wet? What's near the power? And where did the water come from? If the switchboard, wiring or power points might have been wet, you stay out until a licensed electrician says it's safe. That includes the roof space. Water up there can reach wiring you can't see.",
+      "The third question tells you what to wear. Clean water from a tap still means gloves and eye protection. Water from a washing machine can mean a coverall too, and a P2 respirator if you'll be spraying it or stirring it into the air. Sewage or floodwater means everything: coverall, rubber boots, sealed goggles, P2 and waterproof gloves. The amount doesn't matter. A toilet that overflowed only a little bit is still sewage.",
+      "Some places need more than gear. A tight space under a house can be a confined space. If a competent person says it is, you need a permit, and someone outside who stays there and watches. Old wall sheeting can hold asbestos. In Australia, be suspicious of anything built or renovated before 1990. In New Zealand, before the year 2000. If you're not sure, don't cut it. Get it tested.",
+      "If something goes wrong, look after the person first. Call 000 in Australia, or 111 in New Zealand. Then tell your supervisor. A death, a serious injury, or a dangerous near miss has to be reported to the regulator straight away, and the scene left alone except to help someone or make it safe. An electric shock can count, even when the person feels fine."
+    ]
+  },
+  "2": {
+    "title": "Inspecting Water Damage",
+    "scenes": [
+      {
+        "img": "21",
+        "key": "The stain is not the edge",
+        "say": "Half a metre of stained ceiling. That is what you can see. But water travels inside walls and along timber, so the stain only tells you where to start looking."
+      },
+      {
+        "img": "22",
+        "key": "Scan wide first",
+        "say": "Start wide. A thermal camera shows patches that are cooler than the rest. Cooler can mean wet, but it can also mean a draught. So the camera points. It does not prove."
+      },
+      {
+        "img": "23",
+        "key": "Then prove it",
+        "say": "The moisture meter does the checking. A pinless meter slides over the surface to find the spread. A pin meter goes in at one spot to check it."
+      },
+      {
+        "img": "24",
+        "key": "Work outwards until it is dry",
+        "say": "Start at the stain and work outwards, until your readings match a dry part of the house. That line is the real edge of the job."
+      },
+      {
+        "img": "25",
+        "key": "Photo with the reading",
+        "say": "Then mark each spot and photograph it with the reading showing. If you did not record it, nobody else can check it."
+      }
+    ],
+    "listen": [
+      "Inspecting water damage. Think of a doctor with a patient. They don't start with the medicine. They ask what happened, look, test, and only then decide. You do the same with a building.",
+      "Four steps. First, is the water stopped? Second, what kind of water is it, and how long has it been there? Third, how far has it gone? Fourth, how much of the room is wet, and what's it soaked into? Skip one, and everything you do later is a guess.",
+      "Here's a job. An upstairs shower has been leaking for a few weeks. Downstairs there's a stain on the ceiling, about half a metre across. It looks like a small job. Then you scan the wall below and follow it with the meter. The water has run down inside, past two wall frames, and the insulation above the ceiling is soaked. If you'd dried the stain, you'd have left most of the water behind.",
+      "Know what each tool can and can't tell you. The thermal camera sees temperature, not water. A pinless meter reads just below the surface, and metal behind the wall can fool it. A pin meter reads between its two points, and only at that spot. Each one covers for the others. And before any pins go in, think about what's behind there, like cables and pipes, and whether the sheeting could be asbestos.",
+      "Take one more reading that people forget: the same material, in a part of the house that never got wet. That's what normal looks like in this building. Without it, a number on a screen doesn't mean much.",
+      "Now picture someone who's never been to the house, opening your photos next month. Could they see where each reading was taken, what it said, and when? If they could, you've inspected it properly."
+    ]
+  },
+  "3": {
+    "title": "Controlling Moisture Sources",
+    "scenes": [
+      {
+        "img": "31",
+        "key": "Turn off the tap first",
+        "say": "If the bath is overflowing, you do not start with the mop. You turn off the tap. Drying a house while water is still getting in is the same mistake."
+      },
+      {
+        "img": "32",
+        "key": "Off is not fixed",
+        "say": "Turning off the isolation valve holds the water back. It does not fix the pipe. The repair is a job for a licensed plumber. Get a photo of it when it is done."
+      },
+      {
+        "img": "33",
+        "key": "Keep the weather out",
+        "say": "If it came through the roof, the hole has to be covered before you dry. That is work at height, so it goes to people trained and equipped for it. Never up on a wet roof yourself."
+      },
+      {
+        "img": "34",
+        "key": "Sometimes it is not a leak",
+        "say": "And some water never came from a pipe. Warm, damp air touches a cold surface and turns to drops, like a cold can on a hot day. Look for a leak that is not there, and you will miss the real cause."
+      },
+      {
+        "img": "35",
+        "key": "Prove it stopped",
+        "say": "So before the equipment goes in, find the source, stop it, and check that it has stayed stopped."
+      }
+    ],
+    "listen": [
+      "Controlling moisture sources. Imagine bailing out a boat without plugging the hole. You can work all day, and work hard, and the boat still sinks. That's what drying is like when the water's still coming in.",
+      "So the first job is to find where it's coming from. Sometimes that's easy, like a burst hose. Sometimes there are two sources, and the obvious one hides the other. So ask yourself: does this source explain all of the wet areas? If it doesn't, keep looking.",
+      "Next, know the difference between held and fixed. Someone turns the valve under the sink and the dripping stops. Good. That's held. If someone turns it back on tonight, you're back where you started. Fixed means a licensed plumber has done the repair, and you've got a record of it: a photo, the date, and who did it.",
+      "Roofs are different, because the next leak depends on the weather. The opening needs a proper temporary cover before drying starts. But a wet, damaged roof is one of the most dangerous places on the job. Leave it to people with the right training and fall protection. And don't go into a wet roof space until the power is off and it's been made safe.",
+      "Then there's the leak that isn't a leak. Think of a cold drink on a hot day. The outside of the can gets wet, but the can's not leaking. A cold wall or an air conditioning duct can do the same thing. If the damp comes and goes with the weather, or sits on the coldest surfaces, think about condensation. A duct can also carry damp air from the wet room to a dry one, so ask whether the system should be off while you work.",
+      "The simple test at the end is this. Come back to the source later and check again. If it's still dry, you can start drying the rest."
+    ]
+  },
+  "4": {
+    "title": "Water Extraction Methods",
+    "scenes": [
+      {
+        "img": "41",
+        "key": "Lift it out. Do not dry it out.",
+        "say": "A wet carpet is like a wet towel. You could hang it up and wait. Or you could wring it out first. Extraction is the wringing."
+      },
+      {
+        "img": "42",
+        "key": "Check three things first",
+        "say": "Before you start: the area is safe, the water has stopped, and you have taken your photos. Then plug in through a safety switch, and keep the leads up off the wet floor."
+      },
+      {
+        "img": "43",
+        "key": "Deep water: pump",
+        "say": "If the water is deep, use a pump. Run petrol and diesel pumps outside, well away from doors and windows. Their fumes can kill, and you cannot smell the worst one."
+      },
+      {
+        "img": "44",
+        "key": "Shallow water: slow passes",
+        "say": "For carpet, use an extraction wand. Go slowly, and overlap. Going fast leaves water behind in the underlay."
+      },
+      {
+        "img": "45",
+        "key": "Stop when the water stops",
+        "say": "Keep going until two passes in a row bring up very little. Then take your moisture readings. That is where drying starts."
+      }
+    ],
+    "listen": [
+      "Water extraction. Here's the idea in one line. It's much easier to remove water while it's still a liquid. Once it has to turn into vapour, you need days of air and machines to do what a vacuum could've done in an hour.",
+      "Try it at home. Take two wet towels. Wring one out hard, and leave the other dripping. Hang them side by side. The one you wrung out dries far sooner. Nothing about the air was different. You just gave it less work to do.",
+      "On the job there's an order. Make it safe. Check that the source is stopped. Take your photos, because once the water's gone, so is the proof. Then deep water with a pump, carpet with a wand, and a weighted tool where the water's sitting down in the underlay. Last, check the places water hides: under cabinets, behind skirting boards, under the edges of the floor covering.",
+      "Two dangers come with the equipment. The first is electricity. Use a working safety switch, check your leads, and keep them off the wet floor. The second is carbon monoxide, from petrol and diesel motors. You can't see it, smell it or taste it. Never run one inside, in a garage, or under a house. And if the water's dirty, pumping and vacuuming can throw droplets into the air, so your P2 and goggles stay on. Dirty water also has to go somewhere it's allowed to go, so ask before you pump it out.",
+      "You'll often hear this one. A hose has burst under the sink, and the owner says, I've already cleaned it up. They mean the floor looks dry. Thank them, then check under the kickboards with a meter. That's where the rest of it went.",
+      "How do you know you're finished? Watch the water coming up. When two slow passes in a row bring up very little, more passes won't help. Take your readings then, and write them down. Every reading after this gets compared to those."
+    ]
+  },
+  "5": {
+    "title": "Drying Equipment and Set Up",
+    "scenes": [
+      {
+        "img": "51",
+        "key": "Air moves it. The dehumidifier takes it.",
+        "say": "A clothes line dries washing because the wind carries the damp away. Inside a closed room, there is nowhere for it to go. So you need two machines, not one."
+      },
+      {
+        "img": "52",
+        "key": "Aim along the wall",
+        "say": "The air mover pushes dry air across wet surfaces. Point it at a low angle along the wall, so the air runs along where the wall meets the floor."
+      },
+      {
+        "img": "53",
+        "key": "Give the water a way out",
+        "say": "The dehumidifier pulls that moisture back out of the air. Run its hose to a drain, and fix the end so it cannot slip out and flood the room again."
+      },
+      {
+        "img": "54",
+        "key": "Safe leads, clear path",
+        "say": "Use tagged equipment and a working safety switch. Keep the leads off wet floors and out of the doorway."
+      },
+      {
+        "img": "55",
+        "key": "Read before you leave",
+        "say": "Then, before you go, record the temperature, the humidity and your moisture readings. Setting up is not finished until you do."
+      }
+    ],
+    "listen": [
+      "Drying equipment and set up. Think about drying your hair. Moving air helps. But do it in a tiny bathroom with the door shut and the shower running, and you'll be there a while. The air's already full. Drying a building has the same problem, and that's why you need two kinds of machine.",
+      "The air mover shifts the damp air sitting against a wet surface and replaces it with drier air. The dehumidifier takes the water out of the air. Run only air movers, and you fill the room with damp air that can settle somewhere else. Run only a dehumidifier, and the wet surfaces give up their water slowly. They work as a pair.",
+      "Where you put them matters. Walk the room and picture the air as water flowing around it. You want it to sweep along the walls and across the floor, all going the same way round, without a dead corner. The dehumidifier sits where the damp air can reach it, with its dry air feeding back into the flow. Then close the room up, so you're not trying to dry the whole street.",
+      "There's a time not to switch on the air movers. If there's sewage, floodwater or visible mould, moving air can spread it through the house. Get the contamination dealt with first, and ask your supervisor before you start any fan.",
+      "Then do the boring checks, because they're the ones that cause call-backs. Is the drain hose fixed in place? Are the leads off the floor, tagged, and on a safety switch? Can the family get past safely? Do they know not to turn it off at night because of the noise?",
+      "Last, take your readings before you leave: temperature, humidity, and moisture at each marked spot. If you don't know where you started, tomorrow's numbers can't tell you if it's working."
+    ]
+  },
+  "6": {
+    "title": "Monitoring, Drying Goals and Documentation",
+    "scenes": [
+      {
+        "img": "61",
+        "key": "What does dry look like here?",
+        "say": "How dry is dry enough? Do not guess. Find the same material in a part of the house that never got wet, and measure that. That is your goal."
+      },
+      {
+        "img": "62",
+        "key": "Same spot. Same meter.",
+        "say": "Then come back every day. Same marked spots, same meter. Change either one, and you are no longer comparing like with like."
+      },
+      {
+        "img": "63",
+        "key": "Falling, flat or rising?",
+        "say": "Look at the direction, not just the number. Falling means it is working. Flat or rising means something is wrong, so find out what, today."
+      },
+      {
+        "img": "64",
+        "key": "One wet corner is still wet",
+        "say": "Say your goal is twelve. Most of the room is there, but one corner still says fourteen. The room is not dry. The corner decides."
+      },
+      {
+        "img": "65",
+        "key": "The readings decide",
+        "say": "So when the owner asks if it will be done by Friday, the honest answer is: the readings will tell us, not the calendar."
+      }
+    ],
+    "listen": [
+      "Monitoring, drying goals and documentation. When someone's sick, you take their temperature more than once. One number tells you how they are now. A few numbers tell you if they're getting better. Moisture readings work the same way.",
+      "Start with the goal. Find the same material somewhere in the building that stayed dry, and measure it with the same meter. That's what dry looks like in this house, at this time of year. It might be different next door. So don't borrow a number from your last job.",
+      "Then go back each day to the same marked spots. Read the moisture, and read the air as well: the temperature and humidity in the wet area, in a dry area, and outside. Put them side by side with yesterday's.",
+      "Now, what's the trend telling you? If it's falling, leave it alone. If it's stopped, ask why. Did someone turn a machine off, or open a window? Is the hose blocked? Is there wet material behind that you haven't found? Is the source leaking again? Change something, write down what you changed, and see what happens tomorrow.",
+      "Here's day seven of a job. The goal's twelve per cent. Every spot is there, except one corner, at fourteen. The owner's tired of the noise and wants the machines gone. It's tempting. But that corner is still drying, and if it gets sealed up, it can stay damp where no one can see it. So you explain it, show them the numbers, and keep that corner going.",
+      "Closing up walls has its own check. Queensland's building regulator tells contractors that timber framing should be below sixteen per cent before new linings go on. New Zealand building research guidance says below twenty. Those are limits for lining a wall, and they don't replace your drying goal. Use whichever is drier.",
+      "Finish with final readings, final photos and a sign-off. Someone should be able to open that file in two years, and see that it was dry, and how you knew."
+    ]
+  },
+  "7": {
+    "title": "Water Categories and Material Assessment",
+    "scenes": [
+      {
+        "img": "71",
+        "key": "Clean. Used. Dirty.",
+        "say": "Not all water is the same. Category one is clean, like a tap. Category two has been used, like a washing machine. Category three is badly contaminated, like sewage or floodwater."
+      },
+      {
+        "img": "72",
+        "key": "It gets worse with time",
+        "say": "And it does not stay the way it started. Clean water soaks through carpet and dust, sits in the warmth, and gets dirtier. So ask two questions. Where did it come from? And how long has it been here?"
+      },
+      {
+        "img": "73",
+        "key": "Some things can be saved",
+        "say": "Then look at what it soaked into. Solid timber can often be dried, slowly and with care."
+      },
+      {
+        "img": "74",
+        "key": "Some things have to go",
+        "say": "Wet insulation comes out. Particleboard swells, and often will not go back. Plasterboard that is soft, or soaked with dirty water, comes out too."
+      },
+      {
+        "img": "75",
+        "key": "Write down why",
+        "say": "Whatever you decide, write down why. A reason with a photo and a reading can be checked. A feeling cannot."
+      }
+    ],
+    "listen": [
+      "Water categories and materials. Think about a glass of water. Fresh from the tap, you'd drink it. Pour it across the kitchen floor, leave it for two days in summer, and you wouldn't. It's the same water. What changed is what it touched, and how long it sat.",
+      "That's the idea behind the three categories. One is clean, from a supply pipe. Two has something in it that could make you unwell, like water from a washing machine. Three is badly contaminated: sewage, floodwater, or water that's been left until it's as bad as that. You can only move it down the list, never up. Nobody can turn dirty water back into clean water by waiting.",
+      "So when a job's a day or two old and it's soaked into soft materials, don't call it clean just because it started in a clean pipe. If you're not sure, choose the more careful answer. Health departments in both countries say to dry a wet house within about forty eight hours if you can, because of mould.",
+      "Now the materials. Think about a sponge, a biscuit and a wooden spoon. A sponge holds water, like insulation or foam underlay. A biscuit swells and falls apart, and that's particleboard. A wooden spoon gets wet all the time and dries out fine, if you don't cook it on a heater. That's solid timber. Hardwood floors need slow drying, or they can crack and buckle.",
+      "Plasterboard sits in the middle. Wet for a short time with clean water, and still firm, it might dry in place. Soft, sagging or soaked with dirty water, it comes out. But check for asbestos before you cut into any older wall.",
+      "The insurer might ask, why did you remove this and keep that? A good answer sounds like this. The floor in the laundry was particleboard. It had swollen at the joins. Here's the photo, here's the reading, and here's the date. That's a decision someone else can follow."
+    ]
+  },
+  "8": {
+    "title": "Drying Calculations and Equipment Sizing",
+    "scenes": [
+      {
+        "img": "81",
+        "key": "Too little stalls. Too much wastes.",
+        "say": "Too little equipment, and the job stalls. Too much, and you have wasted power, money and floor space. So work it out, instead of filling the van."
+      },
+      {
+        "img": "82",
+        "key": "Measure the room",
+        "say": "Start with the size. Length times width gives you the floor area. Times the height gives you the volume of air."
+      },
+      {
+        "img": "83",
+        "key": "Two machines, two questions",
+        "say": "For air movers, ask how much wet surface there is, walls included. For a dehumidifier, ask how much air there is, and how much water is in the job."
+      },
+      {
+        "img": "84",
+        "key": "Look at the shape",
+        "say": "Then look at the shape. An L-shaped room or a hallway has corners the air will not reach by itself."
+      },
+      {
+        "img": "85",
+        "key": "Not drying? Look before you add",
+        "say": "And if it is not drying, look before you add more. An open window or a hidden leak will beat any machine you bring in."
+      }
+    ],
+    "listen": [
+      "Drying calculations and equipment sizing. Say you're cooking for a crowd. You don't guess. You count the people, think about how hungry they are, then decide how much to make. Sizing equipment is the same. Measure first, then choose, then check if you got it right.",
+      "Let's measure a room together. A kitchen and dining area, nine metres long and five metres wide. Nine times five is forty five square metres of floor. The ceiling's two point four metres high. Forty five times two point four is a hundred and eight cubic metres of air. Those two numbers do different jobs.",
+      "The floor and wall area help you plan air movers, because they work on surfaces. If the water's only on the floor, that's one answer. If it's gone up the walls as well, there's more wet surface, so you'll need more air. The volume helps you choose the dehumidifier, because it works on the air. A soaked room needs more than a damp one the same size.",
+      "Use the method in your written lesson and the maker's figures for the machine you've got. Treat the answer as a starting point. Be careful with the number on the box, too. Makers often test in hot, humid air. In a cool house in winter, the same machine can take out a lot less.",
+      "Then walk the room. Is there an island bench in the way? A corner around the bend? A hallway? Add air where it isn't reaching.",
+      "Now the part people get wrong. It's day three, and the numbers have stopped moving. The easy thing is to bring another dehumidifier. Before you do, check the simple things. Is a window open? Is a door letting in damp air? Is something still leaking, or still wet behind a cabinet? More machines won't fix any of those.",
+      "And when someone asks how many days it'll take, don't promise a number. Tell them what you'll measure, when you'll measure it, and that you'll ring them with the result. That's a promise you can keep."
+    ]
+  }
+}
