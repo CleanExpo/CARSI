@@ -139,7 +139,7 @@ const routes = [
     run: individual,
     body: {},
     mock: mocks.stripe,
-    success: '/dashboard/courses?membership=active',
+    success: '/dashboard/membership?welcome=1',
     cancel: '/subscribe?checkout=cancelled',
   },
   {
