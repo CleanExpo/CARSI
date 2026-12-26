@@ -4,11 +4,15 @@
     "scenes": [
       {
         "img": "11",
+        "centre": [0.5, 0],
+        "focus": [0.5, 0],
         "key": "Stop at the door",
         "say": "The first minute on a water job can be the riskiest. Before you carry anything in, stop at the door and look. What is wet? What is near the power? Where did the water come from?"
       },
       {
         "img": "12",
+        "centre": [0.5, 0],
+        "focus": [0.5, 0],
         "key": "Wet switchboard? Stay out.",
         "say": "Power comes first. If the switchboard, a power point or an appliance might be wet, stay out, and keep everyone else out. A licensed electrician makes it safe. You do not reach in to switch it off."
       },
@@ -19,11 +23,16 @@
       },
       {
         "img": "14",
+        "centre": [0.5, 0.2],
+        "focus": [0.5, 0],
+        "zoom": [1, 1.03],
         "key": "Dress for the water, not the weather",
         "say": "Floodwater or sewage means a coverall, rubber boots, sealed goggles, a P2 respirator, and waterproof gloves over the cuffs. All of it goes on before you step in."
       },
       {
         "img": "15",
+        "centre": [0.5, 0],
+        "focus": [0.5, 0],
         "key": "No quick looks",
         "say": "And no quick looks under the house, in the roof, or behind old sheeting. Stay out until they have been checked."
       }
@@ -51,11 +60,15 @@
       },
       {
         "img": "23",
+        "centre": [0.5, 0],
+        "focus": [0.5, 0],
         "key": "Then prove it",
         "say": "The moisture meter does the checking. A pinless meter slides over the surface to find the spread. A pin meter goes in at one spot to check it, but never into anything that might be asbestos."
       },
       {
         "img": "24",
+        "centre": [0.5, 0],
+        "focus": [0.5, 0],
         "key": "Work outwards until it is dry",
         "say": "Start at the stain and work outwards, until your readings match the same material somewhere dry. That line is the real edge of the job."
       },
@@ -84,11 +97,15 @@
       },
       {
         "img": "32",
+        "centre": [0.5, 0],
+        "focus": [0.5, 0],
         "key": "Off is not fixed",
         "say": "Turning off the isolation valve holds the water back. It does not fix the pipe. The repair is a job for a licensed plumber. Get a photo of it when it is done."
       },
       {
         "img": "33",
+        "centre": [0.5, 0],
+        "focus": [0.5, 0],
         "key": "Keep the weather out",
         "say": "If it came through the roof, the hole has to be covered before you dry. That is work at height, so it goes to people trained and equipped for it. Do not go up on the roof yourself."
       },
@@ -99,6 +116,8 @@
       },
       {
         "img": "35",
+        "centre": [0.5, 0],
+        "focus": [0.5, 0],
         "key": "Prove it stopped",
         "say": "So before the equipment goes in, find the source, stop it, and check that it has stayed stopped."
       }
@@ -132,11 +151,14 @@
       },
       {
         "img": "44",
+        "centre": [0.5, 0],
+        "focus": [0.5, 0],
         "key": "Carpet: slow passes",
         "say": "For carpet, use an extraction wand. Go slowly, and overlap. Going fast leaves water behind in the underlay."
       },
       {
         "img": "45",
+        "zoom": [1, 1.03],
         "key": "Stop when the water stops",
         "say": "Keep going until two passes in a row bring up very little. Then take your moisture readings. That is where drying starts."
       }
@@ -160,6 +182,8 @@
       },
       {
         "img": "52",
+        "centre": [0.5, 0],
+        "focus": [0.5, 0],
         "key": "Sewage, flood or mould? Ask first.",
         "say": "If there is sewage, floodwater, mould or broken old sheeting, no fans until your supervisor says so. Otherwise, point the air mover at a low angle along the wall, so the air runs along where the wall meets the floor."
       },
@@ -170,11 +194,15 @@
       },
       {
         "img": "54",
+        "centre": [0.5, 0],
+        "focus": [0.5, 0],
         "key": "Safe leads, clear path",
         "say": "Use tagged equipment and a working safety switch. Keep the leads off wet floors and out of the doorway."
       },
       {
         "img": "55",
+        "centre": [0.5, 0],
+        "focus": [0.5, 0],
         "key": "Read before you leave",
         "say": "Then, before you go, record the temperature, the humidity and your moisture readings. Setting up is not finished until you do."
       }
@@ -213,6 +241,8 @@
       },
       {
         "img": "65",
+        "centre": [0.5, 0],
+        "focus": [0.5, 0],
         "key": "The readings decide",
         "say": "So when the owner asks if it will be done by Friday, the honest answer is: the readings will tell us, not the calendar."
       }
@@ -280,6 +310,8 @@
       },
       {
         "img": "83",
+        "centre": [0.5, 0],
+        "focus": [0.5, 0],
         "key": "Two machines, two questions",
         "say": "For air movers, ask how much wet surface there is, walls included. For a dehumidifier, ask how much air there is, and how much water is in the job."
       },
@@ -290,6 +322,8 @@
       },
       {
         "img": "85",
+        "centre": [0.5, 0],
+        "focus": [0.5, 0],
         "key": "Not drying? Look before you add",
         "say": "And if it is not drying, look before you add more. An open window or a hidden leak will beat any machine you bring in."
       }
