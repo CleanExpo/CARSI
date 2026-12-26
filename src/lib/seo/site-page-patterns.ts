@@ -147,6 +147,7 @@ export const SITE_PAGE_PATTERNS: readonly string[] = [
   "/jobs/submit",
   "/login",
   "/mcp-server",
+  "/membership",
   "/membership/enrol",
   "/news",
   "/pathways",
