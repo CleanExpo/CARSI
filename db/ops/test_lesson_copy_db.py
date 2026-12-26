@@ -207,14 +207,14 @@ def exercise(db, url, folder, port):
     check("a real database error stops the copy", code == 1 and lc.REASONS["read-failed"] in log
           and not sealed.exists(), log)
 
-    # The connection is read only: the same settings cannot write.
-    with psycopg.connect(url) as conn:
-        conn.read_only = True
-        try:
-            conn.execute("DELETE FROM lms_lessons")
-            check("the read-only setting refuses a write", False)
-        except psycopg.errors.ReadOnlySqlTransaction:
-            check("the read-only setting refuses a write", True)
+    # Ask the server itself, through the function the job uses.
+    real, lc.SELECT = lc.SELECT, ("SELECT 'x', jsonb_build_object('slug', 'x', 'read_only', "
+                                  "current_setting('transaction_read_only')) WHERE %s::text[] IS NOT NULL")
+    try:
+        check("the job's own transaction is read only",
+              lc.read_courses(url + "?sslmode=disable")[0]["read_only"] == "on")
+    finally:
+        lc.SELECT = real
 
 
 if __name__ == "__main__":

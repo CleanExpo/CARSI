@@ -168,26 +168,41 @@ def check_shape(course):
             fields(lesson, LESSON_KEYS)
 
 
-EMAIL = re.compile(r"[A-Za-z0-9._%+'-]+@(?!\d+x\.)(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}")
+# The length limits keep one very long word, such as a picture stored as text, from taking minutes.
+EMAIL = re.compile(r"[A-Za-z0-9._%+'-]{1,64}@(?!\d+x\.)(?:[A-Za-z0-9-]{1,63}\.)+[A-Za-z]{2,}")
 # Personal and office numbers, Australia, New Zealand and any +country number. Numbers starting
 # 13, 1300, 1800, 0800 and 0508 are left out on purpose: they are public service lines, never a
 # person's own phone, and one of these courses teaches a national disease hotline.
 SEP = r"[ .()\-\u2010-\u2015]{0,3}"
+SLASH = r"[ .()/\-\u2010-\u2015]{0,3}"  # mobiles only: 07/2024 is a date
 PHONE = re.compile(
-    r"(?<![A-Za-z0-9])(?!\(?0(?:800|508))(?:"
-    rf"(?:\+|00(?=6[14])){SEP}[1-9](?:{SEP}\d){{8,14}}"           # +61 412 345 678, 0061, 0064
+    r"(?<![A-Za-z0-9])(?<!\d\.)(?!\(?0(?:800|508))(?:"
+    r"(?!\+\d{1,3}\.\d{1,2}(?!\d))"                               # not a reading such as +10.5
+    rf"(?:\+|00(?=6[14])){SEP}(?!61{SEP}1[38]00)[1-9](?:{SEP}\d){{8,14}}"  # +61 412 345 678, 0061
+    rf"|61{SEP}4\d\d{SLASH}\d{{3}}{SLASH}\d{{3}}"                 # 61 412 345 678
+    rf"|61{SEP}[2378]{SEP}\d{{4}}{SEP}\d{{4}}"                    # 61 7 3123 4567
     rf"|\(?0[23478]\)?{SEP}\d{{4}}{SEP}\d{{4}}"                   # 07 3123 4567, 0412345678
-    rf"|\(?0[45]\d\d\)?{SEP}\d{{3}}{SEP}\d{{3}}"                  # 0412 345 678
+    rf"|\(?0[45]\d\d\)?{SLASH}\d{{3}}{SLASH}\d{{3}}"              # 0412 345 678, 0412/345/678
     rf"|\(?0[45]\d\d\)?{SEP}\d\d{SEP}\d\d{SEP}\d\d"               # 0412 34 56 78
     rf"|\(?02\d\)?{SEP}\d{{3}}{SEP}\d{{3,5}}"                     # New Zealand mobile
     r"|\(?0[34679]\)?[ -]\d{3}[ -]\d{4}"                          # New Zealand landline
     r")(?![A-Za-z0-9])")
+# Written against a number with no space: Ph0412345678, 0412 345 678pm.
+LABEL = re.compile(r"(?i)\b(phone|ph|tel|mobile|mob|call|m|p|t)(?=[+(]?\d)|(?<=\d)(?=[ap]m\b)")
+INLINE = re.compile(r"<!--.{0,2000}?-->|</?(?:strong|b|em|i|u|span|a|mark|small|font|code)\b[^<>]{0,2000}>"
+                    r"|[*`]+", re.I | re.S)
+BREAK = re.compile(r"<br\b[^<>]{0,50}>", re.I)
+BLOCK = re.compile(r"</?[a-z][^<>]{0,2000}>", re.I)
 
 
 def people_hits(text):
     text = unicodedata.normalize("NFKC", unquote(html.unescape(text)))
     text = re.sub(r"[\u00ad\u200b-\u200f\u2060\ufeff]", "", text)
-    return len(EMAIL.findall(text)) + sum(1 for _hit in PHONE.finditer(text))
+    # As stored, which finds an address inside a link, and as a reader sees it, which finds a number
+    # with one part in bold. Table cells and paragraphs stay apart.
+    seen = BLOCK.sub("\n", BREAK.sub(" ", INLINE.sub("", text)))
+    return max(len(EMAIL.findall(t)) + sum(1 for _hit in PHONE.finditer(LABEL.sub(r"\1 ", t)))
+               for t in (text, seen))
 
 
 def course_text(course):

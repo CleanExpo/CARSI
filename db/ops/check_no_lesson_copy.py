@@ -2,10 +2,11 @@
 
 This repository is public and the live lessons are paid content (GP-853). The copy belongs in a
 folder outside every checkout. This looks at every tracked file for:
-  - the names the copy's files have (*.live-copy.json, a live-copy/ folder, live-lesson-copy*);
+  - the names the copy's files have (*.live-copy.json, a live-copy/ folder, live-lesson-copy*, live-copy.zip);
   - any encrypted copy (*.cms);
   - the marker that lesson_copy.py and lesson_copy_open.py write into every copy, whatever the name.
-Limit: lesson text pasted by hand into another file carries no marker and is not found here.
+Limits: lesson text pasted by hand into another file carries no marker and is not found here, and
+only the files as they are now are read, not a copy committed and removed again earlier.
 """
 import os
 import re
@@ -16,7 +17,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from lesson_copy import MARK  # noqa: E402
 
-NAME = re.compile(r"(\.live-copy\.json|\.cms)$|(^|/)live-copy/|(^|/)live-lesson-copy[^/]*$", re.I)
+NAME = re.compile(r"(\.live-copy\.json|\.cms)$|(^|/)live-copy/|(^|/)live-lesson-copy[^/]*$"
+                  r"|(^|/)live-copy[^/]*\.(zip|tar|gz|tgz|7z|csv|txt)$", re.I)
 
 
 def git(repo, *args, ok=(0,)):

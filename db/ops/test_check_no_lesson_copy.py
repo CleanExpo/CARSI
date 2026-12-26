@@ -41,7 +41,9 @@ class Check(unittest.TestCase):
     def test_every_kind_of_copy_is_refused(self):
         marked = json.dumps({"kind": lc.MARK, "body": "made up"}).encode()
         for name, data in (("docs/water.live-copy.json", b"{}"), ("a/live-copy/x.txt", b"x"),
-                           ("live-lesson-copy.csv", b"x"), ("x/carsi-lesson-copy.cms", b"\x30\x83"),
+                           ("live-lesson-copy.csv", b"x"),
+                           ("a/live-copy-2712.zip", b"x"), ("live-copy.tar.gz", b"x"),
+                           ("x/carsi-lesson-copy.cms", b"\x30\x83"),
                            ("docs/renamed.txt", marked), ("binary.dat", b"\0\xff" + marked),
                            ("sp ace\n.txt", marked)):
             with self.subTest(name):

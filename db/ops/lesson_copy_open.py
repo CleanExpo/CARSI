@@ -15,7 +15,6 @@ import base64
 import hashlib
 import json
 import os
-import re
 import ssl
 import subprocess
 import sys
@@ -91,6 +90,9 @@ def safe_folder(folder):
 def decrypt(path, key):
     code, plain = quiet(["openssl", "cms", "-decrypt", "-binary", "-inform", "DER", "-in", path,
                          "-inkey", "/dev/stdin"], stdin=key)
+    if code != 0 and b"LibreSSL" in quiet(["openssl", "version"])[1]:
+        raise Refused("This is macOS's own openssl (LibreSSL), which cannot open the file. "
+                      "Install OpenSSL 3 with Homebrew.")
     if code != 0 or not plain:
         raise Refused("The file could not be opened with this Mac's key.")
     return plain
@@ -122,33 +124,42 @@ def write_private(path, body):
         f.write(body)
 
 
-# Finished runs on main that this repository started itself, never a fork's pull request. A run that
-# is red only because the firewall clean-up failed still has its file, so the result is not asked.
-NEWEST = ('[.workflow_runs[] | select(.event == "push" or .event == "workflow_dispatch")][0] '
-          '// empty | "\\(.id) \\(.run_attempt)"')
+def github(path):
+    code, out = quiet(["gh", "api", f"repos/{REPO}/actions/{path}"])
+    if code != 0:
+        raise Refused("GitHub did not answer, or the workflow is not on main yet.")
+    return json.loads(out)
 
 
 def collect(folder):
-    code, out = quiet(["gh", "api", f"repos/{REPO}/actions/workflows/lesson-copy.yml/runs"
-                       "?branch=main&status=completed&per_page=20", "--jq", NEWEST])
-    if code != 0:
-        raise Refused("GitHub did not answer, or the workflow is not on main yet.")
-    found = re.fullmatch(r"(\d+) (\d+)", out.decode().strip())
-    if not found:
+    runs = github("workflows/lesson-copy.yml/runs?branch=main&status=completed&per_page=20")
+    # Only what this repository started itself on main, never a fork's pull request.
+    runs = [r["id"] for r in runs["workflow_runs"] if r["event"] in ("push", "workflow_dispatch")
+            and r["head_branch"] == "main" and (r["head_repository"] or {}).get("full_name") == REPO]
+    if not runs:
         print("No finished copy to collect yet.")
         return 3
-    name = f"carsi-lesson-copy-{found[1]}-{found[2]}"
+    # The newest run that still has its file. A newer run that was refused must not hide it, and a
+    # run that is red only because the firewall clean-up failed has one too.
+    for run in runs:
+        names = [a["name"] for a in github(f"runs/{run}/artifacts")["artifacts"]
+                 if not a["expired"] and a["name"].startswith(f"carsi-lesson-copy-{run}-")]
+        if names:
+            break
+    else:
+        raise Refused("A run has finished, but there is no file to download. Either it stopped "
+                      "before the upload, or its one day is over. A new approved run is needed.")
     with tempfile.TemporaryDirectory() as temp:
-        if quiet(["gh", "run", "download", found[1], "--repo", REPO, "--name", name,
+        if quiet(["gh", "run", "download", str(run), "--repo", REPO, "--name", max(names),
                   "--dir", temp])[0] != 0:
-            raise Refused(f"Run {found[1]} finished, but there is no file to download. Either the "
-                          "run stopped before the upload, or its one day is over. A new approved "
-                          "run is needed.")
+            raise Refused(f"The file of run {run} could not be downloaded. Try again.")
         open_copy(os.path.join(temp, lc.OUTPUT), folder)
     return 0
 
 
 def main(argv):
+    # Homebrew's openssl and gh first: a job started by ssh or launchd does not have them on its path.
+    os.environ["PATH"] = "/opt/homebrew/bin:/usr/local/bin:" + os.environ["PATH"]
     try:
         if argv[1:] == ["make-key"]:
             make_key()

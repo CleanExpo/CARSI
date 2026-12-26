@@ -6,6 +6,7 @@ the workflow does. Every lesson, login and contact here is made up. After every 
 printed or left on disk is searched for all of them, so any test also fails if one is readable.
 The real Postgres is exercised by test_lesson_copy_db.py.
 """
+import base64
 import contextlib
 import copy
 import hashlib
@@ -19,6 +20,7 @@ import ssl
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from unittest import mock
 
@@ -109,7 +111,8 @@ class Case(unittest.TestCase):
         self.returns(ALL)
 
     def returns(self, courses):
-        rows = courses if isinstance(courses, str) else [[c.get("slug"), c] for c in courses]
+        rows = courses if isinstance(courses, str) else [
+            c if isinstance(c, list) else [c.get("slug"), c] for c in courses]
         (self.ops / "rows.json").write_text(json.dumps(rows))
 
     def calls(self):
@@ -212,6 +215,10 @@ class Refusals(Case):
             self.refused("not-listed")
             self.assertNotIn("some-other-course", self.log)
 
+    def test_a_row_whose_name_is_not_its_course(self):
+        self.returns([[lc.SLUGS[1], ALL[0]]])
+        self.refused("bad-shape")
+
     def test_no_courses(self):
         self.returns([])
         self.refused("no-courses")
@@ -239,6 +246,15 @@ class Refusals(Case):
                 self.refused("people-data")
                 self.assertEqual(self.log.splitlines()[:-1],
                                  [f"{lc.SLUGS[3]}: 2 possible people-data hit(s)"])
+
+    def test_every_free_text_field_is_searched(self):
+        for place, field in ((lambda c: c, "title"), (lambda c: c, "status"),
+                             (lambda c: c["modules"][0], "title"),
+                             (lambda c: c["modules"][0]["lessons"][0], "type")):
+            bad = copy.deepcopy(ALL)
+            place(bad[5])[field] = f"Ask {EMAIL}"
+            self.returns(bad)
+            self.refused("people-data")
 
     def test_database_error_holding_a_login_and_a_lesson(self):
         self.returns(f'connection to "{LOGIN}" failed; row: {LESSON} {EMAIL}')
@@ -283,6 +299,14 @@ class Refusals(Case):
             (tools / name).symlink_to(shutil.which(name))
         self.refused("encrypt-failed", PATH=str(tools))
 
+    def test_openssl_is_never_given_the_login(self):
+        tools = self.root / "tools"
+        tools.mkdir()
+        (tools / "openssl").write_text('#!/bin/sh\n[ -z "$DATABASE_URL" ] || exit 1\n'
+                                       f'exec {shutil.which("openssl")} "$@"\n')
+        (tools / "openssl").chmod(0o755)
+        self.assertEqual(self.run_step(PATH=f"{tools}:{os.environ['PATH']}"), 0, self.log)
+
     def test_unknown_step(self):
         self.refused("usage", "help")
 
@@ -296,15 +320,28 @@ class People(unittest.TestCase):
         for text in ("0491 570 156", "0491570156", "0491 57 01 56", "0491.570.156", "+61 491 570 156",
                      "+61 (0)491 570 156", "0061 491 570 156", "(02) 5550 1234", "03-5550-1234",
                      "0755501234", "021 555 1234", "09 555 1234", "+64 21 555 1234",
-                     "+1 415 555 0100", "0４91 570 156"):
+                     "+1 415 555 0100", "0４91 570 156", "61 491 570 156", "0491/570/156",
+                     "0491 570 156pm", "Ph0491570156", "<strong>0491</strong> 570 156",
+                     "0491<br>570 156", "**0491** 570 156", "0491<!-- x --> 570 156"):
             self.assertEqual(lc.people_hits(f"ring {text}, now"), 1, text)
 
     def test_teaching_text_is_not(self):
         for text in ("1800 675 888", "13 11 26", "1300 224 636", "0800 611 116", "0800611116", "(0800 764 766)",
                      "000", "2025-07-25-113504", "20250725113504", "AS/NZS 4849.1:2003", "photo@2x.png",
                      "+10 20 30 40", "02 03 04 05 06 07 08", "0.0412 to 0.0755", "7722-84-1",
-                     "30 @ 5 m", "https://x.invalid/a-2025-07-25-113504.png"):
+                     "particles 0.025 100 200 microns", "+10.5 (20.0) 30.25 45", "+61 1300 224 636",
+                     "+61 1800 675 888", "07/2024 - 2025 2026",
+                     "<td>0412</td><td>345</td><td>678</td>", "30 @ 5 m", "https://x.invalid/a-2025-07-25-113504.png"):
             self.assertEqual(lc.people_hits(f"use {text}, now"), 0, text)
+
+    def test_an_email_split_by_tags_is_found(self):
+        self.assertEqual(lc.people_hits(EMAIL.replace("@", "<b>@</b>")), 1)
+
+    def test_a_very_long_word_does_not_use_up_the_job(self):
+        began = time.monotonic()
+        for one in ("A", "0", "<a", "+1"):
+            lc.people_hits(one * 300_000)
+        self.assertLess(time.monotonic() - began, 30)
 
     def test_the_repository_copy_of_the_listed_courses_would_pass(self):
         """A stricter pattern would stop the one approved run on ordinary lesson text."""
@@ -385,29 +422,88 @@ class Open(Case):
             self.assertFalse(self.folder.exists())
 
     def test_collect(self):
-        seen = []
+        def a_run(number, **changes):
+            return {"id": number, "head_branch": "main", "event": "push",
+                    "head_repository": {"full_name": opener.REPO}, **changes}
 
-        def gh(reply, download=0, answer=0):
+        def an_artifact(name, expired=False):
+            return {"name": name, "expired": expired}
+
+        def collect(runs, files, download=0, answer=0):
+            """`files`: run number -> what GitHub lists for it."""
+            self.asked = []
+
             def run(args, stdin=None, timeout=300):
                 if args[0] != "gh":
                     return real(args, stdin, timeout)
-                seen.append(args)
+                self.asked.append(args)
                 if args[1] == "api":
-                    return answer, reply
-                shutil.copy(self.file, args[args.index("--dir") + 1])
+                    number = re.search(r"/runs/(\d+)/artifacts", args[2])
+                    reply = {"artifacts": files[int(number[1])]} if number else {"workflow_runs": runs}
+                    return answer, json.dumps(reply).encode()
+                if download == 0:
+                    shutil.copy(self.file, args[args.index("--dir") + 1])
                 return download, b""
-            return run
-        real = opener.quiet
-        with mock.patch.object(opener, "quiet", gh(b"")):
-            self.assertEqual(self.open("collect", self.folder), 3, "not there yet")
-        with mock.patch.object(opener, "quiet", gh(b"", answer=1)):
-            self.assertEqual(self.open("collect", self.folder), 1, "a failed read is not 'not yet'")
-        with mock.patch.object(opener, "quiet", gh(b"77 2\n", download=1)):
-            self.assertEqual(self.open("collect", self.folder), 1)
+            with mock.patch.object(opener, "quiet", run):
+                return self.open("collect", self.folder)
+
+        real, name = opener.quiet, "carsi-lesson-copy-"
+        good = {77: [an_artifact(name + "77-2")]}
+        self.assertEqual(collect([], {}), 3, "not there yet")
+        for foreign in ({"event": "pull_request"}, {"head_branch": "other"}, {"head_repository": None},
+                        {"head_repository": {"full_name": "someone/CARSI"}}):
+            self.assertEqual(collect([a_run(77, **foreign)], good), 3, foreign)
+        self.assertEqual(collect([], {}, answer=1), 1, "a failed read is not 'not yet'")
+        for files in ([], [an_artifact(name + "77-2", True)], [an_artifact("something-else")]):
+            self.assertEqual(collect([a_run(77)], {77: files}), 1)
             self.assertIn("one day is over", self.log)
-        with mock.patch.object(opener, "quiet", gh(b"77 2\n")):
-            self.assertEqual(self.open("collect", self.folder), 0, self.log)
-        self.assertIn("carsi-lesson-copy-77-2", seen[-1])
+        self.assertEqual(collect([a_run(77)], good, download=1), 1)
+        self.assertFalse(self.folder.exists())
+        # A newer run that was refused must not hide a good one.
+        self.assertEqual(collect([a_run(78), a_run(77, event="workflow_dispatch")], {78: [], **good}),
+                         0, self.log)
+        self.assertEqual([x for x in self.asked[-1] if x in ("77", name + "77-2")], ["77", name + "77-2"])
+
+    def test_the_wrong_openssl_is_named(self):
+        """macOS's own openssl cannot open this format. The key must not get the blame."""
+        tools = self.root / "tools"
+        tools.mkdir()
+        (tools / "openssl").write_text("#!/bin/sh\n[ $1 = version ] && echo LibreSSL 3.3.6 && exit 0\nexit 4\n")
+        (tools / "openssl").chmod(0o755)
+        with mock.patch.dict(os.environ, PATH=f"{tools}:/usr/bin:/bin"):
+            with self.assertRaisesRegex(opener.Refused, "LibreSSL"):
+                opener.decrypt(str(self.file), self.key)
+        with mock.patch.dict(os.environ, PATH="/usr/bin:/bin"):
+            self.open("nothing")
+            self.assertTrue(os.environ["PATH"].startswith("/opt/homebrew/bin:"), "found from ssh or launchd")
+
+    def test_the_private_key_goes_only_to_the_keychain(self):
+        real, seen, item = opener.quiet, [], {}
+
+        def keychain(args, stdin=None, timeout=300):
+            seen.append(args)
+            if args[0] != opener.SECURITY:
+                return real(args, stdin, timeout)
+            if args[1] == "-i":
+                item["key"] = stdin.decode().split(" -w ")[1].strip()
+                return 0, b""
+            return (0, item["key"].encode() + b"\n") if item else (44, b"")
+        out = io.StringIO()
+        with mock.patch.object(opener, "quiet", keychain), contextlib.redirect_stdout(out), \
+                mock.patch.object(lc, "RECIPIENT", str(self.root / "new.pem")):
+            self.assertEqual(opener.main(["x", "make-key"]), 0, out.getvalue())
+            made = dict(item)
+            sealed = lc.encrypt(b"made-up text" * 100, lc.recipient(out.getvalue().split()[-1]))
+            self.file.write_bytes(sealed)
+            self.assertEqual(opener.decrypt(str(self.file), opener.private_key()), b"made-up text" * 100)
+            self.assertEqual(opener.main(["x", "make-key"]), 1, "never replaces a key")
+        self.assertEqual(item, made)
+        secret = base64.b64decode(made["key"]).decode().splitlines()[1]
+        shown = out.getvalue() + repr(seen) + (self.root / "new.pem").read_text()
+        for text in (made["key"][:60], secret, "PRIVATE"):
+            self.assertNotIn(text, shown)
+        with mock.patch.object(opener, "quiet", lambda *a, **k: (44, b"")):
+            self.assertRaisesRegex(opener.Refused, "not in this Mac's Keychain", opener.private_key)
 
 
 class Workflow(unittest.TestCase):
