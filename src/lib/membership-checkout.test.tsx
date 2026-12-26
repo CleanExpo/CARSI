@@ -78,7 +78,7 @@ afterEach(() => {
 async function clickStart(reason: 'lapsed' | 'none' | null = 'none') {
   act(() => root.render(createElement(SubscribeCta, { enabled: true, reason })));
   const button = container.querySelector('button');
-  expect(button?.textContent).toMatch(/Start membership|Renew membership/);
+  expect(button?.textContent).toMatch(/Start yearly membership|Renew yearly membership/);
   await act(async () => {
     button!.click();
   });
@@ -161,8 +161,8 @@ describe('membership_checkout_started — the shared checkout boundary', () => {
   it('a guest: the link opens register and fires nothing; the checkout resumed on /register still goes to Stripe but sends no GA4 event', async () => {
     act(() => root.render(createElement(SubscribeCta, { enabled: true, reason: null })));
     const link = container.querySelector('a');
-    expect(link?.textContent).toContain('Start membership');
-    expect(link?.getAttribute('href')).toBe('/register?next=%2Fsubscribe');
+    expect(link?.textContent).toContain('Start yearly membership');
+    expect(link?.getAttribute('href')).toBe('/register?next=%2Fmembership%2Fenrol');
     expect(mocks.post).not.toHaveBeenCalled();
     expect(checkoutEvents()).toHaveLength(0);
 
