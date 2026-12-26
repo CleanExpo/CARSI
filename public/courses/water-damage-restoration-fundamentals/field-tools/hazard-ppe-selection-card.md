@@ -7,7 +7,7 @@
 
 | Hazard | First control |
 | --- | --- |
-| **Electrical** | Keep people out of the water until the supply is off and a licensed electrician confirms it; stay away from a wet or water-damaged switchboard; RCD (safety switch) on portable gear; leads tested and tagged (AS/NZS 3760) |
+| **Electrical** | Keep people out of the water until the supply is off and a licensed electrician confirms it; stay away from a switchboard if there is any chance water has got into it; RCD (safety switch) on portable gear; leads tested and tagged (AS/NZS 3760) |
 | **Biological** | Category 2/3 water carries micro-organisms; sewage is a biohazard — contain and protect |
 | **Structural** | Wet plaster ceilings/floors can collapse — do not work under a loaded ceiling; escalate to an engineer |
 | **Chemical** | Read the SDS before using any product; ventilate |

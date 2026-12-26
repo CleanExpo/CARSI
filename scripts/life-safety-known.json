@@ -2,16 +2,6 @@
   "note": "Faults found on 27/12/2026 and still to be corrected. Delete an entry when its wording is fixed. Never add one to get a build through.",
   "faults": [
     {
-      "rule": "ozone-limit",
-      "file": "data/seed/introduction-to-odour-control-and-removal-techniques-quiz.json",
-      "quote": "What is the Safe Work Australia workplace exposure standard for ozone that you verify with a calibrated meter? 0.1 ppm T"
-    },
-    {
-      "rule": "ozone-limit",
-      "file": "data/seed/introduction-to-odour-control-and-removal-techniques-quiz.json",
-      "quote": "The Safe Work Australia workplace exposure standard for ozone is 0.1 ppm as an eight-hour time-weighted average."
-    },
-    {
       "rule": "carbon-monoxide-limit",
       "file": "data/seed/ccw-truckmount-assessment.json",
       "quote": "- **Gate A — Trainer pre-flight (BEFORE delivery).** The trainer must verify every model- and engine-specific safety-cri"

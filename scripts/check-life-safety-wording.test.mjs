@@ -14,26 +14,33 @@ const md = (text) => rules('card.md', text);
 
 test('the wording that was live on 27/12/2026 is caught', () => {
   assert.deepEqual(
-    md('You isolate the circuit at the switchboard, confirm it is dead, and only then connect your gear.'),
+    md(
+      'You isolate the circuit at the switchboard, confirm it is dead, and only then connect your gear.'
+    ),
     ['power-isolation']
   );
   assert.deepEqual(md('Pull the cover off the switchboard early.'), ['switchboard-cover']);
   assert.deepEqual(md('If you are running ozone, step up to a full-face respirator.'), [
     'ozone-respirator',
   ]);
-  assert.deepEqual(md('The Australian exposure standard for CO is 30 ppm, reducing to 20 ppm in 2026.'), [
-    'carbon-monoxide-limit',
-  ]);
-  assert.deepEqual(md('Use propane or electric heating to keep the drying zone above 15 degrees.'), [
-    'fuel-heater-indoors',
-  ]);
   assert.deepEqual(
-    md('If a petrol-powered generator is running inside an enclosed space, the first move is to kill the source.'),
+    md('The Australian exposure standard for CO is 30 ppm, reducing to 20 ppm in 2026.'),
+    ['carbon-monoxide-limit']
+  );
+  assert.deepEqual(
+    md('Use propane or electric heating to keep the drying zone above 15 degrees.'),
+    ['fuel-heater-indoors']
+  );
+  assert.deepEqual(
+    md(
+      'If a petrol-powered generator is running inside an enclosed space, the first move is to kill the source.'
+    ),
     ['engine-indoors']
   );
-  assert.deepEqual(md('The standard for ozone is 0.1 ppm as an eight-hour time-weighted average.'), [
-    'ozone-limit',
-  ]);
+  assert.deepEqual(
+    md('The standard for ozone is 0.1 ppm as an eight-hour time-weighted average.'),
+    ['ozone-limit']
+  );
 });
 
 test('the corrected wording passes', () => {
@@ -53,6 +60,29 @@ test('the corrected wording passes', () => {
 test('a caution in another paragraph does not excuse the instruction', () => {
   const html = '<p>Isolate the power at the switchboard.</p><p>An electrician may visit later.</p>';
   assert.deepEqual(rules('x.json', JSON.stringify({ contentBody: html })), ['power-isolation']);
+});
+
+test('a caution later in the same paragraph does not excuse the instruction', () => {
+  assert.deepEqual(
+    md(
+      'Isolate affected circuits at the switchboard and confirm they are dead. Anything that has been under water stays off until a licensed electrician checks it.'
+    ),
+    ['power-isolation']
+  );
+  assert.deepEqual(
+    md('Pull the cover off the switchboard early. A licensed electrician checks wet appliances.'),
+    ['switchboard-cover']
+  );
+  assert.deepEqual(
+    md('While ozone is running, wear a full-face respirator. Nobody else should enter.'),
+    ['ozone-respirator']
+  );
+  assert.deepEqual(
+    md(
+      'Only touch a switchboard that shows no sign of water damage; otherwise wait for the electrician.'
+    ),
+    ['switchboard-water']
+  );
 });
 
 test('a quiz is judged on what it teaches, not on its wrong answers', () => {

@@ -119,4 +119,5 @@ for (const [label, sql] of [
   expect(`${label} saves nothing`, (await snapshot(fresh)) === was);
 }
 
-if (failed) process.exit(1);
+// PGlite can leave its own exit code behind, so say the result plainly.
+process.exit(failed ? 1 : 0);

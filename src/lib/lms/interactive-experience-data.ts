@@ -28,7 +28,7 @@ export const WATER_DAMAGE_INTERACTIVE_PILOT: InteractiveExperience = {
               id: 'extract',
               label: 'Connect the extractor and start removing water',
               feedback:
-                'Bulk water removal matters, but not before you control what can kill someone. Water and 230 V mains are a fatal combination — identify and isolate electrical hazards first.',
+                'Bulk water removal matters, but not before you control what can kill someone. Water and 230 V mains are a fatal combination — keep everyone out until a licensed electrician confirms the supply is off.',
             },
             {
               id: 'threshold',
@@ -210,7 +210,7 @@ export const WATER_DAMAGE_INTERACTIVE_PILOT: InteractiveExperience = {
         },
         {
           id: 'safe',
-          label: 'Pause work, isolate electrical risk, brief the household, and document',
+          label: 'Pause work, keep people clear of electrical risk, brief the household, and document',
           correct: true,
           feedback:
             'Correct. You communicate the risk, control it, and record what you did. Drying only starts once the space is safe to enter and power is managed.',

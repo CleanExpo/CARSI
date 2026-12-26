@@ -20,31 +20,58 @@ import { fileURLToPath } from 'node:url';
 
 import { isEntryPoint } from './lib/is-entry-point.mjs';
 
+const sentences = (t) => t.split(/(?<=[.!?;])\s+/);
+
+/**
+ * True when one sentence gives the instruction and that same sentence does not make it safe. A
+ * caution elsewhere in the paragraph never excuses it: that is how the first version of this check
+ * passed "isolate at the switchboard and confirm it is dead" beside a later line about electricians.
+ */
+const unsafeSentence = (t, danger, safe) => sentences(t).some((s) => danger(s) && !safe.test(s));
+
 export const RULES = [
   {
     id: 'power-isolation',
-    why: 'A licensed electrician confirms the supply is off. Keep people out until then, and away from a wet switchboard.',
+    why: 'A licensed electrician confirms the supply is off. Keep people out until then, and away from a switchboard water may have reached.',
     fault: (t) =>
-      (/\bisolat\w*\b[^.]{0,60}\bat the (switch)?board\b/i.test(t) ||
-        /\bconfirm\w*\b[^.]{0,40}\bdead\b/i.test(t)) &&
-      !/electrician/i.test(t),
+      unsafeSentence(
+        t,
+        (s) =>
+          /\bisolat\w*\b[^.]{0,60}\bat the (switch)?board\b/i.test(s) ||
+          /\bconfirm\w*\b[^.]{0,40}\bdead\b/i.test(s) ||
+          /\bpower safe by isolating\b/i.test(s),
+        /electrician/i
+      ),
+  },
+  {
+    id: 'switchboard-water',
+    why: 'Stay away if there is any chance water has reached the switchboard. Damage does not have to show.',
+    fault: (t) =>
+      /\b(switch)?board\b/i.test(t) && /\bno (visible )?(sign of )?water damage\b/i.test(t),
   },
   {
     id: 'switchboard-cover',
     why: 'Only a licensed electrician opens a switchboard. Stay away from one that water may have reached.',
     fault: (t) =>
-      /\b(pull|take|remov\w*|open\w*|lift\w*|unscrew\w*)\b[^.]{0,40}\b(switchboard|fuse box|meter box)\b|\bcover off\b[^.]{0,20}\bboard\b/i.test(
-        t
-      ) && !/electrician|\bnever\b|do not|don't/i.test(t),
+      unsafeSentence(
+        t,
+        (s) =>
+          /\b(pull|take|remov\w*|open\w*|lift\w*|unscrew\w*)\b[^.]{0,40}\b(switchboard|fuse box|meter box)\b|\bcover off\b[^.]{0,20}\bboard\b/i.test(
+            s
+          ),
+        /electrician|\bnever\b|do not|don't/i
+      ),
   },
   {
     id: 'ozone-respirator',
     why: 'Nobody stays in a space while ozone is running, and a respirator does not change that.',
     fault: (t) =>
       /\bozone\b/i.test(t) &&
-      /\brespirator\b/i.test(t) &&
-      /\b(wear|use|running|during|while)\b/i.test(t) &&
-      !/nobody|no one|unoccupied|never|does not|leave|keep (everyone |people )?out/i.test(t),
+      unsafeSentence(
+        t,
+        (s) => /\brespirator\b/i.test(s) && /\b(wear|use|step up|running|during|while)\b/i.test(s),
+        /nobody|no one|\bnever\b|\bnot\b/i
+      ),
   },
   {
     id: 'carbon-monoxide-limit',
@@ -55,12 +82,17 @@ export const RULES = [
     id: 'fuel-heater-indoors',
     why: 'A gas or propane heater used for drying makes carbon monoxide. Say where it stands, how the exhaust leaves and what to do if an alarm sounds.',
     fault: (t) =>
-      /\b(propane|LPG|(?<!unflued )gas)\b[^.]{0,20}\bheat(er|ers|ing)?\b|\bdirect[- ]fired\b/i.test(
+      /\b(propane|LPG|(?<!unflued )(?<!no )gas)\b[^.]{0,20}\bheat(er|ers|ing)?\b|\bdirect[- ]fired\b/i.test(
         t
       ) &&
       /\bdry(ing|ers?|s)?\b/i.test(t) &&
-      !/carbon monoxide|\bCO\b|\bno (gas|propane|LPG)\b|outside|outdoors|exhaust|\bnever\b|dangerous/i.test(
-        t
+      !/carbon monoxide|\bCO\b|\bexhaust\b/i.test(t) &&
+      unsafeSentence(
+        t,
+        (s) =>
+          /\bheat(er|ers|ing)?\b|\bdirect[- ]fired\b/i.test(s) &&
+          /\b(propane|LPG|gas|fired)\b/i.test(s),
+        /\boutside\b|\boutdoors\b|\bnever\b|\bno (gas|propane|LPG)\b|\bdangerous\b/i
       ),
   },
   {
@@ -69,16 +101,20 @@ export const RULES = [
     fault: (t) =>
       /\b(petrol|diesel)\b[^.]{0,30}\b(generator|engine)\b/i.test(t) &&
       /\b(inside|indoors|enclosed)\b/i.test(t) &&
-      !/carbon monoxide|\bCO\b|\bnever\b|everyone out|get out|leave|evacuate|fresh air/i.test(t),
+      !/carbon monoxide|\bCO\b|everyone out|get out|evacuate|fresh air|\bnever\b[^.]{0,60}\b(inside|indoors|enclosed)\b/i.test(
+        t
+      ),
   },
   {
     id: 'ozone-limit',
     why: 'The Australian ozone limit is a peak of 0.1 ppm. It is never averaged over the day.',
     fault: (t) =>
       /\bozone\b/i.test(t) &&
-      /0\.1\s*ppm/i.test(t) &&
-      /\b(eight|8)[- ]hour|\bTWA\b|time-weighted/i.test(t) &&
-      !/\bpeak\b|\bceiling\b/i.test(t),
+      unsafeSentence(
+        t,
+        (s) => /0\.1\s*ppm/i.test(s) && /\b(eight|8)[- ]hour|\bTWA\b|time-weighted/i.test(s),
+        /\bpeak\b|\bceiling\b|\bnot\b|\bnever\b/i
+      ),
   },
 ];
 
@@ -92,7 +128,7 @@ const plain = (s) =>
     .replace(/\s+/g, ' ')
     .trim();
 
-/** One passage per paragraph, list item, table row or line, so a caution elsewhere excuses nothing. */
+/** One passage per paragraph, list item, table row or line. */
 const paragraphs = (s) =>
   s
     .split(/<\/(?:p|li|tr|h\d|text|desc)>|\r?\n/i)
@@ -163,7 +199,7 @@ if (isEntryPoint(import.meta.url)) {
   const root = join(here, '..');
   const paths = [
     ...walk(join(root, 'data', 'seed'), /\.json$/),
-    ...walk(join(root, 'data', 'courses'), /\.(json|md)$/),
+    ...walk(join(root, 'data', 'courses'), /\.(json|md|svg|vtt|html)$/),
     ...walk(join(root, 'public', 'courses'), /\.(md|svg|vtt|html)$/),
     join(root, 'src', 'lib', 'lms', 'interactive-experience-data.ts'),
   ];
