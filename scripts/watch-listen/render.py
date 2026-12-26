@@ -8,12 +8,13 @@ Inputs:  data/courses/<slug>/watch-listen/script.json   scenes, spoken text
                                                          first frame for "clipStart" seconds,
                                                          plays once, then holds its last frame.
                                                          "lead" names a picture to show while it
-                                                         waits
+                                                         waits. Without "clip", the scene shows
+                                                         "lead" for "leadSeconds", then <img>
 Outputs: public/courses/<slug>/media/m<lesson>.{mp4,mp3,vtt}, m<lesson>-poster.webp
          <out-json>  timings used by src/lib/lms/watch-listen/
 
 Usage: python3 scripts/watch-listen/render.py --slug <slug> --work <dir> --out-json <file>
-Needs: ffmpeg, Pillow, soundfile, and Manrope as <work>/manrope-800.ttf
+Needs: ffmpeg, Pillow, numpy, soundfile, and Manrope as <work>/manrope-800.ttf
 """
 import argparse
 import json
@@ -21,6 +22,7 @@ import re
 import subprocess
 from pathlib import Path
 
+import numpy as np
 import soundfile as sf
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
@@ -42,20 +44,58 @@ def stamp(t):
     return f"{int(t // 3600):02d}:{int(t % 3600 // 60):02d}:{t % 60:06.3f}"
 
 
-def caption_lines(text, start, duration):
-    """Split a scene into short captions, timed by their share of the words."""
-    chunks = []
-    for sentence in re.split(r"(?<=[.?!])\s+", text):
+def pauses(wav, shortest=0.2):
+    """Where speech stops for a moment: (start, end) of each quiet stretch between words."""
+    audio, rate = sf.read(wav, dtype="float32")
+    step = rate // 100
+    level = np.sqrt((audio[: len(audio) // step * step].reshape(-1, step) ** 2).mean(1))
+    quiet = np.concatenate([[False], level < 0.01, [False]])
+    edges = np.flatnonzero(quiet[1:] != quiet[:-1]).reshape(-1, 2) / 100
+    return [(a, b) for a, b in edges if b - a >= shortest and a > 0 and b < len(level) / 100]
+
+
+def said(text):
+    """Rough speaking length. Digits are spoken as words, so they count for more."""
+    return len(text) + 4 * sum(c.isdigit() for c in text)
+
+
+def sentence_ends(sentences, duration, gaps):
+    """Match each sentence end but the last to a pause, in order, nearest to where it should fall."""
+    total, guess, run = sum(map(said, sentences)), [], 0
+    for s in sentences[:-1]:
+        run += said(s)
+        guess.append(duration * run / total)
+    if len(gaps) < len(guess):
+        return guess
+    # best[k] = (cost, chosen pauses) for the sentences so far, the last one ending at pause k
+    # Longer pauses are likelier to end a sentence, so they cost less.
+    cost = lambda g, k: abs(gaps[k][1] - g) - 4 * min(gaps[k][1] - gaps[k][0], 1)
+    best = {k: (cost(guess[0], k), [k]) for k in range(len(gaps))} if guess else {}
+    for g in guess[1:]:
+        step = {}
+        for k in range(len(gaps)):
+            before = [best[n] for n in best if n < k]
+            if before:
+                c, chosen = min(before)
+                step[k] = (c + cost(g, k), chosen + [k])
+        best = step
+    return [gaps[k][1] for k in min(best.values())[1]] if best else []
+
+
+def caption_lines(text, start, duration, wav):
+    """Split a scene into short captions. Sentences change on the pauses in the recording."""
+    sentences = re.split(r"(?<=[.?!])\s+", text)
+    marks = [0, *sentence_ends(sentences, duration, pauses(wav)), duration]
+    for sentence, begin, end in zip(sentences, marks, marks[1:]):
         words = sentence.split()
         parts = max(1, -(-len(words) // 13))
         size = -(-len(words) // parts)
-        chunks += [" ".join(words[i : i + size]) for i in range(0, len(words), size)]
-    total = sum(len(c) for c in chunks)
-    t = start
-    for c in chunks:
-        length = duration * len(c) / total
-        yield t, t + length, c
-        t += length
+        chunks = [" ".join(words[i : i + size]) for i in range(0, len(words), size)]
+        t, total = start + begin, sum(map(said, chunks))
+        for c in chunks:
+            length = (end - begin) * said(c) / total
+            yield t, t + length, c
+            t += length
 
 
 def strip(text, font_path):
@@ -131,18 +171,27 @@ def main():
                     moving += f",trim=end_frame={frames - wait}[clip];[3:v]{move}:d={wait}[lead];[lead][clip]concat[p];"
                 else:
                     moving += "[p];"
+            elif "lead" in scene:
+                wait = round(scene["leadSeconds"] * FPS)
+                lead_path = tmp / f"{m}_{i}_lead.jpg"
+                fitted(a.work / f"img/{scene['lead']}.png", scene).save(lead_path, quality=94)
+                lead = ["-i", lead_path]
+                moving = (
+                    f"[3:v]{move}:d={wait}[lead];[0:v]{move}:d={frames - wait}[pic];"
+                    "[lead][pic]concat[p];"
+                )
             seg = tmp / f"{m}_{i}.mp4"
             run(
                 "-i", source, "-i", strip_path, "-i", wav, *lead,
                 "-filter_complex",
                 f"{moving}color=c=0x041426:s={W}x{H}:r={FPS}[b];[b][p]overlay=0:{STRIP}:shortest=1[c];"
-                f"[c][1]overlay=0:0,format=yuv420p[v];[2]aresample=44100,apad[a]",
+                f"[c][1]overlay=0:0,format=yuv420p[v];[2]aresample=44100,alimiter=limit=0.6:level=false,apad[a]",
                 "-map", "[v]", "-map", "[a]", "-t", length,
                 "-c:v", "libx264", "-preset", "medium", "-crf", "29", "-g", FPS * 2,
-                "-c:a", "aac", "-b:a", "96k", "-ac", "1", seg,
+                "-c:a", "aac", "-b:a", "128k", "-ac", "1", seg,
             )
             segments.append(seg)
-            for s, e, text in caption_lines(scene["say"], t, spoken):
+            for s, e, text in caption_lines(scene["say"], t, spoken, wav):
                 vtt += [f"{stamp(s)} --> {stamp(e)}", text, ""]
             t += length
         listing = tmp / f"{m}.txt"
