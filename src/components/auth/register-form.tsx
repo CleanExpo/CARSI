@@ -84,7 +84,7 @@ export function RegisterForm() {
         safeNextPath(searchParams.get('next') ?? searchParams.get('redirect')) ?? '/dashboard';
 
       // Came from "Start membership": open the membership checkout as the account just
-      // created (the session cookie is now set). Any failure lands on /subscribe, where the
+      // created (the session cookie is now set). Any failure lands on the membership surface, where the
       // button shows the real reason, rather than stranding the buyer.
       if (isMembershipCheckoutResume(safePath)) {
         try {
@@ -99,7 +99,7 @@ export function RegisterForm() {
             return;
           }
         } catch {
-          // Fall through to /subscribe.
+          // Fall through to the membership landing path.
         }
         window.setTimeout(() => {
           window.location.href = membershipResumeLandingPath(safePath);
