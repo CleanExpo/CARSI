@@ -8,6 +8,7 @@ import {
 } from '@/lib/lms/lesson-resources';
 
 import ppeLessons from './ppe-lessons.json';
+import waterLessons from './water-lessons.json';
 
 interface WatchListenLesson {
   lessonId: string;
@@ -19,6 +20,7 @@ interface WatchListenLesson {
 /** Courses whose lessons carry a short video, a spoken version and a job scenario. */
 const WATCH_LISTEN_COURSES: Record<string, readonly WatchListenLesson[]> = {
   'introduction-to-using-personal-protective-equipment': ppeLessons,
+  'introduction-to-water-damage-restoration': waterLessons,
 };
 
 /** Where a course keeps its watch-and-listen files. Nothing else is stored there. */

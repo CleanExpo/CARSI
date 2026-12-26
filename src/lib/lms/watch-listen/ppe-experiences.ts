@@ -75,7 +75,7 @@ export const PPE_RESPIRATORY = experience(
             {
               id: 'refit',
               label:
-                'Press the nose clip to shape, refit the straps and check again. No seal, no entry.',
+                'Shape the nose clip if your mask has one, refit the straps and check again. No seal, no entry.',
               correct: true,
               feedback: 'Right. Adjust, check again, and only go in once it holds.',
             },

@@ -1,0 +1,50 @@
+[
+  {
+    "module": "1",
+    "lessonId": "59d9c142-f68c-4580-abe9-3dfccf49fd85",
+    "experienceId": "water-safety",
+    "practiceLabel": "Try it on a job"
+  },
+  {
+    "module": "2",
+    "lessonId": "cbf32f7c-c3bb-4ec2-947c-7a85111c648f",
+    "experienceId": "water-inspection",
+    "practiceLabel": "Try it on a job"
+  },
+  {
+    "module": "3",
+    "lessonId": "9d92c2a3-ee94-4e8e-85e2-f4c054741e18",
+    "experienceId": "water-source",
+    "practiceLabel": "Try it on a job"
+  },
+  {
+    "module": "4",
+    "lessonId": "b1a12a20-9ef4-45da-901b-fd0ae8159891",
+    "experienceId": "water-extraction",
+    "practiceLabel": "Try it on a job"
+  },
+  {
+    "module": "5",
+    "lessonId": "a59a2d4c-a85d-4ffe-896d-4449482b4c86",
+    "experienceId": "water-setup",
+    "practiceLabel": "Try it on a job"
+  },
+  {
+    "module": "6",
+    "lessonId": "c90754cc-2d18-4f59-b1ce-842d7f14c4f9",
+    "experienceId": "water-monitoring",
+    "practiceLabel": "Try it on a job"
+  },
+  {
+    "module": "7",
+    "lessonId": "62646200-34d6-45e7-a08b-37186f95494b",
+    "experienceId": "water-materials",
+    "practiceLabel": "Try it on a job"
+  },
+  {
+    "module": "8",
+    "lessonId": "24df9705-3597-48af-a4f8-6c9c7586bdba",
+    "experienceId": "water-sizing",
+    "practiceLabel": "Try it on a job"
+  }
+]
