@@ -27,6 +27,6 @@
 <rect x="40" y="176" width="720" height="56" rx="8" fill="#f1f3f5" stroke="#52606d" stroke-width="1.5"/>
 <text x="52" y="200" font-size="13" fill="#1f2933">28 m of wall x 1.2 m = 33.6 m2. Less 2 doors, 2 x 0.82 m x 1.2 m = 2.0 m2.</text>
 <text x="52" y="220" font-size="13" fill="#1f2933">Lining to remove: 31.6 m2, about 11 sheets of 2.4 m x 1.2 m (2.88 m2).</text>
-<text x="24" y="268" font-size="12" fill="#3e4c59">QBCC flood-recovery guidance gives 1200 mm, 1350 mm or full height as examples of the cut line.</text>
+<text x="24" y="268" font-size="12" fill="#3e4c59">Before cutting: power off and asbestos checked. Cut lines in QBCC guidance: 1200 mm, 1350 mm or full height.</text>
 <text x="24" y="288" font-size="11" fill="#616e7c">CARSI · Introduction to Drying Techniques and Equipment · schematic, not to scale</text>
 </svg>

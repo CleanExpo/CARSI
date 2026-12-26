@@ -13,8 +13,8 @@
 <text x="290" y="114" font-size="12" fill="#3e4c59">RCD, test tags, split the load.</text>
 <rect x="536" y="70" width="240" height="96" rx="8" fill="#fdf0e6" stroke="#b45309" stroke-width="1.5"/>
 <text x="546" y="96" font-size="14" font-weight="700" fill="#1f2933">3. Open up and remove</text>
-<text x="546" y="114" font-size="12" fill="#3e4c59">Underlay, lining, kickers. Check</text>
-<text x="546" y="130" font-size="12" fill="#3e4c59">bracing.</text>
+<text x="546" y="114" font-size="12" fill="#3e4c59">First check asbestos and bracing.</text>
+<text x="546" y="130" font-size="12" fill="#3e4c59">Then underlay, lining, kickers.</text>
 <rect x="24" y="222" width="240" height="96" rx="8" fill="#e8f5ec" stroke="#2f855a" stroke-width="1.5"/>
 <text x="34" y="248" font-size="14" font-weight="700" fill="#1f2933">4. Drive evaporation</text>
 <text x="34" y="266" font-size="12" fill="#3e4c59">Closed room, airflow, heat near</text>

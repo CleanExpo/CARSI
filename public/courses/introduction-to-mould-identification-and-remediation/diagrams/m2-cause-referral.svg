@@ -17,7 +17,7 @@
 <text x="190" y="164" font-size="12" font-weight="700" fill="#2f855a" text-anchor="start">Yes</text>
 <rect x="24" y="190" width="300" height="70" rx="8" fill="#e6f0fa" stroke="#2b6cb0" stroke-width="1.5"/>
 <text x="34" y="212" font-size="14" font-weight="700" fill="#1f2933">Is the building older?</text>
-<text x="34" y="232" font-size="12" fill="#3e4c59">Built before 2000 (NZ) or older</text>
+<text x="34" y="232" font-size="12" fill="#3e4c59">Age unknown counts as yes; NZ: before 2000</text>
 <line x1="324" y1="225" x2="436" y2="225" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
 <text x="380" y="218" font-size="12" font-weight="700" fill="#b42318" text-anchor="middle">Yes</text>
 <rect x="440" y="190" width="336" height="86" rx="8" fill="#fdf0e6" stroke="#b45309" stroke-width="1.5"/>
