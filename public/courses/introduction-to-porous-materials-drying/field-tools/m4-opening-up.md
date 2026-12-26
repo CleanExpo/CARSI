@@ -6,6 +6,7 @@
 ## 1. Steps
 
 - [ ] Find where the water went: wall cavity, ceiling void, subfloor.
+- [ ] Ceiling holding water? Clear and close off the room below; nobody and no ladder under the wet area. Sagging, cracking or noise: nobody goes in, call a builder or ceiling fixer.
 - [ ] Asbestos check first: built or renovated before 2004 (New Zealand: built or renovated before 2000, or not sure). Nothing cut or removed until it is clear. If it is asbestos, stop: a licensed asbestos removalist takes over.
 - [ ] Ask: is this lining bracing? If unclear, stop and ask the builder or engineer.
 - [ ] Open those spaces: wedge out bottom weatherboards, remove a lining strip, open vents and access doors.

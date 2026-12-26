@@ -21,7 +21,8 @@
 - [ ] Wet insulation removed from walls and ceilings.
 - [ ] Bottom two or three weatherboards removed or wedged out where the cavity continues below the floor.
 - [ ] Brick veneer weep holes cleared.
-- [ ] Ceiling void opened where water is trapped above.
+- [ ] Ceiling holding water: room below cleared and closed off, nobody and no ladder under the wet area. Sagging, cracking or noise: nobody goes in, call a builder or ceiling fixer.
+- [ ] Power and asbestos checks done, then ceiling void opened from outside the wet area where water is trapped above.
 
 ## 4. Framing log (same points daily)
 
