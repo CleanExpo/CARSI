@@ -145,7 +145,7 @@
           "points": 1,
           "sourceRef": "Setting drying goals and monitoring conditions",
           "sourceQuote": "Target: hold the room at 26 \u00b0C and 60% RH, which is",
-          "explanation": "The target sits below the outside value of 14.2 g/kg so that the room is drier than the air outside."
+          "explanation": "Hana set 26 °C and 60% RH so that the dew point, 17.6 °C, sits below the 20 °C slab. The outside figure only tells her to keep the windows shut."
         },
         {
           "questionText": "Which figures give the water removed per hour by a dehumidifier?",

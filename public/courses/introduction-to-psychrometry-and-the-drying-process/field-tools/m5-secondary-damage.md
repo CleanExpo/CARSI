@@ -8,7 +8,7 @@
 - [ ] Room dry-bulb, RH, g/kg and dew point recorded.
 - [ ] Coldest surfaces measured: windows, outside corners, linings behind air-conditioned rooms.
 - [ ] Any surface below the dew point is listed as at risk.
-- [ ] Visible or suspected mould: stop, do not disturb, record and refer.
+- [ ] Visible or suspected mould: turn off any fan blowing across it, do not wipe or sand it, keep your face away, record and refer.
 
 ## 2. Record line
 

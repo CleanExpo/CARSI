@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
 <title id="t">A sheeted hallway and the power check</title>
-<desc id="d">A plan of a hallway with a plastic barrier at each end and an air scrubber and wet vacuum inside. A note says the plates give 2.0 amps plus 6.0 amps, which is 8.0 amps, under a 10 amp outlet.</desc>
+<desc id="d">A plan of a hallway with a plastic barrier at each end and an air scrubber, an H-class vacuum for dust and a wet vacuum for leftover water only inside. A note says the plates give 2.0 amps plus 6.0 amps, which is 8.0 amps, under a 10 amp outlet.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#52606d"/></marker></defs>
 <rect width="800" height="400" fill="#ffffff"/>
 <text x="24" y="36" font-size="20" font-weight="700" fill="#1f2933">A sheeted hallway and the power check</text>
@@ -11,10 +11,10 @@
 <line x1="480" y1="100" x2="480" y2="190" stroke="#b45309" stroke-width="5" />
 <text x="22" y="214" font-size="12" font-weight="700" fill="#b45309" text-anchor="start">Barrier A</text>
 <text x="440" y="214" font-size="12" font-weight="700" fill="#b45309" text-anchor="start">Barrier B</text>
-<rect x="100" y="125" width="120" height="40" fill="#e6f0fa" stroke="#2b6cb0" stroke-width="1.5" />
-<text x="160" y="150" font-size="12" font-weight="700" fill="#1f2933" text-anchor="middle">Air scrubber</text>
-<rect x="300" y="125" width="120" height="40" fill="#e8f5ec" stroke="#2f855a" stroke-width="1.5" />
-<text x="360" y="150" font-size="12" font-weight="700" fill="#1f2933" text-anchor="middle">Wet vacuum</text>
+<rect x="60" y="125" width="110" height="40" fill="#e6f0fa" stroke="#2b6cb0" stroke-width="1.5" />
+<text x="115" y="150" font-size="12" font-weight="700" fill="#1f2933" text-anchor="middle">Air scrubber</text>
+<rect x="185" y="118" width="130" height="54" fill="#e8f5ec" stroke="#2f855a" stroke-width="1.5" /><text x="250" y="140" font-size="12" font-weight="700" fill="#1f2933" text-anchor="middle">H-class vacuum</text><text x="250" y="158" font-size="12" fill="#3e4c59" text-anchor="middle">for dust</text><rect x="330" y="118" width="130" height="54" fill="#f5f7fa" stroke="#52606d" stroke-width="1.5" />
+<text x="395" y="140" font-size="12" font-weight="700" fill="#1f2933" text-anchor="middle">Wet vacuum</text><text x="395" y="158" font-size="12" fill="#3e4c59" text-anchor="middle">leftover water only</text>
 <rect x="520" y="64" width="256" height="130" rx="8" fill="#e8f5ec" stroke="#2f855a" stroke-width="1.5"/>
 <text x="530" y="86" font-size="14" font-weight="700" fill="#1f2933">Power check at 230 V</text>
 <text x="530" y="106" font-size="12" fill="#3e4c59">Scrubber plate 2.0 A + wet vac plate 6.0 A</text>
