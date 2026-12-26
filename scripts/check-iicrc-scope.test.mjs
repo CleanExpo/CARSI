@@ -226,7 +226,7 @@ test('fails closed: unknown field, unknown seed file, unreadable JSON, empty reg
 test('reads the real repository at full scope (scope floor)', () => {
   const { stats } = evaluate(REPO);
   assert.ok(stats.courses.size >= 40, `only ${stats.courses.size} non-approved courses scanned`);
-  assert.ok(stats.approvedSkipped.size >= 38, `only ${stats.approvedSkipped.size} approved courses seen`);
+  assert.ok(stats.approvedSkipped.size >= 34, `only ${stats.approvedSkipped.size} approved courses seen`);
   assert.ok(stats.surfaces >= 2000, `only ${stats.surfaces} surfaces scanned`);
 });
 

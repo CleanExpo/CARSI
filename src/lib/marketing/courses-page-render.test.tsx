@@ -36,12 +36,12 @@ const approved = (slug: string) => ({
 const STATES: Array<[string, unknown[]]> = [
   ['catalogue unavailable', []],
   ['no approval', [WATER_COURSE]],
-  ['one approval', [WATER_COURSE, approved('introduction-to-porous-materials-drying')]],
+  ['one approval', [WATER_COURSE, approved('introduction-to-water-damage-estimating')]],
   [
     'three approvals',
     [
       WATER_COURSE,
-      approved('introduction-to-porous-materials-drying'),
+      approved('introduction-to-water-damage-estimating'),
       approved('introduction-to-odour-control-and-removal-techniques'),
       approved('introduction-to-structural-drying-concepts'),
     ],

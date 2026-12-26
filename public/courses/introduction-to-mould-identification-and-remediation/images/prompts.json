@@ -1,54 +1,54 @@
 {
-  "cover.webp": {
-    "alt": "A restoration technician in plain workwear and a respirator inspects a mould-marked wall in an Australian house with a torch, soft daylight from a window.",
-    "prompt": "Photorealistic documentary photograph, wide cover composition. A restoration technician in plain grey workwear and a half-face respirator inspects a mould-marked bedroom wall in an Australian house with a torch, soft daylight from a window, a tape measure and a clipboard on a chair. Calm, professional mood, room for a title on the left. No text, no logos, no labels, no writing."
-  },
-  "m1-what-mould-is.webp": {
-    "alt": "A technician in hooded disposable overalls, a P2 respirator, goggles and gloves stands well back from a mould-marked laundry wall in a Hamilton rental house, holding a torch and a notebook. The door is closed.",
-    "prompt": "Photorealistic documentary photograph, wide shot. The laundry of a modest rental house in Hamilton New Zealand in winter. A restoration technician stands well back, two metres from a wall with a darkened mouldy patch behind a laundry tub, shining a torch at it and holding a notebook. The technician wears a white fitted cup-shaped P2 respirator covering nose and mouth, sealed clear goggles, blue nitrile gloves pulled over the sleeves and a clean white hooded disposable coverall with the hood up. Nobody else is in the room and the door behind is closed. Dry floor. No machines, no plugs, no sockets, no cables. No text, no logos, no readable writing."
-  },
-  "m1-moisture.webp": {
-    "alt": "A technician stands on the floor of a small Brisbane townhouse bathroom and shines a torch up at the ceiling exhaust fan grille while steam condenses on the mirror and window.",
-    "prompt": "Photorealistic documentary photograph. Small Brisbane townhouse bathroom, dry floor, steam condensing on the mirror and window. A clean-shaven restoration technician in plain navy workwear stands with both feet flat on the floor and shines a torch up at a ceiling exhaust fan grille from below. No ladder, no step stool. No text, no logos, no plugs, no sockets."
-  },
-  "m2-looking.webp": {
-    "alt": "A technician in hooded disposable overalls, a P2 respirator, goggles and gloves measures a dark patch below a bedroom window in a Fremantle unit with a tape measure. A torch and clipboard lie on the carpet.",
-    "prompt": "Photorealistic documentary photograph, wide shot. An emptied bedroom in a Fremantle rental unit, soft coastal daylight. A restoration technician holds a steel tape measure up beside a dark mould patch on the painted wall below a window, keeping an arm's length away and not touching the wall. The technician wears a white fitted cup-shaped P2 respirator covering nose and mouth, sealed clear goggles, blue nitrile gloves pulled over the sleeves and a white hooded disposable coverall with the hood up. A torch and clipboard lie on the clean dry floor. Nobody else in the room, door closed. No machines, no plugs, no sockets, no cables. No text, no logos, no readable writing."
-  },
-  "m2-cause-referral.webp": {
-    "alt": "A technician stands in an Auckland townhouse hallway outside a closed bathroom door, showing the owner a reading on a handheld meter and holding a clipboard.",
-    "prompt": "Photorealistic documentary photograph, medium wide shot. The hallway of a 1990s Auckland townhouse. A restoration technician in clean plain navy workwear stands outside a closed bathroom door, showing a small handheld humidity meter and a clipboard to the home owner, an older person in casual clothes. They are talking calmly. The bathroom door behind them is fully shut. No mould visible anywhere, clean dry carpet, soft grey daylight. No machines, no plugs, no sockets, no cables. No text, no logos, no readable writing."
-  },
-  "m3-ppe-principles.webp": {
-    "alt": "Two restoration technicians in disposable coveralls, sealed goggles, gloves over the cuffs and boot covers prepare equipment on a drop sheet outside a Townsville house, with a water container and soap on a crate.",
-    "prompt": "Photorealistic documentary photograph. Two clean-shaven restoration technicians, a woman and a man, on a clean drop sheet outside a raised Townsville Queenslander house, preparing equipment. Both wear white disposable coveralls, large sealed indirect-vent chemical splash goggles with a wide elastic head strap and soft face seal over the eyes, blue nitrile gloves pulled over the coverall cuffs and blue boot covers. The man has a completely smooth shaved face with no beard or stubble. A water container, soap and a folded towel sit on a crate. No electrical leads. No text, no logos."
-  },
-  "m3-respirators.webp": {
-    "alt": "A clean-shaven technician in a Christchurch garage holds a half-face respirator beside a fit-testing hood and spray on a bench, while a colleague reads the instructions.",
-    "prompt": "Photorealistic documentary photograph. A clean-shaven technician in a tidy Christchurch garage holds a half-face respirator with two filters in both hands beside a fit-testing kit on a bench, while a clean-shaven colleague reads an instruction sheet. Neither wears a respirator. Both whole heads in frame, natural hands with five fingers. Natural light, realistic New Zealand setting. No text, no logos, no labels, no writing."
-  },
-  "m4-controlling.webp": {
-    "alt": "A technician in hooded disposable overalls, a P2 respirator, goggles and gloves tapes plastic sheeting across a hallway of a Hobart weatherboard house, with an air scrubber waiting on a clean plastic sheet.",
-    "prompt": "Photorealistic documentary photograph, medium shot. The emptied hallway of a weatherboard house in Hobart. A restoration technician presses tape along the edge of clear floor-to-ceiling plastic sheeting that seals the hallway. The technician wears a white hooded disposable coverall with the hood up, a white fitted cup-shaped P2 respirator covering nose and mouth, sealed clear goggles and blue nitrile gloves pulled over the sleeves. Bare clean timber floor, no furniture. One boxy grey portable air scrubber, switched off, stands on a clean plastic sheet. No vacuum cleaner, no other machines, no plugs, no sockets, no cables. No text, no logos, no readable writing."
-  },
-  "m4-removal.webp": {
-    "alt": "A technician in disposable coveralls, a respirator, sealed goggles and gloves wraps a small piece of wall lining in heavy clear plastic in an Adelaide bathroom that is sealed off with taped sheeting.",
-    "prompt": "Photorealistic documentary photograph. Adelaide rental bathroom sealed off for mould removal: the window is closed and covered with taped clear plastic, the doorway behind is sealed with taped plastic sheeting. A technician in white hooded disposable coveralls, half-face respirator with twin filters, sealed goggles and blue gloves over the cuffs kneels and folds heavy clear plastic around one small damp hand-sized to forearm-sized piece of plasterboard, wrapping it closed. Two small finished wrapped and taped parcels sit beside. A section of wall lining is neatly cut out showing timber studs. No dust in the air, no spray, no text, no logos, no plugs or sockets."
-  },
-  "m5-final-clean.webp": {
-    "alt": "A supervisor in coveralls, a respirator, sealed goggles and gloves checks a clean wall frame with a torch in a Canberra laundry. The plastic sheeting is still up and a thermo-hygrometer sits on the clean floor.",
-    "prompt": "Photorealistic documentary photograph. Canberra laundry inside an intact plastic containment, taped plastic sheeting still hanging full height across the doorway behind. A female supervisor in white hooded disposable coveralls, half-face respirator, sealed goggles and blue gloves over the cuffs kneels and shines a torch at a section of open wall frame: clean pale bare timber studs, completely clean, no stains, no mould, no insulation in the cavity. The tiled floor is spotless and dry. A small digital thermo-hygrometer stands on the floor. No text, no logos, no sockets, no cables."
-  },
-  "m5-prevent.webp": {
-    "alt": "A technician checks a bathroom extractor fan with a sheet of paper held against the grille in a Dunedin student flat while a tenant looks on.",
-    "prompt": "Photorealistic documentary photograph. A technician checks a bathroom extractor fan with a sheet of paper held against the grille in a Dunedin student flat while a tenant looks on. Natural light, realistic Australian or New Zealand setting. No text, no logos, no labels, no writing."
-  },
-  "m6-whole-job.webp": {
-    "alt": "A supervisor in a Cairns ground-floor unit writes on a clipboard in a tiled hallway, outside a bedroom doorway fully sealed with plastic sheeting and blue tape. An air scrubber stands ready beside the doorway.",
-    "prompt": "Photorealistic documentary photograph, medium wide shot. A ground-floor unit in Cairns, tropical daylight. A restoration supervisor in clean plain navy workwear stands in a tidy dry hallway writing on a clipboard. Behind the supervisor a bedroom doorway is completely sealed from floor to ceiling with clear plastic sheeting taped on every edge, and only a blurred empty room is visible through it. One boxy grey portable air scrubber, switched off, stands in the hallway. No vacuum cleaner, no other people, no plugs, no sockets, no cables. No text, no logos, no readable writing."
-  },
-  "m6-consolidation.webp": {
-    "alt": "A technician in Perth tucks a laminated one-page routine card into the side pocket of a work bag on the tailgate of a ute, with a respirator case and a tape measure beside it.",
-    "prompt": "Photorealistic documentary photograph. A technician in Perth tucks a laminated one-page routine card into the side pocket of a work bag on the tailgate of a ute, with a respirator case and a tape measure beside it. Natural light, realistic Australian or New Zealand setting. No text, no logos, no labels, no writing."
-  }
+ "cover.webp": {
+  "alt": "A technician in a hooded disposable coverall, P2 respirator, goggles, gloves and shoe covers stands back from a mould-marked corner of an empty bedroom and shines a torch at it.",
+  "prompt": "Photorealistic documentary photograph, wide shot. An empty Australian bedroom, no furniture. A restoration technician with smooth skin stands about one and a half metres from a painted wall with a patch of dark mould near the corner and shines a torch at it, not touching. Hooded white disposable coverall with the hood up, white cup-shaped disposable respirator over nose and chin, clear sealed goggles, blue nitrile gloves pulled over the sleeve cuffs, shoe covers. Soft daylight. No machines, no plugs, no sockets, no cables. No text, no logos."
+ },
+ "m1-what-mould-is.webp": {
+  "alt": "A technician in hooded disposable overalls, a P2 respirator, goggles and gloves stands well back from a mould-marked laundry wall in a Hamilton rental house, holding a torch and a notebook. The door is closed.",
+  "prompt": "Photorealistic documentary photograph, wide shot. The laundry of a modest rental house in Hamilton New Zealand in winter. A restoration technician stands well back, two metres from a wall with a darkened mouldy patch behind a laundry tub, shining a torch at it and holding a notebook. The technician wears a white fitted cup-shaped P2 respirator covering nose and mouth, sealed clear goggles, blue nitrile gloves pulled over the sleeves and a clean white hooded disposable coverall with the hood up. Nobody else is in the room and the door behind is closed. Dry floor. No machines, no plugs, no sockets, no cables. No text, no logos, no readable writing."
+ },
+ "m1-moisture.webp": {
+  "alt": "A technician stands on the floor of a small Brisbane townhouse bathroom and shines a torch up at the ceiling exhaust fan grille while steam condenses on the mirror and window.",
+  "prompt": "Photorealistic documentary photograph. Small Brisbane townhouse bathroom, dry floor, steam condensing on the mirror and window. A clean-shaven restoration technician in plain navy workwear stands with both feet flat on the floor and shines a torch up at a ceiling exhaust fan grille from below. No ladder, no step stool. No text, no logos, no plugs, no sockets."
+ },
+ "m2-looking.webp": {
+  "alt": "A technician in hooded disposable overalls, a P2 respirator, goggles and gloves measures a dark patch below a bedroom window in a Fremantle unit with a tape measure. A torch and clipboard lie on the carpet.",
+  "prompt": "Photorealistic documentary photograph, wide shot. An emptied bedroom in a Fremantle rental unit, soft coastal daylight. A restoration technician holds a steel tape measure up beside a dark mould patch on the painted wall below a window, keeping an arm's length away and not touching the wall. The technician wears a white fitted cup-shaped P2 respirator covering nose and mouth, sealed clear goggles, blue nitrile gloves pulled over the sleeves and a white hooded disposable coverall with the hood up. A torch and clipboard lie on the clean dry floor. Nobody else in the room, door closed. No machines, no plugs, no sockets, no cables. No text, no logos, no readable writing."
+ },
+ "m2-cause-referral.webp": {
+  "alt": "A technician stands in an Auckland townhouse hallway outside a closed bathroom door, showing the owner a reading on a handheld meter and holding a clipboard.",
+  "prompt": "Photorealistic documentary photograph, medium wide shot. The hallway of a 1990s Auckland townhouse. A restoration technician in clean plain navy workwear stands outside a closed bathroom door, showing a small handheld humidity meter and a clipboard to the home owner, an older person in casual clothes. They are talking calmly. The bathroom door behind them is fully shut. No mould visible anywhere, clean dry carpet, soft grey daylight. No machines, no plugs, no sockets, no cables. No text, no logos, no readable writing."
+ },
+ "m3-ppe-principles.webp": {
+  "alt": "Two restoration technicians in disposable coveralls, sealed goggles, gloves over the cuffs and boot covers prepare equipment on a drop sheet outside a Townsville house, with a water container and soap on a crate.",
+  "prompt": "Photorealistic documentary photograph. Two clean-shaven restoration technicians, a woman and a man, on a clean drop sheet outside a raised Townsville Queenslander house, preparing equipment. Both wear white disposable coveralls, large sealed indirect-vent chemical splash goggles with a wide elastic head strap and soft face seal over the eyes, blue nitrile gloves pulled over the coverall cuffs and blue boot covers. The man has a completely smooth shaved face with no beard or stubble. A water container, soap and a folded towel sit on a crate. No electrical leads. No text, no logos."
+ },
+ "m3-respirators.webp": {
+  "alt": "A clean-shaven technician in a Christchurch garage holds a half-face respirator beside a fit-testing hood and spray on a bench, while a colleague reads the instructions.",
+  "prompt": "Photorealistic documentary photograph. A clean-shaven technician in a tidy Christchurch garage holds a half-face respirator with two filters in both hands beside a fit-testing kit on a bench, while a clean-shaven colleague reads an instruction sheet. Neither wears a respirator. Both whole heads in frame, natural hands with five fingers. Natural light, realistic New Zealand setting. No text, no logos, no labels, no writing."
+ },
+ "m4-controlling.webp": {
+  "alt": "A technician in hooded disposable overalls, a P2 respirator, goggles and gloves tapes plastic sheeting across a hallway of a Hobart weatherboard house, with an air scrubber waiting on a clean plastic sheet.",
+  "prompt": "Photorealistic documentary photograph, medium shot. The emptied hallway of a weatherboard house in Hobart. A restoration technician presses tape along the edge of clear floor-to-ceiling plastic sheeting that seals the hallway. The technician wears a white hooded disposable coverall with the hood up, a white fitted cup-shaped P2 respirator covering nose and mouth, sealed clear goggles and blue nitrile gloves pulled over the sleeves. Bare clean timber floor, no furniture. One boxy grey portable air scrubber, switched off, stands on a clean plastic sheet. No vacuum cleaner, no other machines, no plugs, no sockets, no cables. No text, no logos, no readable writing."
+ },
+ "m4-removal.webp": {
+  "alt": "A technician in disposable coveralls, a respirator, sealed goggles and gloves wraps a small piece of wall lining in heavy clear plastic in an Adelaide bathroom that is sealed off with taped sheeting.",
+  "prompt": "Photorealistic documentary photograph. Adelaide rental bathroom sealed off for mould removal: the window is closed and covered with taped clear plastic, the doorway behind is sealed with taped plastic sheeting. A technician in white hooded disposable coveralls, half-face respirator with twin filters, sealed goggles and blue gloves over the cuffs kneels and folds heavy clear plastic around one small damp hand-sized to forearm-sized piece of plasterboard, wrapping it closed. Two small finished wrapped and taped parcels sit beside. A section of wall lining is neatly cut out showing timber studs. No dust in the air, no spray, no text, no logos, no plugs or sockets."
+ },
+ "m5-final-clean.webp": {
+  "alt": "A supervisor in coveralls, a respirator, sealed goggles and gloves checks a clean wall frame with a torch in a Canberra laundry. The plastic sheeting is still up and a thermo-hygrometer sits on the clean floor.",
+  "prompt": "Photorealistic documentary photograph. Canberra laundry inside an intact plastic containment, taped plastic sheeting still hanging full height across the doorway behind. A female supervisor in white hooded disposable coveralls, half-face respirator, sealed goggles and blue gloves over the cuffs kneels and shines a torch at a section of open wall frame: clean pale bare timber studs, completely clean, no stains, no mould, no insulation in the cavity. The tiled floor is spotless and dry. A small digital thermo-hygrometer stands on the floor. No text, no logos, no sockets, no cables."
+ },
+ "m5-prevent.webp": {
+  "alt": "A technician checks a bathroom extractor fan with a sheet of paper held against the grille in a Dunedin student flat while a tenant looks on.",
+  "prompt": "Photorealistic documentary photograph. A technician checks a bathroom extractor fan with a sheet of paper held against the grille in a Dunedin student flat while a tenant looks on. Natural light, realistic Australian or New Zealand setting. No text, no logos, no labels, no writing."
+ },
+ "m6-whole-job.webp": {
+  "alt": "A supervisor in a Cairns ground-floor unit writes on a clipboard in a tiled hallway, outside a bedroom doorway fully sealed with plastic sheeting and blue tape. An air scrubber stands ready beside the doorway.",
+  "prompt": "Photorealistic documentary photograph, medium wide shot. A ground-floor unit in Cairns, tropical daylight. A restoration supervisor in clean plain navy workwear stands in a tidy dry hallway writing on a clipboard. Behind the supervisor a bedroom doorway is completely sealed from floor to ceiling with clear plastic sheeting taped on every edge, and only a blurred empty room is visible through it. One boxy grey portable air scrubber, switched off, stands in the hallway. No vacuum cleaner, no other people, no plugs, no sockets, no cables. No text, no logos, no readable writing."
+ },
+ "m6-consolidation.webp": {
+  "alt": "A technician in Perth tucks a laminated one-page routine card into the side pocket of a work bag on the tailgate of a ute, with a respirator case and a tape measure beside it.",
+  "prompt": "Photorealistic documentary photograph. A technician in Perth tucks a laminated one-page routine card into the side pocket of a work bag on the tailgate of a ute, with a respirator case and a tape measure beside it. Natural light, realistic Australian or New Zealand setting. No text, no logos, no labels, no writing."
+ }
 }

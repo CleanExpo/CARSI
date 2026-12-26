@@ -8,10 +8,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
  */
 
 // 2024-01-18 batch, lapses 2027-01-18.
-const BEFORE_GRANT = 'introduction-to-porous-materials-drying';
+const BEFORE_GRANT = 'introduction-to-water-damage-estimating';
 const AFTER_LAPSE = 'introduction-to-odour-control-and-removal-techniques';
 const IN_WINDOW = 'introduction-to-structural-drying-concepts';
-const LAPSED_SUGGESTION = 'introduction-to-drying-techniques-and-equipment';
+const LAPSED_SUGGESTION = 'introduction-to-basic-carpet-cleaning-and-drying';
 // 2025-05-15 batch, lapses 2028-05-15.
 const CURRENT_BEFORE_GRANT = 'introduction-to-monitoring-air-quality-on-the-job-site';
 const CURRENT_SUGGESTION = 'introduction-to-air-quality-fundamentals';

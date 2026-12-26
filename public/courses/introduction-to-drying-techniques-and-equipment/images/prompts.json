@@ -1,54 +1,54 @@
 {
-  "cover.webp": {
-    "alt": "A restoration technician in a weatherboard Queensland house holds a moisture meter against a stud where the lower lining has been removed, with an air mover and a dehumidifier on a dry timber floor.",
-    "prompt": "Photorealistic documentary photograph, wide course cover composition with calm empty wall on the left for a title. White weatherboard Queenslander house interior. The lower wall lining has been neatly removed to a straight cut line showing clean pale timber studs, no mould, no stains, no wiring. A clean-shaven male restoration technician in grey workwear kneels and presses the pins of a handheld moisture meter against a stud. A blue low-profile air mover and a tall grey commercial dehumidifier stand on a completely dry, matt timber floor. No puddles, no shine, no reflections on the floor. No cables, no plugs, no sockets, no hoses. No text, no logos."
-  },
-  "m1-where-water-sits.webp": {
-    "alt": "A technician in a Penrith house crouches on a timber hallway floor with a pin moisture meter, beside a laundry with damp tiles, a mop and a bucket.",
-    "prompt": "Photorealistic documentary photograph. Penrith house in New South Wales. A technician crouches on a timber hallway floor beside a white skirting board with a faint tide mark, pressing a handheld pin moisture meter to the floorboards. Through the open doorway beside him is a laundry with damp floor tiles and a mop and bucket and a squeegee leaning on the wall, washing machine door open. No electrical machines on the floor, no leads, no hoses. No text, no logos."
-  },
-  "m1-measuring-moisture.webp": {
-    "alt": "A technician in a Hamilton townhouse hallway marks numbered tape squares on a timber floor beside a bathroom door, holding a moisture meter and a thermo-hygrometer.",
-    "prompt": "Photorealistic documentary photograph in a Hamilton, New Zealand, townhouse hallway beside a bathroom door. A technician in plain workwear kneels on a timber floor marking small squares of masking tape at even spacing, holding a handheld moisture meter in one hand and a thermo-hygrometer on the floor beside them. Soft grey daylight from a hallway window. No text, no logos, no digits on any display."
-  },
-  "m2-evaporation.webp": {
-    "alt": "A technician in an Adelaide villa bedroom holds a thermo-hygrometer beside a stained ceiling and a closed window, with a small heater on the floor.",
-    "prompt": "Photorealistic documentary photograph in an Adelaide sandstone villa bedroom on a grey winter day. A technician in plain workwear holds a handheld thermo-hygrometer near a closed sash window, a stained patch on the ceiling above, a small portable heater on the timber floor, curtains drawn halfway. Cool soft light. No text, no logos, no writing on the instrument display."
-  },
-  "m2-dry-standard.webp": {
-    "alt": "A supervisor in a Tamworth bedroom reads a moisture meter against a stud with plasterboard removed at the base of the wall, and a clipboard on a stepladder beside him.",
-    "prompt": "Photorealistic documentary photograph in a Tamworth, New South Wales, weatherboard house bedroom. A supervisor in plain workwear holds a moisture meter against an exposed timber wall stud where the lower plasterboard has been cut away, a clipboard with a paper log rests on a stepladder beside him, a dehumidifier in the background. Bright dry inland light from a window. No text, no logos, no digits on the meter display."
-  },
-  "m3-dehumidifiers.webp": {
-    "alt": "A technician in a Townsville garage conversion sets a refrigerant dehumidifier beside a damp plasterboard wall, with a desiccant unit and a flexible duct at the open roller door.",
-    "prompt": "Photorealistic documentary photograph in a Townsville ground-floor garage conversion after a burst pipe, water already extracted. A technician in plain workwear and closed boots positions a portable refrigerant dehumidifier beside a damp plasterboard wall. A larger desiccant dehumidifier with a flexible duct stands at the open roller door, tropical garden outside. Bare concrete floor with no standing water. No text, no logos, no labels on the machines."
-  },
-  "m3-air-movers-heaters.webp": {
-    "alt": "A technician in a Perth hallway wears gloves and sets a flexible hose into the gap at the base of a wall. Three air movers line the opposite wall and a power box hangs on a stand above the floor.",
-    "prompt": "Photorealistic documentary photograph in a 1970s brick-veneer house hallway in Perth after a burst pipe, carpet removed and bare concrete floor. A technician in plain workwear and gloves feeds a flexible hose into a gap where a skirting board has been removed at the base of a plasterboard wall. Three air movers line the opposite wall, a dehumidifier sits in a doorway, a portable safety switch power unit hangs on a stand well above the floor, leads tidy. No standing water. Warm afternoon light. No text, no logos, no writing."
-  },
-  "m4-walls-ceilings.webp": {
-    "alt": "A supervisor in an Ipswich Queenslander wears a P2 respirator, goggles, long waterproof gloves and rubber boots to measure the height of a flood line on a stripped timber stud wall with a tape.",
-    "prompt": "Photorealistic documentary photograph. Ipswich Queenslander house after a flood. The lower wall linings have been removed to a straight cut line, exposing clean hosed timber studs and bottom plate with a faint brown flood line. A clean-shaven supervisor wearing a white cup-shaped P2 respirator, safety goggles, long green waterproof gloves, long sleeves and rubber boots holds a yellow tape measure against a stud to measure the flood line height. Empty stud bays with no wiring, no cables, no power outlets. No machines, no fans in the room. No text, no logos."
-  },
-  "m4-floors.webp": {
-    "alt": "A technician in a Geelong lounge kneels and lays a straightedge across cupped timber floorboards, with a square of clear polyethylene taped to the kitchen slab beyond.",
-    "prompt": "Photorealistic documentary photograph. Geelong weatherboard house lounge with slightly cupped dark timber floorboards, floor intact with no openings. A technician kneels and lays a steel straightedge across the boards to check cupping. In the kitchen beyond, on a bare concrete slab, a square of clear polyethylene sheet is taped down flat on all four edges, partly covered by a folded grey blanket. No machines, no fans, no leads, no trapdoor, no hole in the floor. No text, no logos."
-  },
-  "m5-sorting-contents.webp": {
-    "alt": "A contents technician on the Gold Coast wears a P2 respirator, goggles, long waterproof gloves and rubber boots to tag a muddy timber chair under a carport, with furniture and boxes sorted on tarpaulins.",
-    "prompt": "Photorealistic documentary photograph, medium wide shot. An open carport on the Gold Coast after a flood, overcast daylight. A contents technician ties a blank paper tag to a muddy wet timber chair. The technician wears a white fitted cup-shaped P2 respirator covering nose and mouth, sealed clear goggles, long green waterproof gauntlet gloves pulled over the sleeves, long-sleeved waterproof coveralls and rubber boots. Furniture and boxes are sorted into three separate groups on blue tarpaulins. No other people, no appliances, no plugs, no cables. No text, no logos, no readable writing."
-  },
-  "m5-paper-books-photos.webp": {
-    "alt": "A records officer and a technician in a Dubbo council room wear P2 respirators and gloves to lay damp open books and loose files on clean absorbent paper, with a fan set well back and a dehumidifier in the corner.",
-    "prompt": "Photorealistic documentary photograph. A clean, dry, bright council meeting room in Dubbo with a sound white ceiling, used for paper salvage. A female records officer and a clean-shaven male technician, both wearing white P2 cup respirators and blue nitrile gloves, lay damp open books and loose paper files on clean white absorbent paper on long tables. A pedestal fan stands well back, pointing at the far wall, and a portable dehumidifier stands in the corner. No plugs, no sockets, no cables visible. No text, no logos, no readable writing."
-  },
-  "m6-whole-job.webp": {
-    "alt": "A supervisor in a Canberra townhouse hallway reviews a clipboard beside a desiccant dehumidifier with a duct running outside, three air movers along the wall, and a straight cut line low on the plasterboard.",
-    "prompt": "Photorealistic documentary photograph. Canberra townhouse hallway with a dry timber floor. The plasterboard has a straight cut line low along one wall showing clean studs. A supervisor in a dark jacket reviews a clipboard beside a tall grey desiccant dehumidifier on wheels, whose silver flexible duct runs along the hall and out through a sealed panel in the open front door to the outside. Three small low-profile blue air movers stand evenly along the wall on the dry floor. No power board, no plugs, no sockets, no cables visible. No text, no logos."
-  },
-  "m6-consolidation.webp": {
-    "alt": "A supervisor in a Wollongong office table reviews a printed job file with a junior technician, a cup of tea and a moisture meter on the table between them.",
-    "prompt": "Photorealistic documentary photograph in a small restoration company office in Wollongong, New South Wales. A supervisor and a junior technician in plain workwear sit at a table reviewing a printed job file, a handheld moisture meter and a thermo-hygrometer on the table, a window showing the harbour. Soft morning light. No text, no logos, no readable writing on the papers."
-  }
+ "cover.webp": {
+  "alt": "A restoration technician in a weatherboard Queensland house holds a moisture meter against a stud where the lower lining has been removed, with an air mover and a dehumidifier on a dry timber floor.",
+  "prompt": "Photorealistic documentary photograph, wide course cover composition with calm empty wall on the left for a title. White weatherboard Queenslander house interior. The lower wall lining has been neatly removed to a straight cut line showing clean pale timber studs, no mould, no stains, no wiring. A clean-shaven male restoration technician in grey workwear kneels and presses the pins of a handheld moisture meter against a stud. A blue low-profile air mover and a tall grey commercial dehumidifier stand on a completely dry, matt timber floor. No puddles, no shine, no reflections on the floor. No cables, no plugs, no sockets, no hoses. No text, no logos."
+ },
+ "m1-where-water-sits.webp": {
+  "alt": "A technician in a Penrith house crouches on a timber hallway floor with a pin moisture meter, beside a laundry with damp tiles, a mop and a bucket.",
+  "prompt": "Photorealistic documentary photograph. Penrith house in New South Wales. A technician crouches on a timber hallway floor beside a white skirting board with a faint tide mark, pressing a handheld pin moisture meter to the floorboards. Through the open doorway beside him is a laundry with damp floor tiles and a mop and bucket and a squeegee leaning on the wall, washing machine door open. No electrical machines on the floor, no leads, no hoses. No text, no logos."
+ },
+ "m1-measuring-moisture.webp": {
+  "alt": "A technician in a Hamilton townhouse hallway marks numbered tape squares on a timber floor beside a bathroom door, holding a moisture meter and a thermo-hygrometer.",
+  "prompt": "Photorealistic documentary photograph in a Hamilton, New Zealand, townhouse hallway beside a bathroom door. A technician in plain workwear kneels on a timber floor marking small squares of masking tape at even spacing, holding a handheld moisture meter in one hand and a thermo-hygrometer on the floor beside them. Soft grey daylight from a hallway window. No text, no logos, no digits on any display."
+ },
+ "m2-evaporation.webp": {
+  "alt": "A technician stands by the closed door of an Adelaide villa bedroom, away from a stained ceiling, and reads a handheld hygrometer. The window is shut and misted.",
+  "prompt": "Photorealistic documentary photograph. A bedroom in an old Adelaide stone villa in winter with a water-stained ceiling. A technician in dark workwear stands near the doorway, away from the stain, and reads a handheld hygrometer, its screen turned away from the camera. The window and door are closed, the window glass is misted. No heater, no fire, no curtains, no machines, no plugs, no sockets, no cables. No text, no logos."
+ },
+ "m2-dry-standard.webp": {
+  "alt": "A supervisor in a Tamworth bedroom reads a moisture meter against a stud with plasterboard removed at the base of the wall, and a clipboard on a stepladder beside him.",
+  "prompt": "Photorealistic documentary photograph in a Tamworth, New South Wales, weatherboard house bedroom. A supervisor in plain workwear holds a moisture meter against an exposed timber wall stud where the lower plasterboard has been cut away, a clipboard with a paper log rests on a stepladder beside him, a dehumidifier in the background. Bright dry inland light from a window. No text, no logos, no digits on the meter display."
+ },
+ "m3-dehumidifiers.webp": {
+  "alt": "A technician in a Townsville garage conversion sets a refrigerant dehumidifier beside a damp plasterboard wall, with a desiccant unit and a flexible duct at the open roller door.",
+  "prompt": "Photorealistic documentary photograph in a Townsville ground-floor garage conversion after a burst pipe, water already extracted. A technician in plain workwear and closed boots positions a portable refrigerant dehumidifier beside a damp plasterboard wall. A larger desiccant dehumidifier with a flexible duct stands at the open roller door, tropical garden outside. Bare concrete floor with no standing water. No text, no logos, no labels on the machines."
+ },
+ "m3-air-movers-heaters.webp": {
+  "alt": "A technician in a Perth hallway wears gloves and sets a flexible hose into the gap at the base of a wall. Three air movers line the opposite wall and a power box hangs on a stand above the floor.",
+  "prompt": "Photorealistic documentary photograph in a 1970s brick-veneer house hallway in Perth after a burst pipe, carpet removed and bare concrete floor. A technician in plain workwear and gloves feeds a flexible hose into a gap where a skirting board has been removed at the base of a plasterboard wall. Three air movers line the opposite wall, a dehumidifier sits in a doorway, a portable safety switch power unit hangs on a stand well above the floor, leads tidy. No standing water. Warm afternoon light. No text, no logos, no writing."
+ },
+ "m4-walls-ceilings.webp": {
+  "alt": "A supervisor in an Ipswich Queenslander wears a P2 respirator, goggles, long waterproof gloves and rubber boots to measure the height of a flood line on a stripped timber stud wall with a tape.",
+  "prompt": "Photorealistic documentary photograph. Ipswich Queenslander house after a flood. The lower wall linings have been removed to a straight cut line, exposing clean hosed timber studs and bottom plate with a faint brown flood line. A clean-shaven supervisor wearing a white cup-shaped P2 respirator, safety goggles, long green waterproof gloves, long sleeves and rubber boots holds a yellow tape measure against a stud to measure the flood line height. Empty stud bays with no wiring, no cables, no power outlets. No machines, no fans in the room. No text, no logos."
+ },
+ "m4-floors.webp": {
+  "alt": "A technician in a Geelong lounge kneels and lays a straightedge across cupped timber floorboards, with a square of clear polyethylene taped to the kitchen slab beyond.",
+  "prompt": "Photorealistic documentary photograph. Geelong weatherboard house lounge with slightly cupped dark timber floorboards, floor intact with no openings. A technician kneels and lays a steel straightedge across the boards to check cupping. In the kitchen beyond, on a bare concrete slab, a square of clear polyethylene sheet is taped down flat on all four edges, partly covered by a folded grey blanket. No machines, no fans, no leads, no trapdoor, no hole in the floor. No text, no logos."
+ },
+ "m5-sorting-contents.webp": {
+  "alt": "A contents technician on the Gold Coast wears a P2 respirator, goggles, long waterproof gloves and rubber boots to tag a muddy timber chair under a carport, with furniture and boxes sorted on tarpaulins.",
+  "prompt": "Photorealistic documentary photograph, medium wide shot. An open carport on the Gold Coast after a flood, overcast daylight. A contents technician ties a blank paper tag to a muddy wet timber chair. The technician wears a white fitted cup-shaped P2 respirator covering nose and mouth, sealed clear goggles, long green waterproof gauntlet gloves pulled over the sleeves, long-sleeved waterproof coveralls and rubber boots. Furniture and boxes are sorted into three separate groups on blue tarpaulins. No other people, no appliances, no plugs, no cables. No text, no logos, no readable writing."
+ },
+ "m5-paper-books-photos.webp": {
+  "alt": "A records officer and a technician in a Dubbo council room wear P2 respirators and gloves to lay damp open books and loose files on clean absorbent paper, with a fan set well back and a dehumidifier in the corner.",
+  "prompt": "Photorealistic documentary photograph. A clean, dry, bright council meeting room in Dubbo with a sound white ceiling, used for paper salvage. A female records officer and a clean-shaven male technician, both wearing white P2 cup respirators and blue nitrile gloves, lay damp open books and loose paper files on clean white absorbent paper on long tables. A pedestal fan stands well back, pointing at the far wall, and a portable dehumidifier stands in the corner. No plugs, no sockets, no cables visible. No text, no logos, no readable writing."
+ },
+ "m6-whole-job.webp": {
+  "alt": "A supervisor in a Canberra townhouse hallway reviews a clipboard beside a desiccant dehumidifier with a duct running outside, three air movers along the wall, and a straight cut line low on the plasterboard.",
+  "prompt": "Photorealistic documentary photograph. Canberra townhouse hallway with a dry timber floor. The plasterboard has a straight cut line low along one wall showing clean studs. A supervisor in a dark jacket reviews a clipboard beside a tall grey desiccant dehumidifier on wheels, whose silver flexible duct runs along the hall and out through a sealed panel in the open front door to the outside. Three small low-profile blue air movers stand evenly along the wall on the dry floor. No power board, no plugs, no sockets, no cables visible. No text, no logos."
+ },
+ "m6-consolidation.webp": {
+  "alt": "A supervisor in a Wollongong office table reviews a printed job file with a junior technician, a cup of tea and a moisture meter on the table between them.",
+  "prompt": "Photorealistic documentary photograph in a small restoration company office in Wollongong, New South Wales. A supervisor and a junior technician in plain workwear sit at a table reviewing a printed job file, a handheld moisture meter and a thermo-hygrometer on the table, a window showing the harbour. Soft morning light. No text, no logos, no readable writing on the papers."
+ }
 }

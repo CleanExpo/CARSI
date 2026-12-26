@@ -86,7 +86,7 @@ function withoutDisclaimer(slug: string, html: string): string {
 
 describe('course page credential wording (GP-748)', () => {
   it('reads the real registry and catalogue (scope floor)', () => {
-    expect(approved.size).toBeGreaterThanOrEqual(38);
+    expect(approved.size).toBeGreaterThanOrEqual(34);
     expect(nonApproved.length).toBeGreaterThanOrEqual(20);
     expect(isCecApprovedCourse('water-damage-restoration-fundamentals')).toBe(false);
     expect(anApproved && isCecApprovedCourse(anApproved.slug)).toBe(true);

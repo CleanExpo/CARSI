@@ -1,54 +1,54 @@
 {
-  "m1-porosity.webp": {
-    "alt": "A technician in safety glasses, long waterproof gloves and rubber boots crouches in an Adelaide hallway after a burst hot water service, pressing a hand to the damp lower courses of a brick wall above a swollen skirting board.",
-    "prompt": "Photorealistic documentary photograph, medium shot. The hallway of a 1960s double-brick house in Adelaide after a hot water service burst, the water already mopped up. A restoration technician crouches on a clean dry timber floor, wearing long green waterproof gloves, clear safety glasses, rubber boots and clean grey workwear, and rests one gloved hand on the damp lower bricks of the wall beside a swollen timber skirting board. A darker damp tide line runs along the bricks above. No mould, no standing water, no machines, no plugs, no sockets, no cables. No text, no logos, no writing."
-  },
-  "m1-moisture-forms.webp": {
-    "alt": "A technician in a Hamilton, New Zealand bedroom wears a P2 respirator, safety glasses and gloves and presses a moisture meter to a timber stud through a neat opening cut in the wall lining.",
-    "prompt": "Photorealistic documentary photograph, medium shot. An empty bedroom in a 1990s house in Hamilton New Zealand. The painted plasterboard wall is whole except for one small neat rectangular opening at knee height that shows a single clean pale timber stud and an empty clean cavity with no insulation. A restoration technician kneels on dry carpet and holds a handheld pin moisture meter against the stud, wearing a white fitted cup-shaped P2 respirator covering nose and mouth, clear safety glasses, blue nitrile gloves and clean long-sleeved navy workwear. No mould, no other people, no machines, no plugs, no sockets, no cables. No text, no logos, no readable numbers."
-  },
-  "m2-sheet-and-timber.webp": {
-    "alt": "A technician in a Rockhampton lounge wears safety glasses and gloves and lays a long straight edge across a particleboard floor joint, beside a wall lining that is water-stained but still in place.",
-    "prompt": "Photorealistic documentary photograph, medium shot. The lounge of a 1980s house in Rockhampton, Queensland. The painted plasterboard wall is completely intact, with a damp stain line near the bottom and no holes or cuts. A restoration technician kneels on a dry bare particleboard floor and lays a long aluminium straight edge across a slightly swollen joint between two floor sheets, looking closely at the gap under it. The technician wears clean long-sleeved navy workwear, clear safety glasses and work gloves. No demolition, no debris, no water, no other people, no machines, no plugs, no sockets, no cables. No text, no logos, no readable writing."
-  },
-  "m2-carpet-brick-concrete.webp": {
-    "alt": "A technician in a Perth sunroom wears coveralls, sealed goggles, a P2 respirator, long waterproof gloves and rubber boots to fold back soaked carpet from a concrete slab beside a brick wall with a tide line.",
-    "prompt": "Photorealistic documentary photograph. Perth sunroom after storm water entered. A technician standing upright, bending slightly, wearing white disposable coveralls, sealed goggles, a white P2 cup respirator, long green waterproof gloves and black rubber boots, folds back a soaked carpet from a bare concrete slab beside a double-brick wall with a faint tide line. Knees not touching the carpet. No fans, no machines, no leads, no sockets. No text, no logos."
-  },
-  "m3-slow-drying.webp": {
-    "alt": "A technician in a coastal New Zealand bathroom kneels on dry tiles and holds a moisture meter against a stud where the lower wall lining has been removed, with a dehumidifier in the hallway.",
-    "prompt": "Photorealistic documentary photograph. Coastal New Zealand bathroom, dry tiled floor. A section of wall tiles and lining has been neatly removed low on one wall showing clean pale timber studs, no mould, no staining. A technician in plain dark workwear kneels and presses a handheld pin moisture meter against a stud. A portable dehumidifier stands on the dry floor outside in the hallway beyond the open door. No fans, no leads, no plugs, no sockets visible. No text, no logos."
-  },
-  "m3-hidden-moisture.webp": {
-    "alt": "A technician in a Christchurch laundry shines a torch along the base of an open vanity cabinet and holds a pinless moisture meter flat on the vinyl floor, which has been left down.",
-    "prompt": "Photorealistic documentary photograph. Christchurch laundry with intact sheet vinyl flooring lying flat and undamaged. A technician in dark workwear kneels beside an open vanity cabinet and shines a torch at the base of the cabinet and the join where the vinyl meets the wall, looking for trapped moisture without lifting anything, holding a flat pinless moisture meter against the vinyl surface. Dry floor. No fans, no machines, no leads, no sockets. No text, no logos. (One stray wire under the torch was retouched out afterwards.)"
-  },
-  "m4-air-heat-dehumidify.webp": {
-    "alt": "A technician in an Auckland weatherboard bedroom positions an air mover beside the skirting board on a timber floor, with a dehumidifier standing near a closed window on a rainy day.",
-    "prompt": "Photorealistic documentary photograph, medium wide shot. A bedroom in an Auckland weatherboard house on a rainy day, the sash window fully closed with rain on the glass. The carpet has been taken out and the bare timber floor is dry. A restoration technician in clean dry navy workwear and gloves positions a blue air mover so it blows along the base of the wall. A portable dehumidifier stands on the dry floorboards nearby. No bed, no furniture, no water on the floor, no plugs, no sockets, no cables in view. No text, no logos, no readable writing."
-  },
-  "m4-opening-up.webp": {
-    "alt": "A supervisor in a Brisbane hallway wears a P2 respirator, safety glasses, long waterproof gloves and rubber boots, and shines a torch where a strip of wall lining has been removed to show the studs.",
-    "prompt": "Photorealistic documentary photograph in a Brisbane 1950s weatherboard house hallway after a storm, ceiling lights off, daylight only. A completely clean-shaven supervisor with smooth skin wears a long-sleeved hi-vis shirt, thick green waterproof gauntlet gloves pulled over the sleeve cuffs, safety glasses, rubber boots and a plain unmarked white disposable P2 respirator sealed over nose and mouth with both head straps. The supervisor holds a battery torch at the base of a wall where a neat strip of lining has been removed to expose pine studs. Bare damp timber floor, no standing water. Plain mask with no printing. No text, no logos, no writing."
-  },
-  "m5-meters.webp": {
-    "alt": "A technician in a Wellington hallway kneels beside a cupboard floor, pressing the pins of a handheld meter into a timber board while a taped sheet of clear plastic lies on the adjoining concrete.",
-    "prompt": "Photorealistic documentary photograph in a Wellington 2000s house hallway after a hot water cylinder leak. A technician in a dark work jacket kneels beside an open cupboard and presses the pins of a handheld moisture meter into a pale timber floorboard, a clear plastic sheet taped with blue tape on the adjoining concrete slab. Soft grey daylight. No text, no logos, no writing on the meter display."
-  },
-  "m5-reference-readings.webp": {
-    "alt": "A technician in a Hobart bedroom presses a handheld moisture meter into an unaffected pine skirting board to take a reference reading, with a notebook on the dry timber floor.",
-    "prompt": "Photorealistic documentary photograph, medium shot. A tidy bedroom in a Hobart weatherboard cottage, soft cool daylight through closed white curtains, no view outside. A restoration technician kneels on a clean dry timber floor and presses the two pins of a handheld moisture meter against a pine skirting board on a clean undamaged wall. A notebook and pencil lie on the floor. No stains, no water, no mould, no machines, no plugs, no sockets, no cables. No text, no logos, no readable numbers."
-  },
-  "m6-whole-job.webp": {
-    "alt": "A supervisor in a Lismore brick-veneer house writes on a clipboard in a kitchen with a stripped lower wall, a dehumidifier and two air movers on a dry particleboard floor.",
-    "prompt": "Photorealistic documentary photograph. Older Queensland brick kitchen being dried. Lower wall linings removed to a straight cut line showing clean dry timber studs with no wiring and no power outlets, no mould. The particleboard floor is dry. The back door is closed. A clean-shaven supervisor in a dark work shirt writes on a clipboard and looks at the wall. A portable commercial dehumidifier and two blue air movers stand on the dry floor. No plugs, no sockets, no cables visible. No text, no logos."
-  },
-  "m6-consolidation.webp": {
-    "alt": "A trainer in a Palmerston North lounge points to photographs of building materials on a clipboard while a trainee holds a handheld moisture meter beside a brick fireplace.",
-    "prompt": "Photorealistic documentary photograph. New Zealand living room with a brick fireplace, dry carpet and dry hearth tiles. A senior restoration supervisor kneels beside a junior technician and points to four printed photographs of building materials on a clipboard, while the junior holds a handheld pin moisture meter. No machines, no fans, no leads, no water on the floor. No text, no logos."
-  },
-  "cover.webp": {
-    "alt": "A restoration technician in an older Australian brick house holds a moisture meter against a brick wall with a tide line, beside samples of lining board, timber and carpet.",
-    "prompt": "Photorealistic documentary photograph, wide course cover composition with calm plain plaster wall on the left for a title. Older Australian brick house living room. A female restoration technician in navy workwear kneels on a dry, matt timber floor beside an exposed red brick wall with a faint pale tide line low on the bricks, and holds a handheld moisture meter against the brick. A sample of plasterboard, a piece of timber and a square of carpet lie neatly on a clean cloth beside her. No machines, no fans, no cables, no plugs, no sockets, no puddles, no shine on the floor. No text, no logos."
-  }
+ "m1-porosity.webp": {
+  "alt": "A technician in safety glasses, long waterproof gloves and rubber boots crouches in an Adelaide hallway after a burst hot water service, pressing a hand to the damp lower courses of a brick wall above a swollen skirting board.",
+  "prompt": "Photorealistic documentary photograph, medium shot. The hallway of a 1960s double-brick house in Adelaide after a hot water service burst, the water already mopped up. A restoration technician crouches on a clean dry timber floor, wearing long green waterproof gloves, clear safety glasses, rubber boots and clean grey workwear, and rests one gloved hand on the damp lower bricks of the wall beside a swollen timber skirting board. A darker damp tide line runs along the bricks above. No mould, no standing water, no machines, no plugs, no sockets, no cables. No text, no logos, no writing."
+ },
+ "m1-moisture-forms.webp": {
+  "alt": "A technician in a Hamilton, New Zealand bedroom wears a P2 respirator, safety glasses and gloves and presses a moisture meter to a timber stud through a neat opening cut in the wall lining.",
+  "prompt": "Photorealistic documentary photograph, medium shot. An empty bedroom in a 1990s house in Hamilton New Zealand. The painted plasterboard wall is whole except for one small neat rectangular opening at knee height that shows a single clean pale timber stud and an empty clean cavity with no insulation. A restoration technician kneels on dry carpet and holds a handheld pin moisture meter against the stud, wearing a white fitted cup-shaped P2 respirator covering nose and mouth, clear safety glasses, blue nitrile gloves and clean long-sleeved navy workwear. No mould, no other people, no machines, no plugs, no sockets, no cables. No text, no logos, no readable numbers."
+ },
+ "m2-sheet-and-timber.webp": {
+  "alt": "A technician in a Rockhampton lounge wears safety glasses and gloves and lays a long straight edge across a particleboard floor joint, beside a wall lining that is water-stained but still in place.",
+  "prompt": "Photorealistic documentary photograph, medium shot. The lounge of a 1980s house in Rockhampton, Queensland. The painted plasterboard wall is completely intact, with a damp stain line near the bottom and no holes or cuts. A restoration technician kneels on a dry bare particleboard floor and lays a long aluminium straight edge across a slightly swollen joint between two floor sheets, looking closely at the gap under it. The technician wears clean long-sleeved navy workwear, clear safety glasses and work gloves. No demolition, no debris, no water, no other people, no machines, no plugs, no sockets, no cables. No text, no logos, no readable writing."
+ },
+ "m2-carpet-brick-concrete.webp": {
+  "alt": "A technician in a Perth sunroom wears coveralls, sealed goggles, a P2 respirator, long waterproof gloves and rubber boots to fold back soaked carpet from a concrete slab beside a brick wall with a tide line.",
+  "prompt": "Photorealistic documentary photograph. Perth sunroom after storm water entered. A technician standing upright, bending slightly, wearing white disposable coveralls, sealed goggles, a white P2 cup respirator, long green waterproof gloves and black rubber boots, folds back a soaked carpet from a bare concrete slab beside a double-brick wall with a faint tide line. Knees not touching the carpet. No fans, no machines, no leads, no sockets. No text, no logos."
+ },
+ "m3-slow-drying.webp": {
+  "alt": "A technician in a P2 respirator, goggles and long gloves kneels on dry tiles in a Newcastle bathroom and holds a moisture meter against a stud where the lower wall lining has been removed.",
+  "prompt": "Photorealistic documentary photograph. A closed bathroom in a Newcastle, Australia house, white panel door shut behind. A woman technician with smooth skin and dark hair tied back kneels on dry tiles and presses a pin moisture meter to a bare timber stud where the lower wall lining has been neatly removed. White cup-shaped disposable respirator over nose and chin, clear sealed goggles, navy long-sleeved work shirt, long blue nitrile gloves whose cuffs are pulled up over the ends of her sleeves so no skin shows at the wrist. No toilet, no machines, no plugs, no sockets, no cables, no water. No readable text, no logos."
+ },
+ "m3-hidden-moisture.webp": {
+  "alt": "A technician in a Christchurch laundry shines a torch along the base of an open vanity cabinet and holds a pinless moisture meter flat on the vinyl floor, which has been left down.",
+  "prompt": "Photorealistic documentary photograph. Christchurch laundry with intact sheet vinyl flooring lying flat and undamaged. A technician in dark workwear kneels beside an open vanity cabinet and shines a torch at the base of the cabinet and the join where the vinyl meets the wall, looking for trapped moisture without lifting anything, holding a flat pinless moisture meter against the vinyl surface. Dry floor. No fans, no machines, no leads, no sockets. No text, no logos. (One stray wire under the torch was retouched out afterwards.)"
+ },
+ "m4-air-heat-dehumidify.webp": {
+  "alt": "A technician in an Auckland weatherboard bedroom positions an air mover beside the skirting board on a timber floor, with a dehumidifier standing near a closed window on a rainy day.",
+  "prompt": "Photorealistic documentary photograph, medium wide shot. A bedroom in an Auckland weatherboard house on a rainy day, the sash window fully closed with rain on the glass. The carpet has been taken out and the bare timber floor is dry. A restoration technician in clean dry navy workwear and gloves positions a blue air mover so it blows along the base of the wall. A portable dehumidifier stands on the dry floorboards nearby. No bed, no furniture, no water on the floor, no plugs, no sockets, no cables in view. No text, no logos, no readable writing."
+ },
+ "m4-opening-up.webp": {
+  "alt": "A supervisor in a Brisbane hallway wears a P2 respirator, safety glasses, long waterproof gloves and rubber boots, and shines a torch where a strip of wall lining has been removed to show the studs.",
+  "prompt": "Photorealistic documentary photograph in a Brisbane 1950s weatherboard house hallway after a storm, ceiling lights off, daylight only. A completely clean-shaven supervisor with smooth skin wears a long-sleeved hi-vis shirt, thick green waterproof gauntlet gloves pulled over the sleeve cuffs, safety glasses, rubber boots and a plain unmarked white disposable P2 respirator sealed over nose and mouth with both head straps. The supervisor holds a battery torch at the base of a wall where a neat strip of lining has been removed to expose pine studs. Bare damp timber floor, no standing water. Plain mask with no printing. No text, no logos, no writing."
+ },
+ "m5-meters.webp": {
+  "alt": "A technician in a Wellington hallway kneels beside a cupboard floor, pressing the pins of a handheld meter into a timber board while a taped sheet of clear plastic lies on the adjoining concrete.",
+  "prompt": "Photorealistic documentary photograph in a Wellington 2000s house hallway after a hot water cylinder leak. A technician in a dark work jacket kneels beside an open cupboard and presses the pins of a handheld moisture meter into a pale timber floorboard, a clear plastic sheet taped with blue tape on the adjoining concrete slab. Soft grey daylight. No text, no logos, no writing on the meter display."
+ },
+ "m5-reference-readings.webp": {
+  "alt": "A technician in a Hobart bedroom presses a handheld moisture meter into an unaffected pine skirting board to take a reference reading, with a notebook on the dry timber floor.",
+  "prompt": "Photorealistic documentary photograph, medium shot. A tidy bedroom in a Hobart weatherboard cottage, soft cool daylight through closed white curtains, no view outside. A restoration technician kneels on a clean dry timber floor and presses the two pins of a handheld moisture meter against a pine skirting board on a clean undamaged wall. A notebook and pencil lie on the floor. No stains, no water, no mould, no machines, no plugs, no sockets, no cables. No text, no logos, no readable numbers."
+ },
+ "m6-whole-job.webp": {
+  "alt": "A supervisor in a Lismore brick-veneer house wears coveralls, a P2 respirator, goggles, long waterproof gloves and rubber boots and writes on a clipboard in an emptied kitchen with the lower wall linings removed.",
+  "prompt": "Photorealistic documentary photograph. An emptied kitchen in an Australian brick-veneer house during flood strip-out, all cupboards and benches removed. A woman supervisor with smooth skin wears a clean plain white hooded coverall with nothing printed on it, white cup-shaped disposable respirator over nose and chin, clear sealed goggles, long green waterproof gloves pulled over the sleeves and rubber boots, and writes on a clipboard. The plasterboard is cut off neatly at waist height along the walls, showing clean timber studs below. Bare particleboard floor, swept, matt. A window with trees outside. No fans, no machines, no plugs, no sockets, no cables, no puddles. No text, no logos."
+ },
+ "m6-consolidation.webp": {
+  "alt": "A trainer in a Palmerston North lounge points to photographs of building materials on a clipboard while a trainee holds a handheld moisture meter beside a brick fireplace.",
+  "prompt": "Photorealistic documentary photograph. New Zealand living room with a brick fireplace, dry carpet and dry hearth tiles. A senior restoration supervisor kneels beside a junior technician and points to four printed photographs of building materials on a clipboard, while the junior holds a handheld pin moisture meter. No machines, no fans, no leads, no water on the floor. No text, no logos."
+ },
+ "cover.webp": {
+  "alt": "A restoration technician in an older Australian brick house holds a moisture meter against a brick wall with a tide line, beside samples of lining board, timber and carpet.",
+  "prompt": "Photorealistic documentary photograph, wide course cover composition with calm plain plaster wall on the left for a title. Older Australian brick house living room. A female restoration technician in navy workwear kneels on a dry, matt timber floor beside an exposed red brick wall with a faint pale tide line low on the bricks, and holds a handheld moisture meter against the brick. A sample of plasterboard, a piece of timber and a square of carpet lie neatly on a clean cloth beside her. No machines, no fans, no cables, no plugs, no sockets, no puddles, no shine on the floor. No text, no logos."
+ }
 }

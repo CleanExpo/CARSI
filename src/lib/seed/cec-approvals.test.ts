@@ -65,11 +65,27 @@ describe('approvedCecHoursFromRegistry (pure lookup)', () => {
 });
 
 describe('shipped registry (data/seed/cec-approvals.json)', () => {
-  it('records the 38 approvals from the founder-supplied IICRC CEC class list (2026-08-27)', () => {
+  it('records the 38 classes on the founder-supplied IICRC CEC class list (2026-08-27), four of them held', () => {
     const entries = getCecApprovalEntries();
     expect(entries).toHaveLength(38);
-    expect(entries.every((e) => e.status === 'approved' && e.approvedHours === 1)).toBe(true);
-    expect(getApprovedCecSlugs()).toHaveLength(38);
+    const approved = entries.filter((e) => e.status === 'approved');
+    expect(approved.every((e) => e.approvedHours === 1)).toBe(true);
+    expect(getApprovedCecSlugs()).toHaveLength(34);
+  });
+
+  it('claims no credit for the four rewritten courses held by the founder (27/12/2026)', () => {
+    const held = [
+      'introduction-to-porous-materials-drying',
+      'introduction-to-drying-techniques-and-equipment',
+      'introduction-to-mould-identification-and-remediation',
+      'introduction-to-psychrometry-and-the-drying-process',
+    ];
+    const notApproved = getCecApprovalEntries().filter((e) => e.status !== 'approved');
+    expect(notApproved.map((e) => e.slug).sort()).toEqual([...held].sort());
+    for (const slug of held) {
+      expect(getApprovedCecHours(slug), slug).toBeNull();
+      expect(getCurrentCecApproval(slug, new Date('2026-12-28T00:00:00Z')), slug).toBeNull();
+    }
   });
 
   it('resolves hours for approved slugs only — everything else stays fail-closed', () => {
