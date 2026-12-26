@@ -100,7 +100,7 @@ BEGIN
     SELECT * FROM (VALUES
       ('C1',
        $t$You find a petrol generator running inside an enclosed space. What is the first move?$t$,
-       ARRAY[$t$Fit respirators and keep on working$t$, $t$Open a window and check the VOC meter$t$, $t$Get everyone out into the fresh air$t$, $t$Go in and switch the generator off$t$], 2, $t$Engine exhaust contains carbon monoxide, which you can't see or smell. Get out first. Call 000 (111 in New Zealand) if anyone is unwell, and stay out until a carbon monoxide meter shows it has cleared.$t$,
+       ARRAY[$t$Fit respirators and keep on working$t$, $t$Open a window and check the VOC meter$t$, $t$Get everyone out into the fresh air$t$, $t$Go in and switch the generator off$t$], 2, $t$Engine exhaust contains carbon monoxide, which you can't see or smell. Get out first. Call 000 (111 in New Zealand) if anyone is unwell, and stay out until the engine is off and a calibrated meter, read from the doorway, shows the same level as the fresh air outside.$t$,
        $t$A petrol generator is running inside an enclosed space and VOC readings are spiking. What is the first move?$t$,
        ARRAY[$t$Issue respirators and carry on$t$, $t$Rotate workers every ten minutes$t$, $t$Shut off the source, ventilate$t$, $t$Add more air movers inside$t$], 2, $t$The hierarchy of controls puts removing the source first and PPE last.$t$)
     ) AS v(ref, old_question, old_options, old_correct, old_why, new_question, new_options, new_correct, new_why);
