@@ -53,8 +53,8 @@
           "options": [
             "200 ppm as an 8-hour average",
             "6,000 ppm as an 8-hour average",
-            "140 ppm with no scheduled change",
-            "30 ppm as an 8-hour average, reducing to 20 ppm effective 2026"
+            "140 ppm as an 8-hour average",
+            "20 ppm as an 8-hour average"
           ],
           "correctIndex": 3,
           "points": 1,

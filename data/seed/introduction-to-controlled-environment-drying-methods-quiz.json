@@ -135,7 +135,7 @@
           "correctIndex": 3,
           "points": 1,
           "sourceRef": "M5 \u2014 Module 5: Special Considerations",
-          "sourceQuote": "Switch your primary moisture removal to desiccant dehumidification, which performs reliably in cold conditions, and use propane or electric heating to keep the contained drying zone above 15 degrees Celsius.",
+          "sourceQuote": "Switch your primary moisture removal to desiccant dehumidification, which performs reliably in cold conditions, and use electric heating to keep the contained drying zone above 15 degrees Celsius.",
           "explanation": "Refrigerant units struggle in near-zero temperatures, while desiccant dehumidification performs reliably in the cold."
         },
         {

@@ -98,18 +98,18 @@
           "explanation": "A pump running outside its rated flow produces an invalid sample, so the lab's spore count per cubic metre would be wrong."
         },
         {
-          "questionText": "A petrol generator is running inside an enclosed space and VOC readings are spiking. What is the first move?",
+          "questionText": "You find a petrol generator running inside an enclosed space. What is the first move?",
           "options": [
-            "Issue respirators and carry on",
-            "Rotate workers every ten minutes",
-            "Shut off the source, ventilate",
-            "Add more air movers inside"
+            "Fit respirators and keep on working",
+            "Open a window and check the VOC meter",
+            "Get everyone out into the fresh air",
+            "Go in and switch the generator off"
           ],
           "correctIndex": 2,
           "points": 1,
           "sourceRef": "M4 — Module 4: Safety Measures and Protocols for Handling Poor Air Quality",
-          "sourceQuote": "If a client has been running a petrol-powered generator inside an enclosed space and VOC levels are spiking on your meter, the first move is to kill the source and ventilate, not to hand everyone a respirator and carry on.",
-          "explanation": "The hierarchy of controls puts removing the source first and PPE last."
+          "sourceQuote": "Get everyone who can walk out into fresh air first, and don't go back in to switch the engine off.",
+          "explanation": "Engine exhaust contains carbon monoxide, which you can't see or smell. Get out first. Call 000 (111 in New Zealand) if anyone is unwell, and stay out until a carbon monoxide meter shows it has cleared."
         },
         {
           "questionText": "None of your crew has been formally fit-tested for respirators. What does the lesson say should happen?",
