@@ -5,9 +5,11 @@
 -- and saved after it would put the earlier wording back.
 -- Changes only lms_lessons.content_body (23 passages in 18 lessons), one question in the
 -- introduction-to-monitoring-air-quality-on-the-job-site knowledge check, and one sentence of the
--- introduction-to-applied-structural-drying description, plus up to three truck-mount study cards
--- (lms_lessons.resources) where the old carbon monoxide limit is present. No course hours, credits, enrolment, attempt or
--- learner progress row is touched, and the question id stays the same.
+-- introduction-to-applied-structural-drying description. No course hours, credits, enrolment,
+-- attempt or learner progress row is touched, and the question id stays the same.
+-- The truck-mount study cards that 14 may have changed are NOT put back. 14 changes only the cards
+-- it finds wrong, so nothing here could tell its own change from a card that was already right, and
+-- the only thing to restore is a carbon monoxide limit that is out of date.
 -- All-or-nothing: every module must hold one lesson with the old passage exactly once and its
 -- replacement not at all, and the question and description must match. Any other state of those
 -- stops the run and saves nothing, including a second run.
@@ -20,7 +22,6 @@ DECLARE
   has_new integer;
   done integer := 0;
   asked integer := 0;
-  cards integer := 0;
 BEGIN
   CREATE TEMP TABLE lesson_wording ON COMMIT DROP AS
     SELECT * FROM (VALUES
@@ -85,13 +86,13 @@ BEGIN
        $t$and use electric heating to keep the contained drying zone above 15 degrees Celsius. Never run a gas, LPG or other fuel-burning heater anywhere inside the building. It gives off carbon monoxide, which you cannot see or smell and which can kill.$t$,
        $t$and use propane or electric heating to keep the contained drying zone above 15 degrees Celsius.$t$),
       ('C2', 'introduction-to-monitoring-air-quality-on-the-job-site', 'e87b42d6-d5e0-416f-b0e2-6aaa0b8f6067'::uuid,
-       $t$If your 4-gas monitor shows CO at 0 ppm before you start a fuel-fired desiccant dehumidifier and 34 ppm thirty minutes later, treat it as exhaust getting into the work area. Get everyone out into fresh air, shut the unit down from outside, and air the space out. Nobody returns until the meter shows the gas has cleared, and the unit stays off until the exhaust problem is fixed. The workplace limit is 20 ppm averaged over eight hours in both Australia and New Zealand. If your monitor alarms, leave. Don't stay to watch the number.$t$,
+       $t$If your 4-gas monitor shows CO at 0 ppm before you start a fuel-fired desiccant dehumidifier and 34 ppm thirty minutes later, treat it as exhaust getting into the work area. Get everyone out into fresh air, shut the unit down from outside, and air the space out. Nobody returns until the meter, read from the doorway, shows the same level as the fresh air outside, and the unit stays off until the exhaust problem is fixed. The workplace limit is 20 ppm averaged over eight hours in both Australia and New Zealand. If your monitor alarms, leave. Don't stay to watch the number.$t$,
        $t$If your 4-gas monitor shows CO at 8 ppm before you start a desiccant dehumidifier and 34 ppm thirty minutes later, you know the exhaust is recirculating into the work area.$t$),
       ('C1', 'introduction-to-monitoring-air-quality-on-the-job-site', 'b93f1ce9-2b8b-40e7-b061-7e0998a6138a'::uuid,
        $t$Run a petrol-powered generator or a diesel desiccant in an enclosed or semi-enclosed space and CO can build to harmful levels faster than most techs expect, even with doors and windows open. Keep engines and fuel burners outdoors, with the exhaust well away from doors, windows and air intakes.$t$,
        $t$Run a petrol-powered generator or a diesel desiccant in a semi-enclosed space without adequate ventilation and CO can build to harmful levels faster than most techs expect.$t$),
       ('C1', 'introduction-to-monitoring-air-quality-on-the-job-site', '8981ea93-acec-4b00-9c96-d29cf21bd00d'::uuid,
-       $t$One hazard comes before all of these controls. If a petrol or diesel engine has been running in an enclosed space, assume carbon monoxide. It has no colour, smell or taste, a VOC meter does not measure it, and your usual respirator filters do not stop it. Get everyone who can walk out into fresh air first, and don't go back in to switch the engine off. If someone has collapsed inside, or the engine can't be shut off from outside, stay out, call 000 in Australia or 111 in New Zealand, and tell them you suspect carbon monoxide. Call the same number if anyone is unwell, and get anyone with even a headache checked by a doctor. Nobody goes back in until the engine is off and the space has been aired out from outside. Then test from the doorway with a calibrated carbon monoxide meter, keep it on you as you go in, and leave at once if the reading rises or it alarms.$t$,
+       $t$One hazard comes before all of these controls. If a petrol or diesel engine has been running in an enclosed space, assume carbon monoxide. It has no colour, smell or taste, a VOC meter does not measure it, and your usual respirator filters do not stop it. Get everyone who can walk out into fresh air first, and don't go back in to switch the engine off. If someone has collapsed inside, or the engine can't be shut off from outside, stay out, call 000 in Australia or 111 in New Zealand, and tell them you suspect carbon monoxide. Call the same number if anyone is unwell, and get anyone with even a headache checked by a doctor. Nobody goes back in until the engine is off, the space has been aired out from outside, and a calibrated carbon monoxide meter, read from the doorway by someone trained to use it, shows the same level as the fresh air outside. A reading that is only below the alarm, or below the 20 ppm daily limit, is not a clear result. If emergency services attended, wait until they say it is safe. Keep the meter on you as you go in, and leave at once if the reading rises or it alarms.$t$,
        $t$If a client has been running a petrol-powered generator inside an enclosed space and VOC levels are spiking on your meter, the first move is to kill the source and ventilate, not to hand everyone a respirator and carry on.$t$)
     ) AS v(ref, slug, module_id, old_text, new_text);
 
@@ -176,21 +177,5 @@ BEGIN
     RAISE EXCEPTION 'Stopped: C6 course description matched % rows, expected 1. Nothing was saved.', found;
   END IF;
 
-  -- Study cards in ccw-carsi-truckmount-operations. The live copy of these cards could not be read
-  -- beforehand and may not exist, so a card without the old words is left alone and never stops the run.
-  FOR r IN
-    SELECT * FROM (VALUES
-      ('e3b20007-0e5c-4b8a-9d3e-7a6f2c9b1d57'::uuid, $t$state the AU exposure standard (20 ppm)$t$, $t$state the AU exposure standard (30 → 20 ppm)$t$),
-      ('e3b20007-0e5c-4b8a-9d3e-7a6f2c9b1d57'::uuid, $t$The current CO exposure standard value — 20 ppm as an 8-hour TWA — and$t$, $t$The current CO exposure standard value — 30 ppm, reducing to 20 ppm in 2026 — and$t$),
-      ('e3b20003-0e5c-4b8a-9d3e-7a6f2c9b1d53'::uuid, $t$20 ppm CO as an 8-hour TWA, since 1 December 2026 (Safe Work Australia).$t$, $t$30 ppm CO as an 8-hour TWA, reducing to 20 ppm effective 2026 (Safe Work Australia).$t$)
-    ) AS v(lesson_id, old_text, new_text)
-  LOOP
-    UPDATE lms_lessons l SET resources = replace(l.resources::text, r.old_text, r.new_text)::jsonb
-      FROM lms_modules m JOIN lms_courses c ON c.id = m.course_id
-      WHERE l.id = r.lesson_id AND m.id = l.module_id AND c.slug = 'ccw-carsi-truckmount-operations'
-        AND position(r.old_text in l.resources::text) > 0;
-    GET DIAGNOSTICS found = ROW_COUNT;
-    cards := cards + found;
-  END LOOP;
-  RAISE NOTICE 'Lesson corrections: % passages, % quiz questions and % study cards changed, and one course description.', done, asked, cards;
+  RAISE NOTICE 'Lesson corrections: % passages and % quiz questions changed, and one course description. Study cards were left as they are.', done, asked;
 END $do$;

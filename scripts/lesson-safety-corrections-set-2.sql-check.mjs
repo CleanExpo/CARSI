@@ -164,7 +164,12 @@ const body = (module, side) =>
     .join('')}<p>End.</p>`;
 
 /** A fresh database holding the courses, the quiz, and an unrelated course and question. */
-async function seed(side = 'from', plainOptions = false, db = new PGlite()) {
+async function seed(
+  side = 'from',
+  plainOptions = false,
+  db = new PGlite(),
+  cardSides = [side, side]
+) {
   await db.exec(`
     DROP TABLE IF EXISTS lms_quiz_questions, lms_quizzes, lms_lessons, lms_modules, lms_courses;
     CREATE TABLE lms_courses (id uuid primary key, slug text unique, description text);
@@ -196,7 +201,13 @@ async function seed(side = 'from', plainOptions = false, db = new PGlite()) {
   await insert('lms_courses', [uuid(910), TRUCK, 'Truck']);
   for (const [i, card] of CARDS.entries()) {
     await insert('lms_modules', [uuid(911 + i), uuid(910)]);
-    await insert('lms_lessons', [card.lesson, uuid(911 + i), 'Unit', 'x', deck(card, side)]);
+    await insert('lms_lessons', [
+      card.lesson,
+      uuid(911 + i),
+      'Unit',
+      'x',
+      deck(card, cardSides[i]),
+    ]);
   }
   // Another lesson of the same course with the old words, which no file names.
   await insert('lms_lessons', [uuid(920), uuid(911), 'Other', 'x', deck(CARDS[0], 'from')]);
@@ -290,15 +301,31 @@ for (const [name, sql] of [
 
 const before = await snapshot(await seed('from'));
 const after = await snapshot(await seed('to'));
+// The undo never touches the study cards, so they stay corrected.
+const undone = await snapshot(await seed('from', false, new PGlite(), ['to', 'to']));
 const db = await seed();
 expect('14 runs', await run(db, fwd), 'ran');
 expect('14 changes its passages and questions and nothing else', (await snapshot(db)) === after);
 expect('14 a second time stops', await run(db, fwd), 'stopped');
 expect('the second run saved nothing', (await snapshot(db)) === after);
 expect('15 runs', await run(db, back), 'ran');
-expect('15 restores everything exactly', (await snapshot(db)) === before);
+expect('15 restores everything but the study cards', (await snapshot(db)) === undone);
 expect('15 a second time stops', await run(db, back), 'stopped');
-expect('the second undo saved nothing', (await snapshot(db)) === before);
+expect('the second undo saved nothing', (await snapshot(db)) === undone);
+expect('15 does not name the study cards', /resources =|e3b2000/.test(back), false);
+// Cards that were already right before 14 must still be right after 14 and its undo.
+for (const sides of [
+  ['to', 'to'],
+  ['to', 'from'],
+  ['from', 'to'],
+]) {
+  const mixed = await seed('from', false, new PGlite(), sides);
+  expect(
+    `14 then 15 leave the study cards right when they start ${sides.join(' and ')}`,
+    [await run(mixed, fwd), await run(mixed, back), (await snapshot(mixed)) === undone],
+    ['ran', 'ran', true]
+  );
+}
 // The live cards may be missing or already different: the run must go on and leave them alone.
 for (const [label, value] of [
   ['are missing', null],
