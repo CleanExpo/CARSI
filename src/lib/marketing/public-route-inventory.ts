@@ -160,7 +160,7 @@ export const PUBLIC_STATIC_ROUTE_FILE_COUNT = PUBLIC_ROUTE_FAMILIES.reduce(
 );
 
 /** Whole-app `page.tsx` count (public + auth + dashboard + admin + coaching). */
-export const SITE_TOTAL_PAGE_FILE_COUNT = 182;
+export const SITE_TOTAL_PAGE_FILE_COUNT = 189;
 
 export const NON_PUBLIC_PAGE_FILE_COUNT =
   SITE_TOTAL_PAGE_FILE_COUNT - PUBLIC_STATIC_ROUTE_FILE_COUNT;
