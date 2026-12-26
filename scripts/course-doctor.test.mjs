@@ -343,6 +343,7 @@ const PLANTS = {
     },
     path: D(s, 'v1-draft/zz-plant.md'),
   }),
+  'check:life-safety': (s) => ({ files: { [`public/courses/${s}/zz-plant.md`]: 'Isolate the affected circuit at the board and confirm it is dead.\n' }, path: `public/courses/${s}/zz-plant.md` }),
   'check:draft-content': () => ({ files: { 'data/courses/zz-empty-course/readme.txt': 'a course with no draft lessons\n' }, path: null, slug: 'zz-empty-course' }),
 };
 // Plants that are not placed under the target slug, so a sibling control does not apply.

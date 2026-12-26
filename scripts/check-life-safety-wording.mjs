@@ -2,7 +2,7 @@
 /**
  * Life-safety wording guard: `npm run check:life-safety`.
  *
- * Reads every course in this repository together (lessons, quizzes, field cards, diagrams and the
+ * Reads every course in this repository together, drafts included (lessons, quizzes, field cards, diagrams and the
  * practice activities) for instructions that could kill someone who followed them exactly. It exists
  * because a published course told technicians to isolate a circuit and confirm it dead themselves,
  * while CARSI's own safety course says a licensed electrician must. Each course had passed its own
@@ -33,8 +33,9 @@ export const RULES = [
     id: 'switchboard-cover',
     why: 'Only a licensed electrician opens a switchboard. Stay away from one that water may have reached.',
     fault: (t) =>
-      /\b(pull|take|remov\w*|open\w*|lift\w*|unscrew\w*)\b[^.]{0,40}\b(switchboard|fuse box|meter box)\b|\bcover off\b[^.]{0,20}\bboard\b/i.test(t) &&
-      !/electrician|\bnever\b|do not|don't/i.test(t),
+      /\b(pull|take|remov\w*|open\w*|lift\w*|unscrew\w*)\b[^.]{0,40}\b(switchboard|fuse box|meter box)\b|\bcover off\b[^.]{0,20}\bboard\b/i.test(
+        t
+      ) && !/electrician|\bnever\b|do not|don't/i.test(t),
   },
   {
     id: 'ozone-respirator',
@@ -54,9 +55,13 @@ export const RULES = [
     id: 'fuel-heater-indoors',
     why: 'A gas or propane heater used for drying makes carbon monoxide. Say where it stands, how the exhaust leaves and what to do if an alarm sounds.',
     fault: (t) =>
-      /\b(propane|LPG|(?<!unflued )gas)\b[^.]{0,20}\bheat(er|ers|ing)?\b|\bdirect[- ]fired\b/i.test(t) &&
+      /\b(propane|LPG|(?<!unflued )gas)\b[^.]{0,20}\bheat(er|ers|ing)?\b|\bdirect[- ]fired\b/i.test(
+        t
+      ) &&
       /\bdry(ing|ers?|s)?\b/i.test(t) &&
-      !/carbon monoxide|\bCO\b|outside|outdoors|exhaust|\bnever\b|dangerous/i.test(t),
+      !/carbon monoxide|\bCO\b|\bno (gas|propane|LPG)\b|outside|outdoors|exhaust|\bnever\b|dangerous/i.test(
+        t
+      ),
   },
   {
     id: 'engine-indoors',
@@ -88,7 +93,11 @@ const plain = (s) =>
     .trim();
 
 /** One passage per paragraph, list item, table row or line, so a caution elsewhere excuses nothing. */
-const paragraphs = (s) => s.split(/<\/(?:p|li|tr|h\d|text|desc)>|\r?\n/i).map(plain).filter(Boolean);
+const paragraphs = (s) =>
+  s
+    .split(/<\/(?:p|li|tr|h\d|text|desc)>|\r?\n/i)
+    .map(plain)
+    .filter(Boolean);
 
 /**
  * Passages in a parsed JSON file. A quiz question is read as what it teaches (question, right answer
@@ -154,6 +163,7 @@ if (isEntryPoint(import.meta.url)) {
   const root = join(here, '..');
   const paths = [
     ...walk(join(root, 'data', 'seed'), /\.json$/),
+    ...walk(join(root, 'data', 'courses'), /\.(json|md)$/),
     ...walk(join(root, 'public', 'courses'), /\.(md|svg|vtt|html)$/),
     join(root, 'src', 'lib', 'lms', 'interactive-experience-data.ts'),
   ];
@@ -167,7 +177,9 @@ if (isEntryPoint(import.meta.url)) {
   const { fresh, fixed } = compareWithKnown(faults, known);
 
   for (const k of fixed) {
-    console.log(`Fixed since it was listed, remove from life-safety-known.json: ${k.file} (${k.rule})`);
+    console.log(
+      `Fixed since it was listed, remove from life-safety-known.json: ${k.file} (${k.rule})`
+    );
   }
   if (fresh.length > 0) {
     console.error(`\n✖ Life-safety wording: ${fresh.length} new fault(s)\n`);
