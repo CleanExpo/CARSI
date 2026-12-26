@@ -318,6 +318,11 @@
         "readOn": "27/12/2026"
       },
       {
+        "label": "Safe Work Australia, Asbestos: WHS duties",
+        "url": "https://www.safeworkaustralia.gov.au/safety-topic/hazards/asbestos/whs-duties",
+        "readOn": "27/12/2026"
+      },
+      {
         "label": "Safe Work Australia, Duties of a PCBU",
         "url": "https://www.safeworkaustralia.gov.au/law-and-regulation/duties-under-whs-laws/duties-pcbu",
         "readOn": "11/12/2026"
@@ -665,6 +670,11 @@
       {
         "label": "Health New Zealand, Cleaning up a flooded home (HE2949)",
         "url": "https://healthed.govt.nz/cdn/shop/files/HE2949_Cleaning_up_a_flooded_home.pdf",
+        "readOn": "27/12/2026"
+      },
+      {
+        "label": "Safe Work Australia, Asbestos: WHS duties",
+        "url": "https://www.safeworkaustralia.gov.au/safety-topic/hazards/asbestos/whs-duties",
         "readOn": "27/12/2026"
       }
     ]
