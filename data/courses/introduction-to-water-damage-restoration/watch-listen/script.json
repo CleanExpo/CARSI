@@ -25,7 +25,7 @@
       {
         "img": "15",
         "key": "No quick looks",
-        "say": "And no quick looks under the house, in the roof, or behind old sheeting. Those places need a plan first."
+        "say": "And no quick looks under the house, in the roof, or behind old sheeting. Stay out until they have been checked."
       }
     ],
     "listen": [
@@ -33,7 +33,7 @@
       "There are three questions to ask at the door. What's wet? What's near the power? And where did the water come from? If the switchboard, wiring or power points might have been wet, you stay out until a licensed electrician says it's safe. That includes the roof space. Water up there can reach wiring you can't see. And if you smell gas, get out.",
       "The third question tells you what to wear. Clean water from a tap still means gloves and eye protection. Water from a washing machine can mean a coverall too, and a P2 respirator if you'll be spraying it or stirring it into the air. Sewage or floodwater means everything: coverall, rubber boots, sealed goggles, P2 and waterproof gloves. The amount doesn't matter. A toilet that's backed up, even a little bit, is still sewage.",
       "Some places need more than gear. A tight space under a house can be a confined space, so stay out until a competent person has checked it. If it is one, you need a permit, and someone outside who stays there and watches. Old wall sheeting can hold asbestos. In Australia, be suspicious of anything built or renovated before 1990, and still check up to the ban at the end of 2003. In New Zealand, before the year 2000. If you're not sure, don't cut it or break it. Get it tested.",
-      "If someone's hurt, don't become the second one. Don't touch a person who may still be live, and don't crawl in after them. Call 000 in Australia, or 111 in New Zealand. Then tell your supervisor. A death, a serious injury, or a dangerous incident has to be reported to the regulator straight away, and the scene left alone except to help someone or make it safe. After any electric shock, get a medical check, even if you feel fine. It may need reporting too."
+      "If someone's hurt, stay out of the danger yourself. Don't touch a person who may still be live, and don't crawl in after them. Call 000 in Australia, or 111 in New Zealand. Then tell your supervisor. A death, a serious injury, or a dangerous incident has to be reported to the regulator straight away, and the scene left alone except to help someone or make it safe. After any electric shock, get a medical check, even if you feel fine. It may need reporting too."
     ]
   },
   "2": {
@@ -90,7 +90,7 @@
       {
         "img": "33",
         "key": "Keep the weather out",
-        "say": "If it came through the roof, the hole has to be covered before you dry. That is work at height, so it goes to people trained and equipped for it. Do not go up on a wet roof yourself."
+        "say": "If it came through the roof, the hole has to be covered before you dry. That is work at height, so it goes to people trained and equipped for it. Do not go up on the roof yourself."
       },
       {
         "img": "34",
@@ -128,7 +128,7 @@
       {
         "img": "43",
         "key": "Deep water: pump",
-        "say": "If the water is deep, use a pump. Run petrol and diesel pumps outside, well away from doors and windows. They make carbon monoxide. It can kill, and you cannot smell it."
+        "say": "Deep water? Ask first, then pump. Run petrol and diesel pumps outside, well away from doors and windows. They make carbon monoxide. It can kill, and you cannot smell it."
       },
       {
         "img": "44",
@@ -160,8 +160,8 @@
       },
       {
         "img": "52",
-        "key": "Clean water only. Aim along the wall.",
-        "say": "If there is sewage, floodwater or mould, no fans until your supervisor says so. Otherwise, point the air mover at a low angle along the wall, so the air runs along where the wall meets the floor."
+        "key": "Sewage, flood or mould? Ask first.",
+        "say": "If there is sewage, floodwater, mould or broken old sheeting, no fans until your supervisor says so. Otherwise, point the air mover at a low angle along the wall, so the air runs along where the wall meets the floor."
       },
       {
         "img": "53",
@@ -221,9 +221,9 @@
       "Monitoring, drying goals and documentation. When someone's sick, you take their temperature more than once. One number tells you how they are now. A few numbers tell you if they're getting better. Moisture readings work the same way.",
       "Start with the goal. Find the same material somewhere in the building that stayed dry, and measure it with the same meter. That's what dry looks like in this house, at this time of year. It might be different next door. So don't borrow a number from your last job.",
       "Then go back each day to the same marked spots. Read the moisture, and read the air as well: the temperature and humidity in the wet area, in a dry area, and outside. Put them side by side with yesterday's.",
-      "Now, what's the trend telling you? If it's falling, leave the set-up as it is and keep checking. If it's stopped, ask why. Did someone turn a machine off, or open a window? Is the hose blocked? Is there wet material behind that you haven't found? Is the source leaking again? Change something, write down what you changed, and see what happens tomorrow.",
+      "Now, what's the trend telling you? If it's falling, leave the set-up as it is and keep checking. If it's stuck above your goal, ask why. Did someone turn a machine off, or open a window? Is the hose blocked? Is there wet material behind that you haven't found? Is the source leaking again? Change something, write down what you changed, and see what happens tomorrow.",
       "Here's day seven of a job. The goal's twelve per cent. Every spot is there, except one corner, at fourteen. The owner's tired of the noise and wants the machines gone. It's tempting. But that corner is still drying, and if it gets sealed up, it can stay damp where no one can see it. So you explain it, show them the numbers, and keep that corner going.",
-      "Closing up walls has its own check. Queensland's building regulator tells contractors that timber framing should be below sixteen per cent before new linings go on. New Zealand building research guidance says below twenty. Those are limits for lining a wall in that country, and they don't replace your drying goal. Go by whichever number is lower.",
+      "Closing up walls has its own check. Queensland's building regulator tells contractors that timber framing should be below sixteen per cent before new linings go on. New Zealand building research guidance says below twenty. Those are limits for lining a wall in that country, and you still need to meet your drying goal as well.",
       "Finish with final readings, final photos and a sign-off. Someone should be able to open that file in two years, and see that it was dry, and how you knew."
     ]
   },
@@ -297,7 +297,7 @@
     "listen": [
       "Drying calculations and equipment sizing. Say you're cooking for a crowd. You don't guess. You count the people, think about how hungry they are, then decide how much to make. Sizing equipment is the same. Measure first, then choose, then check if you got it right.",
       "Let's measure a room together. A kitchen and dining area, nine metres long and five metres wide. Nine times five is forty five square metres of floor. The ceiling's two point four metres high. Forty five times two point four is a hundred and eight cubic metres of air. Those two numbers do different jobs.",
-      "The floor and wall area help you plan air movers, because they work on surfaces. If the water's only on the floor, that's one answer. If it's gone up the walls as well, there's more wet surface, so you'll need more air. The volume helps you choose the dehumidifier, because it works on the air. A soaked room needs more than a damp one the same size.",
+      "The floor and wall area help you plan air movers, because they work on surfaces. If the water's only on the floor, that's one answer. If it's gone up the walls as well, there's more wet surface, so you'll need more air movers. The volume helps you choose the dehumidifier, because it works on the air. A soaked room needs more than a damp one the same size.",
       "Use the method in your written lesson and the maker's figures for the machine you've got. Treat the answer as a starting point. Be careful with the number on the box, too. Makers often test in hot, humid air. In a cool house in winter, the same machine can take out a lot less.",
       "Then walk the room. Is there an island bench in the way? A nook around a corner? A hallway? Add air where it isn't reaching. But don't run every machine off one circuit.",
       "Now the part people get wrong. It's day three, and the numbers have stopped moving. The easy thing is to bring another dehumidifier. Before you do, check the simple things. Is a window open? Is a door letting in damp air? Is something still leaking, or still wet behind a cabinet? More machines won't fix any of those.",
