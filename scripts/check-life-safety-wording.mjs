@@ -138,7 +138,7 @@ if (isEntryPoint(import.meta.url)) {
   const root = join(here, '..');
   const paths = [
     ...walk(join(root, 'data', 'seed'), /\.json$/),
-    ...walk(join(root, 'public', 'courses'), /\.(md|svg|vtt)$/),
+    ...walk(join(root, 'public', 'courses'), /\.(md|svg|vtt|html)$/),
     join(root, 'src', 'lib', 'lms', 'interactive-experience-data.ts'),
   ];
   const files = paths.map((p) => ({ file: relative(root, p), text: readFileSync(p, 'utf8') }));

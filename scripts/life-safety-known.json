@@ -80,6 +80,21 @@
       "rule": "carbon-monoxide-limit",
       "file": "data/seed/assessment-drafts/ccw-carsi-truckmount-operations.quizzes.json",
       "quote": "What is the Australian workplace exposure standard for carbon monoxide taught in this course? 30 ppm as an 8-hour averag"
+    },
+    {
+      "rule": "carbon-monoxide-limit",
+      "file": "public/courses/ccw-carsi-truckmount/course-pack.html",
+      "quote": "Carbon monoxide is the killer hazard. Petrol exhaust in/near an enclosed space kills in minutes — park outdoors, route e"
+    },
+    {
+      "rule": "carbon-monoxide-limit",
+      "file": "public/courses/ccw-carsi-truckmount/course-pack.html",
+      "quote": "Australian workplace exposure standard: 30 ppm CO (8-hr TWA), reducing to 20 ppm effective 2026 (Safe Work Australia)."
+    },
+    {
+      "rule": "carbon-monoxide-limit",
+      "file": "public/courses/ccw-carsi-truckmount/course-pack.html",
+      "quote": "A9 CO exposure standard current value (30 ppm, reducing to 20 ppm in 2026) and alarm setpoint (35 ppm) Safe Work Austral"
     }
   ]
 }
