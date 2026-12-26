@@ -44,7 +44,7 @@ export default async function SubscribeSuccessPage({
           linkClassName="font-semibold text-[#00F5FF] underline underline-offset-2"
         />
         <Link
-          href="/subscribe"
+          href="/membership"
           className="w-full rounded-sm border border-white/[0.08] py-3 font-mono text-sm font-semibold text-white/80 transition-colors hover:border-white/20 hover:text-white"
         >
           Back to membership
