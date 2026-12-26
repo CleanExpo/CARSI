@@ -59,12 +59,12 @@ export const PPE_RESPIRATORY = experience(
         },
         {
           prompt:
-            'You cover the filters and breathe in. The mask pulls in, then slowly slides back. What now?',
+            'You cup both hands over the respirator and breathe in. You feel air leaking in beside your nose. What now?',
           choices: [
             {
               id: 'start',
-              label: 'It pulled in, so start work',
-              feedback: 'It has to pull in and stay in. Sliding back means air is leaking in.',
+              label: 'It is only a little air, so start work',
+              feedback: 'Any air you feel coming in at the edge has not been through the filter.',
             },
             {
               id: 'tight',
@@ -74,7 +74,8 @@ export const PPE_RESPIRATORY = experience(
             },
             {
               id: 'refit',
-              label: 'Refit the straps and check again. No seal, no entry.',
+              label:
+                'Press the nose clip to shape, refit the straps and check again. No seal, no entry.',
               correct: true,
               feedback: 'Right. Adjust, check again, and only go in once it holds.',
             },
@@ -222,7 +223,7 @@ export const PPE_EYES = experience(
       items: [
         'Go and have the eye examined, and take the label or safety data sheet',
         'Start rinsing with cool running water and call out for help',
-        'Keep rinsing for 20 minutes, even if it starts to feel better',
+        'Finish the full 20 minutes of rinsing, even if it feels better',
         'While the water runs, a workmate calls for urgent medical help',
       ],
       correctOrder: [1, 3, 2, 0],
@@ -457,7 +458,7 @@ export const PPE_BODY = experience(
     {
       id: 'overlap',
       type: 'knowledge',
-      title: 'Check the idea: roof tiles',
+      title: 'Check the idea: glove and sleeve',
       xp: 10,
       prompt: 'You are suited up for a sewage job. Where does the glove go?',
       options: [
@@ -468,7 +469,7 @@ export const PPE_BODY = experience(
       correctId: 'over',
       successFeedback:
         'Yes. The glove overlaps the cuff, and tape closes the join. Asbestos work is different: there the cuff goes over the glove.',
-      incorrectFeedback: 'Think of roof tiles. You want the join covered, with no bare wrist.',
+      incorrectFeedback: 'Picture reaching forward. You want the join covered, with no bare wrist.',
     },
     {
       id: 'suit-off',
@@ -504,7 +505,7 @@ export const PPE_LAYERING = experience(
       xp: 20,
       prompt: 'You are heading into a contaminated subfloor. Put the steps in order.',
       items: [
-        'Goggles on, sitting flat above the respirator',
+        'Goggles on, flat on your face and clear of the respirator seal',
         'Gloves on, over the sleeve cuffs',
         'Boots on',
         'Respirator on bare skin, then the fit check',
@@ -554,7 +555,7 @@ export const PPE_LAYERING = experience(
       items: [
         'Goggles off by the strap',
         'Wash your hands and face',
-        'Roll the suit and outer gloves off, inside out',
+        'Roll the suit and outer gloves off, inside out, and leave dirty boots there',
         'Clean your hands',
         'Move to clean air and take the respirator off by its straps',
         'Wipe or gently rinse off the heavy dirt',

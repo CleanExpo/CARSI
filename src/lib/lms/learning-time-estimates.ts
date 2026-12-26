@@ -20,10 +20,10 @@ const FASTER = { wordsPerMinute: 230, minutesPerQuestion: 1.5 };
 const SLOWER = { wordsPerMinute: 180, minutesPerQuestion: 1.85 };
 
 const LESSON_WORDS: Record<string, number> = {
-  'introduction-to-advanced-drying-equipment-and-methods': 6324,
+  'introduction-to-advanced-drying-equipment-and-methods': 6358,
   'introduction-to-applied-structural-drying': 6337,
   'introduction-to-basic-carpet-cleaning-and-drying': 5707,
-  'introduction-to-odour-control-and-removal-techniques': 6278,
+  'introduction-to-odour-control-and-removal-techniques': 6413,
   'introduction-to-safety-procedures-for-water-damage-work': 5220,
   'introduction-to-structural-drying-concepts': 8121,
   'introduction-to-using-personal-protective-equipment': 5452,
