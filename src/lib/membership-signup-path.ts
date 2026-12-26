@@ -1,18 +1,24 @@
 /**
  * Logged-out "Start membership" flow. A buyer with no session used to be sent to `/login`,
  * a dead end for anyone without an account. They now go to `/register` with `next` pointing
- * back at `/subscribe`; the register form sees that target and starts the membership checkout
+ * back at the membership enrol path; the register form sees that target and starts the membership checkout
  * as the newly created user, so the Stripe session (and the entitlement it grants) carries
- * that user's id. Signing in instead keeps the same `next`, returning the buyer to `/subscribe`.
+ * that user's id. Signing in instead keeps the same `next`, returning the buyer to the membership flow.
  */
 
-/** Full membership story and grace banners. */
-export const MEMBERSHIP_PATH = '/subscribe';
+import { YEARLY_MEMBERSHIP_ENROL_HREF, YEARLY_MEMBERSHIP_HREF } from '@/lib/membership-marketing';
+
+/** Full membership marketing landing (plan, library, checkout block). */
+export const MEMBERSHIP_PATH = YEARLY_MEMBERSHIP_HREF;
 
 /** Canonical Stripe checkout entry (campaign links). */
-export const MEMBERSHIP_ENROL_PATH = '/membership/enrol';
+export const MEMBERSHIP_ENROL_PATH = YEARLY_MEMBERSHIP_ENROL_HREF;
 
-const MEMBERSHIP_RESUME_PATHS = new Set([MEMBERSHIP_PATH, MEMBERSHIP_ENROL_PATH]);
+const MEMBERSHIP_RESUME_PATHS = new Set([
+  MEMBERSHIP_PATH,
+  MEMBERSHIP_ENROL_PATH,
+  '/subscribe',
+]);
 
 /** Where a logged-out visitor goes when they click Start yearly membership. */
 export function membershipSignupPath(): string {

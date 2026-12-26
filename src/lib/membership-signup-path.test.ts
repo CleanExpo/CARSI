@@ -17,7 +17,8 @@ describe('membership signup path', () => {
     expect(membershipSignupPath()).toBe('/register?next=%2Fmembership%2Fenrol');
   });
 
-  it('resumes checkout for /subscribe and /membership/enrol', () => {
+  it('resumes checkout for /membership, /subscribe, and /membership/enrol', () => {
+    expect(isMembershipCheckoutResume('/membership')).toBe(true);
     expect(isMembershipCheckoutResume('/subscribe')).toBe(true);
     expect(isMembershipCheckoutResume('/membership/enrol')).toBe(true);
     expect(isMembershipCheckoutResume('/subscribe?checkout=cancelled')).toBe(true);
@@ -59,7 +60,7 @@ describe('membership signup path', () => {
 
   it('the membership CTA no longer routes a 401 to /login', () => {
     const cta = readFileSync(
-      join(process.cwd(), 'app/(public)/subscribe/SubscribeCta.tsx'),
+      join(process.cwd(), 'src/components/membership/SubscribeCta.tsx'),
       'utf8'
     );
     expect(cta).toContain('membershipSignupPath()');
