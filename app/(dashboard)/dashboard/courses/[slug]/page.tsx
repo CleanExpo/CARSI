@@ -14,6 +14,11 @@ import { getOnboardingLearnPath } from '@/lib/onboarding/navigation';
 import { getEnrollmentsForStudent } from '@/lib/server/learner-dashboard-data';
 import { findEnrolledCoursePrerequisiteBlock } from '@/lib/server/course-prerequisites';
 import { isEnrollmentCompleted } from '@/lib/lms/enrollment-completion';
+import {
+  MEMBER_COURSE_DETAIL_HINT,
+  MEMBER_COURSE_INCLUDED_LABEL,
+} from '@/lib/lms/member-catalogue-ux';
+import { getEntitlements } from '@/lib/server/entitlements';
 import { getServerSessionClaims } from '@/lib/server/session-server';
 import { getCourse, generateMetadata } from '../../../../(public)/courses/[slug]/page';
 
@@ -67,6 +72,12 @@ export default async function DashboardCourseDetailPage({
     ? getOnboardingLearnPath(course.slug, enrollment.last_lesson_id)
     : getOnboardingLearnPath(course.slug);
   const priceNum = parseFloat(course.price_aud);
+  const entitlements =
+    claims && process.env.DATABASE_URL?.trim()
+      ? await getEntitlements(claims.sub)
+      : { hasActiveMembership: false };
+  const memberCoversCourse =
+    entitlements.hasActiveMembership && !course.is_free && !(priceNum === 0);
   const description =
     course.short_description ?? course.description?.slice(0, 280) ?? null;
   const syllabus = (course.syllabus ?? []).map((m) => ({
@@ -137,17 +148,23 @@ export default async function DashboardCourseDetailPage({
 
         <aside className="space-y-4 lg:sticky lg:top-6 lg:self-start">
           <div className="rounded-xl border border-slate-200 bg-white p-5">
-            <p className="text-2xl font-semibold text-slate-900">
-              {course.is_free || priceNum === 0 ? 'Free' : `$${priceNum.toFixed(0)}`}
-            </p>
+            {memberCoversCourse ? (
+              <p className="text-lg font-semibold text-[#146fc2]">{MEMBER_COURSE_INCLUDED_LABEL}</p>
+            ) : (
+              <p className="text-2xl font-semibold text-slate-900">
+                {course.is_free || priceNum === 0 ? 'Free' : `$${priceNum.toFixed(0)}`}
+              </p>
+            )}
             <p className="mt-1 text-sm text-slate-500">
-              {action === 'enrol'
-                ? 'Enrol to start this course.'
-                : action === 'start'
-                  ? 'Enrolled. Not started.'
-                  : action === 'continue'
-                    ? `${enrollment?.completion_percentage ?? 0}% complete`
-                    : 'Course completed'}
+              {memberCoversCourse && action === 'enrol'
+                ? MEMBER_COURSE_DETAIL_HINT
+                : action === 'enrol'
+                  ? 'Enrol to start this course.'
+                  : action === 'start'
+                    ? 'Enrolled. Not started.'
+                    : action === 'continue'
+                      ? `${enrollment?.completion_percentage ?? 0}% complete`
+                      : 'Course completed'}
             </p>
             <div className="mt-5">
               {prerequisiteBlock && prerequisiteBlock.prerequisites.length > 0 ? (
