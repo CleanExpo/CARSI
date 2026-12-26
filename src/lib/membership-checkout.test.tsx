@@ -30,7 +30,7 @@ import { CONSENT_NOTICE_VERSION, CONSENT_STORAGE_KEY } from '@/lib/analytics/con
 import { markGa4Configured } from '@/lib/analytics/ga4-client';
 import { ApiClientError } from '@/lib/api/client';
 
-import { SubscribeCta } from '../../app/(public)/subscribe/SubscribeCta';
+import { SubscribeCta } from '@/components/membership/SubscribeCta';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -41,7 +41,12 @@ let gtagCalls: unknown[][];
 const realLocation = window.location;
 // The page the membership button is on. GA4 sends only from a counted page (P1-5), as a real
 // visitor's window.location always carries a pathname.
-const nav = { href: '', origin: 'https://carsi.example.test', pathname: '/subscribe', search: '' };
+const nav = {
+  href: '',
+  origin: 'https://carsi.example.test',
+  pathname: '/membership/enrol',
+  search: '',
+};
 
 const checkoutEvents = () =>
   gtagCalls.filter((c) => c[0] === 'event' && c[1] === 'membership_checkout_started');
@@ -61,7 +66,7 @@ beforeEach(() => {
     gtagCalls.push(a);
   };
   nav.href = '';
-  nav.pathname = '/subscribe';
+  nav.pathname = '/membership/enrol';
   Object.defineProperty(window, 'location', { configurable: true, value: nav });
   container = document.createElement('div');
   document.body.appendChild(container);
@@ -95,7 +100,7 @@ function setValue(name: string, value: string) {
 async function registerFromSubscribe() {
   // The resumed checkout runs on the register page itself.
   nav.pathname = '/register';
-  mocks.params = new URLSearchParams('next=%2Fsubscribe');
+  mocks.params = new URLSearchParams('next=%2Fmembership%2Fenrol');
   act(() => root.render(createElement(RegisterForm)));
   act(() => {
     setValue('fullName', 'Test Buyer');
@@ -178,10 +183,10 @@ describe('membership_checkout_started — the shared checkout boundary', () => {
     expect(checkoutEvents()).toHaveLength(0);
   });
 
-  it('a guest whose resumed checkout fails fires nothing and lands on /subscribe', async () => {
+  it('a guest whose resumed checkout fails fires nothing and lands on /membership/enrol', async () => {
     mocks.post.mockRejectedValue(new Error('checkout unavailable'));
     await registerFromSubscribe();
-    expect(nav.href).toBe('/subscribe');
+    expect(nav.href).toBe('/membership/enrol');
     expect(checkoutEvents()).toHaveLength(0);
   });
 });
