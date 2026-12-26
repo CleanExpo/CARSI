@@ -5,7 +5,7 @@
 
 | Step | Number to write down |
 | --- | --- |
-| Before you start | Water source: clean, or contaminated? Lining checked for asbestos? |
+| Before you start | Water source: clean, or contaminated? Lining checked for asbestos? If it is found, stop: a licensed asbestos removalist takes over. |
 | 1. Air | Room and outside: dry-bulb, RH, g/kg, dew point |
 | 2. Target | Dew point below coldest surface; g/kg falling each visit; material finish line agreed |
 | 3. Equipment | Water per hour; circuit amps at 230 V |
