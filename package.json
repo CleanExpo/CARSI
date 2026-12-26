@@ -41,6 +41,8 @@
     "test:live-guards-fixtures": "node scripts/check-live-guards.fixture-test.mjs",
     "test:live-catalogue": "node scripts/check-live-catalogue.test.mjs && node scripts/live-catalogue-ci-summary.test.mjs",
     "verify:standards-claim": "node scripts/check-standards-claims.mjs --text",
+    "check:life-safety": "node scripts/check-life-safety-wording.mjs",
+    "test:life-safety": "node --test scripts/check-life-safety-wording.test.mjs",
     "check:standards-claims": "node scripts/check-standards-claims.mjs",
     "test:standards-claims": "node scripts/check-standards-claims.test.mjs",
     "check:au-english": "node scripts/check-au-english.mjs",

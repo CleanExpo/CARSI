@@ -1,0 +1,85 @@
+{
+  "note": "Faults found on 27/12/2026 and still to be corrected. Delete an entry when its wording is fixed. Never add one to get a build through.",
+  "faults": [
+    {
+      "rule": "ozone-limit",
+      "file": "data/seed/introduction-to-odour-control-and-removal-techniques-quiz.json",
+      "quote": "What is the Safe Work Australia workplace exposure standard for ozone that you verify with a calibrated meter? 0.1 ppm T"
+    },
+    {
+      "rule": "ozone-limit",
+      "file": "data/seed/introduction-to-odour-control-and-removal-techniques-quiz.json",
+      "quote": "The Safe Work Australia workplace exposure standard for ozone is 0.1 ppm as an eight-hour time-weighted average."
+    },
+    {
+      "rule": "carbon-monoxide-limit",
+      "file": "data/seed/ccw-truckmount-assessment.json",
+      "quote": "- **Gate A — Trainer pre-flight (BEFORE delivery).** The trainer must verify every model- and engine-specific safety-cri"
+    },
+    {
+      "rule": "carbon-monoxide-limit",
+      "file": "data/seed/ccw-truckmount-assessment.json",
+      "quote": "States that CO is odourless, colourless and lethal within minutes. Parks the vehicle outdoors with exhaust aimed away fr"
+    },
+    {
+      "rule": "power-isolation",
+      "file": "data/seed/introduction-to-water-extraction-methods-quiz.json",
+      "quote": "The owner says they turned off all the power points. What do you do? Confirm isolation at the switchboard. Standing wate"
+    },
+    {
+      "rule": "power-isolation",
+      "file": "data/seed/introduction-to-water-extraction-methods-quiz.json",
+      "quote": "You need the power isolated at the switchboard, confirmed by someone who actually knows what they are doing."
+    },
+    {
+      "rule": "carbon-monoxide-limit",
+      "file": "data/seed/courses-catalog.json",
+      "quote": "Australian workplace exposure standard: 30 ppm CO (8-hr TWA), reducing to 20 ppm effective 2026 (Safe Work Australia)."
+    },
+    {
+      "rule": "carbon-monoxide-limit",
+      "file": "data/seed/courses-catalog.json",
+      "quote": "The Australian workplace exposure standard is 30 ppm CO over an 8-hour period, reducing to 20 ppm effective 2026."
+    },
+    {
+      "rule": "carbon-monoxide-limit",
+      "file": "data/seed/courses-catalog.json",
+      "quote": "30 ppm CO as an 8-hour TWA, reducing to 20 ppm effective 2026 (Safe Work Australia). Note this is separate from the CO-m"
+    },
+    {
+      "rule": "carbon-monoxide-limit",
+      "file": "data/seed/courses-catalog.json",
+      "quote": "A9 CO exposure standard current value (30 ppm, reducing to 20 ppm in 2026) and alarm setpoint (35 ppm) Safe Work Austral"
+    },
+    {
+      "rule": "carbon-monoxide-limit",
+      "file": "data/seed/courses-catalog.json",
+      "quote": "The current CO exposure standard value — 30 ppm, reducing to 20 ppm in 2026 — and the alarm setpoint of 35 ppm, confirme"
+    },
+    {
+      "rule": "fuel-heater-indoors",
+      "file": "data/seed/introduction-to-controlled-environment-drying-methods-quiz.json",
+      "quote": "Switch your primary moisture removal to desiccant dehumidification, which performs reliably in cold conditions, and use "
+    },
+    {
+      "rule": "engine-indoors",
+      "file": "data/seed/introduction-to-monitoring-air-quality-on-the-job-site-quiz.json",
+      "quote": "A petrol generator is running inside an enclosed space and VOC readings are spiking. What is the first move? Shut off th"
+    },
+    {
+      "rule": "engine-indoors",
+      "file": "data/seed/introduction-to-monitoring-air-quality-on-the-job-site-quiz.json",
+      "quote": "If a client has been running a petrol-powered generator inside an enclosed space and VOC levels are spiking on your mete"
+    },
+    {
+      "rule": "carbon-monoxide-limit",
+      "file": "data/seed/ccw-truckmount.quizzes.json",
+      "quote": "What is the Australian workplace exposure standard for carbon monoxide? 30 ppm (8-hour TWA), reducing to 20 ppm from 202"
+    },
+    {
+      "rule": "carbon-monoxide-limit",
+      "file": "data/seed/assessment-drafts/ccw-carsi-truckmount-operations.quizzes.json",
+      "quote": "What is the Australian workplace exposure standard for carbon monoxide taught in this course? 30 ppm as an 8-hour averag"
+    }
+  ]
+}

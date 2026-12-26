@@ -350,6 +350,15 @@ jobs:
       - name: Standards-claim guard self-test
         run: npm run test:standards-claims
 
+      # Reads every course together for instructions that could kill someone who followed them
+      # exactly (power isolation, carbon monoxide, ozone). Known faults are in
+      # scripts/life-safety-known.json, which must only shrink.
+      - name: Life-safety wording guard
+        run: npm run check:life-safety
+
+      - name: Life-safety wording guard self-test
+        run: npm run test:life-safety
+
       # Course Standard v1 (docs/content/COURSE_STANDARD.md). Report-only for courses that have
       # not opted in; a course with meta.standard "v1" that drops below any floor fails here.
       # The self-test proves the audit still fails a below-floor v1 course and ignores the rest.

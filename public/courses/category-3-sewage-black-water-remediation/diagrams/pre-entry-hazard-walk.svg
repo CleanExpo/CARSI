@@ -12,9 +12,9 @@
 <text x="36.0" y="144" font-size="12" fill="#3e4c59">is inside.</text>
 <rect x="280.0" y="64" width="240.0" height="94" rx="8" fill="#f4f8fc" stroke="#1f5f8b" stroke-width="2"/>
 <text x="292.0" y="90" font-size="14" font-weight="700" fill="#1f2933">2. Make the power safe</text>
-<text x="292.0" y="112" font-size="12" fill="#3e4c59">Isolate at the board, confirm</text>
-<text x="292.0" y="128" font-size="12" fill="#3e4c59">dead, RCD on every lead, leads</text>
-<text x="292.0" y="144" font-size="12" fill="#3e4c59">tested and tagged.</text>
+<text x="292.0" y="112" font-size="12" fill="#3e4c59">Keep out until an electrician says</text>
+<text x="292.0" y="128" font-size="12" fill="#3e4c59">the power is off. RCD on every</text>
+<text x="292.0" y="144" font-size="12" fill="#3e4c59">lead, leads tested and tagged.</text>
 <rect x="536.0" y="64" width="240.0" height="94" rx="8" fill="#f4f8fc" stroke="#1f5f8b" stroke-width="2"/>
 <text x="548.0" y="90" font-size="14" font-weight="700" fill="#1f2933">3. Structure and slips</text>
 <text x="548.0" y="112" font-size="12" fill="#3e4c59">Sagging wet ceilings, soft</text>
