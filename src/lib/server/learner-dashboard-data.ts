@@ -1,6 +1,10 @@
 import { prisma } from '@/lib/prisma';
 import { normalizePublicAssetUrl } from '@/lib/remote-image';
-import { resolveLmsCourseCecHours } from '@/lib/server/course-cec-hours';
+import {
+  creditDate,
+  resolveEarnedCecHours,
+  resolveEnrollmentCecHours,
+} from '@/lib/server/course-cec-hours';
 import { getCecSubmissionsByEnrollmentIds } from '@/lib/server/iicrc-cec-submission';
 import { ACCESS_GRANTING_STATUS_LIST, isEnrolmentAccessAllowed } from '@/lib/server/enrollment-access';
 import { isEnrollmentCompleted } from '@/lib/lms/enrollment-completion';
@@ -79,6 +83,7 @@ function mapEnrollmentRow(
     enrolledAt: Date;
     lastAccessedLessonId: string | null;
     completedAt: Date | null;
+    firstCompletedAt?: Date | null;
     certificateIssuedAt: Date | null;
     course: {
       title: string;
@@ -147,7 +152,7 @@ function mapEnrollmentRow(
     cec_submitted_at: cecSubmission?.sent_at ?? null,
     description: e.course.shortDescription?.trim() || e.course.description?.trim() || null,
     category: e.course.category ?? null,
-    cec_hours: resolveLmsCourseCecHours({ slug: e.course.slug }),
+    cec_hours: resolveEnrollmentCecHours(e.course.slug, e),
     lessons_total: total,
     lessons_completed: completed,
   };
@@ -228,7 +233,7 @@ export async function getLearnerDashboardSummary(
         // REGISTRY-ONLY, FAIL-CLOSED (GP-498). This CEC total is shown on the learner
         // dashboard — it must never sum the stale WP-import `cecHours`. Registry approval only
         // (by slug); an unapproved course adds 0.
-        const cec = resolveLmsCourseCecHours({ slug: r.course.slug });
+        const cec = resolveEarnedCecHours(r.course.slug, creditDate(r));
         if (cec !== null) cecHoursFromCompleted += cec;
       } else if (normalizeEnrollmentStatus(dto.status) === 'active') {
         active += 1;

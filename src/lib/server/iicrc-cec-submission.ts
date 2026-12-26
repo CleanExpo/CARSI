@@ -11,7 +11,7 @@ import {
   isCloudinaryConfigured,
   uploadCertificatePdfToCloudinary,
 } from '@/lib/server/cloudinary-upload';
-import { resolveLmsCourseCecHours } from '@/lib/server/course-cec-hours';
+import { creditDate, resolveEarnedCecHours } from '@/lib/server/course-cec-hours';
 import { sendEmail } from '@/lib/server/email';
 import { isRevokedStatus } from '@/lib/server/enrollment-access';
 import { syncEnrollmentCompletion } from '@/lib/server/enrollment-service';
@@ -110,12 +110,11 @@ async function loadEnrollmentForSubmission(enrollmentId: string) {
 
 function emailContentFromEnrollment(
   row: LoadedEnrollment,
-  completedAt: Date,
-  cecHoursOverride?: number | null
+  completedAt: Date
 ): IicrcCecSubmissionEmailContent {
   const origin = getAppOrigin();
   const studentName = certificateHolderDisplayName(row.student);
-  const cecHours = resolvedCecHoursForCourse(row.course, cecHoursOverride) ?? 0;
+  const cecHours = resolvedCecHoursForEnrollment(row) ?? 0;
   return {
     studentName,
     studentEmail: row.student.email,
@@ -129,45 +128,28 @@ function emailContentFromEnrollment(
   };
 }
 
-function resolvedCecHoursForCourse(
-  course: {
-    slug: string;
-    cecHours: unknown;
-    shortDescription?: string | null;
-    description?: string | null;
-    meta?: unknown;
-    durationHours?: number | null;
-    iicrcDiscipline?: string | null;
-  },
-  // Deliberately unused (GP-498): see note below. Kept so callers may still pass the legacy
-  // admin override without a signature change; it no longer affects the exported hours.
-  _override?: number | null
-): number | null {
-  // REGISTRY-ONLY, FAIL-CLOSED (licence-critical, GP-498). The CEC hours emailed to the IICRC and
-  // written onto the submission record MUST equal the founder-approved registry value — never an
-  // arbitrary admin override and never the stale DB cecHours. Trusting an override would let the
-  // system email the IICRC a CEC count the registry never approved, breaking the registry as the
-  // single source of truth. Hours resolve solely from the approvals registry (by slug).
-  return resolveLmsCourseCecHours({
-    slug: course.slug,
-    cecHours: null,
-    shortDescription: course.shortDescription,
-    description: course.description,
-    meta: course.meta,
-    durationHours: course.durationHours,
-    iicrcDiscipline: course.iicrcDiscipline,
-  });
+/**
+ * REGISTRY-ONLY, FAIL-CLOSED (licence-critical, GP-498). The CEC hours emailed to the IICRC and
+ * written onto the submission record equal the founder-approved register value for the date this
+ * learner finished: never the stale DB `cecHours`, never an admin override, and never a credit for
+ * a course finished after its approval lapsed.
+ */
+function resolvedCecHoursForEnrollment(enrollment: LoadedEnrollment): number | null {
+  return resolveEarnedCecHours(enrollment.course.slug, creditDate(enrollment));
 }
 
-function courseCtxForSubmission(
-  enrollment: LoadedEnrollment,
-  options?: ProcessIicrcCecSubmissionOptions
-) {
-  return {
-    slug: enrollment.course.slug,
-    cecHours: resolvedCecHoursForCourse(enrollment.course, options?.cecHoursOverride),
-    iicrcDiscipline: enrollment.course.iicrcDiscipline,
-  };
+/** The course is approved, and this learner finished it while that approval was in force. */
+function enrollmentEligibleForIicrcCecSubmission(enrollment: LoadedEnrollment): boolean {
+  const cecHours = resolvedCecHoursForEnrollment(enrollment);
+  return (
+    cecHours !== null &&
+    cecHours > 0 &&
+    courseEligibleForIicrcCecSubmission({
+      slug: enrollment.course.slug,
+      cecHours,
+      iicrcDiscipline: enrollment.course.iicrcDiscipline,
+    })
+  );
 }
 
 async function applySubmissionOverrides(
@@ -188,7 +170,7 @@ async function applySubmissionOverrides(
     };
   }
 
-  const hours = resolvedCecHoursForCourse(row.course, options?.cecHoursOverride);
+  const hours = resolvedCecHoursForEnrollment(row);
   if (hours != null) {
     row = {
       ...row,
@@ -232,8 +214,7 @@ export async function processIicrcCecSubmissionForEnrollment(
     return { status: 'skipped' };
   }
 
-  const courseCtx = courseCtxForSubmission(enrollment, options);
-  if (!courseEligibleForIicrcCecSubmission(courseCtx)) {
+  if (!enrollmentEligibleForIicrcCecSubmission(enrollment)) {
     if (!existing) {
       await prisma.lmsIicrcCecSubmission.create({
         data: {
@@ -247,7 +228,7 @@ export async function processIicrcCecSubmissionForEnrollment(
           renewalStatus: 'skipped',
           initiatedByAdminEmail,
           failureReason: 'course_not_cec_eligible',
-          cecHours: resolvedCecHoursForCourse(enrollment.course),
+          cecHours: resolvedCecHoursForEnrollment(enrollment),
           iicrcDiscipline: enrollment.course.iicrcDiscipline,
           iicrcMemberNumber: enrollment.student.iicrcMemberNumber,
         },
@@ -282,7 +263,7 @@ export async function processIicrcCecSubmissionForEnrollment(
             renewalStatus: 'skipped',
             initiatedByAdminEmail,
             failureReason: 'missing_learner_name',
-            cecHours: resolvedCecHoursForCourse(enrollment.course),
+            cecHours: resolvedCecHoursForEnrollment(enrollment),
             iicrcDiscipline: enrollment.course.iicrcDiscipline,
             iicrcMemberNumber: enrollment.student.iicrcMemberNumber,
           },
@@ -313,7 +294,7 @@ export async function processIicrcCecSubmissionForEnrollment(
             renewalStatus: 'skipped',
             initiatedByAdminEmail,
             failureReason: 'auto_submit_disabled',
-            cecHours: resolvedCecHoursForCourse(enrollment.course),
+            cecHours: resolvedCecHoursForEnrollment(enrollment),
             iicrcDiscipline: enrollment.course.iicrcDiscipline,
             iicrcMemberNumber: enrollment.student.iicrcMemberNumber,
           },
@@ -342,9 +323,7 @@ export async function processIicrcCecSubmissionForEnrollment(
   const ccList = [enrollment.student.email];
   const baseContent = emailContentFromEnrollment(
     enrollment,
-    completedAt,
-    options?.cecHoursOverride
-  );
+    completedAt);
   const subject = buildIicrcCecSubmissionSubject(baseContent);
 
   const submission =
@@ -357,7 +336,7 @@ export async function processIicrcCecSubmissionForEnrollment(
             recipientEmail: recipient,
             technicianEmail: enrollment.student.email,
             initiatedByAdminEmail,
-            cecHours: resolvedCecHoursForCourse(enrollment.course),
+            cecHours: resolvedCecHoursForEnrollment(enrollment),
             iicrcDiscipline: enrollment.course.iicrcDiscipline,
             iicrcMemberNumber: enrollment.student.iicrcMemberNumber,
             emailSubject: subject,
@@ -380,7 +359,7 @@ export async function processIicrcCecSubmissionForEnrollment(
             status: 'pending',
             renewalStatus: 'pending',
             initiatedByAdminEmail,
-            cecHours: resolvedCecHoursForCourse(enrollment.course),
+            cecHours: resolvedCecHoursForEnrollment(enrollment),
             iicrcDiscipline: enrollment.course.iicrcDiscipline,
             iicrcMemberNumber: enrollment.student.iicrcMemberNumber,
             emailSubject: subject,
@@ -398,6 +377,7 @@ export async function processIicrcCecSubmissionForEnrollment(
         {
           id: enrollment.id,
           completedAt,
+          firstCompletedAt: enrollment.firstCompletedAt,
           certificateIssuedAt: enrollment.certificateIssuedAt,
           student: {
             email: enrollment.student.email,
@@ -407,7 +387,7 @@ export async function processIicrcCecSubmissionForEnrollment(
             title: enrollment.course.title,
             slug: enrollment.course.slug,
             iicrcDiscipline: enrollment.course.iicrcDiscipline,
-            cecHours: resolvedCecHoursForCourse(enrollment.course),
+            cecHours: resolvedCecHoursForEnrollment(enrollment),
             shortDescription: enrollment.course.shortDescription,
             description: enrollment.course.description,
             meta: enrollment.course.meta,
@@ -727,9 +707,7 @@ export async function manualSendIicrcCecForEnrollment(params: {
     cecHoursOverride,
   });
 
-  if (
-    !courseEligibleForIicrcCecSubmission(courseCtxForSubmission(enrollment, { cecHoursOverride }))
-  ) {
+  if (!enrollmentEligibleForIicrcCecSubmission(enrollment)) {
     throw new Error('COURSE_NOT_CEC_ELIGIBLE');
   }
 
@@ -806,6 +784,7 @@ export async function listIicrcCecSubmissionsForAdmin(options?: {
     include: {
       student: { select: { email: true, fullName: true } },
       course: { select: { title: true, slug: true } },
+      enrollment: { select: { firstCompletedAt: true, completedAt: true } },
     },
   });
 
@@ -834,9 +813,10 @@ export async function listIicrcCecSubmissionsForAdmin(options?: {
     renewal_status: r.renewalStatus,
     initiated_by_admin_email: r.initiatedByAdminEmail,
     communication_count: countBySubmission.get(r.id) ?? 0,
-    // REGISTRY-ONLY, FAIL-CLOSED (GP-498). Show the current registry-approved CEC hours (by slug),
-    // not the persisted snapshot, so historical fail-open rows don't keep displaying stale CEC.
-    cec_hours: resolveLmsCourseCecHours({ slug: r.course.slug }),
+    // REGISTRY-ONLY, FAIL-CLOSED (GP-498). Show the registry-approved CEC hours for the date this
+    // learner finished, not the persisted snapshot, so historical fail-open rows don't keep
+    // displaying stale CEC.
+    cec_hours: resolveEarnedCecHours(r.course.slug, creditDate(r.enrollment)),
     iicrc_discipline: r.iicrcDiscipline,
     iicrc_member_number: r.iicrcMemberNumber,
     recipient_email: r.recipientEmail,

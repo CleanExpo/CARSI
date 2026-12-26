@@ -29,6 +29,20 @@ function courses(cecHours) {
   return { courses: [{ slug: 'water-damage-restoration', title: 'X', durationHours: 4, cecHours }] };
 }
 
+// A renewed approval, with its earlier window kept so past learners' credit does not move.
+const PRIOR = {
+  approvedHours: 2,
+  approvedAt: '2023-01-01',
+  expiresAt: '2026-01-01',
+  iicrcReference: 'REF-0',
+};
+const renewed = (priorPeriods, current = {}) => ({
+  version: 1,
+  approvals: [
+    { ...approvedRegistry.approvals[0], expiresAt: '2029-01-01', ...current, priorPeriods },
+  ],
+});
+
 const cases = [
   // [name, registry, catalog, shouldFail]
   ['numeric positive WITHOUT approval fails', emptyRegistry, courses(5), true],
@@ -38,6 +52,14 @@ const cases = [
   ['numeric positive WITH approval passes', approvedRegistry, courses(2), false],
   ['zero cecHours passes (explicit not-approved)', emptyRegistry, courses(0), false],
   ['null cecHours passes', emptyRegistry, courses(null), false],
+  ['a renewal that keeps its earlier window passes', renewed([PRIOR]), courses(2), false],
+  ['earlier windows that are not a list fail', renewed(PRIOR), courses(2), true],
+  ['an earlier window with no end date fails', renewed([{ ...PRIOR, expiresAt: null }]), courses(2), true],
+  ['an earlier window that ends before it starts fails', renewed([{ ...PRIOR, expiresAt: '2022-01-01' }]), courses(2), true],
+  ['an earlier window overlapping the current one fails', renewed([{ ...PRIOR, expiresAt: '2026-02-01' }]), courses(2), true],
+  ['earlier windows out of order fail', renewed([PRIOR, { ...PRIOR, approvedAt: '2020-01-01', expiresAt: '2023-01-01' }]), courses(2), true],
+  ['an earlier window with part hours fails', renewed([{ ...PRIOR, approvedHours: 0.5 }]), courses(2), true],
+  ['an earlier window with no reference fails', renewed([{ ...PRIOR, iicrcReference: ' ' }]), courses(2), true],
 ];
 
 let failed = 0;

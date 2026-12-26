@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 
 import { prisma } from '@/lib/prisma';
-import { resolveLmsCourseCecHours } from '@/lib/server/course-cec-hours';
+import { creditDate, resolveEarnedCecHours } from '@/lib/server/course-cec-hours';
 import type {
   CommunicationDirection,
   CommunicationKind,
@@ -194,6 +194,7 @@ export async function getRenewalSubmissionDetail(
     include: {
       student: { select: { email: true, fullName: true } },
       course: { select: { id: true, title: true, slug: true } },
+      enrollment: { select: { firstCompletedAt: true, completedAt: true } },
       communications: {
         orderBy: { createdAt: 'asc' },
         include: { attachments: true },
@@ -217,10 +218,10 @@ export async function getRenewalSubmissionDetail(
     status: row.status,
     renewal_status: row.renewalStatus as RenewalStatus,
     initiated_by_admin_email: row.initiatedByAdminEmail,
-    // REGISTRY-ONLY, FAIL-CLOSED (GP-498). Re-resolve the displayed CEC hours from the current
-    // approvals registry (by slug) instead of the persisted snapshot — rows written by the old
+    // REGISTRY-ONLY, FAIL-CLOSED (GP-498). Re-resolve the displayed CEC hours from the
+    // approvals registry (slug and completion date) instead of the persisted snapshot — rows written by the old
     // fail-open logic must not keep showing stale non-zero CEC after the registry is empty.
-    cec_hours: resolveLmsCourseCecHours({ slug: row.course.slug }),
+    cec_hours: resolveEarnedCecHours(row.course.slug, creditDate(row.enrollment)),
     iicrc_discipline: row.iicrcDiscipline,
     iicrc_member_number: row.iicrcMemberNumber,
     email_subject: row.emailSubject,
@@ -246,6 +247,7 @@ export async function listRenewalSubmissionsForStudent(
     include: {
       student: { select: { email: true, fullName: true } },
       course: { select: { id: true, title: true, slug: true } },
+      enrollment: { select: { firstCompletedAt: true, completedAt: true } },
       communications: {
         orderBy: { createdAt: 'asc' },
         include: { attachments: true },
@@ -268,10 +270,10 @@ export async function listRenewalSubmissionsForStudent(
     status: row.status,
     renewal_status: row.renewalStatus as RenewalStatus,
     initiated_by_admin_email: row.initiatedByAdminEmail,
-    // REGISTRY-ONLY, FAIL-CLOSED (GP-498). Re-resolve the displayed CEC hours from the current
-    // approvals registry (by slug) instead of the persisted snapshot — rows written by the old
+    // REGISTRY-ONLY, FAIL-CLOSED (GP-498). Re-resolve the displayed CEC hours from the
+    // approvals registry (slug and completion date) instead of the persisted snapshot — rows written by the old
     // fail-open logic must not keep showing stale non-zero CEC after the registry is empty.
-    cec_hours: resolveLmsCourseCecHours({ slug: row.course.slug }),
+    cec_hours: resolveEarnedCecHours(row.course.slug, creditDate(row.enrollment)),
     iicrc_discipline: row.iicrcDiscipline,
     iicrc_member_number: row.iicrcMemberNumber,
     email_subject: row.emailSubject,

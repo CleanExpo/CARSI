@@ -34,6 +34,7 @@ function renderArt(courseSlug: string): string {
         courseName="Course title"
         discipline="WRT"
         completedDate="1 March 2026"
+        cecCreditDate={new Date('2026-03-01T00:00:00Z')}
         credentialId="00000000-0000-0000-0000-000000000001"
         courseSlug={courseSlug}
       />

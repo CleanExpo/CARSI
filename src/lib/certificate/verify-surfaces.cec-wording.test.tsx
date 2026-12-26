@@ -40,7 +40,7 @@ function credential(slug: string): PublicCredentialJson {
     issuing_organisation: 'CARSI Learning',
     verification_url: 'https://carsi.com.au/verify/credential/00000000-0000-0000-0000-000000000001',
     completed_at: '2026-03-01T00:00:00.000Z',
-    certificate_wording: certificateCecWordingForCourse(slug),
+    certificate_wording: certificateCecWordingForCourse(slug, new Date('2026-03-01T00:00:00Z')),
   };
 }
 

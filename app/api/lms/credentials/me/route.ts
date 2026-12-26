@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 import { getSessionClaimsFromRequest } from '@/lib/server/auth-from-request';
-import { resolveLmsCourseCecHours } from '@/lib/server/course-cec-hours';
+import { creditDate, resolveEarnedCecHours } from '@/lib/server/course-cec-hours';
 import { getUpstreamBaseUrl } from '@/lib/server/upstream-api';
 import { prisma } from '@/lib/prisma';
 import { getAppOrigin } from '@/lib/server/app-url';
@@ -53,7 +53,7 @@ export async function GET(request: NextRequest) {
     credential_id: e.id,
     course_title: e.course.title,
     iicrc_discipline: e.course.iicrcDiscipline,
-    cec_hours: resolveLmsCourseCecHours(e.course) ?? 0,
+    cec_hours: resolveEarnedCecHours(e.course.slug, creditDate(e)) ?? 0,
     cppp40421_unit_code: null as string | null,
     issued_date: (e.certificateIssuedAt ?? e.completedAt)!.toISOString().slice(0, 10),
     // Must be the PUBLIC verify page. This field exists to be handed to a third

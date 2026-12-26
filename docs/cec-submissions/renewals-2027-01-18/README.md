@@ -86,8 +86,10 @@ Their live pages returned "Course Not Found"; psychrometry has no summary or out
 - [x] Instructor named (section 5)
 - [ ] Summary and outline read and correct
 - [ ] Sent to `CECCourse@iicrcnet.org` (date: ____)
-- [ ] IICRC renewal confirmed, then a new `expiresAt` recorded in `data/seed/cec-approvals.json`
-      (ask an agent; `npm run check:cec` validates it)
+- [ ] IICRC renewal confirmed, then recorded in `data/seed/cec-approvals.json` (ask an agent;
+      `npm run check:cec` validates it). Never overwrite the old dates: copy the old
+      `approvedHours`, `approvedAt`, `expiresAt` and `iicrcReference` into `priorPeriods` first,
+      then set the new ones. Learners' past credit is read from those old dates.
 
 ## For Rana: locate the 4 courses not found on the live site (read-only)
 

@@ -31,6 +31,20 @@ export interface CecApprovalEntry {
   evidence?: string | null;
   /** ISO date the IICRC approval lapses (three years after approval per the founder's list). */
   expiresAt?: string | null;
+  /**
+   * Earlier approvals of the same class, oldest first. When a renewal is recorded, the old window
+   * moves here before `approvedAt` and `expiresAt` change, so a learner who finished under the old
+   * approval keeps that credit and nobody who finished in a gap gains any.
+   */
+  priorPeriods?: CecApprovalPeriod[] | null;
+}
+
+/** One closed approval window: credit runs from `approvedAt` up to, not including, `expiresAt`. */
+export interface CecApprovalPeriod {
+  approvedHours: number;
+  approvedAt: string;
+  expiresAt: string;
+  iicrcReference: string;
 }
 
 interface CecApprovalsFile {
@@ -130,6 +144,58 @@ export function withCurrentCecHoursOnly<T extends { slug: string; cec_hours?: st
 ): T {
   if (!course.cec_hours) return course;
   return getCurrentCecApproval(course.slug, now, entries) ? course : { ...course, cec_hours: null };
+}
+
+type CreditWindow = { hours: number; from: number; to: number };
+
+/** Every readable approval window for an entry, oldest first. Unreadable windows are dropped. */
+function creditWindows(entry: CecApprovalEntry): CreditWindow[] {
+  const periods: Partial<CecApprovalPeriod>[] = [...(entry.priorPeriods ?? [])];
+  if (entry.status === 'approved') periods.push(entry as Partial<CecApprovalPeriod>);
+  return periods
+    .map((p) => ({
+      hours: typeof p.approvedHours === 'number' ? p.approvedHours : Number.NaN,
+      from: p.approvedAt ? Date.parse(p.approvedAt) : Number.NaN,
+      to: p.expiresAt ? Date.parse(p.expiresAt) : Number.NaN,
+    }))
+    .filter((w) => w.hours > 0 && [w.hours, w.from, w.to].every(Number.isFinite))
+    .sort((a, b) => a.from - b.from);
+}
+
+/** Hours for the approval window that covers `at`, or null when none does. */
+export function cecHoursApprovedAt(
+  slug: string | null | undefined,
+  at: Date,
+  entries: readonly CecApprovalEntry[] = getCecApprovalEntries()
+): number | null {
+  const key = slug?.trim().toLowerCase();
+  const entry = key ? entries.find((e) => e.slug.trim().toLowerCase() === key) : undefined;
+  if (!entry) return null;
+  const t = at.getTime();
+  return creditWindows(entry).find((w) => t >= w.from && t < w.to)?.hours ?? null;
+}
+
+/**
+ * Hours a certificate, credential or IICRC submission may state for a course finished at
+ * `completedAt`: the window that covers it, and nothing once an approval has lapsed or in a gap
+ * between two approvals.
+ *
+ * A completion BEFORE the first recorded window keeps that window's hours, as certificates did
+ * before this rule. The register starts at the founder's 2024 list and does not say whether an
+ * earlier approval existed, so those issued certificates are not changed here.
+ */
+export function certificateCecHoursAt(
+  slug: string | null | undefined,
+  completedAt: Date | null | undefined,
+  entries: readonly CecApprovalEntry[] = getCecApprovalEntries()
+): number | null {
+  const key = slug?.trim().toLowerCase();
+  const t = completedAt?.getTime() ?? Number.NaN;
+  if (!key || !completedAt || !Number.isFinite(t)) return null;
+  const entry = entries.find((e) => e.slug.trim().toLowerCase() === key);
+  const first = entry ? creditWindows(entry)[0] : undefined;
+  if (!first) return null;
+  return t < first.from ? first.hours : cecHoursApprovedAt(key, completedAt, entries);
 }
 
 /** A published course with an in-force CEC approval, for the `/iicrc-cec-courses` hub. */

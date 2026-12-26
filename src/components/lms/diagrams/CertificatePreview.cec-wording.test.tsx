@@ -27,7 +27,9 @@ function renderPreview(courseSlug: string): string {
   // names the IICRC would show here.
   return text(
     renderToStaticMarkup(
-      <CertificatePreview cecWording={certificateCecWordingForCourse(courseSlug)} />
+      <CertificatePreview
+        cecWording={certificateCecWordingForCourse(courseSlug, new Date('2026-03-01T00:00:00Z'))}
+      />
     )
   );
 }

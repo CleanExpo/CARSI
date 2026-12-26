@@ -1,6 +1,10 @@
 import { formatCecHoursForDisplay } from '@/lib/cec-display';
 import { isCecExcludedSlug } from '@/lib/seed/cec-professional-assignments';
-import { getApprovedCecHours, getCurrentCecApproval } from '@/lib/seed/cec-approvals';
+import {
+  certificateCecHoursAt,
+  getApprovedCecHours,
+  getCurrentCecApproval,
+} from '@/lib/seed/cec-approvals';
 
 /** Course fields used to resolve IICRC CEC hours for certificates and credentials. */
 export type LmsCourseCecSource = {
@@ -40,6 +44,42 @@ export function resolveLmsCourseCecHours(course: LmsCourseCecSource): number | n
   return approved != null && approved > 0 ? approved : null;
 }
 
+/** The moment a completion counts from: the first one, which later course edits never move (GP-659). */
+export function creditDate(enrollment: {
+  firstCompletedAt?: Date | null;
+  completedAt?: Date | null;
+}): Date | null {
+  return enrollment.firstCompletedAt ?? enrollment.completedAt ?? null;
+}
+
+/**
+ * CEC hours one learner's completion earned. Use this, not `resolveLmsCourseCecHours`, wherever a
+ * figure is about a finished course: certificate, verify page, transcript, IICRC submission.
+ * `resolveLmsCourseCecHours` knows nothing about dates, so it keeps answering after an approval
+ * lapses.
+ */
+export function resolveEarnedCecHours(
+  slug: string | null | undefined,
+  completedAt: Date | null | undefined
+): number | null {
+  if (!slug || isCecExcludedSlug(slug)) return null;
+  return certificateCecHoursAt(slug, completedAt);
+}
+
+/**
+ * CEC hours to show beside one enrolment: what it earned once finished, or what finishing it now
+ * would earn while the approval is in force.
+ */
+export function resolveEnrollmentCecHours(
+  slug: string,
+  enrollment: { firstCompletedAt?: Date | null; completedAt?: Date | null },
+  now: Date = new Date()
+): number | null {
+  const finishedAt = creditDate(enrollment);
+  if (finishedAt) return resolveEarnedCecHours(slug, finishedAt);
+  return getCurrentCecApproval(slug, now) ? resolveLmsCourseCecHours({ slug }) : null;
+}
+
 /** Formatted CEC label for listings and certificates (`"4"`, `"2.5"`, or null). */
 export function formatLmsCourseCecHoursLabel(course: LmsCourseCecSource): string | null {
   return formatCecHoursForDisplay(resolveLmsCourseCecHours(course));
@@ -49,8 +89,8 @@ export function formatLmsCourseCecHoursLabel(course: LmsCourseCecSource): string
  * CEC label for public selling listings (catalogue, homepage cards, search): as
  * `formatLmsCourseCecHoursLabel`, but only while the approval is in force at `now` (GP-653).
  * A lapsed approval must not keep advertising CEC hours or a place under the IICRC CEC tab.
- * Certificates and credentials keep `formatLmsCourseCecHoursLabel`: hours earned while the
- * approval was in force stay earned.
+ * Certificates and credentials use `resolveEarnedCecHours`: hours earned while the approval was
+ * in force stay earned, and a course finished after it lapsed earns none.
  */
 export function formatCurrentCecHoursLabel(
   course: LmsCourseCecSource,

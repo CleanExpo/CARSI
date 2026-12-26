@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/prisma';
-import { resolveLmsCourseCecHours } from '@/lib/server/course-cec-hours';
+import { creditDate, resolveEarnedCecHours } from '@/lib/server/course-cec-hours';
 import { proofPackReferencesForCourse } from '@/lib/server/proof-pack-references';
 import type { ProofPackCredentialRow, ProofPackPayload } from '@/types/proof-pack';
 
@@ -44,7 +44,7 @@ export async function getProofPackPayloadForStudent(
     // CEC record: hours come from data/seed/cec-approvals.json only, never the stale WP-import
     // `cecHours`, duration or prose. A course that is not approved carries no CEC key and no IICRC
     // discipline at all, so its row names neither.
-    const approvedHours = resolveLmsCourseCecHours({ slug: e.course.slug });
+    const approvedHours = resolveEarnedCecHours(e.course.slug, creditDate(e));
     return {
       credential_id: e.id,
       course_title: e.course.title,
