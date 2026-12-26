@@ -113,9 +113,10 @@ export function MembershipLibrary() {
                 <div>
                   <h3 className="text-base font-semibold text-slate-950">{t.title}</h3>
                   <p className="mt-1 text-sm text-slate-600">{t.line}</p>
-                  <p className="mt-2 text-sm font-semibold text-[#146fc2]">
-                    See courses <span aria-hidden="true">→</span>
-                  </p>
+                  <span className="mt-3 inline-flex items-center gap-1 rounded-lg bg-[#e8f3fc] px-2.5 py-1 text-xs font-semibold text-[#146fc2] transition group-hover:bg-[#146fc2] group-hover:text-white">
+                    View courses
+                    <span aria-hidden="true">→</span>
+                  </span>
                 </div>
               </Link>
             </li>

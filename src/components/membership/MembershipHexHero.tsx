@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 
+import { YEARLY_MEMBERSHIP_HREF } from '@/lib/membership-marketing';
+
 import { HEX_COURSE_IMAGES } from './hex-geometry';
 import { createHexRenderer, type HexRenderer, type HexState } from './hex-renderer';
 
@@ -107,18 +109,24 @@ export function MembershipHexHero({ price }: { price: number }) {
         <p className="mt-3 text-sm text-slate-400">
           <span className="font-semibold text-white">${price} AUD a year</span> · GST included
         </p>
-        <div className="pointer-events-auto mt-9 flex flex-col items-center gap-3 sm:flex-row">
+        <div className="pointer-events-auto mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center">
           <a
             href="#membership-plan"
-            className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#146fc2] px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(42,133,236,0.45)] transition hover:bg-[#0f5fa8] focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#06101d] focus-visible:outline-none"
+            className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#146fc2] px-8 py-3 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(42,133,236,0.45)] transition hover:bg-[#0f5fa8] focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#06101d] focus-visible:outline-none"
           >
-            See the membership
+            View plan and pricing
           </a>
           <Link
             href="/courses"
-            className="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/25 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+            className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/30 bg-white/5 px-8 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
           >
-            Browse the library
+            Explore course catalogue
+          </Link>
+          <Link
+            href={`/login?next=${encodeURIComponent(YEARLY_MEMBERSHIP_HREF)}`}
+            className="text-center text-sm font-medium text-sky-200 underline decoration-sky-200/40 underline-offset-4 transition hover:text-white sm:ml-1"
+          >
+            Already a member? Sign in
           </Link>
         </div>
         {state === 'running' ? (
