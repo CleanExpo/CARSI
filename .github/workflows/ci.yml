@@ -233,6 +233,11 @@ jobs:
       - name: Course load self-test
         run: npm run test:course-load
 
+      # GP-853: the job that copies paid lesson text out of the live site, encrypted. Its refusals,
+      # its public-log rule and the shape of lesson-copy.yml, plus the check in the Secret Scan job.
+      - name: Private lesson copy self-test
+        run: npm run test:lesson-copy
+
       # Licence-critical backstop: scans all course-content + marketing surfaces
       # (data/seed, public/courses, docs/marketing, docs/content) for stray IICRC
       # placements, banned "IICRC-approved"/"certified with CARSI" phrasing, and
@@ -507,6 +512,10 @@ jobs:
 
       - name: Scan tracked tree for secrets
         run: node scripts/check-secrets.mjs --all
+
+      # GP-853: this repository is public and the live lessons are paid content.
+      - name: No private lesson copy is committed
+        run: npm run check:no-lesson-copy
 
   build:
     name: Build Check
@@ -832,3 +841,8 @@ jobs:
 
       - name: The course load job keeps every learner row
         run: npm run test:course-load-db
+
+      # GP-853: same rules, its own throwaway Postgres. Encrypts made-up lessons, opens them again
+      # and compares.
+      - name: The private lesson copy is complete, encrypted and read only
+        run: npm run test:lesson-copy-db
