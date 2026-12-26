@@ -4,6 +4,11 @@
 Inputs:  data/courses/<slug>/watch-listen/script.json   scenes, spoken text
          <work>/a/v<lesson>_<scene>.wav, l<lesson>.wav, l<lesson>.json   from narrate.py
          <work>/img/<img>.png                            16:9 pictures
+         <work>/img/<clip>.mp4                           for a scene with "clip": waits on its
+                                                         first frame for "clipStart" seconds,
+                                                         plays once, then holds its last frame.
+                                                         "lead" names a picture to show while it
+                                                         waits
 Outputs: public/courses/<slug>/media/m<lesson>.{mp4,mp3,vtt}, m<lesson>-poster.webp
          <out-json>  timings used by src/lib/lms/watch-listen/
 
@@ -63,6 +68,12 @@ def strip(text, font_path):
     return im
 
 
+def fitted(path, scene):
+    """The picture cropped to the frame, at twice the size so the slow move does not shimmer."""
+    size = (W * 2, (H - STRIP) * 2)
+    return ImageOps.fit(Image.open(path).convert("RGB"), size, centering=scene.get("centre", (0.5, 0.5)))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--slug", required=True)
@@ -86,9 +97,7 @@ def main():
             spoken = seconds(wav)
             frames = round((spoken + GAP) * FPS)
             length = frames / FPS
-            # Twice the output size, so the slow move does not shimmer.
-            pic = Image.open(a.work / f"img/{scene['img']}.png").convert("RGB")
-            pic = ImageOps.fit(pic, (W * 2, (H - STRIP) * 2), centering=scene.get("centre", (0.5, 0.5)))
+            pic = fitted(a.work / f"img/{scene['img']}.png", scene)
             pic_path, strip_path = tmp / f"{m}_{i}.jpg", tmp / f"{m}_{i}_s.png"
             pic.save(pic_path, quality=94)
             strip(scene["key"], font).save(strip_path)
@@ -100,16 +109,36 @@ def main():
             near, far = scene.get("zoom", [1.0, 1.08] if i % 2 == 0 else [1.08, 1.0])
             fx, fy = scene.get("focus", (0.5, 0.5))
             zoom = f"{near}+({far - near:.4f})*on/{frames}"
+            move = (
+                f"zoompan=z='{zoom}':x='(iw-iw/zoom)*{fx}':y='(ih-ih/zoom)*{fy}'"
+                f":s={W}x{H - STRIP}:fps={FPS}"
+            )
+            source, moving, lead = pic_path, f"[0:v]{move}:d={frames}[p];", []
+            if "clip" in scene:
+                source = a.work / f"img/{scene['clip']}.mp4"
+                cx, cy = scene.get("centre", (0.5, 0.5))
+                wait = round(scene.get("clipStart", 0) * FPS)
+                hold = 0 if "lead" in scene else wait
+                moving = (
+                    f"[0:v]scale={W * 2}:{(H - STRIP) * 2}:force_original_aspect_ratio=increase:flags=lanczos,"
+                    f"crop={W * 2}:{(H - STRIP) * 2}:(iw-ow)*{cx}:(ih-oh)*{cy},setsar=1,fps={FPS},"
+                    f"tpad=start_mode=clone:start={hold}:stop=-1:stop_mode=clone,{move}:d=1"
+                )
+                if "lead" in scene:
+                    lead_path = tmp / f"{m}_{i}_lead.jpg"
+                    fitted(a.work / f"img/{scene['lead']}.png", scene).save(lead_path, quality=94)
+                    lead = ["-i", lead_path]
+                    moving += f",trim=end_frame={frames - wait}[clip];[3:v]{move}:d={wait}[lead];[lead][clip]concat[p];"
+                else:
+                    moving += "[p];"
             seg = tmp / f"{m}_{i}.mp4"
             run(
-                "-i", pic_path, "-i", strip_path, "-i", wav,
+                "-i", source, "-i", strip_path, "-i", wav, *lead,
                 "-filter_complex",
-                f"[0]zoompan=z='{zoom}':x='(iw-iw/zoom)*{fx}':y='(ih-ih/zoom)*{fy}':d={frames}"
-                f":s={W}x{H - STRIP}:fps={FPS}[p];"
-                f"color=c=0x041426:s={W}x{H}:r={FPS}[b];[b][p]overlay=0:{STRIP}:shortest=1[c];"
+                f"{moving}color=c=0x041426:s={W}x{H}:r={FPS}[b];[b][p]overlay=0:{STRIP}:shortest=1[c];"
                 f"[c][1]overlay=0:0,format=yuv420p[v];[2]aresample=44100,apad[a]",
                 "-map", "[v]", "-map", "[a]", "-t", length,
-                "-c:v", "libx264", "-preset", "medium", "-crf", "27", "-g", FPS * 2,
+                "-c:v", "libx264", "-preset", "medium", "-crf", "29", "-g", FPS * 2,
                 "-c:a", "aac", "-b:a", "96k", "-ac", "1", seg,
             )
             segments.append(seg)

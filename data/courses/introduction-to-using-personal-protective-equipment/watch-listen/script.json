@@ -9,21 +9,24 @@
       },
       {
         "img": "13",
+        "zoom": [1.02, 1],
         "key": "Surgical mask. P2. Half-face.",
         "say": "Three things that look alike. The blue surgical mask catches what comes out of you. It doesn't seal, so dirty air slips around the sides. The P2 in the middle seals and filters. The half-face on the right does the same, with filters you can replace."
       },
       {
         "img": "12",
+        "clip": "12",
+        "clipStart": 4,
         "key": "Cover. Breathe in. It should hold.",
         "say": "Now the check, on a reusable mask like this one. Put both palms flat over the filters and breathe in gently. The mask should pull towards your face, and stay there. If it slips back, air is leaking in. Fix the straps and go again. No seal, no entry."
       },
       {
-        "img": "12",
+        "img": "14",
         "key": "One gap undoes the filter",
         "say": "Think of a boat with one small hole. It doesn't matter how good the rest of the boat is. Stubble along your jaw is that hole. Clean shaven, or use a loose-fitting powered hood."
       },
       {
-        "img": "11",
+        "img": "15",
         "key": "Hard to breathe? Wet? Leave.",
         "say": "If breathing gets harder, or the mask gets wet, leave, then change it in clean air. If you notice a chemical smell, leave and stay out until someone competent has checked the air and your protection. No smell doesn't mean it's safe. And no filter gives you oxygen, so if oxygen could be low, stay out. Don't finish the wall first."
       }
@@ -49,11 +52,12 @@
       },
       {
         "img": "22",
+        "zoom": [1.02, 1],
         "key": "Glasses. Goggles. Face shield.",
         "say": "Glasses stop things flying straight at you. Goggles seal all the way round, so splashes can't run in. A face shield covers your skin, but it's open underneath. That's why the shield goes over goggles, never instead of them."
       },
       {
-        "img": "21",
+        "img": "24",
         "key": "Choose for the worst moment",
         "say": "Don't pick for the easy part of the job. Pick for the worst second of it, like the sprayer kicking back in a tight space."
       },
@@ -63,7 +67,7 @@
         "say": "If a splash gets in, move fast. Rinse with cool running water straight away, and keep going for twenty minutes. Time it, because it feels very long. Take contact lenses out only if they come out easily, and don't stop rinsing to do it."
       },
       {
-        "img": "23",
+        "img": "25",
         "key": "Call while you rinse: AU 000 · NZ 111",
         "say": "While you rinse, someone else calls for help. That's an ambulance, on 000 in Australia or 111 in New Zealand. The Poisons line can talk you through it too. It's 13 11 26 in Australia, and 0800 764 766 in New Zealand. Have the label ready."
       }
@@ -88,7 +92,7 @@
         "say": "The owner says the ceiling has been like that for years. But wet plasterboard gets heavier and weaker at the same time, and nobody can tell you the minute it lets go."
       },
       {
-        "img": "31",
+        "img": "34",
         "key": "A helmet doesn't fix the ceiling",
         "say": "So the first move isn't the helmet. It's staying out from under it, and keeping everyone else out, until the ceiling is made safe."
       },
@@ -103,7 +107,7 @@
         "say": "Turn it over. The shell gets the attention, but the harness inside stretches to soak up the hit. Look for frayed webbing, cracked clips, and the date."
       },
       {
-        "img": "32",
+        "img": "35",
         "key": "One big hit and it's finished",
         "say": "Treat it like a car airbag. It works once. After a serious knock, replace it, even if it looks perfect."
       }
@@ -127,7 +131,7 @@
         "say": "A truck mount and a couple of air movers. It's loud, but it doesn't hurt, and that's the trap. Hearing goes quietly, and it doesn't come back."
       },
       {
-        "img": "41",
+        "img": "44",
         "key": "3 decibels up: the limit in half the time",
         "say": "Think of noise like the sun. It's how strong, and how long. The limit for a whole day is eighty five decibels, averaged over eight hours. Go up by just three, and you hit that limit in half the time. At eighty eight it's four hours. At ninety one it's two."
       },
@@ -138,11 +142,13 @@
       },
       {
         "img": "43",
+        "clip": "43",
+        "clipStart": 6,
         "key": "Reach over, pull up, slide in, hold",
         "say": "Reach over your head, and pull the top of your ear up and back. That straightens the canal. Slide the plug in, and hold it while it swells."
       },
       {
-        "img": "41",
+        "img": "45",
         "key": "Taking them off costs you",
         "say": "And keep them in. Two minutes without them, six times a day, is twelve minutes of full noise. Those minutes count more than you'd think."
       }
@@ -162,7 +168,9 @@
     "title": "Protecting your body and hands",
     "scenes": [
       {
-        "img": "51",
+        "img": "54",
+        "centre": [0.5, 0],
+        "focus": [0.5, 0],
         "key": "Two jobs: keep it off, keep it here",
         "say": "Body protection has two jobs. The first is to keep the dirty stuff off you. The second is to stop you carrying it out to your van, your car, and your kitchen."
       },
@@ -178,11 +186,13 @@
       },
       {
         "img": "53",
+        "centre": [0.5, 0],
+        "focus": [0.5, 0],
         "key": "Roll the dirt inside",
         "say": "Coming out, roll the suit down from the shoulders, inside out. The dirty side ends up trapped in the middle, like a rolled-up rug. Don't shake it."
       },
       {
-        "img": "53",
+        "img": "55",
         "key": "No such thing as a quick look",
         "say": "So when the assessor asks for a quick look under the house, show them photos from out here. The only people who go in are trained, allowed to be there, and in the right gear, once the risks have been assessed. The mould doesn't know it's quick."
       }
@@ -216,12 +226,17 @@
         "say": "Going on, the order is boots, suit, respirator, goggles, hood, gloves. The respirator goes on bare skin, before the hood. Then you do your fit check, before anything covers it up."
       },
       {
-        "img": "53",
+        "img": "64",
+        "centre": [0.5, 0],
+        "focus": [0.5, 0],
+        "clip": "64",
+        "clipStart": 9,
+        "lead": "53",
         "key": "Dirtiest off first",
         "say": "Coming off, start with the dirtiest. Wipe or gently rinse off the heavy dirt. Roll the suit and gloves down and inside out, and bag them. Clean your hands. Then goggles, by the strap. Your mask stays on."
       },
       {
-        "img": "53",
+        "img": "65",
         "key": "Mask comes off last",
         "say": "The mask is always last, once you're away from the dirty air. Think of a diver. You don't take the air off until you're out of the water. Then wash your hands."
       }
@@ -241,12 +256,14 @@
     "title": "Checking and storing your gear",
     "scenes": [
       {
-        "img": "71",
+        "img": "74",
         "key": "Two minutes before every job",
         "say": "Gear can wear out, even sitting on the shelf. Too often, you find out halfway through the job. So give it two minutes before you start."
       },
       {
         "img": "71",
+        "clip": "71",
+        "clipStart": 1.8,
         "key": "Bend it, stretch it, look at it",
         "say": "Bend the rubber and look for cracks. Stretch the straps and see if they spring back. Check the little valve is there, clean and flat."
       },
@@ -261,7 +278,7 @@
         "say": "Then storage. Clean, dry, sealed, and out of the sun. A vapour cartridge left open keeps soaking up the air in your van, all weekend, and wears itself out."
       },
       {
-        "img": "72",
+        "img": "75",
         "key": "Not sure? Swap it.",
         "say": "And if you're not sure about a filter, it's like milk with no date on it. You don't taste it to find out. Swap it, or don't go in."
       }
