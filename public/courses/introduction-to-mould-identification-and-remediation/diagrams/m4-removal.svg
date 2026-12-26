@@ -12,16 +12,17 @@
 <text x="34" y="140" font-size="12" fill="#3e4c59">over 48 hours or have visible mould</text>
 <rect x="404" y="64" width="372" height="120" rx="8" fill="#e8f5ec" stroke="#2f855a" stroke-width="1.5"/>
 <text x="414" y="86" font-size="14" font-weight="700" fill="#1f2933">Hard surfaces</text>
-<text x="414" y="106" font-size="12" fill="#3e4c59">Tiles, glass, metal, sealed timber</text>
+<text x="414" y="106" font-size="12" fill="#3e4c59">Tiles, glass, metal</text>
 <text x="414" y="123" font-size="12" fill="#3e4c59">Clean with water and detergent or</text>
 <text x="414" y="140" font-size="12" fill="#3e4c59">a vinegar solution, then dry completely</text>
 <line x1="210" y1="184" x2="210" y2="236" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
 <line x1="590" y1="184" x2="590" y2="236" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="24" y="240" width="372" height="110" rx="8" fill="#fdecea" stroke="#b42318" stroke-width="1.5"/>
 <text x="34" y="262" font-size="14" font-weight="700" fill="#1f2933">Wrap and seal</text>
-<text x="34" y="282" font-size="12" fill="#3e4c59">Mist or H-class vacuum while cutting</text>
+<text x="34" y="282" font-size="12" fill="#3e4c59">Clear asbestos and power first, then mist and cut</text>
 <text x="34" y="299" font-size="12" fill="#3e4c59">Seal in plastic as it comes off</text>
 <text x="34" y="316" font-size="12" fill="#3e4c59">Ask the council about disposal</text>
+  <text x="34" y="333" font-size="12" fill="#3e4c59">Bag used protective equipment, clean tools</text>
 <rect x="404" y="240" width="372" height="110" rx="8" fill="#e6f0fa" stroke="#2b6cb0" stroke-width="1.5"/>
 <text x="414" y="262" font-size="14" font-weight="700" fill="#1f2933">Clean and dry</text>
 <text x="414" y="282" font-size="12" fill="#3e4c59">Clean tools after use</text>

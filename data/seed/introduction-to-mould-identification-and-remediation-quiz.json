@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "status": "draft",
+  "status": "approved",
   "courseSlug": "introduction-to-mould-identification-and-remediation",
   "disclaimer": "Educational assessment. This is a CARSI course, written as original Australian training.",
-  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own lessons (built 11/12/2026). Founder to review before wiring live.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own lessons (built 11/12/2026). Approved for release by the founder on 27/12/2026.",
   "quizzes": [
     {
       "quizId": "64b2addc-5751-46f6-b921-90c6cda1f886",
@@ -201,7 +201,7 @@
         {
           "questionText": "Where does protective equipment sit in the order of controls?",
           "options": [
-            "On top of other controls",
+            "Added to the other controls",
             "Ahead of fixing the water",
             "Instead of limiting the dust",
             "Only after the job ends"
@@ -334,12 +334,12 @@
           "explanation": "The plates add to 2.0 + 6.0 = 8.0 A, under the 10 A rating of a general outlet. The watts alone (1,600 / 230 = 6.96 A) give only the least current."
         },
         {
-          "questionText": "Which materials does SafeWork NSW list for discarding?",
+          "questionText": "Which of these does SafeWork NSW list for discarding?",
           "options": [
             "Every item in a mouldy room",
             "Only hard surfaces such as tiles",
             "Only items marked by the owner",
-            "Porous items wet over 48 hours"
+            "Porous items with visible mould growth"
           ],
           "correctIndex": 3,
           "points": 1,

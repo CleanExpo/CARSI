@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 302" width="800" height="302" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
 <title id="t">Opening a wet wall</title>
-<desc id="d">Four cards in a row connected by arrows: the flood mark at 420 millimetres, cutting the lining at the sheet joint at 1200 millimetres, stripping wet insulation to expose the framing, and drying the framing to below 16 percent. A note works the lining area to remove as 31.6 square metres.</desc>
+<desc id="d">Four cards in a row connected by arrows: the flood mark at 420 millimetres, cutting the lining at the sheet joint at 1200 millimetres, stripping wet insulation then cleaning and disinfecting the cavity, and drying the framing to below 16 percent. A note works the lining area to remove as 31.6 square metres.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#52606d"/></marker></defs>
 <rect width="800" height="302" fill="#ffffff"/>
 <text x="24" y="36" font-size="20" font-weight="700" fill="#1f2933">Opening a wet wall</text>
@@ -17,16 +17,16 @@
 <path d="M382,110 L418,110" stroke="#52606d" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
 <rect x="422" y="68" width="147" height="84" rx="8" fill="#fdf0e6" stroke="#b45309" stroke-width="1.5"/>
 <text x="434" y="92" font-size="13" font-weight="700" fill="#1f2933">Strip</text>
-<text x="434" y="112" font-size="13" fill="#1f2933">Insulation out</text>
-<text x="434" y="132" font-size="13" fill="#1f2933">Framing exposed</text>
+<text x="434" y="112" font-size="13" fill="#1f2933">Insulation out;</text>
+<text x="434" y="132" font-size="13" fill="#1f2933">clean, disinfect</text>
 <path d="M573,110 L609,110" stroke="#52606d" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
 <rect x="613" y="68" width="147" height="84" rx="8" fill="#e8f5ec" stroke="#2f855a" stroke-width="1.5"/>
 <text x="625" y="92" font-size="13" font-weight="700" fill="#1f2933">Dry</text>
-<text x="625" y="112" font-size="13" fill="#1f2933">Framing below</text>
-<text x="625" y="132" font-size="13" fill="#1f2933">16% and sound</text>
+<text x="625" y="112" font-size="13" fill="#1f2933">Agreed finish; here</text>
+<text x="625" y="132" font-size="13" fill="#1f2933">below 16% and sound</text>
 <rect x="40" y="176" width="720" height="56" rx="8" fill="#f1f3f5" stroke="#52606d" stroke-width="1.5"/>
 <text x="52" y="200" font-size="13" fill="#1f2933">28 m of wall x 1.2 m = 33.6 m2. Less 2 doors, 2 x 0.82 m x 1.2 m = 2.0 m2.</text>
 <text x="52" y="220" font-size="13" fill="#1f2933">Lining to remove: 31.6 m2, about 11 sheets of 2.4 m x 1.2 m (2.88 m2).</text>
-<text x="24" y="268" font-size="12" fill="#3e4c59">Before cutting: power off and asbestos checked. Cut lines in QBCC guidance: 1200 mm, 1350 mm or full height.</text>
+<text x="24" y="268" font-size="12" fill="#3e4c59" font-weight="700">Before cutting: power off, asbestos checked. 16% is Queensland guidance; on a NZ job confirm the figure.</text>
 <text x="24" y="288" font-size="11" fill="#616e7c">CARSI · Introduction to Drying Techniques and Equipment · schematic, not to scale</text>
 </svg>

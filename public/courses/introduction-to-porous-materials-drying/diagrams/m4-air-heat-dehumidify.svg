@@ -23,7 +23,7 @@
 <rect x="420" y="112" width="112.2" height="30" fill="#e8f5ec" stroke="#2f855a" stroke-width="1.5"/>
 <rect x="532.2" y="112" width="44.2" height="30" fill="#e6f0fa" stroke="#2b6cb0" stroke-width="1.5"/>
 <rect x="576.4" y="112" width="44.2" height="30" fill="#e6f0fa" stroke="#2b6cb0" stroke-width="1.5"/>
-<text x="420" y="164" font-size="13" font-weight="700" fill="#1f2933">Total from plates 5.9 A. About half the outlet.</text>
+<text x="420" y="164" font-size="13" font-weight="700" fill="#1f2933">Total from plates 5.9 A. Margin 4.1 A.</text>
 <text x="420" y="186" font-size="12" fill="#3e4c59">Boxes left to right:</text>
 <text x="420" y="204" font-size="12" fill="#3e4c59">3.3 A dehumidifier, then two 1.3 A air movers.</text>
 <rect x="420" y="234" width="340" height="70" rx="8" fill="#fff6f5" stroke="#b42318" stroke-width="1.5"/>

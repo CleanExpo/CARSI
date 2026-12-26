@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "status": "draft",
+  "status": "approved",
   "courseSlug": "introduction-to-drying-techniques-and-equipment",
   "disclaimer": "Educational assessment. This is a CARSI course, written as original Australian training.",
-  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own lessons (built 11/12/2026). Founder to review before wiring live.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own lessons (built 11/12/2026). Approved for release by the founder on 27/12/2026.",
   "quizzes": [
     {
       "quizId": "79e1956f-ac1d-444e-90f8-d23134816934",
@@ -413,7 +413,7 @@
           "explanation": "The QBCC says appliances are individually checked and tagged as safe or disconnected before use."
         },
         {
-          "questionText": "86 items are recorded at 6 minutes each. About how long does the recording take?",
+          "questionText": "One person records 86 items at 6 minutes each. About how long does the recording take?",
           "options": [
             "4.3 hours",
             "14.3 hours",
@@ -623,7 +623,7 @@
             "Makes the paper stronger now",
             "Dries it out and flattens",
             "Makes the ink fully permanent",
-            "Digests and stains it irreversibly"
+            "Digests and stains it, sometimes for good"
           ],
           "correctIndex": 3,
           "points": 1,

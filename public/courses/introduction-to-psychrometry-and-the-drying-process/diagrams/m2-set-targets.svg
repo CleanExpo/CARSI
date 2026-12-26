@@ -17,9 +17,9 @@
 <rect x="24" y="300" width="350" height="108" rx="8" fill="#e6f0fa" stroke="#2b6cb0" stroke-width="1.5"/>
 <text x="34" y="326" font-size="14" font-weight="700" fill="#1f2933">Windows open?</text>
 <text x="34" y="344" font-size="12" fill="#3e4c59">Outside (14.2) is drier than the room now (16.5),</text>
-<text x="34" y="360" font-size="12" fill="#3e4c59">so ventilation removes a little water.</text>
-<text x="34" y="376" font-size="12" fill="#3e4c59">Once the room falls below 14.2, ventilation adds</text>
-<text x="34" y="392" font-size="12" fill="#3e4c59">water.</text>
+<text x="34" y="360" font-size="12" fill="#3e4c59">so ventilation helps only at first. The target (12.6)</text>
+<text x="34" y="376" font-size="12" fill="#3e4c59">is below outside, so keep windows shut and run the</text>
+<text x="34" y="392" font-size="12" fill="#3e4c59">dehumidifier.</text>
 <rect x="400" y="300" width="376" height="92" rx="8" fill="#f3f5f7" stroke="#52606d" stroke-width="1.5"/>
 <text x="410" y="326" font-size="14" font-weight="700" fill="#1f2933">Rule for the log</text>
 <text x="410" y="344" font-size="12" fill="#3e4c59">Write down temperature, RH and g/kg for each room and</text>

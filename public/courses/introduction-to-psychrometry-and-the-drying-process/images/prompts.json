@@ -1,23 +1,23 @@
 {
   "m1-read-the-chart.webp": {
-    "alt": "A technician in plain workwear holds a thermo-hygrometer in a humid Brisbane townhouse lounge after a storm leak, with an air mover running on the tiled floor.",
-    "prompt": "Photorealistic documentary photograph inside a humid Brisbane townhouse lounge after a storm leak. A technician in plain grey workwear holds a handheld thermo-hygrometer at chest height, an air mover runs on the tiled floor, a damp patch darkens the base of a rendered wall. Warm afternoon light through a sliding door, subtropical garden outside. No text, no logos, no labels, no writing."
+    "alt": "A technician in plain workwear reads a thermo-hygrometer in a humid Brisbane townhouse lounge after a storm leak, with the sliding door closed and a dry tiled floor.",
+    "prompt": "Photorealistic documentary photograph. Brisbane townhouse living room in humid summer light. The glass sliding door is fully closed and the tropical garden outside is wet from rain. A technician in plain grey workwear holds up a handheld digital thermo-hygrometer and reads it. The tiled floor is dry and matt, with a rolled-up rug to one side and a faint tide mark low on the wall. No machines, no fans, no electrical leads, no puddles. No text, no logos."
   },
   "m1-dew-point.webp": {
     "alt": "A technician in a thick jumper holds an infrared thermometer against a cold single-glazed window with droplets running down it in a weatherboard bedroom in Melbourne on a winter morning.",
     "prompt": "Photorealistic documentary photograph of a Melbourne weatherboard bedroom on a cold winter morning. A technician in a thick jumper holds an infrared thermometer against a single-glazed window with water droplets running down the glass, damp curtains beside it, grey light outside. No text, no logos, no writing."
   },
   "m2-set-targets.webp": {
-    "alt": "A restoration supervisor in a Gold Coast unit holds a tablet and a thermo-hygrometer beside a closed sliding door while a dehumidifier runs near a wet kitchen cabinet base.",
-    "prompt": "Photorealistic documentary photograph in a Gold Coast ground-floor unit. A restoration supervisor holds a tablet and a thermo-hygrometer beside a closed sliding door while a dehumidifier runs near a wet kitchen cabinet base. Bright humid coastal light, palm trees outside. No text, no logos, no writing on any screen."
+    "alt": "A restoration supervisor in a Gold Coast unit holds a tablet and a thermo-hygrometer beside a closed sliding door while a dehumidifier stands near a water-stained kitchen cabinet base.",
+    "prompt": "Photorealistic documentary photograph. Gold Coast apartment kitchen, glass sliding door fully closed, skyline outside. A male restoration supervisor in a hi-vis vest holds a tablet in one hand and a small thermo-hygrometer in the other. Behind him a grey portable commercial dehumidifier stands on a completely dry matt tiled floor near a kitchen cabinet whose lower kickboard has been removed and shows water staining. The floor is dry with no puddles or shine. No cables, no plugs, no sockets visible. No text, no logos."
   },
   "m2-equipment.webp": {
     "alt": "A technician in a Perth laundry checks the test tag on a dehumidifier lead before use, while an air mover dries damp tiles on the far side of the room with its lead held up along the wall.",
     "prompt": "Photorealistic documentary photograph in a Perth brick-and-tile laundry after a leak has been extracted. The tiled floor is dry around a technician who stands beside a dehumidifier and reads a blank yellow test tag attached halfway along the black lead, holding only the lead and the tag in dry hands. No plug end is visible anywhere in the picture. An air mover blows across a slightly damp section of tiles at the far side of the room, its lead held high along the wall. A yellow portable safety switch unit sits on the dry bench. No standing water. No text, no logos, no writing."
   },
   "m3-evaporation.webp": {
-    "alt": "A technician in a Newcastle laundry drags a water extractor across a tiled floor beside an open timber hall doorway while a fan is set up to blow along the wet surface.",
-    "prompt": "Photorealistic documentary photograph in a Newcastle terrace laundry. A technician drags a water extractor across a tiled floor beside an open doorway to a timber hall floor, standing water glistening, a fan being positioned to blow along the wet surface. Soft overcast coastal light. No text, no logos, no writing."
+    "alt": "A technician in rubber boots and gloves pushes a water extraction wand across the wet tiles of a Newcastle laundry, beside an open doorway to a dry timber hall.",
+    "prompt": "Photorealistic documentary photograph. Older Newcastle laundry with wet floor tiles. A technician in hi-vis shirt, rubber boots and black gloves uses both hands to push a professional carpet and hard floor water extractor wand, with its hose running out through the doorway behind to a machine out of frame, across the wet tiles. The timber hallway through the open doorway is dry. No fan, no other machine, no electrical leads on the floor, no plugs. No text, no logos."
   },
   "m3-hygroscopic.webp": {
     "alt": "A technician in a Hobart cottage crouches at an opened floor hatch with a torch and a moisture meter, checking the timber joists under a floor that looks dry on top.",

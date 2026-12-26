@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" width="800" height="430" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
 <title id="t">The six steps of a whole job</title>
-<desc id="d">A flow of six steps in two rows: know the materials, power and safety, open up and remove, drive evaporation, read against the reference and report. Each box has a one-line prompt.</desc>
+<desc id="d">Before step one, isolate wet circuits and treat floodwater as contaminated. Then a flow of six steps in two rows: know the materials, power and safety, open up and remove, drive evaporation, read against the reference and report. Each box has a one-line prompt.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#52606d"/></marker></defs>
 <rect width="800" height="430" fill="#ffffff"/>
 <text x="24" y="36" font-size="20" font-weight="700" fill="#1f2933">The six steps of a whole job</text>
@@ -32,6 +32,6 @@
 <path d="M521,118 L535,118" stroke="#52606d" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
 <path d="M521,270 L535,270" stroke="#52606d" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
 <path d="M756,166 L756,194 L144,194 L144,220" stroke="#52606d" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-<text x="24" y="358" font-size="12" fill="#3e4c59">Each step comes from a lesson in this course.</text>
+<text x="24" y="358" font-size="12" font-weight="700" fill="#1f2933">Before step 1: isolate wet circuits. Treat floodwater as contaminated: protection, removal and cleaning first.</text>
 <text x="24" y="416" font-size="11" fill="#616e7c">CARSI · Introduction to Porous Materials Drying · schematic, not to scale</text>
 </svg>

@@ -114,6 +114,536 @@
       }
     ]
   },
+  "introduction-to-drying-techniques-and-equipment": {
+    "lessonsWithSources": 12,
+    "references": [
+      {
+        "label": "Glass and Zelinka (2010), Wood Handbook chapter 4, USDA Forest Products Laboratory",
+        "url": "https://research.fs.usda.gov/download/treesearch/62243.pdf",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Queensland Building and Construction Commission, A contractor's guide to rebuilding after a flood (2020)",
+        "url": "https://www.qbcc.qld.gov.au/sites/default/files/2022-01/guide-contractor-rebuilding-after-flood.pdf",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Queensland Government, Construction timbers in Queensland, Book 1: definitions (2020)",
+        "url": "https://www.publications.qld.gov.au/dataset/34cb31ba-7ae9-48ea-a7c9-228525e4c638/resource/976103a3-9ea1-44e7-a950-78ba1bd952e8/download/ctiq-book-1-definitions-jan-2020.pdf",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Bureau of Meteorology, Climate statistics: definitions for 9 am and 3 pm statistics",
+        "url": "https://www.bom.gov.au/climate/cdo/about/definitions9and3.shtml",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Safe Work Australia, Construction: electrical safety",
+        "url": "https://www.safeworkaustralia.gov.au/duties-tool/construction/hazards-information/electrical-safety",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Health and Safety at Work Act 2015 (New Zealand)",
+        "url": "https://www.legislation.govt.nz/act/public/2015/0070/latest/DLM5976660.html",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "US National Weather Service, Mixing ratio calculation",
+        "url": "https://www.weather.gov/media/epz/wxcalc/mixingRatio.pdf",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Bureau of Meteorology, Water and the Land: Evaporation",
+        "url": "https://www.bom.gov.au/watl/evaporation/",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "US National Weather Service, Vapor pressure calculation",
+        "url": "https://www.weather.gov/media/epz/wxcalc/vaporPressure.pdf",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Building Regulations 1992, Schedule 1 Building Code (New Zealand)",
+        "url": "https://www.legislation.govt.nz/secondary-legislation/pco-drafted/1992/150/en/2026-01-15.pdf",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Rate of Drying and Time for Drying, chemical engineering lecture notes (Rajiv Gandhi Proudyogiki Vishwavidyalaya)",
+        "url": "https://www.rgpv.ac.in/campus/CM/Unit%20III%20(Lecture-2)%20Rate%20of%20Drying%20and%20Time%20for%20Drying.pdf",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "US Department of Energy, Test Procedure for Dehumidifiers (2022 notice)",
+        "url": "https://www.energy.gov/sites/default/files/2022-05/dehum-tp-nopr.pdf",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "US Department of Energy and NREL, Dehumidifier cyclic operation (Building America)",
+        "url": "https://www1.eere.energy.gov/buildings/publications/pdfs/building_america/dehumidifiers_cyclic_operation.pdf",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "US Department of Energy, Distributed Energy Technology Characterization: Desiccant Systems (2004)",
+        "url": "https://www.energy.gov/sites/prod/files/2013/11/f4/thermally_activated_dessicantstatus.pdf",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "WorkSafe New Zealand, NZECP 50:2004 repair and maintenance of domestic electrical appliances",
+        "url": "https://www.worksafe.govt.nz/dmsdocument/1574-new-zealand-electrical-code-of-practice-for-repair-and-maintenance-of-domestic-electrical-appliances-by-the-owner-of-the-appliance-nzecp-50-2004/",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Safe Work Australia, Electrical safety: WHS duties",
+        "url": "https://safeworkaustralia.gov.au/safety-topic/hazards/electrical-safety/whs-duties",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "NSW Government, Voltage optimisation fact sheet",
+        "url": "https://www.energy.nsw.gov.au/sites/default/files/2022-08/2016_04_NSW_VoltageOptimisationFactsheet.pdf",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "SafeWork SA, Inspection and testing of electrical equipment",
+        "url": "https://www.safework.sa.gov.au/workplaces/electrical/inspection-and-testing-of-electrical-equipment",
+        "readOn": "27/12/2026"
+      },
+      {
+        "label": "Country Fire Authority Victoria, Heating your home",
+        "url": "https://www.cfa.vic.gov.au/plan-prepare/fires-in-the-home/home-fire-safety-communications-kit/heating-your-home",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Asbestos Safety and Eradication Agency, Householders and home renovators",
+        "url": "https://www.asbestossafety.gov.au/about-asbestos/practical-guidance/householders-and-home-renovators",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Electrical Safety Office Queensland, Electricity in the home",
+        "url": "https://www.electricalsafety.qld.gov.au/sites/default/files/2020-09/electricity-in-the-home.pdf",
+        "readOn": "27/12/2026"
+      },
+      {
+        "label": "WorkSafe New Zealand, Asbestos in the home",
+        "url": "https://www.worksafe.govt.nz/topic-and-industry/asbestos/asbestos-information-for-homeowners/asbestos-in-the-home/",
+        "readOn": "27/12/2026"
+      },
+      {
+        "label": "Health New Zealand, Cleaning up a flooded home (HE2949)",
+        "url": "https://healthed.govt.nz/cdn/shop/files/HE2949_Cleaning_up_a_flooded_home.pdf",
+        "readOn": "27/12/2026"
+      },
+      {
+        "label": "Queensland Government, Floodwater contamination",
+        "url": "https://www.qld.gov.au/emergency/dealing-disasters/disaster-types/flood/flood-health-and-safety/floodwater-contamination",
+        "readOn": "27/12/2026"
+      },
+      {
+        "label": "National Archives of Australia, Recovering flood-damaged records",
+        "url": "https://www.naa.gov.au/information-management/storing-and-preserving-information/preserving-information/recovering-flood-damaged-records",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "SafeWork NSW, Property hazards after storms and floods",
+        "url": "https://www.safework.nsw.gov.au/resource-library/natural-disasters/property-hazards-after-storms-and-floods",
+        "readOn": "27/12/2026"
+      }
+    ]
+  },
+  "introduction-to-mould-identification-and-remediation": {
+    "lessonsWithSources": 12,
+    "references": [
+      {
+        "label": "enHealth, Potential health effects of mould in the environment",
+        "url": "https://www.cdc.gov.au/system/files/2025-10/enhealth-guidance-potential-health-effects-of-mould-in-the-environment_0.pdf",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "NSW Health, Mould fact sheet",
+        "url": "https://www.health.nsw.gov.au/environment/factsheets/Pages/mould.aspx",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Northern Territory Government, Mould growth",
+        "url": "https://nt.gov.au/wellbeing/healthy-living/mould-growth",
+        "readOn": "27/12/2026"
+      },
+      {
+        "label": "SafeWork NSW, Mould",
+        "url": "https://www.safework.nsw.gov.au/hazards-a-z/mould",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "WorkSafe Queensland, Managing mould",
+        "url": "https://www.worksafe.qld.gov.au/safety-and-prevention/hazards/hazardous-exposures/biological-hazards/managing-mould",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Victorian Department of Health, Better Health Channel: Mould and your health",
+        "url": "https://www.betterhealth.vic.gov.au/health/ConditionsAndTreatments/mould-and-your-health",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Australian Building Codes Board, Condensation in buildings handbook",
+        "url": "https://www.abcb.gov.au/sites/default/files/resources/2023/Condensation-in-buildings-handbook.pdf",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Health New Zealand, Keeping your home healthy",
+        "url": "https://www.healthnz.govt.nz/health-topics/keeping-healthy/healthy-homes-environments/healthy-homes",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Safe Work Australia, Asbestos overview",
+        "url": "https://www.safeworkaustralia.gov.au/safety-topic/hazards/asbestos/overview",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "WorkSafe NZ, Asbestos in the home",
+        "url": "https://www.worksafe.govt.nz/topic-and-industry/asbestos/asbestos-information-for-homeowners/asbestos-in-the-home/",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Asbestos and Silica Safety and Eradication Agency, Householders and home renovators",
+        "url": "https://www.asbestossafety.gov.au/about-asbestos/practical-guidance/householders-and-home-renovators",
+        "readOn": "27/12/2026"
+      },
+      {
+        "label": "Safe Work Australia, Duties of a PCBU",
+        "url": "https://www.safeworkaustralia.gov.au/law-and-regulation/duties-under-whs-laws/duties-pcbu",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "New Zealand Legislation, Health and Safety at Work Act 2015, section 36",
+        "url": "https://www.legislation.govt.nz/act/public/2015/0070/latest/DLM5976660.html",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "WorkSafe NZ, Respiratory protective equipment: advice for businesses",
+        "url": "https://www.worksafe.govt.nz/topic-and-industry/personal-protective-equipment-ppe/respiratory-protective-equipment/advice-for-businesses/",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "WorkSafe Queensland, Respiratory protective equipment",
+        "url": "https://www.worksafe.qld.gov.au/safety-and-prevention/creating-safe-work/managing-risks/personal-protective-equipment-ppe/respiratory-protective-equipment-rpe",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Queensland Government, How to properly wear personal protective equipment for airborne contaminants",
+        "url": "https://www.asbestos.qld.gov.au/resources/films/how-properly-wear-personal-protective-equipment-airborne-contaminants",
+        "readOn": "27/12/2026"
+      },
+      {
+        "label": "Safe Work Australia, Working with crystalline silica substances (guidance, 2024)",
+        "url": "https://www.safeworkaustralia.gov.au/sites/default/files/2024-08/working-with-crystalline-silica-substances-guidance_aug2024.pdf",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "WorkSafe NZ, Respiratory protective equipment: advice for workers",
+        "url": "https://www.worksafe.govt.nz/topic-and-industry/personal-protective-equipment-ppe/respiratory-protective-equipment/advice-for-workers/",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Queensland Health, Mould after a disaster",
+        "url": "https://www.health.qld.gov.au/public-health/disaster/public-health-advice/mould",
+        "readOn": "27/12/2026"
+      },
+      {
+        "label": "Safe Work Australia, Electrical safety: WHS duties",
+        "url": "https://safeworkaustralia.gov.au/safety-topic/hazards/electrical-safety/whs-duties",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "NSW Government, Voltage optimisation fact sheet",
+        "url": "https://www.energy.nsw.gov.au/sites/default/files/2022-08/2016_04_NSW_VoltageOptimisationFactsheet.pdf",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "WorkSafe NZ, NZECP 50 (domestic appliances)",
+        "url": "https://www.worksafe.govt.nz/dmsdocument/1574-new-zealand-electrical-code-of-practice-for-repair-and-maintenance-of-domestic-electrical-appliances-by-the-owner-of-the-appliance-nzecp-50-2004/",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "SafeWork SA, Inspection and testing of electrical equipment",
+        "url": "https://www.safework.sa.gov.au/workplaces/electrical/inspection-and-testing-of-electrical-equipment",
+        "readOn": "27/12/2026"
+      },
+      {
+        "label": "SafeWork SA, Asbestos management a state-wide issue",
+        "url": "https://www.safework.sa.gov.au/news-and-alerts/news/news/2023/asbestos-management-a-state-wide-issue",
+        "readOn": "27/12/2026"
+      },
+      {
+        "label": "Electrical Safety Office Queensland, Electricity in the home",
+        "url": "https://www.electricalsafety.qld.gov.au/sites/default/files/2020-09/electricity-in-the-home.pdf",
+        "readOn": "27/12/2026"
+      },
+      {
+        "label": "BRANZ Level, Humidity and condensation",
+        "url": "https://www.level.org.nz/passive-design/controlling-indoor-air-quality/humidity-and-condensation/",
+        "readOn": "27/12/2026"
+      }
+    ]
+  },
+  "introduction-to-porous-materials-drying": {
+    "lessonsWithSources": 12,
+    "references": [
+      {
+        "label": "Penn State, Aquifer properties (porosity)",
+        "url": "https://courses.ems.psu.edu/earth111/node/914",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "USGS Water Science School, Capillary action and water",
+        "url": "https://www.usgs.gov/water-science-school/science/capillary-action-and-water",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Oregon State University Extension, Wood and moisture relationships (EM 8600)",
+        "url": "https://extension.oregonstate.edu/sites/extd8/files/catalog/auto/EM8600.pdf",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Your Home (Australian Government), Condensation",
+        "url": "https://www.yourhome.gov.au/passive-design/condensation",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "WA Health, Guidelines for managing mould and dampness-related public health risks in buildings",
+        "url": "https://www.health.wa.gov.au/~/media/Corp/Documents/Health-for/Mould/Guidelines-for-Managing-Mould-and-Dampness-Related-Public-Health-Risks-in-BuildingsV20.pdf",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "BRANZ, Bulletin 666: Restoring a home after flood damage",
+        "url": "https://d39d3mj7qio96p.cloudfront.net/media/documents/Bulletin666_Restore_home_after_flooding_1.pdf",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Queensland Building and Construction Commission, A contractor's guide to rebuilding after a flood",
+        "url": "https://www.qbcc.qld.gov.au/sites/default/files/2022-01/guide-contractor-rebuilding-after-flood.pdf",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Business Queensland, Repairing a house after a flood",
+        "url": "https://www.business.qld.gov.au/industries/building-property-development/building-construction/natural-disasters/repairing-after-flood",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Queensland Government, Construction timbers in Queensland, Book 1",
+        "url": "https://www.publications.qld.gov.au/dataset/34cb31ba-7ae9-48ea-a7c9-228525e4c638/resource/976103a3-9ea1-44e7-a950-78ba1bd952e8/download/ctiq-book-1-definitions-jan-2020.pdf",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Asbestos and Silica Safety and Eradication Agency, Householders and home renovators",
+        "url": "https://www.asbestossafety.gov.au/about-asbestos/practical-guidance/householders-and-home-renovators",
+        "readOn": "27/12/2026"
+      },
+      {
+        "label": "WorkSafe New Zealand, Asbestos in the home",
+        "url": "https://www.worksafe.govt.nz/topic-and-industry/asbestos/asbestos-information-for-homeowners/asbestos-in-the-home/",
+        "readOn": "27/12/2026"
+      },
+      {
+        "label": "Safe Work Australia, Asbestos overview",
+        "url": "https://www.safeworkaustralia.gov.au/safety-topic/hazards/asbestos/overview",
+        "readOn": "27/12/2026"
+      },
+      {
+        "label": "NSW Heritage Office, Heritage maintenance: rising damp",
+        "url": "https://www.environment.nsw.gov.au/sites/default/files/heritage-maintenance-rising-damp-2004.pdf",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Cement Concrete and Aggregates Australia, Moisture in concrete and moisture-sensitive finishes",
+        "url": "https://ccaa.com.au/wp-content/uploads/2026/08/Moisture-in-Concrete-and-Moisture-sensitive-Finishes-and-Coatings-2.pdf",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Health New Zealand, Cleaning up a flooded home (HE2949)",
+        "url": "https://healthed.govt.nz/cdn/shop/files/HE2949_Cleaning_up_a_flooded_home.pdf",
+        "readOn": "27/12/2026"
+      },
+      {
+        "label": "US National Weather Service, Vapor pressure calculation",
+        "url": "https://www.weather.gov/media/epz/wxcalc/vaporPressure.pdf",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "NSW Government, Voltage optimisation fact sheet",
+        "url": "https://www.energy.nsw.gov.au/sites/default/files/2022-08/2016_04_NSW_VoltageOptimisationFactsheet.pdf",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "New Zealand Legislation, Electricity (Safety) Regulations 2010",
+        "url": "https://www.legislation.govt.nz/regulation/public/2010/0036/latest/whole.html",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "WorkSafe NZ, NZ electrical code of practice NZECP 50",
+        "url": "https://www.worksafe.govt.nz/dmsdocument/1574-new-zealand-electrical-code-of-practice-for-repair-and-maintenance-of-domestic-electrical-appliances-by-the-owner-of-the-appliance-nzecp-50-2004/",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Safe Work Australia, Electrical safety: WHS duties",
+        "url": "https://safeworkaustralia.gov.au/safety-topic/hazards/electrical-safety/whs-duties",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "New Zealand Legislation, Health and Safety at Work Act 2015, section 36",
+        "url": "https://www.legislation.govt.nz/act/public/2015/0070/latest/DLM5976660.html",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "SafeWork SA, Inspection and testing of electrical equipment",
+        "url": "https://www.safework.sa.gov.au/workplaces/electrical/inspection-and-testing-of-electrical-equipment",
+        "readOn": "27/12/2026"
+      },
+      {
+        "label": "University of Wisconsin Extension, Electric moisture meters for wood (FEM 088)",
+        "url": "https://forestry.extension.wisc.edu/files/2017/09/FEM_088.pdf",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "SafeWork NSW, Property hazards after storms and floods",
+        "url": "https://www.safework.nsw.gov.au/resource-library/natural-disasters/property-hazards-after-storms-and-floods",
+        "readOn": "27/12/2026"
+      }
+    ]
+  },
+  "introduction-to-psychrometry-and-the-drying-process": {
+    "lessonsWithSources": 12,
+    "references": [
+      {
+        "label": "Bureau of Meteorology, Climate statistics: definitions for 9 am and 3 pm statistics",
+        "url": "https://www.bom.gov.au/climate/cdo/about/definitions9and3.shtml",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "US National Weather Service, Vapor pressure calculation",
+        "url": "https://www.weather.gov/media/epz/wxcalc/vaporPressure.pdf",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "US National Weather Service, Mixing ratio calculation",
+        "url": "https://www.weather.gov/media/epz/wxcalc/mixingRatio.pdf",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "NIST Chemistry WebBook, water (molecular weight)",
+        "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Australian Building Codes Board, NCC 2025 Condensation in buildings handbook (CC BY 4.0)",
+        "url": "https://www.abcb.gov.au/sites/default/files/resources/2026/NCC%202025%20Condensation%20in%20building%20handbook.pdf",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Bureau of Meteorology, Climate statistics for Melbourne Regional Office (site 086071)",
+        "url": "https://www.bom.gov.au/climate/averages/tables/cw_086071.shtml",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Bureau of Meteorology, Climate statistics for Brisbane (site 040913)",
+        "url": "https://www.bom.gov.au/climate/averages/tables/cw_040913.shtml",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "NSW Government, Voltage optimisation fact sheet",
+        "url": "https://www.energy.nsw.gov.au/sites/default/files/2022-08/2016_04_NSW_VoltageOptimisationFactsheet.pdf",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Electrical Safety Foundation Australia, Electrical equipment",
+        "url": "https://www.electricitysafety.com.au/home-and-school/electrical-equipment",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Electricity (Safety) Regulations 2010 (New Zealand)",
+        "url": "https://www.legislation.govt.nz/regulation/public/2010/0036/latest/whole.html",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "WorkSafe New Zealand, NZECP 50:2004 repair and maintenance of domestic electrical appliances",
+        "url": "https://www.worksafe.govt.nz/dmsdocument/1574-new-zealand-electrical-code-of-practice-for-repair-and-maintenance-of-domestic-electrical-appliances-by-the-owner-of-the-appliance-nzecp-50-2004/",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Safe Work Australia, Electrical safety: WHS duties",
+        "url": "https://safeworkaustralia.gov.au/safety-topic/hazards/electrical-safety/whs-duties",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "SafeWork SA, Inspection and testing of electrical equipment",
+        "url": "https://www.safework.sa.gov.au/workplaces/electrical/inspection-and-testing-of-electrical-equipment",
+        "readOn": "27/12/2026"
+      },
+      {
+        "label": "SafeWork NSW, Property hazards after storms and floods",
+        "url": "https://www.safework.nsw.gov.au/resource-library/natural-disasters/property-hazards-after-storms-and-floods",
+        "readOn": "27/12/2026"
+      },
+      {
+        "label": "WorkSafe New Zealand, Testing and tagging electrical appliances",
+        "url": "https://www.worksafe.govt.nz/topic-and-industry/electricity/testing-and-tagging-electrical-appliances/",
+        "readOn": "27/12/2026"
+      },
+      {
+        "label": "Rate of Drying and Time for Drying, chemical engineering lecture notes (Rajiv Gandhi Proudyogiki Vishwavidyalaya)",
+        "url": "https://www.rgpv.ac.in/campus/CM/Unit%20III%20(Lecture-2)%20Rate%20of%20Drying%20and%20Time%20for%20Drying.pdf",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Glass and Zelinka (2010), Wood Handbook chapter 4, USDA Forest Products Laboratory",
+        "url": "https://research.fs.usda.gov/download/treesearch/62243.pdf",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Asbestos and Silica Safety and Eradication Agency, Householders and home renovators",
+        "url": "https://www.asbestossafety.gov.au/about-asbestos/practical-guidance/householders-and-home-renovators",
+        "readOn": "27/12/2026"
+      },
+      {
+        "label": "WorkSafe New Zealand, Asbestos in the home",
+        "url": "https://www.worksafe.govt.nz/topic-and-industry/asbestos/asbestos-information-for-homeowners/asbestos-in-the-home/",
+        "readOn": "27/12/2026"
+      },
+      {
+        "label": "Queensland Government, Construction timbers in Queensland, Book 1: definitions (2020)",
+        "url": "https://www.publications.qld.gov.au/dataset/34cb31ba-7ae9-48ea-a7c9-228525e4c638/resource/976103a3-9ea1-44e7-a950-78ba1bd952e8/download/ctiq-book-1-definitions-jan-2020.pdf",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Queensland Building and Construction Commission, A contractor's guide to rebuilding after a flood (2020)",
+        "url": "https://www.qbcc.qld.gov.au/sites/default/files/2022-01/guide-contractor-rebuilding-after-flood.pdf",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Building Regulations 1992, Schedule 1 Building Code (New Zealand)",
+        "url": "https://www.legislation.govt.nz/secondary-legislation/pco-drafted/1992/150/en/2026-01-15.pdf",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Your Home (Australian Government), Condensation",
+        "url": "https://www.yourhome.gov.au/passive-design/condensation",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Health and Safety at Work Act 2015 (New Zealand)",
+        "url": "https://www.legislation.govt.nz/act/public/2015/0070/latest/DLM5976660.html",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Safe Work Australia, Construction: electrical safety",
+        "url": "https://www.safeworkaustralia.gov.au/duties-tool/construction/hazards-information/electrical-safety",
+        "readOn": "11/12/2026"
+      },
+      {
+        "label": "Health New Zealand, Cleaning up a flooded home (HE2949)",
+        "url": "https://healthed.govt.nz/cdn/shop/files/HE2949_Cleaning_up_a_flooded_home.pdf",
+        "readOn": "27/12/2026"
+      }
+    ]
+  },
   "moisture-meters-readings-and-dry-standards": {
     "lessonsWithSources": 31,
     "references": [

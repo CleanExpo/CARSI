@@ -29,7 +29,8 @@
 <text x="510" y="106" font-size="12" fill="#3e4c59">Tape a 1 m x 1 m clear sheet for 24</text>
 <text x="510" y="122" font-size="12" fill="#3e4c59">hours.</text>
 <text x="510" y="138" font-size="12" fill="#3e4c59">Condensation underneath: too damp for</text>
-<text x="510" y="154" font-size="12" fill="#3e4c59">vinyl or rubber-backed carpet.</text>
+<text x="510" y="154" font-size="12" fill="#3e4c59">vinyl, or for carpet with rubber</text>
+<text x="510" y="170" font-size="12" fill="#3e4c59">underlay or backing.</text>
 <rect x="24" y="220" width="360" height="76" rx="8" fill="#fdf0e6" stroke="#b45309" stroke-width="1.5"/>
 <text x="34" y="246" font-size="14" font-weight="700" fill="#1f2933">Before you read</text>
 <text x="34" y="264" font-size="12" fill="#3e4c59">Wipe the surface. Check the calibration block. Note</text>

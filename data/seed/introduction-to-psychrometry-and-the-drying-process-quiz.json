@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "status": "draft",
+  "status": "approved",
   "courseSlug": "introduction-to-psychrometry-and-the-drying-process",
   "disclaimer": "Educational assessment. This is a CARSI course, written as original Australian training.",
-  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own lessons (built 11/12/2026). Founder to review before wiring live.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own lessons (built 11/12/2026). Approved for release by the founder on 27/12/2026.",
   "quizzes": [
     {
       "quizId": "ecdf444c-a78e-44d3-9d64-f1b6eb2b7c12",
@@ -109,7 +109,7 @@
           "questionText": "Why is RH alone a weak drying goal?",
           "options": [
             "RH cannot be measured inside rooms",
-            "RH changes with temperature, not water",
+            "RH shifts when the temperature changes",
             "RH only matters above eighty percent",
             "RH is identical in every room"
           ],
@@ -506,9 +506,9 @@
           "explanation": "The air reaches 100% RH when the saturation vapour pressure falls to 11.7 hPa, at 9.3 \u00b0C."
         },
         {
-          "questionText": "What is a practical drying target for a room?",
+          "questionText": "What is a practical target for the air in a drying room?",
           "options": [
-            "Room g/kg below outside, dew point below surfaces",
+            "Dew point below surfaces, g/kg and RH falling",
             "Room RH held exactly at 50% all day",
             "Room temperature held above 35 \u00b0C all day",
             "Windows kept open whenever the day is sunny"
@@ -516,8 +516,8 @@
           "correctIndex": 0,
           "points": 1,
           "sourceRef": "Setting drying goals and monitoring conditions",
-          "sourceQuote": "room g/kg below the outside g/kg, the dew point below the temperature of every surface in the room",
-          "explanation": "The target combines the g/kg comparison with outside air and the dew point check so that surfaces stay dry."
+          "sourceQuote": "the dew point below the temperature of every surface in the room, and g/kg and RH falling on every visit",
+          "explanation": "The dew point check keeps surfaces dry, and falling g/kg and RH show that water is leaving. The job itself finishes on the moisture content of the materials."
         },
         {
           "questionText": "How much power does a 10 A outlet supply at 230 V?",

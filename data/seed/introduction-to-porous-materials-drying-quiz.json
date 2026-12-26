@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "status": "draft",
+  "status": "approved",
   "courseSlug": "introduction-to-porous-materials-drying",
   "disclaimer": "Educational assessment. This is a CARSI course, written as original Australian training.",
-  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own lessons (built 11/12/2026). Founder to review before wiring live.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own lessons (built 11/12/2026). Approved for release by the founder on 27/12/2026.",
   "quizzes": [
     {
       "quizId": "b12f6fe7-2156-44aa-a5ff-92f466ee51dd",
@@ -153,7 +153,7 @@
             "Sand the floor flat",
             "Paint over with sealer",
             "Leave it, swelling normal",
-            "Replace the whole floor"
+            "Replace the floor"
           ],
           "correctIndex": 3,
           "points": 1,
@@ -476,7 +476,7 @@
           "points": 1,
           "sourceRef": "Hidden moisture, layers and drying too fast",
           "sourceQuote": "The second is underneath layers: vinyl, tiles, sealed boards and carpet.",
-          "explanation": "Layers such as vinyl hold water against the floor beneath, so lifting them is part of drying."
+          "explanation": "Moisture can hide inside wall cavities and underneath layers such as vinyl, where it is not visible from the room."
         }
       ]
     },
@@ -870,7 +870,7 @@
           "explanation": "Above this range water lies in the cavities as free water. Below it only bound water remains in the cell walls."
         },
         {
-          "questionText": "The QBCC says a particleboard floor has swollen by more than 4 mm at a joint. What does it advise?",
+          "questionText": "A particleboard floor has swollen by 5 mm at a joint. What does the QBCC guide advise?",
           "options": [
             "Replace the wall lining",
             "Ignore it until winter",
