@@ -75,7 +75,10 @@ export async function POST(request: NextRequest) {
   );
 
   if (!subscriptionsEnabled()) {
-    return NextResponse.json({ detail: UNAVAILABLE }, { status: 503 });
+    return NextResponse.json(
+      { detail: MEMBERSHIP_FEATURE_OFF_DETAIL, code: 'membership_checkout_disabled' },
+      { status: 503 }
+    );
   }
 
   const origin = getAppOrigin(request);
@@ -85,7 +88,7 @@ export async function POST(request: NextRequest) {
   );
   const cancel_url = getCheckoutReturnUrl(
     body.cancel_url,
-    `${origin}/subscribe?checkout=cancelled`
+    `${origin}/membership?checkout=cancelled`
   );
 
   // AC-9: at most one live membership per learner, on BOTH paths. `userId` is
@@ -132,13 +135,20 @@ export async function POST(request: NextRequest) {
     const priceId = await resolveProAnnualPriceId();
     if (!priceId) {
       await releaseMembershipCheckout(claims.sub);
-      return NextResponse.json({ detail: UNAVAILABLE }, { status: 503 });
+      return NextResponse.json(
+        {
+          detail: MEMBERSHIP_STRIPE_PRICE_NOT_READY_DETAIL,
+          code: 'stripe_yearly_price_not_configured',
+          ...operatorHintIfDev(),
+        },
+        { status: 503 }
+      );
     }
 
     const session = await getStripeClient().checkout.sessions.create(
       {
         mode: 'subscription',
-        line_items: [{ rice: priceId, quantity: 1 }],
+        line_items: [{ price: priceId, quantity: 1 }],
         // Paired with the reservation TTL — see membership-checkout-reservation.
         expires_at: checkoutSessionExpiresAt(reservedAt),
         customer_email: claims.email,

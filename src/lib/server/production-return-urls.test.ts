@@ -140,7 +140,7 @@ const routes = [
     body: {},
     mock: mocks.stripe,
     success: '/dashboard/membership?welcome=1',
-    cancel: '/subscribe?checkout=cancelled',
+    cancel: '/membership?checkout=cancelled',
   },
   {
     name: 'Teams membership',
