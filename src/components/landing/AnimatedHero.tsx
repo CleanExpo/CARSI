@@ -3,6 +3,10 @@
 import { HeroTrainingInfographic } from '@/components/landing/HeroTrainingInfographic';
 import { PUBLIC_SHELL_INNER_CLASS } from '@/components/landing/public-shell-width';
 import { COACHING_CTA_EVENT } from '@/lib/analytics/carsi-events';
+import {
+  YEARLY_MEMBERSHIP_HREF,
+  YEARLY_MEMBERSHIP_NAV_LABEL,
+} from '@/lib/membership-marketing';
 import { carsiCoachingMonthlyPath } from '@/lib/marketing/carsi-coaching-monthly';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, BadgeCheck, Check, GraduationCap, TrendingUp } from 'lucide-react';
@@ -190,6 +194,13 @@ export function AnimatedHero({ benefits: _benefits }: AnimatedHeroProps) {
               className="inline-flex min-h-12 items-center justify-center rounded-full border border-slate-200 bg-white/80 px-7 text-sm font-semibold text-slate-700 backdrop-blur-sm transition hover:border-[#2490ed]/50 hover:text-[#146fc2] focus-visible:ring-2 focus-visible:ring-[#2490ed]/35 focus-visible:outline-none motion-safe:hover:-translate-y-0.5"
             >
               View pricing
+            </Link>
+            <Link
+              href={YEARLY_MEMBERSHIP_HREF}
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#146fc2]/30 bg-[#e8f3fc]/90 px-7 text-sm font-semibold text-[#146fc2] backdrop-blur-sm transition hover:border-[#146fc2]/50 hover:bg-[#e8f3fc] focus-visible:ring-2 focus-visible:ring-[#2490ed]/35 focus-visible:outline-none motion-safe:hover:-translate-y-0.5"
+            >
+              <GraduationCap className="h-4 w-4" aria-hidden />
+              {YEARLY_MEMBERSHIP_NAV_LABEL}
             </Link>
           </motion.div>
 
