@@ -24,5 +24,5 @@
 
 ## 4. Edge of the wet area
 
-- Ring the edge where readings fall within 2 points of the reference (teaching rule; confirm the limit with the builder).
+- Ring the edge where readings fall to less than 2 points above the reference (teaching rule; confirm the limit with the builder).
 - Photograph with the date. If the ring moves out next day, look for the source first.

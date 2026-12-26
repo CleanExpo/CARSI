@@ -233,6 +233,16 @@
         "readOn": "27/12/2026"
       },
       {
+        "label": "Safe Work Australia, Asbestos: WHS duties",
+        "url": "https://www.safeworkaustralia.gov.au/safety-topic/hazards/asbestos/whs-duties",
+        "readOn": "27/12/2026"
+      },
+      {
+        "label": "Safe Work Australia, Asbestos overview",
+        "url": "https://www.safeworkaustralia.gov.au/safety-topic/hazards/asbestos/overview",
+        "readOn": "27/12/2026"
+      },
+      {
         "label": "Queensland Government, Floodwater contamination",
         "url": "https://www.qld.gov.au/emergency/dealing-disasters/disaster-types/flood/flood-health-and-safety/floodwater-contamination",
         "readOn": "27/12/2026"
@@ -413,7 +423,7 @@
         "readOn": "11/12/2026"
       },
       {
-        "label": "BRANZ, Bulletin 666: Restoring a home after flood damage",
+        "label": "BRANZ, Bulletin 666 (December 2021, replaced by Bulletin 707 in August 2026): Restoring a home after flood damage",
         "url": "https://d39d3mj7qio96p.cloudfront.net/media/documents/Bulletin666_Restore_home_after_flooding_1.pdf",
         "readOn": "11/12/2026"
       },
@@ -445,6 +455,11 @@
       {
         "label": "Safe Work Australia, Asbestos overview",
         "url": "https://www.safeworkaustralia.gov.au/safety-topic/hazards/asbestos/overview",
+        "readOn": "27/12/2026"
+      },
+      {
+        "label": "BRANZ, Bulletin 707 publication page",
+        "url": "https://www.branz.co.nz/design-build/publications/restoring-a-home-after-flood-damage",
         "readOn": "27/12/2026"
       },
       {
@@ -505,6 +520,11 @@
       {
         "label": "SafeWork NSW, Property hazards after storms and floods",
         "url": "https://www.safework.nsw.gov.au/resource-library/natural-disasters/property-hazards-after-storms-and-floods",
+        "readOn": "27/12/2026"
+      },
+      {
+        "label": "WorkSafe NZ, Safety with electricity and gas after a natural event or emergency",
+        "url": "https://www.worksafe.govt.nz/topic-and-industry/natural-events-and-emergencies/safety-with-electricity-and-gas-after-a-natural-event-or-emergency/",
         "readOn": "27/12/2026"
       }
     ]
@@ -636,6 +656,11 @@
         "label": "Safe Work Australia, Construction: electrical safety",
         "url": "https://www.safeworkaustralia.gov.au/duties-tool/construction/hazards-information/electrical-safety",
         "readOn": "11/12/2026"
+      },
+      {
+        "label": "WorkSafe Victoria, Occupational health and safety act and regulations",
+        "url": "https://www.worksafe.vic.gov.au/occupational-health-and-safety-act-and-regulations",
+        "readOn": "27/12/2026"
       },
       {
         "label": "Health New Zealand, Cleaning up a flooded home (HE2949)",

@@ -9,7 +9,7 @@
 - [ ] Work out the dew point (chart, app or the National Weather Service formula).
 - [ ] Measure the coldest surfaces: window glass, outside corners, walls behind cooled rooms.
 - [ ] Surface below the dew point: condensation will form. Note it on the job record.
-- [ ] Surface within 2 °C above the dew point: watch it, it may wet when the weather changes.
+- [ ] Surface only just above the dew point: mark it "watch" and read it again next visit.
 
 ## 2. Record line
 

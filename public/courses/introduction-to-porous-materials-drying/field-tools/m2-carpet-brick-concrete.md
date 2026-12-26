@@ -5,7 +5,7 @@
 
 ## 1. Steps
 
-- [ ] Record the water source. Treat storm and flood water as contaminated: gloves and boots on.
+- [ ] Record the water source. Treat storm and flood water as contaminated: coveralls, waterproof gloves, boots, eye protection and a fitted P2 mask on; other people out; no fans until the area is clean.
 - [ ] Carpet and underlay: note whether the underlay is rubber. Rubber underlay restricts final drying.
 - [ ] Lift a corner and look at the floor under the carpet before you decide.
 - [ ] Brick: measure the tide line height (m), wall length (m) and thickness (m).

@@ -5,9 +5,10 @@
 
 ## 1. Before any cutting
 
+- [ ] Floodwater or sewage is contaminated: other people out; coveralls, waterproof gloves, boots, eye protection and a fitted P2 mask on.
 - [ ] Power disconnected and outlets made safe by a licensed electrician.
-- [ ] Built or renovated before 2004 (New Zealand: built before 2000)? Lining checked for asbestos before cutting or drilling (Asbestos Safety and Eradication Agency).
-- [ ] Wet areas cleaned, and disinfected if necessary, before drying starts (QBCC).
+- [ ] Built or renovated before 2004 (New Zealand: built before 2000)? Lining checked for asbestos before cutting or drilling (Asbestos Safety and Eradication Agency). If it is asbestos, stop: a licensed asbestos removalist takes over.
+- [ ] Wet areas cleaned, and disinfected if necessary, before drying starts (QBCC). No fans until then.
 - [ ] New Zealand job: check WorkSafe NZ.
 
 ## 2. Cut line
@@ -24,7 +25,9 @@
 
 ## 4. Framing log (same points daily)
 
-| Date | Height mm | Reading % | Below 16% and sound? |
+QBCC (Queensland) says below 16%. New Zealand: the figure the builder or lining maker sets. Agreed finish: ______ %
+
+| Date | Height mm | Reading % | Below the agreed finish and sound? |
 | --- | --- | --- | --- |
 | | 300 | | |
 | | 900 | | |

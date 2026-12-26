@@ -437,7 +437,7 @@
           "explanation": "Both BRANZ and the QBCC warn that heat can warp and split wood, so aim near the guide level."
         },
         {
-          "questionText": "What does CCAA say rapid surface drying with heaters and blowers risks in concrete?",
+          "questionText": "In young concrete, what does CCAA say rapid surface drying with heaters and blowers risks?",
           "options": [
             "Early age shrinkage cracking",
             "Faster slab strength gain",
@@ -718,7 +718,7 @@
           "points": 1,
           "sourceRef": "Moisture meters: what they measure and what they miss",
           "sourceQuote": "the most reliable test for dryness of a concrete floor is a flooring hygrometer",
-          "explanation": "A hygrometer reads the humidity within the slab, where a surface meter reads only the surface layer."
+          "explanation": "The QBCC names the flooring hygrometer as the most reliable test. A surface meter reads only the surface layer."
         },
         {
           "questionText": "In the QBCC sheet check, what does condensation under the taped plastic show?",
@@ -950,8 +950,8 @@
           "correctIndex": 1,
           "points": 1,
           "sourceRef": "Opening up: cavities, floors and the dry or replace decision",
-          "sourceQuote": "First, find where the water went and open those spaces.",
-          "explanation": "Water in closed cavities cannot leave until the space is opened, so locating it comes first."
+          "sourceQuote": "First, find where the water went.",
+          "explanation": "Find the water first. Then check for asbestos and bracing before any space is opened."
         },
         {
           "questionText": "What does the Wisconsin Extension guide say can heavily influence a non-pin meter?",

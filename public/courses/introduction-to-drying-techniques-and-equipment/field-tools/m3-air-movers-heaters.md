@@ -12,6 +12,7 @@
 ## 2. Before drilling or injecting
 
 - [ ] Building built or renovated before 2004 (New Zealand: built before 2000)? Treat as possibly containing asbestos; check before any hole is drilled (Asbestos Safety and Eradication Agency).
+- [ ] Cables and pipes located, and the circuit turned off, before any hole is drilled.
 - [ ] Use existing openings (removed skirting, plinth gap) where possible.
 - [ ] New Zealand job: check WorkSafe NZ.
 

@@ -7,7 +7,7 @@
 | --- | --- |
 | Before you start | Water source: clean, or contaminated? Lining checked for asbestos? |
 | 1. Air | Room and outside: dry-bulb, RH, g/kg, dew point |
-| 2. Target | Room g/kg below outside; dew point below coldest surface |
+| 2. Target | Dew point below coldest surface; g/kg falling each visit; material finish line agreed |
 | 3. Equipment | Water per hour; circuit amps at 230 V |
 | 4. Phase | Daily drop and whether it is still shrinking |
 | 5. Log | Reading, drop, pattern forecast |

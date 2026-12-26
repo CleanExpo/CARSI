@@ -85,16 +85,16 @@
         {
           "questionText": "The dry reference is 12 percent and a floor point reads 15 percent. How is the point treated on the map?",
           "options": [
-            "Wet, outside the band",
-            "Dry, within two points",
+            "Wet, 3 points above",
+            "Dry, close enough",
             "Dry, below the line",
             "Reference must be reset"
           ],
           "correctIndex": 0,
           "points": 1,
           "sourceRef": "Measuring moisture: meters, a dry reference and a map",
-          "sourceQuote": "a reading within 2 points of the reference is treated as dry",
-          "explanation": "The point is 3 points above the reference, outside the 2-point band, so it is mapped as wet."
+          "sourceQuote": "a reading less than 2 points above the reference is treated as dry",
+          "explanation": "The point is 3 points above the reference. Only a reading less than 2 points above it is treated as dry, so it is mapped as wet."
         }
       ]
     },
@@ -134,7 +134,7 @@
           "explanation": "Drier air leaves more room for water, so 40 percent RH gives a gap of 14.0 hPa against 4.7 hPa at 80 percent."
         },
         {
-          "questionText": "Why does warming a closed room with no extra water speed drying?",
+          "questionText": "Heat is added and the damp air can leave. Why does a wet surface dry faster?",
           "options": [
             "RH falls, the gap widens",
             "Water moves out of timber",
@@ -643,7 +643,7 @@
           "points": 1,
           "sourceRef": "Whole-job review: a burst pipe in a Canberra townhouse",
           "sourceQuote": "the lining is checked for asbestos before anyone cuts or drills it",
-          "explanation": "A building from 1985 might contain asbestos, so the lining is checked before any cutting or drilling."
+          "explanation": "A building from 1985 might contain asbestos, so the lining is tested before any cutting or drilling. If it is asbestos, a licensed asbestos removalist takes over."
         }
       ]
     }

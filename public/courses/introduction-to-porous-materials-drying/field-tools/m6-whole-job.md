@@ -5,7 +5,7 @@
 
 ## 1. The six steps
 
-- [ ] Before you start: water source recorded, gloves and boots on, wet circuits isolated.
+- [ ] Before you start: water source recorded, wet circuits isolated. Storm or flood water: coveralls, waterproof gloves, boots, eye protection and a fitted P2 mask on; other people out; no fans until the area is clean.
 - [ ] 1. Know the materials. Take a reference reading from unaffected material first.
 - [ ] 2. Power and safety: RCD, test tags, split the load. NZ: check WorkSafe NZ.
 - [ ] 3. Open up and remove: rubber underlay, delaminated lining, kickers, weep holes. Check for asbestos and bracing first.

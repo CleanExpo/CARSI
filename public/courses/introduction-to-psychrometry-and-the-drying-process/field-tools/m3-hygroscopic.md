@@ -5,8 +5,8 @@
 
 ## 1. Questions before removing equipment
 
-- [ ] Has the daily drop in moisture content stopped shrinking? If it is still above 0.5 point a day, drying is not finished.
-- [ ] Is a reading taken only at the surface? Read at depth or open the cavity, after an asbestos check (built or renovated before 2004 in Australia, built before 2000 in New Zealand).
+- [ ] Is the material at the agreed target on two visits in a row, with the daily drop levelled off? A small drop alone is not a finish line.
+- [ ] Is a reading taken only at the surface? Read at depth first. Open the cavity only after an asbestos check (built or renovated before 2004 in Australia, built before 2000 in New Zealand) and once it is safe to open. Mould inside? Stop and refer before any fan runs.
 - [ ] Is there a sealed layer (paint, vinyl, laminate, foil-backed insulation) trapping water?
 - [ ] Is the wettest area (the lowest point, the corner under the fixture) read as well as the open area?
 
