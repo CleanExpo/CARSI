@@ -8,7 +8,8 @@ Inputs:  data/courses/<slug>/watch-listen/script.json   scenes, spoken text
                                                          first frame for "clipStart" seconds,
                                                          plays once, then holds its last frame.
                                                          "lead" names a picture to show while it
-                                                         waits
+                                                         waits. Without "clip", the scene shows
+                                                         "lead" for "leadSeconds", then <img>
 Outputs: public/courses/<slug>/media/m<lesson>.{mp4,mp3,vtt}, m<lesson>-poster.webp
          <out-json>  timings used by src/lib/lms/watch-listen/
 
@@ -131,6 +132,15 @@ def main():
                     moving += f",trim=end_frame={frames - wait}[clip];[3:v]{move}:d={wait}[lead];[lead][clip]concat[p];"
                 else:
                     moving += "[p];"
+            elif "lead" in scene:
+                wait = round(scene["leadSeconds"] * FPS)
+                lead_path = tmp / f"{m}_{i}_lead.jpg"
+                fitted(a.work / f"img/{scene['lead']}.png", scene).save(lead_path, quality=94)
+                lead = ["-i", lead_path]
+                moving = (
+                    f"[3:v]{move}:d={wait}[lead];[0:v]{move}:d={frames - wait}[pic];"
+                    "[lead][pic]concat[p];"
+                )
             seg = tmp / f"{m}_{i}.mp4"
             run(
                 "-i", source, "-i", strip_path, "-i", wav, *lead,

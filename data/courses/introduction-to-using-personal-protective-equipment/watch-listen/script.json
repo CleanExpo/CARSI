@@ -133,7 +133,7 @@
       },
       {
         "img": "44",
-        "key": "85 dB: 8 hours · 88: 4 hours · 91: 2 hours",
+        "key": "Daily limit: 85 dB 8 h · 88 dB 4 h · 91 dB 2 h",
         "say": "Think of noise like the sun. It's how strong, and how long. The limit for a whole day is eighty five decibels, averaged over eight hours. Go up by just three, and you hit that limit in half the time. At eighty eight it's four hours. At ninety one it's two. Those times are the limit, not a target. Protect your ears from the start."
       },
       {
@@ -230,9 +230,8 @@
         "img": "64",
         "centre": [0.5, 0],
         "focus": [0.5, 0],
-        "clip": "64",
-        "clipStart": 9,
         "lead": "53",
+        "leadSeconds": 13,
         "key": "Dirtiest off first",
         "say": "Coming off, start with the dirtiest. Wipe or gently rinse off the heavy dirt. Roll the suit and gloves down and inside out, and bag them. Clean your hands. Then goggles, by the strap. Your mask stays on."
       },
