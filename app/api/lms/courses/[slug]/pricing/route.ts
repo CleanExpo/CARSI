@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 
+import { getEntitlements } from '@/lib/server/entitlements';
 import { verifyActiveSession } from '@/lib/server/user-active-cache';
 import { computeDiscountedAud, findActiveUserDiscount } from '@/lib/server/user-discounts';
 import { getOrCreateCourseBySlug } from '@/lib/server/course-catalog-sync';
@@ -62,6 +63,19 @@ export async function GET(request: NextRequest, context: Params) {
     });
   }
 
+  const ent = await getEntitlements(userId);
+  if (ent.hasActiveMembership && !listFree) {
+    return NextResponse.json({
+      slug,
+      title: course.title,
+      listPriceAud: 0,
+      payableAud: 0,
+      hasDiscount: false,
+      isFree: false,
+      included_in_membership: true,
+    });
+  }
+
   const discount = await findActiveUserDiscount(userId, course.id);
   if (!discount) {
     return NextResponse.json({
@@ -71,6 +85,7 @@ export async function GET(request: NextRequest, context: Params) {
       payableAud: listFree ? 0 : listPriceAud,
       hasDiscount: false,
       isFree: listFree,
+      included_in_membership: false,
     });
   }
 
@@ -86,5 +101,6 @@ export async function GET(request: NextRequest, context: Params) {
     hasDiscount: true,
     discountType: discount.discountType,
     isFree: effectiveFree,
+    included_in_membership: false,
   });
 }
