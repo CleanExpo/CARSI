@@ -15,7 +15,7 @@
 - [ ] Photographs: never wipe the wet emulsion.
 - [ ] Coated paper: separate each page while wet and blot off excess water; the sizing becomes like glue if it dries closed.
 - [ ] Inks may run until dried: do not rub.
-- [ ] Mould digests and stains paper and is a health risk to the people working: stop, gloves and a fitted P2 mask on, no fan across it, other people out, then ask a conservator.
+- [ ] Mould digests and stains paper and is a health risk to the people working: stop, gloves and a fitted P2 mask on (clean-shaven where it seals), no fan across it, other people out, then ask a conservator.
 
 ## 3. Drying room
 

@@ -8,7 +8,7 @@
 - [ ] Photographed.
 - [ ] Tag number written on the item and on the list.
 - [ ] Water source recorded (clean or contaminated?). Treat all floodwater as contaminated.
-- [ ] Waterproof gloves, boots, eye protection, a fitted P2 mask and covered arms and legs on before handling flood-wet items. Hands washed before eating.
+- [ ] Waterproof gloves, boots, eye protection, a fitted P2 mask (clean-shaven where it seals) and covered arms and legs on before handling flood-wet items. Hands washed before eating.
 
 ## 2. Group
 

@@ -5,7 +5,7 @@
 
 ## 1. Before any cutting
 
-- [ ] Floodwater or sewage is contaminated: other people out; coveralls, waterproof gloves, boots, eye protection and a fitted P2 mask on.
+- [ ] Floodwater or sewage is contaminated: other people out; coveralls, waterproof gloves, boots, eye protection and a fitted P2 mask on (clean-shaven where it seals).
 - [ ] Power disconnected and outlets made safe by a licensed electrician.
 - [ ] Built or renovated before 2004 (New Zealand: built or renovated before 2000, or not sure)? Lining checked for asbestos before cutting or drilling (Asbestos Safety and Eradication Agency). If it is asbestos, stop: a licensed asbestos removalist takes over.
 - [ ] Wet areas cleaned, and disinfected if necessary, before drying starts (QBCC). No fans until then.
@@ -21,8 +21,8 @@
 - [ ] Wet insulation removed from walls and ceilings.
 - [ ] Bottom two or three weatherboards removed or wedged out where the cavity continues below the floor.
 - [ ] Brick veneer weep holes cleared.
-- [ ] Ceiling holding water: room below cleared and closed off, nobody and no ladder under the wet area. Sagging, cracking or noise: nobody goes in, call a builder or ceiling fixer.
-- [ ] Power and asbestos checks done, then ceiling void opened from outside the wet area where water is trapped above.
+- [ ] Ceiling holding water: room below cleared and closed off, nobody and no ladder under the wet area. Builder or ceiling fixer called to let the water out and make it safe. Sagging, cracking or noise: nobody goes in at all.
+- [ ] Ceiling void opened for drying only after the builder or fixer says the ceiling is safe, and the power and asbestos checks are done.
 
 ## 4. Framing log (same points daily)
 

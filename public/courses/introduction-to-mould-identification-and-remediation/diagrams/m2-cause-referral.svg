@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" width="800" height="470" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
 <title id="t">Questions to answer before any lining is cut</title>
-<desc id="d">A decision flow. If the moisture source is not known, refer to an occupational hygienist or assessor. If it is known and the building dates from before 2004 in Australia or 2000 in New Zealand, or its age or the lining is unknown, arrange an asbestos check by a competent person before cutting. Then fix the water and plan the work.</desc>
+<desc id="d">A decision flow. If the moisture source is not known, refer to an occupational hygienist or assessor. If it is known and the building dates from before 2004 in Australia or 2000 in New Zealand, or its age is unknown, or nobody has confirmed what the lining is, arrange an asbestos check by a competent person before cutting. A newer date alone is not clearance. Once it is confirmed free of asbestos, fix the water and plan the work.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#52606d"/></marker></defs>
 <rect width="800" height="470" fill="#ffffff"/>
 <text x="24" y="36" font-size="20" font-weight="700" fill="#1f2933">Questions to answer before any lining is cut</text>
@@ -18,7 +18,7 @@
 <text x="190" y="164" font-size="12" font-weight="700" fill="#2f855a" text-anchor="start">Yes</text>
 <rect x="24" y="190" width="300" height="70" rx="8" fill="#e6f0fa" stroke="#2b6cb0" stroke-width="1.5"/>
 <text x="34" y="212" font-size="14" font-weight="700" fill="#1f2933">Could it contain asbestos?</text>
-<text x="34" y="232" font-size="12" fill="#3e4c59">Built before 2004 (AU) or 2000 (NZ), or age unknown</text><text x="34" y="249" font-size="12" fill="#3e4c59">Not sure what it is? Treat it as asbestos</text>
+<text x="34" y="232" font-size="12" fill="#3e4c59">Built before 2004 (AU) or 2000 (NZ), or age unknown</text><text x="34" y="249" font-size="12" fill="#3e4c59">Newer, but not sure? Treat it as asbestos</text>
 <line x1="324" y1="225" x2="436" y2="225" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
 <text x="380" y="218" font-size="12" font-weight="700" fill="#b42318" text-anchor="middle">Yes</text>
 <rect x="440" y="190" width="336" height="86" rx="8" fill="#fdf0e6" stroke="#b45309" stroke-width="1.5"/>
@@ -26,7 +26,7 @@
 <text x="450" y="232" font-size="12" fill="#3e4c59">A competent person checks before</text>
 <text x="450" y="249" font-size="12" fill="#3e4c59">any lining is cut</text>
 <line x1="174" y1="260" x2="174" y2="316" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
-<text x="190" y="294" font-size="12" font-weight="700" fill="#2f855a" text-anchor="start">No</text>
+<text x="190" y="294" font-size="12" font-weight="700" fill="#2f855a" text-anchor="start">No, confirmed asbestos-free</text>
 <rect x="24" y="320" width="300" height="70" rx="8" fill="#e8f5ec" stroke="#2f855a" stroke-width="1.5"/>
 <text x="34" y="342" font-size="14" font-weight="700" fill="#1f2933">Fix the water, plan the work</text>
 <text x="34" y="362" font-size="12" fill="#3e4c59">Containment, protection, removal</text>
