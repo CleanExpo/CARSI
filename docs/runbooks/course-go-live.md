@@ -1,7 +1,41 @@
 # Runbook — taking one course live (per-course seed)
 
-**Written 2026-11-02.** Audience: Rana (or whoever holds the production `DATABASE_URL`).
-Agents cannot run this: no agent session holds a production database credential.
+**Written 2026-11-02, updated 2026-12-26 (GP-889).** The normal way is the **Course load** job
+below: nobody handles the production `DATABASE_URL`. The manual procedure further down is the
+fallback, for Rana or whoever holds that login. Agents never run either one against production.
+
+## The normal way: the Course load job
+
+GitHub → Actions → **Course load** → Run workflow (branch `main`) → type the course slug.
+
+1. **plan** refuses anything that is not one published course on `main` with modules and a public
+   page of its own.
+2. **preview** waits for Phill's approval, then only reads. Its summary shows the price, what would
+   be added, changed and removed, the enrolments, and the learner progress rows kept and at risk.
+   It stops if the course has no approved quiz file or if any progress row is at risk.
+3. **load** waits for Phill's second approval. Read the preview summary first: **this approval is
+   the written OK** that the manual procedure asks for. The job repeats every count, stops if
+   anything has changed, then loads the course and its quiz. Its last step says exactly what was
+   loaded.
+4. **check** reads the public page for up to about ten minutes and fails if the title, price, module
+   and lesson count or credential sentence is wrong. It does not read lesson text or open a quiz.
+
+| The run says | What to do |
+| --- | --- |
+| The live course or its counts have changed since the preview | Nothing was written. Start a new run and approve both steps close together. A busy course can need more than one try. |
+| `main` now has a different version | Nothing was written. Start a new run. |
+| The course was loaded, its quiz was NOT finished | Start a new run for the same course straight away. Quiz lessons may not open until it finishes. |
+| The course step started, but its result is not confirmed | Check the live course, then start a new run. The importer uses one transaction, so the course is either fully loaded or unchanged. |
+| The live page is not right | The load finished. Open the page; if it is still wrong after ten minutes, tell Phill. |
+| Loading would delete learner progress | The job will never do it. Send Phill the counts. |
+
+It shares one queue with DB ops, so a DB ops run waiting for approval holds a course load back, and
+the reverse. Clear old waiting runs first. Starting a **DB ops** run while a course load is still
+waiting in the queue may cancel that course load; nothing has been written at that point, so start
+it again. The job runs `db/ops/course_load.py`; its log is public and shows counts and course facts
+only.
+
+It does not load practical assessments, and it cannot load organisation onboarding courses.
 
 ## Why this runbook exists
 
@@ -40,7 +74,9 @@ of truth (the importer at `scripts/import-course-safe.ts`, GP-503). The two have
    seed **one course at a time** with `--slug=`, never the whole catalogue. Run it once without
    `--apply` first and read the plan.
 
-## Procedure (every course)
+## Manual procedure (fallback)
+
+Use this only when the Course load job cannot be used.
 
 **1. Read-only preflight**, against production:
 
@@ -101,7 +137,7 @@ re-checks banned branding the next morning.
 
 | Course | Slug | State | What must happen before the seed |
 | --- | --- | --- | --- |
-| Level 2 — Mould Remediation | `level-2-mould-remediation-30ee3492` | **Live**, A$49. Course Standard v1, 14/14. | **Nothing. Do not re-seed.** The repo now marks it `published` to match the live site. Before this change, a re-seed would have unpublished it. Phill confirmed on 2026-11-02 that it was SME-reviewed before go-live. |
+| Level 2 — Mould Remediation | `level-2-mould-remediation-30ee3492` | **Live**, A$49. Course Standard v1, 14/14. | **Nothing. Do not re-seed.** Its five module quizzes are in `data/seed/level-2-mould-remediation-30ee3492-quiz.json`, which is marked `draft` and needs Phill's sign-off first; loading the course without them would show quiz lessons that do not open. The Course load job refuses this course until that file is approved and on the quiz seeder's list. The repo now marks it `published` to match the live site. Before this change, a re-seed would have unpublished it. Phill confirmed on 2026-11-02 that it was SME-reviewed before go-live. |
 | Level 3 — Mould Remediation | `level-3-mould-remediation-c5797369` | Rebuilt draft, Course Standard v1, 14/14. **Replaces the live course at this slug** (founder 2026-11-02), at the same A$148.95. The rebuild was renamed to the live slug, so the seed updates the live row in place and keeps its id, links and enrolments. | (1) Phill's SME sign-off. Until then, **do not seed**: the repo copy is `draft`, so seeding early would unpublish the live course. (2) A PR sets `status: published`, `isPublished: true`. (3) Preflight: the old curriculum's `progress_rows` will be deleted by the seed, so send Phill the count and get a written OK. (4) Seed. |
 | Ozone & Hydroxyl Generators (free sign-in course) | `ozone-and-hydroxyl-generators-what-the-evidence-says` | Draft. `meta.humanSignOff: PENDING`. Chosen 14/10/2026 as the free funnel course (DECISIONS #21). | (1) Phill's human sign-off (the course is marked `noAiRewrite`, so agents must not edit its text). (2) A PR records the sign-off and sets `published` / `isPublished: true`. (3) Seed. |
 | CARSI Water Restoration Practitioner | `water-damage-restoration-fundamentals` | **Promoted, ready to seed. First course to go live (DECISIONS #48).** SME sign-off 02/11/2026 (PR #992: ledger 68 rows, 0 GAP). On 03/11/2026 the v1 course was moved into `data/seed/courses-catalog.json` as `published`, `isPublished: true`, A$99, `cecHours: 0`, Course Standard v1, 14/14. Same course `id`, so the seed updates the existing row in place. Quiz: `data/seed/water-damage-restoration-fundamentals-quiz.json` (6 module checks and a 12-question final, 48 questions, 80% pass). Practical task: `data/seed/water-damage-restoration-fundamentals-assessment.json`. The staging folder stays as the evidence record. | (1) Preflight (step 1). The slug may already exist unpublished, so check `progress_rows`; if it is above 0, stop and send Phill the counts. (2) Seed this one slug, previewing first: `npm run db:seed-courses -- --slug=water-damage-restoration-fundamentals` writes nothing and prints the plan; re-run it with `--apply` to write. The importer reconciles rather than replaces, so progress on a retained lesson survives, and it refuses outright if the import would delete learner progress or empty the curriculum. (3) Quiz: the seed creates quiz lessons that point at 7 quiz ids, and until those quizzes exist they will not load. Once PR #997 (per-course quiz loader) has merged, seed only this course's quizzes. First run `npm run db:seed-quizzes -- --slug=water-damage-restoration-fundamentals --dry-run` and check that it lists the 7 quizzes below. Then run the same command without `--dry-run`. If #997 has not merged, do not run `db:seed-quizzes` with no options, because it rewrites every quiz on the list (step 3). The fallback is to ask Phill to approve seeding this one file with `npm run db:seed-assessment-draft -- --file=data/seed/water-damage-restoration-fundamentals-quiz.json`, which reads only that file. Seed the course and its quiz in the same session, so learners never see quiz lessons that do not load. The final check keeps the old quiz id `e7798876-961d-4e4c-a2f0-f91ded4cc2d1`, so it is updated in place. The other 6 ids are new. (3a) Orphan-quiz check, read-only, after the quiz seed. Completing a course needs a pass on every quiz attached to it, so any quiz not in the 7 below blocks every learner. One known candidate is the retired draft `459ef333-f67e-5516-a2ed-cb2426b27916` ("CARSI Water Restoration Practitioner — Knowledge Check", 70%, from the removed `assessment-drafts` file). It exists only if someone ran `db:seed-assessment-draft --dir`. Run: `SELECT q.id, q.title, q.pass_percentage, q.created_at, (SELECT count(*) FROM lms_quiz_attempts a WHERE a.quiz_id = q.id) AS attempts FROM lms_quizzes q JOIN lms_courses c ON c.id = q.course_id WHERE c.slug = 'water-damage-restoration-fundamentals' AND q.id NOT IN ('8874f437-a8ad-4c2c-bcdb-6dbf36c108a0','9860fee3-daf0-4007-92b7-93229547a9d8','618e4230-aa48-4ed6-977b-2389f20971e2','eb442750-ac7a-4baf-bac4-fd6db0f7f30c','ed90b217-493e-4dc0-93ac-87e51e86451c','6220f5b8-3191-4701-8811-b1714153388b','e7798876-961d-4e4c-a2f0-f91ded4cc2d1');`. If it returns no rows, carry on. If it returns rows, **do not publish-check or announce the course**. Send Phill the rows. Removing a quiz is a delete that no script performs, so it needs his written OK first. (4) Practical task: no script seeds it (`seed-ccw-truckmount-assessment.ts` reads only the CCW file). Enter it in the admin practical-assessment screen from the JSON, or leave it for a later seeder. (5) Check the live page (step 4). |

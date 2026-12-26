@@ -95,6 +95,8 @@
     "db:seed-courses-legacy": "npx tsx scripts/seed-courses-catalog.ts",
     "db:import-course": "npx tsx scripts/import-course-safe.ts",
     "test:import-course": "node scripts/import-course-safe.test.mjs",
+    "test:course-load": "python3 db/ops/test_course_load.py",
+    "test:course-load-db": "python3 db/ops/test_course_load_db.py",
     "test:import-course-locks": "node scripts/import-course-safe.locks.test.mjs",
     "test:import-course-race": "node scripts/import-course-safe.race.test.mjs",
     "test:import-course-bootstrap": "node scripts/import-course-bootstrap.test.mjs",

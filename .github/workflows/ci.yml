@@ -227,6 +227,12 @@ jobs:
       - name: Prisma migration guard self-test
         run: npm run test:migrations
 
+      # GP-889: the job that loads a course on the live site. Its refusals, its public-log rule
+      # (never a login or a learner) and the shape of course-load.yml. No database here; the
+      # Learner Data Protection job runs it against a real Postgres.
+      - name: Course load self-test
+        run: npm run test:course-load
+
       # Licence-critical backstop: scans all course-content + marketing surfaces
       # (data/seed, public/courses, docs/marketing, docs/content) for stray IICRC
       # placements, banned "IICRC-approved"/"certified with CARSI" phrasing, and
@@ -816,3 +822,13 @@ jobs:
 
       - name: A metadata-only catalogue stub cannot empty a real curriculum
         run: bash scripts/ci-db-suite.sh test:empty-curriculum-guard
+
+      # GP-889: starts its own throwaway Postgres (TLS, made-up CA) and ignores DATABASE_URL, so
+      # it cannot disturb the suites above. It has no skip path: anything missing fails.
+      - name: Setup Python for the course load test
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: The course load job keeps every learner row
+        run: npm run test:course-load-db
