@@ -299,7 +299,6 @@ for (const [name, sql] of [
   );
 }
 
-const before = await snapshot(await seed('from'));
 const after = await snapshot(await seed('to'));
 // The undo never touches the study cards, so they stay corrected.
 const undone = await snapshot(await seed('from', false, new PGlite(), ['to', 'to']));
