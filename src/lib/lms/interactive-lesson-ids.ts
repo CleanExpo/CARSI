@@ -22,14 +22,14 @@ export const PPE_LESSON_IDS = [
 
 /** Teaching lessons of "Introduction to Water Damage Restoration", in order. */
 export const WATER_INTRO_LESSON_IDS = [
-  '64010585-b3d5-4ab3-8bb6-c6f194991229',
-  '395979e4-e148-4814-a1df-bc6cd7a60727',
-  '9ef0fdab-5af0-43bd-9d13-8a29a082fe5e',
-  '8614b0a7-4470-4dfd-bd9d-0c7818734019',
-  '18e7f4c9-fa56-42dc-9c05-b4a4a451cada',
-  '28e6047d-576e-40d1-ae51-258388733f0f',
-  '35fc80ea-db45-4c7a-b3b8-08c80ae4595d',
-  'cac28588-d23e-4904-95e6-b397227b7dbb',
+  '59d9c142-f68c-4580-abe9-3dfccf49fd85',
+  'cbf32f7c-c3bb-4ec2-947c-7a85111c648f',
+  '9d92c2a3-ee94-4e8e-85e2-f4c054741e18',
+  'b1a12a20-9ef4-45da-901b-fd0ae8159891',
+  'a59a2d4c-a85d-4ffe-896d-4449482b4c86',
+  'c90754cc-2d18-4f59-b1ce-842d7f14c4f9',
+  '62646200-34d6-45e7-a08b-37186f95494b',
+  '24df9705-3597-48af-a4f8-6c9c7586bdba',
 ] as const;
 
 /**
