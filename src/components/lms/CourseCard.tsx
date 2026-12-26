@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { useCourseBrowseBase } from '@/components/lms/CourseBrowseContext';
 import { CourseTextThumbnail } from '@/components/lms/CourseTextThumbnail';
 import { catalogueCourseCta } from '@/lib/learner-course-cta';
+import { MEMBER_COURSE_INCLUDED_LABEL } from '@/lib/lms/member-catalogue-ux';
 import { isOnboardingCourse, ONBOARDING_BRAND } from '@/lib/onboarding/enterprise';
 import { getOnboardingLearnPath, resolveDashboardCourseHref } from '@/lib/onboarding/navigation';
 
@@ -59,18 +60,20 @@ const premiumShellClass =
   'learner-home-surface learner-home-surface--flush learner-home-card group flex h-full flex-col overflow-hidden rounded-2xl';
 
 export function CourseCard({ course, priorityImage, variant = 'catalog' }: CourseCardProps) {
+  const { courseLinkBase, enrolledSlugs, membershipIncludesCatalogue } = useCourseBrowseBase();
   const priceNum =
     typeof course.price_aud === 'string' ? parseFloat(course.price_aud) : course.price_aud;
   const isFree = course.is_free || priceNum === 0;
-  const price = isFree ? 'Free' : `$${priceNum.toFixed(0)}`;
+  const includedInMembership =
+    membershipIncludesCatalogue && !isFree && !enrolledSlugs.has(course.slug);
+  const price = isFree ? 'Free' : includedInMembership ? '' : `$${priceNum.toFixed(0)}`;
+  const showPriceBadge = Boolean(price);
 
   // GP-523: do NOT re-derive an IICRC discipline from the category string. That was a
   // fail-OPEN branding path — it re-attached a discipline acronym to a CARSI course even
   // after the stored `iicrcDiscipline` was nulled. Absent by default; only an explicitly
   // stored value is honoured, and it is rendered as a plain-English topic, never an acronym.
   const discipline = course.discipline ?? null;
-
-  const { courseLinkBase, enrolledSlugs } = useCourseBrowseBase();
   const thumbSrc = course.thumbnail_url ?? undefined;
   const isFeatured = variant === 'featured';
   const isPremium = variant === 'premium';
@@ -104,8 +107,8 @@ export function CourseCard({ course, priorityImage, variant = 'catalog' }: Cours
           title={course.title}
           category={onboarding ? 'Organisation onboarding' : course.category}
           discipline={discipline}
-          priceLabel={price}
-          isFree={isFree}
+          priceLabel={showPriceBadge ? price : null}
+          isFree={isFree && !includedInMembership}
           level={course.level}
           cecHoursLabel={isPremium ? null : course.cec_hours}
           moduleCount={isPremium ? null : course.module_count}
@@ -131,6 +134,11 @@ export function CourseCard({ course, priorityImage, variant = 'catalog' }: Cours
               : onboarding
                 ? 'Organisation program'
                 : 'Professional learning'}
+          </p>
+        ) : null}
+        {isPremium && includedInMembership ? (
+          <p className="text-[10px] font-semibold tracking-wide text-sky-200/90 uppercase">
+            {MEMBER_COURSE_INCLUDED_LABEL}
           </p>
         ) : null}
         <h3
@@ -214,7 +222,11 @@ export function CourseCard({ course, priorityImage, variant = 'catalog' }: Cours
                 ? 'Continue'
                 : isFree
                   ? 'View free course'
-                  : `View · ${price}`
+                  : includedInMembership
+                    ? 'View course'
+                    : price
+                      ? `View · ${price}`
+                      : 'View course'
               : cta}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden />
           </Link>
