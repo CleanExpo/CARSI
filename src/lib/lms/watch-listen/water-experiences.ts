@@ -35,16 +35,16 @@ export const WATER_EXPERIENCES: readonly InteractiveExperience[] = [
           prompt: 'What do you do first?',
           choices: [
             {
-              id: 'switch',
-              label: 'Walk in quickly and turn the power off at the board',
-              feedback:
-                'The board has been wet. Reaching for it while standing in water could kill you.',
-            },
-            {
               id: 'out',
               label: 'Stay out, keep everyone else out and get a licensed electrician',
               correct: true,
               feedback: 'Right. Nobody goes in until an electrician says it is safe.',
+            },
+            {
+              id: 'switch',
+              label: 'Walk in quickly and turn the power off at the board',
+              feedback:
+                'The board has been wet. Reaching for it while standing in water could kill you.',
             },
             {
               id: 'boots',
@@ -63,15 +63,15 @@ export const WATER_EXPERIENCES: readonly InteractiveExperience[] = [
               feedback: 'The amount does not change what it is. It is sewage.',
             },
             {
+              id: 'mask',
+              label: 'Your normal work clothes and a P2',
+              feedback: 'A P2 helps with what you breathe. It does nothing for your skin or eyes.',
+            },
+            {
               id: 'full',
               label: 'Coverall, rubber boots, sealed goggles, P2 and waterproof gloves',
               correct: true,
               feedback: 'Right. Sewage gets the full set, even when there is not much of it.',
-            },
-            {
-              id: 'mask',
-              label: 'Your normal work clothes and a P2',
-              feedback: 'A P2 helps with what you breathe. It does nothing for your skin or eyes.',
             },
           ],
         },
@@ -116,15 +116,15 @@ export const WATER_EXPERIENCES: readonly InteractiveExperience[] = [
             'It is not. In Australia be suspicious before 1990, and still check up to the ban at the end of 2003. In New Zealand, before 2000.',
         },
         {
+          id: 'small',
+          label: 'Cut a small hole to look at it',
+          feedback: 'A small hole can still release fibres. Test before you cut.',
+        },
+        {
           id: 'test',
           label: 'Leave it alone and get it tested first',
           correct: true,
           feedback: 'Right. If nobody knows, treat it as asbestos until a test says otherwise.',
-        },
-        {
-          id: 'small',
-          label: 'Cut a small hole to look at it',
-          feedback: 'A small hole can still release fibres. Test before you cut.',
         },
       ],
     },
@@ -142,16 +142,16 @@ export const WATER_EXPERIENCES: readonly InteractiveExperience[] = [
           prompt: 'How do you find out how far the water has gone?',
           choices: [
             {
-              id: 'stain',
-              label: 'Measure the stain, because that is where the water is',
-              feedback:
-                'The stain is only where it showed itself. Water runs along and down inside.',
-            },
-            {
               id: 'scan',
               label: 'Scan the ceiling and walls, then check with a moisture meter',
               correct: true,
               feedback: 'Right. Scan wide to find where to look, then prove it with the meter.',
+            },
+            {
+              id: 'stain',
+              label: 'Measure the stain, because that is where the water is',
+              feedback:
+                'The stain is only where it showed itself. Water runs along and down inside.',
             },
             {
               id: 'touch',
@@ -185,15 +185,15 @@ export const WATER_EXPERIENCES: readonly InteractiveExperience[] = [
           prompt: 'When do you stop working outwards?',
           choices: [
             {
-              id: 'room',
-              label: 'At the corner of the room',
-              feedback: 'Water does not stop at corners. Check the other side as well.',
-            },
-            {
               id: 'match',
               label: 'When the readings match the same material in a dry part of the house',
               correct: true,
               feedback: 'Right. That is the real edge of the job.',
+            },
+            {
+              id: 'room',
+              label: 'At the corner of the room',
+              feedback: 'Water does not stop at corners. Check the other side as well.',
             },
             {
               id: 'time',
@@ -213,7 +213,7 @@ export const WATER_EXPERIENCES: readonly InteractiveExperience[] = [
       items: [
         'Map how far the moisture has gone',
         'Check the water has stopped',
-        'Work out how much is wet and what it soaked into',
+        'Record which materials are wet, and how badly',
         'Work out what kind of water it is and how long it has been there',
       ],
       correctOrder: [1, 3, 0, 2],
@@ -241,15 +241,15 @@ export const WATER_EXPERIENCES: readonly InteractiveExperience[] = [
                 'It is being held back. If someone opens the valve tonight, it starts again.',
             },
             {
+              id: 'tape',
+              label: 'It will be once you wrap some tape around the pipe',
+              feedback: 'That is a patch, and it is not your trade. Get the plumber.',
+            },
+            {
               id: 'held',
               label: 'Not yet. It needs a licensed plumber, and a record of the repair.',
               correct: true,
               feedback: 'Right. The valve holds it. The plumber fixes it.',
-            },
-            {
-              id: 'tape',
-              label: 'It will be once you wrap some tape around the pipe',
-              feedback: 'That is a patch, and it is not your trade. Get the plumber.',
             },
           ],
         },
@@ -281,15 +281,15 @@ export const WATER_EXPERIENCES: readonly InteractiveExperience[] = [
             'There is no pipe in that wall. It is the coldest wall in the house, and it is wettest on cold mornings.',
           choices: [
             {
+              id: 'open',
+              label: 'Cut the wall open to find the leak',
+              feedback: 'There may be no leak to find. Test the simpler answer first.',
+            },
+            {
               id: 'condensation',
               label: 'Think about condensation, and check the surface temperature and the humidity',
               correct: true,
               feedback: 'Right. Damp air is meeting a cold surface, like a cold can on a hot day.',
-            },
-            {
-              id: 'open',
-              label: 'Cut the wall open to find the leak',
-              feedback: 'There may be no leak to find. Test the simpler answer first.',
             },
             {
               id: 'paint',
@@ -315,16 +315,16 @@ export const WATER_EXPERIENCES: readonly InteractiveExperience[] = [
           feedback: 'A wet, broken roof is how people fall. Being in a hurry makes it worse.',
         },
         {
+          id: 'start',
+          label: 'Start the drying equipment and deal with the roof tomorrow',
+          feedback: 'You would be drying the rain as it comes in.',
+        },
+        {
           id: 'call',
           label: 'Call in a crew trained and equipped for roof work, and protect the rooms below',
           correct: true,
           feedback:
             'Right. The cover matters, and so does who puts it on. Keep people away from any sagging ceiling.',
-        },
-        {
-          id: 'start',
-          label: 'Start the drying equipment and deal with the roof tomorrow',
-          feedback: 'You would be drying the rain as it comes in.',
         },
       ],
     },
@@ -342,15 +342,15 @@ export const WATER_EXPERIENCES: readonly InteractiveExperience[] = [
           prompt: 'What do you say?',
           choices: [
             {
-              id: 'leave',
-              label: 'Great, then you do not need us',
-              feedback: 'The floor is dry on top. You do not know about underneath yet.',
-            },
-            {
               id: 'check',
               label: 'Thank them, then check under the cabinets and floor edges with a meter',
               correct: true,
               feedback: 'Right. The mop only reached what it could touch.',
+            },
+            {
+              id: 'leave',
+              label: 'Great, then you do not need us',
+              feedback: 'The floor is dry on top. You do not know about underneath yet.',
             },
             {
               id: 'fans',
@@ -453,16 +453,16 @@ export const WATER_EXPERIENCES: readonly InteractiveExperience[] = [
                 'In a closed room the air fills up with moisture, and the drying slows down.',
             },
             {
+              id: 'dehu',
+              label: 'No, only the dehumidifier is needed',
+              feedback: 'Without moving air, the wet surfaces give up their water slowly.',
+            },
+            {
               id: 'both',
               label:
                 'Not on their own. They move the damp air, and the dehumidifier takes the water out of it.',
               correct: true,
               feedback: 'Right. Two jobs, two machines.',
-            },
-            {
-              id: 'dehu',
-              label: 'No, only the dehumidifier is needed',
-              feedback: 'Without moving air, the wet surfaces give up their water slowly.',
             },
           ],
         },
@@ -470,15 +470,15 @@ export const WATER_EXPERIENCES: readonly InteractiveExperience[] = [
           prompt: 'Where do you point an air mover?',
           choices: [
             {
-              id: 'middle',
-              label: 'At the middle of the room',
-              feedback: 'The walls and edges hold water too, and they would get very little air.',
-            },
-            {
               id: 'along',
               label: 'At a low angle along the wall, where it meets the floor',
               correct: true,
               feedback: 'Right. The air runs along the wall and floor together.',
+            },
+            {
+              id: 'middle',
+              label: 'At the middle of the room',
+              feedback: 'The walls and edges hold water too, and they would get very little air.',
             },
             {
               id: 'ceiling',
@@ -542,16 +542,16 @@ export const WATER_EXPERIENCES: readonly InteractiveExperience[] = [
           prompt: 'The owner is tired of the noise and asks you to take the machines away.',
           choices: [
             {
-              id: 'close',
-              label: 'Take them. It is close enough.',
-              feedback:
-                'That corner is not at the goal yet. Closed up, it can stay damp where nobody sees it.',
-            },
-            {
               id: 'explain',
               label: 'Show them the readings and keep that corner drying',
               correct: true,
               feedback: 'Right. You may be able to remove some machines, but not that corner’s.',
+            },
+            {
+              id: 'close',
+              label: 'Take them. It is close enough.',
+              feedback:
+                'That corner is not at the goal yet. Closed up, it can stay damp where nobody sees it.',
             },
             {
               id: 'average',
@@ -569,15 +569,15 @@ export const WATER_EXPERIENCES: readonly InteractiveExperience[] = [
               feedback: 'Flat means something is stopping it. Find out what.',
             },
             {
+              id: 'other',
+              label: 'Try a different meter until you get a 12',
+              feedback: 'Changing meters changes the reading, not the wall.',
+            },
+            {
               id: 'why',
               label: 'Look for the reason: airflow, a hidden wet spot, or the source again',
               correct: true,
               feedback: 'Right. Then write down what you changed.',
-            },
-            {
-              id: 'other',
-              label: 'Try a different meter until you get a 12',
-              feedback: 'Changing meters changes the reading, not the wall.',
             },
           ],
         },
@@ -660,16 +660,16 @@ export const WATER_EXPERIENCES: readonly InteractiveExperience[] = [
               feedback: 'Swollen particleboard often does not go back, and it can lose strength.',
             },
             {
+              id: 'cover',
+              label: 'Lay the new vinyl over it',
+              feedback: 'That seals in the damage, and possibly the moisture.',
+            },
+            {
               id: 'record',
               label:
                 'Photograph and measure the swelling, check for asbestos, and put its removal in your scope',
               correct: true,
               feedback: 'Right. You have a reason, and you can show it.',
-            },
-            {
-              id: 'cover',
-              label: 'Lay the new vinyl over it',
-              feedback: 'That seals in the damage, and possibly the moisture.',
             },
           ],
         },
@@ -677,15 +677,15 @@ export const WATER_EXPERIENCES: readonly InteractiveExperience[] = [
           prompt: 'The assessor asks why the solid timber floor in the next room is staying.',
           choices: [
             {
-              id: 'think',
-              label: '"It looked all right to me"',
-              feedback: 'Nobody can check a feeling. Give them the evidence.',
-            },
-            {
               id: 'evidence',
               label: '"It is sound, here are the readings and photos, and we are drying it slowly"',
               correct: true,
               feedback: 'Right. The material, the condition and the plan are all there.',
+            },
+            {
+              id: 'think',
+              label: '"It looked all right to me"',
+              feedback: 'Nobody can check a feeling. Give them the evidence.',
             },
             {
               id: 'always',
@@ -710,7 +710,7 @@ export const WATER_EXPERIENCES: readonly InteractiveExperience[] = [
       ],
       correctIds: ['insulation', 'underlay', 'plaster'],
       successFeedback:
-        'Yes. Soft things soak it up. A hard steel sink can be cleaned and disinfected.',
+        'Yes. Soft things soak it up. A hard steel sink can be cleaned and disinfected. In an older building, check for asbestos before anything comes out.',
       retryFeedback: 'Not quite. Ask what has soaked it up, and what it only touched.',
     },
   ]),
@@ -727,15 +727,15 @@ export const WATER_EXPERIENCES: readonly InteractiveExperience[] = [
           prompt: 'How much air is in the room?',
           choices: [
             {
-              id: 'area',
-              label: '45 cubic metres',
-              feedback: '45 is the floor area, in square metres. Now times it by the height.',
-            },
-            {
               id: 'volume',
               label: '108 cubic metres',
               correct: true,
               feedback: 'Right. 9 times 5 is 45, and 45 times 2.4 is 108.',
+            },
+            {
+              id: 'area',
+              label: '45 cubic metres',
+              feedback: '45 is the floor area, in square metres. Now times it by the height.',
             },
             {
               id: 'sum',
@@ -748,12 +748,6 @@ export const WATER_EXPERIENCES: readonly InteractiveExperience[] = [
           prompt: 'Why do the wet walls change your plan?',
           choices: [
             {
-              id: 'surface',
-              label: 'There is more wet surface, so it needs more moving air',
-              correct: true,
-              feedback: 'Right. Air movers work on surfaces, and walls count.',
-            },
-            {
               id: 'nothing',
               label: 'They do not. Only the floor counts.',
               feedback: 'Then the walls would stay wet after the floor is dry.',
@@ -762,6 +756,12 @@ export const WATER_EXPERIENCES: readonly InteractiveExperience[] = [
               id: 'bigger',
               label: 'The room has more air in it',
               feedback: 'The room is the same size. It has more wet surface.',
+            },
+            {
+              id: 'surface',
+              label: 'There is more wet surface, so it needs more moving air',
+              correct: true,
+              feedback: 'Right. Air movers work on surfaces, and walls count.',
             },
           ],
         },
