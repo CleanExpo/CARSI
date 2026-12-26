@@ -25,7 +25,7 @@ import { createMembershipCheckout } from '@/lib/membership-checkout';
 import {
   isMembershipCheckoutResume,
   loginPathWithNext,
-  MEMBERSHIP_PATH,
+  membershipResumeLandingPath,
   safeNextPath,
 } from '@/lib/membership-signup-path';
 import { confirmFreeEnrolment } from '@/lib/lms/confirm-free-enrolment';
@@ -102,7 +102,7 @@ export function RegisterForm() {
           // Fall through to /subscribe.
         }
         window.setTimeout(() => {
-          window.location.href = MEMBERSHIP_PATH;
+          window.location.href = membershipResumeLandingPath(safePath);
         }, 200);
         return;
       }
