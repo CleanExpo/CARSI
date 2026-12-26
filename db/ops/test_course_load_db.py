@@ -113,7 +113,8 @@ class Server:
         self.sockets = tempfile.mkdtemp(prefix="clpg", dir="/tmp")
         run(tool("pg_ctl"), "-D", self.data, "-w", "-l", folder / "log", "-o",
             f"-p {self.port} -c ssl=on -c listen_addresses=localhost "
-            f"-c unix_socket_directories={self.sockets}", "start")
+            f"-c unix_socket_directories={self.sockets}", "start",
+            env={**os.environ, "LC_ALL": "C"})  # macOS Postgres refuses to start with no locale
         self.url = f"postgresql://fixture_user:{PASSWORD}@localhost:{self.port}/fixturedb"
         with psycopg.connect(self.url.replace("fixturedb", "postgres"), autocommit=True) as c:
             c.execute("CREATE DATABASE fixturedb")
