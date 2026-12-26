@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 831" width="640" height="831" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
-<title id="t">Treat these as priority areas</title>
+<title id="t">Dust mites in the bedroom</title>
 <desc id="d">A bed on carpet with three markers. Bedding and mattress are priority areas. Vacuuming cannot completely remove dust mites from carpet. Ask the allergic occupant to stay out of the room while you vacuum. Say allergen reduction, never removal.</desc>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#52606d"/></marker></defs>
 <rect width="640" height="831" fill="#ffffff"/>
-<text x="24" y="52" font-size="32" font-weight="700" fill="#0b1f3a" text-anchor="start">Treat these as priority areas</text>
+<text x="24" y="52" font-size="32" font-weight="700" fill="#0b1f3a" text-anchor="start">Dust mites in the bedroom</text>
 <rect x="24" y="80" width="592" height="258" rx="6" fill="#e6f1fb"/>
 <rect x="24" y="300" width="592" height="38" rx="0" fill="#8a6d52"/>
 <path d="M34 300 v-9 h7 v9 z" fill="#a98a6c" />
