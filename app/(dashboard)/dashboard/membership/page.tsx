@@ -34,7 +34,7 @@ export default async function AnnualMemberDashboardPage() {
 
   const data = await loadAnnualMemberDashboard(claims.sub, claims);
   if (!data) {
-    redirect('/subscribe');
+    redirect('/membership');
   }
 
   return <AnnualMemberDashboardView data={data} />;

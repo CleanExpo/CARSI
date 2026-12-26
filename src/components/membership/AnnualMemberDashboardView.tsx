@@ -484,7 +484,7 @@ export function AnnualMemberDashboardView({ data }: { data: AnnualMemberDashboar
               <MemberBillingPortalButton
                 className="text-[14px] font-semibold text-sky-200 underline underline-offset-4 transition hover:text-white disabled:opacity-60"
               />
-              <Link href="/subscribe" className={`text-[13px] ${muted} hover:text-sky-200`}>
+              <Link href="/membership" className={`text-[13px] ${muted} hover:text-sky-200`}>
                 Membership details & terms
               </Link>
             </div>

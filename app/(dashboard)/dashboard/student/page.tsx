@@ -338,7 +338,7 @@ export default function StudentDashboardPage() {
       {sub?.reason === 'grace' ? (
         <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
           Your membership payment is past due. You keep access during a 7-day grace period.{' '}
-          <Link href="/subscribe" className="underline">
+          <Link href="/membership" className="font-semibold text-[#146fc2] underline underline-offset-2">
             Manage membership
           </Link>
         </div>
@@ -347,7 +347,7 @@ export default function StudentDashboardPage() {
           <span className={`text-sm ${muted}`}>
             Your membership has lapsed. Progress and certificates are retained.
           </span>
-          <Link href="/subscribe" className={btn}>
+          <Link href="/membership" className={btn}>
             Renew membership
             <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
