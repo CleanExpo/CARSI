@@ -13,6 +13,8 @@ import {
 import { disciplineTabToParam } from '@/lib/catalogue/discipline-param';
 import { isOnboardingCourse } from '@/lib/onboarding/enterprise';
 import { CataloguePagination } from './CataloguePagination';
+import { useCourseBrowseBase } from '@/components/lms/CourseBrowseContext';
+
 import { CourseCard } from './CourseCard';
 import { CourseGridSkeleton } from './CourseCardSkeleton';
 
@@ -255,6 +257,8 @@ export function CourseGrid({
   syncTabToUrl = false,
   preset = 'catalogue',
 }: CourseGridProps) {
+  const { membershipIncludesCatalogue } = useCourseBrowseBase();
+  const hidePricingUi = membershipIncludesCatalogue;
   const reduceMotion = useReducedMotion();
   const embedded = preset === 'embedded';
   const { theme } = useTheme();
@@ -479,16 +483,18 @@ export function CourseGrid({
                 ))}
               </select>
 
-              <select
-                value={priceFilter}
-                onChange={(e) => setPriceFilter(e.target.value as PriceFilter)}
-                aria-label="Filter by price"
-                className={controlClass}
-              >
-                <option value="all">All pricing</option>
-                <option value="free">Free</option>
-                <option value="paid">Paid</option>
-              </select>
+              {!hidePricingUi ? (
+                <select
+                  value={priceFilter}
+                  onChange={(e) => setPriceFilter(e.target.value as PriceFilter)}
+                  aria-label="Filter by price"
+                  className={controlClass}
+                >
+                  <option value="all">All pricing</option>
+                  <option value="free">Free</option>
+                  <option value="paid">Paid</option>
+                </select>
+              ) : null}
 
               <select
                 value={cecFilter}
@@ -555,7 +561,7 @@ export function CourseGrid({
           >
             <option value="updated">Recently updated</option>
             {showModulesSort ? <option value="modules">Most modules</option> : null}
-            <option value="price">Price low-high</option>
+            {!hidePricingUi ? <option value="price">Price low-high</option> : null}
             <option value="title">Title A-Z</option>
           </select>
         </div>
