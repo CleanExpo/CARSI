@@ -20,6 +20,7 @@ export type LearnerContextualNavEntitlements = {
   showOnboarding: boolean;
   showPathwaysLink: boolean;
   showTeamLink: boolean;
+  showMemberHqLink: boolean;
   refetch: () => void;
 };
 
@@ -35,6 +36,7 @@ export function LearnerContextualNavProvider({ children }: { children: React.Rea
   const [loadState, setLoadState] = useState<ContextualNavLoadState>('loading');
   const [pathwaysEnrolled, setPathwaysEnrolled] = useState(false);
   const [hasTeam, setHasTeam] = useState(false);
+  const [hasActiveMembership, setHasActiveMembership] = useState(false);
   const [fetchGen, setFetchGen] = useState(0);
 
   const refetch = useCallback(() => {
@@ -47,15 +49,17 @@ export function LearnerContextualNavProvider({ children }: { children: React.Rea
     void (async () => {
       setLoadState('loading');
       try {
-        const [teamRes, pathwayRes] = await Promise.all([
+        const [teamRes, pathwayRes, subRes] = await Promise.all([
           apiClient.get<{ team: unknown | null }>('/api/lms/teams/me'),
           apiClient.get<{
             pathways?: Array<{ courses?: Array<{ enrolled?: boolean }> }>;
           }>('/api/lms/pathways/me/progress'),
+          apiClient.get<{ has_subscription?: boolean }>('/api/lms/subscription/status'),
         ]);
         if (cancelled) return;
         setPathwaysEnrolled(pathwayNavGranted(pathwayRes));
         setHasTeam(teamNavGranted(teamRes?.team));
+        setHasActiveMembership(Boolean(subRes?.has_subscription));
         setLoadState('ready');
       } catch {
         if (!cancelled) {
@@ -86,9 +90,19 @@ export function LearnerContextualNavProvider({ children }: { children: React.Rea
         snapshot.loadState
       ),
       showTeamLink: shouldShowTeamNavLink(snapshot.teamAccess, onTeamRoute, snapshot.loadState),
+      showMemberHqLink: hasActiveMembership,
       refetch,
     };
-  }, [hasTeam, loadState, onPathwaysRoute, onTeamRoute, pathwaysEnrolled, refetch, showOnboarding]);
+  }, [
+    hasActiveMembership,
+    hasTeam,
+    loadState,
+    onPathwaysRoute,
+    onTeamRoute,
+    pathwaysEnrolled,
+    refetch,
+    showOnboarding,
+  ]);
 
   return (
     <LearnerContextualNavContext.Provider value={value}>
