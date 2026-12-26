@@ -64,7 +64,7 @@ export async function POST(request: NextRequest) {
             ? 'Your membership has lapsed. Renew to enrol in new courses — your progress and certificates are retained.'
             : 'An active membership is required to enrol this way.',
         reason: ent.reason,
-        renew_url: '/subscribe',
+        renew_url: '/membership',
       },
       { status: 403 },
     );

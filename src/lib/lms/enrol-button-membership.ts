@@ -139,7 +139,8 @@ export function membershipEnrolUserMessage(err: ApiClientError): MembershipEnrol
     };
   }
   if (err.status === 403) {
-    const renew = typeof err.payload?.renew_url === 'string' ? err.payload.renew_url : '/subscribe';
+    const renew =
+      typeof err.payload?.renew_url === 'string' ? err.payload.renew_url : '/membership';
     if (err.payload?.reason === 'lapsed') {
       return {
         message: err.message || 'Your membership has lapsed.',

@@ -199,10 +199,10 @@ describe('membershipEnrolUserMessage', () => {
     const msg = membershipEnrolUserMessage(
       new ApiClientError('Your membership has lapsed.', 403, undefined, undefined, {
         reason: 'lapsed',
-        renew_url: '/subscribe',
+        renew_url: '/membership',
       })
     );
-    expect(msg.nextStep).toContain('/subscribe');
+    expect(msg.nextStep).toContain('/membership');
   });
 
   it('403 without membership', () => {
