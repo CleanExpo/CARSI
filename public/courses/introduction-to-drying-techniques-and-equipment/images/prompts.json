@@ -20,12 +20,12 @@
     "prompt": "Photorealistic documentary photograph in a Tamworth, New South Wales, weatherboard house bedroom. A supervisor in plain workwear holds a moisture meter against an exposed timber wall stud where the lower plasterboard has been cut away, a clipboard with a paper log rests on a stepladder beside him, a dehumidifier in the background. Bright dry inland light from a window. No text, no logos, no digits on the meter display."
   },
   "m3-dehumidifiers.webp": {
-    "alt": "A technician in a Townsville garage conversion sets a refrigerant dehumidifier beside a wet plasterboard wall, with a desiccant unit and a flexible duct standing at the open roller door.",
-    "prompt": "Photorealistic documentary photograph in a Townsville ground-floor garage conversion after monsoon flooding. A technician in plain workwear positions a portable refrigerant dehumidifier beside a damp plasterboard wall, a second larger desiccant dehumidifier with a flexible duct stands at the open roller door, tropical garden outside, humid hazy light. No text, no logos, no labels on the machines."
+    "alt": "A technician in a Townsville garage conversion sets a refrigerant dehumidifier beside a damp plasterboard wall, with a desiccant unit and a flexible duct at the open roller door.",
+    "prompt": "Photorealistic documentary photograph in a Townsville ground-floor garage conversion after a burst pipe, water already extracted. A technician in plain workwear and closed boots positions a portable refrigerant dehumidifier beside a damp plasterboard wall. A larger desiccant dehumidifier with a flexible duct stands at the open roller door, tropical garden outside. Bare concrete floor with no standing water. No text, no logos, no labels on the machines."
   },
   "m3-air-movers-heaters.webp": {
-    "alt": "A technician in a Perth hallway sets a flexible hose into a gap at the base of a plasterboard wall while three air movers line the opposite wall and a dehumidifier runs in the doorway.",
-    "prompt": "Photorealistic documentary photograph in a 1970s brick-veneer house hallway in Perth after a burst pipe. A technician in plain workwear feeds a flexible hose into a gap where a skirting board has been removed at the base of a plasterboard wall, three air movers line the opposite wall, a dehumidifier sits in a doorway, a power board with a safety switch on the floor. Warm afternoon light. No text, no logos, no writing on machines."
+    "alt": "A technician in a Perth hallway wears gloves and sets a flexible hose into the gap at the base of a wall. Three air movers line the opposite wall and a power box hangs on a stand above the floor.",
+    "prompt": "Photorealistic documentary photograph in a 1970s brick-veneer house hallway in Perth after a burst pipe, carpet removed and bare concrete floor. A technician in plain workwear and gloves feeds a flexible hose into a gap where a skirting board has been removed at the base of a plasterboard wall. Three air movers line the opposite wall, a dehumidifier sits in a doorway, a portable safety switch power unit hangs on a stand well above the floor, leads tidy. No standing water. Warm afternoon light. No text, no logos, no writing."
   },
   "m4-walls-ceilings.webp": {
     "alt": "A supervisor in an Ipswich Queenslander measures the height of a flood line on a stripped timber stud wall with a tape, while air movers run along the floor and a dehumidifier stands in the doorway.",
@@ -36,8 +36,8 @@
     "prompt": "Photorealistic documentary photograph in a 1950s weatherboard house in Geelong, Victoria. A technician in plain workwear kneels on slightly cupped timber floorboards beside an opened floor hatch, an air mover runs along the boards, a square of clear plastic sheet taped to a concrete slab in the kitchen extension beyond. Cool grey coastal light. No text, no logos, no writing on any device."
   },
   "m5-sorting-contents.webp": {
-    "alt": "A contents technician on the Gold Coast tags a wet timber chair under a carport while a refrigerator, bookcase and boxes wait on tarpaulins beside a covered drying area.",
-    "prompt": "Photorealistic documentary photograph on the Gold Coast, Queensland. Under a carport beside a flooded ground-floor unit, a contents technician in plain workwear attaches a paper tag to a damp timber dining chair, other furniture, a bookcase and cardboard boxes sorted into three groups on tarpaulins, palm trees and humid light behind. No text, no logos, no writing on the tags."
+    "alt": "A contents technician on the Gold Coast wears long waterproof gloves, safety glasses and rubber boots to tag a wet timber chair under a carport, with furniture and boxes sorted on tarpaulins.",
+    "prompt": "Photorealistic documentary photograph on the Gold Coast, Queensland. Under a carport beside a unit after a flood, a contents technician wearing long waterproof gloves, long sleeves, safety glasses and rubber boots attaches a blank paper tag to a damp timber dining chair. Furniture, a bookcase and cardboard boxes are sorted into three groups on tarpaulins, palm trees behind, humid light. No text, no logos, no writing on the tags."
   },
   "m5-paper-books-photos.webp": {
     "alt": "A records officer and a technician in a Dubbo council records room lay open books and loose files on clean absorbent paper under a ceiling fan, while a dehumidifier runs beside a shelf.",

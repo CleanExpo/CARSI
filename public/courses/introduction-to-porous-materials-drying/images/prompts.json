@@ -8,12 +8,12 @@
     "prompt": "Photorealistic documentary photograph in a Hamilton, New Zealand 1990s timber-framed bedroom after a roof leak. A technician in a work jacket holds a handheld moisture meter against an exposed pine stud inside an opened wall, a stained ceiling above, a dehumidifier on the carpet. Soft grey daylight through a window. No text, no logos, no writing on the meter display."
   },
   "m2-sheet-and-timber.webp": {
-    "alt": "A technician in a Rockhampton lounge pulls back a wet strip of wall lining to expose pine studs beside a swollen particleboard floor, with a straight edge laid across the floor joint.",
-    "prompt": "Photorealistic documentary photograph in a Rockhampton 1980s Queenslander-style lounge after a washing machine hose leak. A technician in plain grey workwear pulls back a wet strip of plasterboard lining to expose pine wall studs, beside a particleboard floor with swollen joints and a long aluminium straight edge laid across one joint. Warm humid light through louvre windows. No text, no logos, no writing."
+    "alt": "A technician in a Rockhampton lounge wears a P2 respirator, safety glasses and gloves to lift out a cut strip of wet plasterboard, beside a straight edge laid on a swollen particleboard floor joint.",
+    "prompt": "Photorealistic documentary photograph in a Rockhampton 1980s lounge after a washing machine hose leak. A clean-shaven technician in grey workwear, gloves, safety glasses and a well-fitted disposable P2 respirator covering nose and mouth lifts away a rigid, cleanly cut strip of damp plasterboard to expose pine wall studs. Beside them a particleboard floor with swollen joints and a long aluminium straight edge laid across one joint. Louvre windows, warm light. No text, no logos, no writing."
   },
   "m2-carpet-brick-concrete.webp": {
-    "alt": "A technician in a Perth sunroom kneels beside a double-brick wall with a visible tide line, peeling back soaked carpet from a concrete slab edge while an air mover stands in the doorway.",
-    "prompt": "Photorealistic documentary photograph in a Perth 1970s double-brick sunroom after a storm. A technician in plain grey workwear kneels and peels back soaked carpet at the edge of a concrete slab, a faint tide line on the brick wall above, an air mover in the doorway. Bright low winter light. No text, no logos, no writing."
+    "alt": "A technician in a Perth sunroom wears long waterproof gloves, safety glasses and rubber boots to fold back soaked carpet from a concrete slab beside a double-brick wall with a tide line.",
+    "prompt": "Photorealistic documentary photograph in a Perth 1970s double-brick sunroom after a storm. A technician in grey workwear, long waterproof gloves, safety glasses and rubber boots kneels on a knee pad and folds back soaked carpet at the edge of a concrete slab, a faint tide line on the brick wall above. An air mover, switched off, stands in the dry doorway. Bright low winter light. No text, no logos, no writing."
   },
   "m3-slow-drying.webp": {
     "alt": "A supervisor in a Newcastle bathroom presses a hand against a dry-looking tiled floor beside an opened wall base while a dehumidifier runs and a fan blows across the room.",
@@ -28,8 +28,8 @@
     "prompt": "Photorealistic documentary photograph in an Auckland 1980s weatherboard bedroom during a rainy week. A technician in a waterproof jacket sets an air mover along the edge of wet carpet while a dehumidifier runs beside a closed sash window, a lead with a small tag running to a wall socket. Grey rainy light. No text, no logos, no writing."
   },
   "m4-opening-up.webp": {
-    "alt": "A supervisor in a Brisbane hallway holds a torch at a gap where the bottom weatherboard has been wedged out, with a plasterboard strip removed from the wall inside and a floor vent open beneath.",
-    "prompt": "Photorealistic documentary photograph in a Brisbane 1950s weatherboard house hallway after a storm. A supervisor in a hi-vis shirt holds a torch at the base of a wall where the bottom weatherboard has been wedged out and a strip of plasterboard removed to expose pine studs and wet insulation, soaked carpet beside it. Warm humid light. No text, no logos, no writing."
+    "alt": "A supervisor in a Brisbane hallway wears a P2 respirator, safety glasses, long waterproof gloves and rubber boots, and shines a torch where a strip of wall lining has been removed to show the studs.",
+    "prompt": "Photorealistic documentary photograph in a Brisbane 1950s weatherboard house hallway after a storm, ceiling lights off, daylight only. A completely clean-shaven supervisor with smooth skin wears a long-sleeved hi-vis shirt, thick green waterproof gauntlet gloves pulled over the sleeve cuffs, safety glasses, rubber boots and a plain unmarked white disposable P2 respirator sealed over nose and mouth with both head straps. The supervisor holds a battery torch at the base of a wall where a neat strip of lining has been removed to expose pine studs. Bare damp timber floor, no standing water. Plain mask with no printing. No text, no logos, no writing."
   },
   "m5-meters.webp": {
     "alt": "A technician in a Wellington hallway kneels beside a cupboard floor, pressing the pins of a handheld meter into a timber board while a taped sheet of clear plastic lies on the adjoining concrete.",
