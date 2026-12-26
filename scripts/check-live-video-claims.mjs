@@ -142,7 +142,7 @@ export async function main(args = process.argv.slice(2)) {
   console.log(`Ledger: ${ledger.videos?.length ?? 0} videos`);
   if (args[0] === '--live') {
     const { pages, found } = await collectLive(new URL(args[1] ?? 'https://carsi.com.au'));
-    console.log(`Live: ${found.size} videos on ${pages} pages`);
+    console.log(`Live: ${new Set([...found.keys()].map(videoKey)).size} videos on ${pages} pages`);
     if (found.size === 0) {
       console.error('COULD NOT CHECK: no videos found on the live site; an empty run is never a pass');
       return 2;
