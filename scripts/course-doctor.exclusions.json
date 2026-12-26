@@ -224,6 +224,17 @@
       "proof": "probe"
     },
     {
+      "command": "npm run check:video-claims",
+      "class": "not-course-content",
+      "reason": "Validates data/video/course-video-claims.json against the CEC approvals registry only.",
+      "proof": "probe"
+    },
+    {
+      "command": "npm run test:video-claims",
+      "class": "setup-or-checker-self-test",
+      "reason": "Checker self-test on the video ledger and fixtures; the probe in course-doctor.test.mjs proves it reads nothing under the target course folder."
+    },
+    {
       "command": "npm run check:course-completeness",
       "class": "not-course-content",
       "reason": "Advisory scorecard: exits 0 whatever the course holds, so it cannot gate one course.",

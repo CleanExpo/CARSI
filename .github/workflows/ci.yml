@@ -329,7 +329,10 @@ jobs:
       # Every course video has a reviewed entry in data/video/course-video-claims.json, and one
       # with outdated credit or accreditation wording is withheld from public pages.
       - name: Course video claims ledger
-        run: npm run test:video-claims && npm run check:video-claims
+        run: npm run check:video-claims
+
+      - name: Course video claims ledger — prove the check can fail
+        run: npm run test:video-claims
 
       # Proves the registry validator (incl. the catalogue↔registry consistency that keeps the
       # registry the effective SSOT) is non-vacuous: numeric-string and other coercible cecHours
