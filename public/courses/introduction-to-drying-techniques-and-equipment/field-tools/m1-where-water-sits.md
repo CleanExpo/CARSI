@@ -23,4 +23,4 @@ Worked example (CARSI arithmetic): 540 g wet, 450 g dry gives 20%.
 
 - Fibre saturation point averages about 30% moisture content (USDA Wood Handbook).
 - Timber in houses normally sits at 9% to 13% in service (QBCC); the Queensland timber guide gives 14% in the tropics and 9% inland.
-- Wall framing: no re-lining until below 16% and sound (QBCC).
+- Wall framing: no re-lining until below 16% and sound (QBCC, Queensland). Other states and New Zealand: the figure the builder or lining maker sets.

@@ -6,7 +6,7 @@
 ## 1. Steps
 
 - [ ] List three hidden places: cavity, under a layer, ceiling or floor void.
-- [ ] Asbestos check before old vinyl, tiles or linings are lifted (built or renovated before 2004; New Zealand: built before 2000).
+- [ ] Asbestos check before old vinyl, tiles or linings are lifted (built or renovated before 2004; New Zealand: built or renovated before 2000, or not sure).
 - [ ] Remove kickers and lift vinyl, tiles or sealed coatings where they trap water.
 - [ ] Set inside air about 20 C, or at least 8 C above outside. Do not overheat.
 - [ ] Keep some ventilation so warm moist air can leave.

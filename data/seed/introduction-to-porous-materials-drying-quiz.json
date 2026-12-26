@@ -437,18 +437,18 @@
           "explanation": "Both BRANZ and the QBCC warn that heat can warp and split wood, so aim near the guide level."
         },
         {
-          "questionText": "In young concrete, what does CCAA say rapid surface drying with heaters and blowers risks?",
+          "questionText": "What does CCAA say can happen when a slab surface is dried quickly?",
           "options": [
-            "Early age shrinkage cracking",
-            "Faster slab strength gain",
-            "A permanent dry reading",
-            "Condensation inside the slab"
+            "It can look dry too early",
+            "The whole slab dries evenly",
+            "The slab gains extra strength",
+            "The slab never dries further"
           ],
           "correctIndex": 0,
           "points": 1,
           "sourceRef": "Hidden moisture, layers and drying too fast",
-          "sourceQuote": "if the surface is dried rapidly with heaters and blowers, there is an increased risk of shrinkage cracking",
-          "explanation": "CCAA cautions that rapid surface drying increases the risk of shrinkage cracking at an early concrete age."
+          "sourceQuote": "drying the surface quickly can also give a misleading reading that makes the slab look dry enough",
+          "explanation": "CCAA says quick surface drying can give a misleading reading, so the slab can look dry enough while it is still wet below."
         },
         {
           "questionText": "What does BRANZ say about finishing work?",

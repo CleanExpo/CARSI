@@ -5,7 +5,7 @@
 
 ## 1. Steps
 
-- [ ] Asbestos check before any lining is pulled, cut or drilled (built or renovated before 2004; New Zealand: built before 2000). If it is asbestos, stop: a licensed asbestos removalist takes over.
+- [ ] Asbestos check before any lining is pulled, cut or drilled (built or renovated before 2004; New Zealand: built or renovated before 2000, or not sure). If it is asbestos, stop: a licensed asbestos removalist takes over.
 - [ ] Plasterboard: look for softening, sagging, splitting or loss of bond to the studs. Record the height of the wet line.
 - [ ] Particleboard floor: lay a long straight edge across the joints and measure swelling in mm. Over 4 mm: sand flat. Over 6 to 8 mm: replace the floor (Queensland guide).
 - [ ] Timber framing: take a reading on affected timber and on unaffected timber in the same building.

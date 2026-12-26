@@ -7,7 +7,7 @@
 
 - [ ] Floodwater or sewage is contaminated: other people out; coveralls, waterproof gloves, boots, eye protection and a fitted P2 mask on.
 - [ ] Power disconnected and outlets made safe by a licensed electrician.
-- [ ] Built or renovated before 2004 (New Zealand: built before 2000)? Lining checked for asbestos before cutting or drilling (Asbestos Safety and Eradication Agency). If it is asbestos, stop: a licensed asbestos removalist takes over.
+- [ ] Built or renovated before 2004 (New Zealand: built or renovated before 2000, or not sure)? Lining checked for asbestos before cutting or drilling (Asbestos Safety and Eradication Agency). If it is asbestos, stop: a licensed asbestos removalist takes over.
 - [ ] Wet areas cleaned, and disinfected if necessary, before drying starts (QBCC). No fans until then.
 - [ ] New Zealand job: check WorkSafe NZ.
 

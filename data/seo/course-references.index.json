@@ -228,6 +228,11 @@
         "readOn": "27/12/2026"
       },
       {
+        "label": "Country Fire Authority Victoria, Electrical fires",
+        "url": "https://www.cfa.vic.gov.au/fire-safety/home-fire-safety/preventing-house-fires/electrical-fires",
+        "readOn": "27/12/2026"
+      },
+      {
         "label": "Health New Zealand, Cleaning up a flooded home (HE2949)",
         "url": "https://healthed.govt.nz/cdn/shop/files/HE2949_Cleaning_up_a_flooded_home.pdf",
         "readOn": "27/12/2026"
@@ -240,6 +245,11 @@
       {
         "label": "Safe Work Australia, Asbestos overview",
         "url": "https://www.safeworkaustralia.gov.au/safety-topic/hazards/asbestos/overview",
+        "readOn": "27/12/2026"
+      },
+      {
+        "label": "WorkSafe New Zealand, Respiratory protective equipment: advice for workers",
+        "url": "https://www.worksafe.govt.nz/topic-and-industry/personal-protective-equipment-ppe/respiratory-protective-equipment/advice-for-workers/",
         "readOn": "27/12/2026"
       },
       {
@@ -530,6 +540,11 @@
       {
         "label": "WorkSafe NZ, Safety with electricity and gas after a natural event or emergency",
         "url": "https://www.worksafe.govt.nz/topic-and-industry/natural-events-and-emergencies/safety-with-electricity-and-gas-after-a-natural-event-or-emergency/",
+        "readOn": "27/12/2026"
+      },
+      {
+        "label": "WorkSafe New Zealand, Respiratory protective equipment: advice for workers",
+        "url": "https://www.worksafe.govt.nz/topic-and-industry/personal-protective-equipment-ppe/respiratory-protective-equipment/advice-for-workers/",
         "readOn": "27/12/2026"
       }
     ]
