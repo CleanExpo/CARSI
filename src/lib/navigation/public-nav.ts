@@ -1,3 +1,4 @@
+import { YEARLY_MEMBERSHIP_HREF, YEARLY_MEMBERSHIP_NAV_LABEL } from '@/lib/membership-marketing';
 import { carsiCoachingMonthlyPath } from '@/lib/marketing/carsi-coaching-monthly';
 import { RESOURCE_CATEGORIES } from '@/lib/resources/categories';
 
@@ -22,7 +23,8 @@ export const PUBLIC_TRAINING_MENU = {
   label: 'Training & pricing',
   href: '/pricing',
   items: [
-    { label: 'Pricing & membership', href: '/pricing' },
+    { label: YEARLY_MEMBERSHIP_NAV_LABEL, href: YEARLY_MEMBERSHIP_HREF },
+    { label: 'Pricing overview', href: '/pricing' },
     { label: 'Business Coaching', href: carsiCoachingMonthlyPath },
     { label: 'Training costs guide', href: '/restoration-training-cost-australia' },
   ],
