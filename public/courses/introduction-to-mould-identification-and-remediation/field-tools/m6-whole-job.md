@@ -19,4 +19,4 @@
 |  |  |  |  |  |
 |  |  |  |  |  |
 
-Example (CARSI arithmetic): 4.2 m2 of 14 m2 is 30%; 4.2 x 0.010 = 0.042 m3.
+Example (CARSI arithmetic): 2.4 + 1.8 = 4.2 m2, a medium job on the WorkSafe Queensland bands; 4.2 x 0.010 = 0.042 m3.

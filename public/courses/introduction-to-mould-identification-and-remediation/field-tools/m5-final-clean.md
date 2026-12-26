@@ -11,6 +11,7 @@
 - [ ] Look and smell for visible mould or mouldy odour.
 - [ ] Inspect the area after the clean and note any new water damage.
 - [ ] Leave a humidity log and ask the occupant to note readings each morning.
+- [ ] Keep the sheeting up until the clean and the checks are done. Take it down last, folded inwards, and bag it.
 - [ ] If it is unclear the work is finished, refer to a qualified assessor or occupational hygienist.
 
 ## 2. Record line

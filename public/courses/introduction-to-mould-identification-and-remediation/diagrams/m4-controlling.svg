@@ -18,7 +18,7 @@
 <rect x="520" y="64" width="256" height="130" rx="8" fill="#e8f5ec" stroke="#2f855a" stroke-width="1.5"/>
 <text x="530" y="86" font-size="14" font-weight="700" fill="#1f2933">Power check at 230 V</text>
 <text x="530" y="106" font-size="12" fill="#3e4c59">Scrubber plate 2.0 A + wet vac plate 6.0 A</text>
-<text x="530" y="123" font-size="12" fill="#3e4c59">Total = 8.0 A (watts alone: least 6.96 A)</text>
+<text x="530" y="123" font-size="12" fill="#3e4c59">Total = 8.0 A, under the 10 A outlet</text>
 <text x="530" y="140" font-size="12" fill="#3e4c59">10 A outlet limit: 10 A</text>
 <text x="530" y="157" font-size="12" fill="#3e4c59">8.0 A is under 10 A</text>
 <rect x="24" y="250" width="752" height="100" rx="8" fill="#e6f0fa" stroke="#2b6cb0" stroke-width="1.5"/>

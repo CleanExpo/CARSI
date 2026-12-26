@@ -5,7 +5,7 @@
 
 ## 1. Steps
 
-- [ ] Give the occupants the humidity band and the log sheet.
+- [ ] Give the occupants the humidity band (30 to 50% from WorkSafe Queensland; 40 to 60% from BRANZ in New Zealand) and the log sheet.
 - [ ] Check each fan discharges outside and is used when showering and cooking.
 - [ ] Check the dryer vents outside.
 - [ ] Ask occupants to report wet areas within a day.

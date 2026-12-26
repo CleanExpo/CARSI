@@ -10,7 +10,7 @@
 - [ ] Ask when the water started and who told you. Record the person and the time.
 - [ ] Calculate the hours the material has been wet.
 - [ ] If anyone raises a health question, tell them to speak to a doctor and record that you did.
-- [ ] Note anyone who should stay away during work (children, people with asthma or weakened immune systems).
+- [ ] Note anyone who should stay away during work (children, pregnant women, people over 65, and people with weakened immune systems, allergies, severe asthma or chronic lung disease).
 
 ## 2. Record line
 

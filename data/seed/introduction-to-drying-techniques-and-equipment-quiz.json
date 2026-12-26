@@ -266,7 +266,7 @@
           "points": 1,
           "sourceRef": "Air movers, heaters and injection systems",
           "sourceQuote": "built or renovated before 1990 it might contain asbestos",
-          "explanation": "A home built or renovated before 1990 might contain asbestos, so the lining is checked before any hole is drilled."
+          "explanation": "Asbestos was banned in Australia in 2003, and a 1975 house is well before that, so the lining is checked before any hole is drilled."
         },
         {
           "questionText": "A 2,000 W heater runs at 230 V. About what current does it draw?",
@@ -331,7 +331,7 @@
           "points": 1,
           "sourceRef": "Walls, ceilings and wall cavities",
           "sourceQuote": "Two safety checks come before any cutting or drilling.",
-          "explanation": "The two checks are power, made safe by disconnecting it, and asbestos, checked if the building dates from before 1990."
+          "explanation": "The two checks are power, made safe by disconnecting it, and asbestos, checked if the building dates from before 2004 (before 2000 in New Zealand)."
         },
         {
           "questionText": "What does the QBCC say about timber laid on concrete?",

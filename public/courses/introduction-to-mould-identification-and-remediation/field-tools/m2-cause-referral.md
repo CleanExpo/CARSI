@@ -6,7 +6,7 @@
 ## 1. Steps
 
 - [ ] Is the moisture source known? If not, refer to a qualified assessor or occupational hygienist.
-- [ ] Is the building older? Arrange an asbestos check by a competent person before cutting any lining.
+- [ ] Built or renovated before 2004 in Australia (asbestos was banned in 2003), built before 2000 in New Zealand, or age unknown? You cannot tell by looking. Arrange an asbestos check by a competent person before cutting any lining.
 - [ ] In New Zealand, check current WorkSafe NZ requirements before disturbing a building built before 1 January 2000.
 - [ ] Log humidity for several days and record the mean.
 - [ ] Do not write pass or fail against a reference figure.
