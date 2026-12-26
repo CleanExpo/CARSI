@@ -1,14 +1,10 @@
-import { redirect } from 'next/navigation';
+import {
+  YearlyMembershipPage,
+  yearlyMembershipMetadata,
+} from '@/components/membership/YearlyMembershipPage';
 
-import { membershipRootRedirectTarget } from '@/lib/membership-root-redirect';
+export const dynamic = 'force-dynamic';
 
-/**
- * Temporary redirect (LB-D1 / J05): natural `/membership` URL → enrolment checkout surface.
- */
-export default async function MembershipRootPage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
-  redirect(membershipRootRedirectTarget(await searchParams));
-}
+export const metadata = yearlyMembershipMetadata;
+
+export default YearlyMembershipPage;
