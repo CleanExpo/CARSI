@@ -26,22 +26,28 @@ import { getAppOrigin, getCheckoutReturnUrl } from '@/lib/server/app-url';
 
 import { getStripeClient } from '@/lib/api/stripe';
 import {
-  analyticsConsentFromBody,
-  analyticsConsentMetadata,
-} from '@/lib/server/analytics-consent';
+  MEMBERSHIP_FEATURE_OFF_DETAIL,
+  MEMBERSHIP_OPERATOR_STRIPE_LOOKUP_HINT,
+  MEMBERSHIP_STRIPE_PRICE_NOT_READY_DETAIL,
+} from '@/lib/lms/membership-checkout-messages';
+import { INDIVIDUAL_MEMBERSHIP_TRIAL_DAYS } from '@/lib/lms/membership-prices';
+import { analyticsConsentFromBody, analyticsConsentMetadata } from '@/lib/server/analytics-consent';
 import { getSessionClaimsFromRequest } from '@/lib/server/auth-from-request';
+import { readAttributionJourneyId, tryRecordAttributedStage } from '@/lib/server/event-attribution';
 import { membershipCheckoutDecisionFor } from '@/lib/server/membership-checkout-guard';
 import {
-  checkoutSessionIdempotencyKey,
   checkoutSessionExpiresAt,
+  checkoutSessionIdempotencyKey,
   releaseMembershipCheckout,
   reserveMembershipCheckout,
 } from '@/lib/server/membership-checkout-reservation';
 import { resolveProAnnualPriceId } from '@/lib/server/subscription-price';
 import { subscriptionsEnabled } from '@/lib/server/subscriptions-flag';
-import { readAttributionJourneyId, tryRecordAttributedStage } from '@/lib/server/event-attribution';
 
-const UNAVAILABLE = 'Membership purchasing is not yet available.';
+function operatorHintIfDev(): { operator_hint?: string } {
+  if (process.env.NODE_ENV === 'production') return {};
+  return { operator_hint: MEMBERSHIP_OPERATOR_STRIPE_LOOKUP_HINT };
+}
 
 export async function POST(request: NextRequest) {
   const claims = await getSessionClaimsFromRequest(request);
@@ -64,7 +70,9 @@ export async function POST(request: NextRequest) {
   };
   // GP-732: the visitor's analytics choice, recorded on the session and the subscription so the
   // webhook's GA4 subscription events are sent only after a yes.
-  const consentMetadata = analyticsConsentMetadata(analyticsConsentFromBody(body.analytics_consent));
+  const consentMetadata = analyticsConsentMetadata(
+    analyticsConsentFromBody(body.analytics_consent)
+  );
 
   if (!subscriptionsEnabled()) {
     return NextResponse.json({ detail: UNAVAILABLE }, { status: 503 });
@@ -73,11 +81,11 @@ export async function POST(request: NextRequest) {
   const origin = getAppOrigin(request);
   const success_url = getCheckoutReturnUrl(
     body.success_url,
-    `${origin}/dashboard/courses?membership=active`,
+    `${origin}/dashboard/membership?welcome=1`
   );
   const cancel_url = getCheckoutReturnUrl(
     body.cancel_url,
-    `${origin}/subscribe?checkout=cancelled`,
+    `${origin}/subscribe?checkout=cancelled`
   );
 
   // AC-9: at most one live membership per learner, on BOTH paths. `userId` is
@@ -130,7 +138,7 @@ export async function POST(request: NextRequest) {
     const session = await getStripeClient().checkout.sessions.create(
       {
         mode: 'subscription',
-        line_items: [{ price: priceId, quantity: 1 }],
+        line_items: [{ rice: priceId, quantity: 1 }],
         // Paired with the reservation TTL — see membership-checkout-reservation.
         expires_at: checkoutSessionExpiresAt(reservedAt),
         customer_email: claims.email,
@@ -144,7 +152,7 @@ export async function POST(request: NextRequest) {
           ...consentMetadata,
         },
         subscription_data: {
-          trial_period_days: 7,
+          trial_period_days: INDIVIDUAL_MEMBERSHIP_TRIAL_DAYS,
           metadata: {
             carsi_user_id: claims.sub,
             plan: 'pro_annual',
