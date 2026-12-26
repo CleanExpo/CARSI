@@ -25,8 +25,11 @@ import hashlib
 import json
 import os
 import re
+import shutil
+import signal
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -214,14 +217,25 @@ def cec_entry(approvals, slug):
 
 def run_node(script, *args, secrets=None, timeout=240):
     """Run one repository script. Its output is returned to be parsed, never printed."""
-    scratch = temp("course-load-tmp")
-    os.makedirs(scratch, mode=0o700, exist_ok=True)
+    # A short path: tsx opens a socket in TMPDIR, and a socket path has a small length limit.
+    scratch = tempfile.mkdtemp(prefix="course-load-", dir="/tmp")
     env = {"PATH": os.environ["PATH"], "HOME": os.environ["HOME"], "TMPDIR": scratch}
     env.update(secrets or {})
-    done = subprocess.run([os.path.join(ROOT, "node_modules", ".bin", "tsx"), script, *args],
-                          cwd=ROOT, env=env, stdin=subprocess.DEVNULL, capture_output=True,
-                          timeout=timeout)
-    return done.returncode, done.stdout.decode("utf-8", "replace")
+    child = subprocess.Popen([os.path.join(ROOT, "node_modules", ".bin", "tsx"), script, *args],
+                             cwd=ROOT, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                             stderr=subprocess.PIPE, start_new_session=True)
+    try:
+        out, _ = child.communicate(timeout=timeout)
+    finally:
+        # tsx runs the script in a child of its own. After a timeout or a cancel that child would
+        # go on writing while this job says it stopped, so the whole group is ended.
+        try:
+            os.killpg(child.pid, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            pass
+        child.wait()
+        shutil.rmtree(scratch, ignore_errors=True)
+    return child.returncode, out.decode("utf-8", "replace")
 
 
 def only(pattern, text, key):

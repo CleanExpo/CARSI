@@ -17,7 +17,9 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
+from unittest import mock
 
 sys.dont_write_bytecode = True
 HERE = pathlib.Path(__file__).resolve().parent
@@ -261,6 +263,14 @@ class Preview(Case):
         self.assertEqual(by["import-dry"],
                          {"PATH", "HOME", "TMPDIR", "DATABASE_URL", "DATABASE_CA_CERT"})
 
+    def test_children_get_a_short_private_temp_folder(self):
+        """tsx opens a socket there, and a long path makes a good quiz look refused."""
+        self.run_step("quiz-check")
+        folder = self.calls()[0][2]["TMPDIR"]
+        self.assertLess(len(folder), 40)
+        self.assertNotIn(str(self.temp), folder)
+        self.assertFalse(os.path.exists(folder), "removed when the script ends")
+
     def test_progress_at_risk_is_shown_and_never_offered(self):
         self.scenario(import_dry=[0, plan_text(kept=7, risk=2, lessons="+0  ~1  -1")])
         self.refused("preview", "at-risk")
@@ -362,6 +372,22 @@ class Load(Case):
         (self.root / "db-reads").unlink()
         self.scenario(db=[LIVE, "raise"])
         self.refused("load", "count-failed")
+
+    def test_a_timed_out_script_is_really_stopped(self):
+        """tsx runs the script in a child of its own, which must not go on writing."""
+        late = self.root / "late"
+        inner = f"import time; time.sleep(2); open({str(late)!r}, 'w').close()"
+        (self.root / "node_modules/.bin/tsx").write_text(
+            f"#!{sys.executable}\nimport subprocess, sys\n"
+            f"open({str(self.root / 'started')!r}, 'w').close()\n"
+            f"subprocess.run([sys.executable, '-c', {inner!r}])\n")
+        with mock.patch.object(cl, "ROOT", str(self.root)), \
+                mock.patch.dict(os.environ, {"RUNNER_TEMP": str(self.temp)}):
+            with self.assertRaises(subprocess.TimeoutExpired):
+                cl.run_node("x.ts", timeout=1)
+        self.assertTrue((self.root / "started").exists())
+        time.sleep(2)
+        self.assertFalse(late.exists())
 
     def test_state_is_never_nothing_when_unreadable(self):
         (self.temp / "course-load-state").write_text("")
