@@ -13,6 +13,7 @@ import {
   PPE_LESSON_IDS,
   WATCH_LISTEN_ON_HOLD,
   WATER_DAMAGE_HAZARD_LESSON_ID,
+  WATER_INTRO_LESSON_IDS,
 } from '@/lib/lms/interactive-lesson-ids';
 import type { InteractiveActivity } from '@/lib/lms/interactive-experience-types';
 import { activeParagraphIndex, formatMediaTime, parseLessonMedia } from '@/lib/lms/lesson-media';
@@ -24,9 +25,12 @@ import {
 } from '@/lib/lms/lesson-resources';
 import { appendWatchListen } from '@/lib/lms/watch-listen';
 import { PPE_EXPERIENCES } from '@/lib/lms/watch-listen/ppe-experiences';
+import { WATER_EXPERIENCES } from '@/lib/lms/watch-listen/water-experiences';
 
 const PPE = 'introduction-to-using-personal-protective-equipment';
 const WATER = 'water-damage-restoration-fundamentals';
+const WATER_INTRO = 'introduction-to-water-damage-restoration';
+const EXPERIENCES = [...PPE_EXPERIENCES, ...WATER_EXPERIENCES];
 const NONE_HELD: ReadonlySet<string> = new Set();
 /** What a lesson carries while it is not on hold. */
 const released = (lessonId: string, stored: LessonResource[] = []) =>
@@ -45,6 +49,34 @@ describe('PPE lessons on the live course', () => {
     expect(shown.filter(isLessonMedia)).toHaveLength(1);
     expect(shown.find(isInteractiveLessonResource)?.optional).toBe(true);
     expect(INTERACTIVE_PILOT_LESSON_IDS.has(lessonId)).toBe(true);
+  });
+});
+
+describe('water damage introduction lessons', () => {
+  const lesson = (id: string) => mergeLessonInteractivePilots(WATER_INTRO, id, []);
+
+  it.each(WATER_INTRO_LESSON_IDS)(
+    'shows media inside budget and an optional scenario on %s',
+    (id) => {
+      const media = lesson(id).filter(isLessonMedia);
+      expect(media).toHaveLength(1);
+      expect(lesson(id).find(isInteractiveLessonResource)?.optional).toBe(true);
+      expect(INTERACTIVE_PILOT_LESSON_IDS.has(id)).toBe(true);
+      const { video, audio } = media[0]!;
+      for (const path of [video.src, video.poster, video.captions, audio.src]) {
+        expect(existsSync(onDisk(path)), path).toBe(true);
+      }
+      expect(statSync(onDisk(video.src)).size).toBeLessThanOrEqual(6 * 1024 * 1024);
+      expect(audio.transcript.at(-1)!.start).toBeLessThan(audio.durationSeconds);
+    }
+  );
+
+  it('gives each of the eight lessons its own scenario and uses every scenario', () => {
+    const ids = WATER_INTRO_LESSON_IDS.map(
+      (id) => lesson(id).find(isInteractiveLessonResource)?.experience.id
+    );
+    expect(ids).toEqual(WATER_EXPERIENCES.map((e) => e.id));
+    expect(new Set(ids).size).toBe(8);
   });
 });
 
@@ -248,15 +280,15 @@ describe('PPE scenarios can be completed', () => {
     }
   };
 
-  it.each(PPE_EXPERIENCES.flatMap((e) => e.activities.map((a) => [`${e.id}/${a.id}`, a] as const)))(
+  it.each(EXPERIENCES.flatMap((e) => e.activities.map((a) => [`${e.id}/${a.id}`, a] as const)))(
     '%s',
     (_name, activity) => expect(solvable(activity)).toBe(true)
   );
 });
 
-describe('PPE scenario hints', () => {
+describe('scenario hints', () => {
   it('gives every spotting and ordering task its own hint after a wrong answer', () => {
-    for (const a of PPE_EXPERIENCES.flatMap((e) => e.activities)) {
+    for (const a of EXPERIENCES.flatMap((e) => e.activities)) {
       if (a.type === 'hazard-spot' || a.type === 'sequence') {
         expect(a.retryFeedback, a.id).toBeTruthy();
       }
