@@ -1,7 +1,7 @@
 import { normalizeEnrollmentStatus } from '@/lib/server/learner-dashboard-data';
 import { isRevokedStatus } from '@/lib/server/enrollment-access';
 import { normalizePublicAssetUrl } from '@/lib/remote-image';
-import { getApprovedCecHours, getCurrentCecApproval } from '@/lib/seed/cec-approvals';
+import { cecHoursApprovedAt, getApprovedCecHours } from '@/lib/seed/cec-approvals';
 import { prisma } from '@/lib/prisma';
 import type {
   RenewalCourseSuggestion,
@@ -101,15 +101,12 @@ export function isCompleteEnrollment(args: {
  * Registry CEC hours for a completion, credited only when the approval was IN FORCE at that
  * moment: status approved, positive hours, approved on or before the completion, and the
  * completion before the approval lapsed (00:00 UTC on `expiresAt`). A course completed after
- * its approval expired, or before it was granted, earns no CEC. Fail-closed: an unreadable
+ * its approval expired, before it was granted, or in a gap between two approvals earns no CEC.
+ * Fail-closed: an unreadable
  * `approvedAt` or `expiresAt` credits nothing.
  */
 export function cecHoursInForceAt(slug: string, completedAt: Date): number {
-  const entry = getCurrentCecApproval(slug, completedAt);
-  if (!entry) return 0;
-  const approvedAt = entry.approvedAt ? Date.parse(entry.approvedAt) : Number.NaN;
-  if (!Number.isFinite(approvedAt) || completedAt.getTime() < approvedAt) return 0;
-  return entry.approvedHours ?? 0;
+  return cecHoursApprovedAt(slug, completedAt) ?? 0;
 }
 
 /** One completed course, as the renewal summary counted it. */

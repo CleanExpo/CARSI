@@ -6,7 +6,7 @@ vi.mock('@/lib/admin/admin-catalog-source', () => ({ loadAdminCatalogSource: vi.
 vi.mock('@/lib/server/iicrc-renewal-communication', () => ({
   getRenewalSummaryByEnrollmentIds: vi.fn(),
 }));
-vi.mock('@/lib/server/course-cec-hours', () => ({ resolveLmsCourseCecHours: () => null }));
+vi.mock('@/lib/server/course-cec-hours', () => ({ resolveEnrollmentCecHours: () => null }));
 
 import { mapUserToAdminProgress } from './admin-user-progress';
 

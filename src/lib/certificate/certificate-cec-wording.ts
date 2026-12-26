@@ -17,7 +17,7 @@ import {
  * - A course not on the register shows no IICRC wording at all, not even a disclaimer.
  *
  * This file is client-safe and holds only the words. The single read of the register for a
- * course is `certificateCecWordingForCourse(slug)` in src/lib/server/certificate-cec-wording.ts;
+ * course is `certificateCecWordingForCourse(slug, completedAt)` in src/lib/server/certificate-cec-wording.ts;
  * server code computes the wording there and passes it to the client certificate.
  */
 export type CertificateCecWording = {

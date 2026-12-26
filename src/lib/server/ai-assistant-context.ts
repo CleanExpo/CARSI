@@ -2,6 +2,7 @@ import { unstable_cache } from 'next/cache';
 
 import { getLearningTimeEstimate } from '@/lib/lms/learning-time-estimates';
 import { prisma } from '@/lib/prisma';
+import { getCurrentCecApproval } from '@/lib/seed/cec-approvals';
 import { withCurrentLongName } from '@/lib/seo/carsi-entity';
 import { resolveLmsCourseCecHours } from '@/lib/server/course-cec-hours';
 
@@ -231,7 +232,10 @@ The learner is in this course's context (overview, curriculum, or enrolment) but
   // REGISTRY-ONLY, FAIL-CLOSED (GP-498). Margot must never state a CEC figure sourced from the
   // stale WP-import `cecHours` column — that put "N IICRC CEC hours" into the assistant's mouth
   // for unapproved courses. CEC hours resolve solely from the approvals registry (by slug).
-  const cec = resolveLmsCourseCecHours({ slug: course.slug });
+  // A lapsed approval is not stated either: the learner is asking what the course offers today.
+  const cec = getCurrentCecApproval(course.slug)
+    ? resolveLmsCourseCecHours({ slug: course.slug })
+    : null;
   const estimate = getLearningTimeEstimate(course.slug);
   const dur = course.durationHours != null ? Number(course.durationHours) : null;
 

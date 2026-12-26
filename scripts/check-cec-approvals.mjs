@@ -43,6 +43,42 @@ export function validateCecApprovals(registry, catalog) {
     return { errors, approvedCount: 0 };
   }
 
+  /**
+   * Earlier approval windows (`priorPeriods`). Learners' credit is read from these, so an
+   * overlapping or unreadable window would change what a finished course earned.
+   */
+  const checkPriorPeriods = (entry, label) => {
+    if (entry.priorPeriods == null) return;
+    if (!Array.isArray(entry.priorPeriods)) {
+      fail(`${label}: "priorPeriods" must be an array of earlier approvals, oldest first.`);
+      return;
+    }
+    let previousEnd = Number.NEGATIVE_INFINITY;
+    const checkWindow = (period, name) => {
+      const from = Date.parse(period?.approvedAt);
+      const to = Date.parse(period?.expiresAt);
+      if (!Number.isFinite(from) || !Number.isFinite(to) || from >= to) {
+        fail(`${label}: ${name} must record "approvedAt" before "expiresAt", both parseable dates.`);
+        return;
+      }
+      if (from < previousEnd) {
+        fail(`${label}: ${name} starts before the approval listed ahead of it ends.`);
+      }
+      previousEnd = to;
+    };
+    entry.priorPeriods.forEach((period, n) => {
+      const name = `priorPeriods[${n}]`;
+      checkWindow(period, name);
+      if (!Number.isInteger(period?.approvedHours) || period.approvedHours < 1) {
+        fail(`${label}: ${name} must record "approvedHours" as a whole number of 1 or more.`);
+      }
+      if (typeof period?.iicrcReference !== 'string' || !period.iicrcReference.trim()) {
+        fail(`${label}: ${name} must record "iicrcReference".`);
+      }
+    });
+    if (entry.status === 'approved') checkWindow(entry, 'the current approval');
+  };
+
   const seen = new Set();
   registry.approvals.forEach((entry, i) => {
     const label = `approvals[${i}]${entry?.slug ? ` (${entry.slug})` : ''}`;
@@ -70,6 +106,8 @@ export function validateCecApprovals(registry, catalog) {
       fail(`${label}: status "${entry.status}" invalid — must be one of ${VALID_STATUSES.join(' | ')}.`);
       return;
     }
+
+    checkPriorPeriods(entry, label);
 
     if (entry.status === 'approved') {
       const hours = entry.approvedHours;

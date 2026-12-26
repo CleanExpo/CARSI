@@ -2,6 +2,7 @@ import { PDFDocument } from 'pdf-lib';
 
 import { CERT_ART_HEIGHT, CERT_ART_WIDTH } from '@/lib/certificate/CertificateArt';
 import { renderCertificatePng } from '@/lib/certificate/render-certificate-png';
+import { creditDate } from '@/lib/server/course-cec-hours';
 import { certificateHolderDisplayName } from '@/lib/server/certificate-name';
 import { certificateKindForCourseSlug } from '@/lib/server/carsi-workshop-access';
 
@@ -13,6 +14,8 @@ export type CompletionCertificateData = {
   discipline?: string;
   /** Catalogue slug: the certificate's IICRC and CEC wording is read from the register by it. */
   courseSlug?: string | null;
+  /** The completion the credit is dated by; defaults to `completedDate`. */
+  cecCreditDate?: Date;
   courseLevel?: string | null;
   credentialId?: string;
   certificateKind?: 'completion' | 'attendance';
@@ -38,6 +41,7 @@ export async function buildCompletionCertificatePdf(
     issuedDate: formatAuDate(params.issuedDate ?? params.completedDate),
     credentialId: params.credentialId,
     courseSlug: params.courseSlug,
+    cecCreditDate: params.cecCreditDate ?? params.completedDate,
     courseLevel: params.courseLevel,
     certificateKind: params.certificateKind,
   });
@@ -58,6 +62,7 @@ export function completionCertificateDataFromEnrollment(
   row: {
     id: string;
     completedAt: Date;
+    firstCompletedAt?: Date | null;
     certificateIssuedAt?: Date | null;
     student: { fullName: string | null; email: string };
     course: {
@@ -83,6 +88,7 @@ export function completionCertificateDataFromEnrollment(
     issuedDate: row.certificateIssuedAt ?? row.completedAt,
     discipline: row.course.iicrcDiscipline?.trim() || undefined,
     courseSlug: row.course.slug,
+    cecCreditDate: creditDate(row) ?? row.completedAt,
     courseLevel: row.course.level,
     credentialId: row.id,
     certificateKind: certificateKindForCourseSlug(row.course.slug),

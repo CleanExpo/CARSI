@@ -11,7 +11,11 @@ vi.mock('@/lib/server/iicrc-cec-submission', () => ({
   getCecSubmissionsByEnrollmentIds: vi.fn().mockResolvedValue(new Map()),
 }));
 // Pretend the course is CEC-approved so the CEC total would show the leak if it existed.
-vi.mock('@/lib/server/course-cec-hours', () => ({ resolveLmsCourseCecHours: () => 2 }));
+vi.mock('@/lib/server/course-cec-hours', () => ({
+  creditDate: (e: { completedAt: Date | null }) => e.completedAt,
+  resolveEarnedCecHours: () => 2,
+  resolveEnrollmentCecHours: () => 2,
+}));
 
 import { getLearnerDashboardSummary } from './learner-dashboard-data';
 

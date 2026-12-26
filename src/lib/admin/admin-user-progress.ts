@@ -7,7 +7,7 @@ import type { AdminCatalogCourse } from '@/lib/admin/load-admin-catalog';
 import { buildAdminCatalogFromSeed } from '@/lib/lms-seed-catalog';
 import { prisma } from '@/lib/prisma';
 import { isEnrollmentCompleted } from '@/lib/lms/enrollment-completion';
-import { resolveLmsCourseCecHours } from '@/lib/server/course-cec-hours';
+import { resolveEnrollmentCecHours } from '@/lib/server/course-cec-hours';
 import { getRenewalSummaryByEnrollmentIds } from '@/lib/server/iicrc-renewal-communication';
 
 export type { AdminCatalogCourseOption };
@@ -134,6 +134,7 @@ type EnrollmentRow = {
   paymentReference: string | null;
   enrolledAt: Date;
   completedAt: Date | null;
+  firstCompletedAt?: Date | null;
   certificateIssuedAt: Date | null;
   course: {
     id: string;
@@ -244,7 +245,7 @@ export function mapUserToAdminProgress(
       // REGISTRY-ONLY, FAIL-CLOSED (GP-498). The admin user-detail view derives IICRC-submission
       // eligibility and the "N CEC" badge from this value — so it must be the gated registry
       // figure, never the stale WP-import `cecHours`. No approval → null (ineligible, no badge).
-      resolvedCecHours: resolveLmsCourseCecHours({ slug: e.course.slug }),
+      resolvedCecHours: resolveEnrollmentCecHours(e.course.slug, e),
       discipline: e.course.iicrcDiscipline,
       totalLessons,
       completedLessons,
@@ -317,6 +318,7 @@ const enrollmentSelect = {
   paymentReference: true,
   enrolledAt: true,
   completedAt: true,
+  firstCompletedAt: true,
   certificateIssuedAt: true,
   course: {
     select: {

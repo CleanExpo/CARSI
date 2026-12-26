@@ -8,7 +8,7 @@ import {
   buildCompletionCertificatePdf,
   completionCertificateDataFromEnrollment,
 } from '@/lib/server/certificate-pdf';
-import { resolveLmsCourseCecHours } from '@/lib/server/course-cec-hours';
+import { creditDate, resolveEarnedCecHours } from '@/lib/server/course-cec-hours';
 import { certificateCecWordingForCourse } from '@/lib/server/certificate-cec-wording';
 import type { CertificateCecWording } from '@/lib/certificate/certificate-cec-wording';
 
@@ -64,13 +64,14 @@ export async function getPublicCredentialJson(
     student_name: studentName,
     course_title: row.course.title,
     iicrc_discipline: disc,
-    cec_hours: resolveLmsCourseCecHours(row.course) ?? 0,
+    cec_hours: resolveEarnedCecHours(row.course.slug, creditDate(row)) ?? 0,
     issued_date: issued.toISOString().slice(0, 10),
     issuing_organisation: 'CARSI Learning',
     verification_url: `${origin.replace(/\/$/, '')}/verify/credential/${row.id}`,
-    completed_at: issued.toISOString(),
+    // The completion itself. `issued` moves every time the certificate is downloaded.
+    completed_at: row.completedAt!.toISOString(),
     discipline: row.course.iicrcDiscipline ?? undefined,
-    certificate_wording: certificateCecWordingForCourse(row.course.slug),
+    certificate_wording: certificateCecWordingForCourse(row.course.slug, creditDate(row)),
   };
 }
 
@@ -111,6 +112,7 @@ export async function getPublicCredentialPdfBuffer(
       {
         id: row.id,
         completedAt: row.completedAt!,
+        firstCompletedAt: row.firstCompletedAt,
         certificateIssuedAt: row.certificateIssuedAt,
         student: row.student,
         course: row.course,
