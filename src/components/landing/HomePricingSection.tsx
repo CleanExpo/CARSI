@@ -10,6 +10,10 @@ import {
   LANDING_LEAD_CLASS,
   PUBLIC_SHELL_INNER_CLASS,
 } from '@/components/landing/public-shell-width';
+import {
+  YEARLY_MEMBERSHIP_EXPLORE_CTA,
+  YEARLY_MEMBERSHIP_PLAN_HREF,
+} from '@/lib/membership-marketing';
 import { formatMembershipAud, INDIVIDUAL_MEMBERSHIP } from '@/lib/lms/membership-prices';
 import { INDIVIDUAL_TIERS, PER_COURSE_PRICE_FALLBACK_LABEL } from '@/lib/lms/pricing-tiers';
 import { FREE_OFFER } from '@/lib/pricing/free-offer';
@@ -19,7 +23,12 @@ function buildHomeTiers(subscriptionsEnabled: boolean) {
   const yearlyBase = INDIVIDUAL_TIERS.find((t) => t.id === 'pro_annual');
   const yearlyLive =
     subscriptionsEnabled && yearlyBase
-      ? { ...yearlyBase, comingSoon: false, cta: 'Start membership', href: '/membership/enrol' }
+      ? {
+          ...yearlyBase,
+          comingSoon: false,
+          cta: YEARLY_MEMBERSHIP_EXPLORE_CTA,
+          href: YEARLY_MEMBERSHIP_PLAN_HREF,
+        }
       : yearlyBase;
 
   return { perCourse, yearly: yearlyLive };
@@ -103,7 +112,7 @@ export function HomePricingSection({
         '100% access to all published CARSI courses for one learner for 12 months.',
       features: ['Every published course', 'One learner, 12 months', 'CEC tracking built in'],
       cta: yearly?.cta ?? 'Coming soon',
-      href: yearly?.href ?? '/membership/enrol',
+      href: yearly?.href ?? YEARLY_MEMBERSHIP_PLAN_HREF,
       featured: true,
       comingSoon: yearly?.comingSoon ?? true,
     },
