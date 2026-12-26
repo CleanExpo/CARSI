@@ -30,6 +30,22 @@ export const RULES = [
       !/electrician/i.test(t),
   },
   {
+    id: 'switchboard-cover',
+    why: 'Only a licensed electrician opens a switchboard. Stay away from one that water may have reached.',
+    fault: (t) =>
+      /\b(pull|take|remov\w*|open\w*|lift\w*|unscrew\w*)\b[^.]{0,40}\b(switchboard|fuse box|meter box)\b|\bcover off\b[^.]{0,20}\bboard\b/i.test(t) &&
+      !/electrician|\bnever\b|do not|don't/i.test(t),
+  },
+  {
+    id: 'ozone-respirator',
+    why: 'Nobody stays in a space while ozone is running, and a respirator does not change that.',
+    fault: (t) =>
+      /\bozone\b/i.test(t) &&
+      /\brespirator\b/i.test(t) &&
+      /\b(wear|use|running|during|while)\b/i.test(t) &&
+      !/nobody|no one|unoccupied|never|does not|leave|keep (everyone |people )?out/i.test(t),
+  },
+  {
     id: 'carbon-monoxide-limit',
     why: 'From 1 December 2026 the Australian limit is 20 ppm averaged over eight hours, not 30 ppm.',
     fault: (t) => /carbon monoxide|\bCO\b/.test(t) && /\b30\s*ppm\b/i.test(t),

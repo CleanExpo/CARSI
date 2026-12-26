@@ -17,6 +17,10 @@ test('the wording that was live on 27/12/2026 is caught', () => {
     md('You isolate the circuit at the switchboard, confirm it is dead, and only then connect your gear.'),
     ['power-isolation']
   );
+  assert.deepEqual(md('Pull the cover off the switchboard early.'), ['switchboard-cover']);
+  assert.deepEqual(md('If you are running ozone, step up to a full-face respirator.'), [
+    'ozone-respirator',
+  ]);
   assert.deepEqual(md('The Australian exposure standard for CO is 30 ppm, reducing to 20 ppm in 2026.'), [
     'carbon-monoxide-limit',
   ]);
@@ -34,6 +38,8 @@ test('the wording that was live on 27/12/2026 is caught', () => {
 
 test('the corrected wording passes', () => {
   for (const text of [
+    'Stay away from the switchboard. A licensed electrician opens it.',
+    'Nobody stays in the space while ozone is running, and a respirator does not change that.',
     'Keep everyone out until a licensed electrician confirms the supply is off.',
     'The Australian limit for carbon monoxide is 20 ppm averaged over eight hours.',
     'Stand a propane heater outside the drying zone and duct the warm air in.',

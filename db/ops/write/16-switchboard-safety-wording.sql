@@ -23,7 +23,7 @@ BEGIN
   CREATE TEMP TABLE lesson_wording ON COMMIT DROP AS
     SELECT * FROM (VALUES
       ('L1', $t$You do not reach for the leads &mdash; you isolate the circuit at the switchboard, confirm it is dead, and only then connect your own extraction gear through a portable RCD that$t$,
-       $t$You do not reach for the leads, and nobody steps into that water until the supply is off and a licensed electrician has confirmed it. Switch off at the switchboard yourself only if you can reach it dry-footed and it shows no sign of water damage. If there is any doubt, keep clear, warn others and wait for the electrician. A switch in the off position does not prove a circuit is dead. Then connect your own extraction gear, from a supply the electrician has confirmed is safe, through a portable RCD that$t$),
+       $t$You do not reach for the leads, and nobody steps into that water until the supply is off and a licensed electrician has confirmed it. Switch off at the switchboard yourself only if you can reach it dry-footed and there is no chance water has got into it. Otherwise stay away from it, warn others and wait for the electrician. A switch in the off position does not prove a circuit is dead. Then connect your own extraction gear, from a supply the electrician has confirmed is safe, through a portable RCD that$t$),
       ('L2', $t$elimination beats PPE. Isolate power, use an RCD, work with tested-and-tagged leads.$t$,
        $t$elimination beats PPE. Have the power isolated and confirmed by a licensed electrician, use an RCD, and work with tested-and-tagged leads.$t$)
     ) AS v(ref, old_text, new_text);
@@ -34,7 +34,7 @@ BEGIN
        ARRAY[$t$Reach in and unplug the leads quickly before the water spreads$t$, $t$Start extracting the water immediately, keeping well clear of the board$t$, $t$Isolate the circuit at the board and confirm it is dead$t$, $t$Throw a dry towel over the board and carry on working$t$],
        $t$Water and 230 V mains are a fatal mix. Isolate the circuit at the switchboard and confirm it is dead before any contact — never reach into energised standing water.$t$,
        ARRAY[$t$Reach in and unplug the leads quickly before the water spreads$t$, $t$Start extracting the water immediately, keeping well clear of the board$t$, $t$Keep everyone out until an electrician confirms the power is off$t$, $t$Throw a dry towel over the board and carry on working$t$],
-       $t$Water and 230 V mains can kill. Nobody enters the water until the supply is off and a licensed electrician has confirmed it. Switch off at the board yourself only if you can reach it dry-footed and it shows no water damage.$t$),
+       $t$Water and 230 V mains can kill. Nobody enters the water until the supply is off and a licensed electrician has confirmed it. Switch off at the board yourself only if you can reach it dry-footed and there is no chance water has got into it.$t$),
       ('Q2', 'e7798876-961d-4e4c-a2f0-f91ded4cc2d1'::uuid, $t$You must work near standing water and a live 230 V supply. What comes first?$t$, 1,
        ARRAY[$t$Start extracting straight away and keep a close watch for sparks$t$, $t$Isolate and confirm the power is dead, and use an RCD$t$, $t$Wear thicker rubber gloves and boots, then carry on as normal$t$, $t$Nothing special is required if you work quickly and carefully enough$t$],
        $t$Isolate the circuit, confirm it is dead, and run portable equipment through an RCD on tested-and-tagged leads. Water and 230 V mains can be fatal.$t$,

@@ -59,7 +59,7 @@ export const WATER_DAMAGE_INTERACTIVE_PILOT: InteractiveExperience = {
               label: 'Keep everyone out until a licensed electrician confirms the supply is off',
               correct: true,
               feedback:
-                'Correct. Only touch a switchboard you can reach dry-footed and that shows no sign of water damage. Once the supply is confirmed safe, connect extraction gear through a tested-and-tagged lead and a portable RCD.',
+                'Correct. Only touch a switchboard you can reach dry-footed and that water has had no chance of getting into. Once the supply is confirmed safe, connect extraction gear through a tested-and-tagged lead and a portable RCD.',
             },
             {
               id: 'rcd-only',
