@@ -136,10 +136,10 @@ def main():
                 "-i", source, "-i", strip_path, "-i", wav, *lead,
                 "-filter_complex",
                 f"{moving}color=c=0x041426:s={W}x{H}:r={FPS}[b];[b][p]overlay=0:{STRIP}:shortest=1[c];"
-                f"[c][1]overlay=0:0,format=yuv420p[v];[2]aresample=44100,apad[a]",
+                f"[c][1]overlay=0:0,format=yuv420p[v];[2]aresample=44100,alimiter=limit=0.6:level=false,apad[a]",
                 "-map", "[v]", "-map", "[a]", "-t", length,
                 "-c:v", "libx264", "-preset", "medium", "-crf", "29", "-g", FPS * 2,
-                "-c:a", "aac", "-b:a", "96k", "-ac", "1", seg,
+                "-c:a", "aac", "-b:a", "128k", "-ac", "1", seg,
             )
             segments.append(seg)
             for s, e, text in caption_lines(scene["say"], t, spoken):
