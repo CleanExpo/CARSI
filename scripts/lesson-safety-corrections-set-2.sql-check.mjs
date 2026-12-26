@@ -126,6 +126,33 @@ const sentence = {
   from: 'produce monitoring and documentation records that meet IICRC and insurance requirements.',
   to: 'produce clear monitoring and documentation records for insurers and clients.',
 };
+const TRUCK = 'ccw-carsi-truckmount-operations';
+// The study cards of two truck-mount lessons, as the course file in the repository holds them now.
+const CARDS = [
+  {
+    lesson: 'e3b20003-0e5c-4b8a-9d3e-7a6f2c9b1d53',
+    from: ['30 ppm CO as an 8-hour TWA, reducing to 20 ppm effective 2026 (Safe Work Australia).'],
+    to: ['20 ppm CO as an 8-hour TWA, since 1 December 2026 (Safe Work Australia).'],
+  },
+  {
+    lesson: 'e3b20007-0e5c-4b8a-9d3e-7a6f2c9b1d57',
+    from: [
+      'The current CO exposure standard value — 30 ppm, reducing to 20 ppm in 2026 — and',
+      'state the AU exposure standard (30 → 20 ppm)',
+    ],
+    to: [
+      'The current CO exposure standard value — 20 ppm as an 8-hour TWA — and',
+      'state the AU exposure standard (20 ppm)',
+    ],
+  },
+];
+const deck = (card, side) =>
+  JSON.stringify([
+    {
+      kind: 'flashcards',
+      cards: card[side].map((t) => ({ front: 'The "limit"?', back: `Before ${t} after.` })),
+    },
+  ]);
 const slugs = [...new Set(TARGETS.map((t) => t[1])), DESCRIBED];
 const modules = [...new Set(TARGETS.map((t) => t[2]))];
 const uuid = (n) => `10000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
@@ -142,7 +169,7 @@ async function seed(side = 'from', plainOptions = false, db = new PGlite()) {
     DROP TABLE IF EXISTS lms_quiz_questions, lms_quizzes, lms_lessons, lms_modules, lms_courses;
     CREATE TABLE lms_courses (id uuid primary key, slug text unique, description text);
     CREATE TABLE lms_modules (id uuid primary key, course_id uuid references lms_courses);
-    CREATE TABLE lms_lessons (id uuid primary key, module_id uuid references lms_modules, title text, content_body text);
+    CREATE TABLE lms_lessons (id uuid primary key, module_id uuid references lms_modules, title text, content_body text, resources jsonb);
     CREATE TABLE lms_quizzes (id uuid primary key, course_id uuid references lms_courses);
     CREATE TABLE lms_quiz_questions (id uuid primary key, quiz_id uuid references lms_quizzes, question_text text,
       options jsonb, correct_index int, order_index int, points int, explanation text);`);
@@ -166,6 +193,13 @@ async function seed(side = 'from', plainOptions = false, db = new PGlite()) {
   const other = uuid(slugs.length);
   await insert('lms_modules', [uuid(900), other]);
   await insert('lms_lessons', [uuid(901), uuid(900), 'Unrelated', rows[0].from]);
+  await insert('lms_courses', [uuid(910), TRUCK, 'Truck']);
+  for (const [i, card] of CARDS.entries()) {
+    await insert('lms_modules', [uuid(911 + i), uuid(910)]);
+    await insert('lms_lessons', [card.lesson, uuid(911 + i), 'Unit', 'x', deck(card, side)]);
+  }
+  // Another lesson of the same course with the old words, which no file names.
+  await insert('lms_lessons', [uuid(920), uuid(911), 'Other', 'x', deck(CARDS[0], 'from')]);
   await insert('lms_quizzes', [QUIZ, uuid(slugs.indexOf(QUIZ_COURSE))]);
   await insert('lms_quizzes', [uuid(902), other]);
   const ask = (id, quizId, q, order) =>
@@ -210,7 +244,7 @@ expect(
   TARGETS
 );
 expect(
-  '15 is the exact inverse of 10',
+  '15 is the exact inverse of 14',
   passages(back).reverse(),
   rows.map((r) => ({ ...r, from: r.to, to: r.from }))
 );
@@ -265,6 +299,46 @@ expect('15 runs', await run(db, back), 'ran');
 expect('15 restores everything exactly', (await snapshot(db)) === before);
 expect('15 a second time stops', await run(db, back), 'stopped');
 expect('the second undo saved nothing', (await snapshot(db)) === before);
+// The live cards may be missing or already different: the run must go on and leave them alone.
+for (const [label, value] of [
+  ['are missing', null],
+  ['say something else', '[{"kind":"flashcards","cards":[]}]'],
+]) {
+  const other = await seed();
+  await other.query('UPDATE lms_lessons SET resources = $1 WHERE id = ANY($2)', [
+    value,
+    CARDS.map((c) => c.lesson),
+  ]);
+  const held = async () =>
+    JSON.stringify(
+      (
+        await other.query('SELECT id, resources FROM lms_lessons WHERE id = ANY($1) ORDER BY id', [
+          CARDS.map((c) => c.lesson),
+        ])
+      ).rows
+    );
+  const start = await held();
+  expect(
+    `14 runs and leaves the study cards alone when they ${label}`,
+    [await run(other, fwd), (await held()) === start],
+    ['ran', true]
+  );
+}
+const catalogue = JSON.parse(readFileSync('data/seed/courses-catalog.json', 'utf8'));
+const truckLessons = (catalogue.courses ?? catalogue)
+  .find((c) => c.slug === TRUCK)
+  .modules.flatMap((m) => m.lessons);
+for (const card of CARDS) {
+  const text = truckLessons
+    .find((l) => l.id === card.lesson)
+    .resources.flatMap((x) => (x.cards ?? []).map((c) => c.back))
+    .join('\n');
+  expect(
+    `the study cards in the repository match for lesson ${card.lesson.slice(0, 8)}`,
+    [card.to.every((t) => text.includes(t)), /\b30\b[^.]{0,30}ppm/.test(text)],
+    [true, false]
+  );
+}
 const plain = await seed('from', true);
 expect(
   '14 also accepts options stored as plain text',
@@ -327,7 +401,7 @@ for (const [name, sql, side, to] of [
     `${name} stops when a module holds two lessons`,
     sql,
     side,
-    'INSERT INTO lms_lessons VALUES ($1, $2, $3, $4)',
+    'INSERT INTO lms_lessons (id, module_id, title, content_body) VALUES ($1, $2, $3, $4)',
     [uuid(903), last, 'Second', 'x']
   );
   await refuses(

@@ -5,11 +5,12 @@
 -- and saved after it would put the earlier wording back.
 -- Changes only lms_lessons.content_body (23 passages in 18 lessons), one question in the
 -- introduction-to-monitoring-air-quality-on-the-job-site knowledge check, and one sentence of the
--- introduction-to-applied-structural-drying description. No course hours, credits, enrolment, attempt or
+-- introduction-to-applied-structural-drying description, plus up to three truck-mount study cards
+-- (lms_lessons.resources) where the old carbon monoxide limit is present. No course hours, credits, enrolment, attempt or
 -- learner progress row is touched, and the question id stays the same.
 -- All-or-nothing: every module must hold one lesson with the old passage exactly once and its
--- replacement not at all, and the question and description must match. Any other state stops the
--- run and saves nothing, including a second run.
+-- replacement not at all, and the question and description must match. Any other state of those
+-- stops the run and saves nothing, including a second run.
 DO $do$
 DECLARE
   r record;
@@ -19,6 +20,7 @@ DECLARE
   has_new integer;
   done integer := 0;
   asked integer := 0;
+  cards integer := 0;
 BEGIN
   CREATE TEMP TABLE lesson_wording ON COMMIT DROP AS
     SELECT * FROM (VALUES
@@ -173,5 +175,22 @@ BEGIN
   IF found <> 1 THEN
     RAISE EXCEPTION 'Stopped: C6 course description matched % rows, expected 1. Nothing was saved.', found;
   END IF;
-  RAISE NOTICE 'Lesson corrections: % passages and % quiz questions changed, and one course description.', done, asked;
+
+  -- Study cards in ccw-carsi-truckmount-operations. The live copy of these cards could not be read
+  -- beforehand and may not exist, so a card without the old words is left alone and never stops the run.
+  FOR r IN
+    SELECT * FROM (VALUES
+      ('e3b20007-0e5c-4b8a-9d3e-7a6f2c9b1d57'::uuid, $t$state the AU exposure standard (20 ppm)$t$, $t$state the AU exposure standard (30 → 20 ppm)$t$),
+      ('e3b20007-0e5c-4b8a-9d3e-7a6f2c9b1d57'::uuid, $t$The current CO exposure standard value — 20 ppm as an 8-hour TWA — and$t$, $t$The current CO exposure standard value — 30 ppm, reducing to 20 ppm in 2026 — and$t$),
+      ('e3b20003-0e5c-4b8a-9d3e-7a6f2c9b1d53'::uuid, $t$20 ppm CO as an 8-hour TWA, since 1 December 2026 (Safe Work Australia).$t$, $t$30 ppm CO as an 8-hour TWA, reducing to 20 ppm effective 2026 (Safe Work Australia).$t$)
+    ) AS v(lesson_id, old_text, new_text)
+  LOOP
+    UPDATE lms_lessons l SET resources = replace(l.resources::text, r.old_text, r.new_text)::jsonb
+      FROM lms_modules m JOIN lms_courses c ON c.id = m.course_id
+      WHERE l.id = r.lesson_id AND m.id = l.module_id AND c.slug = 'ccw-carsi-truckmount-operations'
+        AND position(r.old_text in l.resources::text) > 0;
+    GET DIAGNOSTICS found = ROW_COUNT;
+    cards := cards + found;
+  END LOOP;
+  RAISE NOTICE 'Lesson corrections: % passages, % quiz questions and % study cards changed, and one course description.', done, asked, cards;
 END $do$;

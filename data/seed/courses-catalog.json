@@ -4837,7 +4837,7 @@
           },
           {
            "front": "What is the Australian workplace exposure standard for carbon monoxide?",
-           "back": "30 ppm CO as an 8-hour TWA, reducing to 20 ppm effective 2026 (Safe Work Australia). Note this is separate from the CO-monitor alarm setpoint of 35 ppm that triggers evacuation."
+           "back": "20 ppm CO as an 8-hour TWA, since 1 December 2026 (Safe Work Australia). Note this is separate from the CO-monitor alarm setpoint of 35 ppm that triggers evacuation."
           },
           {
            "front": "What must you do before removing any cap, valve, plug, fitting or filter on a running or hot unit?",
@@ -5010,7 +5010,7 @@
           },
           {
            "front": "What CO figures must the trainer confirm at Gate A item A9?",
-           "back": "The current CO exposure standard value \u2014 30 ppm, reducing to 20 ppm in 2026 \u2014 and the alarm setpoint of 35 ppm, confirmed against Safe Work Australia."
+           "back": "The current CO exposure standard value \u2014 20 ppm as an 8-hour TWA \u2014 and the alarm setpoint of 35 ppm, confirmed against Safe Work Australia."
           }
          ]
         }
