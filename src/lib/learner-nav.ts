@@ -17,12 +17,15 @@ export type LearnerNavItem = {
 };
 
 /** Primary learner IA. Pathway/team entries use {@link LearnerContextualNavBlock} (entitlement + explainers). */
-/** Shown in the sidebar when the learner has an active individual yearly membership. */
-export const LEARNER_NAV_MEMBER_HQ: LearnerNavItem = {
+/** Billing, plan and membership year — account area, not a second home. */
+export const LEARNER_NAV_MEMBERSHIP_BILLING: LearnerNavItem = {
   href: '/dashboard/membership',
-  label: 'Member HQ',
+  label: 'Membership & billing',
   icon: Sparkles,
 };
+
+/** @deprecated Use {@link LEARNER_NAV_MEMBERSHIP_BILLING}. */
+export const LEARNER_NAV_MEMBER_HQ = LEARNER_NAV_MEMBERSHIP_BILLING;
 
 export const LEARNER_NAV_PRIMARY: LearnerNavItem[] = [
   { href: '/dashboard', label: 'Home', icon: Home },

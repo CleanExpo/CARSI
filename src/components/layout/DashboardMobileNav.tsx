@@ -21,7 +21,7 @@ import { getDashboardSectionLabel, isDashboardNavActive } from '@/lib/dashboard-
 import {
   LEARNER_MOBILE_TABS,
   LEARNER_NAV_ACCOUNT,
-  LEARNER_NAV_MEMBER_HQ,
+  LEARNER_NAV_MEMBERSHIP_BILLING,
   LEARNER_NAV_PRIMARY,
   LEARNER_NAV_RECORDS,
 } from '@/lib/learner-nav';
@@ -54,10 +54,10 @@ export function DashboardMobileNav() {
     window.location.assign(new URL('/login', window.location.origin).href);
   }
 
-  const primaryNav = ent.showMemberHqLink
-    ? [LEARNER_NAV_PRIMARY[0], LEARNER_NAV_MEMBER_HQ, ...LEARNER_NAV_PRIMARY.slice(1)]
-    : LEARNER_NAV_PRIMARY;
-  const menuItems = [...primaryNav, ...LEARNER_NAV_RECORDS];
+  const menuItems = [...LEARNER_NAV_PRIMARY, ...LEARNER_NAV_RECORDS];
+  const accountNav = ent.showMemberHqLink
+    ? [LEARNER_NAV_MEMBERSHIP_BILLING, ...LEARNER_NAV_ACCOUNT]
+    : LEARNER_NAV_ACCOUNT;
 
   return (
     <>
@@ -92,7 +92,7 @@ export function DashboardMobileNav() {
               href={item.href}
               className={cn(
                 'flex min-h-11 flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-medium',
-                'motion-safe:active:scale-95 motion-reduce:active:scale-100 transition-transform duration-100',
+                'transition-transform duration-100 motion-safe:active:scale-95 motion-reduce:active:scale-100',
                 CAMPUS_FOCUS_RING_CLASS,
                 active ? CAMPUS_MOBILE_TAB_ACTIVE_CLASS : CAMPUS_MOBILE_TAB_INACTIVE_CLASS
               )}
@@ -163,7 +163,7 @@ export function DashboardMobileNav() {
             </nav>
 
             <div className="border-t border-slate-200 p-2">
-              {LEARNER_NAV_ACCOUNT.map((item) => {
+              {accountNav.map((item) => {
                 const active = isDashboardNavActive(pathname, item.href);
                 const Icon = item.icon;
                 return (

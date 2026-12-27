@@ -22,7 +22,7 @@ import { getDashboardSectionLabel } from '@/lib/dashboard-nav-active';
 import { useLearnerContextualNavEntitlements } from '@/components/layout/LearnerContextualNavProvider';
 import {
   LEARNER_NAV_ACCOUNT,
-  LEARNER_NAV_MEMBER_HQ,
+  LEARNER_NAV_MEMBERSHIP_BILLING,
   LEARNER_NAV_PRIMARY,
   LEARNER_NAV_RECORDS,
 } from '@/lib/learner-nav';
@@ -32,9 +32,9 @@ export function LMSContextPanel() {
   const { user } = useAuth();
   const ent = useLearnerContextualNavEntitlements();
   const section = getDashboardSectionLabel(pathname);
-  const primaryNav = ent.showMemberHqLink
-    ? [LEARNER_NAV_PRIMARY[0], LEARNER_NAV_MEMBER_HQ, ...LEARNER_NAV_PRIMARY.slice(1)]
-    : LEARNER_NAV_PRIMARY;
+  const accountNav = ent.showMemberHqLink
+    ? [LEARNER_NAV_MEMBERSHIP_BILLING, ...LEARNER_NAV_ACCOUNT]
+    : LEARNER_NAV_ACCOUNT;
 
   return (
     <aside className={CAMPUS_ASIDE_CLASS}>
@@ -49,7 +49,7 @@ export function LMSContextPanel() {
 
       <div className={CAMPUS_SIDEBAR_SCROLL_CLASS}>
         <nav className="flex flex-col gap-0.5" aria-label="Learner navigation">
-          {primaryNav.map((item) => (
+          {LEARNER_NAV_PRIMARY.map((item) => (
             <CampusSidebarNavLink key={item.href} item={item} pathname={pathname} />
           ))}
 
@@ -65,7 +65,7 @@ export function LMSContextPanel() {
 
       <div className={CAMPUS_SIDEBAR_FOOTER_CLASS}>
         <nav className="flex flex-col gap-0.5" aria-label="Account">
-          {LEARNER_NAV_ACCOUNT.map((item) => (
+          {accountNav.map((item) => (
             <CampusSidebarNavLink key={item.href} item={item} pathname={pathname} />
           ))}
         </nav>
