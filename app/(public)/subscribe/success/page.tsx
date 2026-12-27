@@ -3,6 +3,11 @@ import Link from 'next/link';
 import { PaymentCheckNotice } from '@/components/payment-confirmation/PaymentCheckNotice';
 import { isTrialMembershipCheckout } from '@/lib/payment-confirmation';
 import { checkCheckoutPayment } from '@/lib/payment-confirmation-check';
+import {
+  isIndividualMembershipCheckoutSession,
+  syncIndividualMembershipFromCheckoutSession,
+} from '@/lib/server/membership-checkout-sync';
+import type Stripe from 'stripe';
 
 import { SubscribeSuccessClient } from './SubscribeSuccessClient';
 
@@ -30,7 +35,11 @@ export default async function SubscribeSuccessPage({
   });
 
   if (payment.state === 'confirmed' && sessionId && payment.session) {
-    const trialStart = isTrialMembershipCheckout(payment.session);
+    const session = payment.session as Stripe.Checkout.Session;
+    if (isIndividualMembershipCheckoutSession(session)) {
+      await syncIndividualMembershipFromCheckoutSession(session);
+    }
+    const trialStart = isTrialMembershipCheckout(session);
     return <SubscribeSuccessClient sessionId={sessionId} trialStart={trialStart} />;
   }
 
