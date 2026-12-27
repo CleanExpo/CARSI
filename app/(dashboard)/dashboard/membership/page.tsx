@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 
 import { AnnualMemberDashboardView } from '@/components/membership/AnnualMemberDashboardView';
+import { MemberMembershipActivatingView } from '@/components/membership/MemberMembershipActivatingView';
 import { loadAnnualMemberDashboard } from '@/lib/server/annual-member-dashboard';
 import { getServerSessionClaims } from '@/lib/server/session-server';
 
@@ -34,7 +35,7 @@ export default async function AnnualMemberDashboardPage() {
 
   const data = await loadAnnualMemberDashboard(claims.sub, claims);
   if (!data) {
-    redirect('/membership');
+    return <MemberMembershipActivatingView />;
   }
 
   return <AnnualMemberDashboardView data={data} />;
