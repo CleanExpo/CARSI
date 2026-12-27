@@ -7,6 +7,7 @@ import type { AdminCatalogCourse } from '@/lib/admin/load-admin-catalog';
 import { buildAdminCatalogFromSeed } from '@/lib/lms-seed-catalog';
 import { prisma } from '@/lib/prisma';
 import { isEnrollmentCompleted } from '@/lib/lms/enrollment-completion';
+import type { CertificateDay } from '@/lib/certificate/certificate-day';
 import { resolveCourseCredit } from '@/lib/server/course-cec-hours';
 import { getRenewalSummaryByEnrollmentIds } from '@/lib/server/iicrc-renewal-communication';
 
@@ -25,7 +26,8 @@ export type AdminCourseProgressForUser = {
   courseTitle: string;
   status: string;
   enrolledAt: string;
-  completedAt: string | null;
+  /** The day of the completion `resolvedCecHours` was earned by. */
+  completedDay: CertificateDay | null;
   paymentReference: string | null;
   certificateIssuedAt: string | null;
   /** Paid through Stripe Checkout and not refunded or revoked (GP-763). */
@@ -240,7 +242,7 @@ export function mapUserToAdminProgress(
       courseTitle: e.course.title,
       status: e.status,
       enrolledAt: e.enrolledAt.toISOString(),
-      completedAt: e.completedAt ? (credit.completedOn ?? e.completedAt).toISOString() : null,
+      completedDay: e.completedAt ? credit.completedDay : null,
       paymentReference: e.paymentReference,
       certificateIssuedAt: e.certificateIssuedAt?.toISOString() ?? null,
       paidViaStripe: enrollmentIsStripePaid(e),

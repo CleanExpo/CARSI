@@ -209,7 +209,10 @@ const windowText = (w) =>
  * Recording a renewal means copying the old window into `priorPeriods` first, every time.
  *
  * The one change allowed is closing a window early (credit withdrawn or put on hold): the same
- * window with an earlier end that has not passed yet, so nobody who already finished loses credit.
+ * window with an earlier end at least 24 hours away. An approval ends at 00:00 UTC on its end date,
+ * so ending it "today" would take credit back from everyone who finished since that midnight. The
+ * day also covers the time the change takes to go live. This runs again on the merged commit, before
+ * the live site is updated, so a change that waited too long to be merged is refused there.
  * Pure; returns one message per problem.
  */
 export function findChangedCecHistory(baseRegistry, registry, now = new Date()) {
@@ -218,7 +221,7 @@ export function findChangedCecHistory(baseRegistry, registry, now = new Date()) 
     String(slug ?? '')
       .trim()
       .toLowerCase();
-  const today = Date.parse(now.toISOString().slice(0, 10));
+  const earliestEnd = now.getTime() + 24 * 60 * 60 * 1000;
   const current = new Map();
   for (const entry of registry?.approvals ?? []) current.set(norm(entry?.slug), entry);
 
@@ -233,12 +236,14 @@ export function findChangedCecHistory(baseRegistry, registry, now = new Date()) 
         if (!same) return false;
         if (w.expiresAt === old.expiresAt) return true;
         const end = Date.parse(w.expiresAt);
-        return end < Date.parse(old.expiresAt) && end >= today;
+        return end < Date.parse(old.expiresAt) && end >= earliestEnd;
       });
       if (!kept) {
         errors.push(
           `"${baseEntry.slug}": the approval of ${windowText(old)} is no longer on the register as ` +
-            'recorded. Copy it into "priorPeriods" unchanged before setting new dates.'
+            'recorded. Copy it into "priorPeriods" unchanged before setting new dates. To end an ' +
+            'approval early, change only its expiresAt, to a date at least 24 hours away; allow a ' +
+            'few days, because this is checked again when the change is released.'
         );
       }
     }

@@ -1,3 +1,5 @@
+import type { CertificateDay } from '@/lib/certificate/certificate-day';
+
 /** A citation from the course's lesson source lists (BACKLOG #26). Linked, never embedded. */
 export type ProofPackReference = {
   label: string;
@@ -17,11 +19,11 @@ export type ProofPackCredentialRow = {
   iicrc_discipline?: string | null;
   cec_hours?: number;
   /** The first completion: the one any `cec_hours` was earned by. */
-  completed_date: string;
+  completed_date: CertificateDay;
   /** A later completion of the same course, when there was one. It does not change the credit. */
-  completed_again_date?: string;
+  completed_again_date?: CertificateDay;
   /** When the certificate was last issued; it moves on every download. */
-  issued_date: string;
+  issued_date: CertificateDay;
   verification_url: string;
   /** Reference material cited by the course; empty when it cites none. */
   references: ProofPackReference[];

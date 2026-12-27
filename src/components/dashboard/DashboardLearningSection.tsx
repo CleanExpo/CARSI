@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { DashboardPageReady } from '@/components/dashboard/DashboardPageReady';
 import type { ContinueLearningSnapshot } from '@/components/lms/ContinueLearningBanner';
 import type { SessionClaims } from '@/lib/auth/session-jwt';
+import { formatCertificateDay } from '@/lib/certificate/certificate-day';
 import { resolveNextLessonPosition } from '@/lib/lms/next-lesson-position';
 import { resolveHomeContinueState } from '@/lib/learner-home-state';
 import type { EnrollmentDto, LearnerDashboardSummary } from '@/lib/server/learner-dashboard-data';
@@ -580,13 +581,7 @@ export function DashboardLearningSection({
                     <p className={`text-[1.05rem] ${heading}`}>{c.course_title}</p>
                     <p className={`mt-1 text-[13px] ${muted}`}>
                       Completed{' '}
-                      {c.certificate_issued_at
-                        ? new Date(c.certificate_issued_at).toLocaleDateString('en-AU', {
-                            day: 'numeric',
-                            month: 'long',
-                            year: 'numeric',
-                          })
-                        : ''}
+                      {c.completed_at ? formatCertificateDay(c.completed_at) : ''}
                       {c.cec_submission_status === 'sent' ? ' · CEC submitted' : ''}
                     </p>
                   </div>

@@ -1,4 +1,5 @@
 import { formatCecHoursForDisplay } from '@/lib/cec-display';
+import { type CertificateDay, certificateDay } from '@/lib/certificate/certificate-day';
 import { isCecExcludedSlug } from '@/lib/seed/cec-professional-assignments';
 import {
   type CecApprovalEntry,
@@ -68,10 +69,12 @@ export type CompletionDates = {
 export type CourseCreditRule = 'approved-window' | 'before-register' | 'offer' | 'none';
 
 export type CourseCredit = {
-  /** The date that decides the credit: the first completion. Show this beside the hours. */
+  /** The instant that decides the credit: the first completion. For comparing, never printing. */
   completedOn: Date | null;
-  /** A later completion of the same enrolment, or null. It never changes the credit. */
-  completedAgainOn: Date | null;
+  /** The date to print beside the hours: the day of `completedOn`. */
+  completedDay: CertificateDay | null;
+  /** The day of a later completion of the same enrolment, or null. It never changes the credit. */
+  completedAgainDay: CertificateDay | null;
   /** Hours this learner has earned. Null when unfinished or when no approval applied. */
   earnedHours: number | null;
   /** Hours finishing now would earn. Null once finished, or when no approval is in force. */
@@ -111,7 +114,9 @@ export function resolveCourseCredit({
   const latest = enrollment?.completedAt ?? null;
   const credit: CourseCredit = {
     completedOn,
-    completedAgainOn: completedOn && latest && latest > completedOn ? latest : null,
+    completedDay: completedOn && !Number.isNaN(+completedOn) ? certificateDay(completedOn) : null,
+    completedAgainDay:
+      completedOn && latest && latest > completedOn ? certificateDay(latest) : null,
     earnedHours: null,
     offeredHours: null,
     rule: 'none',
@@ -134,6 +139,18 @@ export function resolveCourseCredit({
     return { ...credit, earnedHours: first.approvedHours, rule: 'before-register' };
   }
   return credit;
+}
+
+/**
+ * The day a certificate says it was issued. The stamp moves on every download; a certificate not
+ * downloaded yet is dated by its latest completion.
+ */
+export function certificateIssuedDay(enrollment: {
+  certificateIssuedAt?: Date | null;
+  completedAt: Date | null;
+}): CertificateDay | null {
+  const at = enrollment.certificateIssuedAt ?? enrollment.completedAt;
+  return at && certificateDay(at);
 }
 
 /** CEC hours that finishing `slug` at `now` would earn, for a learner who has not finished it. */

@@ -1,4 +1,4 @@
-import type { ComponentProps } from 'react';
+import type { ComponentProps, ReactElement } from 'react';
 
 import { NextRequest } from 'next/server';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -43,11 +43,16 @@ vi.mock('@/lib/prisma', () => {
         findUnique: async () => ({ ...(h.enrolment.student as Row), onboarding: null }),
         update: async () => ({}),
       },
+      lmsTeamMember: {
+        findMany: async () => [{ userId: 'learner', role: 'member', user: h.enrolment.student }],
+      },
+      lmsModule: { findMany: async () => [] },
       lmsCourse: { findUnique: async () => h.enrolment.course, findMany: async () => [] },
       lmsQuiz: { findMany: async () => [{ id: 'quiz' }] },
       lmsQuizAttempt: { findMany: async () => [{ quizId: 'quiz' }] },
       lmsPracticalAssessment: { findMany: async () => [] },
       lmsLessonProgress: {
+        groupBy: async () => [],
         count: async () => 1,
         findMany: async () => [
           {
@@ -83,6 +88,13 @@ vi.mock('@/lib/prisma', () => {
     },
   };
 });
+vi.mock('@/lib/server/teams', () => ({
+  repairAndGetTeamForUser: async () => ({ id: 'team', name: 'Team', ownerId: 'owner' }),
+}));
+vi.mock('next/navigation', () => ({
+  usePathname: () => '/admin/users/learner',
+  useRouter: () => ({ push: () => {}, refresh: () => {} }),
+}));
 vi.mock('@/lib/server/auth-from-request', () => ({
   getSessionClaimsFromRequest: async () => ({ sub: 'learner' }),
 }));
@@ -113,9 +125,16 @@ vi.mock('@/lib/server/email', () => ({
 import { GET as adminCertificate } from '../../../app/api/admin/enrollments/[enrollmentId]/certificate/route';
 import { GET as myCredentials } from '../../../app/api/lms/credentials/me/route';
 import { GET as learnerCertificate } from '../../../app/api/lms/enrollments/[enrollmentId]/certificate/route';
+import { AdminUserDetailClient } from '@/components/admin/AdminUserDetailClient';
+import { DashboardLearningSection } from '@/components/dashboard/DashboardLearningSection';
+import { CredentialVerificationPageContent } from '@/components/lms/CredentialVerificationPageContent';
+import { EnrolledCourseList } from '@/components/lms/EnrolledCourseList';
 import { mapUserToAdminProgress } from '@/lib/admin/admin-user-progress';
 import { CertificateArt } from '@/lib/certificate/CertificateArt';
+import { type CertificateDay, formatCertificateDay } from '@/lib/certificate/certificate-day';
+import { proofPackDates } from '@/lib/proof-pack-cec-wording';
 import type { CecApprovalEntry } from '@/lib/seed/cec-approvals';
+import { resolveCourseCredit } from './course-cec-hours';
 import { getPublicCredentialJson, getPublicCredentialPdfBuffer } from './credential-public';
 import { retryIicrcCecSubmission, listIicrcCecSubmissionsForAdmin } from './iicrc-cec-submission';
 import {
@@ -124,6 +143,11 @@ import {
 } from './iicrc-renewal-communication';
 import { getLearnerDashboardSummary } from './learner-dashboard-data';
 import { getProofPackPayloadForStudent } from './proof-pack';
+import {
+  getTeamTrainingRecordsForOwner,
+  type TeamTrainingRecords,
+  teamRecordsToCsv,
+} from './team-records';
 import { getRenewalSummaryForStudent, getRenewalYearRecapForStudent } from './renewal-summary';
 
 const ID = '00000000-0000-4000-8000-000000000001';
@@ -224,9 +248,14 @@ async function certificateFrom(make: () => Promise<unknown>) {
   return printed(h.certificates[0]);
 }
 
-const day = (iso: string | null | undefined) =>
-  iso &&
-  new Date(iso).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
+/** The text a reader sees on a page. */
+const page = (element: ReactElement) =>
+  renderToStaticMarkup(element)
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ');
+/** "17 January 2027", where a page puts it straight after `label`. */
+const dateAfter = (label: string, text: string) =>
+  text.match(new RegExp(`${label} (\\d{1,2} [A-Z][a-z]+ \\d{4})`))?.[1];
 
 /** Every surface that is, or summarises, a certificate the learner holds. */
 async function certificateSurfaces() {
@@ -234,6 +263,22 @@ async function certificateSurfaces() {
   const mine = (await (await myCredentials(request('/api/lms/credentials/me'))).json())[0];
   const pack = (await getProofPackPayloadForStudent('learner', 'https://carsi.com.au'))!;
   const dashboard = (await getLearnerDashboardSummary('learner'))!;
+  const verify = page(<CredentialVerificationPageContent credential={json!} credentialId={ID} />);
+  const courses = page(<EnrolledCourseList enrollments={dashboard.enrollments} />);
+  const home = page(
+    <DashboardLearningSection
+      claims={null}
+      summary={dashboard}
+      resume={null}
+      recommendations={[]}
+      dbConfigured
+      enrolmentQueryFailed={false}
+    />
+  );
+  const team = (await getTeamTrainingRecordsForOwner('owner')) as TeamTrainingRecords;
+  // The list and the shared record print the day as it is sent, spelled out or as YYYY-MM-DD.
+  const record = proofPackDates(pack.credentials[0])[0].replace('completed ', '');
+  expect(record).toMatch(/^\d{4}-\d\d-\d\d$/);
   return {
     learnerDownload: await certificateFrom(async () => {
       expect((await learnerCertificate(request('/certificate'), params)).status).toBe(200);
@@ -243,39 +288,64 @@ async function certificateSurfaces() {
       expect(res.status).toBe(200);
     }),
     publicDownload: await certificateFrom(() => getPublicCredentialPdfBuffer(ID)),
-    verifyPage: { hours: json!.cec_hours, date: day(json!.completed_at) },
+    verifyPage: { hours: json!.cec_hours, date: dateAfter('Completed', verify) },
     verifyWording: {
       hours: Number(json!.certificate_wording.cecCreditsValue?.match(/^\d+/)?.[0] ?? 0),
-      date: day(json!.completed_at),
+      date: formatCertificateDay(json!.completed_at!),
     },
-    credentialList: { hours: mine.cec_hours, date: day(mine.completed_date) },
+    credentialList: { hours: mine.cec_hours, date: formatCertificateDay(mine.completed_date) },
     trainingRecord: {
       hours: pack.credentials[0].cec_hours ?? 0,
-      date: day(pack.credentials[0].completed_date),
+      date: formatCertificateDay(record as CertificateDay),
     },
     dashboardCourse: {
       hours: dashboard.enrollments[0].cec_hours ?? 0,
-      date: day(dashboard.enrollments[0].completed_at),
+      date: dateAfter('Completed', courses),
     },
     dashboardTotal: {
       hours: dashboard.cecHoursFromCompleted,
-      date: day(dashboard.enrollments[0].completed_at),
+      date: formatCertificateDay(dashboard.enrollments[0].completed_at!),
+    },
+    homePage: {
+      hours: dashboard.cecHoursFromCompleted,
+      date: dateAfter('Completed', home),
+    },
+    // The employer's team record states no hours, but its date must be the certificate's.
+    teamRecord: {
+      hours: json!.cec_hours,
+      date: formatCertificateDay(team.members[0].courses[0].completedDay!),
+    },
+    teamExport: {
+      hours: json!.cec_hours,
+      date: formatCertificateDay(
+        teamRecordsToCsv(team).split('\n')[1].split(',')[9] as CertificateDay
+      ),
     },
   };
 }
 
-/** Every surface that counts hours toward an IICRC renewal, for staff, learners and reminders. */
-async function claimSurfaces() {
-  const admin = mapUserToAdminProgress(
+/** The staff page for one learner, as staff see it. */
+function adminPage() {
+  const progress = mapUserToAdminProgress(
     { id: 'learner', ...(h.enrolment.student as Row) } as never,
     [h.enrolment] as never,
     new Map(),
     new Map(),
     null
   );
+  const text = page(
+    <AdminUserDetailClient user={progress} roleNames={['student']} catalogCourses={[]} />
+  );
+  return {
+    hours: progress.enrollments[0].resolvedCecHours ?? 0,
+    date: dateAfter('finished', text),
+  };
+}
+
+/** Every surface that counts hours toward an IICRC renewal, for staff, learners and reminders. */
+async function claimSurfaces() {
   return {
     renewalSummary: (await getRenewalSummaryForStudent('learner'))!.cec_earned_lifetime,
-    adminLearnerPage: admin.enrollments[0].resolvedCecHours ?? 0,
     adminSubmissionList: (await listIicrcCecSubmissionsForAdmin())[0].cec_hours ?? 0,
     adminSubmission: (await getRenewalSubmissionDetail('submission'))!.cec_hours ?? 0,
     learnerSubmissions: (await listRenewalSubmissionsForStudent('learner'))[0].cec_hours ?? 0,
@@ -350,6 +420,7 @@ describe('every surface states the same credit, from the same date', () => {
     expect(certificates).toEqual(all(certificates, { hours, date }));
     const claims = await claimSurfaces();
     expect(claims).toEqual(all(claims, hours));
+    expect(adminPage()).toEqual({ hours, date });
 
     const sent = await submit();
     if (hours > 0) {
@@ -357,7 +428,7 @@ describe('every surface states the same credit, from the same date', () => {
         status: 'sent',
         hours,
         date,
-        again: first && first !== latest ? day(latest) : null,
+        again: first && first !== latest ? '19 January 2027' : null,
         attached: { hours, date },
       });
       expect(h.submission).toMatchObject({ status: 'sent', cecHours: hours });
@@ -377,6 +448,7 @@ describe('every surface states the same credit, from the same date', () => {
     expect(certificates).toEqual(all(certificates, { hours: 1, date: '1 January 2023' }));
     const claims = await claimSurfaces();
     expect(claims).toEqual(all(claims, 0));
+    expect(adminPage()).toEqual({ hours: 0, date: '1 January 2023' });
     expect(await submit()).toMatchObject({ status: 'skipped', hours: null });
     expect(h.emails).toEqual([]);
   });
@@ -384,9 +456,86 @@ describe('every surface states the same credit, from the same date', () => {
   it('a later completion is labelled as one on the verify page and training record', async () => {
     enrol(original, JAN_17, JAN_19);
     const json = await getPublicCredentialJson(ID, 'https://carsi.com.au');
-    expect(json).toMatchObject({ completed_again_at: '2027-01-19T12:00:00.000Z' });
+    expect(json).toMatchObject({ completed_again_at: '2027-01-19' });
     const pack = await getProofPackPayloadForStudent('learner', 'https://carsi.com.au');
     expect(pack!.credentials[0]).toMatchObject({ completed_again_date: '2027-01-19' });
+  });
+
+  // The last second and first instant of a day in Brisbane (14:00 UTC) and in UTC, where the
+  // approval ends, on a server or a reader's computer set to each of these zones.
+  const MIDNIGHTS = [
+    ['2027-01-17T13:59:59.999Z', 1, '17 January 2027'],
+    ['2027-01-17T14:00:00.000Z', 1, '17 January 2027'],
+    ['2027-01-17T23:59:59.999Z', 1, '17 January 2027'],
+    ['2027-01-18T00:00:00.000Z', 0, '18 January 2027'],
+  ] as const;
+  const ZONES = ['UTC', 'Australia/Brisbane', 'Pacific/Auckland', 'America/Los_Angeles'];
+
+  it.each(ZONES.flatMap((zone) => MIDNIGHTS.map((m) => [zone, ...m] as const)))(
+    'the clock set to %s does not move the date of a completion at %s',
+    async (zone, at, hours, date) => {
+      vi.stubEnv('TZ', zone);
+      expect(Intl.DateTimeFormat().resolvedOptions().timeZone).toBe(zone);
+      enrol(original, at, '2027-03-02T23:30:00Z');
+      h.enrolment.certificateIssuedAt = new Date('2027-03-01T23:30:00Z');
+      const certificates = await certificateSurfaces();
+      expect(certificates).toEqual(all(certificates, { hours, date }));
+      expect(adminPage()).toEqual({ hours, date });
+      const json = await getPublicCredentialJson(ID, 'https://carsi.com.au');
+      const verify = page(
+        <CredentialVerificationPageContent credential={json!} credentialId={ID} />
+      );
+      expect(dateAfter('Completed again on', verify)).toBe('2 March 2027');
+      // The issue date: 1 March in UTC, already 2 March in Brisbane.
+      expect(dateAfter('Date issued', verify)).toBe('1 March 2027');
+      expect(h.certificates[0]).toMatchObject({ issuedDate: '1 March 2027' });
+      const mine = (await (await myCredentials(request('/api/lms/credentials/me'))).json())[0];
+      const pack = await getProofPackPayloadForStudent('learner', 'https://carsi.com.au');
+      expect([mine.issued_date, pack!.credentials[0].issued_date]).toEqual([
+        '2027-03-01',
+        '2027-03-01',
+      ]);
+      const sent = await submit();
+      if (hours > 0) {
+        expect(sent).toMatchObject({ hours, date, again: '2 March 2027', attached: { date } });
+      } else {
+        expect(sent).toMatchObject({ status: 'skipped' });
+      }
+    }
+  );
+
+  it('ending an approval early never takes back credit a learner already has', async () => {
+    // Runs the register check and the real credit rule together, at any time of day.
+    const { findChangedCecHistory } = await import('../../../scripts/check-cec-approvals.mjs');
+    const register = (entry: CecApprovalEntry) => ({ version: 1, approvals: [entry] });
+    const hoursAt = (entry: CecApprovalEntry, at: Date) =>
+      resolveCourseCredit({
+        slug: SLUG,
+        enrollment: { firstCompletedAt: at, completedAt: at },
+        use: 'claim',
+        entries: [entry],
+      }).earnedHours;
+    let accepted = 0;
+    for (const now of ['00:00:00', '03:58:00', '12:00:00', '23:59:59'].map(
+      (t) => new Date(`2026-12-27T${t}Z`)
+    )) {
+      for (const expiresAt of ['2026-12-26', '2026-12-27', '2026-12-28', '2026-12-29']) {
+        const held: CecApprovalEntry = {
+          slug: SLUG,
+          status: 'not_submitted',
+          approvedHours: null,
+          priorPeriods: [{ ...FIRST, expiresAt }],
+        };
+        if (findChangedCecHistory(register(original), register(held), now).length > 0) continue;
+        accepted += 1;
+        // Finished that morning, just now, and while the change is on its way to the live site.
+        for (const hours of [-24, -2, 0, 12, 23]) {
+          const at = new Date(now.getTime() + hours * 3_600_000);
+          expect(hoursAt(held, at), `${now.toISOString()} ${expiresAt} ${hours}`).toBe(1);
+        }
+      }
+    }
+    expect(accepted).toBe(5);
   });
 
   it.each([

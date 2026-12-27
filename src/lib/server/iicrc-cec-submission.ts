@@ -11,6 +11,7 @@ import {
   isCloudinaryConfigured,
   uploadCertificatePdfToCloudinary,
 } from '@/lib/server/cloudinary-upload';
+import { type CertificateDay, formatCertificateDay } from '@/lib/certificate/certificate-day';
 import { type CourseCredit, resolveCourseCredit } from '@/lib/server/course-cec-hours';
 import { sendEmail } from '@/lib/server/email';
 import { isRevokedStatus } from '@/lib/server/enrollment-access';
@@ -70,14 +71,6 @@ export type IicrcCecSubmissionRow = {
   created_at: string;
 };
 
-function formatAuDate(d: Date): string {
-  return d.toLocaleDateString('en-AU', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  });
-}
-
 async function loadEnrollmentForSubmission(enrollmentId: string) {
   return prisma.lmsEnrollment.findUnique({
     where: { id: enrollmentId },
@@ -109,7 +102,11 @@ async function loadEnrollmentForSubmission(enrollmentId: string) {
 
 function emailContentFromEnrollment(
   row: LoadedEnrollment,
-  claim: { hours: number; completedOn: Date; completedAgainOn: Date | null }
+  claim: {
+    hours: number;
+    completedDay: CertificateDay;
+    completedAgainDay: CertificateDay | null;
+  }
 ): IicrcCecSubmissionEmailContent {
   const origin = getAppOrigin();
   const studentName = certificateHolderDisplayName(row.student);
@@ -120,8 +117,10 @@ function emailContentFromEnrollment(
     courseTitle: row.course.title,
     iicrcDiscipline: row.course.iicrcDiscipline?.trim() || '—',
     cecHours: claim.hours,
-    completedDate: formatAuDate(claim.completedOn),
-    completedAgainDate: claim.completedAgainOn ? formatAuDate(claim.completedAgainOn) : null,
+    completedDate: formatCertificateDay(claim.completedDay),
+    completedAgainDate: claim.completedAgainDay
+      ? formatCertificateDay(claim.completedAgainDay)
+      : null,
     credentialId: row.id,
     verificationUrl: `${origin}/verify/credential/${row.id}`,
   };
@@ -189,8 +188,8 @@ export async function processIicrcCecSubmissionForEnrollment(
 
   const enrollment = await applySubmissionOverrides(rawEnrollment, options);
   const completedAt = enrollment.completedAt;
-  const { earnedHours, completedOn, completedAgainOn } = claimForEnrollment(enrollment);
-  if (!completedAt || !completedOn) {
+  const { earnedHours, completedDay, completedAgainDay } = claimForEnrollment(enrollment);
+  if (!completedAt || !completedDay) {
     return { status: 'skipped' };
   }
 
@@ -314,8 +313,8 @@ export async function processIicrcCecSubmissionForEnrollment(
   const ccList = [enrollment.student.email];
   const baseContent = emailContentFromEnrollment(enrollment, {
     hours: earnedHours,
-    completedOn,
-    completedAgainOn,
+    completedDay,
+    completedAgainDay,
   });
   const subject = buildIicrcCecSubmissionSubject(baseContent);
 

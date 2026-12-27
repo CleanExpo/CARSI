@@ -2,6 +2,7 @@
 
 import { CourseThumbnail } from '@/components/lms/CourseThumbnail';
 import { formatCecHoursForDisplay } from '@/lib/cec-display';
+import { type CertificateDay, formatCertificateDay } from '@/lib/certificate/certificate-day';
 import { formatLearnerActivity } from '@/lib/learner-course-cta';
 import { isOnboardingCourse } from '@/lib/onboarding/enterprise';
 import { getOnboardingLearnPath, getOnboardingProgramPath } from '@/lib/onboarding/navigation';
@@ -33,7 +34,7 @@ export interface EnrollmentListItem {
   last_lesson_id?: string | null;
   last_lesson_title?: string | null;
   last_activity_at?: string | null;
-  completed_at?: string | null;
+  completed_at?: CertificateDay | null;
   all_lessons_complete?: boolean;
   certificate_issued_at?: string | null;
   cec_submission_status?: string | null;
@@ -76,7 +77,7 @@ export function EnrolledCourseList({ enrollments }: EnrolledCourseListProps) {
         const hubHref = getOnboardingProgramPath(enr.course_slug);
         const done = isEnrollmentCompleted(enr.status);
         const cecSubmitted = enr.cec_submission_status === 'sent';
-        const completedLabel = formatLearnerActivity(enr.completed_at ?? enr.certificate_issued_at);
+        const completedLabel = enr.completed_at ? formatCertificateDay(enr.completed_at) : null;
         const activityLabel = formatLearnerActivity(enr.last_activity_at ?? enr.enrolled_at);
         const startedOn = enrolledLabel(enr.enrolled_at);
         const pct = done ? 100 : Math.min(100, Math.max(0, Math.round(enr.completion_percentage)));

@@ -5,6 +5,9 @@ import { describe, expect, it } from 'vitest';
 import type { ProofPackCredentialRow, ProofPackPayload } from '@/types/proof-pack';
 
 import { buildProofPackPdf } from './proof-pack-pdf';
+import { certificateDay } from '@/lib/certificate/certificate-day';
+
+const day = (iso: string) => certificateDay(new Date(iso));
 
 // Taken from data/seo/course-references.index.json.
 const QBCC_PDF =
@@ -18,8 +21,8 @@ function credential(over: Partial<ProofPackCredentialRow> = {}): ProofPackCreden
   return {
     credential_id: 'enr-1',
     course_title: 'Moisture Meters, Readings and Dry Standards',
-    completed_date: '2026-10-30',
-    issued_date: '2026-11-01',
+    completed_date: day('2026-10-30'),
+    issued_date: day('2026-11-01'),
     verification_url: 'https://carsi.com.au/verify/credential/enr-1',
     references: [],
     ...over,

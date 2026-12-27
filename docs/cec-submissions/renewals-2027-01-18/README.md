@@ -90,6 +90,10 @@ Their live pages returned "Course Not Found"; psychrometry has no summary or out
       `npm run check:cec` validates it). Never overwrite the old dates: copy the old
       `approvedHours`, `approvedAt`, `expiresAt` and `iicrcReference` into `priorPeriods` first,
       then set the new ones. Learners' past credit is read from those old dates.
+      To put credit on hold instead, keep the old window in `priorPeriods` and bring only its
+      `expiresAt` forward, to a date a few days ahead. Never use today or an earlier date: an
+      approval ends at 00:00 UTC (10:00 am in Brisbane), so that would take credit back from people
+      who have already finished. `check:cec` needs at least 24 hours, and checks again at release.
 
 ## For Rana: locate the 4 courses not found on the live site (read-only)
 

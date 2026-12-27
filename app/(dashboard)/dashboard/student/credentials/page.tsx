@@ -8,6 +8,7 @@ import { apiClient } from '@/lib/api/client';
 import { markDashboardPageReady } from '@/lib/onboarding/page-ready';
 import { formatCecHoursForDisplay } from '@/lib/cec-display';
 import { certificateCecWording } from '@/lib/certificate/certificate-cec-wording';
+import { type CertificateDay, formatCertificateDay } from '@/lib/certificate/certificate-day';
 import { APPROVED_FOR_IICRC_CECS } from '@/lib/iicrc/approved-wording';
 import { CecRenewalFigure, CecRenewalStatus } from '@/components/lms/CecRenewalStatus';
 import { useRenewalSummary } from '@/hooks/use-renewal-summary';
@@ -22,8 +23,8 @@ interface CredentialOut {
   iicrc_discipline: string | null;
   cec_hours: number;
   cppp40421_unit_code: string | null;
-  completed_date?: string;
-  issued_date: string;
+  completed_date?: CertificateDay;
+  issued_date: CertificateDay;
   verification_url: string;
   status: string;
 }
@@ -38,16 +39,6 @@ const btn =
   'inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-white via-sky-50 to-white px-5 py-2.5 text-[13px] font-semibold text-slate-950 shadow-[0_10px_28px_-10px_rgba(56,189,248,0.8)] transition hover:from-sky-50 hover:to-white';
 const btnGhost =
   'inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-[13px] font-semibold text-sky-100 transition hover:border-sky-200/40 hover:bg-white/10';
-
-function formatIssued(iso: string): string {
-  const issuedDate = new Date(iso);
-  if (Number.isNaN(issuedDate.getTime())) return iso;
-  return issuedDate.toLocaleDateString('en-AU', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  });
-}
 
 function ProgressTrack({ percent }: { percent: number }) {
   const pct = Math.min(100, Math.max(0, Math.round(percent)));
@@ -127,7 +118,7 @@ function BrandRing({
 
 function CredentialCard({ credential }: { credential: CredentialOut }) {
   const pdfUrl = `/api/lms/credentials/${encodeURIComponent(credential.credential_id)}?pdf=1`;
-  const issuedDate = new Date(credential.issued_date);
+  const [issuedYear, issuedMonth] = credential.issued_date.split('-').map(Number);
   // cec_hours is the approvals-register value (/api/lms/credentials/me); the words come from the
   // certificate wording owner, so a non-approved course shows no IICRC line (GP-757).
   const cecWording = certificateCecWording(credential.cec_hours);
@@ -149,9 +140,9 @@ function CredentialCard({ credential }: { credential: CredentialOut }) {
             </h3>
             <p className={`mt-2 text-[13px] ${muted}`}>
               {credential.completed_date
-                ? `Completed ${formatIssued(credential.completed_date)} · `
+                ? `Completed ${formatCertificateDay(credential.completed_date)} · `
                 : ''}
-              Issued {formatIssued(credential.issued_date)}
+              Issued {formatCertificateDay(credential.issued_date)}
             </p>
             {cecWording.cecCreditsValue ? (
               <p className={`mt-1 text-[13px] ${muted}`}>{cecWording.cecCreditsValue}</p>
@@ -164,12 +155,8 @@ function CredentialCard({ credential }: { credential: CredentialOut }) {
         <div className="mt-6">
           <LinkedInShareButton
             courseTitle={credential.course_title}
-            issuedYear={
-              Number.isNaN(issuedDate.getTime())
-                ? new Date().getFullYear()
-                : issuedDate.getFullYear()
-            }
-            issuedMonth={Number.isNaN(issuedDate.getTime()) ? 1 : issuedDate.getMonth() + 1}
+            issuedYear={issuedYear}
+            issuedMonth={issuedMonth}
             credentialId={credential.credential_id}
             credentialUrl={credential.verification_url}
           />

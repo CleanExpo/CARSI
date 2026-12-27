@@ -23,6 +23,24 @@ const RULES: { what: string; pattern: RegExp; allowed: string[] }[] = [
     allowed: [RESOLVER],
   },
   {
+    // Latest-only or first-only is as wrong as choosing between them, and each file that turns an
+    // instant into a date can pick a different time zone. `completedDay` is the date to print.
+    what: 'prints a completion instant',
+    pattern:
+      /ompleted(At|On)\b[)!?]*\s*\??\.\s*to\w*String\b|\b(format\w*|new Date|String|certificateDay)\([^()]*ompleted(At|On)\b/,
+    allowed: [
+      RESOLVER,
+      'src/lib/admin/admin-dashboard-data.ts', // completions a day, and the latest-activity feed
+      'src/lib/reviews/review-ask.ts', // how long since the learner finished
+      'src/lib/audit/user-journey-runner.ts', // how long an automated check took
+    ],
+  },
+  {
+    what: 'makes a certificate date',
+    pattern: /\bcertificateDay\(|\bas (unknown as )?CertificateDay\b/,
+    allowed: [RESOLVER, 'src/lib/certificate/certificate-day.ts'],
+  },
+  {
     what: 'reads approval windows',
     pattern: /\b(cecCreditWindows|cecWindowCovering|priorPeriods)\b/,
     allowed: [
@@ -56,6 +74,27 @@ const RULES: { what: string; pattern: RegExp; allowed: string[] }[] = [
   },
 ];
 
+/**
+ * Every file that asks for a learner's credit, and what proves its date and hours are the right
+ * ones. A pattern can be worked around; a real page checked against the others cannot. Adding a
+ * caller means adding it to `cec-credit-surfaces.test.tsx` and then to this list.
+ */
+const CALLERS = [
+  'app/api/lms/credentials/me/route.ts',
+  'src/lib/admin/admin-dashboard-data.ts', // a yes or no per enrolment, no date or hours shown
+  'src/lib/admin/admin-user-progress.ts',
+  'src/lib/server/certificate-cec-wording.ts',
+  'src/lib/server/certificate-pdf.ts',
+  'src/lib/server/course-cec-hours.ts',
+  'src/lib/server/credential-public.ts',
+  'src/lib/server/iicrc-cec-submission.ts',
+  'src/lib/server/iicrc-renewal-communication.ts',
+  'src/lib/server/learner-dashboard-data.ts',
+  'src/lib/server/proof-pack.ts',
+  'src/lib/server/renewal-summary.ts',
+  'src/lib/server/team-records.ts',
+];
+
 /** Code only: a comment may name a function without calling it. */
 const code = (text: string) =>
   text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/.*$/gm, '$1');
@@ -84,6 +123,13 @@ describe('only resolveCourseCredit decides which date and hours a learner is cre
     expect(found).toEqual([]);
   });
 
+  it('every caller is one the surfaces test checks', () => {
+    const callers = files.filter((f) =>
+      /\bresolveCourseCredit\(/.test(code(readFileSync(join(ROOT, f), 'utf8')))
+    );
+    expect(callers.sort()).toEqual([...CALLERS].sort());
+  });
+
   it('every allowed file still exists and still needs its entry', () => {
     for (const rule of RULES) {
       for (const file of rule.allowed) {
@@ -96,12 +142,34 @@ describe('only resolveCourseCredit decides which date and hours a learner is cre
   });
 
   it.each([
-    ['const at = e.firstCompletedAt ?? e.completedAt;', RULES[0].what],
-    ['const at = e.firstCompletedAt ? e.firstCompletedAt : e.completedAt;', RULES[0].what],
-    ['const at = e.completedAt || e.firstCompletedAt;', RULES[0].what],
-    ['const w = entry.priorPeriods?.[0];', RULES[1].what],
-    ['const hours = resolveLmsCourseCecHours({ slug }) ?? 0;', RULES[2].what],
-    ['const hours = getCurrentCecApproval(slug)?.approvedHours;', RULES[3].what],
+    [
+      'const at = e.firstCompletedAt ?? e.completedAt;',
+      'chooses between the first and the latest completion',
+    ],
+    [
+      'const at = e.firstCompletedAt ? e.firstCompletedAt : e.completedAt;',
+      'chooses between the first and the latest completion',
+    ],
+    [
+      'const at = e.completedAt || e.firstCompletedAt;',
+      'chooses between the first and the latest completion',
+    ],
+    [
+      'completedAt: e.completedAt ? e.completedAt.toISOString() : null,',
+      'prints a completion instant',
+    ],
+    ['date: e.completedAt!.toISOString().slice(0, 10),', 'prints a completion instant'],
+    ['date: credit.completedOn?.toLocaleDateString("en-AU"),', 'prints a completion instant'],
+    ['date: formatAuDate(credit.completedOn),', 'prints a completion instant'],
+    ['date: new Date(row.firstCompletedAt!),', 'prints a completion instant'],
+    ['date: certificateDay(at),', 'makes a certificate date'],
+    ['date: text as CertificateDay,', 'makes a certificate date'],
+    ['const w = entry.priorPeriods?.[0];', 'reads approval windows'],
+    ['const hours = resolveLmsCourseCecHours({ slug }) ?? 0;', 'reads undated approved hours'],
+    [
+      'const hours = getCurrentCecApproval(slug)?.approvedHours;',
+      'asks which approval is in force today',
+    ],
   ])('catches %s', (line, what) => {
     expect(breaks('src/lib/server/new-surface.ts', line)).toEqual([what]);
   });

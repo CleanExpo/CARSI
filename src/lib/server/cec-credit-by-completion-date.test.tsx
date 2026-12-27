@@ -66,7 +66,7 @@ function certificateText(slug: string, completedAt: Date, firstCompletedAt: Date
       completedDate="today"
       credentialId="00000000-0000-0000-0000-000000000001"
       courseSlug={slug}
-      completedOn={data.completedDate}
+      completedOn={data.completedOn}
     />
   );
 }

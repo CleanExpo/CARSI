@@ -6,6 +6,9 @@ import {} from '@/lib/certificate/certificate-cec-wording';
 import { getApprovedCecHours } from '@/lib/seed/cec-approvals';
 import { certificateCecWordingForCourse } from '@/lib/server/certificate-cec-wording';
 import type { PublicCredentialJson } from '@/lib/server/credential-public';
+import { certificateDay } from '@/lib/certificate/certificate-day';
+
+const day = (iso: string) => certificateDay(new Date(iso));
 
 /**
  * GP-757, review round 1 (discovery): the certificate art was fixed, but the rest of the verify
@@ -36,10 +39,10 @@ function credential(slug: string): PublicCredentialJson {
     course_title: 'Course title',
     iicrc_discipline: '—',
     cec_hours: getApprovedCecHours(slug) ?? 0,
-    issued_date: '2026-03-01',
+    issued_date: day('2026-03-01'),
     issuing_organisation: 'CARSI Learning',
     verification_url: 'https://carsi.com.au/verify/credential/00000000-0000-0000-0000-000000000001',
-    completed_at: '2026-03-01T00:00:00.000Z',
+    completed_at: day('2026-03-01'),
     certificate_wording: certificateCecWordingForCourse(slug, {
       firstCompletedAt: null,
       completedAt: new Date('2026-03-01T00:00:00Z'),
@@ -101,7 +104,7 @@ describe('public credential verify page (GP-757)', () => {
           />
         )
       );
-    expect(page({ completed_again_at: '2027-01-19T00:00:00.000Z' })).toMatch(
+    expect(page({ completed_again_at: day('2027-01-19') })).toMatch(
       /Completed again on 19 January 2027 ?\. The certificate shows the first completion\./
     );
     expect(page({})).not.toContain('Completed again');

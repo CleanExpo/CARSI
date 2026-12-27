@@ -121,7 +121,8 @@ expect(
 
 // Past approvals may never be changed or dropped: learners' credit is read from them.
 {
-  const now = new Date('2026-12-27T00:00:00Z');
+  // Early afternoon in Brisbane: learners have already finished courses on this UTC day.
+  const now = new Date('2026-12-27T03:58:00Z');
   const first = { approvedHours: 1, approvedAt: '2024-01-18', expiresAt: '2027-01-18', iicrcReference: 'R1' };
   const second = { approvedHours: 1, approvedAt: '2027-02-08', expiresAt: '2030-02-08', iicrcReference: 'R2' };
   const third = { approvedHours: 2, approvedAt: '2030-03-01', expiresAt: '2033-03-01', iicrcReference: 'R3' };
@@ -135,12 +136,18 @@ expect(
     ['a renewal that keeps the old window', reg(first), reg(second, [first]), false],
     ['a pending renewal that keeps the old window', reg(first), reg(pending, [first], 'submitted'), false],
     ['a second renewal that keeps both', reg(second, [first]), reg(third, [first, second]), false],
-    ['a credit put on hold from today', reg(first), reg(pending, [{ ...first, expiresAt: '2026-12-27' }], 'not_submitted'), false],
+    ['a credit put on hold from the day after tomorrow', reg(first), reg(pending, [{ ...first, expiresAt: '2026-12-29' }], 'not_submitted'), false],
+    ['a credit put on hold from tomorrow, under a day away', reg(first), reg(pending, [{ ...first, expiresAt: '2026-12-28' }], 'not_submitted'), true],
+    ['a credit put on hold from today', reg(first), reg(pending, [{ ...first, expiresAt: '2026-12-27' }], 'not_submitted'), true],
     ['a renewal typed over the old window', reg(first), reg(second), true],
     ['a kept window with its hours changed', reg(first), reg(second, [{ ...first, approvedHours: 2 }]), true],
     ['a kept window with its reference changed', reg(first), reg(second, [{ ...first, iicrcReference: 'R9' }]), true],
     ['a kept window with its start changed', reg(first), reg(second, [{ ...first, approvedAt: '2024-02-18' }]), true],
     ['a second renewal typed over the first', reg(second, [first]), reg(third, [first]), true],
+    ['an archived window dropped, the current one kept', reg(second, [first]), reg(second, []), true],
+    ['an archived window with only its hours changed', reg(second, [first]), reg(second, [{ ...first, approvedHours: 2 }]), true],
+    ['an archived window dropped at the next renewal', reg(second, [first]), reg(third, [second]), true],
+    ['the middle of three windows dropped', reg(third, [first, second]), reg(third, [first]), true],
     ['an expiry stretched instead of renewed', reg(first), reg({ ...first, expiresAt: '2030-01-18' }), true],
     ['a window cut back to a date already passed', reg(first), reg(pending, [{ ...first, expiresAt: '2026-06-01' }], 'not_submitted'), true],
     ['a status change that drops the window', reg(first), reg(pending, null, 'not_submitted'), true],

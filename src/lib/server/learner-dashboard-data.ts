@@ -1,5 +1,6 @@
 import { prisma } from '@/lib/prisma';
 import { normalizePublicAssetUrl } from '@/lib/remote-image';
+import type { CertificateDay } from '@/lib/certificate/certificate-day';
 import { resolveCourseCredit } from '@/lib/server/course-cec-hours';
 import { getCecSubmissionsByEnrollmentIds } from '@/lib/server/iicrc-cec-submission';
 import { ACCESS_GRANTING_STATUS_LIST, isEnrolmentAccessAllowed } from '@/lib/server/enrollment-access';
@@ -18,7 +19,8 @@ export interface EnrollmentDto {
   last_lesson_id?: string | null;
   last_lesson_title?: string | null;
   last_activity_at?: string | null;
-  completed_at?: string | null;
+  /** The day of the completion `cec_hours` was earned by. */
+  completed_at?: CertificateDay | null;
   all_lessons_complete?: boolean;
   certificate_issued_at?: string | null;
   cec_submission_status?: string | null;
@@ -144,7 +146,7 @@ function mapEnrollmentRow(
     last_lesson_title: lastTitle,
     last_activity_at: lastActivity?.toISOString() ?? e.enrolledAt.toISOString(),
     // The completion the hours below were earned by, once the enrolment is completed.
-    completed_at: e.completedAt ? (credit.completedOn ?? e.completedAt).toISOString() : null,
+    completed_at: e.completedAt ? credit.completedDay : null,
     all_lessons_complete: allLessonsComplete,
     certificate_issued_at: e.certificateIssuedAt?.toISOString() ?? null,
     cec_submission_status: cecSubmission?.status ?? null,

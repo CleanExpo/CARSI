@@ -27,6 +27,7 @@ import { useMemo, useState } from 'react';
 import { AdminPagination } from '@/components/admin/AdminPagination';
 import { useAdminListPaging } from '@/components/admin/use-admin-list-paging';
 import { formatRevenueAud } from '@/lib/admin/admin-ops-format';
+import { formatCertificateDay } from '@/lib/certificate/certificate-day';
 import { isEnrollmentCompleted } from '@/lib/lms/enrollment-completion';
 import type {
   AdminCatalogCourseOption,
@@ -191,8 +192,8 @@ function CourseEnrollmentCard({
             ) : null}
             <p className="text-xs text-white/40">
               Enrolled {formatAdminDate(enrollment.enrolledAt)}
-              {enrollment.completedAt
-                ? ` · finished ${formatAdminDate(enrollment.completedAt)}`
+              {enrollment.completedDay
+                ? ` · finished ${formatCertificateDay(enrollment.completedDay)}`
                 : ''}
             </p>
           </div>

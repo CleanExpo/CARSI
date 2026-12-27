@@ -18,7 +18,9 @@ import {
   fetchLastActiveByUserId,
   normalizeEnrollmentStatus,
 } from '@/lib/admin/admin-user-progress';
+import type { CertificateDay } from '@/lib/certificate/certificate-day';
 import { prisma } from '@/lib/prisma';
+import { resolveCourseCredit } from '@/lib/server/course-cec-hours';
 import { repairAndGetTeamForUser } from '@/lib/server/teams';
 
 export type TeamMemberCourseRecord = {
@@ -28,7 +30,8 @@ export type TeamMemberCourseRecord = {
   completedLessons: number;
   totalLessons: number;
   completionPct: number;
-  completedAt: string | null;
+  /** The day on the member's certificate. */
+  completedDay: CertificateDay | null;
   certificateIssued: boolean;
 };
 
@@ -79,6 +82,7 @@ export async function getTeamTrainingRecordsForOwner(
           courseId: true,
           status: true,
           completedAt: true,
+          firstCompletedAt: true,
           certificateIssuedAt: true,
           course: { select: { slug: true, title: true } },
         },
@@ -120,7 +124,10 @@ export async function getTeamTrainingRecordsForOwner(
         totalLessons: total,
         // A completed enrollment reads 100% even if lesson-progress rows lag.
         completionPct: status === 'completed' ? 100 : completionPct(completed, total),
-        completedAt: e.completedAt ? e.completedAt.toISOString() : null,
+        completedDay: e.completedAt
+          ? resolveCourseCredit({ slug: e.course.slug, enrollment: e, use: 'certificate' })
+              .completedDay
+          : null,
         certificateIssued: e.certificateIssuedAt != null,
       };
     });
@@ -199,7 +206,7 @@ export function teamRecordsToCsv(records: TeamTrainingRecords): string {
           c.completionPct,
           c.completedLessons,
           c.totalLessons,
-          c.completedAt ?? '',
+          c.completedDay ?? '',
           c.certificateIssued ? 'yes' : 'no',
           m.lastActiveAt ?? '',
         ]

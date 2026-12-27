@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/prisma';
-import { resolveCourseCredit } from '@/lib/server/course-cec-hours';
+import { certificateIssuedDay, resolveCourseCredit } from '@/lib/server/course-cec-hours';
 import { proofPackReferencesForCourse } from '@/lib/server/proof-pack-references';
 import type { ProofPackCredentialRow, ProofPackPayload } from '@/types/proof-pack';
 
@@ -52,11 +52,9 @@ export async function getProofPackPayloadForStudent(
       ...(approvedHours != null && approvedHours > 0
         ? { iicrc_discipline: e.course.iicrcDiscipline, cec_hours: roundCec(approvedHours) }
         : {}),
-      completed_date: (credit.completedOn ?? e.completedAt)!.toISOString().slice(0, 10),
-      ...(credit.completedAgainOn
-        ? { completed_again_date: credit.completedAgainOn.toISOString().slice(0, 10) }
-        : {}),
-      issued_date: (e.certificateIssuedAt ?? e.completedAt)!.toISOString().slice(0, 10),
+      completed_date: credit.completedDay!,
+      ...(credit.completedAgainDay ? { completed_again_date: credit.completedAgainDay } : {}),
+      issued_date: certificateIssuedDay(e)!,
       verification_url: `${base}/verify/credential/${e.id}`,
       // BACKLOG #26: citations only, IICRC-naming ones dropped unless the course is CEC-approved.
       references: proofPackReferencesForCourse(e.course.slug),
