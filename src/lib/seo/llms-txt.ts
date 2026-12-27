@@ -241,7 +241,7 @@ export function buildLlmsTxt(facts: LlmsFacts, opts: LlmsBuildOptions = {}): str
     events.length > 0
       ? '- /events/ccw-roadshow — CARSI Business Growth Days (see "Upcoming events" above)'
       : '- /events/ccw-roadshow — CARSI Business Growth Days event page',
-    '- /membership — Yearly membership plan and checkout',
+    '- /subscribe — Yearly membership sign-up',
     '- /verify/credential/{id} — Public credential verification pages',
     '',
     '## Contact',

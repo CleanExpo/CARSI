@@ -73,7 +73,7 @@ const whyCards = [
 
 export default async function MiningIndustryPage() {
   return (
-    <IndustryPageLayout slug="mining">
+    <IndustryPageLayout>
       <IndustryHero
         icon={Pickaxe}
         industryName="Mining Industry"

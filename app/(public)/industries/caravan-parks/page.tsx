@@ -98,7 +98,7 @@ const whyCards = [
 
 export default async function CaravanParksIndustryPage() {
   return (
-    <IndustryPageLayout slug="caravan-parks">
+    <IndustryPageLayout>
       <FAQSchema questions={faqs} />
       <IndustryHero
         icon={Tent}

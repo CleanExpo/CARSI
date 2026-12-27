@@ -6,21 +6,18 @@ import { describe, expect, it } from 'vitest';
 import {
   isMembershipCheckoutResume,
   loginPathWithNext,
-  membershipResumeLandingPath,
   membershipSignupPath,
   registerPathWithNext,
   safeNextPath,
 } from './membership-signup-path';
 
 describe('membership signup path', () => {
-  it('sends a logged-out buyer to register, returning to /membership/enrol', () => {
-    expect(membershipSignupPath()).toBe('/register?next=%2Fmembership%2Fenrol');
+  it('sends a logged-out buyer to register, returning to /subscribe', () => {
+    expect(membershipSignupPath()).toBe('/register?next=%2Fsubscribe');
   });
 
-  it('resumes checkout for /membership, /subscribe, and /membership/enrol', () => {
-    expect(isMembershipCheckoutResume('/membership')).toBe(true);
+  it('resumes checkout only for the /subscribe target', () => {
     expect(isMembershipCheckoutResume('/subscribe')).toBe(true);
-    expect(isMembershipCheckoutResume('/membership/enrol')).toBe(true);
     expect(isMembershipCheckoutResume('/subscribe?checkout=cancelled')).toBe(true);
     expect(isMembershipCheckoutResume('/subscribe#faq')).toBe(true);
     expect(isMembershipCheckoutResume('/subscriber')).toBe(false);
@@ -30,11 +27,7 @@ describe('membership signup path', () => {
   });
 
   it('never treats an off-site target as safe', () => {
-    for (const bad of [
-      '//evil.example/subscribe',
-      '/\\evil.example',
-      'https://evil.example/subscribe',
-    ]) {
+    for (const bad of ['//evil.example/subscribe', '/\\evil.example', 'https://evil.example/subscribe']) {
       expect(safeNextPath(bad)).toBeNull();
       expect(isMembershipCheckoutResume(bad)).toBe(false);
       expect(loginPathWithNext(bad)).toBe('/login');
@@ -47,12 +40,6 @@ describe('membership signup path', () => {
     expect(registerPathWithNext(null)).toBe('/register');
   });
 
-  it('lands failed auto-checkout on the same membership surface', () => {
-    expect(membershipResumeLandingPath('/membership/enrol')).toBe('/membership/enrol');
-    expect(membershipResumeLandingPath('/subscribe')).toBe('/subscribe');
-    expect(membershipResumeLandingPath('/dashboard')).toBe('/membership/enrol');
-  });
-
   it('keeps next on the sign-in link so an existing customer returns to /subscribe', () => {
     expect(loginPathWithNext('/subscribe')).toBe('/login?next=%2Fsubscribe');
     expect(loginPathWithNext(undefined)).toBe('/login');
@@ -60,7 +47,7 @@ describe('membership signup path', () => {
 
   it('the membership CTA no longer routes a 401 to /login', () => {
     const cta = readFileSync(
-      join(process.cwd(), 'src/components/membership/SubscribeCta.tsx'),
+      join(process.cwd(), 'app/(public)/subscribe/SubscribeCta.tsx'),
       'utf8'
     );
     expect(cta).toContain('membershipSignupPath()');

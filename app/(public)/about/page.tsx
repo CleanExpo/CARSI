@@ -1,28 +1,27 @@
 import type { Metadata } from 'next';
 import { BadgeCheck, Shield } from 'lucide-react';
 
-import Link from 'next/link';
+import { HomeFinalCtaSection } from '@/components/landing/HomeFinalCtaSection';
 import { HomeTrustStrip } from '@/components/landing/HomeTrustStrip';
 import {
   LANDING_DISPLAY_H2_CLASS,
   LANDING_EYEBROW_CLASS,
   LANDING_LEAD_CLASS,
-  PUBLIC_PREMIUM_CONTENT_CLASS,
+  PUBLIC_SHELL_INNER_CLASS,
 } from '@/components/landing/public-shell-width';
-import { PublicConversionJourneyBand } from '@/components/marketing/public-premium/PublicConversionJourneyBand';
-import { PublicMarketingHero } from '@/components/marketing/public-premium/PublicMarketingHero';
 import { StudentJourneyMap } from '@/components/lms/diagrams/StudentJourneyMap';
 import { AboutMissionPillars } from '@/components/marketing/about/AboutMissionPillars';
 import { MeetTheBoard } from '@/components/marketing/about/MeetTheBoard';
 import { getBoardMembers } from '@/lib/board-members';
 import { disciplinePillsFromCodes } from '@/lib/iicrc-discipline-display';
+import { CARSI_ENTITY } from '@/lib/seo/carsi-entity';
 import {
   formatCourseCountForCopy,
   getPublicCatalogueFacts,
   restorationTopicCount,
 } from '@/lib/server/public-catalogue-facts';
 
-import { FROM_IICRC_APPROVED_CEC_PROVIDER } from '@/lib/iicrc/approved-wording';
+import { IICRC_APPROVED_CEC_PROVIDER } from '@/lib/iicrc/approved-wording';
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -37,7 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     // `absolute` skips the root layout's '%s | CARSI' template, which would name the brand twice.
     title: {
-      absolute: 'About CARSI | Centre for Australian Restoration and Standards Information',
+      absolute: `About CARSI | ${CARSI_ENTITY.longName}`,
     },
     description: `CARSI is an Australian online training platform for cleaning and restoration professionals. ${coursePhrase} across ${discPhrase}. 50+ years of combined industry experience.`,
   };
@@ -46,7 +45,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const credentials = [
   {
     title: 'CFO & CBFRS credentialed',
-    desc: 'Certified Flooring Organisation and Certified Building Flood Recovery Specialist — one of very few holders of both credentials in Australia.',
+    desc: 'Our founder, Phill McGurk, is a Certified Forensic Operator (CFO) and a Certified Bio-Forensic Restoration Specialist (CBFRS).',
   },
   {
     title: '50+ years combined experience',
@@ -86,52 +85,29 @@ export default async function AboutPage() {
 
   return (
     <>
-      <PublicMarketingHero
-        theme="slate"
-        eyebrow="About CARSI"
-        title="Raising the bar for restoration professionals"
-        lead={`CARSI — the Centre for Australian Restoration and Standards Information — is Australia's online training platform for cleaning and restoration professionals. Beginner, intermediate and advanced courses for people starting out, updating their knowledge, or maintaining continuing education without leaving the job site, ${FROM_IICRC_APPROVED_CEC_PROVIDER}.`}
-        actions={
-          <>
-            <Link
-              href="/courses"
-              className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#146fc2] px-7 text-sm font-semibold text-white hover:bg-[#0f5fa8]"
-            >
-              Explore courses
-            </Link>
-            <Link
-              href="/pathways"
-              className="inline-flex min-h-12 items-center justify-center rounded-full border border-slate-200 bg-white px-7 text-sm font-semibold text-slate-800"
-            >
-              Learning pathways
-            </Link>
-          </>
-        }
-        aside={
-          <div className="rounded-[1.35rem] border border-slate-200/80 bg-gradient-to-br from-[#fafbfc] to-white p-6 shadow-[0_24px_60px_-32px_rgba(15,23,42,0.15)]">
-            <p className="text-[11px] font-semibold tracking-[0.2em] text-slate-500 uppercase">
-              At a glance
-            </p>
-            <dl className="mt-4 grid grid-cols-2 gap-4">
-              {stats.map((s) => (
-                <div key={s.label}>
-                  <dt className="font-[family-name:var(--font-display)] text-2xl font-semibold text-slate-950 tabular-nums">
-                    {s.value}
-                  </dt>
-                  <dd className="mt-1 text-[11px] font-medium tracking-wide text-slate-500 uppercase">
-                    {s.label}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        }
-      />
+      <section className="relative overflow-hidden border-b border-slate-200/70 bg-white">
+        <div
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_20%_0%,rgba(36,144,237,0.11),transparent_58%)]"
+          aria-hidden
+        />
+        <div className={`relative ${PUBLIC_SHELL_INNER_CLASS} py-16 md:py-24`}>
+          <p className={LANDING_EYEBROW_CLASS}>About CARSI</p>
+          <h1 className="mt-3 max-w-4xl font-[family-name:var(--font-display)] text-[2.15rem] leading-[1.1] font-semibold tracking-[-0.02em] text-slate-950 md:text-[3.1rem] md:leading-[1.06]">
+            Raising the bar for restoration professionals
+          </h1>
+          <p className={`mt-5 max-w-3xl text-pretty ${LANDING_LEAD_CLASS}`}>
+            CARSI — the {CARSI_ENTITY.longName} — is Australia&apos;s online training platform for
+            cleaning and restoration professionals. Beginner, intermediate and advanced courses for
+            people starting out, updating their knowledge, or maintaining continuing education
+            without leaving the job site, from an {IICRC_APPROVED_CEC_PROVIDER}.
+          </p>
+        </div>
+      </section>
 
-      <HomeTrustStrip stats={stats} innerClassName={PUBLIC_PREMIUM_CONTENT_CLASS} />
+      <HomeTrustStrip stats={stats} />
 
       <section className="border-t border-slate-200/70 bg-white py-16 md:py-24">
-        <div className={PUBLIC_PREMIUM_CONTENT_CLASS}>
+        <div className={PUBLIC_SHELL_INNER_CLASS}>
           <p className={LANDING_EYEBROW_CLASS}>Our mission</p>
           <h2 className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}>Growth. Support. Development.</h2>
           <p className={`mt-4 max-w-2xl ${LANDING_LEAD_CLASS}`}>
@@ -164,7 +140,7 @@ export default async function AboutPage() {
       </section>
 
       <section className="border-t border-slate-200/70 bg-[#fafbfc] py-16 md:py-24">
-        <div className={PUBLIC_PREMIUM_CONTENT_CLASS}>
+        <div className={PUBLIC_SHELL_INNER_CLASS}>
           <p className={LANDING_EYEBROW_CLASS}>Credentials</p>
           <h2 className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}>Built on real industry authority</h2>
           <div className="mt-12 grid gap-10 border-t border-slate-200/70 pt-10 md:grid-cols-3">
@@ -184,7 +160,7 @@ export default async function AboutPage() {
       </section>
 
       <section className="border-t border-slate-200/70 bg-white py-16 md:py-24">
-        <div className={PUBLIC_PREMIUM_CONTENT_CLASS}>
+        <div className={PUBLIC_SHELL_INNER_CLASS}>
           <div className="mx-auto max-w-2xl text-center">
             <p className={LANDING_EYEBROW_CLASS}>How it works</p>
             <h2 className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}>From enrolment to credential</h2>
@@ -196,7 +172,7 @@ export default async function AboutPage() {
       </section>
 
       <section className="border-t border-slate-200/70 bg-[#fafbfc] py-16 md:py-24">
-        <div className={PUBLIC_PREMIUM_CONTENT_CLASS}>
+        <div className={PUBLIC_SHELL_INNER_CLASS}>
           <p className={LANDING_EYEBROW_CLASS}>The CARSI difference</p>
           <h2 className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}>Why technicians choose us</h2>
           <div className="mt-12 grid gap-10 md:grid-cols-2">
@@ -222,7 +198,7 @@ export default async function AboutPage() {
       </section>
 
       <section className="border-t border-slate-200/70 bg-white py-16 md:py-24">
-        <div className={PUBLIC_PREMIUM_CONTENT_CLASS}>
+        <div className={PUBLIC_SHELL_INNER_CLASS}>
           <p className={LANDING_EYEBROW_CLASS}>Discipline coverage</p>
           <h2 className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}>Course catalogue by subject</h2>
           <p className={`mt-4 max-w-2xl ${LANDING_LEAD_CLASS}`}>
@@ -244,7 +220,7 @@ export default async function AboutPage() {
       </section>
 
       <section className="border-t border-slate-200/70 bg-[#fafbfc] py-16 md:py-24">
-        <div className={PUBLIC_PREMIUM_CONTENT_CLASS}>
+        <div className={PUBLIC_SHELL_INNER_CLASS}>
           <p className={LANDING_EYEBROW_CLASS}>Leadership</p>
           <h2 id="board-heading" className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}>
             Meet the Board
@@ -259,7 +235,7 @@ export default async function AboutPage() {
       </section>
 
       <section className="border-t border-slate-200/70 bg-white py-10">
-        <div className={PUBLIC_PREMIUM_CONTENT_CLASS}>
+        <div className={PUBLIC_SHELL_INNER_CLASS}>
           <p className="max-w-3xl text-xs leading-relaxed text-slate-500">
             The IICRC does not endorse any educational provider, product, offering, or service. The
             Institute expressly disclaims responsibility, endorsement or warranty for third-party
@@ -270,10 +246,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <PublicConversionJourneyBand
-        headline="Train with practitioners who know the job site"
-        subline="Browse the catalogue, follow a pathway, or unlock every published course with yearly membership."
-      />
+      <HomeFinalCtaSection />
     </>
   );
 }

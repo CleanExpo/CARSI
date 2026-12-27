@@ -6,15 +6,16 @@
  * dashboard already consumes (`SubData`), extended with membership decision
  * fields for honest UI (grace banner / renew CTA).
  *
- * Signed-out callers get the no-subscription payload. Signed-in callers always
- * receive the real entitlement from the database (purchase gating is separate).
- * Fails closed on any error.
+ * When SUBSCRIPTIONS_ENABLED is off, or the user is not signed in, it returns
+ * the same "no subscription" payload the stub returned — so behaviour is
+ * unchanged until the feature is switched on. Fails closed on any error.
  */
 
 import { NextRequest, NextResponse } from 'next/server';
 
 import { getSessionClaimsFromRequest } from '@/lib/server/auth-from-request';
 import { getEntitlements } from '@/lib/server/entitlements';
+import { subscriptionsEnabled } from '@/lib/server/subscriptions-flag';
 
 const NO_SUBSCRIPTION = {
   has_subscription: false,
@@ -28,6 +29,10 @@ const NO_SUBSCRIPTION = {
 };
 
 export async function GET(request: NextRequest) {
+  if (!subscriptionsEnabled()) {
+    return NextResponse.json(NO_SUBSCRIPTION);
+  }
+
   const claims = await getSessionClaimsFromRequest(request);
   if (!claims) {
     return NextResponse.json(NO_SUBSCRIPTION);
@@ -47,20 +52,6 @@ export async function GET(request: NextRequest) {
     });
   } catch (error) {
     console.error('[subscription/status] failed (fail-closed):', error);
-    return NextResponse.json(
-      {
-        detail: 'Could not verify membership status.',
-        status_check_failed: true,
-        has_subscription: false,
-        status: null,
-        plan: null,
-        current_period_end: null,
-        trial_end: null,
-        reason: 'none' as const,
-        cancel_at_period_end: false,
-        in_grace: false,
-      },
-      { status: 503 }
-    );
+    return NextResponse.json(NO_SUBSCRIPTION);
   }
 }

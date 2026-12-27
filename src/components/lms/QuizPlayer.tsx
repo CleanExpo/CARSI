@@ -300,14 +300,7 @@ export function LearnerQuizResult({
   feedback?: QuizFeedbackItem[] | null;
 }) {
   return (
-    <section
-      className={cn(
-        'rounded-xl border bg-white px-5 py-8 text-center sm:px-8 carsi-quiz-result-enter',
-        passed ? 'border-emerald-200/80 shadow-sm shadow-emerald-500/10' : 'border-amber-200/80'
-      )}
-      role="status"
-      aria-live="polite"
-    >
+    <section className="rounded-xl border border-slate-200 bg-white px-5 py-8 text-center sm:px-8" role="status">
       <p className={dash.eyebrow}>{passed ? 'Assessment passed' : 'Assessment not passed'}</p>
       {correctCount != null && questionCount != null ? (
         <p className="mt-3 text-lg font-semibold tabular-nums text-slate-900">
@@ -370,7 +363,7 @@ export function EnterpriseQuizResult({
     <div
       className={cn(
         dash.panel,
-        'carsi-quiz-result-enter p-8 text-center',
+        'p-8 text-center',
         passed ? 'border-emerald-200' : 'border-amber-200'
       )}
       role="status"
@@ -383,7 +376,7 @@ export function EnterpriseQuizResult({
         )}
       >
         {loading ? (
-          <Loader2 className="h-8 w-8 motion-safe:animate-spin" />
+          <Loader2 className="h-8 w-8 animate-spin" />
         ) : passed ? (
           <CheckCircle2 className="h-8 w-8" />
         ) : (

@@ -3,7 +3,6 @@
 import { Check, ChevronLeft, ChevronRight, Share2 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
-import { learnWs } from '@/lib/lms/learn-workspace-ui';
 import { cn } from '@/lib/utils';
 
 /**
@@ -24,10 +23,8 @@ export interface LessonFooterNavProps {
   emphasizeComplete?: boolean;
 }
 
-export const LESSON_FOOTER_ROW_CLASS = cn(
-  learnWs.footerDock,
-  'lesson-footer-nav flex w-full min-w-0 flex-col gap-3 sm:justify-start pb-24 xl:pb-8'
-);
+export const LESSON_FOOTER_ROW_CLASS =
+  'lesson-footer-nav mt-6 flex w-full min-w-0 flex-col gap-3 pb-8 sm:justify-start';
 
 /** The completion actions: packed together; the parent pins them to the right. */
 export const LESSON_FOOTER_ACTIONS_CLASS =

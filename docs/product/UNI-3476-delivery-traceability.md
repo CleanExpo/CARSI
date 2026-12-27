@@ -9,7 +9,6 @@
 | Criterion | Status | Evidence |
 | --------- | ------ | -------- |
 | Single documented command verifies key journeys | Done | `npm run verify:product-excellence` → `scripts/product-excellence-smoke.mjs`, `docs/runbooks/product-excellence-smoke.md` |
-| Release verification system (PX-P1-04) | Done | `docs/runbooks/release-verification.md`, `npm run verify:release-candidate`, `docs/templates/release-verification-record.md` |
 | Authority pages: courses + conversion CTAs | Done | `RoleGuideStartHereSection`, `src/lib/marketing/role-guide-conversion.ts` |
 | Coaching members see monthly progress | Done | `buildCoachingHomeMonthSummary`, `CoachingMonthSummaryCard`, `CoachingPortalHome.tsx` |
 | First marketing pack starting point | Done | `CoachingMarketingPackFirstWin.tsx`, pack page tests in smoke |
@@ -29,8 +28,8 @@ See `docs/product/PRODUCT_EXCELLENCE_PLAN.md` for the phase → code map.
 - [ ] `CARSI_COACHING_BOOKING_URL` on DigitalOcean
 - [ ] Coaching env per `docs/runbooks/coaching-slices-production-env.md` (`CARSI_COACHING_BOOKING_URL`, flags)
 - [ ] `NEXT_PUBLIC_GA_MEASUREMENT_ID` and optional PostHog keys
-- [ ] `npm run verify:release-candidate` on staging/production candidate SHA (or CI equivalent)
-- [ ] Manual customer-journey checklist completed; file `docs/evidence/release-records/` from `docs/templates/release-verification-record.md`
+- [ ] `npm run verify:product-excellence` on staging/production candidate
+- [ ] Manual customer-journey checklist completed; notes in `docs/product/weekly-founder-digest-template.md`
 - [ ] Release approval before prod deploy (Phill)
 
 ## Related engineering (not UNI-3476 acceptance)
@@ -42,14 +41,13 @@ See `docs/product/PRODUCT_EXCELLENCE_PLAN.md` for the phase → code map.
 ## Verification log (engineering)
 
 ```bash
-npm run verify:release-candidate
-# or --skip-build / --skip-lint for iteration; full gate before Phill deploy
+npm run verify:product-excellence
+npm run type-check
+npm run build
 ```
 
 | Date       | SHA (local `main`, pre-push) | `verify:product-excellence` | Notes |
 | ---------- | ---------------------------- | --------------------------- | ----- |
 | 2026-11-29 | `4833028b` (local `main`)    | PASS                        | LMS journey UI polish, Phase 5 CTA contexts, `hasLearnerJourneyContent` in smoke |
-| 2026-12-06 | `4fec8049` (`main`)          | PASS                        | Product excellence bundle on `main`; Phill lifecycle caps; course-visibility guard clean |
-| 2026-12-06 | `da1e39e3` (`staging`)      | PASS (local)                | PX-P1/P2/P3 product excellence bundle; analytics context allow-list; release verification runbook |
 
 Record date, branch SHA, and pass/fail in Linear when closing UNI-3476.

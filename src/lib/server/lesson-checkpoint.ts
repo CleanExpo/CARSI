@@ -32,18 +32,7 @@ type Quiz = {
 };
 type Graph = { context: Context; quiz: Quiz | null; questions: Question[]; kind: 'reading' | 'video' | 'quiz' };
 
-function unavailable(): never {
-  throw new CheckpointError(503);
-}
-
-/** Match session JWT signing: dev allows short `JWT_SECRET` (with warning); production throws if weak. */
-function requireCheckpointSigningKey(): void {
-  try {
-    getSessionSecretBytes();
-  } catch {
-    unavailable();
-  }
-}
+function unavailable(): never { throw new CheckpointError(503); }
 
 async function loadGraph(tx: Prisma.TransactionClient, studentId: string, lessonId: string): Promise<Graph> {
   // These locks serialize checkpoints with entitlement revocation and native content edits.
@@ -110,7 +99,7 @@ async function loadGraph(tx: Prisma.TransactionClient, studentId: string, lesson
 }
 
 function contentVersion(graph: Graph): string {
-  requireCheckpointSigningKey();
+  if (!process.env.JWT_SECRET || process.env.JWT_SECRET.trim().length < 32) return unavailable();
   const { enrollmentId: _enrollmentId, ...lesson } = graph.context;
   void _enrollmentId;
   return createHmac('sha256', getSessionSecretBytes())
@@ -173,8 +162,7 @@ async function response(tx: Prisma.TransactionClient, studentId: string, graph: 
 
 export async function getVersionBoundQuizForAttempt(tx: Prisma.TransactionClient, studentId: string,
   lessonId: string, quizId: string, expectedVersion: string) {
-  if (getUpstreamBaseUrl()) return unavailable();
-  requireCheckpointSigningKey();
+  if (getUpstreamBaseUrl() || !process.env.JWT_SECRET || process.env.JWT_SECRET.trim().length < 32) return unavailable();
   if (![studentId, lessonId, quizId].every((id) => CHECKPOINT_UUID.test(id))) throw new CheckpointError(404);
   const graph = await loadGraph(tx, studentId, lessonId);
   const version = contentVersion(graph);
@@ -212,7 +200,7 @@ async function transact(studentId: string, lessonId: string, input: CheckpointIn
   if (getUpstreamBaseUrl()) return unavailable();
   if (!CHECKPOINT_UUID.test(studentId) || !CHECKPOINT_UUID.test(lessonId)) throw new CheckpointError(404);
   // Configuration is checked before any database operation; never accept the development fallback.
-  requireCheckpointSigningKey();
+  if (!process.env.JWT_SECRET || process.env.JWT_SECRET.trim().length < 32) return unavailable();
   try {
     return await withSerializationRetry(() => client.$transaction(async (tx) => {
       const graph = await loadGraph(tx, studentId, lessonId);

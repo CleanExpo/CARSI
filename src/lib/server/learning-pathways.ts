@@ -49,7 +49,8 @@ export async function resolveDbPathwayNext(args: {
   for (const link of best.pathway.courses) {
     const course = link.course;
     // #137: `status` is canonical; the legacy `isPublished` column is not consulted.
-    if (!isPublishedCourseStatus(course.status)) continue;
+    const published = isPublishedCourseStatus(course.status);
+    if (!published) continue;
     if (args.enrolledSlugs.has(course.slug) || args.completedSlugs.has(course.slug)) continue;
     return {
       slug: course.slug,

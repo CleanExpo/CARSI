@@ -10,11 +10,10 @@ vi.mock('@/lib/api/stripe', () => ({ getCheckoutSession: stripe.getCheckoutSessi
 import {
   classifyCheckoutLookupError,
   classifyCheckoutSession,
-  isTrialMembershipCheckout,
   lookupFailureState,
   normaliseSessionId,
-  PAYMENT_SUPPORT_EMAIL,
   paymentNoticeCopy,
+  PAYMENT_SUPPORT_EMAIL,
   type PaymentCheckState,
 } from './payment-confirmation';
 import { checkCheckoutPayment } from './payment-confirmation-check';
@@ -22,10 +21,8 @@ import { checkCheckoutPayment } from './payment-confirmation-check';
 const NEUTRAL_STATES = ['pending', 'missing', 'not_found', 'unavailable'] as const;
 
 /** Wording that would tell a real buyer they have not paid, or that a payment went through. */
-const UNPAID_CLAIM =
-  /\b(not|never|haven'?t|hasn'?t|didn'?t)\s+(been\s+)?paid\b|\bunpaid\b|payment (failed|declined)/i;
-const PAID_CLAIM =
-  /payment (received|successful|succeeded)|you(?:'re| are) booked|subscription is now active/i;
+const UNPAID_CLAIM = /\b(not|never|haven'?t|hasn'?t|didn'?t)\s+(been\s+)?paid\b|\bunpaid\b|payment (failed|declined)/i;
+const PAID_CLAIM = /payment (received|successful|succeeded)|you(?:'re| are) booked|subscription is now active/i;
 
 function stripeError(fields: Record<string, unknown>) {
   return Object.assign(new Error('stripe error'), fields);
@@ -48,16 +45,12 @@ describe('classifyCheckoutSession', () => {
   it('confirms a completed checkout with nothing to pay (full discount or trial)', () => {
     expect(
       classifyCheckoutSession({ status: 'complete', payment_status: 'no_payment_required' }),
-    ).toe('confirmed');
+    ).toBe('confirmed');
   });
   it('treats a completed checkout whose money has not cleared as pending, not unpaid', () => {
     expect(classifyCheckoutSession({ status: 'complete', payment_status: 'unpaid' })).toBe('pending');
   });
-  it('does not confirm an open or
-        expired session', () 
-=       > {     ,       
-
-
+  it('does not confirm an open or expired session', () => {
     expect(classifyCheckoutSession({ status: 'open', payment_status: 'unpaid' })).toBe('not_found');
     expect(classifyCheckoutSession({ status: 'expired', payment_status: 'unpaid' })).toBe('not_found');
   });
@@ -65,8 +58,6 @@ describe('classifyCheckoutSession', () => {
     expect(classifyCheckoutSession({ status: 'open', payment_status: 'paid' })).toBe('not_found');
     expect(classifyCheckoutSession({ status: 'expired', payment_status: 'paid' })).toBe('not_found');
   });
-      
-    
 });
 
 describe('normaliseSessionId', () => {
@@ -75,20 +66,14 @@ describe('normaliseSessionId', () => {
     expect(normaliseSessionId(' cs_a ')).toBe('cs_a');
     expect(normaliseSessionId(undefined)).toBeUndefined();
   });
-      
-    
 });
 
 describe('lookupFailureState', () => {
   it.each([
-      
-    
     [409, 'pending'],
     [408, 'unavailable'],
     [429, 'unavailable'],
     [500, 'unavailable'],
-      
-    
     [503, 'unavailable'],
     [400, 'not_found'],
     [404, 'not_found'],
@@ -116,13 +101,11 @@ describe('classifyCheckoutLookupError', () => {
     expect(classifyCheckoutLookupError(error)).toBe('unavailable');
   });
 });
-be('checkCh
-      ('no session: missing, and Stripe is never called', async () => {
-    
+
+describe('checkCheckoutPayment (Stripe mocked)', () => {
+  it('no session: missing, and Stripe is never called', async () => {
     expect((await checkCheckoutPayment(undefined)).state).toBe('missing');
-    expect((await checkCheckoutPay
-        ment('  ')).state).toBe('missing');
-      
+    expect((await checkCheckoutPayment('  ')).state).toBe('missing');
     expect(stripe.getCheckoutSession).not.toHaveBeenCalled();
   });
 
@@ -149,9 +132,7 @@ be('checkCh
     expect((await checkCheckoutPayment('cs_test_paid')).state).toBe('unavailable');
   });
 
-  it('check unavailable (Stripe not configured):
-       unavailable, and Stripe is never called', async () => {
-    
+  it('check unavailable (Stripe not configured): unavailable, and Stripe is never called', async () => {
     vi.stubEnv('STRIPE_SECRET_KEY', '');
     expect((await checkCheckoutPayment('cs_test_paid')).state).toBe('unavailable');
     expect(stripe.getCheckoutSession).not.toHaveBeenCalled();
@@ -165,8 +146,6 @@ be('checkCh
     expect((await pending).state).toBe('unavailable');
   });
 
-      
-    
   it('a paid session for another product does not confirm this page', async () => {
     stripe.getCheckoutSession.mockResolvedValue({
       status: 'complete',
@@ -191,10 +170,7 @@ describe('paymentNoticeCopy', () => {
   });
 
   it('the two claim patterns are live (positive control)', () => {
-      
-     
-      expect('You have not paid yet').toMatch(UNPAID_CLAIM);
-      e
-    xpect('Payment successful').toMatch(PAID_CLAIM);
+    expect('You have not paid yet').toMatch(UNPAID_CLAIM);
+    expect('Payment successful').toMatch(PAID_CLAIM);
   });
 });

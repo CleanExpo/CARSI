@@ -3,10 +3,6 @@
  */
 export const PUBLIC_SHELL_INNER_CLASS = 'mx-auto w-[94%] xl:w-[85%] 2xl:max-w-[1800px]';
 
-/** ~80% viewport primary content width for public marketing pages (excludes homepage treatments). */
-export const PUBLIC_PREMIUM_CONTENT_CLASS =
-  'mx-auto w-[92%] sm:w-[88%] lg:w-[80%] max-w-[1680px]';
-
 /** Full-width page body, used for marketing and industry pages (no max-width cap). */
 export const PUBLIC_PAGE_FULL_CLASS = 'w-full';
 

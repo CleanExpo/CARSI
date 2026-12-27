@@ -25,7 +25,7 @@ import { createMembershipCheckout } from '@/lib/membership-checkout';
 import {
   isMembershipCheckoutResume,
   loginPathWithNext,
-  membershipResumeLandingPath,
+  MEMBERSHIP_PATH,
   safeNextPath,
 } from '@/lib/membership-signup-path';
 import { confirmFreeEnrolment } from '@/lib/lms/confirm-free-enrolment';
@@ -84,7 +84,7 @@ export function RegisterForm() {
         safeNextPath(searchParams.get('next') ?? searchParams.get('redirect')) ?? '/dashboard';
 
       // Came from "Start membership": open the membership checkout as the account just
-      // created (the session cookie is now set). Any failure lands on the membership surface, where the
+      // created (the session cookie is now set). Any failure lands on /subscribe, where the
       // button shows the real reason, rather than stranding the buyer.
       if (isMembershipCheckoutResume(safePath)) {
         try {
@@ -99,10 +99,10 @@ export function RegisterForm() {
             return;
           }
         } catch {
-          // Fall through to the membership landing path.
+          // Fall through to /subscribe.
         }
         window.setTimeout(() => {
-          window.location.href = membershipResumeLandingPath(safePath);
+          window.location.href = MEMBERSHIP_PATH;
         }, 200);
         return;
       }

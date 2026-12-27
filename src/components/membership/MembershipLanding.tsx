@@ -75,7 +75,7 @@ export function MembershipLibrary() {
       aria-labelledby="membership-library-title"
       className="bg-[#f6f8fb] px-4 py-16 sm:py-20"
     >
-      <div className="mx-auto w-[92%] sm:w-[88%] lg:w-[80%] max-w-[1680px]">
+      <div className="mx-auto max-w-5xl">
         <h2
           id="membership-library-title"
           className="text-center text-3xl font-bold tracking-tight text-slate-950"
@@ -113,10 +113,9 @@ export function MembershipLibrary() {
                 <div>
                   <h3 className="text-base font-semibold text-slate-950">{t.title}</h3>
                   <p className="mt-1 text-sm text-slate-600">{t.line}</p>
-                  <span className="mt-3 inline-flex items-center gap-1 rounded-lg bg-[#e8f3fc] px-2.5 py-1 text-xs font-semibold text-[#146fc2] transition group-hover:bg-[#146fc2] group-hover:text-white">
-                    View courses
-                    <span aria-hidden="true">→</span>
-                  </span>
+                  <p className="mt-2 text-sm font-semibold text-[#146fc2]">
+                    See courses <span aria-hidden="true">→</span>
+                  </p>
                 </div>
               </Link>
             </li>
@@ -130,7 +129,7 @@ export function MembershipLibrary() {
 export function MembershipSteps({ price }: { price: number }) {
   return (
     <section aria-labelledby="membership-steps-title" className="bg-white px-4 py-16 sm:py-20">
-      <div className="mx-auto w-[92%] sm:w-[88%] lg:w-[80%] max-w-[1680px]">
+      <div className="mx-auto max-w-5xl">
         <h2
           id="membership-steps-title"
           className="text-center text-3xl font-bold tracking-tight text-slate-950"

@@ -139,8 +139,8 @@ const routes = [
     run: individual,
     body: {},
     mock: mocks.stripe,
-    success: '/subscribe/success?session_id={CHECKOUT_SESSION_ID}',
-    cancel: '/membership?checkout=cancelled',
+    success: '/dashboard/courses?membership=active',
+    cancel: '/subscribe?checkout=cancelled',
   },
   {
     name: 'Teams membership',

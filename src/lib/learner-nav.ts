@@ -6,7 +6,6 @@ import {
   Home,
   ListOrdered,
   Settings,
-  Sparkles,
   User,
 } from 'lucide-react';
 
@@ -16,17 +15,7 @@ export type LearnerNavItem = {
   icon: LucideIcon;
 };
 
-/** Primary learner IA. Pathway/team entries use {@link LearnerContextualNavBlock} (entitlement + explainers). */
-/** Billing, plan and membership year — account area, not a second home. */
-export const LEARNER_NAV_MEMBERSHIP_BILLING: LearnerNavItem = {
-  href: '/dashboard/membership',
-  label: 'Membership & billing',
-  icon: Sparkles,
-};
-
-/** @deprecated Use {@link LEARNER_NAV_MEMBERSHIP_BILLING}. */
-export const LEARNER_NAV_MEMBER_HQ = LEARNER_NAV_MEMBERSHIP_BILLING;
-
+/** Primary learner IA. Contextual tools stay off this list. */
 export const LEARNER_NAV_PRIMARY: LearnerNavItem[] = [
   { href: '/dashboard', label: 'Home', icon: Home },
   { href: '/dashboard/student', label: 'My Learning', icon: GraduationCap },

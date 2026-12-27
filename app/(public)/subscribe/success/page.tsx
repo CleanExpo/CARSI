@@ -1,13 +1,7 @@
 import Link from 'next/link';
 
 import { PaymentCheckNotice } from '@/components/payment-confirmation/PaymentCheckNotice';
-import { isTrialMembershipCheckout } from '@/lib/payment-confirmation';
 import { checkCheckoutPayment } from '@/lib/payment-confirmation-check';
-import {
-  isIndividualMembershipCheckoutSession,
-  syncIndividualMembershipFromCheckoutSession,
-} from '@/lib/server/membership-checkout-sync';
-import type Stripe from 'stripe';
 
 import { SubscribeSuccessClient } from './SubscribeSuccessClient';
 
@@ -34,13 +28,8 @@ export default async function SubscribeSuccessPage({
       session.mode === 'subscription' && session.metadata?.source === MEMBERSHIP_CHECKOUT_SOURCE,
   });
 
-  if (payment.state === 'confirmed' && sessionId && payment.session) {
-    const session = payment.session as Stripe.Checkout.Session;
-    if (isIndividualMembershipCheckoutSession(session)) {
-      await syncIndividualMembershipFromCheckoutSession(session);
-    }
-    const trialStart = isTrialMembershipCheckout(session);
-    return <SubscribeSuccessClient sessionId={sessionId} trialStart={trialStart} />;
+  if (payment.state === 'confirmed' && sessionId) {
+    return <SubscribeSuccessClient sessionId={sessionId} />;
   }
 
   return (
@@ -53,7 +42,7 @@ export default async function SubscribeSuccessPage({
           linkClassName="font-semibold text-[#00F5FF] underline underline-offset-2"
         />
         <Link
-          href="/membership"
+          href="/subscribe"
           className="w-full rounded-sm border border-white/[0.08] py-3 font-mono text-sm font-semibold text-white/80 transition-colors hover:border-white/20 hover:text-white"
         >
           Back to membership

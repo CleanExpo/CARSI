@@ -1,14 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { redirect } from 'next/navigation';
 
 import { DashboardCatalogueHeader } from '@/components/layout/DashboardCatalogueHeader';
 import { CourseBrowseProvider } from '@/components/lms/CourseBrowseContext';
 import { CourseGrid } from '@/components/lms/CourseGrid';
 import { OnboardingSpotlight } from '@/components/onboarding/OnboardingSpotlight';
-import { MEMBER_CATALOGUE_INTRO } from '@/lib/lms/member-catalogue-ux';
 import { getDashboardCoursesForSession } from '@/lib/server/dashboard-courses';
-import { getEntitlements } from '@/lib/server/entitlements';
 import { getEnrollmentsForStudent } from '@/lib/server/learner-dashboard-data';
 import { listOnboardingProgramsForUser } from '@/lib/server/onboarding-programs';
 import type { DashboardCourseStatusFilter } from '@/lib/server/public-courses-list';
@@ -48,12 +45,9 @@ const muted = 'text-slate-300/80';
 export default async function DashboardCoursesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ discipline?: string; status?: string; membership?: string }>;
+  searchParams: Promise<{ discipline?: string; status?: string }>;
 }) {
   const sp = await searchParams;
-  if (sp.membership === 'active') {
-    redirect('/dashboard/membership');
-  }
   // WS1 fix 3 (GP-542): a learner never sees draft courses. The session wrapper reads the role
   // from the cookie itself and coerces the requested status; the page only decides whether to
   // offer the filter at all. `status` below is the status actually queried.
@@ -83,8 +77,6 @@ export default async function DashboardCoursesPage({
   const enrolledSet = new Set(enrolledSlugs);
   const enrolledInView = courses.filter((c) => enrolledSet.has(c.slug)).length;
   const cecInView = courses.filter((c) => Boolean(c.cec_hours?.toString().trim())).length;
-  const entitlements =
-    userId && dbReady ? await getEntitlements(userId) : { hasActiveMembership: false };
 
   return (
     <main className="learner-home -mx-4 w-[calc(100%+2rem)] min-w-0 px-4 pb-16 text-slate-900 sm:-mx-6 sm:w-[calc(100%+3rem)] sm:px-6 lg:-mx-10 lg:w-[calc(100%+5rem)] lg:px-10">
@@ -98,14 +90,6 @@ export default async function DashboardCoursesPage({
           Professional learning for the field. Approved IICRC CEC hours appear only where the IICRC
           has confirmed them.
         </p>
-        {entitlements.hasActiveMembership ? (
-          <p className="mt-4 max-w-2xl text-[15px] leading-6 text-slate-700">
-            {MEMBER_CATALOGUE_INTRO}{' '}
-            <Link href="/dashboard/membership" className="font-semibold text-[#146fc2] underline">
-              Membership &amp; billing
-            </Link>
-          </p>
-        ) : null}
       </header>
 
       <section className={`${surface} mb-8 px-7 py-7`}>
@@ -175,9 +159,7 @@ export default async function DashboardCoursesPage({
           Browse courses
         </h2>
         <p className="mt-1 text-[14px] text-slate-500">
-          {entitlements.hasActiveMembership
-            ? 'Filter by topic, then enrol in any course you want to start.'
-            : 'Filter by topic, then open a course for the outline, price and enrolment.'}
+          Filter by topic, then open a course for the outline, price and enrolment.
         </p>
       </div>
       <section className="mb-10">
@@ -186,11 +168,7 @@ export default async function DashboardCoursesPage({
             No courses in this view. Try another filter or search.
           </p>
         ) : (
-          <CourseBrowseProvider
-            courseLinkBase="/dashboard/courses"
-            enrolledSlugs={enrolledSlugs}
-            membershipIncludesCatalogue={entitlements.hasActiveMembership}
-          >
+          <CourseBrowseProvider courseLinkBase="/dashboard/courses" enrolledSlugs={enrolledSlugs}>
             <CourseGrid
               courses={courses}
               initialTab={disciplineTab ?? 'All'}

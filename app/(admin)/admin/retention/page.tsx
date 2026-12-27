@@ -1,4 +1,3 @@
-import { AdminPageHeader } from '@/components/admin/AdminPageHeader';
 import { getAdminSessionOrNull } from '@/lib/admin/admin-session';
 import {
   getRetentionMetrics,
@@ -70,11 +69,15 @@ export default async function AdminRetentionPage() {
   }
 
   return (
-    <div className="space-y-6 px-5 py-8 sm:px-8 sm:py-10">
-      <AdminPageHeader
-        title="Learner retention"
-        description="How many enrolled learners start, come back and finish, worked out from lesson and enrolment records. Counts only, with no learner names. Refunded, disputed and revoked enrolments are left out."
-      />
+    <div className="space-y-6 px-6 py-8">
+      <div>
+        <h1 className="text-2xl font-semibold text-white">Learner retention</h1>
+        <p className="mt-2 max-w-3xl text-sm text-white/70">
+          How many enrolled learners start, come back and finish, worked out from lesson and
+          enrolment records. Counts only, with no learner names. Refunded, disputed and revoked
+          enrolments are left out.
+        </p>
+      </div>
 
       {metrics === null ? (
         <p

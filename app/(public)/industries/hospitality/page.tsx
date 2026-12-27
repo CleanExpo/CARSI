@@ -119,7 +119,7 @@ const whyCards = [
 
 export default async function HospitalityIndustryPage() {
   return (
-    <IndustryPageLayout slug="hospitality">
+    <IndustryPageLayout>
       <FAQSchema questions={faqs} />
       <IndustryHero
         icon={Hotel}

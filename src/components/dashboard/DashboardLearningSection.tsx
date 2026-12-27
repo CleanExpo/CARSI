@@ -11,13 +11,9 @@ import type { OnboardingProgramRow } from '@/lib/server/onboarding-programs';
 import { CecRenewalFigure, CecRenewalStatus } from '@/components/lms/CecRenewalStatus';
 import { renewalProgress } from '@/lib/renewal-progress';
 import { isEnrollmentCompleted } from '@/lib/lms/enrollment-completion';
-import { LearnerJourneyEmptyGuidance } from '@/components/lms/LearnerJourneyEmptyGuidance';
 import { LearnerLearningJourneyPanel } from '@/components/lms/LearnerLearningJourneyPanel';
 import { hasLearnerJourneyContent } from '@/lib/lms/learner-journey-content';
 import type { LearnerLearningJourneyPayload } from '@/types/learner-learning-journey';
-import { MemberIncludedCoursesRail } from '@/components/membership/MemberIncludedCoursesRail';
-import { MemberLearningValueBanner } from '@/components/membership/MemberLearningValueBanner';
-import type { MemberCatalogueSnapshot } from '@/types/member-catalogue-snapshot';
 import type { RenewalCourseSuggestion, RenewalSummaryPayload } from '@/types/renewal';
 
 function greetingForHour(hour: number): string {
@@ -262,8 +258,6 @@ export function DashboardLearningSection({
   streakDays = 0,
   renewal = null,
   learningJourney = null,
-  memberSnapshot = null,
-  membership = null,
 }: {
   claims: SessionClaims | null;
   summary: LearnerDashboardSummary | null;
@@ -282,17 +276,9 @@ export function DashboardLearningSection({
   /** Cycle-aware renewal summary (GP-655); without it the card shows a labelled lifetime total. */
   renewal?: RenewalSummaryPayload | null;
   learningJourney?: LearnerLearningJourneyPayload | null;
-  memberSnapshot?: MemberCatalogueSnapshot | null;
-  membership?: {
-    status: string | null;
-    reason: 'active' | 'grace' | 'lapsed' | 'none' | 'unknown';
-    cancelAtPeriodEnd: boolean;
-  } | null;
 }) {
   const firstName = claims?.full_name?.trim().split(/\s+/)[0] || 'Learner';
-  const isMember = Boolean(memberSnapshot && membership);
   const enrollments = summary?.enrollments ?? [];
-  const enrolledSlugs = enrollments.map((e) => e.course_slug);
   const completed = enrollments.filter((e) => isEnrollmentCompleted(e.status));
   const inProgress = enrollments.filter((e) => !isEnrollmentCompleted(e.status));
   const certificates = completed.filter((e) => e.certificate_issued_at);
@@ -322,9 +308,7 @@ export function DashboardLearningSection({
             {greetingForHour(hour)}, {firstName}
           </h1>
           <p className={`mt-3 max-w-xl text-[15px] leading-6 ${muted}`}>
-            {isMember
-              ? 'Your membership includes the full catalogue — continue learning or enrol another course at no extra cost.'
-              : 'Continue your learning journey with CARSI.'}
+            Continue your learning journey with CARSI.
           </p>
         </div>
         <p
@@ -345,10 +329,6 @@ export function DashboardLearningSection({
         <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
           Your course progress could not be loaded.
         </div>
-      ) : null}
-
-      {isMember && memberSnapshot && membership ? (
-        <MemberLearningValueBanner snapshot={memberSnapshot} membership={membership} density="home" />
       ) : null}
 
       <div className="w-full">
@@ -410,10 +390,6 @@ export function DashboardLearningSection({
           />
         ) : null}
       </div>
-
-      {isMember && memberSnapshot ? (
-        <MemberIncludedCoursesRail snapshot={memberSnapshot} enrolledSlugs={enrolledSlugs} />
-      ) : null}
 
       {previewCourses.length > 0 ? (
         <section className="w-full">
@@ -535,8 +511,6 @@ export function DashboardLearningSection({
             className="border-0 bg-transparent p-0 shadow-none ring-0"
           />
         </section>
-      ) : dbConfigured && enrollments.length === 0 ? (
-        <LearnerJourneyEmptyGuidance />
       ) : null}
 
       {recommended.length > 0 ? (

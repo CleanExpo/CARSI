@@ -11,23 +11,22 @@ import {
 import { IndustryRecommendedCourses } from '@/components/industries/IndustryRecommendedCourses';
 import { FAQSchema } from '@/components/seo/JsonLd';
 import { industryBundlePriceLabel } from '@/lib/lms/pricing-tiers';
-import { buildIndustryMetadata } from '@/lib/marketing/industry-metadata';
 
 import { IICRC_APPROVED_CEC_PROVIDER } from '@/lib/iicrc/approved-wording';
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = buildIndustryMetadata(
-  'museums-cultural',
-  'Museums & Cultural Institutions Restoration Training',
-  'Heritage preservation and artifact protection training for Australian museums, galleries, and cultural institutions. Mould remediation, water damage restoration and structural drying courses for climate-controlled environments.',
-  [
+export const metadata: Metadata = {
+  title: 'Museums & Cultural Institutions Restoration Training',
+  description:
+    'Heritage preservation and artifact protection training for Australian museums, galleries, and cultural institutions. Mould remediation, water damage restoration and structural drying courses for climate-controlled environments.',
+  keywords: [
     'museum restoration training Australia',
     'heritage preservation restoration',
     'artifact protection water damage',
     'mould remediation museum',
     'cultural institution restoration training',
-  ]
-);
+  ],
+};
 
 // ---------------------------------------------------------------------------
 // Page Configuration
@@ -99,7 +98,7 @@ const whyCards = [
 
 export default async function MuseumsCulturalIndustryPage() {
   return (
-    <IndustryPageLayout slug="museums-cultural">
+    <IndustryPageLayout>
       <FAQSchema questions={faqs} />
       <IndustryHero
         icon={Landmark}

@@ -10,8 +10,6 @@ import { listOnboardingProgramsForUser } from '@/lib/server/onboarding-programs'
 import { getLearnerLearningJourney } from '@/lib/server/learner-learning-journey';
 import { getRenewalSummaryForStudent } from '@/lib/server/renewal-summary';
 import type { LearnerLearningJourneyPayload } from '@/types/learner-learning-journey';
-import { getEntitlements } from '@/lib/server/entitlements';
-import { getMemberCatalogueSnapshotForUser } from '@/lib/server/member-catalogue-snapshot';
 import { getServerSessionClaims } from '@/lib/server/session-server';
 
 export const dynamic = 'force-dynamic';
@@ -51,12 +49,6 @@ export default async function DashboardPage() {
     }
   }
 
-  const entitlements = userId && dbConfigured ? await getEntitlements(userId) : null;
-  const memberSnapshot =
-    userId && dbConfigured && entitlements?.hasActiveMembership
-      ? await getMemberCatalogueSnapshotForUser(userId)
-      : null;
-
   return (
     <DashboardLearningSection
       claims={claims}
@@ -69,16 +61,6 @@ export default async function DashboardPage() {
       streakDays={streakDays}
       renewal={renewal}
       learningJourney={learningJourney}
-      memberSnapshot={memberSnapshot}
-      membership={
-        entitlements?.hasActiveMembership
-          ? {
-              status: entitlements.status,
-              reason: entitlements.reason,
-              cancelAtPeriodEnd: entitlements.cancelAtPeriodEnd,
-            }
-          : null
-      }
     />
   );
 }

@@ -1,7 +1,6 @@
 import { SkipToMain } from '@/components/a11y/SkipToMain';
 import { DashboardLightTheme } from '@/components/dashboard/DashboardLightTheme';
 import { DashboardMobileNav } from '@/components/layout/DashboardMobileNav';
-import { LearnerContextualNavProvider } from '@/components/layout/LearnerContextualNavProvider';
 import { LMSContextPanel } from '@/components/layout/LMSContextPanel';
 import { PageTransition } from '@/components/layout/PageTransition';
 import FloatingChatGate from '@/components/lms/FloatingChatGate';
@@ -14,7 +13,6 @@ export const dynamic = 'force-dynamic';
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (
-    <LearnerContextualNavProvider>
     <div
       className="relative flex h-screen max-h-[100dvh] w-full max-w-[100vw] overflow-hidden"
       style={{ background: '#f6f8fb' }}
@@ -40,6 +38,5 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       <OnboardingCheck />
       <FloatingChatGate />
     </div>
-    </LearnerContextualNavProvider>
   );
 }

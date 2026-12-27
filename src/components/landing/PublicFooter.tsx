@@ -13,7 +13,6 @@ import { CARSI_ENTITY, postalAddressLine } from '@/lib/seo/carsi-entity';
 import { AcronymTooltip } from '@/components/ui/AcronymTooltip';
 import { CARSI_SOCIAL_PROFILES } from '@/lib/brand/social-profiles';
 
-import { YEARLY_MEMBERSHIP_HREF, YEARLY_MEMBERSHIP_NAV_LABEL } from '@/lib/membership-marketing';
 import { CARSI_PROVIDER_STATUS } from '@/lib/iicrc/approved-wording';
 /**
  * Shared public footer. Design-led site closure with full platform navigation.
@@ -29,7 +28,6 @@ const industries = [
 
 const platformLinks = [
   { label: 'Courses', href: '/courses' },
-  { label: YEARLY_MEMBERSHIP_NAV_LABEL, href: YEARLY_MEMBERSHIP_HREF },
   { label: 'Pathways', href: '/pathways' },
   { label: 'Training costs', href: '/restoration-training-cost-australia' },
   { label: 'CARSI Roadshow', href: '/events/ccw-roadshow' },

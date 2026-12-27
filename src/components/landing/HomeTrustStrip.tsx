@@ -15,18 +15,12 @@ const spring = { type: 'spring' as const, stiffness: 120, damping: 22 };
  * Slim proof strip. Typographic metrics with a hairline top and bottom, no
  * cards. Sits directly under the hero and carries the trust signal.
  */
-export function HomeTrustStrip({
-  stats,
-  innerClassName = PUBLIC_SHELL_INNER_CLASS,
-}: {
-  stats: Stat[];
-  innerClassName?: string;
-}) {
+export function HomeTrustStrip({ stats }: { stats: Stat[] }) {
   const reduceMotion = useReducedMotion();
 
   return (
     <section aria-label="CARSI at a glance" className="relative border-y border-slate-200/70 bg-white">
-      <div className={`${innerClassName} py-8 md:py-10`}>
+      <div className={`${PUBLIC_SHELL_INNER_CLASS} py-8 md:py-10`}>
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4 sm:gap-x-0">
             {stats.map((stat, i) => (

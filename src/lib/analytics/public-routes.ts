@@ -42,7 +42,6 @@ export const PUBLIC_ROUTES: readonly string[] = [
   '/iicrc-cec-courses',
   '/iicrc-cec-hours-online-australia',
   '/mcp-server',
-  '/membership',
   '/membership/enrol',
   '/industries',
   '/industries/aged-care',

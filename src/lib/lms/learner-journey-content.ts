@@ -7,7 +7,6 @@ export function hasLearnerJourneyContent(journey: LearnerLearningJourneyPayload)
     journey.skill_gaps.length > 0 ||
     Boolean(journey.pathway_next) ||
     journey.course_recommendations.length > 0 ||
-    journey.milestones.length > 0 ||
     Boolean(journey.headline?.trim())
   );
 }

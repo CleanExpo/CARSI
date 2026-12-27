@@ -98,7 +98,7 @@ const whyCards = [
 
 export default async function GymsFitnessIndustryPage() {
   return (
-    <IndustryPageLayout slug="gyms-fitness">
+    <IndustryPageLayout>
       <FAQSchema questions={faqs} />
       <IndustryHero
         icon={Activity}
