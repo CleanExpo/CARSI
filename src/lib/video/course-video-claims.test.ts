@@ -61,22 +61,29 @@ async function pageHtml() {
   return renderToStaticMarkup(await CourseDetailPage({ params: Promise.resolve({ slug: SLUG }) }));
 }
 
-/** Every path that can put a course video in front of a visitor, given what is stored. */
-const PATHS: Record<string, (stored: unknown) => Promise<string>> = {
-  'course page, from the database': async (stored) => {
-    findFirst.mockResolvedValue(row(stored));
-    return pageHtml();
-  },
-  'course API': async (stored) => {
-    findFirst.mockResolvedValue(row(stored));
-    const response = await courseApi(new NextRequest('https://carsi.com.au/api'), {
-      params: Promise.resolve({ slug: SLUG }),
-    });
-    expect(response.status).toBe(200);
-    return JSON.stringify(await response.json());
-  },
-};
-const showsVideo = (output: string) => /<iframe|<video|VideoObject|"intro_video_url":"/.test(output);
+/** What the course page gives a visitor (the player) and a search engine (the data), separately. */
+async function coursePage(stored: unknown) {
+  findFirst.mockResolvedValue(row(stored));
+  const html = await pageHtml();
+  const data = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)]
+    .map((match) => JSON.parse(match[1]))
+    .filter((schema) => schema['@type'] === 'VideoObject');
+  return {
+    html,
+    players: [...html.matchAll(/<(?:iframe|video)\b[^>]*?\ssrc="([^"]*)"/g)].map((match) => match[1].replace(/&amp;/g, '&')),
+    playerTags: (html.match(/<(?:iframe|video)\b/g) ?? []).length,
+    dataUrls: data.map((schema) => schema.url),
+  };
+}
+
+async function courseApiVideo(stored: unknown) {
+  findFirst.mockResolvedValue(row(stored));
+  const response = await courseApi(new NextRequest('https://carsi.com.au/api'), {
+    params: Promise.resolve({ slug: SLUG }),
+  });
+  expect(response.status).toBe(200);
+  return (await response.json()).intro_video_url;
+}
 
 beforeEach(() => {
   process.env.DATABASE_URL = 'postgres://test:test@127.0.0.1:5432/test';
@@ -89,28 +96,45 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe.each(Object.entries(PATHS))('%s', (name, output) => {
-  it('shows every cleared video', async () => {
-    expect(clear.length).toBeGreaterThan(0);
-    for (const url of clear.flatMap((v) => v.urls)) {
-      const shown = await output(url);
-      expect(showsVideo(shown), url).toBe(true);
-      expect(shown, url).toContain(url.replace('https://www.youtube.com/watch?v=', ''));
+/** Where the page's player must point for a listed address. */
+const playerFor = (url: string) =>
+  url.replace(/^https:\/\/www\.youtube\.com\/watch\?v=(.+)$/, 'https://www.youtube-nocookie.com/embed/$1?rel=0&modestbranding=1');
+
+describe('every cleared video shows', () => {
+  const urls = clear.flatMap((v) => v.urls);
+
+  it('in the player, and in the data for search engines', async () => {
+    expect(urls.length).toBeGreaterThan(0);
+    for (const url of urls) {
+      const { players, playerTags, dataUrls } = await coursePage(url);
+      expect(players, url).toEqual([playerFor(url)]);
+      expect(playerTags, url).toBe(1);
+      expect(dataUrls, url).toEqual([url]);
     }
   });
 
-  it('shows no withheld video', async () => {
-    expect(withheld.length).toBeGreaterThanOrEqual(50);
-    for (const url of withheld.flatMap((v) => v.urls)) expect(showsVideo(await output(url)), url).toBe(false);
+  it('in the course API', async () => {
+    for (const url of urls) expect(await courseApiVideo(url)).toBe(url);
+  });
+});
+
+describe.each([
+  ['withheld', withheld.flatMap((v) => v.urls) as unknown[]],
+  ['not exactly on the list', NOT_LISTED],
+])('no video that is %s shows', (_, values) => {
+  it('in the player or the data: the page shows the course picture', async () => {
+    expect(values.length).toBeGreaterThanOrEqual(26);
+    for (const stored of values) {
+      const { html, playerTags, dataUrls } = await coursePage(stored);
+      expect(playerTags, String(stored)).toBe(0);
+      expect(dataUrls, String(stored)).toEqual([]);
+      expect(html, String(stored)).toContain(`<img src="${PICTURE}"`);
+      expect(html).not.toContain('2Q2ZKFMMMKc');
+    }
   });
 
-  it('shows nothing that is not exactly on the list', async () => {
-    for (const stored of NOT_LISTED) {
-      const shown = await output(stored);
-      expect(showsVideo(shown), String(stored)).toBe(false);
-      expect(shown).not.toContain('2Q2ZKFMMMKc');
-      if (name.startsWith('course page')) expect(shown).toContain(`<img src="${PICTURE}"`);
-    }
+  it('in the course API', async () => {
+    for (const stored of values) expect(await courseApiVideo(stored), String(stored)).toBeNull();
   });
 });
 
