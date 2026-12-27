@@ -87,8 +87,15 @@ npm run db:seed-quizzes -- --slug=<slug> --dry-run   # preview
 npm run db:seed-quizzes -- --slug=<slug>             # apply for that course only
 ```
 
-Repo check (no DB): `npm run check:water-go-live`. After seed, live probe:
-`npm run check:water-go-live:live`.
+Repo checks (no DB):
+
+- **Every slug:** `npm run db:seed-quizzes -- --slug=<slug> --dry-run` (must list every quiz; exit 0).
+- **Release set alignment:** `npm run check:course-quiz-catalog` (quiz lessons, `meta.quizFile`, `QUIZ_FILES`, draft status).
+- **Water Restoration Practitioner only:** `npm run check:water-go-live`.
+
+After seed, live probe (HTTP): `npm run check:water-go-live:live` applies only to
+`water-damage-restoration-fundamentals`. Other courses: open `https://carsi.com.au/courses/<slug>`
+manually (step 4).
 
 **4. Check the live page**: `https://carsi.com.au/courses/<slug>` shows the expected title,
 price and module count, plus the "CARSI-issued credential, not an IICRC certification" line.
