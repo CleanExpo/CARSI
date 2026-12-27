@@ -847,8 +847,8 @@ function CourseEditorFormContent({ courseId }: { courseId?: string }) {
                   aria-describedby="intro-video-url-help"
                 />
                 <p id="intro-video-url-help" className="text-xs text-white/50">
-                  A new video appears on the course page once its wording has been reviewed. Until
-                  then the page shows the course picture.
+                  The course page plays a video only when its wording has been reviewed and this exact
+                  address is on the approved list. Until then it shows the course picture.
                 </p>
               </div>
 
