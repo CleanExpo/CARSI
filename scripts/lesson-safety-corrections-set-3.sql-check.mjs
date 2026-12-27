@@ -32,21 +32,6 @@ const TARGETS = [
     'introduction-to-water-damage-in-commercial-buildings',
     '1a5b1f1d-5a2b-45d6-a6b9-84c1ef15b510',
   ],
-  [
-    'M1',
-    'air-quality-and-odour-identification-and-deodorisation-essentials',
-    '95e1583f-a023-4e6e-bcc5-8855b1aa9cf2',
-  ],
-  [
-    'M1',
-    'air-quality-and-odour-identification-and-deodorisation-essentials',
-    '95e1583f-a023-4e6e-bcc5-8855b1aa9cf2',
-  ],
-  [
-    'M2',
-    'using-air-scrubbers-and-afds-to-improve-job-site-air-quality',
-    '2735b2fa-2bac-4276-a54a-acf6a59a83f8',
-  ],
   ['M3', 'level-1-mould-remediation-2cc96b85', '94c2dca9-6ad4-4139-88c3-1fd74d5b772f'],
   ['M3', 'level-2-mould-remediation-30ee3492', 'f8cf073e-2a54-45d5-ab70-c2d5dcc52534'],
   ['M3', 'level-2-mould-remediation-30ee3492', 'f8cf073e-2a54-45d5-ab70-c2d5dcc52534'],
@@ -60,7 +45,7 @@ const seedFile = JSON.parse(readFileSync(`data/seed/${QUIZ_COURSE}-quiz.json`, '
 const passages = (sql) =>
   [
     ...sql.matchAll(
-      /\(\s*'([EM]\d)',\s*'([a-z0-9-]+)',\s*'([0-9a-f-]{36})'::uuid,\s*\$t\$([\s\S]*?)\$t\$,\s*\$t\$([\s\S]*?)\$t\$\)/g
+      /\(\s*'([A-Z]\d+)',\s*'([a-z0-9-]+)',\s*'([0-9a-f-]{36})'::uuid,\s*\$t\$([\s\S]*?)\$t\$,\s*\$t\$([\s\S]*?)\$t\$\)/g
     ),
   ].map(([, ref, slug, module, from, to]) => ({ ref, slug, module, from, to }));
 const questionPairs = (sql) =>
@@ -172,6 +157,23 @@ expect(
   '19 is the exact inverse of 10',
   passages(back).reverse(),
   rows.map((r) => ({ ...r, from: r.to, to: r.from }))
+);
+// Files 10 and 14 run first. A passage they already replace would no longer be there for 18 to find.
+const earlier = [
+  'db/ops/write/10-lesson-safety-corrections.sql',
+  'db/ops/write/14-lesson-safety-corrections-set-2.sql',
+].flatMap((file) => passages(readFileSync(file, 'utf8')).map((r) => ({ ...r, file })));
+expect('the earlier files were read', earlier.length > 40);
+expect(
+  '18 leaves alone every passage an earlier file has already corrected',
+  rows
+    .filter((r) =>
+      earlier.some(
+        (e) => e.module === r.module && (e.from.includes(r.from) || r.from.includes(e.from))
+      )
+    )
+    .map((r) => `${r.ref} ${r.from}`),
+  []
 );
 expect(
   '18 changes one quiz question',
