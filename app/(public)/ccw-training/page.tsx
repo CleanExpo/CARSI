@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 
 import { CcwBusinessCoachingClient } from '@/components/ccw/CcwBusinessCoachingClient';
-import { PUBLIC_SHELL_INNER_CLASS } from '@/components/landing/public-shell-width';
+import { PUBLIC_PREMIUM_CONTENT_CLASS } from '@/components/landing/public-shell-width';
 import { BusinessOffersCompare } from '@/components/marketing/BusinessOffersCompare';
 import {
   carsiCoachingMonthlyPath,
@@ -59,7 +59,7 @@ export default function CcwTrainingPage() {
         <BusinessOffersCompare
           offers={getBusinessOffers()}
           currentId="business-coaching"
-          className={PUBLIC_SHELL_INNER_CLASS}
+          className={PUBLIC_PREMIUM_CONTENT_CLASS}
         />
       </div>
       <CcwFreeTools />
