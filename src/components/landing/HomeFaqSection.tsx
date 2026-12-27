@@ -114,8 +114,10 @@ export function HomeFaqSection({
   faqs,
   title = 'Questions technicians ask before enrolling',
   lead = 'Straight answers about CECs, pacing, industries, and in-person events. If anything is still unclear, message CARSI support any time.',
+  innerClassName,
 }: {
   faqs: Faq[];
+  innerClassName?: string;
   title?: string;
   lead?: string;
 }) {
@@ -141,7 +143,7 @@ export function HomeFaqSection({
         </div>
       </div>
 
-      <div className={`relative ${PUBLIC_SHELL_INNER_CLASS}`}>
+      <div className={`relative ${innerClassName ?? PUBLIC_SHELL_INNER_CLASS}`}>
         <div className="grid gap-12 lg:grid-cols-[minmax(260px,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <p className={LANDING_EYEBROW_CLASS}>Frequently asked</p>
