@@ -61,7 +61,7 @@
           "sourceRef": "M2 — Infrared Camera Technologies: Sensor Resolution Factors"
         },
         {
-          "questionText": "How does thermography help locate hidden leak sources behind or beneath structures?",
+          "questionText": "How does thermography help you narrow down where water is coming in?",
           "options": [
             "Through differential temperature analysis, denoting areas cooler than expected",
             "By measuring the surface hardness of building materials",
@@ -70,7 +70,7 @@
           ],
           "correctIndex": 0,
           "points": 1,
-          "sourceRef": "M3 — Moisture Detection Applications: Locating Hidden Leak Sources"
+          "sourceRef": "M3 — Moisture Detection Applications: Narrowing down where water comes in"
         },
         {
           "questionText": "How is even heat-drying across an enclosed restorative chamber best verified over time?",
@@ -102,7 +102,7 @@
             "X-ray scanners and ultrasound imaging",
             "Visible-light cameras used on their own",
             "Emissivity calibration cards used in isolation",
-            "Moisture meters, hygrometers and tracer dyes"
+            "Moisture meters and hygrometers"
           ],
           "correctIndex": 3,
           "points": 1,

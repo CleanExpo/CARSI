@@ -1,10 +1,11 @@
--- CARSI · 18 · CHANGES DATA · Correct switchboard, respirator and mould product wording in eleven courses
+-- CARSI · 18 · CHANGES DATA · Correct switchboard, respirator and mould product wording in nine courses
 -- Database: DigitalOcean managed Postgres "carsi-db".
--- Reference numbers (E1 to E6 and M1 to M4) match the founder's review document, "lesson corrections, set 3".
+-- Reference numbers (E1 to E6, M3 and M4) match the founder's review document, "lesson corrections, set 3".
+-- M1 and M2 are not here: file 10 already corrected those passages. Run this after files 10 and 14.
 -- Undo: run db/ops/write/19-revert-lesson-safety-corrections-set-3.sql.
 -- Keep these courses closed in the course editor while this runs: a form opened before the run
 -- and saved after it would put the earlier wording back.
--- Changes only lms_lessons.content_body (19 passages in 14 lessons) and one question in
+-- Changes only lms_lessons.content_body (16 passages in 12 lessons) and one question in
 -- the introduction-to-water-extraction-methods knowledge check. No course hours, credits, enrolment,
 -- attempt or learner progress row is touched, and the question id stays the same.
 -- All-or-nothing: every module must hold one lesson with the old passage exactly once and its
@@ -58,15 +59,6 @@ BEGIN
       ('E6', 'introduction-to-water-damage-in-commercial-buildings', '1a5b1f1d-5a2b-45d6-a6b9-84c1ef15b510'::uuid,
        $t$not a substitute for isolating the supply at the board before you work$t$,
        $t$not a substitute for having a licensed electrician isolate the supply and confirm it is off before you work$t$),
-      ('M1', 'air-quality-and-odour-identification-and-deodorisation-essentials', '95e1583f-a023-4e6e-bcc5-8855b1aa9cf2'::uuid,
-       $t$an N95 respirator or better,$t$,
-       $t$a P2 respirator or better,$t$),
-      ('M1', 'air-quality-and-odour-identification-and-deodorisation-essentials', '95e1583f-a023-4e6e-bcc5-8855b1aa9cf2'::uuid,
-       $t$If you are running ozone or working with strong deodorising agents, step that up to a full-face respirator.$t$,
-       $t$A P2 respirator stops particles, not gases or vapours. For strong deodorising agents, use the respirator and cartridge named on the product's safety data sheet. Nobody goes into a space while it is being treated with ozone, whatever respirator they have. Afterwards, keep everyone out until the space has been aired and a calibrated ozone meter, read from the doorway, shows less than 0.1 ppm.$t$),
-      ('M2', 'using-air-scrubbers-and-afds-to-improve-job-site-air-quality', '2735b2fa-2bac-4276-a54a-acf6a59a83f8'::uuid,
-       $t$your N95 or P100 respirator fitted and sealed,$t$,
-       $t$your P2 or higher respirator fitted and sealed,$t$),
       ('M3', 'level-1-mould-remediation-2cc96b85', '94c2dca9-6ad4-4139-88c3-1fd74d5b772f'::uuid,
        $t$a P2 or N95 respirator fitted and checked,$t$,
        $t$a P2 respirator, fitted and checked,$t$),
@@ -95,7 +87,6 @@ BEGIN
   PERFORM 1 FROM lms_courses
     WHERE slug IN (
       'air-movers-for-professional-restoration-specs-selection-on-site-assessment',
-      'air-quality-and-odour-identification-and-deodorisation-essentials',
       'introduction-to-iaq-and-mould',
       'introduction-to-water-damage-in-commercial-buildings',
       'introduction-to-water-extraction-methods',
@@ -103,7 +94,6 @@ BEGIN
       'level-1-mould-remediation-2cc96b85',
       'level-2-mould-remediation-30ee3492',
       'risk-assessment-course',
-      'using-air-scrubbers-and-afds-to-improve-job-site-air-quality',
       'water-damage-essentials'
     ) ORDER BY slug FOR UPDATE;
 
