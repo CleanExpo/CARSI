@@ -3,6 +3,8 @@
 import { BookOpen, Check, ChevronRight, Layers } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
+import { learnWs } from '@/lib/lms/learn-workspace-ui';
+import { cn } from '@/lib/utils';
 
 export interface LearnModuleOverviewLesson {
   id: string;
@@ -37,11 +39,12 @@ export function LearnModuleOverview({
   const done = module.lessons.filter((l) => l.completed).length;
   const firstIncomplete = module.lessons.find((l) => !l.completed);
   const ctaTarget = firstIncomplete ?? module.lessons[0];
+  const modulePct = total > 0 ? Math.round((done / total) * 100) : 0;
 
   return (
-    <div className="space-y-8">
+    <div className="w-full space-y-6">
       <nav
-        className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500"
+        className="flex flex-wrap items-center gap-2 text-xs text-slate-500"
         aria-label="Breadcrumb"
       >
         <span className="truncate">{courseTitle}</span>
@@ -51,84 +54,113 @@ export function LearnModuleOverview({
         </span>
       </nav>
 
-      <header className="learner-home-surface learner-home-surface--hero learner-home-card relative overflow-hidden rounded-[1.25rem] p-8 sm:p-10">
-        <div className="relative flex flex-col gap-4">
-          <div className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold tracking-wider text-sky-200 uppercase">
-            <Layers className="h-3.5 w-3.5" aria-hidden />
-            Module overview
+      <header
+        className={cn(
+          learnWs.lessonCard,
+          'relative border-sky-100/80 bg-gradient-to-br from-sky-50/90 via-white to-indigo-50/20 p-8 sm:p-11 lg:p-14'
+        )}
+      >
+        <div aria-hidden className={learnWs.lessonCardAccent} />
+        <div className="relative flex w-full flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="min-w-0 flex-1 space-y-4">
+            <div className="inline-flex w-fit items-center gap-2 rounded-full border border-sky-200/80 bg-white px-3 py-1 text-[11px] font-semibold tracking-wider text-[#146fc2] uppercase shadow-sm">
+              <Layers className="h-3.5 w-3.5" aria-hidden />
+              Module overview
+            </div>
+            <h1 className="text-3xl font-semibold tracking-tight text-balance text-slate-900 sm:text-4xl">
+              {module.title}
+            </h1>
+            <p className="max-w-3xl text-base leading-relaxed text-slate-600">
+              Review what this module covers, then work through each lesson in order. Progress saves
+              automatically as you complete items.
+            </p>
+            <div className="max-w-xl">
+              <div className="mb-1.5 flex justify-between text-[10px] font-semibold tracking-wide text-slate-400 uppercase">
+                <span>Module completion</span>
+                <span className="text-slate-600 tabular-nums">
+                  {done}/{total} lessons
+                </span>
+              </div>
+              <div className="h-2 overflow-hidden rounded-full bg-slate-200/80">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-[#2490ed] to-emerald-400 transition-[width] duration-500"
+                  style={{ width: `${modulePct}%` }}
+                />
+              </div>
+            </div>
           </div>
-          <h1 className="text-balance text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-            {module.title}
-          </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-slate-300/80">
-            This section is your landing page for the module: review what you will cover, then open
-            lessons in order. Each module has at least this overview screen plus your lesson
-            content—so navigation always feels structured and readable.
-          </p>
-          <div className="flex flex-wrap gap-4 pt-2 text-sm">
-            <div className="learner-home-inset px-4 py-2.5">
-              <p className="text-[10px] font-semibold tracking-wider text-slate-300 uppercase">
-                Lessons
-              </p>
-              <p className="mt-0.5 font-mono text-lg text-white">{total}</p>
-            </div>
-            <div className="learner-home-inset px-4 py-2.5">
-              <p className="text-[10px] font-semibold tracking-wider text-slate-300 uppercase">
-                Completed in module
-              </p>
-              <p className="mt-0.5 font-mono text-lg text-emerald-300">
-                {done} / {total}
-              </p>
-            </div>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <Stat label="Lessons" value={String(total)} />
+            <Stat label="Completed" value={`${done}/${total}`} accent />
           </div>
-          {ctaTarget ? (
-            <div className="pt-2">
-              <Button
-                type="button"
-                className="rounded-full bg-white px-5 text-slate-950 hover:bg-sky-50"
-                onClick={() => onSelectLesson(ctaTarget.id)}
-              >
-                {firstIncomplete ? 'Continue to next lesson' : 'Review first lesson'}
-              </Button>
-            </div>
-          ) : null}
         </div>
+        {ctaTarget ? (
+          <div className="relative mt-8 border-t border-slate-200/80 pt-6">
+            <Button
+              type="button"
+              size="lg"
+              className="rounded-full bg-[#146fc2] px-8 text-white shadow-sm hover:bg-[#0f5fa8]"
+              onClick={() => onSelectLesson(ctaTarget.id)}
+            >
+              {firstIncomplete ? 'Continue to next lesson' : 'Review first lesson'}
+            </Button>
+          </div>
+        ) : null}
       </header>
 
-      <section className="learner-home-surface learner-home-card rounded-[1.25rem] p-6 sm:p-8">
-        <div className="flex items-center gap-2 text-white">
-          <BookOpen className="h-5 w-5 text-sky-300" aria-hidden />
-          <h2 className="text-lg font-semibold">Lessons in this module</h2>
+      <section className={cn(learnWs.lessonCard, 'relative w-full p-6 sm:p-10 lg:p-12')}>
+        <div aria-hidden className={learnWs.lessonCardAccent} />
+        <div className="relative flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2 text-slate-900">
+            <BookOpen className="h-5 w-5 text-[#146fc2]" aria-hidden />
+            <h2 className="text-xl font-semibold">Lessons in this module</h2>
+          </div>
+          <p className="text-sm text-slate-500">Select any lesson to open the reader.</p>
         </div>
-        <p className="mt-2 text-sm text-slate-300/80">
-          Select a lesson to open it in the reader. Your progress is saved as you complete each one.
-        </p>
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+        <ul className="relative mt-8 grid w-full gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {module.lessons.map((les, i) => (
-            <li key={les.id}>
+            <li key={les.id} className="min-w-0">
               <button
                 type="button"
                 onClick={() => onSelectLesson(les.id)}
-                className="learner-home-inset flex w-full items-start gap-3 rounded-xl p-4 text-left transition hover:border-sky-200/30"
+                className="group flex h-full w-full flex-col rounded-2xl border border-slate-200/90 bg-gradient-to-b from-white to-slate-50/80 p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-sky-200 hover:shadow-md"
               >
-                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/10 font-mono text-xs text-sky-100">
-                  {i + 1}
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="flex items-start justify-between gap-2">
-                    <span className="font-medium leading-snug text-white">{les.title}</span>
-                    {les.completed ? (
-                      <Check className="h-4 w-4 shrink-0 text-emerald-300" aria-label="Completed" />
-                    ) : null}
+                <div className="mb-3 flex items-center justify-between gap-2">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-sky-50 font-mono text-sm font-semibold text-[#146fc2] ring-1 ring-sky-100">
+                    {i + 1}
                   </span>
-                  <span className="mt-1 block text-xs text-slate-400">Lesson {i + 1}</span>
-                </span>
-                <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-slate-500" aria-hidden />
+                  {les.completed ? (
+                    <Check className="h-5 w-5 text-emerald-600" aria-label="Completed" />
+                  ) : (
+                    <ChevronRight
+                      className="h-5 w-5 text-slate-300 transition group-hover:text-[#146fc2]"
+                      aria-hidden
+                    />
+                  )}
+                </div>
+                <span className="leading-snug font-medium text-slate-900">{les.title}</span>
+                <span className="mt-2 text-xs text-slate-400">Lesson {i + 1}</span>
               </button>
             </li>
           ))}
         </ul>
       </section>
+    </div>
+  );
+}
+
+function Stat({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
+  return (
+    <div className="min-w-[7rem] rounded-2xl border border-slate-200/80 bg-white px-5 py-3.5 shadow-sm">
+      <p className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">{label}</p>
+      <p
+        className={cn(
+          'mt-1 font-mono text-2xl font-semibold tabular-nums',
+          accent ? 'text-emerald-600' : 'text-slate-900'
+        )}
+      >
+        {value}
+      </p>
     </div>
   );
 }
