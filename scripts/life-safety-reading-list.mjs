@@ -20,7 +20,10 @@ import { appendFileSync } from 'node:fs';
 
 import { isEntryPoint } from './lib/is-entry-point.mjs';
 
-/** Broad on purpose: a passage listed for no reason costs a glance, a missed one can cost a life. */
+/**
+ * Broad on purpose: a passage listed for no reason costs a glance, a missed one can cost a life.
+ * Every pattern ignores capitals, so "co-worker" is listed along with "CO alarm".
+ */
 export const TOPICS = [
   [
     'Power',
@@ -28,7 +31,7 @@ export const TOPICS = [
   ],
   [
     'Engines, heaters and carbon monoxide',
-    /carbon monoxide|\bCO\b(?!2)|generator|\b(petrol|diesel|propane|LPG|butane)\b|gas heat|direct[- ]fired|indirect[- ]fired|exhaust|truck-?mount/,
+    /carbon monoxide|\bCO\b(?!2)|generator|\b(petrol|diesel|propane|LPG|butane)\b|gas heat|direct[- ]fired|indirect[- ]fired|exhaust|truck-?mount/i,
   ],
   ['Ozone and hydroxyl', /\bozone\b|hydroxyl/i],
   ['Asbestos', /asbestos/i],

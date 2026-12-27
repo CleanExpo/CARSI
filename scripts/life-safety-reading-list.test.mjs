@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { isCourseText, readingList, render } from './life-safety-reading-list.mjs';
+import { isCourseText, readingList, render, TOPICS } from './life-safety-reading-list.mjs';
 
 const md = (before, after) => readingList([{ file: 'public/courses/x/card.md', before, after }]);
 
@@ -17,6 +17,33 @@ test('every wording that got past the old checker is listed', () => {
     const list = md(null, text);
     assert.equal(list.length, 1, text);
     assert.equal(list[0].passage, text);
+  }
+});
+
+test('capitals never hide a passage, in any topic, whether it is added or removed', () => {
+  const samples = {
+    Power: 'switchboard near the water',
+    'Engines, heaters and carbon monoxide': 'carbon monoxide can kill without warning',
+    'Ozone and hydroxyl': 'ozone was used in this room',
+    Asbestos: 'asbestos may be in the eaves',
+    'Confined spaces and gases': 'confined space under the floor',
+    Chemicals: 'bleach must be kept apart',
+    'Collapse and falls': 'collapse is possible',
+  };
+  assert.deepEqual(
+    Object.keys(samples),
+    TOPICS.map(([name]) => name),
+    'one sample for each topic'
+  );
+  const engines = ['generator in the garage', 'petrol pump outside', 'co alarm in the hall'];
+  for (const lower of [...Object.values(samples), ...engines]) {
+    const sentence = lower[0].toUpperCase() + lower.slice(1);
+    const title = lower.replace(/\b[a-z]/g, (c) => c.toUpperCase());
+    for (const text of [lower, sentence, title, lower.toUpperCase()]) {
+      for (const list of [md(null, text), md(text, null)]) {
+        assert.match(render(list, 1), /\b1 passage\(s\) to read/, text);
+      }
+    }
   }
 });
 
