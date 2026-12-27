@@ -70,32 +70,32 @@
           "explanation": "A closed door is not a containment barrier. A two-stage airlock of overlapping poly lets the tech exit without pushing odour into clean areas."
         },
         {
-          "questionText": "The tenants cannot leave and the odour is widespread but moderate. Which equipment can run in an occupied building at manufacturer settings?",
+          "questionText": "The tenants cannot leave and the odour is widespread but moderate. Which equipment suits a building with people in it?",
           "options": [
-            "Ozone generators",
-            "Thermal foggers",
-            "Solvent-based foggers",
-            "Hydroxyl generators"
+            "An ozone generator",
+            "A thermal fogger",
+            "A solvent-based fogger",
+            "An air scrubber with HEPA and carbon filters"
           ],
           "correctIndex": 3,
           "points": 1,
           "sourceRef": "M3 — Module 3: Air Purification Methods",
-          "sourceQuote": "They produce hydroxyl radicals that oxidise VOC molecules in the air and on surfaces, and because they are safe at manufacturer-specified settings, you can run them in an occupied building.",
-          "explanation": "Hydroxyl generators are safe to run occupied at manufacturer settings. Ozone needs the building fully unoccupied."
+          "sourceQuote": "If the client or tenants cannot leave, use source removal, ventilation and an air scrubber with HEPA and carbon filters.",
+          "explanation": "HEPA filters catch particles and carbon reduces many odour gases, without releasing a treatment chemical. You still need to remove the source. Ozone and fogging need people out."
         },
         {
-          "questionText": "What is the Safe Work Australia workplace exposure standard for ozone that you verify with a calibrated meter?",
+          "questionText": "What is the workplace limit for ozone in Australia, checked with a calibrated ozone meter?",
           "options": [
-            "0.25 ppm TWA",
-            "0.1 ppm TWA",
-            "1 ppm TWA",
-            "10 ppm TWA"
+            "An average of 0.1 ppm over eight hours",
+            "A peak of 0.1 ppm",
+            "A peak of 1 ppm",
+            "An average of 10 ppm over eight hours"
           ],
           "correctIndex": 1,
           "points": 1,
           "sourceRef": "M3 — Module 3: Air Purification Methods",
-          "sourceQuote": "The Safe Work Australia workplace exposure standard for ozone is 0.1 ppm as an eight-hour time-weighted average.",
-          "explanation": "The standard is 0.1 ppm as an eight-hour average, and you confirm it with a meter, not your nose."
+          "sourceQuote": "In Australia, the workplace limit for ozone is a peak of 0.1 ppm.",
+          "explanation": "The limit is a peak, so the reading must not go above it. You check it with a meter, not your nose."
         },
         {
           "questionText": "An assessor asks you to fog a smoke-damaged kitchen today and leave the cleaning for later. What do you say?",

@@ -4,8 +4,7 @@
 Reads  data/courses/<slug>/watch-listen/script.json and say-as.json
 Writes <work>/a/v<lesson>_<scene>.wav, l<lesson>.wav and l<lesson>.json (paragraph times).
 
-Every character uses plan credits, and this voice costs about two credits a character
-with this model. Run --dry-run first to see the estimate; --max-credits stops the run.
+Every character uses plan credits, about one credit each with this model. Run --dry-run first to see the estimate; --max-credits stops the run.
 Finished clips are kept in <work>/clips and reused while their words are unchanged.
 
 Usage: python3 scripts/watch-listen/narrate.py --slug <slug> --work <dir> [--lessons 1 2]
@@ -26,9 +25,10 @@ from pathlib import Path
 
 # "Emily - Australian Female", the voice Margot speaks with in every product.
 VOICE = "p43fx6U8afP2xoq1Ai9f"
-MODEL = "eleven_multilingual_v2"
+# eleven_multilingual_v2 let her accent drift to American r sounds in many passages.
+MODEL, LANGUAGE = "eleven_turbo_v2_5", "en"
 SETTINGS = {"stability": 0.5, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": True}
-CREDITS_PER_CHARACTER = 2.1
+CREDITS_PER_CHARACTER = 1.1
 RATE, PARAGRAPH_GAP = 44100, 0.7
 LOUDNESS = -18.0  # LUFS. Clips arrive up to 9 dB apart, so each is brought to one level.
 ROOT = Path(__file__).resolve().parents[2]
@@ -65,7 +65,7 @@ class Narrator:
             text=True,
         ).stderr
         gain = LOUDNESS - float(re.findall(r"I:\s+(-?[\d.]+) LUFS", report)[-1])
-        level = f"volume={gain:.2f}dB,alimiter=limit=0.89:level=false"
+        level = f"volume={gain:.2f}dB,alimiter=limit=0.79:level=false"
         return subprocess.run(
             ["ffmpeg", "-v", "error", "-i", str(clip), "-af", level, "-ac", "1", "-ar", str(RATE), "-f", "s16le", "-"],
             check=True,
@@ -75,7 +75,7 @@ class Narrator:
     def request(self, text, before, after):
         if not self.key:
             sys.exit("ELEVENLABS_API_KEY is not set")
-        body = {"text": text, "model_id": MODEL, "voice_settings": SETTINGS}
+        body = {"text": text, "model_id": MODEL, "language_code": LANGUAGE, "voice_settings": SETTINGS}
         if before:
             body["previous_text"] = before
         if after:
