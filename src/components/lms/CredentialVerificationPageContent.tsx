@@ -131,6 +131,17 @@ export function CredentialVerificationPageContent({
               : undefined
           }
         />
+        {credential.completed_again_at ? (
+          <p className="mt-3 text-center text-sm text-slate-600">
+            Completed again on{' '}
+            {new Date(credential.completed_again_at).toLocaleDateString('en-AU', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+            })}
+            . The certificate shows the first completion.
+          </p>
+        ) : null}
       </section>
 
       {/* What this credential is — and is not.

@@ -134,7 +134,7 @@ vi.mock('@/lib/prisma', () => ({
 
 // The CEC approvals registry is the only source of "is this a CEC course" (GP-498).
 vi.mock('@/lib/server/course-cec-hours', () => ({
-  resolveLmsCourseCecHours: (course: { slug: string }) => (course.slug === CEC_SLUG ? 4 : null),
+  needsAssessmentForCec: (slug: string) => slug === CEC_SLUG,
 }));
 
 vi.mock('@/lib/server/iicrc-cec-submission', () => ({

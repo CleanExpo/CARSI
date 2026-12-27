@@ -9,7 +9,7 @@ vi.mock('../../../data/seed/cec-approvals.json', () => ({
   default: {
     approvals: [
       { slug: 'submitted-course', status: 'submitted', approvedHours: 1, expiresAt: '2999-01-01' },
-      { slug: 'approved-course', status: 'approved', approvedHours: 1, expiresAt: '2999-01-01' },
+      { slug: 'approved-course', status: 'approved', approvedHours: 1, approvedAt: '2024-01-18', expiresAt: '2999-01-01' },
     ],
   },
 }));

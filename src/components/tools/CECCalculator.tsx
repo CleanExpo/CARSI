@@ -5,7 +5,7 @@ import { Calculator, GraduationCap, BookOpen, Award, ChevronRight, Info } from '
 import Link from 'next/link';
 
 import { IICRC_DISCIPLINE_LONG } from '@/lib/iicrc-discipline-display';
-import { getCecApprovalEntries, isCecApprovalCurrent } from '@/lib/seed/cec-approvals';
+import { cecWindowCovering, getCecApprovalEntries } from '@/lib/seed/cec-approvals';
 import { APPROVED_FOR_IICRC_CECS } from '@/lib/iicrc/approved-wording';
 
 import { Button } from '@/components/ui/button';
@@ -116,8 +116,8 @@ export function approvedCoursesNeeded(
   now: Date = new Date()
 ): { courses: number; enough: boolean; approvedCourses: number } {
   const hours = getCecApprovalEntries()
-    .filter((e) => isCecApprovalCurrent(e, now))
-    .map((e) => e.approvedHours as number)
+    .map((e) => cecWindowCovering(e, now)?.approvedHours ?? 0)
+    .filter((h) => h > 0)
     .sort((a, b) => b - a);
   let total = 0;
   let courses = 0;

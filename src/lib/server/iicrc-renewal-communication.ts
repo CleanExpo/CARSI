@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 
 import { prisma } from '@/lib/prisma';
-import { creditDate, resolveEarnedCecHours } from '@/lib/server/course-cec-hours';
+import { resolveCourseCredit } from '@/lib/server/course-cec-hours';
 import type {
   CommunicationDirection,
   CommunicationKind,
@@ -221,7 +221,11 @@ export async function getRenewalSubmissionDetail(
     // REGISTRY-ONLY, FAIL-CLOSED (GP-498). Re-resolve the displayed CEC hours from the
     // approvals registry (slug and completion date) instead of the persisted snapshot — rows written by the old
     // fail-open logic must not keep showing stale non-zero CEC after the registry is empty.
-    cec_hours: resolveEarnedCecHours(row.course.slug, creditDate(row.enrollment)),
+    cec_hours: resolveCourseCredit({
+      slug: row.course.slug,
+      enrollment: row.enrollment,
+      use: 'claim',
+    }).earnedHours,
     iicrc_discipline: row.iicrcDiscipline,
     iicrc_member_number: row.iicrcMemberNumber,
     email_subject: row.emailSubject,
@@ -273,7 +277,11 @@ export async function listRenewalSubmissionsForStudent(
     // REGISTRY-ONLY, FAIL-CLOSED (GP-498). Re-resolve the displayed CEC hours from the
     // approvals registry (slug and completion date) instead of the persisted snapshot — rows written by the old
     // fail-open logic must not keep showing stale non-zero CEC after the registry is empty.
-    cec_hours: resolveEarnedCecHours(row.course.slug, creditDate(row.enrollment)),
+    cec_hours: resolveCourseCredit({
+      slug: row.course.slug,
+      enrollment: row.enrollment,
+      use: 'claim',
+    }).earnedHours,
     iicrc_discipline: row.iicrcDiscipline,
     iicrc_member_number: row.iicrcMemberNumber,
     email_subject: row.emailSubject,

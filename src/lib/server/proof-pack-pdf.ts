@@ -4,7 +4,11 @@ import path from 'node:path';
 import fontkit from '@pdf-lib/fontkit';
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from 'pdf-lib';
 
-import { APPROVED_CEC_BY_DISCIPLINE_HEADING, approvedCecHoursLine } from '@/lib/proof-pack-cec-wording';
+import {
+  APPROVED_CEC_BY_DISCIPLINE_HEADING,
+  approvedCecHoursLine,
+  proofPackDates,
+} from '@/lib/proof-pack-cec-wording';
 import type { ProofPackPayload } from '@/types/proof-pack';
 
 function wrapLines(text: string, maxChars: number): string[] {
@@ -306,22 +310,25 @@ export async function buildProofPackPdf(payload: ProofPackPayload): Promise<Uint
   for (const c of payload.credentials) {
     const titleLines = wrapLines(c.course_title, 72);
     // GP-748: the hours part exists only for a course in the approvals registry; every other row
-    // shows the issue date and credential ID only.
+    // shows its dates and credential ID only.
     const cecPart =
       c.cec_hours != null
         ? [c.iicrc_discipline?.trim() || null, approvedCecHoursLine(c.cec_hours)].filter(Boolean).join(' · ')
         : null;
-    const metaLine = [cecPart, `issued ${c.issued_date}`, `ID ${c.credential_id}`].filter(Boolean).join(' · ');
+    const metaLines = wrapLines([cecPart, ...proofPackDates(c), `ID ${c.credential_id}`].filter(Boolean).join(' · '), 105);
     const urlLines = wrapLines(c.verification_url, 92);
-    const blockH = titleLines.length * 11 + 14 + 12 + urlLines.length * 10 + 12;
+    const blockH = titleLines.length * 11 + 14 + metaLines.length * 10 + 2 + urlLines.length * 10 + 12;
     ensureSpace(blockH);
 
     for (const line of titleLines) {
       drawText(page, line, { x: colCourse, y, size: 10, font: helveticaBold, color: BLACK });
       y -= 11;
     }
-    drawText(page, metaLine, { x: colCourse, y, size: 8, font: helvetica, color: MUTED });
-    y -= 12;
+    for (const line of metaLines) {
+      drawText(page, line, { x: colCourse, y, size: 8, font: helvetica, color: MUTED });
+      y -= 10;
+    }
+    y -= 2;
     for (const ul of urlLines) {
       drawText(page, ul, { x: colCourse, y, size: 7, font: helvetica, color: rgb(0.1, 0.45, 0.75) });
       y -= 9;

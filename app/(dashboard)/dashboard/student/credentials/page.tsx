@@ -22,6 +22,7 @@ interface CredentialOut {
   iicrc_discipline: string | null;
   cec_hours: number;
   cppp40421_unit_code: string | null;
+  completed_date?: string;
   issued_date: string;
   verification_url: string;
   status: string;
@@ -147,6 +148,9 @@ function CredentialCard({ credential }: { credential: CredentialOut }) {
               {credential.course_title}
             </h3>
             <p className={`mt-2 text-[13px] ${muted}`}>
+              {credential.completed_date
+                ? `Completed ${formatIssued(credential.completed_date)} · `
+                : ''}
               Issued {formatIssued(credential.issued_date)}
             </p>
             {cecWording.cecCreditsValue ? (

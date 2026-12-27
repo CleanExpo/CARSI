@@ -34,7 +34,7 @@ function renderArt(courseSlug: string): string {
         courseName="Course title"
         discipline="WRT"
         completedDate="1 March 2026"
-        cecCreditDate={new Date('2026-03-01T00:00:00Z')}
+        completedOn={new Date('2026-03-01T00:00:00Z')}
         credentialId="00000000-0000-0000-0000-000000000001"
         courseSlug={courseSlug}
       />
@@ -46,6 +46,7 @@ function enrollmentRow(slug: string) {
   return {
     id: '00000000-0000-0000-0000-000000000001',
     completedAt: new Date('2026-03-01T00:00:00Z'),
+    firstCompletedAt: null,
     student: { fullName: 'Jane Smith', email: 'jane@example.com' },
     course: {
       title: 'Course title',

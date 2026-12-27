@@ -5,6 +5,7 @@
  * (or coercible-to-positive) catalogue cecHours without an approved registry entry MUST fail.
  */
 import {
+  findChangedCecHistory,
   findExpiringCecApprovals,
   formatExpiryWarning,
   validateCecApprovals,
@@ -117,6 +118,39 @@ expect(
   validateCecApprovals({ version: 1, approvals: [expiryRegistry.approvals[0]] }, courses(2)).errors
     .length === 0
 );
+
+// Past approvals may never be changed or dropped: learners' credit is read from them.
+{
+  const now = new Date('2026-12-27T00:00:00Z');
+  const first = { approvedHours: 1, approvedAt: '2024-01-18', expiresAt: '2027-01-18', iicrcReference: 'R1' };
+  const second = { approvedHours: 1, approvedAt: '2027-02-08', expiresAt: '2030-02-08', iicrcReference: 'R2' };
+  const third = { approvedHours: 2, approvedAt: '2030-03-01', expiresAt: '2033-03-01', iicrcReference: 'R3' };
+  const reg = (current, priorPeriods, status = 'approved') => ({
+    approvals: [{ slug: 'course-x', status, ...current, ...(priorPeriods ? { priorPeriods } : {}) }],
+  });
+  const pending = { approvedHours: null };
+  const history = [
+    // [name, base, next, shouldFail]
+    ['an unchanged register', reg(first), reg(first), false],
+    ['a renewal that keeps the old window', reg(first), reg(second, [first]), false],
+    ['a pending renewal that keeps the old window', reg(first), reg(pending, [first], 'submitted'), false],
+    ['a second renewal that keeps both', reg(second, [first]), reg(third, [first, second]), false],
+    ['a credit put on hold from today', reg(first), reg(pending, [{ ...first, expiresAt: '2026-12-27' }], 'not_submitted'), false],
+    ['a renewal typed over the old window', reg(first), reg(second), true],
+    ['a kept window with its hours changed', reg(first), reg(second, [{ ...first, approvedHours: 2 }]), true],
+    ['a kept window with its reference changed', reg(first), reg(second, [{ ...first, iicrcReference: 'R9' }]), true],
+    ['a kept window with its start changed', reg(first), reg(second, [{ ...first, approvedAt: '2024-02-18' }]), true],
+    ['a second renewal typed over the first', reg(second, [first]), reg(third, [first]), true],
+    ['an expiry stretched instead of renewed', reg(first), reg({ ...first, expiresAt: '2030-01-18' }), true],
+    ['a window cut back to a date already passed', reg(first), reg(pending, [{ ...first, expiresAt: '2026-06-01' }], 'not_submitted'), true],
+    ['a status change that drops the window', reg(first), reg(pending, null, 'not_submitted'), true],
+    ['a course removed from the register', reg(first), { approvals: [] }, true],
+  ];
+  for (const [name, base, next, shouldFail] of history) {
+    const errors = findChangedCecHistory(base, next, now);
+    expect(`history: ${name} ${shouldFail ? 'fails' : 'passes'}`, errors.length > 0 === shouldFail, errors.join(' '));
+  }
+}
 
 if (failed > 0) {
   console.error(`\n✖ CEC approvals validator self-test failed — ${failed} case(s).`);

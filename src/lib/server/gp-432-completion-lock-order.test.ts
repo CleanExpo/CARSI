@@ -69,7 +69,7 @@ vi.mock('@/lib/prisma', () => {
 
 const iicrc = vi.hoisted(() => vi.fn(async () => {}));
 vi.mock('@/lib/server/iicrc-cec-submission', () => ({ processIicrcCecSubmissionForEnrollment: iicrc }));
-vi.mock('@/lib/server/course-cec-hours', () => ({ resolveLmsCourseCecHours: () => null }));
+vi.mock('@/lib/server/course-cec-hours', () => ({ needsAssessmentForCec: () => false }));
 
 const { syncEnrollmentCompletion, patchLessonProgress } = await import('./enrollment-service');
 

@@ -16,6 +16,11 @@ export type ProofPackCredentialRow = {
    */
   iicrc_discipline?: string | null;
   cec_hours?: number;
+  /** The first completion: the one any `cec_hours` was earned by. */
+  completed_date: string;
+  /** A later completion of the same course, when there was one. It does not change the credit. */
+  completed_again_date?: string;
+  /** When the certificate was last issued; it moves on every download. */
   issued_date: string;
   verification_url: string;
   /** Reference material cited by the course; empty when it cites none. */

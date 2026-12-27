@@ -40,7 +40,10 @@ function credential(slug: string): PublicCredentialJson {
     issuing_organisation: 'CARSI Learning',
     verification_url: 'https://carsi.com.au/verify/credential/00000000-0000-0000-0000-000000000001',
     completed_at: '2026-03-01T00:00:00.000Z',
-    certificate_wording: certificateCecWordingForCourse(slug, new Date('2026-03-01T00:00:00Z')),
+    certificate_wording: certificateCecWordingForCourse(slug, {
+      firstCompletedAt: null,
+      completedAt: new Date('2026-03-01T00:00:00Z'),
+    }),
   };
 }
 
@@ -86,6 +89,22 @@ describe('public credential verify page (GP-757)', () => {
       cecSubmittedAt: '2026-03-02T00:00:00.000Z',
     });
     expect(out).toContain('CEC submitted to IICRC');
+  });
+
+  it('names a later completion as one, so it is not read as the date of the credit', () => {
+    const page = (extra: Partial<PublicCredentialJson>) =>
+      text(
+        renderToStaticMarkup(
+          <CredentialVerificationPageContent
+            credential={{ ...credential(APPROVED_SLUG), ...extra }}
+            credentialId="00000000-0000-0000-0000-000000000001"
+          />
+        )
+      );
+    expect(page({ completed_again_at: '2027-01-19T00:00:00.000Z' })).toMatch(
+      /Completed again on 19 January 2027 ?\. The certificate shows the first completion\./
+    );
+    expect(page({})).not.toContain('Completed again');
   });
 
   it('no credential verify page renders "Accredited"', () => {

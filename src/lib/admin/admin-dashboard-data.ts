@@ -20,7 +20,7 @@ import {
   type AdminCatalogCourseOption,
   type AdminUserProgress,
 } from '@/lib/admin/admin-user-progress';
-import { creditDate, resolveEarnedCecHours } from '@/lib/server/course-cec-hours';
+import { resolveCourseCredit } from '@/lib/server/course-cec-hours';
 
 export type {
   AdminCourseModuleProgress,
@@ -145,7 +145,7 @@ export async function getAdminDashboardData(): Promise<AdminDashboardClientData>
   const cecCompletions = enrollments.filter(
     (e) =>
       normalizeEnrollmentStatus(e.status) === 'completed' &&
-      (resolveEarnedCecHours(e.course.slug, creditDate(e)) ?? 0) > 0
+      resolveCourseCredit({ slug: e.course.slug, enrollment: e, use: 'claim' }).earnedHours !== null
   ).length;
 
   const completionRatePct =

@@ -1,7 +1,11 @@
 import { normalizeEnrollmentStatus } from '@/lib/server/learner-dashboard-data';
 import { isRevokedStatus } from '@/lib/server/enrollment-access';
 import { normalizePublicAssetUrl } from '@/lib/remote-image';
-import { cecHoursApprovedAt, getApprovedCecHours } from '@/lib/seed/cec-approvals';
+import {
+  type CompletionDates,
+  offeredCecHours,
+  resolveCourseCredit,
+} from '@/lib/server/course-cec-hours';
 import { prisma } from '@/lib/prisma';
 import type {
   RenewalCourseSuggestion,
@@ -45,26 +49,6 @@ function isPublishedRow(c: { status: string; isPublished: boolean | null }): boo
 }
 
 /**
- * CEC hours a completed course credits toward a learner's IICRC renewal.
- *
- * REGISTRY-ONLY, FAIL-CLOSED (licence-critical, GP-498). Renewal tracking derives CEC solely
- * from the founder-confirmed approvals registry (by slug). The stored `cecHours` column, `meta`
- * CEC keys, and a bare `iicrcDiscipline` (which previously defaulted to 1 "estimated" hour) are
- * WordPress-import pollution — never IICRC approval — and crediting them counted CEC toward a
- * learner's renewal for courses the IICRC never approved. No registry approval → 0 CEC, never a
- * derived or estimated value. Exported for the licence-gate regression test.
- */
-export function resolveCecHoursFromCourse(course: {
-  slug: string;
-  cecHours?: unknown;
-  meta?: unknown;
-  iicrcDiscipline?: string | null;
-}): { hours: number; estimated: boolean } {
-  const approved = getApprovedCecHours(course.slug);
-  return { hours: approved != null && approved > 0 ? approved : 0, estimated: false };
-}
-
-/**
  * Learner-visible copy for a suggested renewal course.
  *
  * REGISTRY-ONLY, FAIL-CLOSED (licence-critical, GP-498). A suggestion may only claim a course
@@ -97,29 +81,15 @@ export function isCompleteEnrollment(args: {
   return args.allLessonsComplete || normalizeEnrollmentStatus(args.status) === 'completed';
 }
 
-/**
- * Registry CEC hours for a completion, credited only when the approval was IN FORCE at that
- * moment: status approved, positive hours, approved on or before the completion, and the
- * completion before the approval lapsed (00:00 UTC on `expiresAt`). A course completed after
- * its approval expired, before it was granted, or in a gap between two approvals earns no CEC.
- * Fail-closed: an unreadable
- * `approvedAt` or `expiresAt` credits nothing.
- */
-export function cecHoursInForceAt(slug: string, completedAt: Date): number {
-  return cecHoursApprovedAt(slug, completedAt) ?? 0;
-}
-
 /** One completed course, as the renewal summary counted it. */
-export type CourseCompletionRecord = {
+export type CourseCompletionRecord = CompletionDates & {
   slug: string;
   /**
-   * The enrolment's own completion time (`LmsEnrollment.completedAt`, set once and preserved on
-   * later syncs). Deliberately NOT the certificate date, which is re-stamped every time a
-   * certificate is generated, and NOT a lesson's last-access time, which moves on a revisit:
-   * either would pull an old course (and its CEC hours) into this year.
+   * Whether a certificate exists. Its timestamp is re-stamped every time a certificate is
+   * generated, so it never dates the course; nor does a lesson's last-access time, which moves on
+   * a revisit. Either would pull an old course (and its CEC hours) into this year. The course is
+   * dated by its own completion (`resolveCourseCredit`).
    */
-  completedAt: Date | null;
-  /** Whether a certificate exists. Its timestamp is a re-stampable mint time, so it never dates the course. */
   certificateIssuedAt: Date | null;
 };
 
@@ -134,7 +104,7 @@ export type RenewalYearRecap = {
 
 /**
  * Pure: count what the learner completed since `since`. CEC hours come ONLY from the approvals
- * registry (`resolveCecHoursFromCourse`), never from the stored course column (GP-498). A
+ * register through `resolveCourseCredit`, never from the stored course column (GP-498). A
  * completion with no known date is not counted, because it cannot be placed inside the year.
  * Certificates are counted for courses completed in the year, so re-generating an old
  * certificate (which re-stamps its date) does not add one.
@@ -148,10 +118,11 @@ export function buildYearRecap(args: {
   let certificatesIssued = 0;
   let approvedCecHours = 0;
   for (const c of args.completions) {
-    if (!c.completedAt || c.completedAt < args.since) continue;
+    const credit = resolveCourseCredit({ slug: c.slug, enrollment: c, use: 'claim' });
+    if (!credit.completedOn || credit.completedOn < args.since) continue;
     coursesCompleted += 1;
     if (c.certificateIssuedAt) certificatesIssued += 1;
-    approvedCecHours += cecHoursInForceAt(c.slug, c.completedAt);
+    approvedCecHours += credit.earnedHours ?? 0;
   }
   return {
     coursesCompleted,
@@ -285,12 +256,9 @@ async function loadRenewalSummary(
 
       completedSlugs.add(e.course.slug);
 
-      // Credit only while the approval was in force at completion. Dated by the enrolment's own
-      // completion time (see CourseCompletionRecord); no known date credits nothing.
-      // The first completion, which revocation, re-purchase and curriculum edits never move
-      // (GP-659); completedAt only for rows that predate it.
-      const doneAt = e.firstCompletedAt ?? e.completedAt;
-      const hours = doneAt ? cecHoursInForceAt(e.course.slug, doneAt) : 0;
+      // Credit only while the approval was in force at completion; no known date credits nothing.
+      const credit = resolveCourseCredit({ slug: e.course.slug, enrollment: e, use: 'claim' });
+      const hours = credit.earnedHours ?? 0;
       const discRaw = e.course.iicrcDiscipline?.trim() || 'General';
       const disc = discRaw.length > 0 ? discRaw : 'General';
 
@@ -301,9 +269,10 @@ async function loadRenewalSummary(
       // completion time (see CourseCompletionRecord), the same date that credits the approval.
       // A certificate is re-stamped when regenerated and a lesson revisit moves its timestamp, so
       // neither may move an old completion into the current period (GP-655 review of 0974e6ae).
-      const ts = doneAt;
+      const ts = credit.completedOn;
       completions.push({
         slug: e.course.slug,
+        firstCompletedAt: e.firstCompletedAt,
         completedAt: e.completedAt,
         certificateIssuedAt: e.certificateIssuedAt,
       });
@@ -439,7 +408,7 @@ async function pickSuggestedCourses(args: {
   const scored = published.map((c) => {
     const disc = c.iicrcDiscipline?.trim() || 'General';
     const earned = args.byDisciplineEarned[disc] ?? 0;
-    const rh = cecHoursInForceAt(c.slug, args.now);
+    const rh = offeredCecHours(c.slug, args.now) ?? 0;
     const hours = rh > 0 ? rh : 0.25;
     const gapWeight = 1 / (1 + earned);
     const discUpper = disc.toUpperCase();
@@ -483,10 +452,7 @@ async function pickSuggestedCourses(args: {
         slug: c.slug,
         description: c.shortDescription ?? c.description,
         iicrc_discipline: c.iicrcDiscipline,
-        cec_hours: (() => {
-          const h = cecHoursInForceAt(c.slug, args.now);
-          return h > 0 ? h : null;
-        })(),
+        cec_hours: offeredCecHours(c.slug, args.now),
         thumbnail_url: normalizePublicAssetUrl(c.thumbnailUrl),
         // GP-498: neutral copy — must not imply IICRC CEC benefit for an unapproved course.
         reason: 'Popular choice among CARSI learners.',

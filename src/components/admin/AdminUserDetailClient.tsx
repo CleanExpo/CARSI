@@ -63,7 +63,7 @@ import { renewalStatusLabel, type RenewalStatus } from '@/types/iicrc-renewal';
 function isCecEligibleEnrollment(enrollment: AdminCourseProgressForUser): boolean {
   // Registry-only, fail-closed (GP-498). Eligibility derives SOLELY from registry-resolved CEC
   // hours. A non-empty discipline is NOT IICRC approval and must never make an enrollment
-  // CEC-eligible on its own (that was the fail-open leak). Mirrors courseEligibleForIicrcCecSubmission.
+  // CEC-eligible on its own (that was the fail-open leak). The server decides it with resolveCourseCredit.
   return enrollment.resolvedCecHours != null && enrollment.resolvedCecHours > 0;
 }
 

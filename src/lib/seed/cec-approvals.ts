@@ -11,6 +11,8 @@
  * allow-list from the same file, so there is exactly one place approval lives.
  */
 
+import { formatCecHoursForDisplay } from '@/lib/cec-display';
+
 import registryJson from '../../../data/seed/cec-approvals.json';
 
 export const CEC_APPROVAL_STATUSES = ['approved', 'submitted', 'not_submitted'] as const;
@@ -106,21 +108,57 @@ export function isCecApprovedCourse(slug: string | null | undefined): boolean {
   return getCecApproval(slug)?.status === 'approved';
 }
 
+/** An approval window ready to compare with a moment: credit runs from `from` up to, not including, `to`. */
+export type CecCreditWindow = CecApprovalPeriod & { from: number; to: number };
+
 /**
- * True when an approval is in force at `now`: status approved, positive hours, and an
- * `expiresAt` date that has not been reached. FAIL-CLOSED: a missing or unparseable
- * `expiresAt` is not current, because "we do not know when it lapses" must not advertise a
- * CEC claim. An approval lapses at 00:00 UTC on its `expiresAt` date.
+ * Every readable approval window on an entry, oldest first: the earlier ones in `priorPeriods` and,
+ * while the entry is approved, the current one. FAIL-CLOSED: a window with no hours, or with a
+ * missing or unparseable start or end, is dropped, because "we do not know when it applies" must
+ * not support a CEC claim.
+ *
+ * This is the only reader of approval dates. What a learner earned is decided from it by
+ * `resolveCourseCredit` (src/lib/server/course-cec-hours.ts) and nowhere else.
  */
-export function isCecApprovalCurrent(entry: CecApprovalEntry, now: Date = new Date()): boolean {
-  if (entry.status !== 'approved') return false;
-  const hours = entry.approvedHours;
-  if (!(typeof hours === 'number' && Number.isFinite(hours) && hours > 0)) return false;
-  const expires = entry.expiresAt ? Date.parse(entry.expiresAt) : Number.NaN;
-  return Number.isFinite(expires) && now.getTime() < expires;
+export function cecCreditWindows(entry: CecApprovalEntry | null | undefined): CecCreditWindow[] {
+  if (!entry) return [];
+  const periods: Partial<CecApprovalPeriod>[] = [...(entry.priorPeriods ?? [])];
+  if (entry.status === 'approved') periods.push(entry as Partial<CecApprovalPeriod>);
+  return periods
+    .map((p) => ({
+      approvedHours: typeof p.approvedHours === 'number' ? p.approvedHours : Number.NaN,
+      approvedAt: p.approvedAt ?? '',
+      expiresAt: p.expiresAt ?? '',
+      iicrcReference: p.iicrcReference ?? '',
+      from: p.approvedAt ? Date.parse(p.approvedAt) : Number.NaN,
+      to: p.expiresAt ? Date.parse(p.expiresAt) : Number.NaN,
+    }))
+    .filter((w) => w.approvedHours > 0 && [w.approvedHours, w.from, w.to].every(Number.isFinite))
+    .sort((a, b) => a.from - b.from);
 }
 
-/** The in-force approval for a slug, or null (none, not approved, or expired). */
+/** The approval window that covers `at`, or null when none does (before, after, or in a gap). */
+export function cecWindowCovering(
+  entry: CecApprovalEntry | null | undefined,
+  at: Date
+): CecCreditWindow | null {
+  const t = at.getTime();
+  return cecCreditWindows(entry).find((w) => t >= w.from && t < w.to) ?? null;
+}
+
+/**
+ * True when an approval window covers `now`. A renewal recorded before its start date is not in
+ * force yet, and an approval lapses at 00:00 UTC on its `expiresAt` date.
+ */
+export function isCecApprovalCurrent(entry: CecApprovalEntry, now: Date = new Date()): boolean {
+  return cecWindowCovering(entry, now) !== null;
+}
+
+/**
+ * The approval in force for a slug, or null (none, lapsed, not started, or in a gap). Its hours,
+ * dates and reference are those of the window that covers `now`, which is an earlier period when a
+ * renewal has been recorded ahead of its start or is still pending with the IICRC.
+ */
 export function getCurrentCecApproval(
   slug: string | null | undefined,
   now: Date = new Date(),
@@ -129,13 +167,16 @@ export function getCurrentCecApproval(
   if (!slug?.trim()) return null;
   const key = slug.trim().toLowerCase();
   const entry = entries.find((e) => e.slug.trim().toLowerCase() === key);
-  return entry && isCecApprovalCurrent(entry, now) ? entry : null;
+  const window = cecWindowCovering(entry, now);
+  if (!entry || !window) return null;
+  const { approvedHours, approvedAt, expiresAt, iicrcReference } = window;
+  return { ...entry, status: 'approved', approvedHours, approvedAt, expiresAt, iicrcReference };
 }
 
 /**
  * Public selling surfaces (course page, CEC hub): only advertise CEC hours for an approval
- * that is in force today. Returns the course unchanged when its approval is current, and with
- * `cec_hours` cleared otherwise, so every downstream CEC line disappears together.
+ * that is in force today. Returns the course with the hours of the approval in force, and with
+ * `cec_hours` cleared when there is none, so every downstream CEC line disappears together.
  */
 export function withCurrentCecHoursOnly<T extends { slug: string; cec_hours?: string | null }>(
   course: T,
@@ -143,59 +184,10 @@ export function withCurrentCecHoursOnly<T extends { slug: string; cec_hours?: st
   entries: readonly CecApprovalEntry[] = getCecApprovalEntries()
 ): T {
   if (!course.cec_hours) return course;
-  return getCurrentCecApproval(course.slug, now, entries) ? course : { ...course, cec_hours: null };
-}
-
-type CreditWindow = { hours: number; from: number; to: number };
-
-/** Every readable approval window for an entry, oldest first. Unreadable windows are dropped. */
-function creditWindows(entry: CecApprovalEntry): CreditWindow[] {
-  const periods: Partial<CecApprovalPeriod>[] = [...(entry.priorPeriods ?? [])];
-  if (entry.status === 'approved') periods.push(entry as Partial<CecApprovalPeriod>);
-  return periods
-    .map((p) => ({
-      hours: typeof p.approvedHours === 'number' ? p.approvedHours : Number.NaN,
-      from: p.approvedAt ? Date.parse(p.approvedAt) : Number.NaN,
-      to: p.expiresAt ? Date.parse(p.expiresAt) : Number.NaN,
-    }))
-    .filter((w) => w.hours > 0 && [w.hours, w.from, w.to].every(Number.isFinite))
-    .sort((a, b) => a.from - b.from);
-}
-
-/** Hours for the approval window that covers `at`, or null when none does. */
-export function cecHoursApprovedAt(
-  slug: string | null | undefined,
-  at: Date,
-  entries: readonly CecApprovalEntry[] = getCecApprovalEntries()
-): number | null {
-  const key = slug?.trim().toLowerCase();
-  const entry = key ? entries.find((e) => e.slug.trim().toLowerCase() === key) : undefined;
-  if (!entry) return null;
-  const t = at.getTime();
-  return creditWindows(entry).find((w) => t >= w.from && t < w.to)?.hours ?? null;
-}
-
-/**
- * Hours a certificate, credential or IICRC submission may state for a course finished at
- * `completedAt`: the window that covers it, and nothing once an approval has lapsed or in a gap
- * between two approvals.
- *
- * A completion BEFORE the first recorded window keeps that window's hours, as certificates did
- * before this rule. The register starts at the founder's 2024 list and does not say whether an
- * earlier approval existed, so those issued certificates are not changed here.
- */
-export function certificateCecHoursAt(
-  slug: string | null | undefined,
-  completedAt: Date | null | undefined,
-  entries: readonly CecApprovalEntry[] = getCecApprovalEntries()
-): number | null {
-  const key = slug?.trim().toLowerCase();
-  const t = completedAt?.getTime() ?? Number.NaN;
-  if (!key || !completedAt || !Number.isFinite(t)) return null;
-  const entry = entries.find((e) => e.slug.trim().toLowerCase() === key);
-  const first = entry ? creditWindows(entry)[0] : undefined;
-  if (!first) return null;
-  return t < first.from ? first.hours : cecHoursApprovedAt(key, completedAt, entries);
+  const hours = getCurrentCecApproval(course.slug, now, entries)?.approvedHours ?? null;
+  return Number(course.cec_hours) === hours
+    ? course
+    : { ...course, cec_hours: formatCecHoursForDisplay(hours) };
 }
 
 /** A published course with an in-force CEC approval, for the `/iicrc-cec-courses` hub. */
@@ -218,7 +210,11 @@ export function selectCurrentCecCourses<T extends { slug: string }>(
     const entry = getCurrentCecApproval(course.slug, now, entries);
     if (!entry) continue;
     seen.add(key);
-    out.push({ course, approvedHours: entry.approvedHours as number, expiresAt: entry.expiresAt as string });
+    out.push({
+      course,
+      approvedHours: entry.approvedHours as number,
+      expiresAt: entry.expiresAt as string,
+    });
   }
   return out;
 }

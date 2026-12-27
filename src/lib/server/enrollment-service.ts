@@ -23,7 +23,7 @@ import {
   shouldStaffAutoEnrol,
 } from '@/lib/server/carsi-workshop-access';
 import { getOrCreateCourseBySlug } from '@/lib/server/course-catalog-sync';
-import { resolveLmsCourseCecHours } from '@/lib/server/course-cec-hours';
+import { needsAssessmentForCec } from '@/lib/server/course-cec-hours';
 import {
   findCoursePrerequisiteBlock,
   PrerequisiteNotMetError,
@@ -61,7 +61,7 @@ async function requiredAssessmentsPassed(
   const practicalIds = practicals.map((p) => p.id);
 
   if (quizIds.length === 0 && practicalIds.length === 0) {
-    return courseSlug == null ? false : resolveLmsCourseCecHours({ slug: courseSlug }) == null;
+    return courseSlug == null ? false : !needsAssessmentForCec(courseSlug);
   }
 
   if (quizIds.length > 0) {
@@ -856,6 +856,7 @@ export async function getEnrollmentForCertificate(
     level: string | null;
   };
   completedAt: Date;
+  firstCompletedAt: Date | null;
   certificateIssuedAt: Date | null;
 } | null> {
   const row = await prisma.lmsEnrollment.findFirst({
@@ -914,6 +915,8 @@ export async function getEnrollmentForCertificate(
     student: refreshed.student,
     course: refreshed.course,
     completedAt: refreshed.completedAt,
+    // The credit and the printed completion date follow this one (resolveCourseCredit).
+    firstCompletedAt: refreshed.firstCompletedAt,
     certificateIssuedAt: refreshed.certificateIssuedAt,
   };
 }

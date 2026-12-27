@@ -28,7 +28,10 @@ function renderPreview(courseSlug: string): string {
   return text(
     renderToStaticMarkup(
       <CertificatePreview
-        cecWording={certificateCecWordingForCourse(courseSlug, new Date('2026-03-01T00:00:00Z'))}
+        cecWording={certificateCecWordingForCourse(courseSlug, {
+      firstCompletedAt: null,
+      completedAt: new Date('2026-03-01T00:00:00Z'),
+    })}
       />
     )
   );

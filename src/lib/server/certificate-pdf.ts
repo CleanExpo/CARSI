@@ -2,20 +2,19 @@ import { PDFDocument } from 'pdf-lib';
 
 import { CERT_ART_HEIGHT, CERT_ART_WIDTH } from '@/lib/certificate/CertificateArt';
 import { renderCertificatePng } from '@/lib/certificate/render-certificate-png';
-import { creditDate } from '@/lib/server/course-cec-hours';
+import { type CompletionDates, resolveCourseCredit } from '@/lib/server/course-cec-hours';
 import { certificateHolderDisplayName } from '@/lib/server/certificate-name';
 import { certificateKindForCourseSlug } from '@/lib/server/carsi-workshop-access';
 
 export type CompletionCertificateData = {
   studentName: string;
   courseTitle: string;
+  /** The completion the certificate prints and its credit is dated by. */
   completedDate: Date;
   issuedDate?: Date;
   discipline?: string;
   /** Catalogue slug: the certificate's IICRC and CEC wording is read from the register by it. */
   courseSlug?: string | null;
-  /** The completion the credit is dated by; defaults to `completedDate`. */
-  cecCreditDate?: Date;
   courseLevel?: string | null;
   credentialId?: string;
   certificateKind?: 'completion' | 'attendance';
@@ -41,7 +40,7 @@ export async function buildCompletionCertificatePdf(
     issuedDate: formatAuDate(params.issuedDate ?? params.completedDate),
     credentialId: params.credentialId,
     courseSlug: params.courseSlug,
-    cecCreditDate: params.cecCreditDate ?? params.completedDate,
+    completedOn: params.completedDate,
     courseLevel: params.courseLevel,
     certificateKind: params.certificateKind,
   });
@@ -59,10 +58,9 @@ export async function buildCompletionCertificatePdf(
 }
 
 export function completionCertificateDataFromEnrollment(
-  row: {
+  row: CompletionDates & {
     id: string;
     completedAt: Date;
-    firstCompletedAt?: Date | null;
     certificateIssuedAt?: Date | null;
     student: { fullName: string | null; email: string };
     course: {
@@ -81,14 +79,19 @@ export function completionCertificateDataFromEnrollment(
 ): CompletionCertificateData {
   void verificationOrigin;
   const studentName = certificateHolderDisplayName(row.student);
+  const credit = resolveCourseCredit({
+    slug: row.course.slug,
+    enrollment: row,
+    use: 'certificate',
+  });
   return {
     studentName,
     courseTitle: row.course.title,
-    completedDate: row.completedAt,
+    // The first completion: it is the one the printed credit was earned by.
+    completedDate: credit.completedOn ?? row.completedAt,
     issuedDate: row.certificateIssuedAt ?? row.completedAt,
     discipline: row.course.iicrcDiscipline?.trim() || undefined,
     courseSlug: row.course.slug,
-    cecCreditDate: creditDate(row) ?? row.completedAt,
     courseLevel: row.course.level,
     credentialId: row.id,
     certificateKind: certificateKindForCourseSlug(row.course.slug),

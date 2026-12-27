@@ -8,7 +8,7 @@ import {
   buildCompletionCertificatePdf,
   completionCertificateDataFromEnrollment,
 } from '@/lib/server/certificate-pdf';
-import { creditDate, resolveEarnedCecHours } from '@/lib/server/course-cec-hours';
+import { resolveCourseCredit } from '@/lib/server/course-cec-hours';
 import { certificateCecWordingForCourse } from '@/lib/server/certificate-cec-wording';
 import type { CertificateCecWording } from '@/lib/certificate/certificate-cec-wording';
 
@@ -25,7 +25,10 @@ export type PublicCredentialJson = {
   issuing_organisation: string;
   verification_url: string;
   cppp40421_unit_code?: string;
+  /** The first completion: the one `cec_hours` was earned by. */
   completed_at?: string;
+  /** A later completion of the same course, when there was one. It does not change the credit. */
+  completed_again_at?: string;
   discipline?: string;
   /** Certificate IICRC and CEC wording from the approvals register (GP-757). */
   certificate_wording: CertificateCecWording;
@@ -55,6 +58,11 @@ export async function getPublicCredentialJson(
 
   const studentName = certificateHolderDisplayName(row.student);
   const issued = row.certificateIssuedAt ?? row.completedAt!;
+  const credit = resolveCourseCredit({
+    slug: row.course.slug,
+    enrollment: row,
+    use: 'certificate',
+  });
   const disc = row.course.iicrcDiscipline?.trim() || '—';
 
   return {
@@ -64,14 +72,17 @@ export async function getPublicCredentialJson(
     student_name: studentName,
     course_title: row.course.title,
     iicrc_discipline: disc,
-    cec_hours: resolveEarnedCecHours(row.course.slug, creditDate(row)) ?? 0,
+    cec_hours: credit.earnedHours ?? 0,
     issued_date: issued.toISOString().slice(0, 10),
     issuing_organisation: 'CARSI Learning',
     verification_url: `${origin.replace(/\/$/, '')}/verify/credential/${row.id}`,
     // The completion itself. `issued` moves every time the certificate is downloaded.
-    completed_at: row.completedAt!.toISOString(),
+    completed_at: (credit.completedOn ?? row.completedAt!).toISOString(),
+    ...(credit.completedAgainOn
+      ? { completed_again_at: credit.completedAgainOn.toISOString() }
+      : {}),
     discipline: row.course.iicrcDiscipline ?? undefined,
-    certificate_wording: certificateCecWordingForCourse(row.course.slug, creditDate(row)),
+    certificate_wording: certificateCecWordingForCourse(row.course.slug, row),
   };
 }
 

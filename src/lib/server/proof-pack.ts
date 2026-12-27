@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/prisma';
-import { creditDate, resolveEarnedCecHours } from '@/lib/server/course-cec-hours';
+import { resolveCourseCredit } from '@/lib/server/course-cec-hours';
 import { proofPackReferencesForCourse } from '@/lib/server/proof-pack-references';
 import type { ProofPackCredentialRow, ProofPackPayload } from '@/types/proof-pack';
 
@@ -44,12 +44,17 @@ export async function getProofPackPayloadForStudent(
     // CEC record: hours come from data/seed/cec-approvals.json only, never the stale WP-import
     // `cecHours`, duration or prose. A course that is not approved carries no CEC key and no IICRC
     // discipline at all, so its row names neither.
-    const approvedHours = resolveEarnedCecHours(e.course.slug, creditDate(e));
+    const credit = resolveCourseCredit({ slug: e.course.slug, enrollment: e, use: 'certificate' });
+    const approvedHours = credit.earnedHours;
     return {
       credential_id: e.id,
       course_title: e.course.title,
       ...(approvedHours != null && approvedHours > 0
         ? { iicrc_discipline: e.course.iicrcDiscipline, cec_hours: roundCec(approvedHours) }
+        : {}),
+      completed_date: (credit.completedOn ?? e.completedAt)!.toISOString().slice(0, 10),
+      ...(credit.completedAgainOn
+        ? { completed_again_date: credit.completedAgainOn.toISOString().slice(0, 10) }
         : {}),
       issued_date: (e.certificateIssuedAt ?? e.completedAt)!.toISOString().slice(0, 10),
       verification_url: `${base}/verify/credential/${e.id}`,

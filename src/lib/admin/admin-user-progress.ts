@@ -7,7 +7,7 @@ import type { AdminCatalogCourse } from '@/lib/admin/load-admin-catalog';
 import { buildAdminCatalogFromSeed } from '@/lib/lms-seed-catalog';
 import { prisma } from '@/lib/prisma';
 import { isEnrollmentCompleted } from '@/lib/lms/enrollment-completion';
-import { resolveEnrollmentCecHours } from '@/lib/server/course-cec-hours';
+import { resolveCourseCredit } from '@/lib/server/course-cec-hours';
 import { getRenewalSummaryByEnrollmentIds } from '@/lib/server/iicrc-renewal-communication';
 
 export type { AdminCatalogCourseOption };
@@ -134,7 +134,7 @@ type EnrollmentRow = {
   paymentReference: string | null;
   enrolledAt: Date;
   completedAt: Date | null;
-  firstCompletedAt?: Date | null;
+  firstCompletedAt: Date | null;
   certificateIssuedAt: Date | null;
   course: {
     id: string;
@@ -231,6 +231,8 @@ export function mapUserToAdminProgress(
     const pct = normalizeEnrollmentStatus(e.status) === 'completed' ? 100 : pctFromLessons;
 
     const renewal = renewalByEnrollment?.get(e.id);
+    // 'claim': the page offers the IICRC send from this figure, and the send uses the same rule.
+    const credit = resolveCourseCredit({ slug: e.course.slug, enrollment: e, use: 'claim' });
 
     return {
       enrollmentId: e.id,
@@ -238,14 +240,14 @@ export function mapUserToAdminProgress(
       courseTitle: e.course.title,
       status: e.status,
       enrolledAt: e.enrolledAt.toISOString(),
-      completedAt: e.completedAt?.toISOString() ?? null,
+      completedAt: e.completedAt ? (credit.completedOn ?? e.completedAt).toISOString() : null,
       paymentReference: e.paymentReference,
       certificateIssuedAt: e.certificateIssuedAt?.toISOString() ?? null,
       paidViaStripe: enrollmentIsStripePaid(e),
       // REGISTRY-ONLY, FAIL-CLOSED (GP-498). The admin user-detail view derives IICRC-submission
       // eligibility and the "N CEC" badge from this value — so it must be the gated registry
       // figure, never the stale WP-import `cecHours`. No approval → null (ineligible, no badge).
-      resolvedCecHours: resolveEnrollmentCecHours(e.course.slug, e),
+      resolvedCecHours: credit.earnedHours ?? credit.offeredHours,
       discipline: e.course.iicrcDiscipline,
       totalLessons,
       completedLessons,
