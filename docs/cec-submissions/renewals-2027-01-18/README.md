@@ -90,8 +90,10 @@ Their live pages returned "Course Not Found"; psychrometry has no summary or out
       `npm run check:cec` validates it). Never overwrite the old dates: copy the old
       `approvedHours`, `approvedAt`, `expiresAt` and `iicrcReference` into `priorPeriods` first,
       then set the new ones. Learners' past credit is read from those old dates.
-      To put credit on hold instead, keep the old window in `priorPeriods` and bring only its
-      `expiresAt` forward, to a date a few days ahead. Never use today or an earlier date: an
+      To put credit on hold instead: copy the old window into `priorPeriods` and there bring only its
+      `expiresAt` forward, to a date a few days ahead. On the entry itself set `status` to
+      `not_submitted` and `approvedHours` to null, remove its dates and reference, and set the
+      course's `cecHours` to 0 in `courses-catalog.json` if it is above 0. Never use today or an earlier date: an
       approval ends at 00:00 UTC (10:00 am in Brisbane), so that would take credit back from people
       who have already finished. `check:cec` needs at least 24 hours, and checks again at release.
 

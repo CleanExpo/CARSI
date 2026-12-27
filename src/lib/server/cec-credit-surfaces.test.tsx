@@ -136,7 +136,11 @@ import { proofPackDates } from '@/lib/proof-pack-cec-wording';
 import type { CecApprovalEntry } from '@/lib/seed/cec-approvals';
 import { resolveCourseCredit } from './course-cec-hours';
 import { getPublicCredentialJson, getPublicCredentialPdfBuffer } from './credential-public';
-import { retryIicrcCecSubmission, listIicrcCecSubmissionsForAdmin } from './iicrc-cec-submission';
+import {
+  listIicrcCecSubmissionsForAdmin,
+  manualSendIicrcCecForEnrollment,
+  retryIicrcCecSubmission,
+} from './iicrc-cec-submission';
 import {
   getRenewalSubmissionDetail,
   listRenewalSubmissionsForStudent,
@@ -451,6 +455,33 @@ describe('every surface states the same credit, from the same date', () => {
     expect(adminPage()).toEqual({ hours: 0, date: '1 January 2023' });
     expect(await submit()).toMatchObject({ status: 'skipped', hours: null });
     expect(h.emails).toEqual([]);
+  });
+
+  it('a submission already sent stays visible and is never refused, whatever it earns today', async () => {
+    enrol(original, null, '2023-01-01T12:00:00Z');
+    Object.assign(h.submission!, { status: 'sent', renewalStatus: 'sent' });
+    const again = await manualSendIicrcCecForEnrollment({
+      enrollmentId: ID,
+      studentId: 'learner',
+      initiatedByAdminEmail: 'admin@example.com',
+    });
+    expect(again).toMatchObject({ status: 'sent', alreadySent: true });
+    expect(h.emails).toEqual([]);
+
+    const progress = mapUserToAdminProgress(
+      { id: 'learner', ...(h.enrolment.student as Row) } as never,
+      [h.enrolment] as never,
+      new Map(),
+      new Map(),
+      null
+    );
+    progress.enrollments[0].renewalSubmissionId = 'submission';
+    progress.enrollments[0].renewalStatus = 'sent';
+    const text = page(
+      <AdminUserDetailClient user={progress} roleNames={['student']} catalogCourses={[]} />
+    );
+    expect(text).toContain('View communication log');
+    expect(text).not.toContain('Send CEC hours');
   });
 
   it('a later completion is labelled as one on the verify page and training record', async () => {

@@ -277,7 +277,8 @@ function CourseEnrollmentCard({
         <div className="mt-4">
           <ProgressBar percentage={enrollment.completionPct} label="Course completion" />
         </div>
-        {isComplete && cecEligible ? (
+        {/* A submission already made stays visible even when this completion earns no claim today. */}
+        {isComplete && (cecEligible || enrollment.renewalSubmissionId) ? (
           <div className="mt-4 rounded-xl border border-[#2490ed]/20 bg-[#2490ed]/[0.06] px-4 py-3">
             <p className="text-[10px] font-semibold tracking-[0.18em] text-[#7ec5ff]/80 uppercase">
               IICRC CEC hours

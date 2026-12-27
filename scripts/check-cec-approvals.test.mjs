@@ -4,10 +4,14 @@
  * catalogue ↔ registry consistency that closes the resolveCatalogCecHours concern: a positive
  * (or coercible-to-positive) catalogue cecHours without an approved registry entry MUST fail.
  */
+import { execFileSync } from 'node:child_process';
+import { createServer } from 'node:http';
+
 import {
   findChangedCecHistory,
   findExpiringCecApprovals,
   formatExpiryWarning,
+  readLiveRegistry,
   validateCecApprovals,
 } from './check-cec-approvals.mjs';
 
@@ -58,6 +62,11 @@ const cases = [
   ['an earlier window with no end date fails', renewed([{ ...PRIOR, expiresAt: null }]), courses(2), true],
   ['an earlier window that ends before it starts fails', renewed([{ ...PRIOR, expiresAt: '2022-01-01' }]), courses(2), true],
   ['an earlier window overlapping the current one fails', renewed([{ ...PRIOR, expiresAt: '2026-02-01' }]), courses(2), true],
+  ['an earlier window dated with a time but no zone fails', renewed([{ ...PRIOR, expiresAt: '2025-12-31T00:00:00' }]), courses(2), true],
+  ['an earlier window ending on a day that does not exist fails', renewed([{ ...PRIOR, expiresAt: '2025-02-30' }]), courses(2), true],
+  ['a current approval ending on a day that does not exist fails', renewed([PRIOR], { expiresAt: '2029-02-30' }), courses(2), true],
+  ['a current approval ending in a year with no day fails', renewed([PRIOR], { expiresAt: '2029' }), courses(2), true],
+  ['a current approval starting at a time with no zone fails', { version: 1, approvals: [{ ...approvedRegistry.approvals[0], approvedAt: '2026-01-01T09:00:00' }] }, courses(2), true],
   ['earlier windows out of order fail', renewed([PRIOR, { ...PRIOR, approvedAt: '2020-01-01', expiresAt: '2023-01-01' }]), courses(2), true],
   ['an earlier window with part hours fails', renewed([{ ...PRIOR, approvedHours: 0.5 }]), courses(2), true],
   ['an earlier window with no reference fails', renewed([{ ...PRIOR, iicrcReference: ' ' }]), courses(2), true],
@@ -157,6 +166,25 @@ expect(
     const errors = findChangedCecHistory(base, next, now);
     expect(`history: ${name} ${shouldFail ? 'fails' : 'passes'}`, errors.length > 0 === shouldFail, errors.join(' '));
   }
+}
+
+// The release check reads the register from the commit the live site reports.
+{
+  const root = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim();
+  const head = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
+  let reply = '';
+  const server = createServer((_req, res) => res.end(reply)).listen(0, '127.0.0.1');
+  await new Promise((resolve) => server.once('listening', resolve));
+  const read = (body) => {
+    reply = body;
+    const url = `http://127.0.0.1:${server.address().port}`;
+    return readLiveRegistry(root, 'data/seed/cec-approvals.json', url);
+  };
+  const live = await read(JSON.stringify({ build: { commit: head } }));
+  expect('live: the register of the live commit is read', live?.registry.approvals.length > 0);
+  expect('live: a page that is not JSON gives nothing', (await read('<html>')) === null);
+  expect('live: a commit that is not a commit gives nothing', (await read('{"build":{"commit":"main"}}')) === null);
+  server.close();
 }
 
 if (failed > 0) {

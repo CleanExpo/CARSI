@@ -699,16 +699,17 @@ export async function manualSendIicrcCecForEnrollment(params: {
     cecHoursOverride,
   });
 
-  if (claimForEnrollment(enrollment).earnedHours === null) {
-    throw new Error('COURSE_NOT_CEC_ELIGIBLE');
-  }
-
   const existing = await prisma.lmsIicrcCecSubmission.findUnique({
     where: { enrollmentId },
     select: { id: true, status: true },
   });
   if (existing?.status === 'sent') {
     return { status: 'sent', submissionId: existing.id, alreadySent: true };
+  }
+
+  // After the check above: what was already sent stays sent, whatever this completion earns today.
+  if (claimForEnrollment(enrollment).earnedHours === null) {
+    throw new Error('COURSE_NOT_CEC_ELIGIBLE');
   }
 
   if (existing) {

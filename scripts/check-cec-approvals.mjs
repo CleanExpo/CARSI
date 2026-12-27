@@ -25,6 +25,16 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isEntryPoint } from './lib/is-entry-point.mjs';
 
+/**
+ * "YYYY-MM-DD" and a real day. A time without a zone means a different moment on each machine, and
+ * 30 February silently becomes 2 March; either would move the end of an approval.
+ */
+function isCalendarDate(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d\d-\d\d$/.test(value)) return false;
+  const at = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(at.getTime()) && at.toISOString().startsWith(value);
+}
+
 const VALID_STATUSES = ['approved', 'submitted', 'not_submitted'];
 
 /**
@@ -61,9 +71,9 @@ export function validateCecApprovals(registry, catalog) {
     const checkWindow = (period, name) => {
       const from = Date.parse(period?.approvedAt);
       const to = Date.parse(period?.expiresAt);
-      if (!Number.isFinite(from) || !Number.isFinite(to) || from >= to) {
+      if (!isCalendarDate(period?.approvedAt) || !isCalendarDate(period?.expiresAt) || from >= to) {
         fail(
-          `${label}: ${name} must record "approvedAt" before "expiresAt", both parseable dates.`
+          `${label}: ${name} must record "approvedAt" before "expiresAt", both real dates written YYYY-MM-DD.`
         );
         return;
       }
@@ -137,8 +147,11 @@ export function validateCecApprovals(registry, catalog) {
           );
         }
       }
-      if (typeof entry.approvedAt !== 'string' || Number.isNaN(Date.parse(entry.approvedAt))) {
-        fail(`${label}: approved entry must record "approvedAt" as a parseable date.`);
+      if (!isCalendarDate(entry.approvedAt)) {
+        fail(`${label}: approved entry must record "approvedAt" as a real date, YYYY-MM-DD.`);
+      }
+      if (entry.expiresAt != null && !isCalendarDate(entry.expiresAt)) {
+        fail(`${label}: "expiresAt" must be a real date, YYYY-MM-DD.`);
       }
       if (typeof entry.iicrcReference !== 'string' || !entry.iicrcReference.trim()) {
         fail(
@@ -289,6 +302,29 @@ function readBaseRegistry(root, path) {
   return text === null ? null : { ref: base.slice(0, 8), registry: JSON.parse(text) };
 }
 
+/** The register in the commit the live site says it is running, or null when that cannot be read. */
+export async function readLiveRegistry(root, path, url = 'https://carsi.com.au/api/health') {
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(15_000) });
+    const commit = (await res.json())?.build?.commit;
+    if (!/^[a-f0-9]{40}$/.test(commit ?? '')) return null;
+    const git = (...args) =>
+      execFileSync('git', args, {
+        cwd: root,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      });
+    try {
+      git('cat-file', '-e', `${commit}^{commit}`);
+    } catch {
+      git('fetch', '--quiet', '--no-tags', '--depth=1', 'origin', commit);
+    }
+    return { ref: commit.slice(0, 8), registry: JSON.parse(git('show', `${commit}:${path}`)) };
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Approved entries whose IICRC approval lapses within `days` of `now`, or has already lapsed.
  * NON-BLOCKING: the caller prints these as warnings and does not fail. An expired approval is
@@ -345,6 +381,9 @@ if (isEntryPoint(import.meta.url)) {
   const { errors, approvedCount } = validateCecApprovals(registry, catalog);
 
   const base = readBaseRegistry(ROOT, 'data/seed/cec-approvals.json');
+  if (registry?.approvals?.length === 0) {
+    errors.push('the register has no entries, so there was nothing to check.');
+  }
   if (base) {
     errors.push(...findChangedCecHistory(base.registry, registry));
   } else if (process.env.CI) {
@@ -353,6 +392,23 @@ if (isEntryPoint(import.meta.url)) {
     console.warn(
       '⚠ No base branch to compare with: past approvals were NOT checked. CI checks them.'
     );
+  }
+
+  // Before a release, compare with what learners see now as well. If an earlier release failed, the
+  // parent commit may already hold a change that never went live, and an end date that was days
+  // away when it was written may have passed.
+  if (process.env.GITHUB_EVENT_NAME === 'push' && process.env.GITHUB_REF === 'refs/heads/main') {
+    const live = await readLiveRegistry(ROOT, 'data/seed/cec-approvals.json');
+    if (live) {
+      const changed = findChangedCecHistory(live.registry, registry);
+      errors.push(...changed.filter((e) => !errors.includes(e)));
+      console.log(`Compared with the register live now (${live.ref}).`);
+    } else {
+      // Not a failure: a site that is down must still be able to receive the release that fixes it.
+      console.log(
+        '::warning title=CEC live register not compared::The live site did not report a readable commit, so past approvals were compared with the parent commit only.'
+      );
+    }
   }
 
   if (errors.length > 0) {
