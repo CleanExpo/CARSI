@@ -31,10 +31,6 @@ import {
   isLearnerLifecycleEmailsEnabled,
   isLearnerLifecycleNudgesEnabled,
 } from '@/lib/server/learner-lifecycle-flag';
-import {
-  getLearnerLifecycleRunLimits,
-  isEnrollmentWithinNudgeMaxAge,
-} from '@/lib/server/learner-lifecycle-limits';
 import { createNotification } from '@/lib/server/notifications';
 import { sendLearnerLifecycleEmail } from '@/lib/server/transactional-email';
 
@@ -228,11 +224,8 @@ export async function runLearnerLifecycleNudges(
     },
   });
 
-  const { maxEnrollmentDays, perRunCap } = getLearnerLifecycleRunLimits();
   let notStartedCandidates = 0;
   let stalledCandidates = 0;
-  let notStartedDispatchedThisRun = 0;
-  let stalledDispatchedThisRun = 0;
 
   for (const enr of activeEnrollments) {
     if (!courseIsPublishedForNudge(enr.course.status)) continue;
@@ -247,12 +240,6 @@ export async function runLearnerLifecycleNudges(
 
       if (!started && isNotStartedDue(enr.enrolledAt, now)) {
         notStartedCandidates += 1;
-        if (!isEnrollmentWithinNudgeMaxAge(enr.enrolledAt, now, maxEnrollmentDays)) {
-          continue;
-        }
-        if (notStartedDispatchedThisRun >= perRunCap) {
-          continue;
-        }
         const learnPath =
           (await getFirstLessonLearnPath(enr.course.slug)) ??
           learnCoursePath(enr.course.slug, null);
@@ -271,7 +258,6 @@ export async function runLearnerLifecycleNudges(
           dryRun,
         });
         if (created) {
-          notStartedDispatchedThisRun += 1;
           if (dryRun) wouldDispatch += 1;
           else dispatched += 1;
         }
@@ -283,12 +269,6 @@ export async function runLearnerLifecycleNudges(
         const lastAt = await lastActivityAt(enr.studentId, enr.courseId, enr.enrolledAt);
         if (isStalledDue(lastAt, now)) {
           stalledCandidates += 1;
-          if (!isEnrollmentWithinNudgeMaxAge(enr.enrolledAt, now, maxEnrollmentDays)) {
-            continue;
-          }
-          if (stalledDispatchedThisRun >= perRunCap) {
-            continue;
-          }
           const learnPath = learnCoursePath(enr.course.slug, enr.lastAccessedLessonId);
           const name =
             enr.student.fullName?.trim() || enr.student.email?.split('@')[0] || 'Learner';
@@ -306,7 +286,6 @@ export async function runLearnerLifecycleNudges(
             dryRun,
           });
           if (created) {
-            stalledDispatchedThisRun += 1;
             if (dryRun) wouldDispatch += 1;
             else dispatched += 1;
           }

@@ -1,10 +1,8 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
-
-import { YEARLY_MEMBERSHIP_POST_CHECKOUT_DASHBOARD } from '@/lib/membership-marketing';
+import Link from 'next/link';
+import { motion } from 'framer-motion';
 
 type ConfettiPiece = {
   left: number;
@@ -30,13 +28,7 @@ function makeConfetti(viewportHeight: number): ConfettiPiece[] {
  * The welcome screen. Rendered by page.tsx only after the server has confirmed a paid
  * subscription checkout with Stripe (UNI-4231).
  */
-export function SubscribeSuccessClient({
-  sessionId,
-  trialStart = false,
-}: {
-  sessionId: string;
-  trialStart?: boolean;
-}) {
+export function SubscribeSuccessClient({ sessionId }: { sessionId: string }) {
   // The confetti exists only in the browser, after mount: this screen is server rendered,
   // where `window` does not exist, and random pieces made during render would not match
   // between server and client (hydration).
@@ -44,11 +36,6 @@ export function SubscribeSuccessClient({
   const showConfetti = confetti !== null;
 
   useEffect(() => {
-    try {
-      sessionStorage.setItem('carsi-member-hq-welcome', '1');
-    } catch {
-      // ignore
-    }
     const start = setTimeout(() => setConfetti(makeConfetti(window.innerHeight)), 0);
     // Hide confetti after animation
     const stop = setTimeout(() => setConfetti(null), 3000);
@@ -113,13 +100,10 @@ export function SubscribeSuccessClient({
 
         {/* Heading */}
         <div>
-          <h1 className="font-mono text-3xl font-bold text-white">
-            {trialStart ? 'Your trial has started' : 'Welcome to CARSI Pro!'}
-          </h1>
+          <h1 className="font-mono text-3xl font-bold text-white">Welcome to CARSI Pro!</h1>
           <p className="mt-3 text-white/60">
-            {trialStart
-              ? 'You can enrol in published courses during your free trial. Stripe will show the date of your first yearly charge in your confirmation email and billing portal.'
-              : 'Your yearly membership is active. Enrol in each course you want to take — membership covers access, one enrol action per course.'}
+            Your subscription is now active. You have full access to all CARSI courses and
+            resources.
           </p>
         </div>
 
@@ -128,27 +112,25 @@ export function SubscribeSuccessClient({
           <h2 className="mb-4 font-mono text-sm font-semibold text-white/80">What&apos;s next</h2>
           <ol className="list-none space-y-3 text-left text-sm text-white/60">
             <li className="flex items-start gap-3">
-              <span className="mt-0.5 font-mono text-[#00F5FF] tabular-nums">1.</span>
+              <span className="mt-0.5 font-mono tabular-nums text-[#00F5FF]">1.</span>
               <span>
                 Open the course catalogue and pick your first course — your subscription unlocks the
                 full library.
               </span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="mt-0.5 font-mono text-[#00F5FF] tabular-nums">2.</span>
+              <span className="mt-0.5 font-mono tabular-nums text-[#00F5FF]">2.</span>
+              <span>Start a lesson. Courses the IICRC has approved record CEC hours toward your renewal when you complete them.</span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="mt-0.5 font-mono tabular-nums text-[#00F5FF]">3.</span>
               <span>
-                Start a lesson. Courses the IICRC has approved record CEC hours toward your renewal
-                when you complete them.
+                Use My learning to resume where you left off, and My credentials when you finish a
+                course.
               </span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="mt-0.5 font-mono text-[#00F5FF] tabular-nums">3.</span>
-              <span>
-                Resume lessons from your dashboard and open My credentials when you finish a course.
-              </span>
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="mt-0.5 font-mono text-[#00F5FF] tabular-nums">4.</span>
+              <span className="mt-0.5 font-mono tabular-nums text-[#00F5FF]">4.</span>
               <span>
                 Optional: appear on the monthly recognition board — off unless you turn it on from
                 your profile, under a neutral identifier.
@@ -157,18 +139,25 @@ export function SubscribeSuccessClient({
           </ol>
         </div>
 
-        <Link
-          href={YEARLY_MEMBERSHIP_POST_CHECKOUT_DASHBOARD}
-          className="w-full rounded-sm bg-[#00F5FF] py-3 font-mono text-sm font-semibold text-[#050505] transition-opacity hover:opacity-90"
-        >
-          Go to your dashboard
-        </Link>
+        {/* CTA buttons */}
+        <div className="flex w-full flex-col gap-3">
+          <Link
+            href="/dashboard/courses"
+            className="w-full rounded-sm bg-[#00F5FF] py-3 font-mono text-sm font-semibold text-[#050505] transition-opacity hover:opacity-90"
+          >
+            Browse courses
+          </Link>
+          <Link
+            href="/dashboard/student"
+            className="w-full rounded-sm border border-white/[0.08] py-3 font-mono text-sm font-semibold text-white/80 transition-colors hover:border-white/20 hover:text-white"
+          >
+            Go to My learning
+          </Link>
+        </div>
 
         {/* Receipt note */}
         <p className="text-xs text-white/70">
-          {trialStart
-            ? 'Stripe has sent a confirmation email. No yearly charge until your trial ends.'
-            : 'Stripe has sent a receipt for your yearly membership payment.'}
+          A receipt has been sent to your email. Your membership starts now.
           {sessionId && (
             <span className="mt-1 block">
               Session: <code className="text-white/55">{sessionId.slice(0, 16)}...</code>

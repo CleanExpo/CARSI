@@ -30,7 +30,7 @@ import { CONSENT_NOTICE_VERSION, CONSENT_STORAGE_KEY } from '@/lib/analytics/con
 import { markGa4Configured } from '@/lib/analytics/ga4-client';
 import { ApiClientError } from '@/lib/api/client';
 
-import { SubscribeCta } from '@/components/membership/SubscribeCta';
+import { SubscribeCta } from '../../app/(public)/subscribe/SubscribeCta';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -41,12 +41,7 @@ let gtagCalls: unknown[][];
 const realLocation = window.location;
 // The page the membership button is on. GA4 sends only from a counted page (P1-5), as a real
 // visitor's window.location always carries a pathname.
-const nav = {
-  href: '',
-  origin: 'https://carsi.example.test',
-  pathname: '/membership/enrol',
-  search: '',
-};
+const nav = { href: '', origin: 'https://carsi.example.test', pathname: '/subscribe', search: '' };
 
 const checkoutEvents = () =>
   gtagCalls.filter((c) => c[0] === 'event' && c[1] === 'membership_checkout_started');
@@ -66,7 +61,7 @@ beforeEach(() => {
     gtagCalls.push(a);
   };
   nav.href = '';
-  nav.pathname = '/membership/enrol';
+  nav.pathname = '/subscribe';
   Object.defineProperty(window, 'location', { configurable: true, value: nav });
   container = document.createElement('div');
   document.body.appendChild(container);
@@ -83,7 +78,7 @@ afterEach(() => {
 async function clickStart(reason: 'lapsed' | 'none' | null = 'none') {
   act(() => root.render(createElement(SubscribeCta, { enabled: true, reason })));
   const button = container.querySelector('button');
-  expect(button?.textContent).toMatch(/Start yearly membership|Renew yearly membership/);
+  expect(button?.textContent).toMatch(/Start membership|Renew membership/);
   await act(async () => {
     button!.click();
   });
@@ -100,7 +95,7 @@ function setValue(name: string, value: string) {
 async function registerFromSubscribe() {
   // The resumed checkout runs on the register page itself.
   nav.pathname = '/register';
-  mocks.params = new URLSearchParams('next=%2Fmembership%2Fenrol');
+  mocks.params = new URLSearchParams('next=%2Fsubscribe');
   act(() => root.render(createElement(RegisterForm)));
   act(() => {
     setValue('fullName', 'Test Buyer');
@@ -166,8 +161,8 @@ describe('membership_checkout_started — the shared checkout boundary', () => {
   it('a guest: the link opens register and fires nothing; the checkout resumed on /register still goes to Stripe but sends no GA4 event', async () => {
     act(() => root.render(createElement(SubscribeCta, { enabled: true, reason: null })));
     const link = container.querySelector('a');
-    expect(link?.textContent).toContain('Start yearly membership');
-    expect(link?.getAttribute('href')).toBe('/register?next=%2Fmembership%2Fenrol');
+    expect(link?.textContent).toContain('Start membership');
+    expect(link?.getAttribute('href')).toBe('/register?next=%2Fsubscribe');
     expect(mocks.post).not.toHaveBeenCalled();
     expect(checkoutEvents()).toHaveLength(0);
 
@@ -183,10 +178,10 @@ describe('membership_checkout_started — the shared checkout boundary', () => {
     expect(checkoutEvents()).toHaveLength(0);
   });
 
-  it('a guest whose resumed checkout fails fires nothing and lands on /membership/enrol', async () => {
+  it('a guest whose resumed checkout fails fires nothing and lands on /subscribe', async () => {
     mocks.post.mockRejectedValue(new Error('checkout unavailable'));
     await registerFromSubscribe();
-    expect(nav.href).toBe('/membership/enrol');
+    expect(nav.href).toBe('/subscribe');
     expect(checkoutEvents()).toHaveLength(0);
   });
 });

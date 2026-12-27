@@ -105,7 +105,7 @@ const whyCards = [
 
 export default async function FacilityManagementIndustryPage() {
   return (
-    <IndustryPageLayout slug="facility-management">
+    <IndustryPageLayout>
       <FAQSchema questions={facilityManagementFaqs} />
       <IndustryHero
         icon={Briefcase}

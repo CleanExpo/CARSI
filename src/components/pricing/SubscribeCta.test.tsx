@@ -13,7 +13,7 @@ vi.mock('@/lib/api/client', async (orig) => ({
   apiClient: { post },
 }));
 
-import { SubscribeCta } from '@/components/membership/SubscribeCta';
+import { SubscribeCta } from '../../../app/(public)/subscribe/SubscribeCta';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -45,8 +45,8 @@ describe('SubscribeCta "Start membership"', () => {
   it('logged out: is a link into register, and does not call checkout', () => {
     renderCta(null);
     const link = container.querySelector('a');
-    expect(link?.textContent).toContain('Start yearly membership');
-    expect(link?.getAttribute('href')).toBe('/register?next=%2Fmembership%2Fenrol');
+    expect(link?.textContent).toContain('Start membership');
+    expect(link?.getAttribute('href')).toBe('/register?next=%2Fsubscribe');
     expect(container.querySelector('button')).toBeNull();
     expect(post).not.toHaveBeenCalled();
   });
@@ -55,7 +55,7 @@ describe('SubscribeCta "Start membership"', () => {
     post.mockResolvedValue({ url: 'https://checkout.stripe.test/cs_1' });
     renderCta('none');
     const button = container.querySelector('button');
-    expect(button?.textContent).toContain('Start yearly membership');
+    expect(button?.textContent).toContain('Start membership');
     await act(async () => {
       button!.click();
     });

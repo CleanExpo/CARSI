@@ -2,22 +2,20 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
+import { EnrolButton } from '@/components/lms/EnrolButton';
+import { IicrcDisclaimer } from '@/components/lms/IicrcDisclaimer';
 import {
   LANDING_EYEBROW_CLASS,
   LANDING_LEAD_CLASS,
   PUBLIC_SHELL_INNER_CLASS,
 } from '@/components/landing/public-shell-width';
-import { EnrolButton } from '@/components/lms/EnrolButton';
+import { serializeJsonLd } from '@/lib/seo/json-ld';
+import { courseEnrolPath } from '@/lib/seo/enrol-links';
+import { hasPublicCoursePage } from '@/lib/seo/public-course-page';
 import { getPublicSiteUrl } from '@/lib/env/public-url';
 import { APPROVED_FOR_IICRC_CECS } from '@/lib/iicrc/approved-wording';
-import { MEMBER_COURSE_INCLUDED_LABEL } from '@/lib/lms/member-catalogue-ux';
 import { getCurrentCecApproval } from '@/lib/seed/cec-approvals';
-import { courseEnrolPath } from '@/lib/seo/enrol-links';
-import { serializeJsonLd } from '@/lib/seo/json-ld';
-import { hasPublicCoursePage } from '@/lib/seo/public-course-page';
-import { getEntitlements } from '@/lib/server/entitlements';
 import { getPublishedCourseDetailBySlugFromDatabase } from '@/lib/server/public-courses-list';
-import { getServerSessionClaims } from '@/lib/server/session-server';
 
 export const dynamic = 'force-dynamic';
 
@@ -55,7 +53,11 @@ export async function generateMetadata({
   };
 }
 
-export default async function CourseEnrolPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function CourseEnrolPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   const course = await loadCourse(slug);
   if (!course) notFound();
@@ -64,12 +66,6 @@ export default async function CourseEnrolPage({ params }: { params: Promise<{ sl
   const enrolUrl = `${siteUrl}${courseEnrolPath(course.slug)}`;
   const courseUrl = `${siteUrl}/courses/${course.slug}`;
   const price = course.is_free ? 0 : Number(course.price_aud);
-  const claims = await getServerSessionClaims();
-  const entitlements =
-    claims && process.env.DATABASE_URL?.trim()
-      ? await getEntitlements(claims.sub)
-      : { hasActiveMembership: false };
-  const memberCoversCourse = entitlements.hasActiveMembership && !course.is_free && !(price === 0);
   const approval = getCurrentCecApproval(course.slug);
   const offer = {
     '@context': 'https://schema.org',
@@ -99,17 +95,8 @@ export default async function CourseEnrolPage({ params }: { params: Promise<{ sl
           Enrol in {course.title}
         </h1>
         <p className={`mt-5 ${LANDING_LEAD_CLASS}`}>
-          {memberCoversCourse ? (
-            <>
-              <span className="font-semibold text-[#146fc2]">{MEMBER_COURSE_INCLUDED_LABEL}</span>.
-              Enrol to add this course to your learning — no extra payment.
-            </>
-          ) : (
-            <>
-              {priceLabel(course.price_aud, course.is_free)}. This page starts the same checkout as
-              the course page.
-            </>
-          )}
+          {priceLabel(course.price_aud, course.is_free)}. This page starts the same checkout as the
+          course page.
         </p>
         {approval && approval.expiresAt ? (
           <p className="mt-4 text-sm text-slate-700">
@@ -118,12 +105,12 @@ export default async function CourseEnrolPage({ params }: { params: Promise<{ sl
             {approval.expiresAt.slice(0, 10)}.
           </p>
         ) : null}
+        <IicrcDisclaimer slug={course.slug} className="mt-6" />
         <div className="mt-8 max-w-sm">
           <EnrolButton
             slug={course.slug}
             priceAud={Number.isFinite(price) ? price : 0}
             isFree={course.is_free || price === 0}
-            catalogueIncluded={memberCoversCourse}
             prerequisites={course.prerequisites ?? []}
           />
         </div>

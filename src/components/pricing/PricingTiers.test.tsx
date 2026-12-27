@@ -48,8 +48,8 @@ describe('PricingTiers — switches', () => {
     expect(has(html, 'pricing-pro_annual-coming-soon')).toBe(false);
     // The live CTA must lead to the membership checkout page, not merely exist.
     const yearly = html.match(/<a[^>]*data-testid="pricing-pro_annual-buy"[^>]*>([^<]*)<\/a>/);
-    expect(yearly?.[1]).toBe('Start yearly membership');
-    expect(yearly?.[0]).toContain('href="/membership#membership-plan"');
+    expect(yearly?.[1]).toBe('Start membership');
+    expect(yearly?.[0]).toContain('href="/membership/enrol"');
     for (const id of ['business_owner']) {
       expect(has(html, `pricing-${id}-coming-soon`)).toBe(false);
       expect(has(html, `pricing-${id}-buy`)).toBe(false);

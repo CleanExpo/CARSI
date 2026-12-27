@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 
-import { IICRC_APPROVED_CEC_PROVIDER } from '@/lib/iicrc/approved-wording';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import { IICRC_APPROVED_CEC_PROVIDER } from '@/lib/iicrc/approved-wording';
 
 import { PublicFooter } from '@/components/landing/PublicFooter';
 
@@ -78,10 +78,7 @@ describe('refund policy and support pages', () => {
   it('neither page links to a route that does not exist', () => {
     const refund = renderToStaticMarkup(createElement(RefundPolicyPage));
     const support = renderToStaticMarkup(createElement(SupportPage));
-    const hrefs = [
-      ...refund.matchAll(/href="(\/[^"]*)"/g),
-      ...support.matchAll(/href="(\/[^"]*)"/g),
-    ]
+    const hrefs = [...refund.matchAll(/href="(\/[^"]*)"/g), ...support.matchAll(/href="(\/[^"]*)"/g)]
       .map((m) => m[1])
       .filter((h) => !h.startsWith('/#'));
 
@@ -94,7 +91,6 @@ describe('refund policy and support pages', () => {
       '/support',
       '/refund-policy',
       '/dashboard/courses',
-      '/membership',
     ]);
 
     expect(hrefs.length).toBeGreaterThan(0);

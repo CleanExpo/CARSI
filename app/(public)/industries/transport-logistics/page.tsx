@@ -11,23 +11,22 @@ import {
 import { IndustryRecommendedCourses } from '@/components/industries/IndustryRecommendedCourses';
 import { FAQSchema } from '@/components/seo/JsonLd';
 import { industryBundlePriceLabel } from '@/lib/lms/pricing-tiers';
-import { buildIndustryMetadata } from '@/lib/marketing/industry-metadata';
 
 import { IICRC_APPROVED_CEC_PROVIDER } from '@/lib/iicrc/approved-wording';
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = buildIndustryMetadata(
-  'transport-logistics',
-  'Transport & Logistics Restoration Training',
-  'Water damage restoration, carpet cleaning and odour control courses for Australian transport and logistics teams, plus a vehicle drying course. CEC hours are shown only on courses the IICRC has approved.',
-  [
+export const metadata: Metadata = {
+  title: 'Transport & Logistics Restoration Training',
+  description:
+    'Water damage restoration, carpet cleaning and odour control courses for Australian transport and logistics teams, plus a vehicle drying course. CEC hours are shown only on courses the IICRC has approved.',
+  keywords: [
     'transport restoration training Australia',
     'logistics warehouse restoration',
     'warehouse water damage',
     'carpet cleaning training',
     'odour control transport',
-  ]
-);
+  ],
+};
 
 // ---------------------------------------------------------------------------
 // Page Configuration
@@ -99,7 +98,7 @@ const whyCards = [
 
 export default async function TransportLogisticsIndustryPage() {
   return (
-    <IndustryPageLayout slug="transport-logistics">
+    <IndustryPageLayout>
       <FAQSchema questions={faqs} />
       <IndustryHero
         icon={Truck}

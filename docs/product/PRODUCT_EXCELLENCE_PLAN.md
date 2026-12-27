@@ -8,18 +8,17 @@
 
 | Phase | Theme                       | Repo entrypoint                                                                                 |
 | ----- | --------------------------- | ----------------------------------------------------------------------------------------------- |
-| 0     | Prove release               | `docs/runbooks/release-verification.md`, `npm run verify:release-candidate`, `npm run verify:product-excellence` |
+| 0     | Prove release               | `docs/runbooks/product-excellence-smoke.md`, `npm run verify:product-excellence`                |
 | 1     | Conversion & relevance      | `src/lib/marketing/role-guide-conversion.ts`, `RoleGuideStartHereSection`                       |
 | 2     | Coaching premium            | `CoachingMonthSummaryCard`, marketing pack first-win steps                                      |
 | 3     | Employer trust              | `roleGuideEmployerTrustLinks()` on role guides                                                  |
 | 4     | AI in Business (controlled) | `docs/product/ai-in-business-publication-gates.md`                                              |
 | 5     | Ops & measurement           | `CarsiProductEventCollector`, `docs/product/analytics-events.md`, coaching env runbook § GP-634 |
 
-Run Phase 0 on the release candidate SHA before deploy; after deploy complete the manual record:
+Run Phase 0 after every production deploy and before founder demos:
 
 ```bash
-npm run verify:release-candidate
-# Manual: docs/templates/release-verification-record.md
+npm run verify:product-excellence
 ```
 
 After LMS journey merges, the same command also exercises learner-journey and interactive-store unit tests (see smoke script).

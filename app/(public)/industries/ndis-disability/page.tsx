@@ -98,7 +98,7 @@ const whyCards = [
 
 export default async function NDISDisabilityIndustryPage() {
   return (
-    <IndustryPageLayout slug="ndis-disability">
+    <IndustryPageLayout>
       <FAQSchema questions={faqs} />
       <IndustryHero
         icon={Heart}

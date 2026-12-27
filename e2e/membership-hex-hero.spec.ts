@@ -17,7 +17,7 @@ test.describe('membership hex hero', () => {
     page.on('pageerror', (e) => errors.push(e.message));
 
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/membership');
+    await page.goto('/subscribe');
     const hero = page.locator('section[aria-labelledby="membership-hero-title"]');
     await expect(hero).toHaveAttribute('data-hex-state', 'running', { timeout: 20_000 });
     await expect(page.locator('h1')).toHaveCount(1);
@@ -41,7 +41,7 @@ test.describe('membership hex hero', () => {
       .toBeGreaterThan(before + 5);
 
     // WCAG 1.4.3: the CTA label must reach 4.5:1 against its rendered background.
-    const ratio = await page.getByRole('link', { name: 'View plan and pricing' }).evaluate((el) => {
+    const ratio = await page.getByRole('link', { name: 'See the membership' }).evaluate((el) => {
       const lum = (css: string) => {
         const [r, g, b] = (css.match(/[\d.]+/g) ?? []).slice(0, 3).map((v) => {
           const c = Number(v) / 255;
@@ -55,7 +55,7 @@ test.describe('membership hex hero', () => {
     });
     expect(ratio).toBeGreaterThanOrEqual(4.5);
 
-    await page.getByRole('link', { name: 'View plan and pricing' }).click();
+    await page.getByRole('link', { name: 'See the membership' }).click();
     await expect(page).toHaveURL(/#membership-plan$/);
     await expect(page.locator('#membership-plan')).toBeInViewport();
     await expect(page.getByRole('heading', { level: 2, name: 'Yearly membership' })).toBeVisible();
@@ -65,7 +65,7 @@ test.describe('membership hex hero', () => {
 
   test('reduced motion draws one still frame', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/membership');
+    await page.goto('/subscribe');
     const hero = page.locator('section[aria-labelledby="membership-hero-title"]');
     await expect(hero).toHaveAttribute('data-hex-state', 'static', { timeout: 20_000 });
     const canvas = hero.locator('canvas');
@@ -82,7 +82,7 @@ test.describe('membership hex hero', () => {
   test('the visitor can pause and resume the motion from the keyboard (WCAG 2.2.2)', async ({
     page,
   }) => {
-    await page.goto('/membership');
+    await page.goto('/subscribe');
     const hero = page.locator('section[aria-labelledby="membership-hero-title"]');
     await expect(hero).toHaveAttribute('data-hex-state', 'running', { timeout: 20_000 });
     const canvas = hero.locator('canvas');
@@ -102,7 +102,7 @@ test.describe('membership hex hero', () => {
   });
 
   test('turning on reduced motion mid-visit stops the floor at once', async ({ page }) => {
-    await page.goto('/membership');
+    await page.goto('/subscribe');
     const hero = page.locator('section[aria-labelledby="membership-hero-title"]');
     await expect(hero).toHaveAttribute('data-hex-state', 'running', { timeout: 20_000 });
     await page.emulateMedia({ reducedMotion: 'reduce' });

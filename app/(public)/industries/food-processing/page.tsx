@@ -11,23 +11,22 @@ import {
 import { IndustryRecommendedCourses } from '@/components/industries/IndustryRecommendedCourses';
 import { FAQSchema } from '@/components/seo/JsonLd';
 import { industryBundlePriceLabel } from '@/lib/lms/pricing-tiers';
-import { buildIndustryMetadata } from '@/lib/marketing/industry-metadata';
 
 import { IICRC_APPROVED_CEC_PROVIDER } from '@/lib/iicrc/approved-wording';
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = buildIndustryMetadata(
-  'food-processing',
-  'Food Processing Facility Restoration Training',
-  'Restoration training for Australian food processing facilities. Mould remediation, odour control and carpet cleaning courses supporting hygiene compliance, cold storage maintenance, and contamination prevention.',
-  [
+export const metadata: Metadata = {
+  title: 'Food Processing Facility Restoration Training',
+  description:
+    'Restoration training for Australian food processing facilities. Mould remediation, odour control and carpet cleaning courses supporting hygiene compliance, cold storage maintenance, and contamination prevention.',
+  keywords: [
     'food processing restoration training Australia',
     'HACCP compliance restoration',
     'mould remediation food facility',
     'odour control food processing',
     'carpet cleaning food factory',
-  ]
-);
+  ],
+};
 
 // ---------------------------------------------------------------------------
 // Page Configuration
@@ -100,7 +99,7 @@ const whyCards = [
 
 export default async function FoodProcessingIndustryPage() {
   return (
-    <IndustryPageLayout slug="food-processing">
+    <IndustryPageLayout>
       <FAQSchema questions={faqs} />
       <IndustryHero
         icon={Factory}

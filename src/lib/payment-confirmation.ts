@@ -34,11 +34,6 @@ export const PAYMENT_SUPPORT_EMAIL = 'support@carsi.com.au';
 export const PAYMENT_HELP_PATH = '/contact';
 
 /** Decide what a retrieved session proves. */
-/** True when Checkout completed with a subscription trial (no charge yet). */
-export function isTrialMembershipCheckout(session: CheckoutSessionLike): boolean {
-  return session.mode === 'subscription' && session.payment_status === 'no_payment_required';
-}
-
 export function classifyCheckoutSession(
   session: CheckoutSessionLike,
 ): Extract<PaymentCheckState, 'confirmed' | 'pending' | 'not_found'> {

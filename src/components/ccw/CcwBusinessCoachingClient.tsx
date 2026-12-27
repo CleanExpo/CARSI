@@ -25,7 +25,7 @@ import {
   LANDING_DISPLAY_H2_CLASS,
   LANDING_EYEBROW_CLASS,
   LANDING_LEAD_CLASS,
-  PUBLIC_PREMIUM_CONTENT_CLASS,
+  PUBLIC_SHELL_INNER_CLASS,
 } from '@/components/landing/public-shell-width';
 import { MarketingGrowthLinks } from '@/components/marketing/MarketingGrowthLinks';
 import { PlatformContextualNext } from '@/components/marketing/platform/PlatformPagePattern';
@@ -146,7 +146,7 @@ export function CcwBusinessCoachingClient({ checkoutEnabled }: { checkoutEnabled
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(36,144,237,0.18),transparent_55%)]"
           aria-hidden
         />
-        <div className={`relative ${PUBLIC_PREMIUM_CONTENT_CLASS} py-16 md:py-24`}>
+        <div className={`relative ${PUBLIC_SHELL_INNER_CLASS} py-16 md:py-24`}>
           <div className="mx-auto max-w-3xl text-center">
             <p className={LANDING_EYEBROW_CLASS}>Owner-operators · Cleaning & restoration</p>
             <h1 className="mt-3 font-[family-name:var(--font-display)] text-[2.2rem] leading-[1.08] font-semibold tracking-[-0.03em] text-slate-950 md:text-[3.25rem]">
@@ -198,7 +198,7 @@ export function CcwBusinessCoachingClient({ checkoutEnabled }: { checkoutEnabled
       />
 
       <section className="border-t border-slate-200/70 bg-white py-16 md:py-24">
-        <div className={PUBLIC_PREMIUM_CONTENT_CLASS}>
+        <div className={PUBLIC_SHELL_INNER_CLASS}>
           <p className={LANDING_EYEBROW_CLASS}>The model</p>
           <h2 className={`mt-3 max-w-3xl ${LANDING_DISPLAY_H2_CLASS}`}>
             Horizontal plus direction — every month on purpose
@@ -227,7 +227,7 @@ export function CcwBusinessCoachingClient({ checkoutEnabled }: { checkoutEnabled
       </section>
 
       <section className="border-t border-slate-200/70 bg-[#fafbfc] py-16 md:py-24">
-        <div className={PUBLIC_PREMIUM_CONTENT_CLASS}>
+        <div className={PUBLIC_SHELL_INNER_CLASS}>
           <p className={LANDING_EYEBROW_CLASS}>How it runs</p>
           <h2 className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}>Online-first, so it scales</h2>
           <p className={`mt-4 max-w-2xl ${LANDING_LEAD_CLASS}`}>
@@ -277,7 +277,7 @@ export function CcwBusinessCoachingClient({ checkoutEnabled }: { checkoutEnabled
       </div>
 
       <section className="border-t border-slate-200/70 bg-white py-16 md:py-24">
-        <div className={PUBLIC_PREMIUM_CONTENT_CLASS}>
+        <div className={PUBLIC_SHELL_INNER_CLASS}>
           <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
             <div>
               <p className={LANDING_EYEBROW_CLASS}>Real example</p>
@@ -336,7 +336,7 @@ export function CcwBusinessCoachingClient({ checkoutEnabled }: { checkoutEnabled
 
       <section className="border-t border-slate-200/70 bg-[#fafbfc] py-12">
         <div
-          className={`${PUBLIC_PREMIUM_CONTENT_CLASS} flex flex-wrap items-center justify-between gap-4`}
+          className={`${PUBLIC_SHELL_INNER_CLASS} flex flex-wrap items-center justify-between gap-4`}
         >
           <div>
             <p className="text-sm font-semibold text-slate-900">Hands-on carpet workshop</p>
@@ -356,7 +356,7 @@ export function CcwBusinessCoachingClient({ checkoutEnabled }: { checkoutEnabled
       </section>
 
       <HomeFaqSection faqs={[...faqs]} />
-      <div className={`${PUBLIC_PREMIUM_CONTENT_CLASS} py-12`}>
+      <div className={`${PUBLIC_SHELL_INNER_CLASS} py-12`}>
         <MarketingGrowthLinks currentHref={carsiCoachingMonthlyPath} />
       </div>
       <PlatformContextualNext current={carsiCoachingMonthlyPath} />

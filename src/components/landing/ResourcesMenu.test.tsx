@@ -129,7 +129,7 @@ describe('free-resources nav header wiring', () => {
   it('gives the /resources page heading the focus-target id and tabIndex -1', async () => {
     const { readFileSync } = await import('node:fs');
     const page = readFileSync('app/(public)/resources/page.tsx', 'utf8');
-    expect(page).toMatch(/titleId=\{RESOURCES_HEADING_ID\}/);
+    expect(page).toMatch(/<h1\s+id=\{RESOURCES_HEADING_ID\}\s+tabIndex=\{-1\}/);
   });
 });
 

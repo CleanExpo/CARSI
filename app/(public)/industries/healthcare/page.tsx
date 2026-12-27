@@ -130,7 +130,7 @@ const whyCards = [
 
 export default async function HealthcareIndustryPage() {
   return (
-    <IndustryPageLayout slug="healthcare">
+    <IndustryPageLayout>
       <FAQSchema questions={faqs} />
       <IndustryHero
         icon={Stethoscope}

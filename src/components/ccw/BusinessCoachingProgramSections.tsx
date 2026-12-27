@@ -8,7 +8,7 @@ import {
   LANDING_DISPLAY_H2_CLASS,
   LANDING_EYEBROW_CLASS,
   LANDING_LEAD_CLASS,
-  PUBLIC_PREMIUM_CONTENT_CLASS,
+  PUBLIC_SHELL_INNER_CLASS,
 } from '@/components/landing/public-shell-width';
 import {
   carsiCoachingMonthlyPriceLabel,
@@ -41,7 +41,7 @@ export function BusinessCoachingInclusionsSection() {
       className="border-t border-slate-200/70 bg-white py-16 md:py-24"
       aria-labelledby="coaching-inclusions-heading"
     >
-      <div className={PUBLIC_PREMIUM_CONTENT_CLASS}>
+      <div className={PUBLIC_SHELL_INNER_CLASS}>
         <p className={LANDING_EYEBROW_CLASS}>What you get</p>
         <h2 id="coaching-inclusions-heading" className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}>
           Everything in {carsiCoachingMonthlyPriceLabel}
@@ -88,7 +88,7 @@ export function BusinessCoachingAddOnsSection({ checkoutEnabled }: { checkoutEna
       className="border-t border-slate-200/70 bg-[#fafbfc] py-16 md:py-24"
       aria-labelledby="coaching-addons-heading"
     >
-      <div className={PUBLIC_PREMIUM_CONTENT_CLASS}>
+      <div className={PUBLIC_SHELL_INNER_CLASS}>
         <p className={LANDING_EYEBROW_CLASS}>{addOns.length > 0 ? 'Add-ons' : 'Pricing'}</p>
         <h2 id="coaching-addons-heading" className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}>
           {addOns.length > 0 ? 'Optional extras with clear pricing' : 'One clear price'}
@@ -178,7 +178,7 @@ export function BusinessCoachingPortalSection() {
       className="border-t border-slate-200/70 bg-white py-16 md:py-24"
       aria-labelledby="coaching-portal-heading"
     >
-      <div className={PUBLIC_PREMIUM_CONTENT_CLASS}>
+      <div className={PUBLIC_SHELL_INNER_CLASS}>
         <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-start">
           <div>
             <p className={LANDING_EYEBROW_CLASS}>Subscriber portal</p>

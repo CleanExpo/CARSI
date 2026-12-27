@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { PublicPricingPageContent } from '@/components/marketing/public-premium/PublicPricingPageContent';
+import { PricingTiers } from '@/components/pricing/PricingTiers';
 import { BreadcrumbSchema, FAQSchema } from '@/components/seo';
 import {
   INDIVIDUAL_TIERS,
@@ -88,24 +88,171 @@ export default async function PricingPage() {
       <BreadcrumbSchema items={breadcrumbs} />
       <FAQSchema questions={faqItems} />
 
-      <main id="main-content" className="min-h-screen bg-white text-slate-900">
-        <PublicPricingPageContent
-          live={live}
-          teamsLive={teamsLive}
-          perCourseLabel={perCourseLabel}
-          faqItems={faqItems}
-          freeOfferCard={
-            <MembershipCard
-              title={FREE_OFFER.title}
-              price="FREE"
-              priceSuffix={FREE_OFFER.priceSuffix}
-              features={[...FREE_OFFER.features]}
-              cta={FREE_OFFER.cta}
-              href={FREE_OFFER.href}
-              tone="neutral"
-            />
-          }
-        />
+      <main id="main-content" className="min-h-screen bg-[#f6f8fb] px-4 py-14 text-slate-900">
+        <div className="mx-auto max-w-6xl">
+          <section className="mb-12 text-center">
+            <p className="mb-3 inline-flex rounded-full border border-[#b8dbfb] bg-white px-3 py-1 text-xs font-semibold text-[#146fc2]">
+              Transparent CARSI access
+            </p>
+            <h1 className="text-4xl font-bold tracking-tight text-slate-950 md:text-5xl">
+              Membership &amp; Pricing
+            </h1>
+            <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-slate-600">
+              {teamsLive
+                ? 'Buy any course individually, unlock 100% access with yearly membership, or choose Teams seat plans for your crew.'
+                : live
+                  ? 'Buy any course individually or unlock 100% access with yearly membership. Team seats are sold per course.'
+                  : 'Buy any course individually. Free courses and resources — no card required. Team seats are sold per course. Yearly membership is coming soon.'}
+            </p>
+            <p className="mx-auto mt-4 max-w-2xl rounded-lg border border-[#f2cf8f] bg-[#fff8ed] px-4 py-3 text-sm leading-relaxed text-[#7a3500]">
+              CARSI courses carry CARSI Southern Hemisphere Restoration Designations. CARSI does not
+              deliver IICRC certification. IICRC certifications are obtained through schools and
+              examinations approved by the IICRC.
+            </p>
+          </section>
+
+          <section
+            aria-label="Course guidance"
+            className="mb-10 grid gap-5 rounded-xl border border-[#f2cf8f] bg-[#fff8ed] p-6 shadow-sm md:grid-cols-[1fr_auto] md:items-center"
+          >
+            <div>
+              <p className="mb-2 text-[11px] font-semibold tracking-[0.18em] text-[#7a3500] uppercase">
+                Not sure what to buy or learn first?
+              </p>
+              <h2 className="text-xl font-semibold text-slate-950">
+                Buying more than one course? Find your pathway first.
+              </h2>
+              <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-600">
+                See which courses suit learners maintaining CECs, refreshing knowledge across
+                multiple disciplines, or planning beginner through advanced study over time.{' '}
+                <Link
+                  href="/restoration-training-cost-australia"
+                  className="font-medium text-[#7a3500] underline underline-offset-2 hover:text-[#5e2900]"
+                >
+                  What training costs in Australia
+                </Link>{' '}
+                (certification versus continuing education) is a separate page.{' '}
+                <Link
+                  href="/pathway"
+                  className="font-medium text-[#7a3500] underline underline-offset-2 hover:text-[#5e2900]"
+                >
+                  Plan training for your role and compare annual costs
+                </Link>
+              </p>
+            </div>
+            <Link
+              href="/pathways"
+              className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#9a4a00] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#7a3500]"
+            >
+              Find my pathway
+            </Link>
+          </section>
+
+          <section
+            aria-label="Facility management crews"
+            className="mb-10 grid gap-5 rounded-xl border border-[#b8dbfb] bg-[#eef7ff] p-6 shadow-sm md:grid-cols-[1fr_auto] md:items-center"
+          >
+            <div>
+              <p className="mb-2 text-[11px] font-semibold tracking-[0.18em] text-[#146fc2] uppercase">
+                Training more than one technician?
+              </p>
+              <h2 className="text-xl font-semibold text-slate-950">
+                Hospital, aged-care and hotel crews
+              </h2>
+              <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-600">
+                {teamsLive
+                  ? 'Published team prices are below. The facility-management page maps those seats to the live site pathways and the employer proof-pack. Start a Teams plan below, or contact CARSI to plan a larger crew.'
+                  : 'Buy team seats on any course: see Teams below. The facility-management page maps courses to the live site pathways and the employer proof-pack, or contact CARSI to plan a larger crew.'}
+              </p>
+            </div>
+            <Link
+              href="/industries/facility-management"
+              className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#146fc2] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0f5fa8]"
+            >
+              Facility management path
+            </Link>
+          </section>
+
+          <PricingTiers
+            subscriptionsEnabled={live}
+            teamsEnabled={teamsLive}
+            perCoursePriceLabel={perCourseLabel}
+          />
+
+          <section aria-label={FREE_OFFER.title} className="mb-16">
+            <div className="mx-auto max-w-md">
+              <MembershipCard
+                title={FREE_OFFER.title}
+                price="FREE"
+                priceSuffix={FREE_OFFER.priceSuffix}
+                features={[...FREE_OFFER.features]}
+                cta={FREE_OFFER.cta}
+                href={FREE_OFFER.href}
+                tone="neutral"
+              />
+              <p className="mt-3 text-center text-sm text-slate-600">
+                Or open the{' '}
+                <Link
+                  href={FREE_OFFER.resourcesHref}
+                  className="font-medium text-[#146fc2] underline underline-offset-2"
+                >
+                  Free Resources page
+                </Link>
+                , with no account needed.
+              </p>
+            </div>
+          </section>
+
+          <section
+            aria-label="Individual courses"
+            className="mb-16 flex flex-col items-start justify-between gap-4 rounded-lg border border-slate-200 bg-white p-6 shadow-sm sm:flex-row sm:items-center"
+          >
+            <div>
+              <h2 className="mb-1 text-base font-semibold text-slate-950">Or pay per course</h2>
+              <p className="text-sm text-slate-600">
+                If you only need one specific course, individual enrolment is still available.
+                Planning several courses? Membership gives full access.
+              </p>
+            </div>
+            <Link
+              href="/courses"
+              className="inline-flex min-h-11 shrink-0 items-center rounded-lg border border-[#b8dbfb] bg-[#eef7ff] px-5 py-2.5 text-sm font-semibold text-[#146fc2] transition-colors hover:bg-[#dceeff]"
+            >
+              View All Courses
+            </Link>
+          </section>
+
+          <section aria-label="Frequently asked questions" className="mb-8">
+            <h2 className="mb-6 text-2xl font-bold text-slate-950">Frequently Asked Questions</h2>
+            <div className="flex flex-col divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white px-5 shadow-sm">
+              {faqItems.map((item) => (
+                <details key={item.question} className="group py-4">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium text-slate-800 hover:text-slate-950">
+                    {item.question}
+                    <span
+                      className="shrink-0 text-slate-400 transition-transform duration-200 group-open:rotate-45"
+                      aria-hidden="true"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600">{item.answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+
+          <p className="text-center text-xs text-slate-600">
+            Prices in AUD. GST included. Pay once per course. Managed via Stripe — secure payment
+            processing.
+            <br />
+            Questions?{' '}
+            <Link href="/contact" className="font-medium text-[#146fc2] underline">
+              Contact the CARSI team
+            </Link>
+            .
+          </p>
+        </div>
       </main>
     </>
   );

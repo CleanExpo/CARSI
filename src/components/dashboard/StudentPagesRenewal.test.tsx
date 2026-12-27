@@ -48,12 +48,9 @@ vi.mock('@/components/onboarding/OnboardingProgramsStrip', () => ({
   OnboardingProgramsStrip: () => null,
   OnboardingQuickLink: () => null,
 }));
-vi.mock('@/components/membership/MemberLearningValueBanner', () => ({
-  MemberLearningValueBanner: () => null,
-}));
 
-import { StudentDashboardPageClient as Student } from '@/components/dashboard/StudentDashboardPageClient';
 import Credentials from '../../../app/(dashboard)/dashboard/student/credentials/page';
+import Student from '../../../app/(dashboard)/dashboard/student/page';
 
 const inPeriod = (earned: number) =>
   ({

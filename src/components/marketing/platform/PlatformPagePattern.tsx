@@ -7,7 +7,7 @@ import {
   LANDING_DISPLAY_H2_CLASS,
   LANDING_EYEBROW_CLASS,
   LANDING_LEAD_CLASS,
-  PUBLIC_PREMIUM_CONTENT_CLASS,
+  PUBLIC_SHELL_INNER_CLASS,
 } from '@/components/landing/public-shell-width';
 import { PlatformNav } from '@/components/marketing/PlatformNav';
 import { platformRelatedLinks } from '@/lib/marketing/platform-related-links';
@@ -61,7 +61,7 @@ export function PlatformPageHero({
   return (
     <section className={`relative overflow-hidden border-b ${shellBg}`}>
       <div className={`pointer-events-none absolute inset-0 ${glowClass[glow]}`} aria-hidden />
-      <div className={`relative ${PUBLIC_PREMIUM_CONTENT_CLASS} py-14 md:py-20`}>
+      <div className={`relative ${PUBLIC_SHELL_INNER_CLASS} py-14 md:py-20`}>
         <div className={innerLayout}>
           <div className={variant === 'centered' ? undefined : undefined}>
             {pills ? (
@@ -168,7 +168,7 @@ export function PlatformPageHeroFromSurface({
 }
 
 export function PlatformPageStatStrip({ stats }: { stats: { value: string; label: string }[] }) {
-  return <HomeTrustStrip stats={stats} innerClassName={PUBLIC_PREMIUM_CONTENT_CLASS} />;
+  return <HomeTrustStrip stats={stats} />;
 }
 
 export type PlatformSectionTone = 'white' | 'muted' | 'accent';
@@ -213,7 +213,7 @@ export function PlatformPageSection({
       {...(id ? { 'aria-labelledby': id } : {})}
       className={`border-t border-slate-200/70 py-16 md:py-24 ${sectionToneClass[tone]} ${className}`}
     >
-      <div className={PUBLIC_PREMIUM_CONTENT_CLASS}>
+      <div className={PUBLIC_SHELL_INNER_CLASS}>
         {layout === 'split' ? (
           <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
             <div>
@@ -265,7 +265,7 @@ export function PlatformMidCtaBanner({
   return (
     <section className={`border-t border-slate-200/70 py-14 md:py-16 ${bg}`}>
       <div
-        className={`${PUBLIC_PREMIUM_CONTENT_CLASS} flex flex-col gap-6 md:flex-row md:items-center md:justify-between`}
+        className={`${PUBLIC_SHELL_INNER_CLASS} flex flex-col gap-6 md:flex-row md:items-center md:justify-between`}
       >
         <div className="max-w-xl">
           <h2
@@ -312,7 +312,7 @@ export function PlatformContextualNext({ current }: { current: string }) {
       className="border-t border-slate-200/70 bg-white py-14 md:py-16"
       aria-label="Related CARSI surfaces"
     >
-      <div className={PUBLIC_PREMIUM_CONTENT_CLASS}>
+      <div className={PUBLIC_SHELL_INNER_CLASS}>
         <p className={LANDING_EYEBROW_CLASS}>Where to next</p>
         <h2 className={`mt-3 max-w-xl ${LANDING_DISPLAY_H2_CLASS}`}>
           Continue on a surface built for this decision

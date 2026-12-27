@@ -26,7 +26,6 @@ import {
   coachingSecondaryBtn,
 } from '@/components/coaching-portal/coaching-ui';
 import { CoachingAskCoachPanel } from '@/components/coaching-portal/CoachingAskCoachPanel';
-import { CoachingBookSessionCta } from '@/components/coaching-portal/CoachingBookSessionCta';
 import { CoachingGrowthQuoteDialog } from '@/components/coaching-portal/CoachingGrowthQuoteDialog';
 import { useCoachingPortal } from '@/components/coaching-portal/CoachingPortalContext';
 import { CoachingSessionPrepCard } from '@/components/coaching-portal/CoachingSessionPrepCard';
@@ -386,7 +385,7 @@ type SessionRow = {
 };
 
 export function CoachingSessionsPage() {
-  const { booking, access, sessions } = useCoachingPortal();
+  const { bookingUrl, access, sessions } = useCoachingPortal();
   const meta = COACHING_PAGE_META.sessions;
   const [history, setHistory] = useState<SessionRow[]>([]);
 
@@ -460,19 +459,11 @@ export function CoachingSessionsPage() {
               description="Book your next consultation when you are ready — prep notes from your workspace travel with you."
               testId="coaching-sessions-empty-upcoming"
             />
-            {access.canEdit ? (
-              <CoachingBookSessionCta booking={booking} className="mt-4" />
-            ) : (
-              <p className={`mt-4 text-sm ${coachingMuted}`}>
-                Subscribe to Business Coaching to book sessions.{' '}
-                <Link
-                  href={access.subscribeUrl}
-                  className="font-semibold text-sky-300 underline-offset-2 hover:underline"
-                >
-                  View programme
-                </Link>
-              </p>
-            )}
+            {access.canEdit && bookingUrl ? (
+              <a href={bookingUrl} className={`inline-flex ${coachingPrimaryBtn}`}>
+                Book your session
+              </a>
+            ) : null}
           </>
         )}
       </CoachingSection>
@@ -693,12 +684,6 @@ export function CoachingBillingPage() {
                   Stripe if needed.
                 </p>
               ) : null}
-              {subscription?.status === 'past_due' ? (
-                <p className="mt-2 text-sm text-amber-200/90">
-                  Your last payment did not succeed. Update your card in the Stripe portal within
-                  seven days of your renewal date to keep coaching workspace access.
-                </p>
-              ) : null}
             </div>
           ) : null}
         </dl>
@@ -725,15 +710,7 @@ export function CoachingBillingPage() {
             Open Stripe billing portal
           </button>
         ) : (
-          <p className={`mt-4 text-sm ${coachingMuted}`}>
-            Subscribe to manage billing.{' '}
-            <Link
-              href={access.subscribeUrl}
-              className="font-semibold text-sky-300 underline-offset-2 hover:underline"
-            >
-              View programme ({carsiCoachingMonthlyPriceLabel})
-            </Link>
-          </p>
+          <p className={`mt-4 ${coachingMuted}`}>Subscribe to manage billing.</p>
         )}
         {error ? <p className="mt-3 text-sm text-red-300">{error}</p> : null}
       </CoachingSection>

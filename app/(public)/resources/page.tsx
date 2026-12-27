@@ -1,12 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { LANDING_LEAD_CLASS } from '@/components/landing/public-shell-width';
-import { PublicConversionJourneyBand } from '@/components/marketing/public-premium/PublicConversionJourneyBand';
-import { PublicMarketingHero } from '@/components/marketing/public-premium/PublicMarketingHero';
-import { PublicPremiumSection } from '@/components/marketing/public-premium/PublicPremiumSection';
+import {
+  LANDING_DISPLAY_H2_CLASS,
+  LANDING_EYEBROW_CLASS,
+  LANDING_LEAD_CLASS,
+  PUBLIC_SHELL_INNER_CLASS,
+} from '@/components/landing/public-shell-width';
 import { RESOURCES_HEADING_ID, ResourcesBrowser } from '@/components/resources/ResourcesBrowser';
 import { ItemListSchema } from '@/components/seo/JsonLd';
+import { EVIDENCE_CHECKLIST_PATH } from '@/lib/resources/evidence-checklist';
 import { FREE_RESOURCES } from '@/lib/resources/free-resources';
 import { OG_LOCALE_FIELDS } from '@/lib/seo/locale';
 
@@ -60,63 +63,54 @@ export default function FreeResourcesPage() {
         }))}
       />
 
-      <PublicMarketingHero
-        theme="emerald"
-        eyebrow="Free resources"
-        title="Government guides for restoration and cleaning professionals"
-        lead="Handbooks, fact sheets and codes from Australian and New Zealand government bodies, gathered in one place. Each one is openly licensed and links straight to the publisher. Filter by topic or state — no account required."
-        titleId={RESOURCES_HEADING_ID}
-        actions={
-          <>
-            <a
-              href="#resources-browser"
-              className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#146fc2] px-7 text-sm font-semibold text-white hover:bg-[#0f5fa8]"
-            >
-              Browse the library
-            </a>
+      <section className="relative overflow-hidden border-b border-slate-200/70 bg-white">
+        <div className={`relative ${PUBLIC_SHELL_INNER_CLASS} py-14 md:py-20`}>
+          <p className={LANDING_EYEBROW_CLASS}>Free Resources</p>
+          <h1
+            id={RESOURCES_HEADING_ID}
+            tabIndex={-1}
+            className={`${LANDING_DISPLAY_H2_CLASS} mt-4 max-w-3xl focus:outline-none`}
+          >
+            Free guides for restoration and cleaning professionals
+          </h1>
+          <p className={`${LANDING_LEAD_CLASS} mt-5 max-w-3xl`}>
+            Handbooks, fact sheets and codes from Australian and New Zealand government bodies,
+            gathered in one place. Each one is openly licensed and links straight to the publisher.
+            Use the filters to narrow the list by topic or by state.
+          </p>
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-700">
+            From CARSI:{' '}
             <Link
-              href="/courses"
-              className="inline-flex min-h-12 items-center justify-center rounded-full border border-slate-200 bg-white px-7 text-sm font-semibold text-slate-800"
+              href={EVIDENCE_CHECKLIST_PATH}
+              className="font-semibold text-[#146fc2] underline underline-offset-4"
             >
-              CARSI courses
+              a free one-page evidence checklist for restoration jobs
             </Link>
-          </>
-        }
-      />
-
-      <PublicPremiumSection
-        className="border-t border-slate-200/70 bg-[#fafbfc] py-12 md:py-16"
-        eyebrow="Library"
-        title="Filter by topic or jurisdiction"
-        lead="Every entry links to the publisher. We do not host copies on CARSI."
-      >
-        <div id="resources-browser" className="mt-8 scroll-mt-28">
-          <ResourcesBrowser />
+            .
+          </p>
         </div>
-      </PublicPremiumSection>
+      </section>
 
-      <PublicPremiumSection
-        className="border-t border-slate-200/70 bg-white py-14 md:py-20"
-        eyebrow="Editorial standard"
-        title="How we choose free resources"
-      >
-        <dl className="mt-8 grid gap-6 md:grid-cols-2">
-          {SELECTION_NOTES.map((note) => (
-            <div
-              key={note.heading}
-              className="rounded-2xl border border-slate-200/80 bg-[#fafbfc] p-6"
-            >
-              <dt className="text-base font-semibold text-slate-950">{note.heading}</dt>
-              <dd className={`mt-2 ${LANDING_LEAD_CLASS}`}>{note.body}</dd>
-            </div>
-          ))}
-        </dl>
-      </PublicPremiumSection>
+      <div className={`${PUBLIC_SHELL_INNER_CLASS} py-10 md:py-14`}>
+        <ResourcesBrowser />
 
-      <PublicConversionJourneyBand
-        headline="Ready to go deeper?"
-        subline="Free resources complement CARSI courses — explore the catalogue or find a learning pathway that matches your role."
-      />
+        <section
+          aria-labelledby="how-we-choose-heading"
+          className="mt-14 rounded-xl border border-slate-200 bg-white p-6 md:p-8"
+        >
+          <h2 id="how-we-choose-heading" className="text-xl font-semibold text-slate-900">
+            How we choose free resources
+          </h2>
+          <dl className="mt-5 grid gap-6 md:grid-cols-2">
+            {SELECTION_NOTES.map((note) => (
+              <div key={note.heading}>
+                <dt className="text-sm font-semibold text-slate-900">{note.heading}</dt>
+                <dd className="mt-1 text-sm leading-relaxed text-slate-700">{note.body}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </div>
     </>
   );
 }

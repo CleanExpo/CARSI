@@ -907,41 +907,6 @@
   color: #475569;
 }
 
-/* Full-width learner article: comfortable rhythm on wide canvases without a narrow measure cap. */
-.learn-article-full {
-  font-feature-settings:
-    'kern' 1,
-    'liga' 1;
-}
-.learn-article-full > p:first-of-type {
-  font-size: 1.12em;
-  line-height: 1.75;
-  color: #1e293b;
-}
-.learn-article-full p {
-  margin-bottom: 1.35em;
-}
-.learn-article-full h2 {
-  margin-top: 2.75rem;
-  padding-top: 0.35rem;
-}
-.learn-article-full h3 {
-  margin-top: 2rem;
-}
-.learn-article-full :is(ul, ol) {
-  margin: 1.25rem 0 1.75rem;
-}
-.learn-article-full li + li {
-  margin-top: 0.45em;
-}
-.learn-article-full figure {
-  margin: 2rem 0 2.25rem;
-}
-.learn-article-full table {
-  width: 100%;
-  font-size: 1rem;
-}
-
 /* Course article tables and figures (lesson player, course previews). The article layout has no
    prose plugin, so without these rules a <table> renders as unspaced text ("09:2025 75") and a
    <figcaption> sits flush against the diagram and the next paragraph. Tables scroll sideways on
@@ -1241,23 +1206,6 @@ html[data-margot-open] .lesson-footer-nav {
 .learner-home-dot {
   animation: learner-dot 2.2s ease-out infinite;
 }
-@keyframes carsi-quiz-result-in {
-  from {
-    opacity: 0;
-    transform: scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-.carsi-quiz-result-enter {
-  animation: carsi-quiz-result-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-.carsi-progress-track:focus-within {
-  outline: 2px solid rgba(36, 144, 237, 0.35);
-  outline-offset: 2px;
-}
 @media (prefers-reduced-motion: reduce) {
   .learner-home-card,
   .learner-home-bar > i,
@@ -1266,13 +1214,5 @@ html[data-margot-open] .lesson-footer-nav {
   .learner-home-orb {
     animation: none;
     transition: none;
-  }
-  .learner-home-card:hover {
-    transform: none;
-    box-shadow: inherit;
-    border-color: inherit;
-  }
-  .carsi-quiz-result-enter {
-    animation: none;
   }
 }
