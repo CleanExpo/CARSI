@@ -161,7 +161,7 @@ export function SubscribeSuccessClient({
           href={YEARLY_MEMBERSHIP_POST_CHECKOUT_DASHBOARD}
           className="w-full rounded-sm bg-[#00F5FF] py-3 font-mono text-sm font-semibold text-[#050505] transition-opacity hover:opacity-90"
         >
-          Open Member HQ
+          Go to your dashboard
         </Link>
 
         {/* Receipt note */}

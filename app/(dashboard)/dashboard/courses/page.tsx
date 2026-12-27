@@ -102,7 +102,7 @@ export default async function DashboardCoursesPage({
           <p className="mt-4 max-w-2xl text-[15px] leading-6 text-slate-700">
             {MEMBER_CATALOGUE_INTRO}{' '}
             <Link href="/dashboard/membership" className="font-semibold text-[#146fc2] underline">
-              Member HQ
+              Membership &amp; billing
             </Link>
           </p>
         ) : null}

@@ -68,11 +68,12 @@ export function getDashboardSectionLabel(pathname: string): string {
   if (p.startsWith('/dashboard/student/assessments')) return 'Assessments';
   if (p.startsWith('/dashboard/student/profile')) return 'Profile';
   if (p.startsWith('/dashboard/student')) return 'My Learning';
-  if (p.startsWith('/dashboard/pathways')) return 'Learning path';
+  if (p.startsWith('/dashboard/pathways')) return 'Learning pathways';
   if (p.startsWith('/dashboard/team')) return 'Team';
   if (p.startsWith('/dashboard/instructor')) return 'Instructor';
   if (p.startsWith('/dashboard/settings')) return 'Settings';
   if (p.startsWith('/dashboard/help')) return 'Help';
+  if (p.startsWith('/dashboard/membership')) return 'Membership & billing';
   if (p.startsWith('/admin')) return 'Admin';
   return 'Home';
 }

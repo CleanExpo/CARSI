@@ -149,7 +149,7 @@ function ActiveMembershipActions() {
         you want to take.
       </p>
       <Link href="/dashboard" className={btnSuccess}>
-        Open Member HQ
+        Membership & billing
         <ArrowRight className="h-4 w-4" aria-hidden />
       </Link>
       <Link href="/dashboard/courses" className={btnSecondary}>

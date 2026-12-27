@@ -177,7 +177,7 @@ export function AnnualMemberDashboardView({ data }: { data: AnnualMemberDashboar
     <main className="learner-home -mx-4 w-[calc(100%+2rem)] min-w-0 px-4 pb-16 text-slate-900 sm:-mx-6 sm:w-[calc(100%+3rem)] sm:px-6 lg:-mx-10 lg:w-[calc(100%+5rem)] lg:px-10">
       <DashboardPageReady />
       <header className="mt-2 mb-8">
-        <p className={kicker}>Member headquarters</p>
+        <p className={kicker}>Membership &amp; billing</p>
         <h1 className="mt-3 text-[2.5rem] leading-[1.05] font-semibold tracking-tight text-slate-950 sm:text-[2.85rem]">
           {greetingForHour(hour)}, {displayName(data)}
         </h1>
