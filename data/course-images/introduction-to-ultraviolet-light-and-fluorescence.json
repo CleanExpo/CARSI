@@ -10,17 +10,17 @@
       "aspectRatio": "16:9",
       "resolution": "2K",
       "style": "professional",
-      "prompt": "A professional Australian restoration technician wearing UV-protective eyewear and gloves, sweeping a handheld UV inspection torch across an interior wall in a darkened room during a water-loss inspection, revealing a soft natural fluorescent glow where moisture and residues sit. Controlled low light with a cool violet-blue cast, calm and technical, over-the-shoulder framing. Realistic professional photography.",
+      "prompt": "A professional Australian restoration technician wearing UV-protective eyewear and gloves, sweeping a handheld UV inspection torch across an interior wall in a darkened room during a water-loss inspection, revealing a soft natural fluorescent glow where residues sit. Controlled low light with a cool violet-blue cast, calm and technical, over-the-shoulder framing. Realistic professional photography.",
       "negativePrompt": "no on-image text, no logos, no brand names, no watermarks, no gore, no distressing imagery, no identifiable face-forward portraits, no spooky or horror mood, no crime-scene styling, no painted-on graphic glow, no neon signage"
     },
     {
-      "id": "uv-dye-leak-trace",
-      "context": "Module 4 — Water Loss Inspection Uses: tracing leak sources with UV-responsive dye tracer",
+      "id": "uv-water-mark-inspection",
+      "context": "Module 4 — Water Loss Inspection Uses: finding marks and residues to check with a moisture meter",
       "category": "illustration",
       "aspectRatio": "4:3",
       "resolution": "2K",
       "style": "professional",
-      "prompt": "Close mid-distance shot of a gloved technician in UV-protective eyewear directing a UV torch at plumbing under a sink, where a UV-responsive dye tracer glows softly along a pipe join to reveal a leak path. Darkened cabinet interior with a cool violet-blue light, clear diagnostic focus. Realistic professional photography.",
+      "prompt": "Close mid-distance shot of a gloved technician in UV-protective eyewear and long sleeves directing a UVA torch at the base of a plasterboard wall, where a dried water mark glows softly, with a moisture meter ready in the other hand. Darkened room with a cool violet-blue light, clear diagnostic focus. Realistic professional photography.",
       "negativePrompt": "no on-image text, no logos, no brand names, no watermarks, no gore, no distressing imagery, no identifiable face-forward portraits, no spooky mood, no crime-scene styling, no fake painted glow, no neon"
     },
     {
