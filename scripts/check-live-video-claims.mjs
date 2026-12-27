@@ -112,8 +112,11 @@ async function collectLive(base) {
     const locations = [...xml.matchAll(/<loc\b[^>]*>\s*([^<]+?)\s*<\/loc>/gi)].map(
       (m) => new URL(m[1].replace(/&amp;/g, '&'), url).href
     );
-    // A maintenance page can answer 200. Reading it as an empty sitemap would skip its pages.
-    if (!/<(?:sitemapindex|urlset)\b/i.test(xml)) throw new Error(`not a sitemap: ${url}`);
+    // A maintenance page can answer 200, and a response can be cut short. Either would skip pages.
+    const whole = /<(sitemapindex|urlset)\b[^]*<\/\1\s*>\s*$/i.test(xml);
+    if (!whole || locations.length !== (xml.match(/<loc\b/gi) ?? []).length) {
+      throw new Error(`not a whole sitemap: ${url}`);
+    }
     if (/<sitemapindex\b/i.test(xml)) for (const location of locations) await readSitemap(location);
     else for (const location of locations) if (new URL(location).origin === base.origin) pages.add(location);
   };

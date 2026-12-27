@@ -180,15 +180,24 @@ test('a link that names two videos is never clear', async (t) => {
   }
 });
 
-test('a child sitemap that is not a sitemap stops the check', async (t) => {
+test('a child sitemap that is not a whole sitemap stops the check', async (t) => {
   const index = {
     '/sitemap.xml':
       '<sitemapindex><sitemap><loc>https://site.test/a.xml</loc></sitemap><sitemap><loc>https://site.test/b.xml</loc></sitemap></sitemapindex>',
     '/a.xml': '<urlset><url><loc>https://site.test/courses/x</loc></url></urlset>',
   };
-  await assert.rejects(
-    runLive(t, '', { ...index, '/b.xml': '<!doctype html><title>Back soon</title>' }),
-    /not a sitemap: https:\/\/site\.test\/b\.xml/
-  );
+  for (const bad of [
+    '<!doctype html><title>Back soon</title>',
+    '',
+    '<urlset><url><loc>https://site.test/courses/y',
+    '<urlset><url><loc>https://site.test/courses/x</loc></url>',
+    '<urlset><url><loc>https://site.test/courses/y</url></urlset>',
+  ]) {
+    await assert.rejects(
+      runLive(t, '', { ...index, '/b.xml': bad }),
+      /not a whole sitemap: https:\/\/site\.test\/b\.xml/,
+      bad
+    );
+  }
   assert.equal((await runLive(t, '', { ...index, '/b.xml': index['/a.xml'] })).code, 0);
 });
