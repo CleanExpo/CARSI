@@ -22,11 +22,12 @@
       },
       {
         "img": "14",
-        "key": "One gap undoes the filter",
+        "key": "Stubble breaks the seal",
         "say": "Think of a boat with one small hole. It doesn't matter how good the rest of the boat is. Stubble along your jaw is that hole. Clean shaven, or use a loose-fitting powered hood."
       },
       {
         "img": "15",
+        "centre": [0.5, 0],
         "key": "Hard to breathe? Wet? Leave.",
         "say": "If breathing gets harder, or the mask gets wet, leave, then change it in clean air. If you notice a chemical smell, leave and stay out until someone competent has checked the air and your protection. No smell doesn't mean it's safe. And no filter gives you oxygen, so if oxygen could be low, stay out. Don't finish the wall first."
       }
@@ -68,13 +69,13 @@
       },
       {
         "img": "25",
-        "key": "Call while you rinse: AU 000 · NZ 111",
+        "key": "AU: 000, 13 11 26 · NZ: 111, 0800 764 766",
         "say": "While you rinse, someone else calls for help. That's an ambulance, on 000 in Australia or 111 in New Zealand. The Poisons line can talk you through it too. It's 13 11 26 in Australia, and 0800 764 766 in New Zealand. Have the label ready."
       }
     ],
     "listen": [
       "Protecting your eyes and face. Picture rain on a car. Safety glasses are the windscreen. They stop what comes from the front. But if you lean your head out the side window, you still get wet. Glasses, even with side shields, are open at the edges. They suit light work where a splash is unlikely and low.",
-      "Goggles are the car with the windows up. They sit against your skin all the way round. Look for indirect vents. Those are vents with a little cover, so air can get out but liquid can't run straight in. Goggles are the choice when you're pouring concentrate, working above your head, or fogging.",
+      "Goggles are the car with the windows up. They sit against your skin all the way round. Look for indirect vents. Those are vents with a little cover, so air can get out but liquid can't run straight in. Goggles are the choice when you're pouring concentrate, working above your head, or using a fogger.",
       "A face shield is an umbrella. It's great for keeping splash off your cheeks and chin, but it's wide open underneath. Liquid can bounce up behind it. So a shield is an extra layer over goggles. It never replaces them.",
       "How do you decide? Don't ask what the job is like most of the time. Ask what's the worst second in this job. You might spray for an hour with no trouble. Then the wand catches on a pipe in a crawl space and kicks back at your face. You're dressed for that second, not the other fifty nine minutes.",
       "Now fogging up. It's the main reason people push goggles onto their forehead, and that's when the splash arrives. Clean the lens with water and a soft cloth, because dry wiping scratches it. Use an anti-fog product the maker allows. If they fog up anyway, step out of the area, then take them off and clear them.",
@@ -109,7 +110,7 @@
       {
         "img": "35",
         "key": "One big hit and it's finished",
-        "say": "Treat it like a car airbag. It works once. After a serious knock, replace it, even if it looks perfect."
+        "say": "Treat it like a car airbag. It works once. After a serious knock, replace it, even if it looks perfect. Cut the straps, so nobody else wears it."
       }
     ],
     "listen": [
@@ -132,8 +133,8 @@
       },
       {
         "img": "44",
-        "key": "3 decibels up: the limit in half the time",
-        "say": "Think of noise like the sun. It's how strong, and how long. The limit for a whole day is eighty five decibels, averaged over eight hours. Go up by just three, and you hit that limit in half the time. At eighty eight it's four hours. At ninety one it's two."
+        "key": "Daily limit: 85 dB 8 h · 88 dB 4 h · 91 dB 2 h",
+        "say": "Think of noise like the sun. It's how strong, and how long. The limit for a whole day is eighty five decibels, averaged over eight hours. Go up by just three, and you hit that limit in half the time. At eighty eight it's four hours. At ninety one it's two. Those times are the limit, not a target. Protect your ears from the start."
       },
       {
         "img": "42",
@@ -149,7 +150,7 @@
       },
       {
         "img": "45",
-        "key": "Taking them off costs you",
+        "key": "Keep them in",
         "say": "And keep them in. Two minutes without them, six times a day, is twelve minutes of full noise. Those minutes count more than you'd think."
       }
     ],
@@ -182,7 +183,7 @@
       {
         "img": "52",
         "key": "Glove over the cuff",
-        "say": "On water, sewage and mould jobs, pull the glove over the sleeve cuff, like roof tiles. The top one overlaps the one below, so drips run off the outside. Tape the join if there'll be splashing."
+        "say": "On water, sewage and mould jobs, pull the glove over the sleeve cuff, so there's no bare wrist. Hands up, drips run off the glove and down the outside of the sleeve. Hands down, they can run down the sleeve and into the glove. So tape the join if there'll be splashing."
       },
       {
         "img": "53",
@@ -201,7 +202,7 @@
       "Protecting your body and hands. Think about cooking with raw chicken. You're careful with your hands, not only because the chicken might make you sick, but because of everything you'd touch next. The tap, the fridge, the phone. Body protection on a dirty job works the same way. It keeps the contamination off your skin, and it stops you spreading it to everywhere you go next.",
       "Start with gloves. Thin nitrile gloves are for routine work and light contact. Look for pinholes, wear them once, and change them when they tear or when you move from dirty work to clean work. For concentrated chemicals, open the safety data sheet at section eight. It tells you which glove material to use. That matters because some chemicals pass straight through the wrong glove, slowly, with no hole at all. The glove looks fine. Your skin doesn't.",
       "Next, coveralls. Wear them for sewage, for heavy mould, and any time your clothes would carry the job home. Pick a size that lets you squat and reach up. Too small and the seam splits when you crouch. Then check the seams and the zip before you step in.",
-      "Now, how things overlap. Think about roof tiles. Each one covers the top of the tile below, so rain runs down the outside. Your suit works the same way. Coverall legs go over the boots, so splash doesn't run into them. Gloves go over the sleeve cuffs, and you tape the join if there'll be splashing. If you'll be reaching up a lot, tape matters even more, because now the drips run towards your elbow. Asbestos work is the exception. There, the sleeve cuff goes over the glove, and a loose cuff gets taped, so follow the procedure for that job.",
+      "Now, how things overlap. Think about roof tiles. Each one covers the top of the tile below, so rain runs down the outside. Your suit works the same way. Coverall legs go over the boots, so splash doesn't run into them. Gloves go over the sleeve cuffs, and you tape the join if there'll be splashing. Here's why the tape matters. With your hands up, drips run off the glove and down the outside of the sleeve. With your hands down, they can run down the sleeve and into the top of the glove. On most jobs you do both. Asbestos work is the exception. There, the sleeve cuff goes over the glove, and a loose cuff gets taped, so follow the procedure for that job.",
       "Boots. Rubber boots for sewage and standing water, because you can wash them down. Safety toes when you're demolishing or lifting. Sometimes you need both in the one boot.",
       "Taking it off is where most people get dirty. Unzip, and roll the suit down from your shoulders, turning it inside out as you go. You're rolling up a dirty rug with the dirt on the inside. Go slowly, don't shake it, and bag it there. Your mask stays on until the end. We'll go through the full order in the layering lesson.",
       "Here's the test of whether you believe all this. The assessor is running late, wearing good shoes, and wants a quick look at the subfloor. You could wave them through. But mould and sewage don't check how long you're staying. And handing over a spare suit isn't enough. Show them photos or video from outside instead. The people who go in are trained and authorised, after the risks have been assessed and controlled. They wear eye, skin and breathing protection, with a respirator they've been fit tested for."
@@ -222,16 +223,15 @@
       },
       {
         "img": "62",
-        "key": "Boots, suit, mask, goggles, hood, gloves",
+        "key": "Boots, suit, mask, fit check, goggles, hood, gloves",
         "say": "Going on, the order is boots, suit, respirator, goggles, hood, gloves. The respirator goes on bare skin, before the hood. Then you do your fit check, before anything covers it up."
       },
       {
         "img": "64",
         "centre": [0.5, 0],
         "focus": [0.5, 0],
-        "clip": "64",
-        "clipStart": 9,
         "lead": "53",
+        "leadSeconds": 13,
         "key": "Dirtiest off first",
         "say": "Coming off, start with the dirtiest. Wipe or gently rinse off the heavy dirt. Roll the suit and gloves down and inside out, and bag them. Clean your hands. Then goggles, by the strap. Your mask stays on."
       },
@@ -246,7 +246,7 @@
       "There are three joins to know. First, glove to sleeve. Reach forward and a bare strip of wrist appears. Second, goggles to respirator. If the goggles sit on the nose of the mask, they can lift it and break the seal, or leave a gap themselves. Third, hood to respirator. Turn your head and the hood can pull back from your cheek. You can't see most of these on yourself. So stop at the van mirror, or have a workmate look. Then move. Reach up, squat, turn your head. A join that's closed while you stand still can open as soon as you start work.",
       "Now the order for putting it on. Boots. Then the coverall, with the legs over the boots. Then the respirator, on bare, clean-shaven skin. Do your fit check now, while nothing is in the way. Then goggles, sitting flat, without touching the seal of the mask. Then pull the hood up and forward, over the straps. Gloves go on last, over the cuffs, and taped if there'll be splashing. Asbestos work does the cuffs the other way, so follow that procedure. The straps never go over the hood, because then you can't take the hood off without breaking the seal of your mask.",
       "If you want a way to remember it, start at the ground and work up to your face, then finish with your hands.",
-      "Coming off is the risky part, because now the outside of everything is dirty. Do it in a set place, between the dirty area and the clean area. First, wipe or gently rinse off the heavy stuff, so nothing splashes into your hood or mask. Then undo the tape, and roll the suit down and inside out. The outer gloves can come away with it. Clean your hands. If you still need gloves, put fresh ones on over clean hands. Then take the goggles off by the strap at the back, not the front. Last, step into clean air, and lift the respirator off by its straps, without touching the front. Then wash your hands and face. Single-use gear gets bagged and thrown away. Gear you'll use again gets cleaned the way the maker says, in fresh gloves. Then wash your hands again.",
+      "Coming off is the risky part, because now the outside of everything is dirty. Do it in a set place, between the dirty area and the clean area. First, wipe or gently rinse off the heavy stuff, boots included, so nothing splashes into your hood or mask. Then undo the tape, and roll the suit down and inside out. The outer gloves can come away with it. Dirty boots stay there too, so they don't carry the job out with you. Clean your hands. If you still need gloves, put fresh ones on over clean hands. Then take the goggles off by the strap at the back, not the front. Last, step into clean air, and lift the respirator off by its straps, without touching the front. Then wash your hands and face. Single-use gear gets bagged and thrown away. Gear you'll use again gets cleaned the way the maker says, in fresh gloves. Then wash your hands again.",
       "Why does the mask come last? Because rolling up a suit puts dust in the air. Think of a diver coming up. They don't let go of the air while they're still under the water. You're not out until you're in clean air.",
       "Your site might use a slightly different order for a particular suit or hazard. That's fine. Follow the site procedure and the maker's instructions. The two ideas don't change. The dirtiest things go first, and the mask goes last.",
       "One more thing to watch. All of this gear holds heat. In summer, in a roof space or under a house, plan breaks and water before you start. Heat illness can turn serious fast, so don't wait to see if it passes. If someone working in the heat feels dizzy or sick, gets confused, stops sweating, or collapses, that's an emergency. Call 000 in Australia or 111 in New Zealand straight away. Move them somewhere cooler if it's safe, start cooling them fast, and do what the call taker tells you. Don't give them a drink unless they're fully awake and able to swallow."
