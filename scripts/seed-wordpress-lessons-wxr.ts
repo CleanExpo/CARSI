@@ -30,6 +30,7 @@ import {
   type WpExportCourseRow,
 } from '../src/lib/seed/wp-export-published-import-slugs';
 import { readWxrXmlOrThrow } from '../src/lib/seed/wp-export-wxr-xml';
+import { requireLocalDatabase } from './lib/local-database-only.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const APP_ROOT = join(__dirname, '..');
@@ -223,6 +224,8 @@ async function main() {
     console.error('DATABASE_URL is not set.');
     process.exit(1);
   }
+
+  requireLocalDatabase();
 
   const catalogRaw = readFileSync(CATALOG_PATH, 'utf8');
   const catalog = JSON.parse(catalogRaw) as unknown;

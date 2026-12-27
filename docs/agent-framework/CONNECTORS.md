@@ -73,6 +73,9 @@ Each parses Word XML paragraph-by-paragraph (no summarisation) and writes course
 **directly to Postgres**. All share the same flags: `--replace` (delete-by-slug then insert) and
 `--dry-run`. Lesson bodies are stored as **plain text** (no HTML).
 
+These scripts, and `db:seed-wp-export` and `db:seed-wp-lessons`, hold old lesson text. They only run on a local
+test database (`scripts/lib/local-database-only.mjs`). For the live site use `docs/runbooks/course-go-live.md`.
+
 | Connector | npm script | Source file |
 | --- | --- | --- |
 | `seed-air-quality-docx.ts` | `db:seed-air-quality-docx` | `data/air_quality_courses.docx` |

@@ -17,6 +17,7 @@ import { Prisma } from '@/generated/prisma/client';
 import { parseWaterDamageRestorationTxt } from '@/lib/seed/water-damage-txt';
 import { prisma } from '@/lib/prisma';
 import { DEFAULT_INSTRUCTOR_ID, ensureCatalogInstructor } from '@/lib/server/course-catalog-sync';
+import { requireLocalDatabase } from './lib/local-database-only.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const TXT_PATH = join(__dirname, '..', 'data', 'water_damage_restoration_courses.txt');
@@ -48,6 +49,8 @@ async function main() {
     console.log('Dry run: no database writes.');
     return;
   }
+
+  requireLocalDatabase();
 
   await ensureCatalogInstructor();
 
