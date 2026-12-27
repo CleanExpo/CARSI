@@ -3,36 +3,38 @@ import Link from 'next/link';
 import { cache } from 'react';
 
 import { HomeFaqSection } from '@/components/landing/HomeFaqSection';
-import { HomeFinalCtaSection } from '@/components/landing/HomeFinalCtaSection';
 import { HomeTrustStrip } from '@/components/landing/HomeTrustStrip';
 import {
   LANDING_DISPLAY_H2_CLASS,
   LANDING_EYEBROW_CLASS,
   LANDING_LEAD_CLASS,
-  PUBLIC_SHELL_INNER_CLASS,
+  PUBLIC_PREMIUM_CONTENT_CLASS,
 } from '@/components/landing/public-shell-width';
 import { BundlePricingCard } from '@/components/lms/BundlePricingCard';
 import { CourseBrowseProvider } from '@/components/lms/CourseBrowseContext';
 import { CourseGrid } from '@/components/lms/CourseGrid';
 import { IICRCDisciplineMap } from '@/components/lms/diagrams/IICRCDisciplineMap';
+import { PublicConversionJourneyBand } from '@/components/marketing/public-premium/PublicConversionJourneyBand';
+import { PublicCoursesDiscoverBand } from '@/components/marketing/public-premium/PublicCoursesDiscoverBand';
+import { PublicMarketingHero } from '@/components/marketing/public-premium/PublicMarketingHero';
 import { FAQSchema, ItemListSchema } from '@/components/seo';
+import { CECCalculator } from '@/components/tools/CECCalculator';
+import { resolveDisciplineParam } from '@/lib/catalogue/discipline-param';
+import type { CourseListItem } from '@/lib/course-list-item';
+import { getBackendOrigin, getPublicSiteUrl } from '@/lib/env/public-url';
+import { MEMBER_CATALOGUE_INTRO } from '@/lib/lms/member-catalogue-ux';
 import { INDIVIDUAL_TIERS } from '@/lib/lms/pricing-tiers';
 import { selectCurrentCecCourses } from '@/lib/seed/cec-approvals';
 import { catalogueFaqs } from '@/lib/seo/answer-engine';
 import { courseEnrolPath } from '@/lib/seo/enrol-links';
 import { hasPublicCoursePage } from '@/lib/seo/public-course-page';
-import { CECCalculator } from '@/components/tools/CECCalculator';
-import { resolveDisciplineParam } from '@/lib/catalogue/discipline-param';
-import type { CourseListItem } from '@/lib/course-list-item';
-import { getBackendOrigin, getPublicSiteUrl } from '@/lib/env/public-url';
+import { getEntitlements } from '@/lib/server/entitlements';
+import { getEnrollmentsForStudent } from '@/lib/server/learner-dashboard-data';
 import {
   coursesIndexMetaDescription,
   deriveCatalogueFactsFromCourseItems,
   formatCourseCountForCopy,
 } from '@/lib/server/public-catalogue-facts';
-import { MEMBER_CATALOGUE_INTRO } from '@/lib/lms/member-catalogue-ux';
-import { getEntitlements } from '@/lib/server/entitlements';
-import { getEnrollmentsForStudent } from '@/lib/server/learner-dashboard-data';
 import { getPublishedCourseListItemsFromDatabase } from '@/lib/server/public-courses-list';
 import { getServerSessionClaims } from '@/lib/server/session-server';
 import { subscriptionsEnabled } from '@/lib/server/subscriptions-flag';
@@ -213,27 +215,17 @@ export default async function CoursesPage({
         />
       ) : null}
 
-      <section className="relative overflow-hidden border-b border-slate-200/70 bg-white">
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_20%_0%,rgba(36,144,237,0.12),transparent_58%)]"
-          aria-hidden
-        />
-        <div className={`relative ${PUBLIC_SHELL_INNER_CLASS} py-16 md:py-24`}>
-          <p className={LANDING_EYEBROW_CLASS}>Course catalogue</p>
-          <h1
-            className={`mt-3 max-w-3xl font-[family-name:var(--font-display)] text-[2.15rem] leading-[1.1] font-semibold tracking-[-0.02em] text-slate-950 md:text-[3.1rem] md:leading-[1.06]`}
-          >
-            Restoration training you can start tonight
-          </h1>
-          <p className={`mt-5 max-w-2xl text-pretty ${LANDING_LEAD_CLASS}`}>
-            {catalogueAvailable
-              ? `${displayTotal} beginner, intermediate, and advanced course${displayTotal !== 1 ? 's' : ''}`
-              : 'Beginner, intermediate, and advanced courses'}{' '}
-            across water damage, carpet, structural drying, mould, fire and smoke, odour control and
-            commercial cleaning — produced for Australian conditions, studied around the roster.
-          </p>
-
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+      <PublicMarketingHero
+        theme="sky"
+        eyebrow="Course catalogue"
+        title="Restoration training you can start tonight"
+        lead={`${
+          catalogueAvailable
+            ? `${displayTotal} beginner, intermediate, and advanced course${displayTotal !== 1 ? 's' : ''}`
+            : 'Beginner, intermediate, and advanced courses'
+        } across water damage, carpet, structural drying, mould, fire and smoke, odour control and commercial cleaning — produced for Australian conditions, studied around the roster.`}
+        actions={
+          <>
             <a
               href="#catalogue"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#146fc2] px-7 text-sm font-semibold text-white shadow-[0_14px_40px_-16px_rgba(20,111,194,0.55)] transition hover:bg-[#0f5fa8] focus-visible:ring-2 focus-visible:ring-[#2490ed]/45 focus-visible:outline-none"
@@ -243,42 +235,50 @@ export default async function CoursesPage({
             </a>
             <Link
               href="/pathways"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-slate-200/90 bg-white px-7 text-sm font-semibold text-slate-800 transition hover:border-[#2490ed]/40 hover:text-[#146fc2] focus-visible:ring-2 focus-visible:ring-[#2490ed]/35 focus-visible:outline-none"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-slate-200/90 bg-white px-7 text-sm font-semibold text-slate-800 transition hover:border-[#2490ed]/40 hover:text-[#146fc2]"
             >
               <Compass className="h-4 w-4" aria-hidden />
-              Guided pathway advisor
+              Pathway advisor
             </Link>
             {catalogueAvailable && cecApprovedCount > 0 ? (
               <Link
                 href="/courses?discipline=iicrc-cec#catalogue"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#146fc2]/30 bg-white px-7 text-sm font-semibold text-[#146fc2] transition hover:border-[#146fc2]/60 focus-visible:ring-2 focus-visible:ring-[#2490ed]/35 focus-visible:outline-none"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#146fc2]/30 bg-white px-7 text-sm font-semibold text-[#146fc2]"
               >
                 {APPROVED_FOR_IICRC_CECS_LABEL} ({cecApprovedCount})
               </Link>
             ) : null}
+          </>
+        }
+        aside={
+          <p className="rounded-[1.35rem] border border-[#f2cf8f]/80 bg-[#fff8ed] p-6 text-sm leading-relaxed text-[#7a3500] shadow-[0_20px_50px_-28px_rgba(122,53,0,0.2)]">
+            CARSI courses carry CARSI Southern Hemisphere Restoration Designations — CARSI-issued
+            credentials, not IICRC certifications. IICRC certification is obtained through schools
+            and examinations approved by the IICRC.
             <Link
               href="/pricing"
-              className="inline-flex min-h-12 items-center justify-center text-sm font-semibold text-[#146fc2] underline-offset-4 hover:underline"
+              className="mt-4 block font-semibold text-[#9a4a00] underline-offset-2 hover:underline"
             >
-              Membership covers every published course
+              Compare membership and per-course pricing →
             </Link>
-          </div>
-
-          <p className="mt-8 max-w-2xl rounded-2xl border border-[#f2cf8f]/80 bg-[#fff8ed] px-5 py-4 text-sm leading-relaxed text-[#7a3500]">
-            CARSI courses carry CARSI Southern Hemisphere Restoration Designations. These are
-            CARSI-issued credentials, not IICRC certifications. IICRC certification is obtained
-            through schools and examinations approved by the IICRC.
           </p>
-        </div>
-      </section>
+        }
+      />
 
-      <HomeTrustStrip stats={stats} />
+      <HomeTrustStrip stats={stats} innerClassName={PUBLIC_PREMIUM_CONTENT_CLASS} />
+
+      {catalogueAvailable ? (
+        <PublicCoursesDiscoverBand
+          publishedCount={displayTotal}
+          cecApprovedCount={cecApprovedCount}
+        />
+      ) : null}
 
       <section
         id="catalogue"
         className="relative border-t border-slate-200/70 bg-white py-16 md:py-24"
       >
-        <div className={PUBLIC_SHELL_INNER_CLASS}>
+        <div className={PUBLIC_PREMIUM_CONTENT_CLASS}>
           <div className="mb-10 max-w-2xl">
             <p className={LANDING_EYEBROW_CLASS}>All published courses</p>
             <h2 className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}>
@@ -324,7 +324,7 @@ export default async function CoursesPage({
 
       {bundles.length > 0 && (
         <section className="relative border-t border-slate-200/70 bg-[#fafbfc] py-16 md:py-24">
-          <div className={PUBLIC_SHELL_INNER_CLASS}>
+          <div className={PUBLIC_PREMIUM_CONTENT_CLASS}>
             <p className={LANDING_EYEBROW_CLASS}>Bundles</p>
             <h2 className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}>Industry packs</h2>
             <p className={`mt-4 mb-10 max-w-xl ${LANDING_LEAD_CLASS}`}>
@@ -341,7 +341,7 @@ export default async function CoursesPage({
       )}
 
       <section className="relative border-t border-slate-200/70 bg-white py-16 md:py-24">
-        <div className={PUBLIC_SHELL_INNER_CLASS}>
+        <div className={PUBLIC_PREMIUM_CONTENT_CLASS}>
           <div className="mx-auto max-w-2xl text-center">
             <p className={LANDING_EYEBROW_CLASS}>IICRC context</p>
             <h2 className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}>
@@ -360,14 +360,14 @@ export default async function CoursesPage({
       </section>
 
       <section className="relative border-t border-slate-200/70 bg-[#fafbfc] py-16 md:py-20">
-        <div className={PUBLIC_SHELL_INNER_CLASS}>
+        <div className={PUBLIC_PREMIUM_CONTENT_CLASS}>
           <CECCalculator />
         </div>
       </section>
 
       {catalogueAvailable ? <FAQSchema questions={catalogueAnswers} /> : null}
-      <HomeFaqSection faqs={catalogueAnswers} />
-      <HomeFinalCtaSection />
+      <HomeFaqSection faqs={catalogueAnswers} innerClassName={PUBLIC_PREMIUM_CONTENT_CLASS} />
+      <PublicConversionJourneyBand />
     </>
   );
 }
