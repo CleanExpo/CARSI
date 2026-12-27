@@ -1,14 +1,24 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-import { parseOnboardingMeta, isOnboardingCourse } from '@/lib/onboarding/enterprise';
 import { projectLearnerCourseMeta } from '@/lib/lms/learner-course-meta';
+import { isOnboardingCourse, parseOnboardingMeta } from '@/lib/onboarding/enterprise';
+import { prisma } from '@/lib/prisma';
 import { getSessionClaimsFromRequest } from '@/lib/server/auth-from-request';
 import { shouldStaffAutoEnrol } from '@/lib/server/carsi-workshop-access';
-import { ensureAdminEnrollmentForCourse } from '@/lib/server/enrollment-service';
+import {
+  isPrerequisiteNotMetError,
+  prerequisiteBlockBody,
+} from '@/lib/server/course-prerequisites';
 import { isEnrolmentAccessAllowed } from '@/lib/server/enrollment-access';
-import { prisma } from '@/lib/prisma';
-import { getUpstreamBaseUrl } from '@/lib/server/upstream-api';
+import {
+  enrollStudentInCourse,
+  ensureAdminEnrollmentForCourse,
+} from '@/lib/server/enrollment-service';
+import { getEntitlements } from '@/lib/server/entitlements';
+import { getPublishedCourseForCheckout } from '@/lib/server/public-courses-list';
 import { projectShortCourseDelivery } from '@/lib/server/short-course-profile';
+import { subscriptionsEnabled } from '@/lib/server/subscriptions-flag';
+import { getUpstreamBaseUrl } from '@/lib/server/upstream-api';
 
 type Ctx = { params: Promise<{ slug: string }> };
 
@@ -82,7 +92,41 @@ export async function GET(request: NextRequest, ctx: Ctx) {
   // Allow-set (WS3 / P0-C): a revoked/refunded enrolment must not receive the
   // curriculum map (from which every lesson-content GET can be driven).
   if (!enrollment || !isEnrolmentAccessAllowed(enrollment.status)) {
-    return NextResponse.json({ detail: 'Not enrolled in this course' }, { status: 403 });
+    if (subscriptionsEnabled()) {
+      const ent = await getEntitlements(claims.sub);
+      const published = ent.hasActiveMembership ? await getPublishedCourseForCheckout(slug) : null;
+      if (published) {
+        try {
+          await enrollStudentInCourse(claims, slug, `membership:${claims.sub}`);
+          enrollment = await prisma.lmsEnrollment.findUnique({
+            where: {
+              studentId_courseId: { studentId: claims.sub, courseId: course.id },
+            },
+          });
+        } catch (e) {
+          if (isPrerequisiteNotMetError(e)) {
+            return NextResponse.json(prerequisiteBlockBody(e.block), { status: 403 });
+          }
+          const msg = e instanceof Error ? e.message : String(e);
+          if (msg === 'COURSE_NOT_SELF_ENROLABLE') {
+            return NextResponse.json(
+              { detail: 'This course is not available for self-enrolment.' },
+              { status: 403 }
+            );
+          }
+        }
+      }
+    }
+    if (!enrollment || !isEnrolmentAccessAllowed(enrollment.status)) {
+      return NextResponse.json(
+        {
+          detail: 'Not enrolled in this course',
+          code: 'not_enrolled',
+          enroll_path: '/api/lms/subscription/enroll',
+        },
+        { status: 403 }
+      );
+    }
   }
 
   const lessonIds = course.modules.flatMap((m) => m.lessons.map((l) => l.id));
@@ -110,8 +154,10 @@ export async function GET(request: NextRequest, ctx: Ctx) {
       delivery_profile: projectShortCourseDelivery(course),
     },
     enrollment_id: enrollment.id,
-    resume_lesson_id: enrollment.lastAccessedLessonId && lessonIds.includes(enrollment.lastAccessedLessonId)
-      ? enrollment.lastAccessedLessonId : null,
+    resume_lesson_id:
+      enrollment.lastAccessedLessonId && lessonIds.includes(enrollment.lastAccessedLessonId)
+        ? enrollment.lastAccessedLessonId
+        : null,
     modules: course.modules.map((mod) => ({
       id: mod.id,
       title: mod.title,
