@@ -134,7 +134,7 @@ export function SubscribePlanSection({
       className="scroll-mt-24 bg-[#f6f8fb] px-4 pt-6 pb-20 sm:px-6"
       aria-labelledby="subscribe-plan-title"
     >
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto w-[92%] sm:w-[88%] lg:w-[80%] max-w-[1680px]">
         <nav aria-label="Breadcrumb" className="mb-8 text-sm text-slate-500">
           <ol className="flex flex-wrap items-center gap-1.5">
             <li>

@@ -75,7 +75,7 @@ export function MembershipLibrary() {
       aria-labelledby="membership-library-title"
       className="bg-[#f6f8fb] px-4 py-16 sm:py-20"
     >
-      <div className="mx-auto max-w-5xl">
+      <div className="mx-auto w-[92%] sm:w-[88%] lg:w-[80%] max-w-[1680px]">
         <h2
           id="membership-library-title"
           className="text-center text-3xl font-bold tracking-tight text-slate-950"
@@ -130,7 +130,7 @@ export function MembershipLibrary() {
 export function MembershipSteps({ price }: { price: number }) {
   return (
     <section aria-labelledby="membership-steps-title" className="bg-white px-4 py-16 sm:py-20">
-      <div className="mx-auto max-w-5xl">
+      <div className="mx-auto w-[92%] sm:w-[88%] lg:w-[80%] max-w-[1680px]">
         <h2
           id="membership-steps-title"
           className="text-center text-3xl font-bold tracking-tight text-slate-950"
