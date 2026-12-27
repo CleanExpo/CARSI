@@ -4,7 +4,9 @@
 -- Sets that one course to draft, the same change the admin "unpublish" button makes. New people can no longer
 -- find it, enrol in it or buy it. People already enrolled keep their access, progress and certificates: the
 -- learner pages check the enrolment, not whether the course is published.
--- Undo: run db/ops/write/23-revert-take-vehicles-course-down.sql.
+-- To put it back: approve and publish it in the admin course editor. That runs the publish gate and records who
+-- approved the exact lessons going live. There is no undo file on purpose: SQL that sets a course to published
+-- skips that gate, and could put lessons live that nobody has approved. The gate may refuse the old lessons.
 -- Does not depend on the lesson wording files, so it can run before or after any of them.
 -- Changes only status, is_published and updated_at on one lms_courses row. If the course is not there exactly
 -- once and published, the run stops and saves nothing, including a second run.

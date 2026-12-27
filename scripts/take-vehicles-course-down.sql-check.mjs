@@ -1,11 +1,10 @@
-// Proves db/ops/write/22 and 23 on an embedded Postgres before they reach carsi-db.
+// Proves db/ops/write/22 on an embedded Postgres before they reach carsi-db.
 // Run: node scripts/take-vehicles-course-down.sql-check.mjs  (exits 1 on any failed expectation)
 import { readFileSync } from 'node:fs';
 
 import { PGlite } from '@electric-sql/pglite';
 
 const down = readFileSync('db/ops/write/22-take-vehicles-course-down.sql', 'utf8');
-const undo = readFileSync('db/ops/write/23-revert-take-vehicles-course-down.sql', 'utf8');
 const ID = '34389422-ef07-4c24-af65-54e80476627b';
 const SLUG = 'introduction-to-drying-transportation-and-vehicles';
 const OTHER = '11111111-1111-4111-8111-111111111111';
@@ -85,9 +84,9 @@ expect('lessons untouched', after.lessons, before.lessons);
 expect('learner enrolment untouched', after.learners, before.learners);
 expect('22 twice stops', await run(db, down), 'stopped');
 expect('22 twice saved nothing', await all(db), after);
-expect('23 runs', await run(db, undo), 'ran');
-expect('23 puts everything back', await all(db), before);
-expect('23 twice stops', await run(db, undo), 'stopped');
+
+// The run only ever takes the course down. Going back up is the admin publish gate's job.
+expect('22 never publishes', /'published'\s*,|is_published\s*=\s*true/i.test(down), false);
 
 for (const [label, options] of [
   ['another slug on that id', { slug: 'renamed-course' }],
@@ -98,13 +97,6 @@ for (const [label, options] of [
   expect(`22 stops: ${label}`, await run(d, down), 'stopped');
   expect(`22 saved nothing: ${label}`, await all(d), was);
 }
-
-const rewritten = await build();
-await run(rewritten, down);
-await rewritten.exec(`UPDATE lms_lessons SET content_body = '<p>Vehicles.</p>' WHERE id = 1`);
-const was = await all(rewritten);
-expect('23 stops once a lesson is rewritten', await run(rewritten, undo), 'stopped');
-expect('23 saved nothing', await all(rewritten), was);
 
 console.log(failed ? `${failed} FAILED` : 'ALL PASS');
 process.exit(failed ? 1 : 0);
