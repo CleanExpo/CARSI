@@ -1,8 +1,8 @@
 import { notFound } from 'next/navigation';
 
 import { CredentialVerificationPageContent } from '@/components/lms/CredentialVerificationPageContent';
-import { getPublicCredentialJson } from '@/lib/server/credential-public';
 import { getCourseSlugForEnrollment } from '@/lib/server/course-reviews';
+import { getPublicCredentialJson } from '@/lib/server/credential-public';
 import { getCecSubmissionSummaryForEnrollment } from '@/lib/server/iicrc-cec-submission';
 import { getServerOrigin } from '@/lib/server/request-origin';
 
@@ -21,8 +21,7 @@ export default async function DashboardCredentialPage({
   const credential = await getPublicCredentialJson(credentialId, origin);
   if (!credential) notFound();
 
-  // The course comes from the enrolment itself, not only the `?course=` link, so a learner who
-  // opens their credential later from the wallet sees the same review ask (spec D5).
+  // Course slug powers "Back to course" on the learner credential view (enrolment or `?course=`).
   const courseSlug =
     (await getCourseSlugForEnrollment(credentialId)) ??
     (typeof query.course === 'string' && query.course.trim() ? query.course.trim() : null);
@@ -36,7 +35,6 @@ export default async function DashboardCredentialPage({
         credentialId={credentialId}
         justCompleted={query.completed === '1'}
         courseSlug={courseSlug}
-        showReviewAsk
         cecSubmissionStatus={cecSubmission?.status ?? null}
         cecSubmittedAt={cecSubmission?.sent_at ?? null}
       />
