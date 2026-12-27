@@ -28,3 +28,12 @@ export const YEARLY_MEMBERSHIP_START_CTA = 'Start yearly membership';
 export const YEARLY_MEMBERSHIP_LEGACY_HREF = '/subscribe';
 
 export const YEARLY_MEMBERSHIP_CANONICAL_URL = 'https://carsi.com.au/membership';
+
+/** Stripe Checkout success landing (session_id appended by Stripe). */
+export const YEARLY_MEMBERSHIP_CHECKOUT_SUCCESS_PATH = '/subscribe/success';
+
+/** Signed-in yearly member dashboard (Member HQ). */
+export const YEARLY_MEMBERSHIP_MEMBER_HQ = '/dashboard/membership';
+
+/** Post-checkout CTA from `/subscribe/success` — learner home dashboard (not Member HQ deep link). */
+export const YEARLY_MEMBERSHIP_POST_CHECKOUT_DASHBOARD = '/dashboard';
