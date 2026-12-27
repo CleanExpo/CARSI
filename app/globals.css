@@ -907,6 +907,41 @@
   color: #475569;
 }
 
+/* Full-width learner article: comfortable rhythm on wide canvases without a narrow measure cap. */
+.learn-article-full {
+  font-feature-settings:
+    'kern' 1,
+    'liga' 1;
+}
+.learn-article-full > p:first-of-type {
+  font-size: 1.12em;
+  line-height: 1.75;
+  color: #1e293b;
+}
+.learn-article-full p {
+  margin-bottom: 1.35em;
+}
+.learn-article-full h2 {
+  margin-top: 2.75rem;
+  padding-top: 0.35rem;
+}
+.learn-article-full h3 {
+  margin-top: 2rem;
+}
+.learn-article-full :is(ul, ol) {
+  margin: 1.25rem 0 1.75rem;
+}
+.learn-article-full li + li {
+  margin-top: 0.45em;
+}
+.learn-article-full figure {
+  margin: 2rem 0 2.25rem;
+}
+.learn-article-full table {
+  width: 100%;
+  font-size: 1rem;
+}
+
 /* Course article tables and figures (lesson player, course previews). The article layout has no
    prose plugin, so without these rules a <table> renders as unspaced text ("09:2025 75") and a
    <figcaption> sits flush against the diagram and the next paragraph. Tables scroll sideways on
