@@ -10,15 +10,7 @@ import { isInteractiveLessonResource } from '@/lib/lms/lesson-resources';
 import { Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ReactNode,
-} from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import { CampusTopBar } from '@/components/layout/CampusTopBar';
 import { CourseCompletionBanner } from '@/components/lms/CourseCompletionBanner';
@@ -126,7 +118,7 @@ interface LessonNoteOut {
 
 type ViewMode = 'lesson' | 'module';
 
-export function LearnCourseShell({ slug, startNotice }: { slug: string; startNotice?: ReactNode }) {
+export function LearnCourseShell({ slug }: { slug: string }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const online = useOnlineStatus();
@@ -922,19 +914,6 @@ export function LearnCourseShell({ slug, startNotice }: { slug: string; startNot
   }, [curriculum]);
   const onboardingProgressPct = courseProgress.percent;
 
-  const showStartNotice = useMemo(() => {
-    if (!startNotice || !curriculum) return false;
-    const firstLessonId = flatLessons[0]?.id ?? null;
-    const firstModuleId = curriculum.modules[0]?.id ?? null;
-    const anyLessonComplete = flatLessons.some((lesson) => lesson.completed);
-    if (view === 'module' && activeModuleId && activeModuleId === firstModuleId) return true;
-    if (view === 'lesson' && activeLessonId) {
-      if (activeLessonId === firstLessonId) return true;
-      if (!anyLessonComplete) return true;
-    }
-    return false;
-  }, [startNotice, curriculum, flatLessons, view, activeModuleId, activeLessonId]);
-
   if (loadingCurriculum) {
     return (
       <div className="flex min-h-[50vh] items-center justify-center gap-2 text-slate-500">
@@ -1168,7 +1147,6 @@ export function LearnCourseShell({ slug, startNotice }: { slug: string; startNot
                 ) : null;
               })()
             : null}
-          {showStartNotice ? <div className="mb-4">{startNotice}</div> : null}
           {view === 'module' && activeModuleId && !activeModule ? (
             <p className="learner-home-surface rounded-[1.25rem] px-6 py-8 text-center text-slate-300">
               This module is not part of this course, or the link is out of date.
