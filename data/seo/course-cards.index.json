@@ -1607,45 +1607,45 @@
  "introduction-to-ultraviolet-light-and-fluorescence": {
   "slug": "introduction-to-ultraviolet-light-and-fluorescence",
   "seoTitle": "Ultraviolet Light and Fluorescence | CARSI",
-  "metaDescription": "Free course on ultraviolet light and fluorescence for water loss inspections: UVA, UVB and UVC properties, UV safety, equipment and moisture detection.",
-  "imageAlt": "Australian restoration inspector using a UV light to reveal fluorescence and moisture in a darkened water-damaged room",
+  "metaDescription": "Course on ultraviolet light and fluorescence for water loss inspections: UVA, UVB and UVC hazards, UV safety, equipment, and what a glow can and cannot show.",
+  "imageAlt": "Australian restoration inspector using a UVA torch to look for marks and residues in a darkened water-damaged room",
   "og": {
    "title": "Ultraviolet Light and Fluorescence | CARSI",
-   "description": "A free introductory course on ultraviolet light and fluorescence for water loss inspections: UVA, UVB and UVC properties, UV safety, equipment selection, and moisture and microbial detection."
+   "description": "An introductory course on ultraviolet light and fluorescence for water loss inspections: UVA, UVB and UVC hazards, UV safety, equipment selection, and what a glow can and cannot show."
   },
   "keywords": [
    "ultraviolet light inspection",
    "UV fluorescence water damage",
-   "UV moisture detection",
+   "UVA inspection torch",
    "water loss inspection training",
-   "UV leak detection dye",
-   "microbial detection UV light",
+   "UV light exposure limits",
+   "UV fluorescence residues",
    "restoration inspection Australia",
    "UV light safety inspection"
   ],
   "faq": [
    {
     "q": "How is UV light used in water loss inspections?",
-    "a": "Ultraviolet light can trigger fluorescence in moisture, dye tracers and residues, helping trace leak sources, map porous saturation, verify drying progress and flag possible microbial growth sites."
+    "a": "A UVA torch can make some water marks and residues glow, so you know where to look more closely, and you can photograph what you found. It cannot measure moisture, prove that a structure is dry, or confirm or rule out mould."
    },
    {
     "q": "What is the difference between UVA, UVB and UVC?",
-    "a": "UVA (315–400 nm) is lower energy and needs fewer precautions, UVB (280–315 nm) produces more visible fluorescence but requires more shielding, and UVC (below 280 nm) is germicidal and demands strict safety protocols."
+    "a": "UVA (315–400 nm) is the least hazardous band and the only one used for inspection. UVB (280–315 nm) can burn skin and injure eyes. UVC (100–280 nm) is used in germicidal lamps and can injure eyes and skin after a short exposure. UVB and UVC lamps are never used as inspection lights."
    },
    {
     "q": "Is UV light safe to use during inspections?",
-    "a": "UV exposure carries skin and eye risks, so protective eyewear, appropriate clothing and routine exposure monitoring are used, with greater care needed for shorter UVB and UVC wavelengths."
+    "a": "Inspect with UVA only. Wear eyewear made for your lamp, long sleeves and gloves, never look into the beam, and keep each scan short. UVB and UVC lamps stay switched off."
    },
    {
     "q": "Can UV replace other moisture detection methods?",
-    "a": "No. UV works best alongside complementary tools such as infrared thermography and moisture mapping, which help confirm findings and locate hidden moisture not visible under UV alone."
+    "a": "No. A glow does not show whether a material is wet or dry. Use a moisture meter to measure moisture and a thermal camera to see where to measure. Finding the leak itself is a job for a licensed plumber or a specialist leak detection company."
    }
   ],
   "courseJsonLd": {
    "@context": "https://schema.org",
    "@type": "Course",
    "name": "Introduction to Ultraviolet Light and Fluorescence",
-   "description": "An introductory course on ultraviolet light and fluorescence for water loss inspections, covering UVA, UVB and UVC properties, UV safety, equipment, moisture and microbial detection, and complementary technologies.",
+   "description": "An introductory course on ultraviolet light and fluorescence for water loss inspections, covering UVA, UVB and UVC hazards, UV safety, equipment, what a glow can and cannot show, and the tools used beside it.",
    "provider": {
     "@type": "Organization",
     "name": "CARSI",
