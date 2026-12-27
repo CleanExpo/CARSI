@@ -102,6 +102,23 @@ async function fetchText(url) {
   return response.text();
 }
 
+/** One root element with an allowed name, and every tag inside it closed in order. */
+export function isWellFormed(xml, roots) {
+  const body = xml.replace(/^\uFEFF?\s*<\?xml\b[^>]*\?>/, '').replace(/<\?xml-stylesheet\b[^>]*\?>|<!--[^]*?-->/g, '').trim();
+  const open = [];
+  let end = 0;
+  for (const tag of body.matchAll(/<(\/?)([A-Za-z][\w:.-]*)((?:\s+[\w:.-]+\s*=\s*(?:"[^"<]*"|'[^'<]*'))*)\s*(\/?)>/g)) {
+    const [text, closing, name, , selfClosing] = tag;
+    if (body.slice(end, tag.index).includes('<')) return false;
+    if (open.length === 0 && (tag.index !== 0 || closing || !roots.includes(name))) return false;
+    if (closing) {
+      if (open.pop() !== name) return false;
+    } else if (!selfClosing) open.push(name);
+    end = tag.index + text.length;
+  }
+  return end > 0 && open.length === 0 && end === body.length;
+}
+
 async function collectLive(base) {
   const pages = new Set();
   const visited = new Set();
@@ -112,10 +129,9 @@ async function collectLive(base) {
     const locations = [...xml.matchAll(/<loc\b[^>]*>\s*([^<]+?)\s*<\/loc>/gi)].map(
       (m) => new URL(m[1].replace(/&amp;/g, '&'), url).href
     );
-    // A maintenance page can answer 200, and a response can be cut short. Either would skip pages.
-    const whole = /<(sitemapindex|urlset)\b[^]*<\/\1\s*>\s*$/i.test(xml);
-    const entries = (xml.match(/<(?:url|sitemap)\b/gi) ?? []).length;
-    if (!whole || entries === 0 || locations.length !== entries) {
+    // A maintenance page can answer 200, and a response can be damaged. Either would skip pages.
+    const entries = (xml.match(/<(?:url|sitemap)[\s>]/g) ?? []).length;
+    if (!isWellFormed(xml, ['urlset', 'sitemapindex']) || entries === 0 || locations.length !== entries) {
       throw new Error(`not a whole sitemap: ${url}`);
     }
     if (/<sitemapindex\b/i.test(xml)) for (const location of locations) await readSitemap(location);

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 import { videoKey } from '../src/lib/video/video-key.mjs';
-import { findVideoUrls, ledgerProblems, liveProblems, main } from './check-live-video-claims.mjs';
+import { findVideoUrls, isWellFormed, ledgerProblems, liveProblems, main } from './check-live-video-claims.mjs';
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const ledger = read('../data/video/course-video-claims.json');
@@ -194,6 +194,10 @@ test('a child sitemap that is not a whole sitemap stops the check', async (t) =>
     '<urlset><url><loc>https://site.test/courses/y</url></urlset>',
     '<urlset><url><lo</urlset>',
     '<urlset></urlset>',
+    '<urlset><url><loc>https://site.test/courses/x</loc></url><ur><loc>https://site.test/courses/y</urlset>',
+    '<urlset><url><loc>https://site.test/courses/x</loc></url><ur><loc>https://site.test/courses/y</loc></ur></urlset>',
+    '<urlset><url><loc>https://site.test/courses/x</loc></url></urlset><urlset>',
+    '<urlset><url><loc>https://site.test/courses/x</loc></url>< <url></urlset>',
   ]) {
     await assert.rejects(
       runLive(t, '', { ...index, '/b.xml': bad }),
@@ -202,4 +206,17 @@ test('a child sitemap that is not a whole sitemap stops the check', async (t) =>
     );
   }
   assert.equal((await runLive(t, '', { ...index, '/b.xml': index['/a.xml'] })).code, 0);
+});
+
+test('every way of cutting or damaging a real sitemap is caught', () => {
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<!-- courses -->
+<url><loc>https://site.test/courses/x?a=1&amp;b=2</loc><image:image><image:loc>https://site.test/a.webp</image:loc></image:image><lastmod>2026-12-27</lastmod></url>
+</urlset>
+`;
+  const ok = (text) => isWellFormed(text, ['urlset', 'sitemapindex']);
+  assert.equal(ok(xml), true);
+  for (let cut = 0; cut < xml.trimEnd().length; cut += 1) assert.equal(ok(xml.slice(0, cut)), false, `cut at ${cut}`);
+  for (const [tag] of xml.matchAll(/<\/?(?:url|loc|image|lastmod)[^>]*>/g)) assert.equal(ok(xml.replace(tag, '')), false, `without ${tag}`);
 });
