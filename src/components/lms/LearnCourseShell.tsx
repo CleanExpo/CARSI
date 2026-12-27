@@ -7,18 +7,19 @@ import { readInteractiveProgress } from '@/lib/lms/interactive-progress';
 import { flushInteractiveProgressForLesson } from '@/lib/lms/interactive-progress-client';
 import type { InteractiveProgressDocument } from '@/lib/lms/interactive-progress-store';
 import { isInteractiveLessonResource } from '@/lib/lms/lesson-resources';
-import { AlertCircle, Check, ChevronRight, Cloud, Loader2, Save } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import { CampusTopBar } from '@/components/layout/CampusTopBar';
 import { CourseCompletionBanner } from '@/components/lms/CourseCompletionBanner';
+import { LearnCheckpointBar } from '@/components/lms/LearnCheckpointBar';
+import { LearnCourseSidebar } from '@/components/lms/LearnCourseSidebar';
 import { LearnerCourseOutline } from '@/components/lms/LearnerCourseOutline';
-import { LearnerCourseProgress } from '@/components/lms/LearnerCourseProgress';
-import { LearnerLearningJourneyPanel } from '@/components/lms/LearnerLearningJourneyPanel';
 import { LearnerLessonNotes } from '@/components/lms/LearnerLessonNotes';
 import { LearnModuleOverview } from '@/components/lms/LearnModuleOverview';
+import { LearnWorkspaceChrome } from '@/components/lms/LearnWorkspaceChrome';
 import { LessonFooterNav } from '@/components/lms/LessonFooterNav';
 import { LessonPlayer } from '@/components/lms/LessonPlayer';
 import { ProgressSharePrompt } from '@/components/lms/ProgressSharePrompt';
@@ -32,6 +33,7 @@ import { Button } from '@/components/ui/button';
 import { useOnlineStatus } from '@/hooks/use-online-status';
 import { apiClient, ApiClientError } from '@/lib/api/client';
 import { INTERACTIVE_PILOT_LESSON_IDS } from '@/lib/lms/append-interactive-pilot';
+import { learnWs } from '@/lib/lms/learn-workspace-ui';
 import type { LessonResource } from '@/lib/lms/lesson-resources';
 import { scrollLessonToTop } from '@/lib/lms/lesson-scroll';
 import { applyNoteFormatting, type NoteFormatAction } from '@/lib/lms/note-formatting';
@@ -44,6 +46,7 @@ import type { QuizFeedbackItem } from '@/lib/lms/quiz-feedback';
 import { extractQuizIdFromLesson } from '@/lib/lms/quiz-from-lesson';
 import { isOnboardingCourse, parseOnboardingMeta } from '@/lib/onboarding/enterprise';
 import { shouldMountPlayerReviewAsk } from '@/lib/reviews/review-ask';
+import { cn } from '@/lib/utils';
 
 interface CurriculumLesson {
   id: string;
@@ -321,9 +324,23 @@ export function LearnCourseShell({ slug }: { slug: string }) {
       );
       setCurriculum(data);
     } catch (e) {
+      if (e instanceof ApiClientError && e.status === 403) {
+        try {
+          await apiClient.post('/api/lms/subscription/enroll', { slug });
+          const data = await apiClient.get<CurriculumResponse>(
+            `/api/lms/courses/${encodeURIComponent(slug)}/curriculum`
+          );
+          setCurriculum(data);
+          return;
+        } catch {
+          /* fall through to friendly error below */
+        }
+      }
       const msg =
         e instanceof ApiClientError
-          ? e.message
+          ? e.status === 403
+            ? 'You need access to this course. Enrol from the course page or renew your membership.'
+            : e.message
           : e instanceof Error
             ? e.message
             : 'Failed to load course';
@@ -939,7 +956,10 @@ export function LearnCourseShell({ slug }: { slug: string }) {
   return (
     <div
       ref={shellRef}
-      className="learner-home flex w-full max-w-none min-w-0 flex-col gap-6"
+      className={cn(
+        'flex w-full max-w-none min-w-0 flex-col gap-5 sm:gap-6',
+        isOnboardingProgram ? 'learner-home' : learnWs.page
+      )}
       onClickCapture={(event) => {
         const anchor = (event.target as HTMLElement).closest('a');
         const href = anchor?.getAttribute('href');
@@ -966,26 +986,13 @@ export function LearnCourseShell({ slug }: { slug: string }) {
           ]}
         />
       ) : (
-        <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <Link
-              href={`/dashboard/courses/${encodeURIComponent(curriculum.course.slug)}`}
-              className="text-sm font-medium text-[#146fc2] hover:underline"
-            >
-              ← {curriculum.course.title}
-            </Link>
-            {lessonPosition ? (
-              <p className="mt-2 text-sm text-slate-500">
-                Lesson {lessonPosition.current} of {lessonPosition.total}
-              </p>
-            ) : null}
-          </div>
-          <LearnerCourseProgress
-            percent={courseProgress.percent}
-            done={courseProgress.done}
-            total={courseProgress.total}
-          />
-        </header>
+        <LearnWorkspaceChrome
+          courseTitle={curriculum.course.title}
+          courseSlug={curriculum.course.slug}
+          percent={courseProgress.percent}
+          done={courseProgress.done}
+          total={courseProgress.total}
+        />
       )}
       {isOnboardingProgram ? (
         <OnboardingLearnHeader
@@ -1027,105 +1034,67 @@ export function LearnCourseShell({ slug }: { slug: string }) {
       ) : null}
 
       {supportedCheckpoint ? (
-        <div
-          className="flex flex-wrap items-center gap-3 border-y border-slate-200 py-3 text-sm text-slate-800"
-          data-testid="checkpoint-controls"
-        >
-          <span role="status" aria-live="polite" className="inline-flex items-center gap-2">
-            {resettingDraft ||
-            checkpoint.state.status === 'saving' ||
-            checkpoint.state.status === 'loading' ? (
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-            ) : ['error', 'conflict'].includes(checkpoint.state.status) ? (
-              <AlertCircle className="h-4 w-4 text-amber-700" aria-hidden />
-            ) : checkpoint.state.status === 'saved' ? (
-              <Check className="h-4 w-4 text-emerald-700" aria-hidden />
-            ) : (
-              <Cloud className="h-4 w-4" aria-hidden />
-            )}
-            {resettingDraft
-              ? 'Resetting draft'
-              : checkpoint.state.status === 'loading'
-                ? 'Loading checkpoint'
-                : checkpoint.state.status === 'saved'
-                  ? 'Saved'
-                  : checkpoint.state.status === 'pending'
-                    ? 'Pending save'
-                    : checkpoint.state.status === 'saving'
-                      ? 'Saving'
-                      : checkpoint.state.status === 'conflict'
-                        ? 'Checkpoint conflict'
-                        : 'Save not confirmed'}
-          </span>
-          <Button
-            type="button"
-            variant="outline"
-            disabled={!checkpointReady || submittingQuiz || savingComplete || resettingDraft}
-            onClick={() => {
-              void (async () => {
-                if (await checkpoint.controller?.flush()) router.push('/dashboard/student');
-              })();
-            }}
-            className="gap-2"
-          >
-            <Save className="h-4 w-4" aria-hidden />
-            Save and pause
-          </Button>
-          {checkpoint.state.status === 'error' ? (
-            <Button
-              variant="outline"
-              onClick={() => {
-                void (checkpoint.state.response
-                  ? checkpoint.controller?.flush()
-                  : checkpoint.controller?.load());
-              }}
-            >
-              {checkpoint.state.response ? 'Save again' : 'Retry checkpoint'}
-            </Button>
-          ) : null}
-          {checkpoint.state.response?.content.lesson.content_type === 'video' &&
-          /(?:youtube(?:-nocookie)?\.com|youtu\.be|vimeo\.com)/i.test(
-            checkpoint.state.response.content.lesson.content_body ?? ''
-          ) ? (
-            <p className="w-full text-sm text-slate-700">
-              Playback position is not saved for embedded video.
-            </p>
-          ) : null}
-          {checkpoint.state.status === 'conflict' ? (
-            <>
-              <Button
-                variant="outline"
-                onClick={() => {
-                  if (window.confirm('Discard your unsaved draft and load the saved checkpoint?'))
-                    void checkpoint.controller?.load(true);
-                }}
-              >
-                Discard and reload
-              </Button>
-            </>
-          ) : null}
-          {checkpoint.state.response && !['loading', 'saving'].includes(checkpoint.state.status) ? (
-            <Button
-              variant="outline"
-              disabled={resettingDraft || submittingQuiz || savingComplete}
-              onClick={() => {
-                void resetDraft();
-              }}
-            >
-              Reset draft
-            </Button>
-          ) : null}
-          {checkpoint.state.error ? (
-            <p role="alert" className="w-full text-sm text-red-700">
-              {checkpoint.state.error}
-            </p>
-          ) : null}
-        </div>
+        <LearnCheckpointBar
+          status={checkpoint.state.status}
+          resettingDraft={resettingDraft}
+          checkpointReady={checkpointReady}
+          submittingQuiz={submittingQuiz}
+          savingComplete={savingComplete}
+          error={checkpoint.state.error}
+          onSaveAndPause={() => {
+            void (async () => {
+              if (await checkpoint.controller?.flush()) router.push('/dashboard/student');
+            })();
+          }}
+          onRetry={() => {
+            void (checkpoint.state.response
+              ? checkpoint.controller?.flush()
+              : checkpoint.controller?.load());
+          }}
+          onDiscardReload={() => {
+            if (window.confirm('Discard your unsaved draft and load the saved checkpoint?'))
+              void checkpoint.controller?.load(true);
+          }}
+          onResetDraft={() => {
+            void resetDraft();
+          }}
+          showReset={Boolean(
+            checkpoint.state.response && !['loading', 'saving'].includes(checkpoint.state.status)
+          )}
+          showEmbeddedVideoNote={Boolean(
+            checkpoint.state.response?.content.lesson.content_type === 'video' &&
+            /(?:youtube(?:-nocookie)?\.com|youtu\.be|vimeo\.com)/i.test(
+              checkpoint.state.response.content.lesson.content_body ?? ''
+            )
+          )}
+          retryLabel={checkpoint.state.response ? 'Save again' : 'Retry checkpoint'}
+        />
       ) : null}
 
-      <div className="flex min-h-[calc(100vh-6rem)] w-full max-w-none flex-col gap-8 lg:flex-row lg:gap-10">
-        <aside className="w-full shrink-0 lg:w-[min(100%,300px)]">
-          {isOnboardingProgram ? (
+      {!isOnboardingProgram ? (
+        <LearnerCourseOutline
+          layout="standalone"
+          modules={curriculum.modules}
+          activeLessonId={activeLessonId}
+          onSelectLesson={selectLesson}
+          onSelectModule={selectModuleOverview}
+          progress={{
+            percent: courseProgress.percent,
+            done: courseProgress.done,
+            total: courseProgress.total,
+          }}
+        />
+      ) : null}
+
+      <div
+        className={cn(
+          isOnboardingProgram
+            ? 'flex min-h-[calc(100vh-6rem)] w-full max-w-none flex-col gap-8 lg:flex-row lg:gap-10'
+            : learnWs.mainGrid
+        )}
+      >
+        {isOnboardingProgram ? (
+          <aside className="flex w-full shrink-0 flex-col gap-4 lg:sticky lg:top-6 lg:max-h-[calc(100dvh-5rem)] lg:min-h-0 lg:w-[min(100%,300px)] lg:self-start">
             <OnboardingCurriculumNav
               courseSlug={curriculum.course.slug}
               courseTitle={curriculum.course.title}
@@ -1145,20 +1114,23 @@ export function LearnCourseShell({ slug }: { slug: string }) {
               onSelectLesson={selectLesson}
               onSelectModule={selectModuleOverview}
             />
-          ) : (
-            <>
-              <LearnerCourseOutline
-                modules={curriculum.modules}
-                activeLessonId={activeLessonId}
-                onSelectLesson={selectLesson}
-                onSelectModule={selectModuleOverview}
-              />
-              <LearnerLearningJourneyPanel courseSlug={curriculum.course.slug} className="mt-4" />
-            </>
-          )}
-        </aside>
+          </aside>
+        ) : (
+          <LearnCourseSidebar
+            modules={curriculum.modules}
+            activeLessonId={activeLessonId}
+            onSelectLesson={selectLesson}
+            onSelectModule={selectModuleOverview}
+            courseSlug={curriculum.course.slug}
+            progress={{
+              percent: courseProgress.percent,
+              done: courseProgress.done,
+              total: courseProgress.total,
+            }}
+          />
+        )}
 
-        <div className="min-w-0 flex-1">
+        <div className={isOnboardingProgram ? 'min-w-0 flex-1' : learnWs.lessonColumn}>
           {curriculum.course.delivery_profile && activeLessonId
             ? (() => {
                 const profile = curriculum.course.delivery_profile;
@@ -1205,16 +1177,6 @@ export function LearnCourseShell({ slug }: { slug: string }) {
             )
           ) : view === 'lesson' && activeLessonId ? (
             <>
-              {!isOnboardingProgram && activeModule ? (
-                <div className="mb-6 flex flex-wrap items-center gap-2 border-b border-slate-200 pb-4 text-sm text-slate-500">
-                  <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] text-slate-600">
-                    Module {moduleIndex}
-                  </span>
-                  <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-40" aria-hidden />
-                  <span className="min-w-0 font-medium text-slate-700">{activeModule.title}</span>
-                </div>
-              ) : null}
-
               {(supportedCheckpoint ? checkpoint.state.status === 'loading' : loadingLesson) &&
               !lessonDetail ? (
                 <div className="flex items-center gap-2 text-slate-500">
@@ -1226,12 +1188,12 @@ export function LearnCourseShell({ slug }: { slug: string }) {
               ) : lessonDetail ? (
                 <>
                   <article
-                    className={
-                      isOnboardingProgram
-                        ? 'min-w-0'
-                        : 'overflow-hidden rounded-[1.25rem] border border-sky-200/20 bg-white p-5 shadow-[0_24px_52px_-26px_rgba(14,116,184,0.38)] sm:p-8'
-                    }
+                    data-learn-lesson-card={!isOnboardingProgram ? '' : undefined}
+                    className={isOnboardingProgram ? 'min-w-0' : learnWs.lessonCard}
                   >
+                    {!isOnboardingProgram ? (
+                      <div aria-hidden className={learnWs.lessonCardAccent} />
+                    ) : null}
                     {loadingQuiz ? (
                       <div className="mb-6 flex items-center gap-2 text-slate-500">
                         <Loader2 className="h-5 w-5 animate-spin" />
@@ -1239,110 +1201,112 @@ export function LearnCourseShell({ slug }: { slug: string }) {
                       </div>
                     ) : null}
                     {quizData ? (
-                      <>
-                        {checkpoint.state.response?.passedAttempt &&
-                        !checkpoint.state.response.passedAttempt.versionVerified ? (
-                          <p role="status" className="mb-4 text-sm text-slate-700">
-                            Historical assessment pass (
-                            {checkpoint.state.response.passedAttempt.scorePercent}%). Not verified
-                            against this lesson version.
-                          </p>
-                        ) : null}
-                        {unknownQuizResult && !currentPass ? (
-                          <div role="alert" className="mb-4 text-sm text-amber-800">
-                            Assessment result unknown. An attempt may have been consumed.{' '}
-                            <Button
-                              variant="outline"
-                              onClick={() => {
-                                void checkpoint.controller?.revalidate();
-                              }}
-                            >
-                              Check saved result
-                            </Button>
-                          </div>
-                        ) : null}
-                        {!displayedQuizResult ? (
-                          <QuizPlayer
-                            key={`${learnerScope}:${checkpoint.state.hydration}`}
-                            quiz={quizData}
-                            initialDraft={
-                              checkpoint.state.draft
-                                ? {
-                                    answers: checkpoint.state.draft.answers,
-                                    activeIndex: checkpoint.state.draft.position.value,
+                      <div className={cn(!isOnboardingProgram && learnWs.lessonBody)}>
+                        <>
+                          {checkpoint.state.response?.passedAttempt &&
+                          !checkpoint.state.response.passedAttempt.versionVerified ? (
+                            <p role="status" className="mb-4 text-sm text-slate-700">
+                              Historical assessment pass (
+                              {checkpoint.state.response.passedAttempt.scorePercent}%). Not verified
+                              against this lesson version.
+                            </p>
+                          ) : null}
+                          {unknownQuizResult && !currentPass ? (
+                            <div role="alert" className="mb-4 text-sm text-amber-800">
+                              Assessment result unknown. An attempt may have been consumed.{' '}
+                              <Button
+                                variant="outline"
+                                onClick={() => {
+                                  void checkpoint.controller?.revalidate();
+                                }}
+                              >
+                                Check saved result
+                              </Button>
+                            </div>
+                          ) : null}
+                          {!displayedQuizResult ? (
+                            <QuizPlayer
+                              key={`${learnerScope}:${checkpoint.state.hydration}`}
+                              quiz={quizData}
+                              initialDraft={
+                                checkpoint.state.draft
+                                  ? {
+                                      answers: checkpoint.state.draft.answers,
+                                      activeIndex: checkpoint.state.draft.position.value,
+                                    }
+                                  : undefined
+                              }
+                              onDraftChange={(draft) =>
+                                checkpoint.controller?.update({
+                                  answers: draft.answers,
+                                  position: { kind: 'quiz', value: draft.activeIndex },
+                                })
+                              }
+                              disabled={
+                                submittingQuiz ||
+                                unknownQuizResult ||
+                                savingComplete ||
+                                resettingDraft ||
+                                (supportedCheckpoint && !checkpointReady)
+                              }
+                              variant={isOnboardingProgram ? 'enterprise' : 'default'}
+                              // Return the promise, do NOT `void` it. `void submitQuiz(a)` discards
+                              // the promise, so QuizPlayer's `await onSubmit(...)` resolved instantly
+                              // and its in-flight double-submit guard protected a near-zero window —
+                              // which is the whole point of the guard, since a quiz allows 3 attempts
+                              // and one double-click on a slow connection spends two of them.
+                              onSubmit={(a) => submitQuiz(a)}
+                            />
+                          ) : null}
+                          {displayedQuizResult ? (
+                            isOnboardingProgram ? (
+                              // WS1 fix 5 (GP-544): every completion action clears Margot; see LessonFooterNav.
+                              <div className="lesson-footer-nav mt-6 pb-24">
+                                <EnterpriseQuizResult
+                                  passed={displayedQuizResult.passed}
+                                  scorePercent={displayedQuizResult.score_percent}
+                                  passPercentage={quizData.pass_percentage}
+                                  onContinue={handleQuizContinue}
+                                  loading={savingComplete}
+                                  feedback={displayedQuizResult.feedback}
+                                />
+                                {completeError ? (
+                                  <p role="alert" className="mt-2 text-sm text-red-600">
+                                    {completeError}
+                                  </p>
+                                ) : null}
+                              </div>
+                            ) : (
+                              // WS1 fix 5 (GP-544): every completion action clears Margot; see LessonFooterNav.
+                              <div className="lesson-footer-nav mt-6 space-y-3 pb-24">
+                                <LearnerQuizResult
+                                  passed={displayedQuizResult.passed}
+                                  scorePercent={displayedQuizResult.score_percent}
+                                  passPercentage={
+                                    displayedQuizResult.pass_percentage ?? quizData.pass_percentage
                                   }
-                                : undefined
-                            }
-                            onDraftChange={(draft) =>
-                              checkpoint.controller?.update({
-                                answers: draft.answers,
-                                position: { kind: 'quiz', value: draft.activeIndex },
-                              })
-                            }
-                            disabled={
-                              submittingQuiz ||
-                              unknownQuizResult ||
-                              savingComplete ||
-                              resettingDraft ||
-                              (supportedCheckpoint && !checkpointReady)
-                            }
-                            variant={isOnboardingProgram ? 'enterprise' : 'default'}
-                            // Return the promise, do NOT `void` it. `void submitQuiz(a)` discards
-                            // the promise, so QuizPlayer's `await onSubmit(...)` resolved instantly
-                            // and its in-flight double-submit guard protected a near-zero window —
-                            // which is the whole point of the guard, since a quiz allows 3 attempts
-                            // and one double-click on a slow connection spends two of them.
-                            onSubmit={(a) => submitQuiz(a)}
-                          />
-                        ) : null}
-                        {displayedQuizResult ? (
-                          isOnboardingProgram ? (
-                            // WS1 fix 5 (GP-544): every completion action clears Margot; see LessonFooterNav.
-                            <div className="lesson-footer-nav mt-6 pb-24">
-                              <EnterpriseQuizResult
-                                passed={displayedQuizResult.passed}
-                                scorePercent={displayedQuizResult.score_percent}
-                                passPercentage={quizData.pass_percentage}
-                                onContinue={handleQuizContinue}
-                                loading={savingComplete}
-                                feedback={displayedQuizResult.feedback}
-                              />
-                              {completeError ? (
-                                <p role="alert" className="mt-2 text-sm text-red-600">
-                                  {completeError}
-                                </p>
-                              ) : null}
-                            </div>
-                          ) : (
-                            // WS1 fix 5 (GP-544): every completion action clears Margot; see LessonFooterNav.
-                            <div className="lesson-footer-nav mt-6 space-y-3 pb-24">
-                              <LearnerQuizResult
-                                passed={displayedQuizResult.passed}
-                                scorePercent={displayedQuizResult.score_percent}
-                                passPercentage={
-                                  displayedQuizResult.pass_percentage ?? quizData.pass_percentage
-                                }
-                                correctCount={displayedQuizResult.correct_count}
-                                questionCount={
-                                  displayedQuizResult.question_count ?? quizData.questions.length
-                                }
-                                attemptsRemaining={displayedQuizResult.attempts_remaining}
-                                feedback={displayedQuizResult.feedback}
-                                saving={savingComplete}
-                                onContinue={handleQuizContinue}
-                                onReview={
-                                  prevLesson ? () => selectLesson(prevLesson.id) : undefined
-                                }
-                              />
-                              {completeError ? (
-                                <p role="alert" className="text-sm text-red-600">
-                                  {completeError}
-                                </p>
-                              ) : null}
-                            </div>
-                          )
-                        ) : null}
-                      </>
+                                  correctCount={displayedQuizResult.correct_count}
+                                  questionCount={
+                                    displayedQuizResult.question_count ?? quizData.questions.length
+                                  }
+                                  attemptsRemaining={displayedQuizResult.attempts_remaining}
+                                  feedback={displayedQuizResult.feedback}
+                                  saving={savingComplete}
+                                  onContinue={handleQuizContinue}
+                                  onReview={
+                                    prevLesson ? () => selectLesson(prevLesson.id) : undefined
+                                  }
+                                />
+                                {completeError ? (
+                                  <p role="alert" className="text-sm text-red-600">
+                                    {completeError}
+                                  </p>
+                                ) : null}
+                              </div>
+                            )
+                          ) : null}
+                        </>
+                      </div>
                     ) : (
                       <LessonPlayer
                         key={`${learnerScope}:${checkpoint.state.hydration}`}
@@ -1359,11 +1323,17 @@ export function LearnCourseShell({ slug }: { slug: string }) {
                         resources={lessonDetail.resources}
                         variant={isOnboardingProgram ? 'enterprise' : 'default'}
                         moduleTitle={activeModule?.title}
+                        moduleNumber={moduleIndex}
                         completed={currentMeta?.completed}
                         lessonNumber={lessonPosition?.current}
                         totalLessons={lessonPosition?.total}
                         moduleLessonNumber={moduleLessonPosition?.current}
                         moduleLessonTotal={moduleLessonPosition?.total}
+                        moduleLessonsCompleted={
+                          activeModule
+                            ? activeModule.lessons.filter((l) => l.completed).length
+                            : undefined
+                        }
                         courseProgressPercent={isOnboardingProgram ? onboardingProgressPct : null}
                         learnerUserId={user?.id}
                         initialInteractiveProgress={
