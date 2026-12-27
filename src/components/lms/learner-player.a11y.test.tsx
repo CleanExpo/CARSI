@@ -36,6 +36,7 @@ describe('LearnerCourseOutline', () => {
   function outline() {
     render(
       <LearnerCourseOutline
+        layout="embedded"
         modules={modules}
         activeLessonId="l2"
         onSelectLesson={() => {}}
