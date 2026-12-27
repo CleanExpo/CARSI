@@ -114,7 +114,8 @@ async function collectLive(base) {
     );
     // A maintenance page can answer 200, and a response can be cut short. Either would skip pages.
     const whole = /<(sitemapindex|urlset)\b[^]*<\/\1\s*>\s*$/i.test(xml);
-    if (!whole || locations.length !== (xml.match(/<loc\b/gi) ?? []).length) {
+    const entries = (xml.match(/<(?:url|sitemap)\b/gi) ?? []).length;
+    if (!whole || entries === 0 || locations.length !== entries) {
       throw new Error(`not a whole sitemap: ${url}`);
     }
     if (/<sitemapindex\b/i.test(xml)) for (const location of locations) await readSitemap(location);

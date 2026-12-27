@@ -192,6 +192,8 @@ test('a child sitemap that is not a whole sitemap stops the check', async (t) =>
     '<urlset><url><loc>https://site.test/courses/y',
     '<urlset><url><loc>https://site.test/courses/x</loc></url>',
     '<urlset><url><loc>https://site.test/courses/y</url></urlset>',
+    '<urlset><url><lo</urlset>',
+    '<urlset></urlset>',
   ]) {
     await assert.rejects(
       runLive(t, '', { ...index, '/b.xml': bad }),
