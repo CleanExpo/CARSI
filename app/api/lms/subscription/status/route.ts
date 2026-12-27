@@ -6,16 +6,15 @@
  * dashboard already consumes (`SubData`), extended with membership decision
  * fields for honest UI (grace banner / renew CTA).
  *
- * When SUBSCRIPTIONS_ENABLED is off, or the user is not signed in, it returns
- * the same "no subscription" payload the stub returned — so behaviour is
- * unchanged until the feature is switched on. Fails closed on any error.
+ * Signed-out callers get the no-subscription payload. Signed-in callers always
+ * receive the real entitlement from the database (purchase gating is separate).
+ * Fails closed on any error.
  */
 
 import { NextRequest, NextResponse } from 'next/server';
 
 import { getSessionClaimsFromRequest } from '@/lib/server/auth-from-request';
 import { getEntitlements } from '@/lib/server/entitlements';
-import { subscriptionsEnabled } from '@/lib/server/subscriptions-flag';
 
 const NO_SUBSCRIPTION = {
   has_subscription: false,
@@ -29,10 +28,6 @@ const NO_SUBSCRIPTION = {
 };
 
 export async function GET(request: NextRequest) {
-  if (!subscriptionsEnabled()) {
-    return NextResponse.json(NO_SUBSCRIPTION);
-  }
-
   const claims = await getSessionClaimsFromRequest(request);
   if (!claims) {
     return NextResponse.json(NO_SUBSCRIPTION);

@@ -64,10 +64,11 @@ export function CourseCard({ course, priorityImage, variant = 'catalog' }: Cours
   const priceNum =
     typeof course.price_aud === 'string' ? parseFloat(course.price_aud) : course.price_aud;
   const isFree = course.is_free || priceNum === 0;
-  const includedInMembership =
-    membershipIncludesCatalogue && !isFree && !enrolledSlugs.has(course.slug);
-  const price = isFree ? 'Free' : includedInMembership ? '' : `$${priceNum.toFixed(0)}`;
-  const showPriceBadge = Boolean(price);
+  const enrolled = enrolledSlugs.has(course.slug);
+  const includedInMembership = membershipIncludesCatalogue && !isFree;
+  const showMemberPrice = includedInMembership && !enrolled;
+  const price = isFree ? 'Free' : showMemberPrice ? '' : `$${priceNum.toFixed(0)}`;
+  const thumbnailPriceLabel = showMemberPrice ? MEMBER_COURSE_INCLUDED_LABEL : price ? price : null;
 
   // GP-523: do NOT re-derive an IICRC discipline from the category string. That was a
   // fail-OPEN branding path — it re-attached a discipline acronym to a CARSI course even
@@ -78,7 +79,6 @@ export function CourseCard({ course, priorityImage, variant = 'catalog' }: Cours
   const isFeatured = variant === 'featured';
   const isPremium = variant === 'premium';
   const onboarding = isOnboardingCourse({ slug: course.slug, category: course.category });
-  const enrolled = enrolledSlugs.has(course.slug);
   const detailHref = resolveDashboardCourseHref({
     slug: course.slug,
     category: course.category,
@@ -107,7 +107,7 @@ export function CourseCard({ course, priorityImage, variant = 'catalog' }: Cours
           title={course.title}
           category={onboarding ? 'Organisation onboarding' : course.category}
           discipline={discipline}
-          priceLabel={showPriceBadge ? price : null}
+          priceLabel={thumbnailPriceLabel}
           isFree={isFree && !includedInMembership}
           level={course.level}
           cecHoursLabel={isPremium ? null : course.cec_hours}

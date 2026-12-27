@@ -1,6 +1,7 @@
 'use client';
 
-import { createContext, useContext, type ReactNode } from 'react';
+import { apiClient } from '@/lib/api/client';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 
 const CourseBrowseContext = createContext<{
   courseLinkBase: string;
@@ -16,7 +17,7 @@ const CourseBrowseContext = createContext<{
 export function CourseBrowseProvider({
   courseLinkBase,
   enrolledSlugs,
-  membershipIncludesCatalogue = false,
+  membershipIncludesCatalogue: membershipIncludesCatalogueProp = false,
   children,
 }: {
   courseLinkBase: string;
@@ -25,6 +26,31 @@ export function CourseBrowseProvider({
   children: ReactNode;
 }) {
   const base = courseLinkBase.replace(/\/$/, '') || '/courses';
+  const [membershipIncludesCatalogue, setMembershipIncludesCatalogue] = useState(
+    membershipIncludesCatalogueProp
+  );
+
+  useEffect(() => {
+    setMembershipIncludesCatalogue(membershipIncludesCatalogueProp);
+  }, [membershipIncludesCatalogueProp]);
+
+  useEffect(() => {
+    let cancelled = false;
+    void apiClient
+      .get<{ has_subscription?: boolean }>('/api/lms/subscription/status')
+      .then((res) => {
+        if (!cancelled && res?.has_subscription) {
+          setMembershipIncludesCatalogue(true);
+        }
+      })
+      .catch(() => {
+        // keep server-provided value
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   return (
     <CourseBrowseContext.Provider
       value={{

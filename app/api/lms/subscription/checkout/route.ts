@@ -22,6 +22,7 @@
  */
 import { NextRequest, NextResponse } from 'next/server';
 
+import { YEARLY_MEMBERSHIP_CHECKOUT_SUCCESS_PATH } from '@/lib/membership-marketing';
 import { getAppOrigin, getCheckoutReturnUrl } from '@/lib/server/app-url';
 
 import { getStripeClient } from '@/lib/api/stripe';
@@ -84,7 +85,7 @@ export async function POST(request: NextRequest) {
   const origin = getAppOrigin(request);
   const success_url = getCheckoutReturnUrl(
     body.success_url,
-    `${origin}/dashboard/membership?welcome=1`
+    `${origin}${YEARLY_MEMBERSHIP_CHECKOUT_SUCCESS_PATH}?session_id={CHECKOUT_SESSION_ID}`
   );
   const cancel_url = getCheckoutReturnUrl(
     body.cancel_url,

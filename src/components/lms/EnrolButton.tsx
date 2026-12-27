@@ -49,6 +49,8 @@ interface EnrolButtonProps {
   slug: string;
   priceAud?: number;
   isFree?: boolean;
+  /** Server-known yearly membership cover (dashboard course detail). */
+  catalogueIncluded?: boolean;
   /** Prerequisite courses (DECISIONS #41). Non-empty → the course may be locked for this learner. */
   prerequisites?: PrerequisiteLink[];
 }
@@ -95,6 +97,7 @@ export function EnrolButton({
   slug,
   priceAud = 0,
   isFree = false,
+  catalogueIncluded = false,
   prerequisites = NO_PREREQUISITES,
 }: EnrolButtonProps) {
   const pathname = usePathname();
@@ -218,8 +221,9 @@ export function EnrolButton({
   }, [user?.id, slug]);
 
   const includedInMembership = Boolean(
-    pricing?.included_in_membership || membershipState === 'subscribed'
+    catalogueIncluded || pricing?.included_in_membership || membershipState === 'subscribed'
   );
+  const memberCatalogueAccess = subscribed || includedInMembership;
   const effectivePrice = includedInMembership ? 0 : (pricing?.payableAud ?? priceAud);
   const effectiveFree = includedInMembership
     ? false

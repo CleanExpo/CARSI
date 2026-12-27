@@ -107,6 +107,7 @@
     "db:thumbnails:plan": "npx tsx scripts/generate-course-thumbnails.ts --plan",
     "db:thumbnails:generate": "npx tsx scripts/generate-course-thumbnails.ts --generate",
     "db:seed-e2e-user": "npx tsx scripts/seed-e2e-user.ts",
+    "membership:diagnose": "npx tsx scripts/diagnose-membership-catalogue.ts",
     "db:seed-admin": "npx tsx scripts/seed-admin-credentials.ts",
     "db:admin-bootstrap": "npx tsx scripts/admin-bootstrap.ts",
     "db:seed-wp-export": "npx tsx scripts/seed-wordpress-export-courses.ts",

@@ -6,12 +6,12 @@ import { DashboardCatalogueHeader } from '@/components/layout/DashboardCatalogue
 import { CourseBrowseProvider } from '@/components/lms/CourseBrowseContext';
 import { CourseGrid } from '@/components/lms/CourseGrid';
 import { OnboardingSpotlight } from '@/components/onboarding/OnboardingSpotlight';
+import { MEMBER_CATALOGUE_INTRO } from '@/lib/lms/member-catalogue-ux';
 import { getDashboardCoursesForSession } from '@/lib/server/dashboard-courses';
+import { getEntitlements } from '@/lib/server/entitlements';
 import { getEnrollmentsForStudent } from '@/lib/server/learner-dashboard-data';
 import { listOnboardingProgramsForUser } from '@/lib/server/onboarding-programs';
 import type { DashboardCourseStatusFilter } from '@/lib/server/public-courses-list';
-import { MEMBER_CATALOGUE_INTRO } from '@/lib/lms/member-catalogue-ux';
-import { getEntitlements } from '@/lib/server/entitlements';
 import { getNextCourseRecommendationsForStudent } from '@/lib/server/renewal-summary';
 
 export const dynamic = 'force-dynamic';
@@ -52,7 +52,7 @@ export default async function DashboardCoursesPage({
 }) {
   const sp = await searchParams;
   if (sp.membership === 'active') {
-    redirect('/dashboard/membership?welcome=1');
+    redirect('/dashboard/membership');
   }
   // WS1 fix 3 (GP-542): a learner never sees draft courses. The session wrapper reads the role
   // from the cookie itself and coerces the requested status; the page only decides whether to

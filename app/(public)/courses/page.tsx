@@ -12,6 +12,7 @@ import {
   PUBLIC_SHELL_INNER_CLASS,
 } from '@/components/landing/public-shell-width';
 import { BundlePricingCard } from '@/components/lms/BundlePricingCard';
+import { CourseBrowseProvider } from '@/components/lms/CourseBrowseContext';
 import { CourseGrid } from '@/components/lms/CourseGrid';
 import { IICRCDisciplineMap } from '@/components/lms/diagrams/IICRCDisciplineMap';
 import { FAQSchema, ItemListSchema } from '@/components/seo';
@@ -29,7 +30,11 @@ import {
   deriveCatalogueFactsFromCourseItems,
   formatCourseCountForCopy,
 } from '@/lib/server/public-catalogue-facts';
+import { MEMBER_CATALOGUE_INTRO } from '@/lib/lms/member-catalogue-ux';
+import { getEntitlements } from '@/lib/server/entitlements';
+import { getEnrollmentsForStudent } from '@/lib/server/learner-dashboard-data';
 import { getPublishedCourseListItemsFromDatabase } from '@/lib/server/public-courses-list';
+import { getServerSessionClaims } from '@/lib/server/session-server';
 import { subscriptionsEnabled } from '@/lib/server/subscriptions-flag';
 import { ArrowRight, Compass } from 'lucide-react';
 
@@ -181,6 +186,13 @@ export default async function CoursesPage({
     };
   });
 
+  const claims = await getServerSessionClaims();
+  const dbReady = Boolean(claims?.sub && process.env.DATABASE_URL?.trim());
+  const memberEntitlements = dbReady
+    ? await getEntitlements(claims!.sub)
+    : { hasActiveMembership: false };
+  const memberEnrollments = dbReady ? await getEnrollmentsForStudent(claims!.sub) : [];
+
   const stats = [
     catalogueAvailable
       ? { value: formatCourseCountForCopy(displayTotal), label: 'Published courses' }
@@ -273,18 +285,35 @@ export default async function CoursesPage({
               Filter by topic, then open a card
             </h2>
             <p className={`mt-4 ${LANDING_LEAD_CLASS}`}>
-              Same cards as the homepage — price, duration, and CEC hours only when the IICRC has
-              approved that course.
+              {memberEntitlements.hasActiveMembership
+                ? MEMBER_CATALOGUE_INTRO
+                : 'Same cards as the homepage — price, duration, and CEC hours only when the IICRC has approved that course.'}
             </p>
+            {memberEntitlements.hasActiveMembership ? (
+              <p className="mt-4">
+                <Link
+                  href="/dashboard/courses"
+                  className="text-sm font-semibold text-[#146fc2] underline-offset-2 hover:underline"
+                >
+                  Open catalogue in your dashboard
+                </Link>
+              </p>
+            ) : null}
           </div>
           {catalogueAvailable ? (
-            <CourseGrid
-              key={disciplineTab ?? 'All'}
-              courses={displayCourses}
-              initialTab={disciplineTab ?? 'All'}
-              surface="light"
-              syncTabToUrl
-            />
+            <CourseBrowseProvider
+              courseLinkBase="/courses"
+              enrolledSlugs={memberEnrollments.map((e) => e.course_slug)}
+              membershipIncludesCatalogue={memberEntitlements.hasActiveMembership}
+            >
+              <CourseGrid
+                key={disciplineTab ?? 'All'}
+                courses={displayCourses}
+                initialTab={disciplineTab ?? 'All'}
+                surface="light"
+                syncTabToUrl
+              />
+            </CourseBrowseProvider>
           ) : (
             <p role="status" className={`py-12 ${LANDING_LEAD_CLASS}`}>
               The course list could not be loaded right now. Please try again shortly.
