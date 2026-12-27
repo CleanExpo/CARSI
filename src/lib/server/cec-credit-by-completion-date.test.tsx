@@ -198,6 +198,26 @@ describe('recording a renewal does not change what past learners earned', () => 
     expect(earned('claim', 'course-x', new Date('2023-06-01'), [renewed])).toBeNull();
   });
 
+  it('a course approved for the first time gives nothing to people who finished before', () => {
+    const newlyApproved: CecApprovalEntry = {
+      slug: 'course-x',
+      status: 'approved',
+      approvedHours: 1,
+      approvedAt: '2027-02-08',
+      expiresAt: '2030-02-08',
+      iicrcReference: 'NEW',
+    };
+    expect(hours(newlyApproved, '2027-02-07')).toBeNull();
+    expect(hours(newlyApproved, '2027-02-08')).toBe(1);
+  });
+
+  it('every approval on the original list still covers the certificates from before it', () => {
+    for (const e of approvals) {
+      const before = new Date(Date.parse(e.approvedAt!) - DAY);
+      expect(earned('certificate', e.slug, before), e.slug).toBe(e.approvedHours);
+    }
+  });
+
   it.each([
     ['before the old approval ends', '2027-01-17', 1],
     ['in the gap between approvals', '2027-01-19', null],

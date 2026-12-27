@@ -101,13 +101,20 @@ Their live pages returned "Course Not Found"; psychrometry has no summary or out
       back from people who have already finished. `check:cec` needs at least 24 hours, and checks
       again at release.
       **Limit of that check.** After merging a hold, confirm `/api/health` reports the merged commit
-      before the end date. If the release failed or is late, move the end date forward before anything else is
-      released. The check catches this by comparing with the live site, but when the live site
-      cannot be read it only warns, so that a fix for a site that is down is never blocked.
+      before the end date. The end date must still be at least 24 hours away when a release starts.
+      If the release failed or is late, nothing else can be released until the hold is corrected:
+      move `expiresAt` in `priorPeriods` to a date a few days ahead, no later than the approval's
+      original end date, or take the hold back by restoring the entry as it was. `check:cec` allows
+      this only while the live site still runs the register from before the hold. Once a hold is
+      live, its end date cannot be moved later. The correction needs the live site to be readable; if
+      it is not, the check refuses the correction but only warns about anything else, so that a fix
+      for a site that is down is never blocked. Do not release anything with a passed end date while
+      the site is down.
       **Undoing a release.** Revert the code only and keep `data/seed/cec-approvals.json` as it is. A
       revert that also takes back a renewal or a hold is refused by `check:cec`. Restoring an older
       build in DigitalOcean brings back that build's register too, so put the current one live again
-      as soon as the fault is fixed.
+      as soon as the fault is fixed. If the older build is from before a hold, learners are being
+      given credit again, so the hold needs a new date as above.
 
 ## For Rana: locate the 4 courses not found on the live site (read-only)
 

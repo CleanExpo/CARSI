@@ -153,7 +153,7 @@ Registry status for this course: ${
       : '**not_submitted** (no entry in data/seed/cec-approvals.json yet)'
   }.
 On IICRC approval, the founder records {slug, status: "approved", approvedHours, approvedAt,
-iicrcReference, evidence} in \`data/seed/cec-approvals.json\` — only then may the course
+expiresAt, iicrcReference, evidence} in \`data/seed/cec-approvals.json\` — only then may the course
 display CEC hours (validated by \`npm run check:cec\`).
 `;
 }

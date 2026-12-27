@@ -62,7 +62,8 @@ export type CompletionDates = {
 /**
  * Why a course carries the hours it does:
  * - `approved-window`: finished while an approval was in force.
- * - `before-register`: finished before the first approval on the register. Certificates only.
+ * - `before-register`: finished before the first approval on the founder's original list.
+ *   Certificates only.
  * - `offer`: not finished; finishing it now would earn the hours of the approval in force.
  * - `none`: no credit.
  */
@@ -82,6 +83,9 @@ export type CourseCredit = {
   rule: CourseCreditRule;
 };
 
+/** The day the founder's list of existing approvals became the register. Its newest starts in 2025. */
+const ORIGINAL_LIST_RECORDED = Date.parse('2026-08-27');
+
 /**
  * THE ONE PLACE a learner's CEC credit is decided: which date counts, how many hours, and why.
  * Certificates, the verify page, transcripts, dashboards, renewal totals, reminders, IICRC
@@ -90,8 +94,10 @@ export type CourseCredit = {
  *
  * `use` is required, so each caller says what its figure is for:
  * - `certificate`: evidence the learner already holds. A completion before the first recorded
- *   window keeps that window's hours. The register starts at the founder's 2024 list and does not
- *   say whether an earlier approval existed, so those issued certificates are not changed here.
+ *   window keeps that window's hours, for courses on the founder's original list only. That list
+ *   starts in 2024 and does not say whether an earlier approval existed, so those issued
+ *   certificates are not changed here. A course approved since then had no approval before it, so
+ *   finishing it earlier earned nothing.
  * - `claim`: anything counted toward an IICRC renewal or sent to the IICRC. Only an approval on
  *   the register that covers the completion counts.
  *
@@ -135,7 +141,12 @@ export function resolveCourseCredit({
   if (earned) return { ...credit, earnedHours: earned.approvedHours, rule: 'approved-window' };
 
   const first = cecCreditWindows(entry)[0];
-  if (use === 'certificate' && first && completedOn.getTime() < first.from) {
+  if (
+    use === 'certificate' &&
+    first &&
+    first.from < ORIGINAL_LIST_RECORDED &&
+    completedOn.getTime() < first.from
+  ) {
     return { ...credit, earnedHours: first.approvedHours, rule: 'before-register' };
   }
   return credit;

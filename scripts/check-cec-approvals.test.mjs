@@ -10,6 +10,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import {
+  checkCecHistory,
   findChangedCecHistory,
   findExpiringCecApprovals,
   formatExpiryWarning,
@@ -25,6 +26,7 @@ const approvedRegistry = {
       status: 'approved',
       approvedHours: 2,
       approvedAt: '2026-01-01',
+      expiresAt: '2029-01-01',
       iicrcReference: 'REF-1',
       evidence: 'email',
     },
@@ -74,14 +76,16 @@ const cases = [
   ['an earlier window overlapping a renewal that is still pending passes', { version: 1, approvals: [{ slug: 'water-damage-restoration', status: 'submitted', approvedAt: '2025-01-01', priorPeriods: [PRIOR] }] }, courses(0), []],
   ['an earlier window dated with a time but no zone fails', renewed([{ ...PRIOR, expiresAt: '2025-12-31T00:00:00' }]), courses(2), [WINDOW('priorPeriods\\[0\\]')]],
   ['an earlier window ending on a day that does not exist fails', renewed([{ ...PRIOR, expiresAt: '2025-02-30' }]), courses(2), [WINDOW('priorPeriods\\[0\\]')]],
-  ['a current approval ending on a day that does not exist fails', renewed(undefined, { expiresAt: '2029-02-30' }), courses(2), [/"expiresAt" must be a real date/]],
-  ['a current approval ending in a year with no day fails', renewed(undefined, { expiresAt: '2029' }), courses(2), [/"expiresAt" must be a real date/]],
-  ['a current approval starting at a time with no zone fails', renewed(undefined, { approvedAt: '2026-01-01T09:00:00' }), courses(2), [/must record "approvedAt" as a real date/]],
+  ['a current approval ending on a day that does not exist fails', renewed(undefined, { expiresAt: '2029-02-30' }), courses(2), [WINDOW('the current approval')]],
+  ['a current approval ending in a year with no day fails', renewed(undefined, { expiresAt: '2029' }), courses(2), [WINDOW('the current approval')]],
+  ['a current approval starting at a time with no zone fails', renewed(undefined, { approvedAt: '2026-01-01T09:00:00' }), courses(2), [WINDOW('the current approval')]],
   ['a renewal with no end date fails', renewed([PRIOR], { expiresAt: null }), courses(2), [WINDOW('the current approval')]],
   ['earlier windows out of order fail', renewed([PRIOR, { ...PRIOR, approvedAt: '2020-01-01', expiresAt: '2023-01-01' }]), courses(2), [OVERLAP('priorPeriods\\[1\\]')]],
   ['an earlier window with part hours fails', renewed([{ ...PRIOR, approvedHours: 1.5 }]), courses(2), [/priorPeriods\[0\] must record "approvedHours" as a whole number/]],
   ['an earlier window with no hours fails', renewed([{ ...PRIOR, approvedHours: 0 }]), courses(2), [/priorPeriods\[0\] must record "approvedHours" as a whole number/]],
   ['an earlier window with no reference fails', renewed([{ ...PRIOR, iicrcReference: ' ' }]), courses(2), [/priorPeriods\[0\] must record "iicrcReference"/]],
+  ['a first approval with no end date fails', renewed(undefined, { expiresAt: undefined }), courses(2), [WINDOW('the current approval')]],
+  ['a first approval that ends before it starts fails', renewed(undefined, { expiresAt: '2025-01-01' }), courses(2), [WINDOW('the current approval')]],
 ];
 
 let failed = 0;
@@ -176,6 +180,9 @@ expect(
     ['a status change that drops the window', reg(first), reg(pending, null, 'not_submitted'), [LOST('R1')]],
     ['a status change that leaves the window filled in', reg(first), reg(first, null, 'submitted'), [LOST('R1')]],
     ['a course removed from the register', reg(first), { approvals: [] }, [LOST('R1')]],
+    ['a first approval of a course that was waiting', reg(pending, null, 'submitted'), reg(second), []],
+    ['a first approval of a course not submitted before', reg(pending, null, 'not_submitted'), reg(second), []],
+    ['a first approval of a course not on the register', { approvals: [] }, reg(second), []],
   ];
   for (const [name, base, next, problems] of history) {
     const errors = findChangedCecHistory(base, next, now);
@@ -190,6 +197,113 @@ expect(
   const notice = (at) => findChangedCecHistory(reg(first), hold, new Date(at));
   expect('history: a hold with exactly 24 hours to go passes', only(notice('2026-12-27T00:00:00.000Z'), []));
   expect('history: a hold a millisecond under 24 hours fails', only(notice('2026-12-27T00:00:00.001Z'), [LOST('R1')]));
+}
+
+// The comparison with the base must hold on its own, not lean on the later one with the live site.
+{
+  const now = new Date('2026-12-29T03:00:00Z');
+  const older = { approvedHours: 1, approvedAt: '2021-01-18', expiresAt: '2024-01-18', iicrcReference: 'R0' };
+  const real = { approvedHours: 1, approvedAt: '2024-01-18', expiresAt: '2027-01-18', iicrcReference: 'R1' };
+  const held = (list) => ({ approvals: [{ slug: 'course-x', status: 'not_submitted', approvedHours: null, priorPeriods: list }] });
+  const live = { approvals: [{ slug: 'course-x', status: 'approved', ...real, priorPeriods: [older] }] };
+  const base = held([older, { ...real, expiresAt: '2026-12-29' }]);
+  const errors = (end) => findChangedCecHistory(base, held([older, { ...real, expiresAt: end }]), now, live).length;
+  expect('unreleased hold: moved within the real approval passes', errors('2027-01-02') === 0);
+  expect('unreleased hold: moved past the real end fails', errors('2027-02-01') > 0);
+  expect('unreleased hold: moved to under a day away fails', errors('2026-12-30') > 0);
+
+  // A later approval on the live site says nothing about when an earlier one ended.
+  const renewed = (end) => ({ approvals: [{ ...live.approvals[0], priorPeriods: [{ ...older, expiresAt: end }] }] });
+  expect(
+    'an ended approval cannot be stretched because a newer one is live',
+    findChangedCecHistory(renewed('2023-06-01'), renewed('2027-01-10'), now, renewed('2023-06-01')).length > 0
+  );
+}
+
+// A credit hold whose release failed, end to end: a real repository, a real base commit, and the
+// live site still reporting the commit from before the hold.
+{
+  const path = 'data/seed/cec-approvals.json';
+  const window = { approvedHours: 1, approvedAt: '2024-01-18', expiresAt: '2027-01-18', iicrcReference: 'R1' };
+  const active = { approvals: [{ slug: 'course-x', status: 'approved', ...window }] };
+  const hold = (expiresAt, changes = {}) => ({
+    approvals: [
+      { slug: 'course-x', status: 'not_submitted', approvedHours: null, priorPeriods: [{ ...window, expiresAt, ...changes }] },
+    ],
+  });
+  const dir = mkdtempSync(join(tmpdir(), 'cec-history-'));
+  const git = (cwd, ...args) => execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  const origin = join(dir, 'origin');
+  const work = join(dir, 'work');
+  git(dir, 'init', '--quiet', '--initial-branch=main', origin);
+  const commit = (register, repo = origin) => {
+    mkdirSync(join(repo, 'data/seed'), { recursive: true });
+    writeFileSync(join(repo, path), JSON.stringify(register));
+    git(repo, 'add', '-A');
+    git(repo, '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', '-c', 'commit.gpgsign=false', 'commit', '--quiet', '--allow-empty', '-m', 'x');
+    return git(repo, 'rev-parse', 'HEAD');
+  };
+  const before = commit(active);
+  git(dir, 'clone', '--quiet', origin, work);
+  const day = (date) => new Date(`${date}T03:00:00Z`);
+  const run = async (registry, date, liveCommit) => {
+    git(work, 'fetch', '--quiet', 'origin');
+    const { errors } = await checkCecHistory({
+      root: work,
+      path,
+      registry,
+      now: day(date),
+      env: { CI: 'true' },
+      get: async () => new Response(liveCommit ? JSON.stringify({ build: { commit: liveCommit } }) : 'down'),
+    });
+    return errors;
+  };
+  /** The end date of every approval reported as changed, in order: the base's first, then live's. */
+  const same = (errors, ends) =>
+    errors.length === ends.length &&
+    errors.every((e, i) => e.includes(`to ${ends[i]}, reference "R1" is no longer on the register`));
+  // Each check is run as a pull request (the base is main) and as the push that releases it.
+  const both = async (name, registry, date, liveCommit, refused) => {
+    git(work, 'checkout', '--quiet', '--detach', 'origin/main');
+    commit(registry, work);
+    const asPullRequest = await run(registry, date, liveCommit);
+    expect(`hold: ${name}, pull request ${refused.length ? 'fails' : 'passes'}`, same(asPullRequest, refused), asPullRequest.join(' ') || 'nothing refused');
+    const tip = git(origin, 'rev-parse', 'HEAD');
+    commit(registry);
+    git(work, 'fetch', '--quiet', 'origin');
+    git(work, 'checkout', '--quiet', '--detach', 'origin/main');
+    const asPush = await run(registry, date, liveCommit);
+    expect(`hold: ${name}, release ${refused.length ? 'fails' : 'passes'}`, same(asPush, refused), asPush.join(' ') || 'nothing refused');
+    git(origin, 'reset', '--quiet', '--hard', tip);
+    git(work, 'fetch', '--quiet', 'origin');
+  };
+
+  await both('the first release', hold('2026-12-29'), '2026-12-26', before, []);
+
+  // It is merged, and that release fails, so the live site still runs `before`.
+  const held = commit(hold('2026-12-29'));
+  await both('an unrelated change while the date is still ahead', hold('2026-12-29'), '2026-12-27', before, []);
+  await both('an unrelated change after the date has passed', hold('2026-12-29'), '2026-12-29', before, ['2027-01-18']);
+  await both('the date moved forward after it passed', hold('2027-01-02'), '2026-12-29', before, []);
+  await both('the date moved forward before it passed', hold('2027-01-02'), '2026-12-27', before, []);
+  await both('the hold taken back', active, '2026-12-29', before, []);
+  await both('the date moved, but under a day away', hold('2026-12-30'), '2026-12-29', before, ['2026-12-29', '2027-01-18']);
+  await both('the date moved past the real end', hold('2027-02-01'), '2026-12-29', before, ['2026-12-29', '2027-01-18']);
+  await both('the date moved and the hours changed', hold('2027-01-02', { approvedHours: 2 }), '2026-12-29', before, ['2026-12-29', '2027-01-18']);
+  await both('the date moved and the reference changed', hold('2027-01-02', { iicrcReference: 'R9' }), '2026-12-29', before, ['2026-12-29', '2027-01-18']);
+  await both('the date moved and the start changed', hold('2027-01-02', { approvedAt: '2024-02-18' }), '2026-12-29', before, ['2026-12-29', '2027-01-18']);
+  await both('the date moved while the live site cannot be read', hold('2027-01-02'), '2026-12-29', null, ['2026-12-29']);
+
+  // The same changes once the hold is live: it really ended, so it stays ended.
+  await both('an unrelated change after the hold went live', hold('2026-12-29'), '2026-12-30', held, []);
+  await both('a live hold moved later', hold('2027-01-02'), '2026-12-29', held, ['2026-12-29']);
+  await both('a live hold taken back', active, '2026-12-29', held, ['2026-12-29']);
+
+  // The corrected hold also fails to release, and is corrected again.
+  commit(hold('2027-01-02'));
+  await both('a second correction after a second failed release', hold('2027-01-06'), '2027-01-02', before, []);
+
+  rmSync(dir, { recursive: true, force: true });
 }
 
 // The release check reads the register from the commit the live site reports, not from the one
