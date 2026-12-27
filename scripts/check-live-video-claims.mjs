@@ -16,33 +16,24 @@
  * Exit 0 clean and at least one video checked; 1 a finding; 2 could not check.
  */
 import { readFile } from 'node:fs/promises';
+import { decodeEscapes, videoKey } from '../src/lib/video/video-key.mjs';
 import { isEntryPoint } from './lib/is-entry-point.mjs';
 
-/** Keep in step with videoKey in src/lib/video/course-video-claims.ts (a test compares them). */
-export function videoKey(url) {
-  const value = url.trim();
-  const youtube = value.match(
-    /(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/i
-  );
-  if (youtube) return `youtube:${youtube[1]}`;
-  const file = value.split(/[?#]/)[0].split('/').pop() ?? '';
-  return file.replace(/\.[a-z0-9]+$/i, '').toLowerCase();
-}
+const FILE = /(?:https?:\/\/[^"'\s<>\\)]+?|\/[\w\-./]+?)\.(?:mp4|webm|m3u8|mov)\b/gi;
+// The lookahead lets addresses that run together (a comma list, say) each be read from their own host.
+const HOSTED = /(?=((?:youtube(?:-nocookie)?\.com|youtu\.be|vimeo\.com)\/[^\s"'<>\\`]*))/gi;
 
-/** Every video address anywhere in a page, including inside JSON-LD and Next.js data. */
+/**
+ * Every video address anywhere in a page, including inside JSON-LD and Next.js data. Whole
+ * addresses are taken and videoKey decides what each one is, so the order of a link's parameters
+ * or the way it was escaped cannot hide it.
+ */
 export function findVideoUrls(html, page) {
-  const text = html
-    .replace(/\\u002F/gi, '/')
-    .replace(/\\\//g, '/')
-    .replace(/&amp;/g, '&');
+  const text = decodeEscapes(html);
   const urls = new Set();
-  for (const m of text.matchAll(/(?:https?:\/\/[^"'\s<>\\)]+?|\/[\w\-./]+?)\.(?:mp4|webm|m3u8|mov)\b/gi)) {
-    urls.add(new URL(m[0], page).href);
-  }
-  for (const m of text.matchAll(
-    /(?:youtube(?:-nocookie)?\.com\/(?:embed|shorts|live)\/|youtube\.com\/watch\?v=|youtu\.be\/)[\w-]{11}/gi
-  )) {
-    urls.add(`https://${m[0]}`);
+  for (const m of text.matchAll(FILE)) urls.add(new URL(m[0], page).href);
+  for (const [, address] of text.matchAll(HOSTED)) {
+    if (/^(?:youtube|vimeo):/.test(videoKey(address))) urls.add(`https://${address}`);
   }
   return [...urls];
 }
@@ -65,6 +56,9 @@ export function ledgerProblems(ledger, approvals, now = new Date()) {
     }
     if (video.cecHoursShown !== null && !(video.cecHoursShown > 0)) {
       problems.push(`${name}: cecHoursShown must be null or a number above 0`);
+    }
+    if (video.evidence !== undefined && !(typeof video.evidence === 'string' && video.evidence.trim())) {
+      problems.push(`${name}: evidence must say what was looked at`);
     }
     for (const url of video.urls) {
       const key = videoKey(url);

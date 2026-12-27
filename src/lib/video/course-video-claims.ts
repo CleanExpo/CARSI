@@ -5,35 +5,21 @@
  * see them. Trailers rendered in July 2026 predate the approved wording
  * (src/lib/iicrc/approved-wording.ts), and nothing noticed.
  *
- * `data/video/course-video-claims.json` records what a review of each video found. A video marked
- * `withheld` is never returned to a public page, whatever URL the database still holds, so
- * withdrawing one needs a release and not a database change. The course page falls back to the
- * course picture. `scripts/check-live-video-claims.mjs` fails daily if a live page carries a
- * video that is withheld or that nobody has reviewed.
+ * `data/video/course-video-claims.json` records what a review of each video found. A public page
+ * gets a course video only when that review marked it `clear`. One that is `withheld`, or that
+ * nobody has reviewed yet, is left out whatever URL the database holds, and the course page shows
+ * the course picture. Clearing or withdrawing a video needs a release, not a database change.
+ * `scripts/check-live-video-claims.mjs` checks the live pages daily.
  */
 import ledgerJson from '../../../data/video/course-video-claims.json';
+import { videoKey } from './video-key.mjs';
 
-/**
- * The part of a video URL that identifies the recording: a YouTube id, or the file name without
- * its extension. Host, version, transformation and query differences do not hide a withheld video.
- * Keep in step with `videoKey` in scripts/check-live-video-claims.mjs (a test compares them).
- */
-export function videoKey(url: string): string {
-  const value = url.trim();
-  const youtube = value.match(
-    /(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/i
-  );
-  if (youtube) return `youtube:${youtube[1]}`;
-  const file = value.split(/[?#]/)[0].split('/').pop() ?? '';
-  return file.replace(/\.[a-z0-9]+$/i, '').toLowerCase();
-}
-
-const withheld = new Set(
+const clear = new Set(
   ledgerJson.videos
-    .filter((video) => video.verdict === 'withheld')
+    .filter((video) => video.verdict === 'clear')
     .flatMap((video) => video.urls.map(videoKey))
 );
 
-export function isWithheldCourseVideo(url: string): boolean {
-  return withheld.has(videoKey(url));
+export function isClearedCourseVideo(url: string): boolean {
+  return clear.has(videoKey(url));
 }

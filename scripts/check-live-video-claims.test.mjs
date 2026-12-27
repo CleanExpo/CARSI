@@ -3,7 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-import { findVideoUrls, ledgerProblems, liveProblems, videoKey } from './check-live-video-claims.mjs';
+import { videoKey } from '../src/lib/video/video-key.mjs';
+import { findVideoUrls, ledgerProblems, liveProblems, main } from './check-live-video-claims.mjs';
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const ledger = read('../data/video/course-video-claims.json');
@@ -53,6 +54,11 @@ test('an entry that leaves out a finding is a problem', () => {
   assert.match(ledgerProblems({ videos: [entry({ cecHoursShown: undefined })] }, [], NOW)[0], /cecHoursShown/);
 });
 
+test('a partial review must say what was looked at', () => {
+  assert.deepEqual(ledgerProblems({ videos: [entry({ evidence: 'captions only' })] }, [], NOW), []);
+  assert.match(ledgerProblems({ videos: [entry({ evidence: ' ' })] }, [], NOW)[0], /evidence/);
+});
+
 test('one video cannot have two entries', () => {
   assert.match(ledgerProblems({ videos: [entry(), entry({ slug: 'b' })] }, [], NOW)[0], /already listed/);
 });
@@ -71,4 +77,69 @@ test('videos are found in tags, JSON-LD, Next.js data and YouTube embeds', () =>
     <iframe src="https://www.youtube-nocookie.com/embed/abcdefghijk?rel=0"></iframe><video src="/videos/d.mp4"></video>`;
   assert.deepEqual(findVideoUrls(html, 'https://carsi.com.au/courses/x').map(videoKey).sort(),
     ['a', 'b', 'c', 'd', 'youtube:abcdefghijk']);
+});
+
+// One way of writing each kind of link, and every way a page can escape it.
+const LINKS = {
+  'v first': (id) => `https://www.youtube.com/watch?v=${id}&app=desktop`,
+  'v last': (id) => `https://www.youtube.com/watch?app=desktop&v=${id}`,
+  'v in the middle': (id) => `https://m.youtube.com/watch?app=desktop&v=${id}&t=3s`,
+  'embed': (id) => `https://www.youtube-nocookie.com/embed/${id}?rel=0`,
+  'short link': (id) => `https://youtu.be/${id}?t=3`,
+  'shorts': (id) => `https://www.youtube.com/shorts/${id}`,
+  'live': (id) => `https://www.youtube.com/live/${id}`,
+};
+const WRITTEN = {
+  'plain': (url) => `<a href="${url}">x</a>`,
+  'HTML entity': (url) => `<a href="${url.replaceAll('&', '&amp;')}">x</a>`,
+  'numeric entity': (url) => `<a href="${url.replaceAll('&', '&#38;')}">x</a>`,
+  'hex entity': (url) => `<a href="${url.replaceAll('&', '&#x26;')}">x</a>`,
+  'double-escaped entity': (url) => `<a href="${url.replaceAll('&', '&amp;amp;')}">x</a>`,
+  'JSON-LD': (url) => `<script type="application/ld+json">${JSON.stringify({ url }).replaceAll('/', '\\/')}</script>`,
+  'Next.js data': (url) =>
+    `<script>self.__next_f.push([1,${JSON.stringify(JSON.stringify({ url }).replaceAll('&', '\\u0026').replaceAll('=', '\\u003d'))}])</script>`,
+  'in a list': (url) => `<div data-videos='https://youtu.be/ivoWtiCSDx8,${url}'></div>`,
+};
+const WITHHELD = '2Q2ZKFMMMKc';
+const CLEAR = 'ivoWtiCSDx8';
+const UNKNOWN = 'abcdefghijk';
+
+/** Run the real daily check against a one-page site, with a clear video always on the page. */
+async function runLive(t, body) {
+  const pages = {
+    '/sitemap.xml': '<urlset><url><loc>https://site.test/courses/x</loc></url></urlset>',
+    '/courses/x': `<iframe src="https://www.youtube-nocookie.com/embed/${CLEAR}"></iframe>${body}`,
+  };
+  const lines = [];
+  t.mock.method(globalThis, 'fetch', async (url) => new Response(pages[new URL(url).pathname]));
+  t.mock.method(console, 'log', () => {});
+  t.mock.method(console, 'error', (line) => lines.push(line));
+  const code = await main(['--live', 'https://site.test']);
+  t.mock.restoreAll();
+  return { code, errors: lines.join('\n') };
+}
+
+test('the planted videos are what the live test says they are', () => {
+  const verdict = (id) => ledger.videos.find((v) => v.urls.some((u) => videoKey(u) === `youtube:${id}`))?.verdict;
+  assert.deepEqual([verdict(WITHHELD), verdict(CLEAR), verdict(UNKNOWN)], ['withheld', 'clear', undefined]);
+});
+
+test('the daily check fails on a bad link however it is written, beside a clear video', async (t) => {
+  for (const [form, link] of Object.entries(LINKS)) {
+    for (const [escape, write] of Object.entries(WRITTEN)) {
+      const name = `${form}, ${escape}`;
+      const withheld = await runLive(t, write(link(WITHHELD)));
+      assert.equal(withheld.code, 1, `${name}: withheld`);
+      assert.match(withheld.errors, /WITHHELD video is live/, name);
+      const unknown = await runLive(t, write(link(UNKNOWN)));
+      assert.equal(unknown.code, 1, `${name}: not reviewed`);
+      assert.match(unknown.errors, /NOT REVIEWED/, name);
+      assert.deepEqual(await runLive(t, write(link(CLEAR))), { code: 0, errors: '' }, `${name}: clear`);
+    }
+  }
+});
+
+test('the daily check fails on an unreviewed Vimeo video, and ignores links to a channel', async (t) => {
+  assert.equal((await runLive(t, '<iframe src="https://player.vimeo.com/video/123456789?h=a"></iframe>')).code, 1);
+  assert.equal((await runLive(t, '<a href="https://www.youtube.com/@carsi">x</a><a href="https://vimeo.com/carsi">x</a>')).code, 0);
 });

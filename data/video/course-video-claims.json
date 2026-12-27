@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "What a review of each public course video found: frames looked at, speech transcribed. A \"withheld\" video is never shown on a public page (src/lib/video/course-video-claims.ts). saysAccredited is where the video calls the course or its training accredited, or null. cecHoursShown is the credit number it shows, or null. Checked by scripts/check-live-video-claims.mjs. To add a video: npm run scan:video-claims -- <file or URL>, look at the frames, then record the result. A re-cut video is a new file and a new entry; never change a withheld entry to clear.",
+ "note": "What a review of each public course video found: frames looked at, speech transcribed. Only a \"clear\" video is shown on a public course page (src/lib/video/course-video-claims.ts). evidence is set when a review used less than the full picture and speech, and says what was used and what is outstanding. saysAccredited is where the video calls the course or its training accredited, or null. cecHoursShown is the credit number it shows, or null. Checked by scripts/check-live-video-claims.mjs. To add a video: npm run scan:video-claims -- <file or URL>, look at the frames, then record the result. A re-cut video is a new file and a new entry; never change a withheld entry to clear.",
  "videos": [
   {
    "slug": "tile-cleaning-for-carpet-cleaners",
@@ -621,6 +621,7 @@
    "urls": ["https://www.youtube.com/watch?v=ivoWtiCSDx8"],
    "verdict": "clear",
    "reviewedAt": "2026-12-27",
+   "evidence": "Captions and preview frames only, because the video would not download. A full look at every frame is outstanding.",
    "saysAccredited": null,
    "cecHoursShown": null
   },
