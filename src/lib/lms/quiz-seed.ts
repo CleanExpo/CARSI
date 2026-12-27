@@ -41,6 +41,7 @@ export const QUIZ_FILES = [
   'ccw-2-day-workshop-quiz.json',
   'water-damage-restoration-fundamentals-quiz.json',
   'mould-remediation-fundamentals-quiz.json',
+  'level-2-mould-remediation-30ee3492-quiz.json',
   'structural-drying-fundamentals-quiz.json',
   'category-3-sewage-black-water-remediation-quiz.json',
   'asbestos-awareness-for-restoration-technicians-quiz.json',

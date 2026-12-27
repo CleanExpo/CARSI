@@ -140,7 +140,14 @@ describe('runQuizSeed --slug', () => {
     expect(writeCount(r.db)).toBe(0);
   });
 
-  it('a draft-only course (Level 2 Mould) needs --allow-draft', async () => {
+  it('Level 2 Mould pilot (live slug) refuses draft quiz without --allow-draft', async () => {
+    const refused = run(['--slug=level-2-mould-remediation-30ee3492']);
+    expect(await refused.done).toBe(1);
+    expect(refused.getDb).not.toHaveBeenCalled();
+    expect(refused.error.mock.calls[0][0]).toMatch(/draft|SME\/founder sign-off/i);
+  });
+
+  it('a draft-only course (Level 2 Mould legacy slug) needs --allow-draft', async () => {
     const refused = run(['--slug=level-2-mould-remediation']);
     expect(await refused.done).toBe(1);
     expect(refused.getDb).not.toHaveBeenCalled();
