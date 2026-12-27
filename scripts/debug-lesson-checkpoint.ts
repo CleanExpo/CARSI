@@ -36,6 +36,43 @@ async function main() {
   console.log('  course:', lesson.module.course.slug);
   console.log('  content_body prefix:', (lesson.contentBody ?? '').slice(0, 80));
 
+  if (lesson.contentType === 'quiz' && lesson.contentBody?.trim()) {
+    const quizId = lesson.contentBody.trim();
+    const quiz = await prisma.lmsQuiz.findUnique({
+      where: { id: quizId },
+      include: { questions: { orderBy: { orderIndex: 'asc' } } },
+    });
+    if (!quiz) {
+      console.log('\nQuiz missing for content_body id:', quizId);
+    } else {
+      console.log('\nQuiz:', quiz.title);
+      console.log('  courseId match:', quiz.courseId === lesson.module.courseId);
+      console.log(
+        '  pass_percentage:',
+        quiz.passPercentage,
+        'attempts_allowed:',
+        quiz.attemptsAllowed
+      );
+      console.log('  questions:', quiz.questions.length);
+      if (quiz.questions.length === 0) {
+        console.log(
+          '  >>> CHECKPOINT 503 LIKELY: quiz lessons need at least one valid question row'
+        );
+      }
+      for (const q of quiz.questions.slice(0, 3)) {
+        const opts = q.options;
+        console.log(
+          '  -',
+          q.questionText.slice(0, 40),
+          'opts:',
+          Array.isArray(opts) ? opts.length : typeof opts,
+          'correct:',
+          q.correctIndex
+        );
+      }
+    }
+  }
+
   const { getLessonCheckpoint } = await import('../src/lib/server/lesson-checkpoint');
   const studentId = process.argv[3];
   if (studentId) {
