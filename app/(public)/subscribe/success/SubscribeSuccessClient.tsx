@@ -1,8 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import Link from 'next/link';
 import { motion } from 'framer-motion';
+import Link from 'next/link';
+import { useEffect, useState } from 'react';
+
+import { YEARLY_MEMBERSHIP_POST_CHECKOUT_DASHBOARD } from '@/lib/membership-marketing';
 
 type ConfettiPiece = {
   left: number;
@@ -42,6 +44,11 @@ export function SubscribeSuccessClient({
   const showConfetti = confetti !== null;
 
   useEffect(() => {
+    try {
+      sessionStorage.setItem('carsi-member-hq-welcome', '1');
+    } catch {
+      // ignore
+    }
     const start = setTimeout(() => setConfetti(makeConfetti(window.innerHeight)), 0);
     // Hide confetti after animation
     const stop = setTimeout(() => setConfetti(null), 3000);
@@ -121,25 +128,27 @@ export function SubscribeSuccessClient({
           <h2 className="mb-4 font-mono text-sm font-semibold text-white/80">What&apos;s next</h2>
           <ol className="list-none space-y-3 text-left text-sm text-white/60">
             <li className="flex items-start gap-3">
-              <span className="mt-0.5 font-mono tabular-nums text-[#00F5FF]">1.</span>
+              <span className="mt-0.5 font-mono text-[#00F5FF] tabular-nums">1.</span>
               <span>
                 Open the course catalogue and pick your first course — your subscription unlocks the
                 full library.
               </span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="mt-0.5 font-mono tabular-nums text-[#00F5FF]">2.</span>
-              <span>Start a lesson. Courses the IICRC has approved record CEC hours toward your renewal when you complete them.</span>
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="mt-0.5 font-mono tabular-nums text-[#00F5FF]">3.</span>
+              <span className="mt-0.5 font-mono text-[#00F5FF] tabular-nums">2.</span>
               <span>
-                Use My learning to resume where you left off, and My credentials when you finish a
-                course.
+                Start a lesson. Courses the IICRC has approved record CEC hours toward your renewal
+                when you complete them.
               </span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="mt-0.5 font-mono tabular-nums text-[#00F5FF]">4.</span>
+              <span className="mt-0.5 font-mono text-[#00F5FF] tabular-nums">3.</span>
+              <span>
+                Resume lessons from your dashboard and open My credentials when you finish a course.
+              </span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="mt-0.5 font-mono text-[#00F5FF] tabular-nums">4.</span>
               <span>
                 Optional: appear on the monthly recognition board — off unless you turn it on from
                 your profile, under a neutral identifier.
@@ -148,21 +157,12 @@ export function SubscribeSuccessClient({
           </ol>
         </div>
 
-        {/* CTA buttons */}
-        <div className="flex w-full flex-col gap-3">
-          <Link
-            href="/dashboard/membership?welcome=1"
-            className="w-full rounded-sm bg-[#00F5FF] py-3 font-mono text-sm font-semibold text-[#050505] transition-opacity hover:opacity-90"
-          >
-            Open Member HQ
-          </Link>
-          <Link
-            href="/dashboard/student"
-            className="w-full rounded-sm border border-white/[0.08] py-3 font-mono text-sm font-semibold text-white/80 transition-colors hover:border-white/20 hover:text-white"
-          >
-            Go to My learning
-          </Link>
-        </div>
+        <Link
+          href={YEARLY_MEMBERSHIP_POST_CHECKOUT_DASHBOARD}
+          className="w-full rounded-sm bg-[#00F5FF] py-3 font-mono text-sm font-semibold text-[#050505] transition-opacity hover:opacity-90"
+        >
+          Open Member HQ
+        </Link>
 
         {/* Receipt note */}
         <p className="text-xs text-white/70">
