@@ -148,7 +148,7 @@ function ActiveMembershipActions() {
         Your yearly membership is active. Every published course is included — enrol in each course
         you want to take.
       </p>
-      <Link href="/dashboard/membership" className={btnSuccess}>
+      <Link href="/dashboard" className={btnSuccess}>
         Open Member HQ
         <ArrowRight className="h-4 w-4" aria-hidden />
       </Link>

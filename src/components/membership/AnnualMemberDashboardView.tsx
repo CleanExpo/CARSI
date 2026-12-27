@@ -456,8 +456,8 @@ export function AnnualMemberDashboardView({ data }: { data: AnnualMemberDashboar
           <p className={kicker}>Course discovery</p>
           <h2 className={`mt-3 text-[1.25rem] ${heading}`}>Included in your membership</h2>
           <p className={`mt-2 text-[14px] leading-6 ${muted}`}>
-            Open the catalogue to filter by discipline, IICRC CEC status and duration. List prices
-            are shown for reference; active members enrol without extra course payment.
+            Open the catalogue to filter by discipline, IICRC CEC status and duration. Every
+            published course is included — enrol once per course with no extra payment.
           </p>
           <Link href="/dashboard/courses" className={`mt-6 ${btn}`}>
             Open course catalogue
