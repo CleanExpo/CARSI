@@ -27,6 +27,8 @@ import { CoursePublicDetail } from '@/components/lms/CoursePublicDetail';
 import { CourseSchema, CREDENTIAL_DISCLAIMER } from '@/components/seo/JsonLd';
 import { getDesignationForCourseSlug } from '@/lib/designations/registry';
 import { getCourseAudienceItems } from '@/lib/lms/course-audience';
+import { IICRC_DISCLAIMER } from '@/lib/iicrc/approved-wording';
+import { isCecApplicationCourse } from '@/lib/iicrc/cec-application-courses';
 import { getApprovedCecSlugs, isCecApprovedCourse } from '@/lib/seed/cec-approvals';
 
 import { getCourseLearningOutcomes } from './course-credential-copy';
@@ -65,6 +67,23 @@ function renderPage(slug: string, title: string, cecApproved: boolean, cecHours:
   return `${page}\n${schema}`;
 }
 
+/**
+ * DECISIONS #63 (19/12/2026) lets a course CARSI is applying for carry the disclaimer box: the
+ * IICRC's own text and the line saying the course is not approved. Each allowed string must be
+ * there and is removed once, so anything else that names the IICRC still fails.
+ */
+function withoutDisclaimer(slug: string, html: string): string {
+  if (!isCecApplicationCourse(slug)) return html;
+  return [
+    'aria-label="IICRC disclaimer"',
+    'This course is not currently approved for IICRC CECs.',
+    IICRC_DISCLAIMER,
+  ].reduce((text, allowed) => {
+    expect(text, slug).toContain(allowed);
+    return text.replace(allowed, '');
+  }, html);
+}
+
 describe('course page credential wording (GP-748)', () => {
   it('reads the real registry and catalogue (scope floor)', () => {
     expect(approved.size).toBeGreaterThanOrEqual(38);
@@ -74,10 +93,10 @@ describe('course page credential wording (GP-748)', () => {
     expect(isCecApprovedCourse(null)).toBe(false);
   });
 
-  it('every non-approved catalogue course renders a page and JSON-LD with no IICRC', () => {
+  it('every non-approved catalogue course renders a page and JSON-LD with no IICRC beyond the #63 disclaimer', () => {
     for (const c of nonApproved) {
       const html = renderPage(c.slug, c.title, isCecApprovedCourse(c.slug));
-      expect(html, c.slug).not.toMatch(/iicrc/i);
+      expect(withoutDisclaimer(c.slug, html), c.slug).not.toMatch(/iicrc/i);
       expect(html, c.slug).toContain('A CARSI course and a CARSI-issued credential.');
     }
   });
@@ -105,7 +124,7 @@ describe('course page credential wording (GP-748)', () => {
     expect(getCourseLearningOutcomes({ cec_hours: hours }, null, true).join(' ')).toContain(`Earn ${hours} IICRC Continuing Education Credits`);
     const plain = nonApproved[0];
     const html = renderPage(plain.slug, plain.title, false, hours);
-    expect(html).not.toMatch(/iicrc/i);
+    expect(withoutDisclaimer(plain.slug, html)).not.toMatch(/iicrc/i);
     const html2 = renderPage(anApproved!.slug, anApproved!.title, true, hours);
     expect(html2).toContain(`Earns ${hours} IICRC CEC hours`);
   });

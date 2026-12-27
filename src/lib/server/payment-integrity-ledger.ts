@@ -453,7 +453,11 @@ export async function reversedCheckoutSessionIds(
 export async function recordUnfulfilledPayment(
   stripeObjectId: string,
   reason: UnfulfilledPaymentReason,
-  options: { subscription?: SubscriptionInvoiceView } = {},
+  options: {
+    subscription?: SubscriptionInvoiceView;
+    /** Someone has already dealt with this one (a part refund): do not open it again. */
+    keepResolved?: boolean;
+  } = {},
 ): Promise<boolean> {
   const id = unfulfilledId(stripeObjectId);
   const type = `${UNFULFILLED_TYPE_PREFIX}${reason}`;
@@ -477,7 +481,7 @@ export async function recordUnfulfilledPayment(
     await tx.stripeWebhookEvent.upsert({
       where: { id },
       create: { id, type, ...(refunded ? { processedAt: new Date() } : {}) },
-      update: refunded ? { type } : { type, processedAt: null },
+      update: refunded || options.keepResolved ? { type } : { type, processedAt: null },
     });
     return !refunded;
   });

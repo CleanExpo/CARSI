@@ -3,6 +3,7 @@
 // The fitting spellings below are written out literally on purpose: the test must not import the
 // matcher's own list, or a shared mistake would pass both sides.
 import './fixtures/course-doctor/spaced-tmp.mjs';
+import { doctorTestEnv } from './fixtures/course-doctor/storage.mjs';
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -268,7 +269,7 @@ test('parity: course tree hash is stable, order-free and changes with any byte o
 function runDoctorAsync(args, env = {}) {
   return new Promise((resolve) => {
     let out = '';
-    const child = spawn(process.execPath, [DOCTOR, ...args], { cwd: REPO, env: { ...process.env, ...env } });
+    const child = spawn(process.execPath, [DOCTOR, ...args], { cwd: REPO, env: doctorTestEnv(env) });
     child.stdout.on('data', (d) => (out += d));
     child.stderr.on('data', (d) => (out += d));
     child.on('close', (status) => resolve({ status, out }));
@@ -279,7 +280,7 @@ function runDoctor(args, env = {}) {
   const r = spawnSync(process.execPath, [DOCTOR, ...args], {
     cwd: REPO,
     encoding: 'utf8',
-    env: { ...process.env, ...env },
+    env: doctorTestEnv(env),
     timeout: 900000,
     maxBuffer: 64 * 1024 * 1024,
   });
@@ -475,6 +476,11 @@ test('planted fault: environment FAILs for a running npm ci in this worktree and
     const unmounted = runDoctor([GOOD, '--only', 'environment', '--receipt-dir', dir], { ...env, COURSE_DOCTOR_DISKUTIL: bad });
     assert.notEqual(unmounted.status, 0);
     assert.match(unmounted.out, /Storage Unit 26197317-E479-4856-A823-11F9999EC1CD is not mounted/);
+    const absent = path.join(dir, 'diskutil-absent.mjs');
+    fs.writeFileSync(absent, 'console.log("Mounted: No");\n');
+    const offline = runDoctor([GOOD, '--only', 'environment', '--receipt-dir', dir], { ...env, COURSE_DOCTOR_DISKUTIL: absent });
+    assert.notEqual(offline.status, 0);
+    assert.match(offline.out, /Storage Unit 26197317-E479-4856-A823-11F9999EC1CD is not mounted/);
     const mounted = runDoctor([GOOD, '--only', 'environment', '--receipt-dir', dir], { ...env, COURSE_DOCTOR_DISKUTIL: good });
     assert.equal(mounted.status, 0, mounted.out);
     assert.match(mounted.out, /environment PASS/);
@@ -886,7 +892,7 @@ after(() => {
 function runIn(root, args, env = {}) {
   return new Promise((resolve) => {
     let out = '';
-    const child = spawn(process.execPath, [path.join(root, 'scripts', 'course-doctor.mjs'), ...args], { cwd: root, env: { ...process.env, ...env } });
+    const child = spawn(process.execPath, [path.join(root, 'scripts', 'course-doctor.mjs'), ...args], { cwd: root, env: doctorTestEnv(env) });
     child.stdout.on('data', (d) => (out += d));
     child.stderr.on('data', (d) => (out += d));
     child.on('close', (status) => resolve({ status, out }));
@@ -1224,7 +1230,7 @@ test('killTree: a timed-out check takes its grandchild with it and doctor exits 
   try {
     const pidFile = path.join(dir, 'pid');
     const { ci, ex } = miniPlan(dir, [sleeperBody(pidFile), 'npm run test:course-tools']);
-    const child = spawn(process.execPath, [DOCTOR, GOOD, '--ci-yml', ci, '--exclusions', ex, '--receipt-dir', dir], { cwd: REPO, env: { ...process.env, COURSE_DOCTOR_TIMEOUT_MS: '3000' } });
+    const child = spawn(process.execPath, [DOCTOR, GOOD, '--ci-yml', ci, '--exclusions', ex, '--receipt-dir', dir], { cwd: REPO, env: doctorTestEnv({ COURSE_DOCTOR_TIMEOUT_MS: '3000' }) });
     let out = '';
     child.stdout.on('data', (d) => (out += d));
     child.stderr.on('data', (d) => (out += d));
@@ -1249,7 +1255,7 @@ test('killTree: SIGTERM to doctor kills every live check before it exits (POSIX 
   try {
     const pidFile = path.join(dir, 'pid');
     const { ci, ex } = miniPlan(dir, [sleeperBody(pidFile), 'npm run test:course-tools']);
-    const child = spawn(process.execPath, [DOCTOR, GOOD, '--ci-yml', ci, '--exclusions', ex, '--receipt-dir', dir], { cwd: REPO });
+    const child = spawn(process.execPath, [DOCTOR, GOOD, '--ci-yml', ci, '--exclusions', ex, '--receipt-dir', dir], { cwd: REPO, env: doctorTestEnv() });
     const exited = new Promise((resolve) => child.on('close', (status) => resolve(status)));
     pid = Number(await waitFor(() => (fs.existsSync(pidFile) ? fs.readFileSync(pidFile, 'utf8') : null), 120000));
     assert.ok(pid > 0);
@@ -1303,7 +1309,7 @@ function envFixture(t, { installed = [], declared = ['tsx', 'vitest'], checkSour
   fs.writeFileSync(path.join(f.repo, 'scripts', 'check-zz.mjs'), checkSource);
   const receipts = path.join(f.base, 'receipts');
   const run = () => {
-    const r = spawnSync(process.execPath, [path.join(f.repo, 'scripts', 'course-doctor.mjs'), 'zz-course', '--receipt-dir', receipts], { cwd: f.repo, encoding: 'utf8', timeout: 300000, env: { ...process.env, COURSE_DOCTOR_PROCESS_LIST: path.join(f.base, 'ps.txt') } });
+    const r = spawnSync(process.execPath, [path.join(f.repo, 'scripts', 'course-doctor.mjs'), 'zz-course', '--receipt-dir', receipts], { cwd: f.repo, encoding: 'utf8', timeout: 300000, env: doctorTestEnv({ COURSE_DOCTOR_PROCESS_LIST: path.join(f.base, 'ps.txt') }) });
     return { status: r.status, out: `${r.stdout || ''}${r.stderr || ''}`, receipt: fs.existsSync(path.join(receipts, 'zz-course.json')) ? JSON.parse(fs.readFileSync(path.join(receipts, 'zz-course.json'), 'utf8')) : null };
   };
   fs.writeFileSync(path.join(f.base, 'ps.txt'), 'node unrelated\n');

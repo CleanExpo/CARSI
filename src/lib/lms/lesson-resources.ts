@@ -1,4 +1,12 @@
 import { parseInteractiveLessonResource } from '@/lib/lms/interactive-experience-parse';
+import {
+  parseLessonMedia,
+  type LessonMediaResource,
+} from '@/lib/lms/lesson-media';
+import {
+  parsePsychrometricPractice,
+  type PsychrometricPracticeResource,
+} from '@/lib/lms/psychrometric-practice';
 
 /**
  * Lesson resource types shared by the lesson detail API route and the LMS
@@ -22,6 +30,15 @@ import { parseInteractiveLessonResource } from '@/lib/lms/interactive-experience
  * Interactive restoration pilot — inline activities via registry id:
  *
  *   { "kind": "interactive", "label": "…", "experienceId": "water-damage-module-3-pilot" }
+ *
+ * Psychrometric practice: a live chart and calculator inside the lesson. A lesson that carries one
+ * is shown in the field lesson layout (`FieldLesson`); see `psychrometric-practice.ts`:
+ *
+ *   { "kind": "psychrometric-practice", "mode": "removal", "task": "…", "presets": [ … ] }
+ *
+ * Lesson media: a short captioned video and a spoken version of the lesson; see `lesson-media.ts`:
+ *
+ *   { "kind": "lesson-media", "video": { … }, "audio": { … } }
  *
  * Plain link resources carry no `kind` so existing data keeps working, and
  * `extractQuizIdFromLesson` (which only reads `url`) is unaffected.
@@ -64,6 +81,8 @@ export interface InteractiveLessonResource {
   label: string;
   url?: undefined;
   experience: import('@/lib/lms/interactive-experience-types').InteractiveExperience;
+  /** Practice the learner may skip: the lesson can be marked complete without it. */
+  optional?: boolean;
 }
 
 export interface LinkResource {
@@ -72,7 +91,13 @@ export interface LinkResource {
   url?: string;
 }
 
-export type LessonResource = LinkResource | FlashcardResource | SlidesResource | InteractiveLessonResource;
+export type LessonResource =
+  | LinkResource
+  | FlashcardResource
+  | SlidesResource
+  | InteractiveLessonResource
+  | PsychrometricPracticeResource
+  | LessonMediaResource;
 
 export function isFlashcardResource(
   resource: LessonResource
@@ -101,6 +126,16 @@ export function isInteractiveLessonResource(
     (resource as InteractiveLessonResource).kind === 'interactive' &&
     Boolean((resource as InteractiveLessonResource).experience?.activities?.length)
   );
+}
+
+export function isPsychrometricPractice(
+  resource: LessonResource
+): resource is PsychrometricPracticeResource {
+  return (resource as PsychrometricPracticeResource).kind === 'psychrometric-practice';
+}
+
+export function isLessonMedia(resource: LessonResource): resource is LessonMediaResource {
+  return (resource as LessonMediaResource).kind === 'lesson-media';
 }
 
 function parseFlashcards(raw: unknown): FlashcardCard[] {
@@ -199,6 +234,16 @@ export function parseLessonResources(raw: unknown): LessonResource[] {
       if (parsed) {
         out.push(parsed);
       }
+      continue;
+    }
+    if (o.kind === 'psychrometric-practice') {
+      const practice = parsePsychrometricPractice(item);
+      if (practice) out.push(practice);
+      continue;
+    }
+    if (o.kind === 'lesson-media') {
+      const media = parseLessonMedia(item);
+      if (media) out.push(media);
       continue;
     }
     if (typeof o.url === 'string' && o.url) {

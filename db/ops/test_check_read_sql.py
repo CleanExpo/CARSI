@@ -58,6 +58,10 @@ REFUSE = {
     "checkpoint answers by key": "SELECT p.checkpoint ->> 'answers' FROM lms_lesson_progress p;\n",
     "unqualified checkpoint": "SELECT checkpoint FROM lms_lesson_progress;\n",
     "lesson body": "SELECT l.content_body FROM lms_lessons l;\n",
+    # GP-834 added public catalogue metadata columns. These stay refused.
+    "lesson body length": "SELECT length(l.content_body) FROM lms_lessons l;\n",
+    "lesson resources JSON": "SELECT l.resources FROM lms_lessons l;\n",
+    "duration column on a learner table": "SELECT u.duration_hours FROM lms_users u;\n",
     "revoked reason": "SELECT e.revoked_reason FROM lms_enrollments e;\n",
     "output name shadows a column": "SELECT p.id AS checkpoint, checkpoint FROM lms_lesson_progress p;\n",
 }

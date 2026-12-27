@@ -329,21 +329,6 @@ function readDraftModules(raw: unknown): OptimizedModuleDraft[] {
   return out;
 }
 
-export function draftFromApplyBody(body: unknown): OptimizedCourseDraft | null {
-  if (!body || typeof body !== 'object' || Array.isArray(body)) return null;
-  const o = body as Record<string, unknown>;
-  const token = typeof o.token === 'string' ? o.token.trim() : '';
-  const modules = readDraftModules(o.modules);
-  if (modules.length === 0) return null;
-  return {
-    token: token || 'client',
-    generatedAt: typeof o.generatedAt === 'string' ? o.generatedAt : new Date().toISOString(),
-    title: typeof o.title === 'string' ? o.title : '',
-    description: typeof o.description === 'string' ? o.description : '',
-    modules,
-  };
-}
-
 export function readOptimizeDraft(meta: unknown): OptimizedCourseDraft | null {
   if (!meta || typeof meta !== 'object' || Array.isArray(meta)) return null;
   const raw = (meta as Record<string, unknown>)[META_KEY];
@@ -359,6 +344,7 @@ export function readOptimizeDraft(meta: unknown): OptimizedCourseDraft | null {
     title: d.title,
     description: typeof d.description === 'string' ? d.description : '',
     modules,
+    ...(typeof d.sourceSha256 === 'string' ? { sourceSha256: d.sourceSha256 } : {}),
   };
 }
 
@@ -664,6 +650,7 @@ export async function generateOptimizedCourseDraft(
     title: dto.title,
     description: dto.description,
     modules,
+    sourceSha256: dto.contentSha256,
   };
   const saved = await persistOptimizeDraft(courseId, draft, opts);
   if (!saved) {
@@ -678,25 +665,31 @@ export async function generateOptimizedCourseDraft(
   return draft;
 }
 
+const DRAFT_OUT_OF_DATE =
+  'Course content changed after this draft was written. Discard the draft and generate a new one.';
+
+/**
+ * Applies the draft stored on the course, and only that one. `token` names the draft the admin
+ * reviewed; the text and the content it was written from always come from the stored copy.
+ */
 export async function applyOptimizedCourseDraft(
   courseId: string,
-  token: string,
-  submitted?: OptimizedCourseDraft | null
+  token: string
 ): Promise<ReturnType<typeof courseToAdminDto>> {
   const course = await adminGetCourse(courseId);
   if (!course) throw new OptimizeCourseError('Not found', 404);
-  const stored = readOptimizeDraft(course.meta);
-  const draft =
-    stored && (!token || stored.token === token)
-      ? stored
-      : submitted && submitted.modules.length > 0
-        ? submitted
-        : null;
-  if (!draft || draft.modules.length === 0) {
-    throw new OptimizeCourseError('No matching optimisation draft to apply', 409);
+  const draft = readOptimizeDraft(course.meta);
+  if (!draft || draft.token !== token) {
+    throw new OptimizeCourseError(
+      'This draft is no longer the saved one. Reload the page to see the current draft.',
+      409
+    );
   }
 
   const dto = legacyCourseDto(course);
+  if (!draft.sourceSha256 || draft.sourceSha256 !== dto.contentSha256) {
+    throw new OptimizeCourseError(DRAFT_OUT_OF_DATE, 409);
+  }
   const modules = draft.modules.map((m, i) => {
     const prev = dto.modules[i];
     return {
@@ -723,6 +716,12 @@ export async function applyOptimizedCourseDraft(
     level: dto.level,
     category: dto.category,
     modules,
+    contentDigest: dto.contentDigest,
+  }).catch((e: unknown) => {
+    if (e instanceof Error && e.message === 'COURSE_CONTENT_CHANGED') {
+      throw new OptimizeCourseError(DRAFT_OUT_OF_DATE, 409);
+    }
+    throw e;
   });
 
   const fresh = await prisma.lmsCourse.findUnique({ where: { id: courseId } });

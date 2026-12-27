@@ -28,7 +28,7 @@ export const WATER_DAMAGE_INTERACTIVE_PILOT: InteractiveExperience = {
               id: 'extract',
               label: 'Connect the extractor and start removing water',
               feedback:
-                'Bulk water removal matters, but not before you control what can kill someone. Water and 230 V mains are a fatal combination — identify and isolate electrical hazards first.',
+                'Bulk water removal matters, but not before you control what can kill someone. Water and 230 V mains are a fatal combination — keep everyone out until a licensed electrician confirms the supply is off.',
             },
             {
               id: 'threshold',
@@ -52,14 +52,14 @@ export const WATER_DAMAGE_INTERACTIVE_PILOT: InteractiveExperience = {
               id: 'unplug',
               label: 'Unplug the bar fridge leads while standing in the water',
               feedback:
-                'Never reach into standing water near live 230 V equipment. Isolation must be done by a competent person with the supply confirmed dead — not by wading in.',
+                'Never reach into standing water near live 230 V equipment. Keep everyone out until a licensed electrician has confirmed the supply is off.',
             },
             {
               id: 'isolate',
-              label: 'Isolate the circuit at the switchboard and confirm dead before any equipment',
+              label: 'Keep everyone out until a licensed electrician confirms the supply is off',
               correct: true,
               feedback:
-                'Correct. Elimination and isolation sit above PPE in the hierarchy of controls. Only then connect extraction gear through a tested-and-tagged lead and a portable RCD.',
+                'Correct. Only touch a switchboard you can reach dry-footed and that water has had no chance of getting into. Once the supply is confirmed safe, connect extraction gear through a tested-and-tagged lead and a portable RCD.',
             },
             {
               id: 'rcd-only',
@@ -113,7 +113,7 @@ export const WATER_DAMAGE_INTERACTIVE_PILOT: InteractiveExperience = {
           w: 6,
           h: 8.3,
           detail:
-            '230 V power board and GPO beside standing water. First control: isolate supply, confirm dead, then use tested-and-tagged leads through a portable RCD.',
+            '230 V power board and GPO beside standing water. First control: keep out until a licensed electrician confirms the supply is off, then use tested-and-tagged leads through a portable RCD.',
         },
         {
           id: 'biological',
@@ -210,7 +210,7 @@ export const WATER_DAMAGE_INTERACTIVE_PILOT: InteractiveExperience = {
         },
         {
           id: 'safe',
-          label: 'Pause work, isolate electrical risk, brief the household, and document',
+          label: 'Pause work, keep people clear of electrical risk, brief the household, and document',
           correct: true,
           feedback:
             'Correct. You communicate the risk, control it, and record what you did. Drying only starts once the space is safe to enter and power is managed.',

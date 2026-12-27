@@ -1,0 +1,539 @@
+{
+  "version": 1,
+  "courses": [
+    {
+      "id": "e4825496-6fe2-550b-9b32-73f78fcef044",
+      "slug": "introduction-to-psychrometry-science-and-calculations",
+      "title": "Introduction to Psychrometry Science and Calculations",
+      "description": "<p><strong>Introduction to Psychrometry Science and Calculations</strong> teaches restoration technicians, supervisors and trainees in Australia and New Zealand to turn a temperature and a humidity reading into decisions they can defend.</p><p>Eight short lessons, each built on one job and one question. How much water is in this air? Which surface will be wet by morning? How hard is the air pulling? What is the dehumidifier really removing? Should the windows be open or shut? Why did the humidity go up overnight? Would your readings survive a hard question? How do you prove it is dry?</p><p>Every lesson has a worked example in metric, a live psychrometric chart to practise on, a one-page field card and questions with reasons. Three module checks and a 12-question final check show you what has stuck. Metric throughout, on 230 V, 50 Hz mains, with New Zealand sources and climate notes where they differ.</p>",
+      "shortDescription": "Turn a temperature and an RH reading into litres, dew points and drying decisions. Eight short lessons with worked metric examples, a live psychrometric chart, field cards and a 12-question final check.",
+      "thumbnailUrl": "/courses/introduction-to-psychrometry-science-and-calculations/images/cover.webp",
+      "instructorId": "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
+      "status": "draft",
+      "priceAud": "29",
+      "isFree": false,
+      "durationHours": 1,
+      "level": "Foundational",
+      "category": "Structural Drying",
+      "tags": [
+        "psychrometrics",
+        "psychrometric chart",
+        "humidity ratio",
+        "dew point",
+        "vapour pressure deficit",
+        "dehumidifier",
+        "ventilation",
+        "drying log",
+        "Australian",
+        "New Zealand"
+      ],
+      "iicrcDiscipline": null,
+      "cecHours": 1,
+      "meta": {
+        "audience": "Restoration technicians, supervisors and trainees (AU/NZ)",
+        "discipline": "CARSI Southern Hemisphere course (psychrometrics and drying)",
+        "buildStage": "v1-rebuild-2026-12-25 (draft; the live class is unchanged)",
+        "australianProduced": true,
+        "standardsReferenced": "No standard text is reproduced and no standard's requirements are described.",
+        "designationProgram": "CARSI Southern Hemisphere Restoration Designations",
+        "designation": null,
+        "source": "Rebuild of the published class of the same slug. It covers the same subjects: chart, calculations, instruments, applying readings, weather, system design, documentation and review.",
+        "visuals": "Lesson pictures are CARSI's own 3D models, rendered from scripts/blender/psychrometry_lessons.py. No AI image generator was used.",
+        "equipmentNote": "Machine figures in the worked examples are illustrations. Use the maker's table for the machine on site.",
+        "quizFile": "data/courses/introduction-to-psychrometry-science-and-calculations/v1-draft/introduction-to-psychrometry-science-and-calculations-quiz.json",
+        "evidenceLedger": "data/courses/introduction-to-psychrometry-science-and-calculations/v1-draft/evidence/evidence-ledger.jsonl",
+        "rolePaths": [
+          "water-and-drying",
+          "new-technician"
+        ],
+        "standardLevel": "L1-foundation",
+        "standard": "v1"
+      },
+      "modules": [
+        {
+          "id": "9eda25c6-815b-5417-9728-6ec5c61d07e2",
+          "title": "Module 1: Read the air",
+          "orderIndex": 0,
+          "lessons": [
+            {
+              "id": "1acf2d85-31fa-599a-ae33-5ed79a624cd4",
+              "title": "How much water is in this air?",
+              "contentType": "text",
+              "contentBody": "<p>By the end you can turn a temperature and a humidity reading into grams of water, and explain why RH on its own misleads people.</p><h3>On the job</h3><p>It is day one at a water-damaged lounge room in Ipswich. Your thermo-hygrometer reads 24 °C and 72% relative humidity. The assessor is on the phone and asks a fair question: \"Is that a lot of water?\"</p><p>You cannot answer it with 72%. You can answer it with the chart.</p><h3>The idea</h3><p>Relative humidity (RH) tells you how full the air is. It does not tell you how much water is in it. The Bureau of Meteorology puts it plainly: relative humidity is not a measure of the actual amount of moisture, because it depends on the air temperature.</p><p>Warm air has room for more water than cool air. So 70% RH on a cool morning and 70% RH on a hot afternoon are two very different amounts of water. At 18 °C it is 9.0 grams in each kilogram of dry air. At 28 °C it is 16.7 grams. Same RH, nearly twice the water.</p><p>That second number is the <strong>humidity ratio</strong>, written g/kg. It counts the water itself. Warm the air or cool it and the g/kg stays put. It moves only when water evaporates into the air or is taken out of it. That makes it the number to run a job on.</p><p>The <strong>psychrometric chart</strong> turns one into the other:</p><ul><li>Air temperature runs along the bottom, in °C.</li><li>Water in the air runs up the side, in g/kg.</li><li>The curved lines are relative humidity.</li><li>The top curve is 100% RH, called saturation. The air is full.</li></ul><p>Find your temperature on the bottom. Go straight up to your RH curve. Read across to the side. That is your g/kg, and it takes about as long as reading the meter.</p><p>From now on, write down three numbers for every reading: °C, RH and g/kg. The first two are what the instrument saw. The third is what you act on.</p><p>A phone app or a data logger will do the same sum for you. Use one, but keep the chart in your head. If the app says 30 g/kg in a cool room, you will know straight away that someone has typed the wrong number.</p><h3>See it</h3><figure><img src=\"/courses/introduction-to-psychrometry-science-and-calculations/images/m1-read-the-air.webp\" alt=\"Two clear boxes of air on damp floorboards. The box at 18 °C holds far fewer water drops than the box at 28 °C, although both are at 70 percent relative humidity.\" width=\"1200\" height=\"800\" loading=\"lazy\" /><figcaption>CARSI 3D model, not a site photo. Both boxes of air are at 70% RH. The warm one carries nearly twice the water.</figcaption></figure><p>In the picture, both boxes are at 70% RH. The drops are drawn in proportion to the water each one carries: 9.0 g/kg on the left and 16.7 g/kg on the right.</p><figure><img src=\"/courses/introduction-to-psychrometry-science-and-calculations/diagrams/m1-read-the-air.svg\" alt=\"the same 70% RH line crosses 9.0 g/kg at 18 °C and 16.7 g/kg at 28 °C.\" width=\"800\" height=\"440\" loading=\"lazy\" /><figcaption>Diagram: the same 70% RH line crosses 9.0 g/kg at 18 °C and 16.7 g/kg at 28 °C.</figcaption></figure><h3>Do it in metric</h3><p>Work out what the lounge room is carrying. The room is 5 m by 4 m with a 2.4 m ceiling, so it holds 48 m³ of air.</p><table><thead><tr><th>Step</th><th>Working</th><th>Answer</th></tr></thead><tbody><tr><td>Vapour pressure when full, at 24 °C</td><td>From the chart or formula</td><td>29.8 hPa</td></tr><tr><td>Actual vapour pressure</td><td>29.8 × 0.72</td><td>21.5 hPa</td></tr><tr><td>Humidity ratio</td><td>621.97 × 21.5 ÷ (1013.25 − 21.5)</td><td>13.5 g/kg</td></tr><tr><td>Dry air in the room</td><td>48 m³ ÷ 0.86 m³ for each kg</td><td>56 kg</td></tr><tr><td>Water in the room air</td><td>56 × 13.5 = 756 g</td><td>0.76 L</td></tr></tbody></table><p>Less than a litre. Most of the water on this job is not in the air. It is still in the floor, the plaster and the frame, waiting to come out.</p><p>So here is your answer for the assessor: \"The air is carrying 13.5 grams a kilo. I'll tell you tomorrow whether that is falling.\"</p><h3>Field download</h3><ul><li>Hold the meter in the air you want to measure, away from your breath and out of the fan stream.</li><li>Wait until the numbers stop moving.</li><li>Write down °C, RH and g/kg together, with the time and the place.</li><li>Compare g/kg with g/kg. Never compare RH with RH at two different temperatures.</li></ul><p>Take the <a href=\"/courses/introduction-to-psychrometry-science-and-calculations/field-tools/m1-read-the-air.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Air reading card</strong></a> with you. It is one page, with room to write.</p><h3>Check yourself</h3><details><summary>A room goes from 18 °C to 28 °C and no water is added. What happens to the RH and the g/kg?</summary><p>RH falls, because warmer air has more room. The g/kg does not change, because the water has not gone anywhere.</p></details><details><summary>Two rooms both read 70% RH. One is 18 °C and one is 28 °C. Which carries more water?</summary><p>The warm one, at 16.7 g/kg against 9.0 g/kg.</p></details><h3>Takeaway</h3><p>RH tells you how full the air is. The g/kg tells you how much water is there. Run the job on g/kg. Next: use the same reading to find the surface that is about to get wet.</p><h3>Sources for this lesson</h3><ul><li><a href=\"https://www.bom.gov.au/climate/cdo/about/definitions9and3.shtml\" target=\"_blank\" rel=\"noopener noreferrer\">Bureau of Meteorology, Climate statistics: definitions for 9 am and 3 pm statistics</a>. Read 11/12/2026.</li><li><a href=\"https://www.weather.gov/media/epz/wxcalc/vaporPressure.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">US National Weather Service, Vapor pressure calculation</a>. Read 11/12/2026.</li><li><a href=\"https://www.weather.gov/media/epz/wxcalc/mixingRatio.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">US National Weather Service, Mixing ratio calculation</a>. Read 11/12/2026.</li><li>Worked figures are CARSI arithmetic at sea-level pressure. The jobs and people are invented examples.</li></ul>",
+              "orderIndex": 0,
+              "isPreview": true,
+              "resources": [
+                {
+                  "label": "Air reading card (one page)",
+                  "url": "/courses/introduction-to-psychrometry-science-and-calculations/field-tools/m1-read-the-air.pdf",
+                  "kind": "field-card"
+                },
+                {
+                  "kind": "psychrometric-practice",
+                  "label": "Find the water",
+                  "mode": "read",
+                  "task": "Set 24 °C and 72% and check the answer against the sum above. Then drag the temperature only and watch the grams change while RH stays the same.",
+                  "presets": [
+                    {
+                      "label": "The lounge room",
+                      "values": {
+                        "t": 24,
+                        "rh": 72
+                      }
+                    },
+                    {
+                      "label": "Cool morning, 70%",
+                      "values": {
+                        "t": 18,
+                        "rh": 70
+                      }
+                    },
+                    {
+                      "label": "Hot afternoon, 70%",
+                      "values": {
+                        "t": 28,
+                        "rh": 70
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "5a5ae3a1-b4c3-582a-bf9b-3c21be545329",
+              "title": "Which surface will be wet by morning?",
+              "contentType": "text",
+              "contentBody": "<p>By the end you can find a dew point, check it against a surface, and catch condensation before it causes new damage.</p><h3>On the job</h3><p>Same lounge room, 24 °C and 72% RH. The carpet is up and the slab along the outside wall feels cool under your hand. Your infrared thermometer reads 17 °C there.</p><p>The gear has only just gone on. Is that slab drying, or is it getting wetter?</p><h3>The idea</h3><p>Cool any air far enough and it fills up. The temperature where that happens is the <strong>dew point</strong>. The Bureau of Meteorology defines it as the temperature air must be cooled to, at constant pressure, for dew to form.</p><p>On the chart it is one move. Start at your reading. Go straight left, because cooling the air does not change its g/kg. Where you hit the 100% curve, read the temperature underneath. That is the dew point.</p><p>Now compare it with the surfaces in the room:</p><ul><li><strong>Surface below the dew point:</strong> water condenses on it. You are causing damage, not fixing it.</li><li><strong>At the dew point, or up to 2 °C above:</strong> treat it as a warning. Your instruments are not perfect and the night may cool the wall further.</li><li><strong>Well above:</strong> no condensation at these readings. The material may still be wet from the loss, so check that separately.</li></ul><p>Check the coldest places first. The Australian Building Codes Board's handbook says windows commonly show condensation or mould first, because they tend to have the coldest inside surfaces, and that wall corners and the edges of openings are especially vulnerable. Slab edges and walls behind an air-conditioned room belong on your list too.</p><p><strong>Wet bulb</strong> is a different reading. Wrap a thermometer in wet cloth and, unless the air is already full, evaporation cools it. The bigger the gap between dry bulb and wet bulb, the drier the air. No gap means the air is full. A sling psychrometer works this way, and it is still a sound check on a digital meter.</p><p>Many charts also carry <strong>enthalpy</strong> lines. Enthalpy is the total heat in the air, including the heat tied up in its water vapour. You will not need it for daily readings. It explains why a refrigerant dehumidifier blows warm air: when vapour turns back to water, it gives that heat up.</p><h3>See it</h3><figure><img src=\"/courses/introduction-to-psychrometry-science-and-calculations/images/m1-dew-point.webp\" alt=\"An infrared thermometer on a stand aims a red dot at a window pane covered in condensation, with water running down the glass.\" width=\"1200\" height=\"800\" loading=\"lazy\" /><figcaption>CARSI 3D model, not a site photo. The glass is below the dew point, so it is taking water out of the room air.</figcaption></figure><p>In the picture, the pane is colder than the room's dew point, so the water in the air settles on it. In the diagram, the reading moves straight left to the 100% curve.</p><figure><img src=\"/courses/introduction-to-psychrometry-science-and-calculations/diagrams/m1-dew-point.svg\" alt=\"air at 24 °C and 72% RH reaches 100% at 18.6 °C. The slab is 17 °C, so it sweats.\" width=\"800\" height=\"440\" loading=\"lazy\" /><figcaption>Diagram: air at 24 °C and 72% RH reaches 100% at 18.6 °C. The slab is 17 °C, so it sweats.</figcaption></figure><h3>Do it in metric</h3><p>Check the slab on day one, then again once the air has been dried.</p><table><thead><tr><th>Check</th><th>Day one</th><th>Day three</th></tr></thead><tbody><tr><td>Air reading</td><td>24 °C, 72% RH</td><td>24 °C, 50% RH</td></tr><tr><td>Water in the air</td><td>13.5 g/kg</td><td>9.3 g/kg</td></tr><tr><td>Dew point</td><td>18.6 °C</td><td>12.9 °C</td></tr><tr><td>Slab surface</td><td>17.0 °C</td><td>17.0 °C</td></tr><tr><td>Surface minus dew point</td><td>−1.6 °C</td><td>+4.1 °C</td></tr><tr><td>Result</td><td>Sweating</td><td>No condensation</td></tr></tbody></table><p>The slab never warmed up. The air got drier, so the dew point dropped below it. You had two ways to win: warm the surface or dry the air.</p><p>That is not a dry slab. Condensation has stopped, but the water inside still has to come out.</p><h3>Field download</h3><ul><li>Take the air reading in the middle of the room and find the dew point.</li><li>Read the coldest surfaces: glass, slab edges, outside corners, walls behind cooled rooms.</li><li>Take the dew point away from the surface temperature. Write the gap down.</li><li>Below zero, it is sweating. From zero up to 2 °C is a warning. Act on both before you leave.</li></ul><p>Take the <a href=\"/courses/introduction-to-psychrometry-science-and-calculations/field-tools/m1-dew-point.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Cold surface check card</strong></a> with you. It is one page, with room to write.</p><h3>Check yourself</h3><details><summary>The air is 22 °C with a dew point of 13.9 °C. A wall corner reads 15 °C. What do you write down?</summary><p>A gap of 1.1 °C. Condensation is not forming now, but it is too close to rely on. Warm the corner or dry the air, and check it again.</p></details><details><summary>Why does going straight left on the chart find the dew point?</summary><p>Cooling the air does not remove water, so the g/kg stays level until the air is full.</p></details><h3>Takeaway</h3><p>Compare every cold surface with the dew point before you leave. If the gap is 2 °C or less, act. Next: measure how hard the air is pulling water out of the building.</p><h3>Sources for this lesson</h3><ul><li><a href=\"https://www.bom.gov.au/climate/cdo/about/definitions9and3.shtml\" target=\"_blank\" rel=\"noopener noreferrer\">Bureau of Meteorology, Climate statistics: definitions for 9 am and 3 pm statistics</a>. Read 11/12/2026.</li><li><a href=\"https://www.abcb.gov.au/sites/default/files/resources/2026/NCC%202025%20Condensation%20in%20building%20handbook.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Australian Building Codes Board, Condensation in buildings handbook (NCC 2025)</a>. Read 11/12/2026.</li><li><a href=\"https://www.weather.gov/media/epz/wxcalc/vaporPressure.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">US National Weather Service, Vapor pressure calculation</a>. Read 11/12/2026.</li><li>Worked figures are CARSI arithmetic at sea-level pressure. The jobs and people are invented examples.</li></ul>",
+              "orderIndex": 1,
+              "isPreview": false,
+              "resources": [
+                {
+                  "label": "Cold surface check card (one page)",
+                  "url": "/courses/introduction-to-psychrometry-science-and-calculations/field-tools/m1-dew-point.pdf",
+                  "kind": "field-card"
+                },
+                {
+                  "kind": "psychrometric-practice",
+                  "label": "Will it be wet?",
+                  "mode": "surface",
+                  "task": "Start with the slab on day one. Find two different ways to stop it sweating: move the surface temperature, then reset and move the humidity.",
+                  "presets": [
+                    {
+                      "label": "Slab, day one",
+                      "values": {
+                        "t": 24,
+                        "rh": 72,
+                        "surface": 17
+                      }
+                    },
+                    {
+                      "label": "Slab, day three",
+                      "values": {
+                        "t": 24,
+                        "rh": 50,
+                        "surface": 17
+                      }
+                    },
+                    {
+                      "label": "Too close to call",
+                      "values": {
+                        "t": 22,
+                        "rh": 60,
+                        "surface": 15
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "f225bfd6-cf32-5f92-a08c-065a96ba58cc",
+              "title": "Module 1 check",
+              "contentType": "quiz",
+              "contentBody": "45eaab2d-65fb-5d9e-9d3e-640e1045db07",
+              "orderIndex": 2,
+              "isPreview": false,
+              "resources": [
+                {
+                  "label": "Module 1 check",
+                  "url": "quiz:45eaab2d-65fb-5d9e-9d3e-640e1045db07"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dc46fc91-922f-57de-a254-b562637deda6",
+          "title": "Module 2: Do the sums",
+          "orderIndex": 1,
+          "lessons": [
+            {
+              "id": "533fa06f-27f8-53ab-a5f3-e8f653828063",
+              "title": "How hard is the air pulling?",
+              "contentType": "text",
+              "contentBody": "<p>By the end you can work out a vapour pressure deficit and use it to explain why a job has stalled.</p><h3>On the job</h3><p>The owner meets you on day two. \"The dehumidifier has been running all night. Why is it still wet?\"</p><p>You read 24 °C and 90% RH in the hallway. The air movers are roaring. The boards are as wet as yesterday.</p><h3>The idea</h3><p>Water leaves a wet material when the air next to it has room. The size of that room is the <strong>vapour pressure deficit</strong>, or VPD. It is the pressure of the water vapour the air could hold when full, minus the pressure of the vapour it holds now. We write it in kilopascals (kPa).</p><ul><li><strong>High VPD:</strong> the air is thirsty. Water can leave a wet surface quickly.</li><li><strong>Low VPD:</strong> there is little room left, because the air is humid, cold or both. Fans can blow all night and very little leaves.</li></ul><p>That figure assumes the wet surface is as warm as the air. <strong>A cold surface pulls less.</strong> Think back to the 17 °C slab. The room air had a VPD of 0.84 kPa, which looks fine, yet the slab was taking water <em>in</em>, because it was below the dew point. So check the dew point first, then the VPD.</p><p>RH hides this. At 60% RH, air at 18 °C has a VPD of 0.83 kPa. At the same 60%, air at 28 °C has 1.51 kPa. The RH matches and the pull is almost double.</p><p>You have two levers. <strong>Take water out</strong> of the air, or <strong>warm</strong> the air. Warming works fast, because warm air has more room. But it removes nothing. The water is still in the building, and it can condense wherever a surface is below the dew point. So warm the air only when something is taking the water away.</p><p>Air movement helps in a different way. Air right against a wet board fills up first. A fan sweeps that full layer off and puts fresher air in its place. If the incoming air is nearly full too, more airflow may achieve little. Check the surface temperature and bring the humidity down before you add more fans.</p><p>VPD matters most early, while surfaces are wet and water is free to leave. Later, water has to travel from deep inside the material before it can evaporate. Then the material sets the pace, and a higher VPD helps less. If the air is thirsty and the material is still slow, look for water trapped behind a coating, a vinyl or a skirting.</p><p>And there is a clock. The US EPA advises drying wet areas and items within 24 to 48 hours to prevent mould growth. A hallway sitting at 0.3 kPa overnight is using up that time. Check the surface temperatures, the airflow and the material readings straight away.</p><h3>See it</h3><figure><img src=\"/courses/introduction-to-psychrometry-science-and-calculations/images/m2-vapour-pull.webp\" alt=\"A wet timber floor divided by a sheet of glass. On the left, under crowded water drops, short wisps of vapour rise. On the right, under clear air, tall streams of vapour rise.\" width=\"1200\" height=\"800\" loading=\"lazy\" /><figcaption>CARSI 3D model, not a site photo. One wet floor, two kinds of air. The drier air on the right pulls the water up.</figcaption></figure><p>The glass sheet in the picture splits one wet floor in two. On the left the air is nearly full, so the water barely lifts. On the right the air is dry and it pulls hard. The diagram puts numbers on both sides.</p><figure><img src=\"/courses/introduction-to-psychrometry-science-and-calculations/diagrams/m2-vapour-pull.svg\" alt=\"at 24 °C the air is full at 29.8 hPa. At 90% RH there is 0.30 kPa of room left. At 50% RH there is 1.49 kPa.\" width=\"800\" height=\"420\" loading=\"lazy\" /><figcaption>Diagram: at 24 °C the air is full at 29.8 hPa. At 90% RH there is 0.30 kPa of room left. At 50% RH there is 1.49 kPa.</figcaption></figure><h3>Do it in metric</h3><p>Same hallway, same 24 °C. Compare the stalled morning with the day after a second dehumidifier went in.</p><table><thead><tr><th>Step</th><th>Stalled, 90% RH</th><th>Fixed, 50% RH</th></tr></thead><tbody><tr><td>Vapour pressure when full</td><td>29.8 hPa</td><td>29.8 hPa</td></tr><tr><td>Vapour pressure now (full × RH)</td><td>26.8 hPa</td><td>14.9 hPa</td></tr><tr><td>Room left (full minus now)</td><td>3.0 hPa</td><td>14.9 hPa</td></tr><tr><td>VPD (10 hPa is 1 kPa)</td><td>0.30 kPa</td><td>1.49 kPa</td></tr></tbody></table><p>Five times the pull, at the same temperature and with the same fans.</p><p>Your answer for the owner: \"The air in here got very humid overnight, so the floor could not give up much water. I'm adding a second machine to empty the air. You'll see the difference tomorrow.\"</p><h3>Field download</h3><ul><li>Check the dew point first. A surface below it is gaining water, whatever the VPD says.</li><li>Take the reading beside the wet material, not in the middle of the room.</li><li>Below about 0.5 kPa with wet surfaces, suspect the air. Remove water faster.</li><li>Good VPD but no progress: suspect a cold surface, poor airflow or trapped water.</li><li>If you add heat, confirm the dehumidifier is keeping up before you leave.</li></ul><p>Take the <a href=\"/courses/introduction-to-psychrometry-science-and-calculations/field-tools/m2-vapour-pull.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Vapour pull card</strong></a> with you. It is one page, with room to write.</p><h3>Check yourself</h3><details><summary>You warm a room from 22 °C to 26 °C with no dehumidifier. RH drops from 85% to 67%. Has the room dried?</summary><p>No. The g/kg is still 14.1. The air pulls harder now, but no water has left the building.</p></details><details><summary>RH is 40%, VPD is 1.79 kPa and the timber reading has not moved in two days. Where do you look?</summary><p>At the material. The air has plenty of room, so check for a cold surface, a coating, a covering or a wet layer underneath.</p></details><h3>Takeaway</h3><p>Fans move water off the surface only if the air has room for it. Check the VPD before you add another fan. Next: find out what your dehumidifier is really doing.</p><h3>Sources for this lesson</h3><ul><li><a href=\"https://www.weather.gov/media/epz/wxcalc/vaporPressure.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">US National Weather Service, Vapor pressure calculation</a>. Read 11/12/2026.</li><li><a href=\"https://epa.gov/mold/mold-information-slideshow\" target=\"_blank\" rel=\"noopener noreferrer\">US Environmental Protection Agency, slideshow on mould and moisture</a>. Read 25/12/2026.</li><li>Worked figures are CARSI arithmetic at sea-level pressure. The jobs and people are invented examples.</li></ul>",
+              "orderIndex": 0,
+              "isPreview": false,
+              "resources": [
+                {
+                  "label": "Vapour pull card (one page)",
+                  "url": "/courses/introduction-to-psychrometry-science-and-calculations/field-tools/m2-vapour-pull.pdf",
+                  "kind": "field-card"
+                },
+                {
+                  "kind": "psychrometric-practice",
+                  "label": "Change the pull",
+                  "mode": "vpd",
+                  "task": "Start with the stalled hallway. Then press each fix and watch two numbers: the VPD and the g/kg. Both fixes raise the pull. With the heater, the g/kg stays about the same (the RH is rounded, so it moves by 0.1). Only the dehumidifier takes water out.",
+                  "presets": [
+                    {
+                      "label": "Stalled hallway",
+                      "values": {
+                        "t": 24,
+                        "rh": 90
+                      }
+                    },
+                    {
+                      "label": "Second machine in",
+                      "values": {
+                        "t": 24,
+                        "rh": 50
+                      }
+                    },
+                    {
+                      "label": "Heater only",
+                      "values": {
+                        "t": 31,
+                        "rh": 60
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "84c4c298-7af2-5abf-98ab-b6a46b9a63ed",
+              "title": "How much water is your dehumidifier really removing?",
+              "contentType": "text",
+              "contentBody": "<p>Two readings and one airflow figure turn \"it seems to be working\" into litres a day. By the end you can do the sum on site and explain it to an assessor.</p><h3>On the job</h3><p>It is day two at a Brisbane townhouse. A flexi hose let go under the kitchen sink and the dehumidifier has run all night. The owner meets you at the door: \"It's been going for a day. Is it doing anything?\"</p><p>The tank tells you what has been caught so far. It does not tell you what the machine is doing right now, or whether something is wrong with it. For that you need the air on both sides of it.</p><h3>The idea</h3><p>Relative humidity cannot answer the question. It changes when the air warms, and air leaves a refrigerant dehumidifier much warmer than it went in.</p><p>Humidity ratio can. Take the g/kg at the inlet. Take it at the outlet. The difference is the water left behind in the machine. Technicians call that difference the <strong>depression</strong>.</p><p>Depression is grams for each kilogram of <em>dry</em> air, which is what g/kg always means in this class. To get litres, you need to know how many kilograms of air pass through. The data sheet gives airflow in cubic metres, so you need one more number: <strong>specific volume</strong>, the space each kilogram of dry air takes up. Near sea level at normal room temperatures it is about 0.86 to 0.87 m³ for each kilogram. Read it off the chart when the air is very hot, or when you are working at altitude.</p><p>Multiply the depression by the kilograms of air each hour, and you have the grams of water removed each hour.</p><p>Now compare your answer with the maker's figure <em>at your conditions</em>. CHOICE points out that makers may quote removal rates at conditions that flatter the machine, typically 30 °C and 80% RH. Your job is rarely that hot and wet, so use the performance table or graph instead of the number on the box. If you are well below that figure, check the simple things first: a blocked filter, an iced coil, the wrong fan setting, or warm outlet air looping straight back to the inlet.</p><p>Is the machine <em>keeping up</em>? The sum cannot tell you on its own. Put it beside the room: if the room's g/kg is falling and the material is drying, it is.</p><p>One more number is worth having. Divide the litres by the electricity used and you get the <strong>drying ratio</strong>, in litres per kilowatt-hour. It shows whether the machine is still earning its place on the job.</p><p>Some charts and data sheets use grains per pound. One gram per kilogram is 7 grains per pound.</p><h3>See it</h3><figure><img src=\"/courses/introduction-to-psychrometry-science-and-calculations/images/m2-water-removed.webp\" alt=\"A blue dehumidifier on damp floorboards. Blue streams carrying water drops flow into it, orange streams flow out of the back, and a hose fills a clear container with water.\" width=\"1200\" height=\"800\" loading=\"lazy\" /><figcaption>CARSI 3D model, not a site photo. Blue is damp air going in. Orange is warmer, drier air coming out.</figcaption></figure><p>In the picture, damp air goes in on the right, warmer and drier air leaves on the left, and the container holds the difference. The diagram shows the same thing on the chart: the outlet is hotter and lower. Lower means less water.</p><figure><img src=\"/courses/introduction-to-psychrometry-science-and-calculations/diagrams/m2-water-removed.svg\" alt=\"air enters at 26 °C carrying 13.1 g/kg and leaves at 40 °C carrying 9.2 g/kg. The machine keeps 3.9 g from every kilogram.\" width=\"800\" height=\"440\" loading=\"lazy\" /><figcaption>Diagram: air enters at 26 °C carrying 13.1 g/kg and leaves at 40 °C carrying 9.2 g/kg. The machine keeps 3.9 g from every kilogram.</figcaption></figure><h3>Do it in metric</h3><p>Hold the thermo-hygrometer at the inlet, wait for it to settle, then do the same at the outlet. The data sheet gives 500 m³/h at your fan setting. A plug-in energy meter shows 0.75 kW.</p><table><thead><tr><th>Step</th><th>Working</th><th>Answer</th></tr></thead><tbody><tr><td>Inlet air</td><td>26 °C and 62% RH, off the chart</td><td>13.1 g/kg</td></tr><tr><td>Outlet air</td><td>40 °C and 20% RH, off the chart</td><td>9.2 g/kg</td></tr><tr><td>Depression</td><td>13.1 − 9.2</td><td>3.9 g/kg</td></tr><tr><td>Air through the machine</td><td>500 m³/h ÷ 0.87</td><td>575 kg/h</td></tr><tr><td>Water removed each hour</td><td>575 × 3.9 = 2,243 g</td><td>2.2 L/h</td></tr><tr><td>Water removed each day</td><td>2.243 × 24, if conditions hold</td><td>54 L/day</td></tr><tr><td>Drying ratio</td><td>54 ÷ (0.75 kW × 24 h)</td><td>3.0 L/kWh</td></tr></tbody></table><p>Now you can answer the owner. \"It's pulling about 54 litres a day out of the air at the moment. I'll check again tomorrow. That number should fall as the walls dry.\"</p><p><strong>If the chart for your machine uses grains per pound,</strong> multiply g/kg by 7. Here, 3.9 g/kg is about 27 grains per pound.</p><h3>Field download</h3><ul><li>Read the inlet and the outlet within a few minutes of each other, with the same instrument.</li><li>Let the instrument settle before you write the number down.</li><li>Record g/kg, not only RH, with the time and the instrument number.</li><li>Work out the litres a day and compare it with yesterday and with the maker's table.</li><li>If the depression is close to zero, find out why before you add another machine.</li></ul><p>Take the <a href=\"/courses/introduction-to-psychrometry-science-and-calculations/field-tools/m2-water-removed.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Dehumidifier performance card</strong></a> with you. It is one page, with room to write.</p><h3>Check yourself</h3><details><summary>Inlet 24 °C at 58%, outlet 32 °C at 32%, airflow 400 m³ an hour. How many litres a day?</summary><p>About 15. Inlet 10.8 g/kg, outlet 9.5 g/kg, so the depression is 1.3. Then 400 ÷ 0.86 is 465 kg/h, and 465 × 1.3 × 24 is about 14,500 g. The chart tool does not round along the way, so it says 14.9.</p></details><details><summary>Removal has dropped from 54 to 14 litres a day. Is the job dry?</summary><p>Not proven. Falling removal can mean the building is drying, or that water is trapped, or that the machine is struggling. Check the material readings before you decide.</p></details><details><summary>The outlet RH is much lower than the inlet RH, but the g/kg is nearly the same. What is happening?</summary><p>The machine is warming the air without removing much water. Check the filter, the coil and the fan setting.</p></details><h3>Takeaway</h3><p>RH tells you how the air feels. The change in g/kg tells you what the machine is doing. Next: decide whether the outside air is a help or a problem.</p><h3>Sources for this lesson</h3><ul><li><a href=\"https://www.weather.gov/media/epz/wxcalc/vaporPressure.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">US National Weather Service, Vapor pressure calculation</a>. Read 11/12/2026.</li><li><a href=\"https://www.weather.gov/media/epz/wxcalc/mixingRatio.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">US National Weather Service, Mixing ratio calculation</a>. Read 11/12/2026.</li><li><a href=\"https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8\" target=\"_blank\" rel=\"noopener noreferrer\">NIST Guide to the SI, Appendix B.8 conversion factors</a>. Read 23/11/2026.</li><li><a href=\"https://handbook.ashrae.org/Handbooks/S20/IP/s20_ch25/s20_ch25_ip.aspx\" target=\"_blank\" rel=\"noopener noreferrer\">ASHRAE Handbook, HVAC Systems and Equipment, chapter 25: Mechanical dehumidifiers</a>. Read 25/12/2026.</li><li><a href=\"https://www.choice.com.au/home-and-living/cooling/dehumidifier/articles/dehumidifier-buying-guide\" target=\"_blank\" rel=\"noopener noreferrer\">CHOICE, Dehumidifier buying guide</a>. Read 25/12/2026.</li><li>Worked figures are CARSI arithmetic at sea-level pressure. The jobs and people are invented examples.</li></ul>",
+              "orderIndex": 1,
+              "isPreview": false,
+              "resources": [
+                {
+                  "label": "Dehumidifier performance card (one page)",
+                  "url": "/courses/introduction-to-psychrometry-science-and-calculations/field-tools/m2-water-removed.pdf",
+                  "kind": "field-card"
+                },
+                {
+                  "kind": "psychrometric-practice",
+                  "label": "See it, then try it",
+                  "mode": "removal",
+                  "task": "Move the readings and watch both points on the chart. The higher a point sits, the more water that air carries. The gap between the two heights is what the machine is catching.",
+                  "names": [
+                    "In",
+                    "Out"
+                  ],
+                  "presets": [
+                    {
+                      "label": "Day two, townhouse",
+                      "values": {
+                        "t": 26,
+                        "rh": 62,
+                        "t2": 40,
+                        "rh2": 20,
+                        "airflow": 500
+                      }
+                    },
+                    {
+                      "label": "Later in the job",
+                      "values": {
+                        "t": 24,
+                        "rh": 58,
+                        "t2": 32,
+                        "rh2": 32,
+                        "airflow": 400
+                      }
+                    },
+                    {
+                      "label": "Low removal: find out why",
+                      "values": {
+                        "t": 22,
+                        "rh": 60,
+                        "t2": 25,
+                        "rh2": 48,
+                        "airflow": 500
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "98621152-7c97-552f-ad03-0d68aaa58080",
+              "title": "Module 2 check",
+              "contentType": "quiz",
+              "contentBody": "410725ae-bbb3-5576-a8c5-c66f23200131",
+              "orderIndex": 2,
+              "isPreview": false,
+              "resources": [
+                {
+                  "label": "Module 2 check",
+                  "url": "quiz:410725ae-bbb3-5576-a8c5-c66f23200131"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "e20845cc-4a55-51fc-aa6e-caaeda40af09",
+          "title": "Module 3: Run the drying system",
+          "orderIndex": 2,
+          "lessons": [
+            {
+              "id": "d9e3ea1c-ddf5-5899-a6ea-b58d20be9cf9",
+              "title": "Open the windows or keep it shut?",
+              "contentType": "text",
+              "contentBody": "<p>By the end you can decide whether outside air will help or hurt, and give the owner a clear instruction in writing.</p><h3>On the job</h3><p>Day three, ground-floor townhouse, February in Brisbane. Yesterday the lounge was coming along nicely. Today the g/kg is up.</p><p>The owner explains: \"It smelled musty, so I opened all the windows last night to let it air out.\"</p><h3>The idea</h3><p>Opening a window swaps inside air for outside air. It helps only if the outside air carries <strong>less water</strong> than the air inside. So compare g/kg inside with g/kg outside. Dew point works as well, because a lower dew point means less water. RH does not work, because the two temperatures are different.</p><ul><li><strong>Outside g/kg is higher:</strong> shut the building. Every air change brings water in.</li><li><strong>About the same:</strong> shut the building. You gain nothing and lose control.</li><li><strong>Clearly lower, and staying lower:</strong> ventilation can help. Watch the temperature, the weather and the security of the site.</li></ul><p>Season and place change the answer. Using Bureau averages, a February morning in Brisbane is about 26 °C and 66% RH, which is 13.9 g/kg. A July morning there is about 15 °C and 64%, which is 6.8 g/kg. A drying room at 25 °C and 60% RH sits at 11.9 g/kg. Opening up in February adds water. Opening up in July removes it.</p><p>Here is the trap. A July morning in Melbourne averages 79% RH, which sounds wet. At about 9 °C, it is only 5.6 g/kg. That \"damp\" winter air is far drier than the room.</p><p>The building matters too. A tight, modern house holds its air, so your machines work on one body of air. An older, leaky house lets outside air in whether you like it or not. On a humid night that is an extra load, so close what you safely can and allow for the rest.</p><p><strong>Never block safety ventilation.</strong> Energy Safe Victoria warns that poor ventilation and running exhaust fans can draw carbon monoxide from an open-flued gas heater back into the room. Keep fixed vents, flues and exits clear, and keep gas heaters off in a closed drying zone.</p><p>Sun is the other visitor. It warms surfaces and speeds evaporation, which helps on a cool day. On a hot afternoon it can push the room past the temperature your dehumidifier is rated for. Shade the glass and check the room temperature at each visit.</p><p>For the outside numbers, take your own reading at the site. Then check the nearest weather station. The Bureau of Meteorology lists dew point with its latest observations. In New Zealand, use the nearest MetService station.</p><h3>See it</h3><figure><img src=\"/courses/introduction-to-psychrometry-science-and-calculations/images/m3-windows.webp\" alt=\"A room at night with one window open. Blue streams of air carrying water drops pour in through the window and spread across the timber floor.\" width=\"1200\" height=\"800\" loading=\"lazy\" /><figcaption>CARSI 3D model, not a site photo. An open window on a humid night: more water is coming in than going out.</figcaption></figure><p>In the picture, humid night air pours in through an open window, and the water it carries lands in a room you are trying to dry. The diagram plots the same room against three mornings.</p><figure><img src=\"/courses/introduction-to-psychrometry-science-and-calculations/diagrams/m3-windows.svg\" alt=\"the room sits at 11.9 g/kg. Brisbane in February is above it. Brisbane and Melbourne in July are well below it.\" width=\"800\" height=\"410\" loading=\"lazy\" /><figcaption>Diagram: the room sits at 11.9 g/kg. Brisbane in February is above it. Brisbane and Melbourne in July are well below it.</figcaption></figure><h3>Do it in metric</h3><p>What did one night of open windows cost? Assume 100 m³ of outside air came in each hour for eight hours, and that conditions held steady.</p><table><thead><tr><th>Step</th><th>Working</th><th>Answer</th></tr></thead><tbody><tr><td>Inside, before</td><td>25 °C and 60% RH</td><td>11.9 g/kg</td></tr><tr><td>Outside, February</td><td>26 °C and 66% RH</td><td>13.9 g/kg</td></tr><tr><td>Extra water in the outside air</td><td>13.9 − 11.9</td><td>2.0 g/kg</td></tr><tr><td>Dry air coming in</td><td>100 m³/h ÷ 0.87</td><td>115 kg/h</td></tr><tr><td>Water added each hour</td><td>115 × 2.0 = 230 g</td><td>0.23 L/h</td></tr><tr><td>One night, eight hours</td><td>0.23 × 8</td><td>1.8 L</td></tr><tr><td>Left open all day</td><td>0.23 × 24</td><td>5.5 L/day</td></tr></tbody></table><p>Leave them open and your dehumidifier must catch five and a half litres a day before it starts on the building.</p><p>Write the instruction down and leave it with the owner: \"Please keep the windows in the drying area closed. Outside air is wetter than inside. Leave fixed vents clear, and call me if the room feels stuffy or uncomfortable.\" Ten seconds of writing protects days of drying.</p><h3>Field download</h3><ul><li>Read inside and outside at every visit, with the same instrument. Let it settle each time.</li><li>Compare g/kg with g/kg, or dew point with dew point. Never RH with RH.</li><li>Check the forecast for rain and for a humid change overnight.</li><li>Keep fixed vents, flues and exits clear. No gas heaters in a closed drying zone.</li><li>Write \"closed\" or \"open\" in the log with both numbers, and tell the occupant.</li></ul><p>Take the <a href=\"/courses/introduction-to-psychrometry-science-and-calculations/field-tools/m3-windows.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Open or shut card</strong></a> with you. It is one page, with room to write.</p><h3>Check yourself</h3><details><summary>Inside is 22 °C at 55%. Outside is 9 °C at 79%. Will opening up add water or remove it?</summary><p>Remove it. Outside carries 5.6 g/kg against 9.1 g/kg inside. Watch the room temperature, because cold air also slows evaporation.</p></details><details><summary>The outside RH is lower than the inside RH. Is that enough to open the windows?</summary><p>No. If it is hotter outside, a lower RH can still mean more water. Convert both to g/kg first.</p></details><h3>Takeaway</h3><p>Outside air is only useful when its g/kg is lower than yours. Check it every visit and write the decision down. Next: get the fans and the dehumidifiers pulling together.</p><h3>Sources for this lesson</h3><ul><li><a href=\"https://www.bom.gov.au/climate/averages/tables/cw_040913.shtml\" target=\"_blank\" rel=\"noopener noreferrer\">Bureau of Meteorology, Climate statistics for Brisbane</a>. Read 11/12/2026.</li><li><a href=\"https://www.bom.gov.au/climate/averages/tables/cw_086071.shtml\" target=\"_blank\" rel=\"noopener noreferrer\">Bureau of Meteorology, Climate statistics for Melbourne Regional Office</a>. Read 11/12/2026.</li><li><a href=\"https://www.bom.gov.au/catalogue/observations/about-weather-observations.shtml\" target=\"_blank\" rel=\"noopener noreferrer\">Bureau of Meteorology, About latest weather observations</a>. Read 25/12/2026.</li><li><a href=\"https://www.energysafe.vic.gov.au/community-safety/frequently-asked-questions/open-flued-gas-space-heaters\" target=\"_blank\" rel=\"noopener noreferrer\">Energy Safe Victoria, Open-flued gas heaters and ventilation</a>. Read 25/12/2026.</li><li><a href=\"https://www.weather.gov/media/epz/wxcalc/vaporPressure.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">US National Weather Service, Vapor pressure calculation</a>. Read 11/12/2026.</li><li><a href=\"https://www.weather.gov/media/epz/wxcalc/mixingRatio.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">US National Weather Service, Mixing ratio calculation</a>. Read 11/12/2026.</li><li>Worked figures are CARSI arithmetic at sea-level pressure. The jobs and people are invented examples.</li></ul>",
+              "orderIndex": 0,
+              "isPreview": false,
+              "resources": [
+                {
+                  "label": "Open or shut card (one page)",
+                  "url": "/courses/introduction-to-psychrometry-science-and-calculations/field-tools/m3-windows.pdf",
+                  "kind": "field-card"
+                },
+                {
+                  "kind": "psychrometric-practice",
+                  "label": "Open or shut?",
+                  "mode": "compare",
+                  "task": "Decide open or shut for each morning before you read the answer. Then set the two readings from a job you are on now.",
+                  "names": [
+                    "Inside",
+                    "Outside"
+                  ],
+                  "presets": [
+                    {
+                      "label": "Brisbane, February",
+                      "values": {
+                        "t": 25,
+                        "rh": 60,
+                        "t2": 26,
+                        "rh2": 66
+                      }
+                    },
+                    {
+                      "label": "Brisbane, July",
+                      "values": {
+                        "t": 25,
+                        "rh": 60,
+                        "t2": 15,
+                        "rh2": 64
+                      }
+                    },
+                    {
+                      "label": "Melbourne, July",
+                      "values": {
+                        "t": 25,
+                        "rh": 60,
+                        "t2": 9,
+                        "rh2": 79
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "e1f4907c-a275-58c0-9296-8d5de0cc68f2",
+              "title": "Why did the humidity go up overnight?",
+              "contentType": "text",
+              "contentBody": "<p>By the end you can balance air movers against dehumidifiers, and choose and place gear that suits the conditions.</p><h3>On the job</h3><p>You set up yesterday with six air movers and one dehumidifier. The room was 25 °C and 60% RH when you left. This morning it reads 25 °C and 78%.</p><p>Your offsider says, \"There must be another leak.\" Maybe. But check your own gear first.</p><h3>The idea</h3><p>A drying system does two jobs at once. Air movers lift water <strong>out of the materials</strong> into the air. Dehumidifiers take it <strong>out of the air</strong>. If the first job runs faster than the second, the air fills up, the pull drops and drying stalls. More fans make it worse.</p><p><strong>Before any fan goes on, know what the water is.</strong> The US EPA says not to use fans until you have established that the water is clean or sanitary. If there is sewage, floodwater or visible mould, deal with cleaning and containment first.</p><p><strong>Make the power safe first.</strong> Do not use outlets, wiring or equipment that have been wet until an electrician has checked them. WorkSafe Queensland and WorkSafe New Zealand both say so. Then check the <em>amps</em> on each machine's rating plate, and its start-up current, because motors draw more than their watts suggest. Find out which outlets share a circuit and what is already running on it. If you are not sure the circuit can take the load, have a licensed electrician confirm it before you plug in. Use an RCD (safety switch) and keep leads and connections clear of water.</p><p><strong>Rising g/kg has two common causes:</strong> too little dehumidification, or new water coming in. (RH alone can also rise just because the room got colder, so always check g/kg.) Work out what the machine is removing. If it is doing its rated job and the g/kg is still climbing, compare the load with the capacity, then hunt for a source.</p><p><strong>Size from the real load.</strong> Use the machine's figure at your temperature and humidity, not the headline on the box. Consumer NZ tested home dehumidifiers and found they averaged less than 30% of their claimed maximum.</p><p><strong>Match the machine to the temperature.</strong> A refrigerant dehumidifier needs a coil colder than the dew point. In a cool room that coil can ice up. ASHRAE warns of freezing when a room is below about 18 °C and 60% RH. A desiccant dehumidifier uses a drying material instead of a cold coil, so it copes better in the cold. Think of a Melbourne or Christchurch subfloor in winter.</p><p><strong>Place it with a reason:</strong></p><ul><li>Put the dehumidifier inlet where the g/kg is highest. Take readings to find that spot.</li><li>Run air movers along wet surfaces, not into the middle of the room.</li><li>Keep the air travelling in one circuit: across the wet material, then back to the dehumidifier.</li><li>Stop dry outlet air from looping straight back into the inlet.</li></ul><p><strong>Allow for altitude.</strong> Air pressure falls as you climb, so each cubic metre holds less air. At 1,000 m, the same volume of air weighs about 12% less than at sea level. Check the maker's altitude figures and allow for it in the plan.</p><h3>See it</h3><figure><img src=\"/courses/introduction-to-psychrometry-science-and-calculations/images/m3-balance.webp\" alt=\"A room seen from above. An air mover sweeps air across wet floorboards to a second air mover, which sends it along the wet wall into a dehumidifier.\" width=\"1200\" height=\"800\" loading=\"lazy\" /><figcaption>CARSI 3D model, not a site photo. One circuit: across the wet floor, along the wet wall, back to the dehumidifier.</figcaption></figure><p>Follow the air in the picture. It leaves the first fan, sweeps the wet boards, turns along the wet wall and arrives back at the dehumidifier. The diagram shows the two jobs side by side.</p><figure><img src=\"/courses/introduction-to-psychrometry-science-and-calculations/diagrams/m3-balance.svg\" alt=\"the wet building releases 70 L a day into the air. One machine takes out 40 L, so the air fills. Two machines take out 80 L.\" width=\"800\" height=\"430\" loading=\"lazy\" /><figcaption>Diagram: the wet building releases 70 L a day into the air. One machine takes out 40 L, so the air fills. Two machines take out 80 L.</figcaption></figure><h3>Do it in metric</h3><p>Find out whether yesterday's set-up could ever have worked. The machine here is an illustration. Use the table for yours.</p><table><thead><tr><th>Step</th><th>Working</th><th>Answer</th></tr></thead><tbody><tr><td>Water in the air, at set-up</td><td>25 °C and 60% RH</td><td>11.9 g/kg</td></tr><tr><td>Water in the air, this morning</td><td>25 °C and 78% RH</td><td>15.6 g/kg</td></tr><tr><td>Drying pull (VPD)</td><td>1.27 kPa down to 0.70 kPa</td><td>45% less</td></tr><tr><td>Water coming out of the building</td><td>Assumed for this example</td><td>70 L/day</td></tr><tr><td>Machine, headline figure</td><td>Rated at 30 °C and 80% RH</td><td>70 L/day</td></tr><tr><td>Machine, at your conditions</td><td>25 °C and 60% RH, from its table</td><td>40 L/day</td></tr><tr><td>Shortfall</td><td>70 − 40</td><td>30 L/day</td></tr></tbody></table><p>The box said 70 and the job needed 70, so it looked right. At this temperature and humidity the machine does 40.</p><p>Add a second machine and you have 80 litres a day against a load of 70. If you cannot get one today, do not add fans. Extract every litre you can by hand first, and rest the air movers in areas that can safely wait.</p><p>On a real job no one hands you the 70. Your log tells you what you need. If the room's g/kg is rising, water is getting into the air faster than you are taking it out. Check the material readings, outside air and possible leaks.</p><h3>Field download</h3><ul><li>Write down the machine's litres a day at your conditions, not the headline.</li><li>Add up what the job is releasing. The machines must beat it.</li><li>Inlet at the wettest air. Fans along the wet surfaces. One circuit.</li><li>Below about 18 °C, check the coil for ice and consider a desiccant.</li><li>Water known to be clean? No fans until it is.</li><li>Power checked by an electrician if anything got wet. Know which outlets share a circuit and what is already on it. Not sure it can take the load? Ask an electrician. RCD on.</li></ul><p>Take the <a href=\"/courses/introduction-to-psychrometry-science-and-calculations/field-tools/m3-balance.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Balance and placement card</strong></a> with you. It is one page, with room to write.</p><h3>Check yourself</h3><details><summary>The room is still 25 °C, but the g/kg has climbed overnight. The machine is removing exactly what its table says it should. What next?</summary><p>The machine is removing what it should at these conditions, so water is getting into the air faster than it can take it out. Compare the load with the capacity, then check for a leak or outside air.</p></details><details><summary>A subfloor is at 11 °C and the refrigerant machine keeps icing. What do you change?</summary><p>Warm the space or bring in a desiccant dehumidifier. More air movers will not help.</p></details><h3>Takeaway</h3><p>Fans put water into the air and dehumidifiers take it out. The second job must win. Next: make sure the readings behind these decisions can be trusted.</p><h3>Sources for this lesson</h3><ul><li><a href=\"https://handbook.ashrae.org/Handbooks/S20/IP/s20_ch25/s20_ch25_ip.aspx\" target=\"_blank\" rel=\"noopener noreferrer\">ASHRAE Handbook, HVAC Systems and Equipment, chapter 25: Mechanical dehumidifiers</a>. Read 25/12/2026.</li><li><a href=\"https://consumer.org.nz/home-and-living/heating-cooling-and-air/dehumidifiers/why-dehumidifier-capacities-are-unrealistic\" target=\"_blank\" rel=\"noopener noreferrer\">Consumer NZ, Why dehumidifier capacities are unrealistic</a>. Read 25/12/2026.</li><li><a href=\"https://trustedtraders.which.co.uk/reviews/dehumidifiers/article/how-does-a-dehumidifier-work-aynpr9t2A2ku\" target=\"_blank\" rel=\"noopener noreferrer\">Which? Trusted Traders, How does a dehumidifier work?</a>. Read 25/12/2026.</li><li><a href=\"https://www.weather.gov/bou/pressure_definitions\" target=\"_blank\" rel=\"noopener noreferrer\">US National Weather Service, Pressure definitions</a>. Read 25/12/2026.</li><li><a href=\"https://www.epa.gov/node/255259\" target=\"_blank\" rel=\"noopener noreferrer\">US Environmental Protection Agency, Mould remediation in schools and commercial buildings, chapter 4</a>. Read 25/12/2026.</li><li><a href=\"https://www.worksafe.qld.gov.au/news-and-events/newsletters/esafe-newsletters/esafe-editions/esafe/april-2025/staying-safe-after-the-north-west-and-western-queensland-floods\" target=\"_blank\" rel=\"noopener noreferrer\">WorkSafe Queensland, Staying safe after the floods</a>. Read 25/12/2026.</li><li><a href=\"https://www.worksafe.govt.nz/topic-and-industry/natural-events-and-emergencies/safety-with-electricity-and-gas-after-a-natural-event-or-emergency/\" target=\"_blank\" rel=\"noopener noreferrer\">WorkSafe New Zealand, Safety with electricity and gas after a natural event or emergency</a>. Read 25/12/2026.</li><li><a href=\"https://www.worksafe.govt.nz/dmsdocument/1574-new-zealand-electrical-code-of-practice-for-repair-and-maintenance-of-domestic-electrical-appliances-by-the-owner-of-the-appliance-nzecp-50-2004/\" target=\"_blank\" rel=\"noopener noreferrer\">WorkSafe New Zealand, NZECP 50:2004, repair and maintenance of domestic electrical appliances</a>. Read 11/12/2026.</li><li><a href=\"https://safeworkaustralia.gov.au/safety-topic/hazards/electrical-safety/whs-duties\" target=\"_blank\" rel=\"noopener noreferrer\">Safe Work Australia, Electrical safety: WHS duties</a>. Read 11/12/2026.</li><li><a href=\"https://www.weather.gov/media/epz/wxcalc/vaporPressure.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">US National Weather Service, Vapor pressure calculation</a>. Read 11/12/2026.</li><li><a href=\"https://www.weather.gov/media/epz/wxcalc/mixingRatio.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">US National Weather Service, Mixing ratio calculation</a>. Read 11/12/2026.</li><li>Worked figures are CARSI arithmetic at sea-level pressure. The jobs and people are invented examples.</li></ul>",
+              "orderIndex": 1,
+              "isPreview": false,
+              "resources": [
+                {
+                  "label": "Balance and placement card (one page)",
+                  "url": "/courses/introduction-to-psychrometry-science-and-calculations/field-tools/m3-balance.pdf",
+                  "kind": "field-card"
+                },
+                {
+                  "kind": "psychrometric-practice",
+                  "label": "Watch a job stall",
+                  "mode": "vpd",
+                  "task": "Step through the three mornings. The temperature hardly moves, so RH, g/kg and VPD tell the story. Then drop the first one to 15 °C and see how much pull a cold room loses.",
+                  "presets": [
+                    {
+                      "label": "Set-up, day one",
+                      "values": {
+                        "t": 25,
+                        "rh": 60
+                      }
+                    },
+                    {
+                      "label": "Overnight, one machine",
+                      "values": {
+                        "t": 25,
+                        "rh": 78
+                      }
+                    },
+                    {
+                      "label": "Second machine added",
+                      "values": {
+                        "t": 26,
+                        "rh": 45
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "93929de6-5b69-5c7d-8ad2-6b00757e6461",
+              "title": "Module 3 check",
+              "contentType": "quiz",
+              "contentBody": "15c7be9f-1f0e-576c-ae00-309354e0d265",
+              "orderIndex": 2,
+              "isPreview": false,
+              "resources": [
+                {
+                  "label": "Module 3 check",
+                  "url": "quiz:15c7be9f-1f0e-576c-ae00-309354e0d265"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "eb319126-b41c-5284-9ca2-273110f36adb",
+          "title": "Module 4: Prove it",
+          "orderIndex": 3,
+          "lessons": [
+            {
+              "id": "e57933cc-0e31-531b-baef-f412d583425b",
+              "title": "Would your readings survive a hard question?",
+              "contentType": "text",
+              "contentBody": "<p>By the end you can check an instrument, set a logger properly, and record readings that stand up when someone challenges them.</p><h3>On the job</h3><p>Three days into a bathroom and laundry job, the insurer's assessor rings. \"These readings look odd for this stage of drying. Were your instruments calibrated?\"</p><p>If the certificate is current and the instrument number is beside every reading, that call takes thirty seconds. If not, it takes the rest of your week.</p><h3>The idea</h3><p>Every sum in this course starts with a temperature and an RH. If the meter is wrong, so is everything after it.</p><p><strong>Know what each instrument is for:</strong></p><ul><li><strong>Thermo-hygrometer:</strong> air temperature and RH. This is your daily tool.</li><li><strong>Sling psychrometer:</strong> dry bulb and wet bulb. Slower, but a good independent check. Follow the maker's instructions for the wick, the water and the spin.</li><li><strong>Infrared thermometer:</strong> surface temperature without touching. Use it for dew point checks.</li><li><strong>Data logger:</strong> temperature and RH at set times while you are away.</li><li><strong>Moisture meter:</strong> the material itself. Air readings never replace it.</li></ul><p><strong>Calibration</strong> compares your instrument with a reference of known accuracy, under set conditions, and reports how far out it is and how sure the laboratory is. A side-by-side check on site is useful, but it is not a calibration. In Australia, the chain runs back to the National Measurement Institute, which holds the national standards for temperature and humidity. In New Zealand, it runs back to the Measurement Standards Laboratory. Keep the certificate, note the due date and follow the maker's interval.</p><p>Between calibrations, do a <strong>side-by-side check</strong>. Put your meters together in still air, let them settle, and compare. Two that disagree tell you to stop and find out why. Two that agree are reassuring, but they can both be wrong, so the certificate still matters. Record the check in the job file, even when they match.</p><p><strong>Set the logger before you leave.</strong> Check the battery, the date, the time and the interval. Every fifteen minutes suits most jobs and gives you 96 readings a day. A logger with the wrong clock produces a graph that does not match your visit notes, and that damages the whole record.</p><p><strong>Read three places, every visit:</strong> work height in the drying zone, floor level in the drying zone, and outside. One reading in the middle of the room is not a picture of the job.</p><h3>See it</h3><figure><img src=\"/courses/introduction-to-psychrometry-science-and-calculations/images/m4-instruments.webp\" alt=\"Two handheld meters side by side on a timber bench, both showing 24.0 °C but one showing 72.0 percent and the other 68.0 percent, beside a data logger and an infrared thermometer.\" width=\"1200\" height=\"800\" loading=\"lazy\" /><figcaption>CARSI 3D model, not a site photo. Same air, two answers: 72% and 68%. One of these meters needs to come off the job.</figcaption></figure><p>The first two meters in the picture are standing in the same air and giving different answers. Next to them are a logger set to fifteen minutes and a surface thermometer. The diagram follows a reading back to the national standard.</p><figure><img src=\"/courses/introduction-to-psychrometry-science-and-calculations/diagrams/m4-instruments.svg\" alt=\"site reading, instrument number, certificate, laboratory, national standard. Each step can be checked.\" width=\"800\" height=\"330\" loading=\"lazy\" /><figcaption>Diagram: site reading, instrument number, certificate, laboratory, national standard. Each step can be checked.</figcaption></figure><h3>Do it in metric</h3><p>How much does a small meter error matter? Two meters sit side by side in the same air. The one with a current certificate reads 72% RH. Your kit meter reads 68%.</p><table><thead><tr><th>Step</th><th>Working</th><th>Answer</th></tr></thead><tbody><tr><td>Checked meter</td><td>24 °C and 72% RH</td><td>13.5 g/kg</td></tr><tr><td>Kit meter</td><td>24 °C and 68% RH</td><td>12.7 g/kg</td></tr><tr><td>Error at 24 °C</td><td>13.5 − 12.7</td><td>0.8 g/kg</td></tr><tr><td>The same 4 points at a 40 °C outlet</td><td>20% reads as 16%: 9.2 − 7.3</td><td>1.9 g/kg</td></tr><tr><td>Effect on a 575 kg/h machine</td><td>575 × 1.9 × 24 = 26,220 g</td><td>26 L/day</td></tr></tbody></table><p>Four points of RH does not look like much on the screen. But hot air carries far more water for each point of RH. Suppose the kit meter also reads 4 points low at a 40 °C outlet. Use it there, with the checked meter at the inlet, and you would report about 26 litres a day that no one ever caught.</p><p>So use <strong>one instrument</strong> for both sides of any comparison. And take the kit meter out of service until it has been checked.</p><h3>Field download</h3><ul><li>Certificate current? Write the instrument number beside every reading.</li><li>Meters side by side in still air at the start of the job. Record both.</li><li>Logger: battery, date, time, fifteen minutes, location label.</li><li>Three places every visit: work height, floor level, outside.</li><li>If a reading looks wrong, repeat it with a second instrument before you act on it.</li></ul><p>Take the <a href=\"/courses/introduction-to-psychrometry-science-and-calculations/field-tools/m4-instruments.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Instrument check card</strong></a> with you. It is one page, with room to write.</p><h3>Check yourself</h3><details><summary>Your two meters agree with each other, but neither has a current certificate. Can you rely on them?</summary><p>Not fully. They could share the same error. Get one checked against a traceable reference and compare the other with it.</p></details><details><summary>The logger graph shows the room warming at 3 am. The heater went on at 3 pm. What do you suspect?</summary><p>The logger clock. Check its time, note the error in the log and correct it. Do not redraw the graph.</p></details><h3>Takeaway</h3><p>Use a checked instrument, put its number beside the reading, and use the same one for both sides of a comparison. Next: turn those readings into a record that answers for itself.</p><h3>Sources for this lesson</h3><ul><li><a href=\"https://jcgm.bipm.org/vim/en/2.39.html\" target=\"_blank\" rel=\"noopener noreferrer\">International Vocabulary of Metrology, 2.39: calibration</a>. Read 25/12/2026.</li><li><a href=\"https://www.industry.gov.au/national-measurement-institute/nmi-services/physical-measurement-services/temperature-and-humidity-measurement-client-services\" target=\"_blank\" rel=\"noopener noreferrer\">National Measurement Institute, Temperature and humidity measurement services</a>. Read 25/12/2026.</li><li><a href=\"https://www.measurement.govt.nz/consultancy/measuring-the-climate\" target=\"_blank\" rel=\"noopener noreferrer\">Measurement Standards Laboratory of New Zealand, Measuring the changing climate</a>. Read 25/12/2026.</li><li><a href=\"https://www.bom.gov.au/climate/cdo/about/definitions9and3.shtml\" target=\"_blank\" rel=\"noopener noreferrer\">Bureau of Meteorology, Climate statistics: definitions for 9 am and 3 pm statistics</a>. Read 11/12/2026.</li><li><a href=\"https://www.weather.gov/media/epz/wxcalc/vaporPressure.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">US National Weather Service, Vapor pressure calculation</a>. Read 11/12/2026.</li><li><a href=\"https://www.weather.gov/media/epz/wxcalc/mixingRatio.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">US National Weather Service, Mixing ratio calculation</a>. Read 11/12/2026.</li><li>Worked figures are CARSI arithmetic at sea-level pressure. The jobs and people are invented examples.</li></ul>",
+              "orderIndex": 0,
+              "isPreview": false,
+              "resources": [
+                {
+                  "label": "Instrument check card (one page)",
+                  "url": "/courses/introduction-to-psychrometry-science-and-calculations/field-tools/m4-instruments.pdf",
+                  "kind": "field-card"
+                },
+                {
+                  "kind": "psychrometric-practice",
+                  "label": "What does the error cost?",
+                  "mode": "compare",
+                  "task": "Start with the pair in the picture. Then press the hot outlet. The gap in RH is the same 4 points. Watch what happens to the g/kg.",
+                  "names": [
+                    "Checked",
+                    "Kit meter"
+                  ],
+                  "presets": [
+                    {
+                      "label": "In the room",
+                      "values": {
+                        "t": 24,
+                        "rh": 72,
+                        "t2": 24,
+                        "rh2": 68
+                      }
+                    },
+                    {
+                      "label": "At a hot outlet",
+                      "values": {
+                        "t": 40,
+                        "rh": 20,
+                        "t2": 40,
+                        "rh2": 16
+                      }
+                    },
+                    {
+                      "label": "Temperature out too",
+                      "values": {
+                        "t": 24,
+                        "rh": 72,
+                        "t2": 26,
+                        "rh2": 68
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "eaff6734-1228-52b8-99b1-31d3c22eb3fe",
+              "title": "How do you prove it is dry?",
+              "contentType": "text",
+              "contentBody": "<p>By the end you can keep a log that explains itself, read a plateau, and sign off a job on evidence.</p><h3>On the job</h3><p>Day five of a flexi-hose job in a brick veneer home. The assessor rings and asks why gear is still running. Then he asks the harder one: \"How will you know when it's dry?\"</p><p>\"It feels dry\" is not an answer. \"The tank is nearly empty\" is not one either.</p><h3>The idea</h3><p>You are drying the building back to its normal condition, not to zero. Timber always holds some water. Left alone, it settles at a level that suits the air around it, called <strong>equilibrium moisture content</strong>. So set the goal on day one: measure the same material in an unaffected part of the same building and write that number down.</p><p>Then track <strong>three lines</strong>:</p><ul><li><strong>Water in the air (g/kg)</strong> should fall, then settle.</li><li><strong>Water removed (L/day)</strong> should fall.</li><li><strong>Moisture in the material (%)</strong> should fall to the goal. This is the one that decides it.</li></ul><p>The first two can fool you. If the litres drop but the timber reading stays high, the job is not dry. The water is trapped, or it is moving out slowly from deep inside.</p><p><strong>A plateau</strong> means something has changed or something is stuck. Look for a new source, outside air, a tripped machine or a sealed layer. If g/kg goes <em>up</em>, look for water arriving before you touch anything else.</p><p><strong>Every visit, record:</strong> date and time, place, instrument number, °C, RH, g/kg, material readings, outside conditions, what you changed and why. Note the weather too. A storm that re-wets a wall is an ordinary event if it is in the log, and a mystery if it is not.</p><p>Take readings <strong>before</strong> you move anything, and write the reason beside every change. \"Opened windows 9.00 am. Outside 6.8 g/kg, inside 11.9 g/kg\" takes seconds, and it still makes sense in six months.</p><p><strong>Timber framing has its own check.</strong> For Queensland flood repairs, the QBCC says not to re-line until wall framing is below 16% moisture content and presents as sound. It also says timber in houses normally sits between 9% and 13%. In New Zealand, the building ministry (MBIE) says framing must be below 20% before plasterboard is replaced, and that some makers ask for 18% or less. Your council, the lining maker and the contract may ask for more. Your goal from the unaffected area may well be tighter.</p><h3>See it</h3><figure><img src=\"/courses/introduction-to-psychrometry-science-and-calculations/images/m4-drying-log.webp\" alt=\"Five clear tanks in a row on damp floorboards, labelled day 1 to day 5, with the water level dropping steadily from full to almost empty.\" width=\"1200\" height=\"800\" loading=\"lazy\" /><figcaption>CARSI 3D model, not a site photo. Water caught each day: 54, 41, 27, 14 and 7 litres. A falling tank is a good sign, not proof.</figcaption></figure><p>The tanks in the picture show the water caught each day, drawn to scale. They look like a finished job. The diagram adds the wall frame, and it shows the job is not finished.</p><figure><img src=\"/courses/introduction-to-psychrometry-science-and-calculations/diagrams/m4-drying-log.svg\" alt=\"litres removed fall quickly from 54 to 7, but the wall frame is still at 15% against a goal of 12%.\" width=\"800\" height=\"450\" loading=\"lazy\" /><figcaption>Diagram: litres removed fall quickly from 54 to 7, but the wall frame is still at 15% against a goal of 12%.</figcaption></figure><h3>Do it in metric</h3><p>Here is the whole job on one page. The goal, from an unaffected wall in the same house, is 12%.</p><table><thead><tr><th>Day</th><th>Air, g/kg</th><th>Removed, L/day</th><th>Wall frame, %</th></tr></thead><tbody><tr><td>1</td><td>13.1</td><td>54</td><td>24</td></tr><tr><td>2</td><td>12.2</td><td>41</td><td>21</td></tr><tr><td>3</td><td>10.8</td><td>27</td><td>18</td></tr><tr><td>4</td><td>9.8</td><td>14</td><td>16</td></tr><tr><td>5</td><td>9.3</td><td>7</td><td>15</td></tr></tbody></table><p>Total removed: 54 + 41 + 27 + 14 + 7 = <strong>143 litres</strong>.</p><p>Early on, the frame lost 3 points a day. Yesterday it lost 1. There are still 3 points to go, so at that pace allow at least 3 more days, and probably longer, because drying slows as the timber gets closer to its goal.</p><p>Your answer to the assessor: \"The air is down from 13.1 to 9.3 grams and the machine is down to 7 litres a day. But the frame is at 15% and the goal is 12%. I'll call it when the same marked points read at the goal on three visits in a row.\" Three visits is CARSI's own check, on top of whatever the contract asks for.</p><h3>Field download</h3><ul><li>Set the goal on day one from the same material in an unaffected area.</li><li>Mark the reading points and use the same ones every visit.</li><li>Read first, adjust second, and write the reason for every change.</li><li>Finish on material readings at the goal, with the air stable.</li><li>Sign and date the completion statement. Attach the logger export and the certificates.</li></ul><p>Take the <a href=\"/courses/introduction-to-psychrometry-science-and-calculations/field-tools/m4-drying-log.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Daily drying log and sign-off</strong></a> with you. It is one page, with room to write.</p><h3>Check yourself</h3><details><summary>Removal is down to 7 litres a day, the air is steady, and the frame has sat at 19% for three days. Is it dry?</summary><p>No. The material decides it. A steady high reading with little water coming out points to trapped moisture. Find the layer that is holding it.</p></details><details><summary>On day four the g/kg rises for the first time. What is your first move?</summary><p>Look for new water: a leak, rain or an open window. Record what you find before you change the gear.</p></details><h3>Takeaway</h3><p>The air tells you how the drying is going. The material tells you when it is finished. Write both down, every visit. You are ready for the final check.</p><h3>Sources for this lesson</h3><ul><li><a href=\"https://research.fs.usda.gov/download/treesearch/62243.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">USDA Forest Products Laboratory, Wood Handbook, chapter 4</a>. Read 11/12/2026.</li><li><a href=\"https://www.qbcc.qld.gov.au/sites/default/files/2022-01/guide-contractor-rebuilding-after-flood.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Queensland Building and Construction Commission, Rebuilding after a flood: guide for contractors</a>. Read 11/12/2026.</li><li><a href=\"https://www.building.govt.nz/managing-buildings/managing-buildings-in-an-emergency/remediation-repair-and-urgent-works/damage-to-wall-linings-plasterboard-caused-by-flooding/\" target=\"_blank\" rel=\"noopener noreferrer\">Ministry of Business, Innovation and Employment (NZ), Repair and replacement of plasterboard due to flooding</a>. Read 25/12/2026.</li><li><a href=\"https://www.weather.gov/media/epz/wxcalc/vaporPressure.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">US National Weather Service, Vapor pressure calculation</a>. Read 11/12/2026.</li><li><a href=\"https://www.weather.gov/media/epz/wxcalc/mixingRatio.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">US National Weather Service, Mixing ratio calculation</a>. Read 11/12/2026.</li><li>Worked figures are CARSI arithmetic at sea-level pressure. The jobs and people are invented examples.</li></ul>",
+              "orderIndex": 1,
+              "isPreview": false,
+              "resources": [
+                {
+                  "label": "Daily drying log and sign-off (one page)",
+                  "url": "/courses/introduction-to-psychrometry-science-and-calculations/field-tools/m4-drying-log.pdf",
+                  "kind": "field-card"
+                },
+                {
+                  "kind": "psychrometric-practice",
+                  "label": "Compare two days",
+                  "mode": "compare",
+                  "task": "Compare the first day with day five. Then try the third button: the RH is lower than on day one, so is the air really drier?",
+                  "names": [
+                    "Day 1",
+                    "Now"
+                  ],
+                  "presets": [
+                    {
+                      "label": "Day 1 to day 5",
+                      "values": {
+                        "t": 26,
+                        "rh": 62,
+                        "t2": 24,
+                        "rh2": 50
+                      }
+                    },
+                    {
+                      "label": "Day 1 to day 3",
+                      "values": {
+                        "t": 26,
+                        "rh": 62,
+                        "t2": 24,
+                        "rh2": 58
+                      }
+                    },
+                    {
+                      "label": "Hot afternoon",
+                      "values": {
+                        "t": 26,
+                        "rh": 62,
+                        "t2": 31,
+                        "rh2": 52
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "1c5d766d-c288-5b35-b219-f07f5ce4d87f",
+              "title": "Final knowledge check",
+              "contentType": "quiz",
+              "contentBody": "f76b2b57-7ca9-594c-b309-c51845e6838c",
+              "orderIndex": 2,
+              "isPreview": false,
+              "resources": [
+                {
+                  "label": "Final knowledge check",
+                  "url": "quiz:f76b2b57-7ca9-594c-b309-c51845e6838c"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "isPublished": false
+    }
+  ]
+}

@@ -9,6 +9,7 @@
  */
 
 import { prisma } from '@/lib/prisma';
+import { withCurrentLongName } from '@/lib/seo/carsi-entity';
 import type { FrontDeskTool } from '../types';
 
 const publishedWhere = {
@@ -67,7 +68,8 @@ export function filterCourses(
     category: r.category?.trim() || 'General',
     iicrcDiscipline: r.iicrcDiscipline?.trim() || null,
     url: `/courses/${r.slug}`,
-    shortDescription: r.shortDescription?.replace(/\s+/g, ' ').trim().slice(0, 220) || null,
+    shortDescription:
+      withCurrentLongName(r.shortDescription)?.replace(/\s+/g, ' ').trim().slice(0, 220) || null,
   }));
 }
 

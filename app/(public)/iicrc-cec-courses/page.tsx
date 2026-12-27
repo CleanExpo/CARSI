@@ -8,6 +8,7 @@ import {
 } from '@/components/landing/public-shell-width';
 import { HomeFaqSection } from '@/components/landing/HomeFaqSection';
 import { FAQSchema, ItemListSchema } from '@/components/seo';
+import { courseDurationIso } from '@/lib/course-duration-label';
 import type { CourseListItem } from '@/lib/course-list-item';
 import { getBackendOrigin, getPublicSiteUrl } from '@/lib/env/public-url';
 import { selectCurrentCecCourses } from '@/lib/seed/cec-approvals';
@@ -119,7 +120,7 @@ export default async function IicrcCecCoursesPage() {
               offerUrl: `${siteUrl}${courseEnrolPath(course.slug)}`,
               description: course.short_description ?? course.title,
               price,
-              duration: course.duration_hours,
+              duration: courseDurationIso(course),
               isFree: price === 0,
             };
           })}

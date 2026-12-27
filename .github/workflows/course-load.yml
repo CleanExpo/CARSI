@@ -1,0 +1,201 @@
+# Course load: put ONE course and its quiz on the live site (GP-889).
+#
+# How to use it: Actions -> Course load -> Run workflow -> type the course slug.
+#   1. plan     refuses anything that is not one published course in the catalogue on main.
+#   2. preview  waits for approval in production-db, then only reads: what would change, and how
+#               many learner progress rows would be kept or lost.
+#   3. load     waits for a SECOND approval in production-db. That approval is the runbook's written
+#               OK. It repeats the preview, stops on any difference, then loads the course and quiz.
+#   4. check    reads the public course page and fails if it does not show the loaded course.
+#
+# Nobody handles the database login: it stays in the production-db environment, and each secret is
+# given only to the one step that uses it. This repository and its logs are PUBLIC, so
+# db/ops/course_load.py never prints what the importer or the quiz seeder says; it prints counts,
+# course facts from this repository and fixed sentences only.
+#
+# The slug and every number from another job reach a script through an environment variable, never
+# inside a shell line. Runbook: docs/runbooks/course-go-live.md.
+
+name: Course load
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: 'Course slug, e.g. water-damage-restoration-fundamentals'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+# One database job at a time, shared with DB ops, held from the preview to the page check.
+# queue: max makes this run wait its turn instead of cancelling a DB ops run already waiting.
+concurrency:
+  group: db-ops
+  cancel-in-progress: false
+  queue: max
+
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Check the course may be loaded
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: python3 db/ops/course_load.py plan
+
+  preview:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: production-db
+    outputs:
+      exists: ${{ steps.preview.outputs.exists }}
+      enrolments: ${{ steps.preview.outputs.enrolments }}
+      progress: ${{ steps.preview.outputs.progress }}
+      modules_add: ${{ steps.preview.outputs.modules_add }}
+      modules_update: ${{ steps.preview.outputs.modules_update }}
+      modules_remove: ${{ steps.preview.outputs.modules_remove }}
+      lessons_add: ${{ steps.preview.outputs.lessons_add }}
+      lessons_update: ${{ steps.preview.outputs.lessons_update }}
+      lessons_remove: ${{ steps.preview.outputs.lessons_remove }}
+      lessons_differ: ${{ steps.preview.outputs.lessons_differ }}
+      quizzes: ${{ steps.preview.outputs.quizzes }}
+      questions: ${{ steps.preview.outputs.questions }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      # Everything is installed before the firewall opens, and no step here holds a secret.
+      - name: Install from the lock file
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet --disable-pip-version-check "psycopg[binary]==3.2.3"
+          npm ci --ignore-scripts --no-audit --no-fund
+          node_modules/.bin/prisma generate
+      - name: Check the course has an approved quiz file
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: python3 db/ops/course_load.py quiz-check
+      - name: Get the database's public CA certificate
+        env:
+          SLUG: ${{ inputs.slug }}
+          DIGITALOCEAN_TOKEN: ${{ secrets.DIGITALOCEAN_TOKEN }}
+          DB_CLUSTER_NAME: carsi-db
+        run: python3 db/ops/course_load.py ca
+      - name: Let this runner through Trusted sources
+        env:
+          DIGITALOCEAN_TOKEN: ${{ secrets.DIGITALOCEAN_TOKEN }}
+          DB_CLUSTER_NAME: carsi-db
+        run: python3 db/ops/do_firewall.py open
+      - name: Preview (reads only)
+        id: preview
+        env:
+          SLUG: ${{ inputs.slug }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: python3 db/ops/course_load.py preview
+      - name: Remove this runner from Trusted sources
+        if: always()
+        env:
+          DIGITALOCEAN_TOKEN: ${{ secrets.DIGITALOCEAN_TOKEN }}
+          DB_CLUSTER_NAME: carsi-db
+        run: python3 db/ops/do_firewall.py close
+
+  load:
+    needs: preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production-db
+    # Data only: the script re-checks the slug and accepts nothing but 1 to 9 digits as a number.
+    env:
+      SLUG: ${{ inputs.slug }}
+      PREVIEW_EXISTS: ${{ needs.preview.outputs.exists }}
+      PREVIEW_ENROLMENTS: ${{ needs.preview.outputs.enrolments }}
+      PREVIEW_PROGRESS: ${{ needs.preview.outputs.progress }}
+      PREVIEW_MODULES_ADD: ${{ needs.preview.outputs.modules_add }}
+      PREVIEW_MODULES_UPDATE: ${{ needs.preview.outputs.modules_update }}
+      PREVIEW_MODULES_REMOVE: ${{ needs.preview.outputs.modules_remove }}
+      PREVIEW_LESSONS_ADD: ${{ needs.preview.outputs.lessons_add }}
+      PREVIEW_LESSONS_UPDATE: ${{ needs.preview.outputs.lessons_update }}
+      PREVIEW_LESSONS_REMOVE: ${{ needs.preview.outputs.lessons_remove }}
+      PREVIEW_LESSONS_DIFFER: ${{ needs.preview.outputs.lessons_differ }}
+      PREVIEW_QUIZZES: ${{ needs.preview.outputs.quizzes }}
+      PREVIEW_QUESTIONS: ${{ needs.preview.outputs.questions }}
+    steps:
+      # github.sha is fixed for the whole run, so this is the commit the preview used.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Install from the lock file
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet --disable-pip-version-check "psycopg[binary]==3.2.3"
+          npm ci --ignore-scripts --no-audit --no-fund
+          node_modules/.bin/prisma generate
+      - name: Check main still has the previewed course
+        run: python3 db/ops/course_load.py load-check
+      - name: Check the course has an approved quiz file
+        run: python3 db/ops/course_load.py quiz-check
+      - name: Get the database's public CA certificate
+        env:
+          DIGITALOCEAN_TOKEN: ${{ secrets.DIGITALOCEAN_TOKEN }}
+          DB_CLUSTER_NAME: carsi-db
+        run: python3 db/ops/course_load.py ca
+      - name: Let this runner through Trusted sources
+        env:
+          DIGITALOCEAN_TOKEN: ${{ secrets.DIGITALOCEAN_TOKEN }}
+          DB_CLUSTER_NAME: carsi-db
+        run: python3 db/ops/do_firewall.py open
+      - name: Load the course, then its quiz
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: python3 db/ops/course_load.py load
+      - name: Remove this runner from Trusted sources
+        if: always()
+        env:
+          DIGITALOCEAN_TOKEN: ${{ secrets.DIGITALOCEAN_TOKEN }}
+          DB_CLUSTER_NAME: carsi-db
+        run: python3 db/ops/do_firewall.py close
+      - name: Say exactly what was loaded
+        if: always()
+        run: python3 db/ops/course_load.py state
+
+  check:
+    needs: load
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      # Course pages are cached for about 5 minutes, so this retries for about 10 before failing.
+      - name: Check the live course page
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: python3 db/ops/course_load.py check

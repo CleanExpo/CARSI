@@ -56,6 +56,8 @@ export interface HazardSpotActivity extends InteractiveActivityBase {
   /** Option ids learners must select (all correct hazards). */
   correctIds: string[];
   successFeedback: string;
+  /** Shown after a wrong answer. Write one for each task; the default suits only the water job. */
+  retryFeedback?: string;
 }
 
 export interface DecisionChoice {
@@ -80,6 +82,8 @@ export interface SequenceActivity extends InteractiveActivityBase {
   /** Indices into `items` in the correct order (must use every item once). */
   correctOrder: number[];
   successFeedback: string;
+  /** Shown after a wrong answer. Write one for each task; the default suits only the water job. */
+  retryFeedback?: string;
 }
 
 export interface KnowledgeActivity extends InteractiveActivityBase {

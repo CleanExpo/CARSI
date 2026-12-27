@@ -3,7 +3,6 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getAdminSessionOrNull } from '@/lib/admin/admin-session';
 import {
   applyOptimizedCourseDraft,
-  draftFromApplyBody,
   OptimizeCourseError,
 } from '@/lib/server/optimize-course-content';
 
@@ -19,20 +18,15 @@ export async function POST(request: NextRequest, ctx: Ctx) {
   }
 
   const { id } = await ctx.params;
-  const body = await request.json().catch(() => null);
-  const submitted = draftFromApplyBody(body);
-  const token =
-    (typeof (body as { token?: unknown } | null)?.token === 'string'
-      ? String((body as { token: string }).token).trim()
-      : '') ||
-    submitted?.token ||
-    '';
-  if (!submitted && !token) {
-    return NextResponse.json({ detail: 'Draft content is required' }, { status: 400 });
+  // Only the draft's token is read. The draft itself is the copy stored on the course.
+  const body = (await request.json().catch(() => null)) as { token?: unknown } | null;
+  const token = typeof body?.token === 'string' ? body.token.trim() : '';
+  if (!token) {
+    return NextResponse.json({ detail: 'Draft token is required' }, { status: 400 });
   }
 
   try {
-    const course = await applyOptimizedCourseDraft(id, token, submitted);
+    const course = await applyOptimizedCourseDraft(id, token);
     return NextResponse.json({ course });
   } catch (e) {
     if (e instanceof OptimizeCourseError) {

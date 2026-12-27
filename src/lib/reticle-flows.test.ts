@@ -58,7 +58,13 @@ describe('saved Reticle flows', () => {
       (s) => s.anchor.kind === 'testid' && s.anchor.value === 'pricing-pro_annual-coming-soon'
     );
     expect(step).toBeDefined();
-    expect(step?.expect?.element).toEqual({ testid: 'pricing-pro_annual-coming-soon' });
-    expect(step?.expect?.text).toEqual({ contains: 'Start membership', absent: true });
+    // Core 4 turns `expect` into one allOf list; both checks must still be in it.
+    expect(step?.expect).toMatchObject({
+      kind: 'allOf',
+      predicates: expect.arrayContaining([
+        { kind: 'element', query: { testid: 'pricing-pro_annual-coming-soon' } },
+        { kind: 'text', contains: 'Start membership', absent: true },
+      ]),
+    });
   });
 });

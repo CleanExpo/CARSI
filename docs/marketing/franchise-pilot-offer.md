@@ -129,7 +129,7 @@ Kind regards,
 
 Phill McGurk
 Founder, CARSI Pty Ltd
-Centre for Australian Restoration and Standards Information
+Cleaning and Restoration Science Institute
 support@carsi.com.au · https://www.carsi.com.au
 
 ---

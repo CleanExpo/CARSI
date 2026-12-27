@@ -89,6 +89,8 @@ describe('site locale: en-AU pages, also meant for New Zealand', () => {
       'app/(public)/pathways/[slug]/page.tsx',
       'app/(public)/resources/page.tsx',
       'app/(public)/resources/government-restoration-panels/page.tsx',
+      'app/(public)/resources/restoration-evidence-checklist/page.tsx',
+      'app/(public)/resources/the-record-nobody-calls-a-report/page.tsx',
       'src/lib/seo/course-marketing.ts',
     ]) {
       expect(rel).toContain(expected);

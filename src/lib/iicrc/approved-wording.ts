@@ -25,3 +25,10 @@ export const APPROVED_FOR_IICRC_CECS = 'approved for IICRC CECs';
 
 /** Sentence-start form of APPROVED_FOR_IICRC_CECS, for badges and headings over approved classes. */
 export const APPROVED_FOR_IICRC_CECS_LABEL = 'Approved for IICRC CECs';
+
+/**
+ * The IICRC's own disclaimer, word for word from its CEC application checklist (12/12/2026). Show
+ * it only through src/components/lms/IicrcDisclaimer.tsx, which decides which courses carry it.
+ */
+export const IICRC_DISCLAIMER =
+  'The IICRC does not endorse any educational provider, product, offering, or service. The Institute expressly disclaims responsibility, endorsement, or warranty for third-party publications, products, certifications, or instruction. The approved status does not award IICRC Certification, only qualified continuing education hours.';

@@ -47,9 +47,14 @@ function normalizeBodySnapshot(
   return normalizeInteractiveProgress(experience, snapshot);
 }
 
+/** The page names the learner it is showing; a different signed-in account is refused. */
+function isForLearner(request: NextRequest, learnerId: string): boolean {
+  return request.headers.get('x-carsi-learner-id') === learnerId;
+}
+
 export async function GET(request: NextRequest, ctx: Ctx) {
   const claims = await getSessionClaimsFromRequest(request);
-  if (!claims) {
+  if (!claims || !isForLearner(request, claims.sub)) {
     return NextResponse.json({ detail: 'Unauthorized' }, { status: 401 });
   }
 
@@ -86,7 +91,7 @@ export async function PUT(request: NextRequest, ctx: Ctx) {
   }
 
   const claims = await getSessionClaimsFromRequest(request);
-  if (!claims) {
+  if (!claims || !isForLearner(request, claims.sub)) {
     return NextResponse.json({ detail: 'Unauthorized' }, { status: 401 });
   }
 

@@ -179,13 +179,14 @@ describe.runIf(RUNNABLE)('course publish gate (real PostgreSQL)', () => {
     const dto = service.courseToAdminDto(loaded) as unknown as {
       title: string; description: string; thumbnailUrl: string; isFree: boolean; priceAud: number | string;
       published: boolean; level: string | null; category: string | null; iicrcDiscipline: string | null;
-      durationHours: string | null; modules: { id: string; title: string; textContent?: string; videoUrl?: string }[];
+      durationHours: string | null; contentDigest: string; modules: { id: string; title: string; textContent?: string; videoUrl?: string }[];
     };
     return {
       title: dto.title, description: dto.description, thumbnailUrl: dto.thumbnailUrl, isFree: dto.isFree,
       priceAud: Number(dto.priceAud), published: dto.published, level: dto.level, category: dto.category,
       iicrcDiscipline: dto.iicrcDiscipline, durationHours: dto.durationHours == null ? null : Number(dto.durationHours),
       modules: dto.modules.map((m) => ({ id: m.id, title: m.title, textContent: textContent ?? m.textContent, videoUrl: m.videoUrl })),
+      contentDigest: dto.contentDigest,
       ...overrides,
     };
   }
@@ -222,6 +223,55 @@ describe.runIf(RUNNABLE)('course publish gate (real PostgreSQL)', () => {
       'PUBLISHED_COURSE_CONTENT_LOCKED'
     );
     expect(await lessonRows()).toEqual(before);
+  });
+
+  describe('a form left open while the course changed', () => {
+    const correct = (db: pg.Client) =>
+      db.query("UPDATE lms_lessons SET content_body = replace(content_body, 'Measure first.', 'Corrected.') WHERE id = $1", [ids.lesson]);
+
+    it.each(['draft', 'published'])('cannot save old text over a correction, course %s', async (status) => {
+      await makeLiveEditorCourse();
+      await watcher.query('UPDATE lms_courses SET status = $2, is_published = $3 WHERE id = $1', [ids.course, status, status === 'published']);
+      const open = await editorPayload();
+      await correct(watcher);
+      const corrected = await lessonRows();
+      expect(corrected[0].content_body).toContain('Corrected.');
+      for (const published of [open.published, false]) {
+        await expect(service.adminUpdateCourse(ids.course, { ...open, published } as never)).rejects.toThrow('COURSE_CONTENT_CHANGED');
+      }
+      expect(await lessonRows()).toEqual(corrected);
+      expect((await courseRow()).status).toBe(status);
+    });
+
+    it('cannot save when the correction commits while the save waits on the course row', async () => {
+      const open = await editorPayload();
+      await client.query('BEGIN');
+      await client.query('SELECT id FROM lms_courses WHERE id = $1 FOR UPDATE', [ids.course]);
+      const saving = service.adminUpdateCourse(ids.course, open as never).then(() => 'saved', (e: Error) => e.message);
+      const deadline = Date.now() + 15_000;
+      for (;;) {
+        const r = await watcher.query<{ n: number }>(
+          "SELECT count(*)::int AS n FROM pg_stat_activity WHERE datname = current_database() AND wait_event_type = 'Lock'"
+        );
+        if (r.rows[0]!.n >= 1) break;
+        if (Date.now() > deadline) throw new Error('the save never waited on the course row lock');
+        await new Promise((res) => setTimeout(res, 25));
+      }
+      await correct(client);
+      await client.query('COMMIT');
+      expect(await saving).toBe('COURSE_CONTENT_CHANGED');
+      expect((await lessonRows())[0].content_body).toContain('Corrected.');
+    });
+
+    it('saves once it is reloaded, and after the review state alone has moved', async () => {
+      const open = await editorPayload({}, '<p>Edited.</p>');
+      await service.adminTransitionCourseWorkflow(ids.course, 'save_draft', 'editor@gate-test.invalid');
+      await service.adminUpdateCourse(ids.course, open as never);
+      expect((await lessonRows())[0].content_body).toContain('Edited.');
+      await expect(service.adminUpdateCourse(ids.course, open as never)).rejects.toThrow('COURSE_CONTENT_CHANGED');
+      await service.adminUpdateCourse(ids.course, (await editorPayload({}, '<p>Edited again.</p>')) as never);
+      expect((await lessonRows())[0].content_body).toContain('Edited again.');
+    });
   });
 
   it('saving a row whose legacy flag says live but whose status is draft does not make it public', async () => {

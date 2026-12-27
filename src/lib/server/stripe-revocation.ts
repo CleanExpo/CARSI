@@ -44,8 +44,10 @@ export async function revokeEnrollmentsByPaymentReference(
 
   // Out-of-order guard: skip when a strictly-newer status event already landed
   // (stored statusEventAt > incoming). `lte` keeps a replay of the same event
-  // idempotent. Without a timestamp, no guard is applied (legacy behaviour).
-  const where = eventTimestamp
+  // idempotent. Without a timestamp, no guard is applied (legacy behaviour). A full refund is
+  // terminal, so it always applies: a dispute won later in time must not keep access to a payment
+  // that was given back.
+  const where = eventTimestamp && reason === 'disputed'
     ? {
         paymentReference: ref,
         AND: [

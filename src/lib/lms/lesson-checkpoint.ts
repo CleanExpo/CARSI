@@ -1,3 +1,4 @@
+import type { InteractiveProgressDocument } from '@/lib/lms/interactive-progress-store';
 import type { LessonResource } from '@/lib/lms/lesson-resources';
 
 export type LessonPosition = { kind: 'reading' | 'video' | 'quiz'; value: number };
@@ -8,6 +9,7 @@ export type LessonCheckpointContent = {
     drive_file_id: string | null; duration_minutes: number | null; is_preview: boolean; order_index: number; course_id: string;
   };
   resources: LessonResource[];
+  interactive_progress: InteractiveProgressDocument;
   course: { id: string; slug: string; title: string };
   quiz: null | {
     id: string; title: string; pass_percentage: number; time_limit_minutes: number | null;

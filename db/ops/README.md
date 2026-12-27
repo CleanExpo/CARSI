@@ -35,6 +35,10 @@ order of strength:
    the SQL text only, so psql meta-commands cannot run. Every run, read or write, waits for approval
    in `production-db`, where the approver sees which file is about to run.
 
+**Loading a course** is a separate job, **Course load** (`.github/workflows/course-load.yml`, run by
+`db/ops/course_load.py`): see `docs/runbooks/course-go-live.md`. It uses the same `production-db`
+approvals, firewall step and queue as DB ops.
+
 **Run one:** Actions → DB ops → Run workflow → pick the file path (e.g. `db/ops/read/04-water-go-live-preflight.sql`).
 The same files also work pasted into TablePlus.
 

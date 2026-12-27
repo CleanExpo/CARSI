@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  draftFromApplyBody,
   extractJsonObject,
   extractModuleBody,
   htmlToPlain,
@@ -37,16 +36,6 @@ describe('optimize-course-content parsers', () => {
     );
     expect(cleaned).not.toMatch(/[—–]/);
     expect(cleaned.toLowerCase()).not.toMatch(/it is important to note|comprehensive|leverage/);
-  });
-
-  it('reads a save payload from the review screen', () => {
-    const body = draftFromApplyBody({
-      token: 'abc',
-      title: 'Course',
-      modules: [{ title: 'One', textContent: para(1) }],
-    });
-    expect(body?.token).toBe('abc');
-    expect(body?.modules).toHaveLength(1);
   });
 
   it('accepts matching module count and rejects thin ones', () => {

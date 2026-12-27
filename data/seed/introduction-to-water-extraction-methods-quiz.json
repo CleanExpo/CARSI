@@ -46,13 +46,13 @@
             "Accept it and begin extraction",
             "Check the lights are off",
             "Unplug appliances then start working",
-            "Confirm isolation at the switchboard"
+            "Keep out until an electrician confirms"
           ],
           "correctIndex": 3,
           "points": 1,
           "sourceRef": "M2 — Module 2: Safety",
-          "sourceQuote": "You need the power isolated at the switchboard, confirmed by someone who actually knows what they are doing.",
-          "explanation": "Standing water and energised circuits are lethal, and an owner's word or switched-off lights prove nothing."
+          "sourceQuote": "Keep everyone out of the water until the power is off and a licensed electrician has confirmed it.",
+          "explanation": "Standing water and live circuits can kill, and an owner's word or switched-off lights prove nothing. Nobody goes in until a licensed electrician has confirmed the power is off."
         },
         {
           "questionText": "You press down on a timber subfloor and it moves underfoot. What is the right call?",

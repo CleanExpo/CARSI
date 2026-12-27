@@ -30,7 +30,7 @@ export function buildOrganizationSchema(input: OrganizationSchemaInput = {}): Sc
     '@type': 'EducationalOrganization',
     '@id': `${url}/#organization`,
     name,
-    alternateName: 'Centre for Australian Restoration and Standards Information',
+    alternateName: CARSI_ENTITY.longName,
     url,
     logo,
     legalName: CARSI_ENTITY.legalName,

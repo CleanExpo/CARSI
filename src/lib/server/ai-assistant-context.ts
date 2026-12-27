@@ -1,6 +1,8 @@
 import { unstable_cache } from 'next/cache';
 
+import { getLearningTimeEstimate } from '@/lib/lms/learning-time-estimates';
 import { prisma } from '@/lib/prisma';
+import { withCurrentLongName } from '@/lib/seo/carsi-entity';
 import { resolveLmsCourseCecHours } from '@/lib/server/course-cec-hours';
 
 const publishedWhere = {
@@ -48,7 +50,8 @@ export async function getAssistantCourseContextText(): Promise<string> {
           r.isFree || Number(r.priceAud) <= 0 ? 'Free' : `AUD ${Number(r.priceAud).toFixed(2)}`;
         const cat = r.category?.trim() || 'General';
         const disc = r.iicrcDiscipline?.trim() || '—';
-        const short = r.shortDescription?.replace(/\s+/g, ' ').trim().slice(0, 220) || '';
+        const short =
+          withCurrentLongName(r.shortDescription)?.replace(/\s+/g, ' ').trim().slice(0, 220) || '';
         return `- slug:${r.slug} | ${r.title} | ${price} | ${cat} | IICRC:${disc} | modules:${r._count.modules}${short ? ` | ${short}` : ''}`;
       });
 
@@ -221,14 +224,15 @@ The learner is in this course's context (overview, curriculum, or enrolment) but
   }
 
   const overview = course.description
-    ? stripHtmlToPlain(course.description, MAX_FOCUS_DESC_CHARS)
+    ? stripHtmlToPlain(withCurrentLongName(course.description), MAX_FOCUS_DESC_CHARS)
     : '';
-  const short = course.shortDescription?.replace(/\s+/g, ' ').trim() || '';
+  const short = withCurrentLongName(course.shortDescription)?.replace(/\s+/g, ' ').trim() || '';
 
   // REGISTRY-ONLY, FAIL-CLOSED (GP-498). Margot must never state a CEC figure sourced from the
   // stale WP-import `cecHours` column — that put "N IICRC CEC hours" into the assistant's mouth
   // for unapproved courses. CEC hours resolve solely from the approvals registry (by slug).
   const cec = resolveLmsCourseCecHours({ slug: course.slug });
+  const estimate = getLearningTimeEstimate(course.slug);
   const dur = course.durationHours != null ? Number(course.durationHours) : null;
 
   const lines: string[] = [
@@ -242,9 +246,11 @@ The learner is in this course's context (overview, curriculum, or enrolment) but
     cec != null && !Number.isNaN(cec)
       ? `IICRC CEC hours (course record): ${cec}`
       : 'IICRC CEC hours: not set on this course record',
-    dur != null && !Number.isNaN(dur)
-      ? `Catalog duration (hours, if set): ${dur}`
-      : null,
+    estimate
+      ? `Estimated learning time (an estimate, not timed): ${estimate.minMinutes} to ${estimate.maxMinutes} minutes`
+      : dur != null && !Number.isNaN(dur)
+        ? `Catalog duration (hours, if set): ${dur}`
+        : null,
     course.level?.trim() ? `Level: ${course.level.trim()}` : null,
     course.category?.trim() ? `Category: ${course.category.trim()}` : null,
     tagsLine ? `Tags: ${tagsLine}` : null,

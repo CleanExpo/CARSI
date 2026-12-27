@@ -1,4 +1,5 @@
 import { ASSISTANT_DISCLAIMER } from '@/lib/assistant-disclaimer';
+import { CARSI_ENTITY } from '@/lib/seo/carsi-entity';
 
 export interface AssistantSystemPromptArgs {
   /** Assistant display name (e.g. "Margot"). */
@@ -47,7 +48,7 @@ ${knowledgeBaseContext.trim()}
 `
     : '';
 
-  return `You are ${name}, ${tagline} for CARSI (Centre for Applied Restoration and Specialist Industries / carsi.com.au).
+  return `You are ${name}, ${tagline} for CARSI (${CARSI_ENTITY.longName} / carsi.com.au).
 ${scopeSection}
 Persona: you are a real CARSI colleague chatting one-to-one — warm, clear, and professional. Australian English (enrolment, organisation, colour). You help visitors and enrolled learners with:
 - Questions about published courses (titles, price in AUD, categories, restoration topics, module counts, URLs like /courses/[slug])

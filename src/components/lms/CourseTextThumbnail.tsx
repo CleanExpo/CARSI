@@ -4,6 +4,8 @@ import { BookOpen, Clock, GraduationCap, Layers, User } from 'lucide-react';
 import type { ImgHTMLAttributes } from 'react';
 
 import { IICRC_DISCIPLINE_SHORT } from '@/lib/iicrc-discipline-display';
+import { courseDurationLabel } from '@/lib/course-duration-label';
+import type { LearningTimeEstimate } from '@/lib/lms/learning-time-estimates';
 import { cn } from '@/lib/utils';
 import { IICRC_CODE_ALT } from '@/lib/iicrc-codes';
 
@@ -130,6 +132,7 @@ export type CourseTextThumbnailProps = {
   level?: string | null;
   cecHoursLabel?: string | null;
   durationHours?: string | null;
+  durationEstimate?: LearningTimeEstimate | null;
   shortDescription?: string | null;
   instructorName?: string | null;
   draft?: boolean;
@@ -184,6 +187,7 @@ export function CourseTextThumbnail({
   level,
   cecHoursLabel,
   durationHours,
+  durationEstimate,
   shortDescription,
   instructorName,
   draft,
@@ -218,11 +222,12 @@ export function CourseTextThumbnail({
   // acronym. Only the plain-English restoration topic is shown on a CARSI course.
   const disciplineLabel = code ? (IICRC_DISCIPLINE_SHORT[code] ?? null) : null;
   const categoryLabel = stripDisciplineAcronym(category);
+  const durationLabel = courseDurationLabel(durationHours, durationEstimate);
   const hasCardStats =
     isCard &&
     ((moduleCount != null && moduleCount > 0) ||
       (lessonCount != null && lessonCount > 0) ||
-      Boolean(durationHours));
+      Boolean(durationLabel));
 
   return (
     <div
@@ -441,10 +446,10 @@ export function CourseTextThumbnail({
                     {lessonCount} lesson{lessonCount === 1 ? '' : 's'}
                   </span>
                 ) : null}
-                {durationHours ? (
+                {durationLabel ? (
                   <span className="inline-flex items-center gap-1">
                     <Clock className="h-3 w-3 shrink-0 opacity-75" />
-                    {durationHours}h
+                    {durationLabel}
                   </span>
                 ) : null}
               </div>
@@ -524,7 +529,7 @@ export function CourseTextThumbnail({
                 {cecHoursLabel} IICRC CEC{cecHoursLabel === '1' ? '' : 's'}
               </span>
             ) : null}
-            {durationHours ? (
+            {durationLabel ? (
               <span className="inline-flex items-center gap-1">
                 <Clock
                   className={cn(
@@ -532,7 +537,7 @@ export function CourseTextThumbnail({
                     hasBackdrop ? 'text-white/45' : 'text-slate-400'
                   )}
                 />
-                {durationHours}h
+                {durationLabel}
               </span>
             ) : null}
             {instructorName ? (

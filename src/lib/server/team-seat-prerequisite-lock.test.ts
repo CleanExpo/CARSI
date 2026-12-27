@@ -270,9 +270,12 @@ function completePrerequisite(studentId: string) {
 
 async function openLesson(as: SessionClaims) {
   db.claims = as;
-  return getLesson(new NextRequest('https://carsi.example.test/api/lms/lessons/les-1'), {
-    params: Promise.resolve({ lessonId: 'les-1' }),
-  });
+  return getLesson(
+    new NextRequest('https://carsi.example.test/api/lms/lessons/les-1', {
+      headers: { 'x-carsi-learner-id': as.sub },
+    }),
+    { params: Promise.resolve({ lessonId: 'les-1' }) }
+  );
 }
 
 async function courseStatus(as: SessionClaims) {

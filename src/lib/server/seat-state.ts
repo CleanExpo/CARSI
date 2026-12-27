@@ -366,6 +366,29 @@ export function fulfilCheckoutInStep(
 }
 
 /**
+ * Fulfil a paid class pack: every class in one step, so the buyer gets all of them or (on any
+ * error) none and the caller retries. Each class goes through the same checkout enrolment rule as
+ * a single purchase, reversal check included, and every row carries the one session id, so a
+ * refund of that session revokes the whole pack. The payment is recorded once, against the first
+ * class, as a `self` purchase: the table's CHECK allows only self and team.
+ */
+export function fulfilCecPackInStep(
+  enrolments: readonly PreparedEnrolment[],
+  paid: CheckoutAmountPaid
+): Promise<EnrollResult[]> {
+  const [first] = enrolments;
+  if (!first || enrolments.some((e) => e.paymentReference !== first.paymentReference)) {
+    return Promise.reject(new Error('CEC_PACK_INVALID'));
+  }
+  return runSeatStateStep(async (tx) => {
+    const results: EnrollResult[] = [];
+    for (const enrolment of enrolments) results.push(await issueCheckoutEnrolment(tx, enrolment));
+    await recordCheckoutPayment(tx, first, null, paid);
+    return results;
+  });
+}
+
+/**
  * A checkout enrolment: a reversed session never issues or reactivates access, whether the
  * reversal is on the row (revoked for this very session) or only in the marker (it landed before
  * any row existed). A new paid session still reactivates a revoked row (re-purchase).
@@ -488,6 +511,11 @@ export function applyCheckoutPaymentReversal(
   const ref = checkoutSessionId.trim();
   return runSeatStateStep(async (tx) => {
     await recordCheckoutPaymentReversed(tx, ref, reason, eventTimestamp);
+    // An old dispute event that arrives after the dispute was won is ignored by the ledger, so it
+    // must not take back classes given since.
+    if (reason === 'disputed' && !(await isCheckoutSessionReversed(tx, ref))) {
+      return { revoked: 0, blocks: 0, seatsRevoked: 0 };
+    }
     const { revoked } = await revokeEnrollmentsByPaymentReference(ref, reason, eventTimestamp, tx);
     const seats =
       reason === 'refunded' ? await revokeSeatBlocksForRefund(tx, ref, eventTimestamp) : { blocks: 0, seatsRevoked: 0 };
@@ -619,6 +647,15 @@ export function applySubscriptionDisputeWon(
 ): Promise<SubscriptionReopen> {
   const id = stripeSubscriptionId.trim();
   return runReopeningSubscriptionStep(id, (tx) => clearSubscriptionDisputedReversal(tx, id, invoice));
+}
+
+/**
+ * A dispute the buyer won. They have their money back, so it is recorded as final, like a refund:
+ * nothing is owed, the admin record closes, and a late checkout event cannot open it again.
+ */
+export function applyDisputeLost(checkoutSessionId: string, eventTimestamp: Date): Promise<void> {
+  const ref = checkoutSessionId.trim();
+  return runSeatStateStep((tx) => recordCheckoutPaymentReversed(tx, ref, 'refunded', eventTimestamp));
 }
 
 /** A dispute won by the merchant: lift the dispute marker and restore the access it revoked. */

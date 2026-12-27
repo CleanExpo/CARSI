@@ -1,3 +1,5 @@
+import type { LearningTimeEstimate } from '@/lib/lms/learning-time-estimates';
+
 /** Shared shape for home featured cards and `CourseGrid` (structural match). */
 export type CourseListItem = {
   id: string;
@@ -21,6 +23,8 @@ export type CourseListItem = {
   cec_hours?: string | null;
   /** Estimated or published duration hours. */
   duration_hours?: string | null;
+  /** Estimated minutes for a word-counted course. When set, `duration_hours` is null. */
+  duration_estimate?: LearningTimeEstimate | null;
   /** Free-text keyword tags (LMS `tags` JSON column); used for catalogue tag filtering. */
   tags?: string[] | null;
 };

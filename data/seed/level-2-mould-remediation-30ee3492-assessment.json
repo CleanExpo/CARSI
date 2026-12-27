@@ -17,12 +17,12 @@
       },
       {
         "label": "Stop-and-escalate checks",
-        "description": "Every trigger answered with a reason. The 1996 build is before 2003, so asbestos is treated as possible: the plan stops before any cutting until suspect material is identified by a competent or licensed person. The vulnerable occupant is recognised and changes the plan. Because the occupant has a lung condition, the learner recommends that an independent assessor assesses the home before work starts.",
+        "description": "Every trigger answered with a reason. The 1996 build is before 31 December 2003, so asbestos is treated as possible: the plan stops before any cutting until suspect material is identified by a competent or licensed person. The vulnerable occupant is recognised and changes the plan. Because the occupant has a lung condition, the learner recommends that an independent assessor assesses the home before work starts.",
         "maxPoints": 10
       },
       {
         "label": "Scope in work order and metric",
-        "description": "Area in m², containment in m³, removal, cleaning, drying, verification and waste, in the order the work happens, with any Condition 2 assumption and its reasons stated.",
+        "description": "Area in m², containment in m³, removal, cleaning, drying, verification and waste, in the order the work happens, with any assumption about how far residue has spread, and its reasons, stated.",
         "maxPoints": 20
       },
       {

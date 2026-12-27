@@ -127,6 +127,13 @@ export function decideMembershipEntitlement(
   return { entitled: false, reason: 'unknown' };
 }
 
+/**
+ * On a database error these lookups answer "not entitled", which is right for giving access. It is
+ * wrong for taking money: a member would be charged for what they already have. A checkout passes
+ * `throwOnError` and refuses the sale instead.
+ */
+export type EntitlementLookupOptions = { throwOnError?: boolean };
+
 export interface Entitlements {
   /** True when the user may enrol in any published course without further pay. */
   hasActiveMembership: boolean;
@@ -164,7 +171,10 @@ const NOT_ENTITLED: Entitlements = {
  * per-course enrolments and Teams entitlement (E2) are separate and unaffected —
  * a lapsed member keeps every course they already enrolled in.
  */
-export async function getEntitlements(userId: string): Promise<Entitlements> {
+export async function getEntitlements(
+  userId: string,
+  options: EntitlementLookupOptions = {}
+): Promise<Entitlements> {
   if (!userId || !process.env.DATABASE_URL?.trim()) {
     return NOT_ENTITLED;
   }
@@ -189,6 +199,7 @@ export async function getEntitlements(userId: string): Promise<Entitlements> {
       cancelAtPeriodEnd: sub?.cancelAtPeriodEnd ?? false,
     };
   } catch (error) {
+    if (options.throwOnError) throw error;
     // Fail closed on any data-layer error.
     console.error('[entitlements] lookup failed, denying (fail-closed):', error);
     return NOT_ENTITLED;
@@ -304,7 +315,10 @@ const NO_TEAM_SEAT: TeamEntitlements = {
  * member may enrol in any published course. Distinct from the per-course seat
  * bundles (`LmsTeamCoursePurchase`), which remain in force independently.
  */
-export async function getTeamEntitlements(userId: string): Promise<TeamEntitlements> {
+export async function getTeamEntitlements(
+  userId: string,
+  options: EntitlementLookupOptions = {}
+): Promise<TeamEntitlements> {
   if (!userId || !process.env.DATABASE_URL?.trim()) {
     return NO_TEAM_SEAT;
   }
@@ -394,6 +408,7 @@ export async function getTeamEntitlements(userId: string): Promise<TeamEntitleme
     // (mirrors getOrgEntitlements), still fail-closed on entitlement.
     return evaluate(teamIds[0]);
   } catch (error) {
+    if (options.throwOnError) throw error;
     console.error('[entitlements] team lookup failed, denying (fail-closed):', error);
     return NO_TEAM_SEAT;
   }
@@ -432,7 +447,10 @@ const NO_ORG: OrgEntitlements = {
  * to which course category? Unlimited seats — membership alone (plus a live
  * subscription) entitles. FAILS CLOSED on any error.
  */
-export async function getOrgEntitlements(userId: string): Promise<OrgEntitlements> {
+export async function getOrgEntitlements(
+  userId: string,
+  options: EntitlementLookupOptions = {}
+): Promise<OrgEntitlements> {
   if (!userId || !process.env.DATABASE_URL?.trim()) {
     return NO_ORG;
   }
@@ -492,6 +510,7 @@ export async function getOrgEntitlements(userId: string): Promise<OrgEntitlement
 
     return NO_ORG;
   } catch (error) {
+    if (options.throwOnError) throw error;
     console.error('[entitlements] org lookup failed, denying (fail-closed):', error);
     return NO_ORG;
   }

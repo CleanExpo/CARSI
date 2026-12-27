@@ -1,0 +1,465 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-psychrometry-science-and-calculations",
+  "disclaimer": "Educational assessment. This is a CARSI course, written as original Australian training.",
+  "note": "Every question is grounded in a quoted sentence of the course's own lessons.",
+  "quizzes": [
+    {
+      "quizId": "45eaab2d-65fb-5d9e-9d3e-640e1045db07",
+      "lessonTitle": "Module 1 check",
+      "title": "Introduction to Psychrometry Science and Calculations: Module 1 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "What does the humidity ratio tell you about the air?",
+          "options": [
+            "How full the air is",
+            "How much water it carries",
+            "How warm the air feels",
+            "How fast the air moves"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "How much water is in this air?",
+          "sourceQuote": "It counts the water itself.",
+          "explanation": "The humidity ratio, in g/kg, counts the water. RH tells you how full the air is, which changes with temperature."
+        },
+        {
+          "questionText": "A sealed room warms from 18 °C to 28 °C. No water is added or removed. What happens?",
+          "options": [
+            "RH falls, g/kg stays level",
+            "RH stays level, g/kg falls",
+            "RH rises, g/kg stays level",
+            "RH falls, g/kg falls too"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "How much water is in this air?",
+          "sourceQuote": "Warm the air or cool it and the g/kg stays put.",
+          "explanation": "Warmer air has more room, so RH falls. The water has not gone anywhere, so g/kg is unchanged."
+        },
+        {
+          "questionText": "A 48 m³ lounge at 24 °C and 72% RH has about how much water in its air?",
+          "options": [
+            "Around 7.6 litres of water",
+            "Around 76 litres of water",
+            "Around 0.08 litres of water",
+            "Around 0.76 litres of water"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "How much water is in this air?",
+          "sourceQuote": "Less than a litre. Most of the water on this job is not in the air.",
+          "explanation": "56 kg of dry air at 13.5 g/kg is about 756 g, or 0.76 litres. The rest of the water is still in the building."
+        },
+        {
+          "questionText": "How do you find the dew point from a reading on the chart?",
+          "options": [
+            "Go straight down to 0%",
+            "Go straight up to 100%",
+            "Go straight left to 100%",
+            "Go straight right to 20%"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Which surface will be wet by morning?",
+          "sourceQuote": "Go straight left, because cooling the air does not change its g/kg.",
+          "explanation": "Cooling air does not remove water, so you move level to the left until the air is full."
+        },
+        {
+          "questionText": "The dew point is 18.6 °C and a slab reads 17 °C. What is happening?",
+          "options": [
+            "The slab is drying out",
+            "Water condenses on the slab",
+            "The slab will crack soon",
+            "Nothing until the slab warms"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Which surface will be wet by morning?",
+          "sourceQuote": "water condenses on it. You are causing damage, not fixing it.",
+          "explanation": "The slab is 1.6 °C below the dew point, so water from the air settles on it."
+        },
+        {
+          "questionText": "A wall corner is 1.1 °C above the dew point. What should you do?",
+          "options": [
+            "Ignore it, the corner is dry",
+            "Record it, then check next week",
+            "Remove the wall lining right away",
+            "Act now, then check it again"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Which surface will be wet by morning?",
+          "sourceQuote": "treat it as a warning. Your instruments are not perfect",
+          "explanation": "A gap of 2 °C or less is a warning. Instrument error or a cooler night could be enough to make it sweat."
+        }
+      ]
+    },
+    {
+      "quizId": "410725ae-bbb3-5576-a8c5-c66f23200131",
+      "lessonTitle": "Module 2 check",
+      "title": "Introduction to Psychrometry Science and Calculations: Module 2 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "What does a low vapour pressure deficit tell you?",
+          "options": [
+            "Little room left for water",
+            "Plenty of room for water",
+            "The material is fully dry",
+            "The meter needs new batteries"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "How hard is the air pulling?",
+          "sourceQuote": "there is little room left, because the air is humid, cold or both",
+          "explanation": "A low deficit means the air can take up little more, because it is humid, cold or both. That limits evaporation from a wet surface at the same temperature. Surface temperature and airflow matter too."
+        },
+        {
+          "questionText": "You warm a wet room but run no dehumidifier. What have you done?",
+          "options": [
+            "Removed water from the building",
+            "Lowered the dew point only",
+            "Raised the pull, removed nothing",
+            "Lowered the g/kg by half"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "How hard is the air pulling?",
+          "sourceQuote": "Warming works fast, because warm air has more room. But it removes nothing.",
+          "explanation": "Heat increases the pull, but the water stays in the building until a machine or drier outside air takes it away."
+        },
+        {
+          "questionText": "The VPD is good, the timber is as warm as the air, and its reading has not moved in two days. Where do you look?",
+          "options": [
+            "At the size of fans",
+            "At the room's air temperature",
+            "At the outside weather station",
+            "At water trapped in material"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "How hard is the air pulling?",
+          "sourceQuote": "look for water trapped behind a coating, a vinyl or a skirting",
+          "explanation": "Check that air is reaching the wet timber, then look for a coating, a covering or trapped moisture that is slowing it down."
+        },
+        {
+          "questionText": "Which figure shows how much water each kilogram of air left in the machine?",
+          "options": [
+            "Drop in RH through it",
+            "Drop in g/kg through it",
+            "Rise in temperature through it",
+            "Rise in airflow through it"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "How much water is your dehumidifier really removing?",
+          "sourceQuote": "The difference is the water left behind in the machine.",
+          "explanation": "The depression is the inlet g/kg minus the outlet g/kg. RH drops partly because the air got warmer."
+        },
+        {
+          "questionText": "Inlet 13.1 g/kg, outlet 9.2 g/kg, 575 kg of air an hour. How much water a day?",
+          "options": [
+            "About 5.4 litres each day",
+            "About 27 litres each day",
+            "About 54 litres each day",
+            "About 540 litres each day"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "How much water is your dehumidifier really removing?",
+          "sourceQuote": "It's pulling about 54 litres a day out of the air at the moment.",
+          "explanation": "The depression is 3.9 g/kg. 575 × 3.9 × 24 is about 53,800 g, or 54 litres."
+        },
+        {
+          "questionText": "The depression is 4 g/kg. What number would an imported chart in grains per pound show?",
+          "options": [
+            "28",
+            "4",
+            "0.6",
+            "400"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "How much water is your dehumidifier really removing?",
+          "sourceQuote": "One gram per kilogram is 7 grains per pound.",
+          "explanation": "Multiply g/kg by 7. 4 × 7 is 28 grains per pound."
+        }
+      ]
+    },
+    {
+      "quizId": "15c7be9f-1f0e-576c-ae00-309354e0d265",
+      "lessonTitle": "Module 3 check",
+      "title": "Introduction to Psychrometry Science and Calculations: Module 3 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "What must you compare before you open the windows?",
+          "options": [
+            "Inside RH with outside RH",
+            "Inside g/kg with outside g/kg",
+            "Inside noise with outside noise",
+            "Inside °C with outside °C"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Open the windows or keep it shut?",
+          "sourceQuote": "So compare g/kg inside with g/kg outside.",
+          "explanation": "Only the water content settles it. RH misleads because the two temperatures are different."
+        },
+        {
+          "questionText": "It is 9 °C and 79% RH outside, and 22 °C and 55% RH inside. The outside air is:",
+          "options": [
+            "wetter, so keep it shut",
+            "the same, so ignore it",
+            "drier, so it could help",
+            "unknown, so guess from RH"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Open the windows or keep it shut?",
+          "sourceQuote": "That \"damp\" winter air is far drier than the room.",
+          "explanation": "Outside is 5.6 g/kg and inside is 9.1 g/kg. The high RH only reflects the cold."
+        },
+        {
+          "questionText": "Outside air is wetter than the drying room. What do you tell the owner?",
+          "options": [
+            "Keep it closed, in writing",
+            "Open it up each night",
+            "Open one window halfway only",
+            "Do whatever feels most comfortable"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Open the windows or keep it shut?",
+          "sourceQuote": "Please keep the windows in the drying area closed. Outside air is wetter than inside.",
+          "explanation": "A clear written instruction prevents the most common setback, and it gives you a record of the advice."
+        },
+        {
+          "questionText": "The room stays at 25 °C and is sealed, but its g/kg climbs overnight. Six air movers share one dehumidifier. What is the likely cause?",
+          "options": [
+            "Far too little air movement",
+            "The meter has frozen solid",
+            "The room was sealed shut",
+            "Not enough water being removed"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Why did the humidity go up overnight?",
+          "sourceQuote": "If the first job runs faster than the second, the air fills up, the pull drops and drying stalls.",
+          "explanation": "The air movers are putting water into the air faster than one machine can take it out."
+        },
+        {
+          "questionText": "Which figure should you use to size a dehumidifier?",
+          "options": [
+            "The headline on the box",
+            "The litres its tank holds",
+            "Its litres at your conditions",
+            "The biggest number you find"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Why did the humidity go up overnight?",
+          "sourceQuote": "Use the machine's figure at your temperature and humidity, not the headline on the box.",
+          "explanation": "Headline figures are often taken at 30 °C and 80% RH. Most jobs are cooler and drier, so the machine does less."
+        },
+        {
+          "questionText": "A subfloor sits at 11 °C and the refrigerant machine keeps icing. What helps most?",
+          "options": [
+            "Warmth or a desiccant machine",
+            "Extra air movers under there",
+            "A bigger tank on it",
+            "Running it only at night"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Why did the humidity go up overnight?",
+          "sourceQuote": "A desiccant dehumidifier uses a drying material instead of a cold coil, so it copes better in the cold.",
+          "explanation": "The coil has to be colder than the dew point, so it ices in a cold space. Warm the space or change the type of machine."
+        }
+      ]
+    },
+    {
+      "quizId": "f76b2b57-7ca9-594c-b309-c51845e6838c",
+      "lessonTitle": "Final knowledge check",
+      "title": "Introduction to Psychrometry Science and Calculations: Final knowledge check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Two meters in the same still air read 72% and 68% RH. What is the right first step?",
+          "options": [
+            "Average the two readings together",
+            "Use whichever one looks better",
+            "Stop and find out why",
+            "Carry on and say nothing"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Would your readings survive a hard question?",
+          "sourceQuote": "Two that disagree tell you to stop and find out why.",
+          "explanation": "At 24 °C the gap is about 0.8 g/kg. The same 4-point error at a 40 °C outlet could overstate removal by about 26 litres a day in the worked example."
+        },
+        {
+          "questionText": "Why does a data logger with the wrong clock matter?",
+          "options": [
+            "Its battery will drain faster",
+            "It stops matching your notes",
+            "It changes the room's RH",
+            "It voids the machine's warranty"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Would your readings survive a hard question?",
+          "sourceQuote": "A logger with the wrong clock produces a graph that does not match your visit notes, and that damages the whole record.",
+          "explanation": "If the times do not line up, no one can connect a change on the graph with what you did on site."
+        },
+        {
+          "questionText": "Where should you take air readings at every visit?",
+          "options": [
+            "Work height, floor level, outside",
+            "Doorway, driveway and front gate",
+            "Middle of the room only",
+            "Beside each fan while running"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Would your readings survive a hard question?",
+          "sourceQuote": "work height in the drying zone, floor level in the drying zone, and outside",
+          "explanation": "Three places show what the room is doing, what the wet floor is doing, and what the weather could add."
+        },
+        {
+          "questionText": "What decides that a job is dry?",
+          "options": [
+            "The air feels quite comfortable",
+            "The tank stays nearly empty",
+            "The owner is happy enough",
+            "The material reaches its goal"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "How do you prove it is dry?",
+          "sourceQuote": "This is the one that decides it.",
+          "explanation": "Air readings and litres show how the drying is going. Only the material reading shows it is finished."
+        },
+        {
+          "questionText": "Where does the drying goal come from?",
+          "options": [
+            "The driest number ever recorded",
+            "The same material, left unaffected",
+            "The dehumidifier's own display panel",
+            "The neighbour's house next door"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "How do you prove it is dry?",
+          "sourceQuote": "measure the same material in an unaffected part of the same building and write that number down",
+          "explanation": "The goal is the building's own normal, measured on day one in an area the water did not reach."
+        },
+        {
+          "questionText": "Litres a day are falling but the frame has stuck at 19%. What does that suggest?",
+          "options": [
+            "Water trapped in a layer",
+            "The job is safely finished",
+            "The frame is naturally wetter",
+            "The tank needs emptying again"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "How do you prove it is dry?",
+          "sourceQuote": "The water is trapped, or it is moving out slowly from deep inside.",
+          "explanation": "Falling litres with a high, steady material reading suggests trapped water, or slow movement from deep inside. Check for both before you change the plan."
+        },
+        {
+          "questionText": "Air warms from 26 °C to 40 °C as it passes through a dehumidifier. Which reading still tells the truth about water?",
+          "options": [
+            "Its relative humidity reading",
+            "Its humidity ratio reading",
+            "Its wet bulb reading",
+            "Its air speed reading"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "How much water is your dehumidifier really removing?",
+          "sourceQuote": "Relative humidity cannot answer the question.",
+          "explanation": "RH falls because the air is hotter. The humidity ratio changes only when water is removed."
+        },
+        {
+          "questionText": "Both hallways are 24 °C. One is 90% RH and one is 50% RH. How do their pulls compare?",
+          "options": [
+            "Both pull exactly the same",
+            "The 90% air pulls more",
+            "The 50% air pulls five-fold",
+            "Neither has any pull left"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "How hard is the air pulling?",
+          "sourceQuote": "Five times the pull, at the same temperature and with the same fans.",
+          "explanation": "The deficits are 0.30 kPa and 1.49 kPa, so the drier air pulls about five times as hard."
+        },
+        {
+          "questionText": "A fan moves the same cubic metres at 1,000 m as at sea level, in air at the same temperature and RH. What happens to the kilograms it moves?",
+          "options": [
+            "It rises by about half",
+            "It stays exactly the same",
+            "It doubles every single hour",
+            "It falls by about 12%"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Why did the humidity go up overnight?",
+          "sourceQuote": "At 1,000 m, the same volume of air weighs about 12% less than at sea level.",
+          "explanation": "Air is thinner at altitude, so each cubic metre holds less of it. Check the maker's altitude figures."
+        },
+        {
+          "questionText": "You cannot warm a cold wall today. How else can you stop it sweating?",
+          "options": [
+            "Dry the air around it",
+            "Blow humid air at it",
+            "Open windows whatever the weather",
+            "Turn the dehumidifier right off"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Which surface will be wet by morning?",
+          "sourceQuote": "You had two ways to win: warm the surface or dry the air.",
+          "explanation": "Lowering the g/kg lowers the dew point until it is below the wall's temperature."
+        },
+        {
+          "questionText": "Outside air enters all day at 115 kg an hour, carrying 2.0 g/kg more than inside. What is the extra load?",
+          "options": [
+            "About 0.5 litres a day",
+            "About 55 litres a day",
+            "About 5.5 litres a day",
+            "About 550 litres a day"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Open the windows or keep it shut?",
+          "sourceQuote": "Leave them open and your dehumidifier must catch five and a half litres a day before it starts on the building.",
+          "explanation": "115 × 2.0 × 24 is 5,520 g, or 5.5 litres a day."
+        },
+        {
+          "questionText": "What belongs beside every change you make to the equipment?",
+          "options": [
+            "A photo of the van",
+            "The reason you made it",
+            "A note of the cost",
+            "The name of the insurer"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "How do you prove it is dry?",
+          "sourceQuote": "write the reason beside every change",
+          "explanation": "A dated reason lets someone else follow the decision months later without having to ask you."
+        }
+      ]
+    }
+  ]
+}

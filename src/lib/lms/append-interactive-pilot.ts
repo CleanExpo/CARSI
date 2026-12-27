@@ -1,16 +1,17 @@
 import { parseInteractiveLessonResource } from '@/lib/lms/interactive-experience-parse';
-import type { LessonResource } from '@/lib/lms/lesson-resources';
-
-/** Catalog lesson id for “Identify the hazards first” (Module 3). */
-export const WATER_DAMAGE_HAZARD_LESSON_ID = '51c6821e-1153-4319-a977-a18768e45ac7';
-
-/** Module 3 asbestos lesson — hazard-led practice anchor for fire & smoke fundamentals. */
-export const FIRE_SMOKE_ASBESTOS_LESSON_ID = '913c19c7-317d-4888-8228-bc3bacc0eefc';
-
-export const INTERACTIVE_PILOT_LESSON_IDS = new Set([
-  WATER_DAMAGE_HAZARD_LESSON_ID,
+import {
   FIRE_SMOKE_ASBESTOS_LESSON_ID,
-]);
+  INTERACTIVE_PILOT_LESSON_IDS,
+  WATER_DAMAGE_HAZARD_LESSON_ID,
+} from '@/lib/lms/interactive-lesson-ids';
+import { isInteractiveLessonResource, type LessonResource } from '@/lib/lms/lesson-resources';
+import { appendWatchListen } from '@/lib/lms/watch-listen';
+
+export {
+  FIRE_SMOKE_ASBESTOS_LESSON_ID,
+  INTERACTIVE_PILOT_LESSON_IDS,
+  WATER_DAMAGE_HAZARD_LESSON_ID,
+};
 
 const WATER_PILOT_ATTACH = {
   kind: 'interactive',
@@ -24,8 +25,11 @@ const FIRE_PILOT_ATTACH = {
   experienceId: 'fire-smoke-module-3-pilot',
 } as const;
 
-function hasInteractivePilot(resources: LessonResource[]): boolean {
-  return resources.some((r) => r.kind === 'interactive');
+/** A required scenario that is not this lesson's own neither stands in for it nor adds to it. */
+function withoutOtherRequired(resources: LessonResource[], ownId: string): LessonResource[] {
+  return resources.filter(
+    (r) => !isInteractiveLessonResource(r) || r.optional || r.experience.id === ownId
+  );
 }
 
 type InteractivePilotAttach = {
@@ -44,10 +48,13 @@ function appendPilotIfNeeded(
 ): LessonResource[] {
   if (courseSlug !== expectedCourseSlug) return resources;
   if (lessonId !== expectedLessonId) return resources;
-  if (hasInteractivePilot(resources)) return resources;
+  const kept = withoutOtherRequired(resources, attach.experienceId);
+  if (kept.some((r) => isInteractiveLessonResource(r) && r.experience.id === attach.experienceId)) {
+    return kept;
+  }
   const parsed = parseInteractiveLessonResource(attach);
-  if (!parsed) return resources;
-  return [...resources, parsed];
+  if (!parsed) return kept;
+  return [...kept, parsed];
 }
 
 /**
@@ -84,7 +91,7 @@ export function appendFireSmokeInteractivePilot(
   );
 }
 
-/** API + completion gate merge — water pilot, then fire/smoke pilot. */
+/** API + completion gate merge: watch-and-listen lessons, water pilot, then fire/smoke pilot. */
 export function mergeLessonInteractivePilots(
   courseSlug: string,
   lessonId: string,
@@ -93,7 +100,11 @@ export function mergeLessonInteractivePilots(
   return appendFireSmokeInteractivePilot(
     courseSlug,
     lessonId,
-    appendWaterDamageInteractivePilot(courseSlug, lessonId, resources)
+    appendWaterDamageInteractivePilot(
+      courseSlug,
+      lessonId,
+      appendWatchListen(courseSlug, lessonId, resources)
+    )
   );
 }
 

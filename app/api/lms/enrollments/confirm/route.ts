@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 
+import { cecPackFromSession } from '@/lib/cec-pack/pack';
+import { classAlreadyInPack } from '@/lib/server/cec-pack-fulfillment';
 import { getStripeClient } from '@/lib/api/stripe';
 import type { TaxInvoiceCheckout } from '@/lib/billing/tax-invoice';
 import { prisma } from '@/lib/prisma';
@@ -9,6 +11,7 @@ import { notifyCrmEnrollmentCreated } from '@/lib/server/crm-enrollment-notify';
 import { sendEnrollmentWelcomeEmail } from '@/lib/server/enrollment-email';
 import {
   markUnfulfilledPaymentResolved,
+  recordUnfulfilledPayment,
   PAYMENT_REVERSED,
   PAYMENT_REVERSED_BODY,
 } from '@/lib/server/payment-integrity-ledger';
@@ -70,6 +73,10 @@ export async function POST(request: NextRequest) {
       const session = await stripe.checkout.sessions.retrieve(sessionId);
       if (session.payment_status !== 'paid') {
         return NextResponse.json({ detail: 'Payment not completed' }, { status: 400 });
+      }
+      // A renewal pack has its own confirmation route.
+      if (cecPackFromSession(session.metadata)) {
+        return NextResponse.json({ detail: 'Invalid checkout session' }, { status: 400 });
       }
       const metaSlug = session.metadata?.course_slug?.trim().toLowerCase();
       if (!metaSlug) {
@@ -156,8 +163,16 @@ export async function POST(request: NextRequest) {
       amountPaid,
     });
 
+    let paidTwice = false;
     if (sessionId) {
-      await markUnfulfilledPaymentResolved(sessionId, '[enrollments/confirm]');
+      const inPack =
+        fulfilled.alreadyEnrolled && purchaseMode === 'self'
+          ? await classAlreadyInPack(claims.sub, slug, sessionId)
+          : 'no';
+      paidTwice = inPack === 'pack';
+      // 'unknown' is listed too: a payment nobody could check must not disappear.
+      if (inPack !== 'no') await recordUnfulfilledPayment(sessionId, 'fulfilment_failed');
+      if (inPack === 'no') await markUnfulfilledPaymentResolved(sessionId, '[enrollments/confirm]');
     }
 
     if (!fulfilled.alreadyEnrolled && fulfilled.enrollmentId && fulfilled.courseId) {
@@ -185,6 +200,7 @@ export async function POST(request: NextRequest) {
       already_enrolled: fulfilled.alreadyEnrolled,
       learn_url: fulfilled.redirectPath,
       team_purchase: fulfilled.kind === 'team',
+      ...(paidTwice ? { paid_twice: true } : {}),
     });
   } catch (e) {
     if (isPrerequisiteNotMetError(e)) {
