@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 
 import { PGlite } from '@electric-sql/pglite';
 
+import { lessonPassages as passages, passagesClash } from './lib/lesson-passages.mjs';
+
 const QUIZ_COURSE = 'introduction-to-water-extraction-methods';
 const QUIZ = '8298b386-793a-44ea-b490-92f09392d353';
 // Written out here, not read from the SQL, so a wrong target in both files cannot pass.
@@ -42,12 +44,6 @@ const fwd = readFileSync('db/ops/write/18-lesson-safety-corrections-set-3.sql', 
 const back = readFileSync('db/ops/write/19-revert-lesson-safety-corrections-set-3.sql', 'utf8');
 const seedFile = JSON.parse(readFileSync(`data/seed/${QUIZ_COURSE}-quiz.json`, 'utf8'));
 
-const passages = (sql) =>
-  [
-    ...sql.matchAll(
-      /\(\s*'([A-Z]\d+)',\s*'([a-z0-9-]+)',\s*'([0-9a-f-]{36})'::uuid,\s*\$t\$([\s\S]*?)\$t\$,\s*\$t\$([\s\S]*?)\$t\$\)/g
-    ),
-  ].map(([, ref, slug, module, from, to]) => ({ ref, slug, module, from, to }));
 const questionPairs = (sql) =>
   [
     ...sql.matchAll(
@@ -154,27 +150,57 @@ expect(
   TARGETS
 );
 expect(
-  '19 is the exact inverse of 10',
+  '19 is the exact inverse of 18',
   passages(back).reverse(),
   rows.map((r) => ({ ...r, from: r.to, to: r.from }))
 );
 // Files 10 and 14 run first. A passage they already replace would no longer be there for 18 to find.
-const earlier = [
-  'db/ops/write/10-lesson-safety-corrections.sql',
-  'db/ops/write/14-lesson-safety-corrections-set-2.sql',
-].flatMap((file) => passages(readFileSync(file, 'utf8')).map((r) => ({ ...r, file })));
-expect('the earlier files were read', earlier.length > 40);
+const EARLIER = [
+  ['db/ops/write/10-lesson-safety-corrections.sql', 20],
+  ['db/ops/write/14-lesson-safety-corrections-set-2.sql', 23],
+];
+const earlier = EARLIER.map(([file]) => passages(readFileSync(file, 'utf8')));
+expect(
+  'every passage in the earlier files was read',
+  earlier.map((list) => list.length),
+  EARLIER.map(([, count]) => count)
+);
+const clashes = (list) =>
+  rows.filter((r) => list.some((e) => passagesClash(e, r))).map((r) => `${r.ref} ${r.from}`);
 expect(
   '18 leaves alone every passage an earlier file has already corrected',
-  rows
-    .filter((r) =>
-      earlier.some(
-        (e) => e.module === r.module && (e.from.includes(r.from) || r.from.includes(e.from))
-      )
-    )
-    .map((r) => `${r.ref} ${r.from}`),
+  clashes(earlier.flat()),
   []
 );
+// The guard itself: each way two files can touch the same words must be caught.
+const [first] = rows;
+const words = first.from.split(' ');
+for (const [label, from] of [
+  ['the same passage', first.from],
+  ['a longer passage around it', `Before ${first.from} after`],
+  ['a shorter passage inside it', words.slice(1, -1).join(' ')],
+  ['a passage that runs into its start', `Before ${words.slice(0, -2).join(' ')}`],
+  ['a passage that runs out of its end', `${words.slice(2).join(' ')} after`],
+])
+  expect(`the overlap check catches ${label}`, clashes([{ ...first, from }]).length, 1);
+expect(
+  'the overlap check ignores the same words in another lesson',
+  clashes([{ ...first, module: uuid(999) }]),
+  []
+);
+const spaced = fwd.replace("'::uuid,", "' :: uuid ,");
+expect(
+  'other spacing in the SQL hides no passage',
+  [spaced !== fwd, passages(spaced).length],
+  [true, rows.length]
+);
+let refusedToRead = false;
+try {
+  passages(fwd.replace(/'([0-9a-f-]{36})'::uuid/, "CAST('$1' AS uuid)"));
+} catch {
+  refusedToRead = true;
+}
+expect('a passage written another way stops the check', refusedToRead);
 expect(
   '18 changes one quiz question',
   quiz.map((q) => q.ref),
