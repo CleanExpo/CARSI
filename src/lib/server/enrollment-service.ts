@@ -921,13 +921,24 @@ export async function getEnrollmentForCertificate(
   };
 }
 
+/**
+ * Records that a certificate was handed out. The issue date is the day of the completion, set once
+ * and never moved by another download: it is the date a certificate not yet downloaded already
+ * shows (`certificateIssuedDay`), so a file, the verify page and the records always agree, before
+ * and after the first download.
+ */
 export async function markCertificateIssued(enrollmentId: string): Promise<void> {
+  const row = await prisma.lmsEnrollment.findUnique({
+    where: { id: enrollmentId },
+    select: { completedAt: true },
+  });
+  if (!row?.completedAt) return;
   // Re-assert completion at MINT time (WS3 / P0-C): if a revocation webhook lands
   // between getEnrollmentForCertificate and here, the guarded updateMany is a no-op
   // so a refunded enrolment can never have its certificateIssuedAt (re)stamped.
   await prisma.lmsEnrollment.updateMany({
-    where: { id: enrollmentId, status: 'completed' },
-    data: { certificateIssuedAt: new Date() },
+    where: { id: enrollmentId, status: 'completed', certificateIssuedAt: null },
+    data: { certificateIssuedAt: row.completedAt },
   });
 }
 

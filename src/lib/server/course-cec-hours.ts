@@ -142,8 +142,9 @@ export function resolveCourseCredit({
 }
 
 /**
- * The day a certificate says it was issued. The stamp moves on every download; a certificate not
- * downloaded yet is dated by its latest completion.
+ * The day a certificate says it was issued. The first download stores the completion it was issued
+ * for (`markCertificateIssued`) and later ones leave it alone, so this gives the same day before and
+ * after. Rows stamped by older code keep the time of their last download.
  */
 export function certificateIssuedDay(enrollment: {
   certificateIssuedAt?: Date | null;

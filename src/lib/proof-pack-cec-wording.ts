@@ -18,7 +18,7 @@ export const APPROVED_CEC_BY_DISCIPLINE_HEADING = `${APPROVED_FOR_IICRC_CECS_LAB
 
 /**
  * A record's dates, each named. The completion comes first because it earned any hours shown; the
- * issue date moves on every certificate download, so on its own it can fall after an approval ended.
+ * issue date can be a later completion's, so on its own it can fall after an approval ended.
  */
 export function proofPackDates(
   row: Pick<ProofPackCredentialRow, 'completed_date' | 'completed_again_date' | 'issued_date'>

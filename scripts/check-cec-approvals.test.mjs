@@ -5,7 +5,6 @@
  * (or coercible-to-positive) catalogue cecHours without an approved registry entry MUST fail.
  */
 import { execFileSync } from 'node:child_process';
-import { createServer } from 'node:http';
 
 import {
   findChangedCecHistory,
@@ -157,6 +156,8 @@ expect(
     ['an archived window with only its hours changed', reg(second, [first]), reg(second, [{ ...first, approvedHours: 2 }]), true],
     ['an archived window dropped at the next renewal', reg(second, [first]), reg(third, [second]), true],
     ['the middle of three windows dropped', reg(third, [first, second]), reg(third, [first]), true],
+    ['an approval older than the first one added in front', reg(first), reg(first, [{ ...first, approvedAt: '2020-01-01', expiresAt: '2021-01-01' }]), true],
+    ['an approval older than an archived first one', reg(second, [first]), reg(second, [{ ...first, approvedAt: '2020-01-01', expiresAt: '2021-01-01' }, first]), true],
     ['an expiry stretched instead of renewed', reg(first), reg({ ...first, expiresAt: '2030-01-18' }), true],
     ['a window cut back to a date already passed', reg(first), reg(pending, [{ ...first, expiresAt: '2026-06-01' }], 'not_submitted'), true],
     ['a status change that drops the window', reg(first), reg(pending, null, 'not_submitted'), true],
@@ -172,19 +173,12 @@ expect(
 {
   const root = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim();
   const head = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
-  let reply = '';
-  const server = createServer((_req, res) => res.end(reply)).listen(0, '127.0.0.1');
-  await new Promise((resolve) => server.once('listening', resolve));
-  const read = (body) => {
-    reply = body;
-    const url = `http://127.0.0.1:${server.address().port}`;
-    return readLiveRegistry(root, 'data/seed/cec-approvals.json', url);
-  };
+  const read = (body) =>
+    readLiveRegistry(root, 'data/seed/cec-approvals.json', async () => new Response(body));
   const live = await read(JSON.stringify({ build: { commit: head } }));
   expect('live: the register of the live commit is read', live?.registry.approvals.length > 0);
   expect('live: a page that is not JSON gives nothing', (await read('<html>')) === null);
   expect('live: a commit that is not a commit gives nothing', (await read('{"build":{"commit":"main"}}')) === null);
-  server.close();
 }
 
 if (failed > 0) {

@@ -22,7 +22,7 @@ export type ProofPackCredentialRow = {
   completed_date: CertificateDay;
   /** A later completion of the same course, when there was one. It does not change the credit. */
   completed_again_date?: CertificateDay;
-  /** When the certificate was last issued; it moves on every download. */
+  /** When the certificate was issued. Later downloads do not move it. */
   issued_date: CertificateDay;
   verification_url: string;
   /** Reference material cited by the course; empty when it cites none. */

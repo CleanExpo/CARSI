@@ -67,8 +67,13 @@ vi.mock('@/lib/prisma', () => {
         findUnique: enrolmentIfCompleted,
         findFirst: enrolmentIfCompleted,
         findMany: async (args?: { select?: Row }) => [pick(h.enrolment, args)],
-        update: async () => h.enrolment,
-        updateMany: async () => ({ count: 0 }),
+        update: async ({ data }: { data: Row }) => Object.assign(h.enrolment, data),
+        /** Keeps what is written, and only when every condition matches, as the database would. */
+        updateMany: async ({ where, data }: { where: Row; data: Row }) => {
+          const matches = Object.entries(where).every(([k, v]) => h.enrolment[k] === v);
+          if (matches) Object.assign(h.enrolment, data);
+          return { count: matches ? 1 : 0 };
+        },
       },
       lmsIicrcCecSubmission: {
         findUnique: async (args?: { include?: { enrollment?: { select?: Row } } }) =>
@@ -157,6 +162,8 @@ import { getRenewalSummaryForStudent, getRenewalYearRecapForStudent } from './re
 const ID = '00000000-0000-4000-8000-000000000001';
 const NOW = new Date('2027-03-15T12:00:00Z');
 const SLUG = 'course-x';
+/** Different from every completion, so a certificate that swaps its two dates is caught. */
+const ISSUED = '1 March 2027';
 
 const FIRST = {
   approvedHours: 1,
@@ -231,17 +238,20 @@ function enrol(entry: CecApprovalEntry, first: string | null, latest: string) {
 const request = (path: string) => new NextRequest(`https://carsi.com.au${path}`);
 const params = { params: Promise.resolve({ enrollmentId: ID }) };
 
-/** What a printed certificate says: its completion date and its CEC hours (0 when it states none). */
+/** What a printed certificate says: both its dates and its CEC hours (0 when it states none). */
 function printed(input: Row | undefined) {
   const text = renderToStaticMarkup(
     <CertificateArt
       logoSrc="data:,"
       {...(input as Omit<ComponentProps<typeof CertificateArt>, 'logoSrc'>)}
     />
-  ).replace(/<[^>]+>/g, ' ');
+  )
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ');
   return {
     hours: Number(text.match(/(\d+) IICRC CEC hour/)?.[1] ?? 0),
-    date: input?.completedDate,
+    date: dateAfter('Completed', text),
+    issued: dateAfter('Date issued', text),
   };
 }
 
@@ -249,7 +259,9 @@ async function certificateFrom(make: () => Promise<unknown>) {
   h.certificates.length = 0;
   await make();
   expect(h.certificates).toHaveLength(1);
-  return printed(h.certificates[0]);
+  const { issued, ...rest } = printed(h.certificates[0]);
+  expect(issued).toBe(ISSUED);
+  return rest;
 }
 
 /** The text a reader sees on a page. */
@@ -340,8 +352,11 @@ function adminPage() {
   const text = page(
     <AdminUserDetailClient user={progress} roleNames={['student']} catalogCourses={[]} />
   );
+  // The badge beside the course name. A course that earned nothing must show no badge, not "0 CEC".
+  const badge = text.match(/(\S+) CEC Course title/);
+  expect(badge?.[1]).not.toBe('0');
   return {
-    hours: progress.enrollments[0].resolvedCecHours ?? 0,
+    hours: badge ? Number(badge[1]) : 0,
     date: dateAfter('finished', text),
   };
 }
@@ -376,6 +391,7 @@ const all = <T,>(surfaces: Record<string, unknown>, value: T) =>
 
 describe('every surface states the same credit, from the same date', () => {
   beforeEach(() => {
+    h.emails.length = 0;
     vi.useFakeTimers({ now: NOW, toFake: ['Date'] });
     vi.stubEnv('DATABASE_URL', 'postgresql://synthetic.invalid/test');
     vi.stubEnv('NEXT_PUBLIC_API_URL', '');
@@ -433,7 +449,7 @@ describe('every surface states the same credit, from the same date', () => {
         hours,
         date,
         again: first && first !== latest ? '19 January 2027' : null,
-        attached: { hours, date },
+        attached: { hours, date, issued: ISSUED },
       });
       expect(h.submission).toMatchObject({ status: 'sent', cecHours: hours });
     } else {
@@ -443,6 +459,41 @@ describe('every surface states the same credit, from the same date', () => {
         failureReason: 'course_not_cec_eligible',
         cecHours: null,
       });
+    }
+  });
+
+  it('a first download, or a submission, never changes the issue date anyone sees', async () => {
+    const latest = '19 January 2027';
+    const verifyPage = async () => {
+      const json = await getPublicCredentialJson(ID, 'https://carsi.com.au');
+      return dateAfter(
+        'Date issued',
+        page(<CredentialVerificationPageContent credential={json!} credentialId={ID} />)
+      );
+    };
+    const download = async () => {
+      h.certificates.length = 0;
+      expect((await learnerCertificate(request('/certificate'), params)).status).toBe(200);
+      return printed(h.certificates[0]).issued;
+    };
+    const adminDownload = async () => {
+      h.certificates.length = 0;
+      const res = await adminCertificate(request('/certificate?studentId=learner'), params);
+      expect(res.status).toBe(200);
+      return printed(h.certificates[0]).issued;
+    };
+    const attachment = async () => (await submit()).attached?.issued;
+    for (const issue of [download, adminDownload, attachment]) {
+      enrol(original, JAN_17, JAN_19);
+      h.enrolment.certificateIssuedAt = null;
+      expect(await verifyPage()).toBe(latest);
+      expect(await issue()).toBe(latest);
+      expect(h.enrolment.certificateIssuedAt).toEqual(new Date(JAN_19));
+      expect(await verifyPage()).toBe(latest);
+      vi.setSystemTime(new Date('2027-04-20T12:00:00Z'));
+      expect(await download()).toBe(latest);
+      expect(await verifyPage()).toBe(latest);
+      vi.setSystemTime(NOW);
     }
   });
 

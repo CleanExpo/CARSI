@@ -25,6 +25,9 @@ const RULES: { what: string; pattern: RegExp; allowed: string[] }[] = [
   {
     // Latest-only or first-only is as wrong as choosing between them, and each file that turns an
     // instant into a date can pick a different time zone. `completedDay` is the date to print.
+    // This catches the direct form only. It cannot follow a date copied to a local variable first,
+    // and is not meant to: `CertificateDay` (the type pages must be given) and the pages rendered in
+    // `cec-credit-surfaces.test.tsx` are what prove the printed date. Do not extend the pattern.
     what: 'prints a completion instant',
     pattern:
       /ompleted(At|On)\b[)!?]*\s*\??\.\s*to\w*String\b|\b(format\w*|new Date|String|certificateDay)\([^()]*ompleted(At|On)\b/,

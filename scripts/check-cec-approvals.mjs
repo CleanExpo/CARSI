@@ -240,6 +240,17 @@ export function findChangedCecHistory(baseRegistry, registry, now = new Date()) 
 
   for (const baseEntry of baseRegistry?.approvals ?? []) {
     const windows = recordedWindows(current.get(norm(baseEntry?.slug)));
+    // Certificates from before the first recorded approval keep its hours (`before-register` in
+    // resolveCourseCredit). An older approval added in front moves that boundary and changes them.
+    const starts = (list) => list.map((w) => Date.parse(w.approvedAt)).filter(Number.isFinite);
+    const firstStart = Math.min(...starts(recordedWindows(baseEntry)));
+    if (starts(windows).some((from) => from < firstStart)) {
+      errors.push(
+        `"${baseEntry.slug}": an approval older than the first one on record was added. Certificates ` +
+          'from before the first approval keep its hours, so this would change what they say. ' +
+          'Change resolveCourseCredit to protect them before recording it.'
+      );
+    }
     for (const old of recordedWindows(baseEntry)) {
       const kept = windows.some((w) => {
         const same =
@@ -303,9 +314,11 @@ function readBaseRegistry(root, path) {
 }
 
 /** The register in the commit the live site says it is running, or null when that cannot be read. */
-export async function readLiveRegistry(root, path, url = 'https://carsi.com.au/api/health') {
+export async function readLiveRegistry(root, path, get = fetch) {
   try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(15_000) });
+    const res = await get('https://carsi.com.au/api/health', {
+      signal: AbortSignal.timeout(15_000),
+    });
     const commit = (await res.json())?.build?.commit;
     if (!/^[a-f0-9]{40}$/.test(commit ?? '')) return null;
     const git = (...args) =>

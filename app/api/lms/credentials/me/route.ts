@@ -57,7 +57,7 @@ export async function GET(request: NextRequest) {
       iicrc_discipline: e.course.iicrcDiscipline,
       cec_hours: credit.earnedHours ?? 0,
       cppp40421_unit_code: null as string | null,
-      // The completion that earned `cec_hours`; `issued_date` moves on every certificate download.
+      // The completion that earned `cec_hours`; `issued_date` can be later.
       completed_date: credit.completedDay!,
       issued_date: certificateIssuedDay(e)!,
       // Must be the PUBLIC verify page. This field exists to be handed to a third

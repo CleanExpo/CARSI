@@ -15,7 +15,7 @@ import { type CertificateDay, formatCertificateDay } from '@/lib/certificate/cer
 import { type CourseCredit, resolveCourseCredit } from '@/lib/server/course-cec-hours';
 import { sendEmail } from '@/lib/server/email';
 import { isRevokedStatus } from '@/lib/server/enrollment-access';
-import { syncEnrollmentCompletion } from '@/lib/server/enrollment-service';
+import { markCertificateIssued, syncEnrollmentCompletion } from '@/lib/server/enrollment-service';
 import {
   getIicrcCecSubmissionEmail,
   isIicrcCecAutoSubmitEnabled,
@@ -411,10 +411,7 @@ export async function processIicrcCecSubmissionForEnrollment(
       data: { emailTextBody: textBody, emailHtmlBody: htmlBody },
     });
 
-    await prisma.lmsEnrollment.update({
-      where: { id: enrollment.id },
-      data: { certificateIssuedAt: new Date() },
-    });
+    await markCertificateIssued(enrollment.id);
 
     const sentAt = new Date();
     const iicrcResult = await sendEmail({

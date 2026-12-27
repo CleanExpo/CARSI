@@ -76,7 +76,7 @@ export async function getPublicCredentialJson(
     issued_date: certificateIssuedDay(row)!,
     issuing_organisation: 'CARSI Learning',
     verification_url: `${origin.replace(/\/$/, '')}/verify/credential/${row.id}`,
-    // The completion itself. `issued` moves every time the certificate is downloaded.
+    // The first completion. `issued_date` belongs to the latest one, or to an older download.
     completed_at: credit.completedDay!,
     ...(credit.completedAgainDay ? { completed_again_at: credit.completedAgainDay } : {}),
     discipline: row.course.iicrcDiscipline ?? undefined,
