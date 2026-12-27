@@ -1,0 +1,30 @@
+name: life-safety-reading-list
+on:
+  pull_request:
+    paths:
+      - 'data/seed/**'
+      - 'data/courses/**'
+      - 'public/courses/**'
+      - 'db/ops/write/**'
+      - 'src/lib/lms/**'
+      - 'scripts/life-safety-reading-list*.mjs'
+      - '.github/workflows/life-safety-reading-list.yml'
+permissions:
+  contents: read
+jobs:
+  reading-list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: node --test scripts/life-safety-reading-list.test.mjs
+      # A green tick means the list was made, not that anyone has read it or that the text is safe.
+      - name: List the passages a person must read
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: node scripts/life-safety-reading-list.mjs --base "$BASE_SHA"
