@@ -1,22 +1,32 @@
 'use client';
 
 import { X } from 'lucide-react';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { useCallback, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { useCallback, useEffect, useState } from 'react';
 
 export function MemberWelcomeBanner() {
-  const searchParams = useSearchParams();
   const router = useRouter();
-  const showInitially = searchParams.get('welcome') === '1';
-  const [visible, setVisible] = useState(showInitially);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem('carsi-member-hq-welcome') === '1') {
+        setVisible(true);
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
 
   const dismiss = useCallback(() => {
     setVisible(false);
-    const next = new URLSearchParams(searchParams.toString());
-    next.delete('welcome');
-    const q = next.toString();
-    router.replace(q ? `/dashboard/membership?${q}` : '/dashboard/membership', { scroll: false });
-  }, [router, searchParams]);
+    try {
+      sessionStorage.removeItem('carsi-member-hq-welcome');
+    } catch {
+      // ignore
+    }
+    router.replace('/dashboard/membership', { scroll: false });
+  }, [router]);
 
   if (!visible) return null;
 
