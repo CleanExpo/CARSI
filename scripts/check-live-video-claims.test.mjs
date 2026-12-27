@@ -76,7 +76,14 @@ test('videos are found in tags, JSON-LD, Next.js data and YouTube embeds', () =>
     <script>"https:\\u002F\\u002Fh.example\\u002Fc.webm"</script>
     <iframe src="https://www.youtube-nocookie.com/embed/abcdefghijk?rel=0"></iframe><video src="/videos/d.mp4"></video>`;
   assert.deepEqual(findVideoUrls(html, 'https://carsi.com.au/courses/x').map(videoKey).sort(),
-    ['a', 'b', 'c', 'd', 'youtube:abcdefghijk']);
+    ['carsi.com.au/d', 'h.example/b', 'h.example/c', 'res.cloudinary.com/x/a', 'youtube:abcdefghijk']);
+});
+
+test('a video file keeps its key through versions and transformations, but not on another host or account', () => {
+  const key = videoKey(`${HOST}/v1/a.mp4`);
+  assert.equal(videoKey(`${HOST}/q_auto,w_640/v9/folder/a.webm?x=1`), key);
+  assert.notEqual(videoKey('https://res.cloudinary.com/other/video/upload/v1/a.mp4'), key);
+  assert.notEqual(videoKey('https://example.org/a.mp4'), key);
 });
 
 // One way of writing each kind of link, and every way a page can escape it.
@@ -105,18 +112,22 @@ const CLEAR = 'ivoWtiCSDx8';
 const UNKNOWN = 'abcdefghijk';
 
 /** Run the real daily check against a one-page site, with a clear video always on the page. */
-async function runLive(t, body) {
+async function runLive(t, body, extraPages = {}) {
   const pages = {
     '/sitemap.xml': '<urlset><url><loc>https://site.test/courses/x</loc></url></urlset>',
     '/courses/x': `<iframe src="https://www.youtube-nocookie.com/embed/${CLEAR}"></iframe>${body}`,
+    ...extraPages,
   };
   const lines = [];
   t.mock.method(globalThis, 'fetch', async (url) => new Response(pages[new URL(url).pathname]));
   t.mock.method(console, 'log', () => {});
   t.mock.method(console, 'error', (line) => lines.push(line));
-  const code = await main(['--live', 'https://site.test']);
-  t.mock.restoreAll();
-  return { code, errors: lines.join('\n') };
+  try {
+    const code = await main(['--live', 'https://site.test']);
+    return { code, errors: lines.join('\n') };
+  } finally {
+    t.mock.restoreAll();
+  }
 }
 
 test('the planted videos are what the live test says they are', () => {
@@ -142,4 +153,42 @@ test('the daily check fails on a bad link however it is written, beside a clear 
 test('the daily check fails on an unreviewed Vimeo video, and ignores links to a channel', async (t) => {
   assert.equal((await runLive(t, '<iframe src="https://player.vimeo.com/video/123456789?h=a"></iframe>')).code, 1);
   assert.equal((await runLive(t, '<a href="https://www.youtube.com/@carsi">x</a><a href="https://vimeo.com/carsi">x</a>')).code, 0);
+});
+
+test('no link in a list hides another, whichever comes first', async (t) => {
+  const file = 'https://example.org/new.mp4';
+  for (const [form, link] of Object.entries(LINKS)) {
+    for (const separator of [',', ';', '|', ', ']) {
+      for (const list of [[link(WITHHELD), link(CLEAR)], [link(CLEAR), link(WITHHELD)]]) {
+        const { code, errors } = await runLive(t, `<div data-videos="${list.join(separator)}"></div>`);
+        assert.equal(code, 1, `${form}, ${separator}`);
+        assert.match(errors, new RegExp(`WITHHELD.*${WITHHELD}`), `${form}, ${separator}`);
+      }
+      for (const list of [[link(CLEAR), file], [file, link(CLEAR)], [link(CLEAR), '/videos/new one.mp4'.replace(' ', '%20')]]) {
+        const { errors } = await runLive(t, `<div data-videos="${list.join(separator)}"></div>`);
+        assert.match(errors, /NOT REVIEWED.*new/, `${form}, ${separator}, file`);
+      }
+    }
+  }
+});
+
+test('a link that names two videos is never clear', async (t) => {
+  for (const [first, second] of [[WITHHELD, CLEAR], [CLEAR, WITHHELD]]) {
+    for (const link of [`watch?v=${first}&v=${second}`, `watch?v=${first}&amp;v=${second}`, `embed/${first}?v=${second}`]) {
+      assert.equal((await runLive(t, `<a href="https://www.youtube.com/${link}">x</a>`)).code, 1, link);
+    }
+  }
+});
+
+test('a child sitemap that is not a sitemap stops the check', async (t) => {
+  const index = {
+    '/sitemap.xml':
+      '<sitemapindex><sitemap><loc>https://site.test/a.xml</loc></sitemap><sitemap><loc>https://site.test/b.xml</loc></sitemap></sitemapindex>',
+    '/a.xml': '<urlset><url><loc>https://site.test/courses/x</loc></url></urlset>',
+  };
+  await assert.rejects(
+    runLive(t, '', { ...index, '/b.xml': '<!doctype html><title>Back soon</title>' }),
+    /not a sitemap: https:\/\/site\.test\/b\.xml/
+  );
+  assert.equal((await runLive(t, '', { ...index, '/b.xml': index['/a.xml'] })).code, 0);
 });

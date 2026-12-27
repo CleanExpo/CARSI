@@ -3,8 +3,9 @@
  * (src/lib/video/course-video-claims.ts) and the daily guard
  * (scripts/check-live-video-claims.mjs) both use it, so they cannot disagree.
  */
-const YOUTUBE =
-  /(?:youtube(?:-nocookie)?\.com\/(?:watch\/?\?(?:[^#]*[&;])?v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/)([\w-]{11})/i;
+const YOUTUBE_HOST = /(?:youtube(?:-nocookie)?\.com|youtu\.be)\//i;
+const YOUTUBE_PATH = /(?:youtube(?:-nocookie)?\.com\/(?:embed|shorts|live|v)|youtu\.be)\/([\w-]{11})/i;
+const YOUTUBE_WATCH = /[?&;]v=([\w-]{11})/gi;
 const VIMEO = /vimeo\.com\/(?:[\w-]+\/)*(\d{6,})/i;
 
 /** Undo HTML, JSON and JavaScript escaping, so an address reads the same wherever it was written. */
@@ -25,18 +26,30 @@ export function decodeEscapes(text) {
 const ENTITIES = { quot: '"', apos: "'", lt: '<', gt: '>', equals: '=', sol: '/', quest: '?', amp: '&' };
 
 /**
- * A YouTube or Vimeo id, or the file name without its extension. Host, version, transformation
- * and query differences do not make the same recording look like a different one.
+ * A YouTube or Vimeo id, or for a file: its host, its Cloudinary account and its name without the
+ * extension. Version, transformation and query differences do not make the same recording look
+ * like a different one, and the same file name on another host is not the same recording.
+ *
+ * A YouTube link that names two different videos is `youtube:ambiguous`, which no review can clear.
  *
  * @param {string} url
  * @returns {string}
  */
 export function videoKey(url) {
   const value = decodeEscapes(url).trim();
-  const youtube = value.match(YOUTUBE);
-  if (youtube) return `youtube:${youtube[1]}`;
-  const vimeo = value.match(VIMEO);
+  const [address] = value.split('#');
+  if (YOUTUBE_HOST.test(address)) {
+    const ids = new Set([...address.matchAll(YOUTUBE_WATCH)].map((match) => match[1]));
+    const path = address.match(YOUTUBE_PATH);
+    if (path) ids.add(path[1]);
+    if (ids.size > 1) return 'youtube:ambiguous';
+    if (ids.size === 1) return `youtube:${[...ids][0]}`;
+  }
+  const vimeo = address.match(VIMEO);
   if (vimeo) return `vimeo:${vimeo[1]}`;
-  const file = value.split(/[?#]/)[0].split('/').pop() ?? '';
-  return file.replace(/\.[a-z0-9]+$/i, '').toLowerCase();
+  const [path] = address.split('?');
+  const name = (path.split('/').pop() ?? '').replace(/\.[a-z0-9]+$/i, '');
+  const host = path.match(/^(?:https?:)?\/\/(?:www\.)?([^/]+)/i)?.[1] ?? '';
+  const account = /^res\.cloudinary\.com$/i.test(host) ? `/${path.split('/')[3] ?? ''}` : '';
+  return name && `${host}${account}/${name}`.toLowerCase();
 }

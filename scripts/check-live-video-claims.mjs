@@ -19,9 +19,12 @@ import { readFile } from 'node:fs/promises';
 import { decodeEscapes, videoKey } from '../src/lib/video/video-key.mjs';
 import { isEntryPoint } from './lib/is-entry-point.mjs';
 
-const FILE = /(?:https?:\/\/[^"'\s<>\\)]+?|\/[\w\-./]+?)\.(?:mp4|webm|m3u8|mov)\b/gi;
-// The lookahead lets addresses that run together (a comma list, say) each be read from their own host.
-const HOSTED = /(?=((?:youtube(?:-nocookie)?\.com|youtu\.be|vimeo\.com)\/[^\s"'<>\\`]*))/gi;
+// Every address ends where the next one starts, so in a list no link can hide another.
+const HOST = String.raw`(?:youtube(?:-nocookie)?\.com|youtu\.be|vimeo\.com)\/`;
+const NEXT = String.raw`(?!https?:|(?:[\w-]+\.)*${HOST})`;
+const CHAR = String.raw`(?:${NEXT}[^"'\s<>\\)])`;
+const FILE = new RegExp(String.raw`(?:https?:\/\/|\/)${CHAR}+?\.(?:mp4|m4v|webm|m3u8|mov)\b`, 'gi');
+const HOSTED = new RegExp(String.raw`${HOST}(?:${NEXT}[^\s"'<>\\])*`, 'gi');
 
 /**
  * Every video address anywhere in a page, including inside JSON-LD and Next.js data. Whole
@@ -32,7 +35,7 @@ export function findVideoUrls(html, page) {
   const text = decodeEscapes(html);
   const urls = new Set();
   for (const m of text.matchAll(FILE)) urls.add(new URL(m[0], page).href);
-  for (const [, address] of text.matchAll(HOSTED)) {
+  for (const [address] of text.matchAll(HOSTED)) {
     if (/^(?:youtube|vimeo):/.test(videoKey(address))) urls.add(`https://${address}`);
   }
   return [...urls];
@@ -109,6 +112,8 @@ async function collectLive(base) {
     const locations = [...xml.matchAll(/<loc\b[^>]*>\s*([^<]+?)\s*<\/loc>/gi)].map(
       (m) => new URL(m[1].replace(/&amp;/g, '&'), url).href
     );
+    // A maintenance page can answer 200. Reading it as an empty sitemap would skip its pages.
+    if (!/<(?:sitemapindex|urlset)\b/i.test(xml)) throw new Error(`not a sitemap: ${url}`);
     if (/<sitemapindex\b/i.test(xml)) for (const location of locations) await readSitemap(location);
     else for (const location of locations) if (new URL(location).origin === base.origin) pages.add(location);
   };

@@ -51,6 +51,8 @@ describe('course trailer embed', () => {
     'https://www.youtube.com/watch?v=ivoWtiCSDx8',
     'https://youtu.be/ivoWtiCSDx8',
     'https://www.youtube.com/shorts/ivoWtiCSDx8',
+    'https://www.youtube.com/watch?app=desktop&v=ivoWtiCSDx8',
+    'https://www.youtube-nocookie.com/embed/ivoWtiCSDx8?rel=0',
   ])('embeds %s from youtube-nocookie.com', (url) => {
     const srcs = iframeSrcs(url);
     expect(srcs).toHaveLength(1);

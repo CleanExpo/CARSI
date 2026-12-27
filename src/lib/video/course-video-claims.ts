@@ -12,14 +12,25 @@
  * `scripts/check-live-video-claims.mjs` checks the live pages daily.
  */
 import ledgerJson from '../../../data/video/course-video-claims.json';
+import { getCurrentCecApproval } from '@/lib/seed/cec-approvals';
 import { videoKey } from './video-key.mjs';
 
-const clear = new Set(
-  ledgerJson.videos
-    .filter((video) => video.verdict === 'clear')
-    .flatMap((video) => video.urls.map(videoKey))
+export type VideoReview = { slug: string; verdict: string; cecHoursShown: number | null };
+
+const reviews = new Map<string, VideoReview>(
+  ledgerJson.videos.flatMap((video) => video.urls.map((url) => [videoKey(url), video] as const))
 );
 
+/**
+ * Cleared, and any credit number it shows is still the approved one. An approval can lapse after
+ * the review, and the video must then stop showing without waiting for a release.
+ */
+export function isReviewInForce(review: VideoReview | undefined, now: Date = new Date()): boolean {
+  if (review?.verdict !== 'clear') return false;
+  if (review.cecHoursShown === null) return true;
+  return getCurrentCecApproval(review.slug, now)?.approvedHours === review.cecHoursShown;
+}
+
 export function isClearedCourseVideo(url: string): boolean {
-  return clear.has(videoKey(url));
+  return isReviewInForce(reviews.get(videoKey(url)));
 }

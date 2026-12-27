@@ -6,8 +6,9 @@ vi.mock('@/lib/server/course-prerequisites', () => ({ listCoursePrerequisiteLink
 
 import ledger from '../../../data/video/course-video-claims.json';
 import { getPublishedCourseDetailBySlugFromDatabase } from '@/lib/server/public-courses-list';
+import { getCecApprovalEntries } from '@/lib/seed/cec-approvals';
 import { projectLearnerCourseMeta } from '@/lib/lms/learner-course-meta';
-import { isClearedCourseVideo } from './course-video-claims';
+import { isClearedCourseVideo, isReviewInForce } from './course-video-claims';
 
 const withheld = ledger.videos.filter((v) => v.verdict === 'withheld');
 const clear = ledger.videos.filter((v) => v.verdict === 'clear');
@@ -74,6 +75,29 @@ describe('course videos on public pages', () => {
       'https://www.youtube.com/shorts/ivoWtiCSDx8',
     ]) expect(isClearedCourseVideo(url), url).toBe(true);
     expect(isClearedCourseVideo('')).toBe(false);
+  });
+
+  it('a link that names two videos, or a copy of the name on another host, is not cleared', () => {
+    for (const url of [
+      'https://www.youtube.com/watch?v=2Q2ZKFMMMKc&v=ivoWtiCSDx8',
+      'https://www.youtube.com/watch?v=ivoWtiCSDx8&v=2Q2ZKFMMMKc',
+    ]) expect(isClearedCourseVideo(url), url).toBe(false);
+    const file = clear.flatMap((v) => v.urls).find((url) => /\.mp4$/.test(url))!;
+    expect(isClearedCourseVideo(file)).toBe(true);
+    expect(isClearedCourseVideo(`https://example.org/${file.split('/').pop()}`)).toBe(false);
+  });
+
+  it('a video that shows a credit number stops showing when that approval lapses or differs', () => {
+    const { slug, approvedHours, expiresAt } = getCecApprovalEntries().find(
+      (entry) => entry.status === 'approved' && entry.expiresAt && entry.approvedHours
+    )!;
+    const lapses = Date.parse(expiresAt!);
+    const review = { slug, verdict: 'clear', cecHoursShown: approvedHours! };
+    expect(isReviewInForce(review, new Date(lapses - 1))).toBe(true);
+    expect(isReviewInForce(review, new Date(lapses))).toBe(false);
+    expect(isReviewInForce({ ...review, cecHoursShown: approvedHours! + 1 }, new Date(lapses - 1))).toBe(false);
+    expect(isReviewInForce({ ...review, cecHoursShown: null }, new Date(lapses))).toBe(true);
+    expect(isReviewInForce({ ...review, verdict: 'withheld' }, new Date(lapses - 1))).toBe(false);
   });
 
   it('no trailer address reaches a learner with the course data', () => {

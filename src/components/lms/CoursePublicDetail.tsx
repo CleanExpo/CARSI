@@ -20,6 +20,7 @@ import type { LearningTimeEstimate } from '@/lib/lms/learning-time-estimates';
 import { approvedCecHours } from '@/lib/courses/course-credential-copy';
 import { CARSI_CREDENTIAL_STATEMENT } from '@/components/seo/JsonLd';
 import type { DesignationDefinition } from '@/lib/designations/registry';
+import { videoKey } from '@/lib/video/video-key.mjs';
 
 /** The "Earns N IICRC CEC hour(s)" label, pluralised, from the resolved approval hours. */
 export function cecEarnsLabel(cecHours: string): string {
@@ -59,11 +60,10 @@ export type CoursePublicDetailModel = {
   prerequisites?: { slug: string; title: string }[];
 };
 
+/** Reads the link with the rule that cleared it, so what plays is the video that was reviewed. */
 function youtubeEmbed(url: string): string | null {
-  const m = url.match(
-    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/
-  );
-  return m ? `https://www.youtube-nocookie.com/embed/${m[1]}?rel=0&modestbranding=1` : null;
+  const id = videoKey(url).match(/^youtube:([\w-]{11})$/)?.[1];
+  return id ? `https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1` : null;
 }
 
 function Pill({ children }: { children: string }) {
