@@ -242,7 +242,9 @@ describe('current repository truth', () => {
     expect(new Set(surfaceSlugs).size).toBe(24);
     expect(readdirSync(cardsDirectory).filter((name) => name.endsWith('.json'))).toHaveLength(80);
     expect(Object.keys(cardsIndex)).toHaveLength(80);
-    expect(cecApprovals).toHaveLength(38);
+    // 38 on the founder's list of 27/08/2026. A hold or a renewal keeps its entry; a course approved
+    // since then adds one (src/lib/seed/cec-approvals.test.ts checks that none of the 38 is lost).
+    expect(cecApprovals.length).toBeGreaterThanOrEqual(38);
     // Cards may lead the llms.txt surface. These slugs are live courses on the sitemap that
     // llms.txt does not list, so they carry a card (page metadata + FAQ JSON-LD) without being
     // a surfaced slug. Keeping the list explicit still catches a card authored by accident.

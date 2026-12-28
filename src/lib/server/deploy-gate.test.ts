@@ -408,7 +408,11 @@ describe('deploy job when the gate refuses', () => {
     const failedRead: Reply = { body: ERROR_OBJECT, exit: 1 };
 
     /** Each read takes the next reply; the last one repeats. The time limit is `limitSeconds`. */
-    function watch(replies: Reply[], limitSeconds = 60) {
+    function watch(
+      replies: Reply[],
+      limitSeconds = 60,
+      { list = '[]', listExit = 0, creditCheck = 0, live = OLD, force = 'false' } = {}
+    ) {
       const script = steps.find((s) => s.id === 'release')?.run ?? '';
       expect(script).toContain('SECONDS + 1800');
       const dir = mkdtempSync(join(tmpdir(), 'deploy-watch-'));
@@ -424,6 +428,10 @@ describe('deploy job when the gate refuses', () => {
         writeFileSync(join(dir, `reply-${i + 1}`), body);
         writeFileSync(join(dir, `exit-${i + 1}`), String(exit));
       });
+      const order = join(dir, 'order');
+      writeFileSync(order, '');
+      writeFileSync(join(dir, 'record'), 'null');
+      writeFileSync(join(dir, 'list'), list);
       const stub = (name: string, body: string) =>
         writeFileSync(join(bin, name), `#!/bin/sh\n${body}\n`, { mode: 0o755 });
       stub('gh', `echo ${HEAD}`);
@@ -438,14 +446,18 @@ describe('deploy job when the gate refuses', () => {
             [ "$n" -le ${replies.length} ] || n=${replies.length}
             cat "${dir}/reply-$n"
             exit "$(cat "${dir}/exit-$n")" ;;
-          "apps get "*) echo '[{"active_deployment":{"id":"dep-1","services":[{"source_commit_hash":"${OLD}"}]}}]' ;;
-          *) echo dep-2 ;;
+          "apps list-deployments "*) cat "${dir}/list"; exit ${listExit} ;;
+          "apps get "*) echo '[{"active_deployment":{"id":"dep-1","services":[{"source_commit_hash":"${live}"}]}}]' ;;
+          "apps create-deployment "*) echo create >> '${order}'; echo dep-2 ;;
         esac`
       );
       // The real decision rules; only the wait for the live site is a stub.
       stub(
         'node',
-        `if [ "$2" = wait-health ]; then echo "wait-health $3" >> '${calls}'; exit 0; fi\nexec '${process.execPath}' "$@"`
+        `if [ "$1" = candidate/scripts/check-cec-approvals.mjs ]; then
+          echo "credit check CI=$CI" >> '${order}'; cat "$CEC_RELEASE_RECORD" > "${dir}/record"; exit ${creditCheck}
+        fi
+        if [ "$2" = wait-health ]; then echo "wait-health $3" >> '${calls}'; exit 0; fi\nexec '${process.execPath}' "$@"`
       );
       const result = spawnSync(
         'bash',
@@ -457,7 +469,7 @@ describe('deploy job when the gate refuses', () => {
           env: {
             PATH: `${bin}:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin`,
             SHA: HEAD,
-            FORCE: 'false',
+            FORCE: force,
             DO_TOKEN: 'not-a-token',
             GH_TOKEN: 'not-a-token',
             DO_APP_ID: 'app-under-test',
@@ -474,6 +486,8 @@ describe('deploy job when the gate refuses', () => {
         summary: readFileSync(summary, 'utf8'),
         calls: readFileSync(calls, 'utf8'),
         reads: readFileSync(reads, 'utf8').split('\n').length - 1,
+        order: readFileSync(order, 'utf8').trim().split('\n'),
+        record: JSON.parse(readFileSync(join(dir, 'record'), 'utf8')),
       };
     }
 
@@ -572,6 +586,73 @@ describe('deploy job when the gate refuses', () => {
       expect(run.summary).not.toContain('LIVE:');
       expect(run.calls).toBe('');
       expect(smokeRuns(run.status)).toBe(false);
+    });
+
+    // GP-912: CI compared the credit register with live, but a retry can come days later and another
+    // release can have gone live in between, so the job compares again just before it asks for a build.
+    describe('the credit register is compared again before anything is sent', () => {
+      const LIST = JSON.stringify([
+        {
+          id: 'dep-1',
+          phase: 'ACTIVE',
+          created_at: '2026-12-28T00:00:00Z',
+          spec: { envs: [{ value: 'PLANTED-VALUE' }] },
+          services: [{ name: 'carsi', source_commit_hash: OLD }],
+        },
+      ]);
+
+      it('hands over what is live and the list of deployments, then asks for the build', () => {
+        const run = watch([status('ACTIVE', HEAD)], 60, { list: LIST });
+        expect(run.status).toBe(0);
+        expect(run.order).toEqual(['credit check CI=true', 'create']);
+        expect(run.record).toEqual({
+          live: OLD,
+          deployments: [{ commit: OLD, phase: 'ACTIVE', createdAt: '2026-12-28T00:00:00Z' }],
+        });
+        expect(run.log).not.toContain('PLANTED-VALUE');
+      });
+
+      it('sends nothing and says so when the check refuses', () => {
+        const run = watch([status('ACTIVE', HEAD)], 60, { list: LIST, creditCheck: 1 });
+        expect(run.status).toBe(1);
+        expect(run.order).toEqual(['credit check CI=true']);
+        expect(run.calls).toBe('');
+        expect(run.summary).toContain('NOT DEPLOYED: the IICRC credit register');
+        expect(run.summary).not.toContain('LIVE:');
+      });
+
+      it('compares again on a forced release of what is already live', () => {
+        const run = watch([status('ACTIVE', HEAD)], 60, { list: LIST, live: HEAD, force: 'true' });
+        expect(run.status).toBe(0);
+        expect(run.order).toEqual(['credit check CI=true', 'create']);
+      });
+
+      it.each([
+        ['a failed read', LIST, 1],
+        ["doctl's error object", ERROR_OBJECT, 0],
+        ['nothing', '', 0],
+      ])('hands over "no list" after %s, never an empty one', (_name, list, listExit) => {
+        const run = watch([status('ACTIVE', HEAD)], 60, { list, listExit });
+        expect(run.record).toEqual({ live: OLD, deployments: null });
+        expect(run.log).not.toContain('jq:');
+      });
+
+      it('checks out the commit being released, with its history, before the release step', () => {
+        const at = steps.findIndex((s) => s.name === 'Checkout the commit being released');
+        const step = steps[at] as Step & { with: Record<string, unknown> };
+        expect(at).toBeGreaterThan(-1);
+        expect(at).toBeLessThan(steps.findIndex((s) => s.id === 'release'));
+        expect(step.with).toMatchObject({
+          ref: '${{ steps.target.outputs.sha }}',
+          path: 'candidate',
+          'fetch-depth': 0,
+          'persist-credentials': false,
+        });
+        expect(String(step.with['sparse-checkout']).trim().split('\n')).toEqual([
+          'scripts',
+          'data/seed',
+        ]);
+      });
     });
 
     it('still names the phase when a readable deployment runs out of time', () => {

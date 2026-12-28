@@ -1,5 +1,11 @@
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+
+// The frozen list of 27/08/2026, so a renewal or a hold on the real register cannot change this test.
+vi.mock(
+  '../../../../data/seed/cec-approvals.json',
+  () => import('../../../../config/fixtures/cec-approvals-2026-08-27.json')
+);
 
 import { CertificatePreview } from '@/components/lms/diagrams/CertificatePreview';
 import { getApprovedCecHours } from '@/lib/seed/cec-approvals';
@@ -29,9 +35,9 @@ function renderPreview(courseSlug: string): string {
     renderToStaticMarkup(
       <CertificatePreview
         cecWording={certificateCecWordingForCourse(courseSlug, {
-      firstCompletedAt: null,
-      completedAt: new Date('2026-03-01T00:00:00Z'),
-    })}
+          firstCompletedAt: null,
+          completedAt: new Date('2026-03-01T00:00:00Z'),
+        })}
       />
     )
   );

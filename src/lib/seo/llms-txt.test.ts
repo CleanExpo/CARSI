@@ -12,7 +12,12 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 import ts from 'typescript';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+
+// The frozen list of 27/08/2026, so a renewal or a hold on the real register cannot change this test.
+vi.mock('../../../data/seed/cec-approvals.json', () =>
+  import('../../../config/fixtures/cec-approvals-2026-08-27.json')
+);
 
 import type { CourseListItem } from '@/lib/course-list-item';
 import * as approvedWording from '@/lib/iicrc/approved-wording';

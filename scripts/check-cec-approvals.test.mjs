@@ -4,15 +4,17 @@
  * catalogue ↔ registry consistency that closes the resolveCatalogCecHours concern: a positive
  * (or coercible-to-positive) catalogue cecHours without an approved registry entry MUST fail.
  */
-import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import {
-  checkCecHistory,
   findChangedCecHistory,
   findExpiringCecApprovals,
+  findHoldWithNewApproval,
+  findUnprovenApprovals,
   formatExpiryWarning,
   readLiveRegistry,
   validateCecApprovals,
@@ -66,6 +68,8 @@ const cases = [
   ['numeric positive WITH approval passes', approvedRegistry, courses(2), []],
   ['zero cecHours passes (explicit not-approved)', emptyRegistry, courses(0), []],
   ['null cecHours passes', emptyRegistry, courses(null), []],
+  ['negative cecHours fails', approvedRegistry, courses(-1), [/not a whole number of 0 or more/]],
+  ['part cecHours fails, approved or not', approvedRegistry, courses(1.5), [/not a whole number of 0 or more/]],
   ['a renewal that keeps its earlier window passes', renewed([PRIOR]), courses(2), []],
   ['earlier windows that are not a list fail', renewed(PRIOR), courses(2), [/"priorPeriods" must be an array/]],
   ['an earlier window with no start date fails', renewed([{ ...PRIOR, approvedAt: null }]), courses(2), [WINDOW('priorPeriods\\[0\\]')]],
@@ -220,88 +224,294 @@ expect(
   );
 }
 
-// A credit hold whose release failed, end to end: a real repository, a real base commit, and the
-// live site still reporting the commit from before the hold.
+// A new approval grants credit, so it needs its own proof. Each refused case differs from an accepted
+// one in the field it is named for.
 {
-  const path = 'data/seed/cec-approvals.json';
+  const first = { approvedHours: 1, approvedAt: '2024-01-18', expiresAt: '2027-01-18', iicrcReference: 'R1' };
+  const second = { approvedHours: 2, approvedAt: '2027-02-08', expiresAt: '2030-02-08', iicrcReference: 'R2', evidence: 'email' };
+  const proven = { ...first, iicrcReference: 'R0', approvedAt: '2027-02-08', expiresAt: '2027-03-08', evidence: 'letter' };
+  const reg = (current, priorPeriods = [], status = 'approved') => ({
+    approvals: [{ slug: 'Course-X', status, ...current, priorPeriods }],
+  });
+  const waiting = reg({ approvedHours: null }, [], 'submitted');
+  const long = { courses: [{ slug: 'course-x', durationHours: 2 }] };
+  const course = (durationHours) => ({ courses: [{ slug: 'course-x', durationHours }] });
+  const later = { ...second, approvedAt: '2027-03-08' };
+  const EVIDENCE = /must record its own "evidence"/;
+  const REUSED = /uses the reference of another approval/;
+  const NEVER = /is an earlier period of a course that has never been approved/;
+  const UNTIMED = /the course has no numeric "durationHours"/;
+  const rows = [
+    // [name, registers on main and live, next, catalogue, expected problems]
+    ['a first approval with its proof', [waiting], reg(second), long, []],
+    ['a renewal with its proof', [reg(first)], reg(second, [first]), long, []],
+    ['a hold, whose window is an old one ending early', [reg(first)], reg({ approvedHours: null }, [{ ...first, expiresAt: '2027-01-03' }], 'not_submitted'), course(undefined), []],
+    ['a window only the live register holds', [waiting, reg(first)], reg(first), course(undefined), []],
+    ['an earlier period with its own proof', [waiting], reg(later, [proven]), long, []],
+    ['an earlier period with no evidence', [waiting], reg(later, [{ ...proven, evidence: undefined }]), long, [EVIDENCE]],
+    ['an earlier period with blank evidence', [waiting], reg(later, [{ ...proven, evidence: ' ' }]), long, [EVIDENCE]],
+    ['an earlier period with more hours than the course', [waiting], reg(later, [{ ...proven, approvedHours: 3 }]), long, [/has more hours than the course is long \(2\)/]],
+    ['an earlier period pasted onto a course still waiting', [waiting], reg({ approvedHours: null }, [proven], 'submitted'), long, [NEVER]],
+    ['a first approval that starts before the original list', [waiting], reg({ ...second, approvedAt: '2026-08-26' }), long, [/starts before 2026-08-27/]],
+    ['a first approval that starts with the original list', [waiting], reg({ ...second, approvedAt: '2026-08-27' }), long, []],
+    ['one approval split in two under one reference', [reg(first)], reg({ approvedHours: null }, [first, { ...proven, iicrcReference: ' r1 ' }], 'not_submitted'), long, [REUSED]],
+    ['two new approvals under one reference', [waiting], reg({ ...later, iicrcReference: 'R0' }, [proven]), long, [REUSED, REUSED]],
+    ['a first approval of a course with no length', [waiting], reg(second), course(undefined), [UNTIMED]],
+    ['a first approval of a course with its length as text', [waiting], reg(second), course('2'), [UNTIMED]],
+  ];
+  for (const [name, known, next, catalog, problems] of rows) {
+    const errors = findUnprovenApprovals(next, catalog, known);
+    expect(`new approval: ${name} ${problems.length ? 'fails' : 'passes'}`, only(errors, problems), errors.join(' ') || 'nothing refused');
+  }
+
+  // An early end and a new approval may not wait on the same release.
+  const BOTH = /ends one approval early and adds another/;
+  const early = { ...first, expiresAt: '2027-01-03' };
+  const pairs = [
+    ['an early end alone', reg(first), reg({ approvedHours: null }, [early], 'not_submitted'), []],
+    ['a new approval alone', reg(first), reg(second, [first]), []],
+    ['an early end and a new approval together', reg(first), reg(second, [early]), [BOTH]],
+    ['a new approval once the early end is live', reg({ approvedHours: null }, [early], 'not_submitted'), reg(second, [early]), []],
+  ];
+  for (const [name, live, next, problems] of pairs) {
+    const errors = findHoldWithNewApproval(live, next);
+    expect(`together: ${name} ${problems.length ? 'fails' : 'passes'}`, only(errors, problems), errors.join(' ') || 'nothing refused');
+  }
+}
+
+// The real command, end to end: its own files in a throwaway repository, a checkout as shallow as
+// GitHub's, and GitHub's own values for each event. Only the date and the network are stand-ins.
+{
+  const dir = mkdtempSync(join(tmpdir(), 'cec-cli-'));
+  const here = dirname(fileURLToPath(import.meta.url));
+  const git = (cwd, ...args) => execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  const origin = join(dir, 'origin');
+  const REGISTER = 'data/seed/cec-approvals.json';
+  const CATALOGUE = 'data/seed/courses-catalog.json';
   const window = { approvedHours: 1, approvedAt: '2024-01-18', expiresAt: '2027-01-18', iicrcReference: 'R1' };
-  const active = { approvals: [{ slug: 'course-x', status: 'approved', ...window }] };
+  const active = { approvals: [{ slug: 'course-x', status: 'approved', evidence: 'list', ...window }] };
   const hold = (expiresAt, changes = {}) => ({
     approvals: [
       { slug: 'course-x', status: 'not_submitted', approvedHours: null, priorPeriods: [{ ...window, expiresAt, ...changes }] },
     ],
   });
-  const dir = mkdtempSync(join(tmpdir(), 'cec-history-'));
-  const git = (cwd, ...args) => execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
-  const origin = join(dir, 'origin');
-  const work = join(dir, 'work');
+  const catalogue = {
+    courses: [
+      { slug: 'course-x', durationHours: 1, cecHours: 0 },
+      { slug: 'course-y', durationHours: 1, cecHours: 0 },
+    ],
+  };
   git(dir, 'init', '--quiet', '--initial-branch=main', origin);
+  cpSync(here, join(origin, 'scripts'), {
+    recursive: true,
+    filter: (from) => from === here || /(check-cec-approvals\.mjs|[\\/]lib|is-entry-point\.mjs|cec-release-record\.mjs)$/.test(from),
+  });
+  let clock = Date.parse('2026-12-20T00:00:00Z') / 1000;
   const commit = (register, repo = origin) => {
     mkdirSync(join(repo, 'data/seed'), { recursive: true });
-    writeFileSync(join(repo, path), JSON.stringify(register));
+    writeFileSync(join(repo, REGISTER), typeof register === 'string' ? register : JSON.stringify(register));
+    writeFileSync(join(repo, CATALOGUE), JSON.stringify(catalogue));
     git(repo, 'add', '-A');
-    git(repo, '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', '-c', 'commit.gpgsign=false', 'commit', '--quiet', '--allow-empty', '-m', 'x');
+    const at = `${(clock += 60)} +0000`;
+    execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', '-c', 'commit.gpgsign=false', 'commit', '--quiet', '--no-verify', '--allow-empty', '-m', 'x'], {
+      cwd: repo, stdio: 'ignore', env: { ...process.env, GIT_AUTHOR_DATE: at, GIT_COMMITTER_DATE: at },
+    });
     return git(repo, 'rev-parse', 'HEAD');
   };
   const before = commit(active);
-  git(dir, 'clone', '--quiet', origin, work);
-  const day = (date) => new Date(`${date}T03:00:00Z`);
-  const run = async (registry, date, liveCommit) => {
-    git(work, 'fetch', '--quiet', 'origin');
-    const { errors } = await checkCecHistory({
-      root: work,
-      path,
-      registry,
-      now: day(date),
-      env: { CI: 'true' },
-      get: async () => new Response(liveCommit ? JSON.stringify({ build: { commit: liveCommit } }) : 'down'),
-    });
-    return errors;
-  };
-  /** The end date of every approval reported as changed, in order: the base's first, then live's. */
-  const same = (errors, ends) =>
-    errors.length === ends.length &&
-    errors.every((e, i) => e.includes(`to ${ends[i]}, reference "R1" is no longer on the register`));
-  // Each check is run as a pull request (the base is main) and as the push that releases it.
-  const both = async (name, registry, date, liveCommit, refused) => {
-    git(work, 'checkout', '--quiet', '--detach', 'origin/main');
-    commit(registry, work);
-    const asPullRequest = await run(registry, date, liveCommit);
-    expect(`hold: ${name}, pull request ${refused.length ? 'fails' : 'passes'}`, same(asPullRequest, refused), asPullRequest.join(' ') || 'nothing refused');
+
+  // Loaded ahead of the real script: the given date, and a network that knows only two services.
+  const stand = join(dir, 'stand-ins.mjs');
+  writeFileSync(
+    stand,
+    `const f = JSON.parse(process.env.STAND_INS);
+const Real = Date;
+globalThis.Date = class extends Real {
+  constructor(...a) { super(...(a.length ? a : [f.now])); }
+  static now() { return Real.parse(f.now); }
+};
+const json = (body, status = 200) => new Response(JSON.stringify(body), { status });
+globalThis.fetch = async (url, init = {}) => {
+  const u = new URL(url);
+  console.log('ASKED ' + u.host + u.pathname);
+  if (u.host === 'carsi.com.au') return f.live ? json({ build: { commit: f.live } }) : new Response('down');
+  if (u.host !== 'api.github.com' || !f.runs) return json({}, 500);
+  if (f.tokenRefused && init.headers.authorization) return json({}, 403);
+  const jobs = /runs\\/(\\d+)\\/jobs$/.exec(u.pathname);
+  if (jobs) return json({ jobs: f.runs[jobs[1]].jobs.map(([name, conclusion]) => ({ name, conclusion })) });
+  const from = Real.parse(u.searchParams.get('created').slice(2));
+  const all = f.runs.map((r, id) => ({ id, ...r })).filter((r) => Real.parse(r.at) >= from);
+  const page = Number(u.searchParams.get('page'));
+  const size = f.pageSize ?? 100;
+  return json({ total_count: all.length, workflow_runs: all.slice((page - 1) * size, page * size) });
+};
+`
+  );
+  const DEPLOY = 'Deploy to DigitalOcean';
+  const run = (sha, deploy, { smoke = deploy === 'success' ? 'success' : 'skipped', at = '2026-12-20T06:00:00Z', ...rest } = {}) => ({
+    at, conclusion: deploy === 'success' ? smoke : deploy, display_title: `Deploy Production for ${sha}`, head_sha: before,
+    jobs: [[DEPLOY, deploy], ['Live smoke (Playwright, read-only)', smoke]], ...rest,
+  });
+  const deployment = (sha, phase, createdAt = '2026-12-20T06:00:00Z') => ({ commit: sha, phase, createdAt });
+  const FIRST = deployment(before, 'SUPERSEDED', '2026-12-01T00:00:00Z');
+
+  let n = 0;
+  /** Run the command as one GitHub event would, on `register`, and return its exit code and output. */
+  const cli = (event, register, { now, live, record, args = [], ...network }) => {
+    const work = join(dir, `work-${(n += 1)}`);
     const tip = git(origin, 'rev-parse', 'HEAD');
-    commit(registry);
-    git(work, 'fetch', '--quiet', 'origin');
-    git(work, 'checkout', '--quiet', '--detach', 'origin/main');
-    const asPush = await run(registry, date, liveCommit);
-    expect(`hold: ${name}, release ${refused.length ? 'fails' : 'passes'}`, same(asPush, refused), asPush.join(' ') || 'nothing refused');
+    if (event !== 'pull_request' && event !== 'local') commit(register);
+    const full = event === 'release' || event === 'local';
+    git(dir, 'clone', '--quiet', ...(full ? [] : ['--depth=1']), `file://${origin}`, work);
+    if (event === 'pull_request' || event === 'local') {
+      git(work, 'checkout', '--quiet', '--detach');
+      commit(register, work);
+    }
+    const file = join(work, 'record.json');
+    if (record !== undefined) writeFileSync(file, JSON.stringify(record));
+    const { CI: _ci, GITHUB_BASE_REF: _base, GH_TOKEN: _token, CEC_RELEASE_RECORD: _record, ...clean } = process.env;
+    const github = {
+      pull_request: { CI: 'true', GITHUB_EVENT_NAME: 'pull_request', GITHUB_BASE_REF: 'main', GITHUB_HEAD_REF: 'x', GITHUB_REF: 'refs/pull/1/merge', GH_TOKEN: 't' },
+      push: { CI: 'true', GITHUB_EVENT_NAME: 'push', GITHUB_BASE_REF: '', GITHUB_REF: 'refs/heads/main', GH_TOKEN: 't' },
+      release: { CI: 'true', GITHUB_EVENT_NAME: 'workflow_run', GITHUB_BASE_REF: '', GITHUB_REF: 'refs/heads/main', CEC_RELEASE_RECORD: file },
+      local: {},
+    }[event];
+    const done = spawnSync(process.execPath, ['--import', pathToFileURL(stand).href, join(work, 'scripts/check-cec-approvals.mjs'), ...args], {
+      encoding: 'utf8',
+      env: { ...clean, ...github, STAND_INS: JSON.stringify({ now, live, ...network }) },
+    });
     git(origin, 'reset', '--quiet', '--hard', tip);
-    git(work, 'fetch', '--quiet', 'origin');
+    const shallow = git(work, 'rev-parse', '--is-shallow-repository') === 'true';
+    rmSync(work, { recursive: true, force: true });
+    const out = done.stdout + done.stderr;
+    const errors = done.stderr.split('\n').filter((l) => l.startsWith('  ')).map((l) => l.trim());
+    return { code: done.status, out, errors, shallow };
   };
+  const check = (name, result, problems, says) => {
+    const ok = result.code === (problems.length ? 1 : 0) && only(result.errors, problems) && (!says || says.test(result.out));
+    expect(`cli: ${name} ${problems.length ? 'is refused' : 'passes'}`, ok, `exit ${result.code}\n${result.out}`);
+  };
+  /** The same change, as the pull request and as the push that would release it. */
+  const both = (name, register, facts, problems, says) => {
+    for (const event of ['pull_request', 'push']) {
+      const result = cli(event, register, facts);
+      check(`${name}, ${event}`, result, problems, says);
+      expect(`cli: ${name}, ${event} asks the live site`, result.out.includes('ASKED carsi.com.au/api/health'));
+    }
+  };
+  /** The approval ending on this date is reported as changed. */
+  const LOST = (end) => new RegExp(`to ${end}, reference "R1" is no longer on the register`);
+  const SERVED = (sha) => new RegExp(`had an earlier end on main, and that earlier end was live \\(${sha.slice(0, 8)}\\)`);
+  const UNSHOWN = (why) => new RegExp(`it cannot be shown that it never went live \\(.*${why}`);
+  const at = (date) => `${date}T03:00:00Z`;
 
-  await both('the first release', hold('2026-12-29'), '2026-12-26', before, []);
+  both('the first hold', hold('2026-12-29'), { now: at('2026-12-26'), live: before }, []);
+  // An unreadable live site must still be able to receive the release that repairs it.
+  both('an unchanged register while the live site is down', active, { now: at('2026-12-26'), live: null }, [], /CEC live register not compared/);
 
-  // It is merged, and that release fails, so the live site still runs `before`.
+  // The hold is merged and its release fails, so the live site still runs `before`.
   const held = commit(hold('2026-12-29'));
-  await both('an unrelated change while the date is still ahead', hold('2026-12-29'), '2026-12-27', before, []);
-  await both('an unrelated change after the date has passed', hold('2026-12-29'), '2026-12-29', before, ['2027-01-18']);
-  await both('the date moved forward after it passed', hold('2027-01-02'), '2026-12-29', before, []);
-  await both('the date moved forward before it passed', hold('2027-01-02'), '2026-12-27', before, []);
-  await both('the hold taken back', active, '2026-12-29', before, []);
-  await both('the date moved, but under a day away', hold('2026-12-30'), '2026-12-29', before, ['2026-12-29', '2027-01-18']);
-  await both('the date moved past the real end', hold('2027-02-01'), '2026-12-29', before, ['2026-12-29', '2027-01-18']);
-  await both('the date moved and the hours changed', hold('2027-01-02', { approvedHours: 2 }), '2026-12-29', before, ['2026-12-29', '2027-01-18']);
-  await both('the date moved and the reference changed', hold('2027-01-02', { iicrcReference: 'R9' }), '2026-12-29', before, ['2026-12-29', '2027-01-18']);
-  await both('the date moved and the start changed', hold('2027-01-02', { approvedAt: '2024-02-18' }), '2026-12-29', before, ['2026-12-29', '2027-01-18']);
-  await both('the date moved while the live site cannot be read', hold('2027-01-02'), '2026-12-29', null, ['2026-12-29']);
+  const failed = { live: before, runs: [run(held, 'failure')] };
+  both('an unrelated change while the date is ahead', hold('2026-12-29'), { now: at('2026-12-27'), ...failed }, []);
+  // Only the live register can show this one: main already holds the date.
+  both('an unrelated change after the date has passed', hold('2026-12-29'), { now: at('2026-12-29'), ...failed }, [LOST('2027-01-18')]);
+  both('the date moved after it passed', hold('2027-01-02'), { now: at('2026-12-29'), ...failed }, [], /1 release\(s\) since then failed/);
+  both('the date moved before it passed', hold('2027-01-02'), { now: at('2026-12-27'), ...failed }, []);
+  both('the hold taken back', active, { now: at('2026-12-29'), ...failed }, []);
+  both('the date moved, but under a day away', hold('2026-12-30'), { now: at('2026-12-29'), ...failed }, [LOST('2026-12-29'), LOST('2027-01-18')]);
+  both('the date moved past the real end', hold('2027-02-01'), { now: at('2026-12-29'), ...failed }, [LOST('2026-12-29'), LOST('2027-01-18')]);
+  both('the date moved and the hours changed', hold('2027-01-02', { approvedHours: 2 }), { now: at('2026-12-29'), ...failed }, [LOST('2026-12-29'), LOST('2027-01-18')]);
+  both('the date moved and the reference changed', hold('2027-01-02', { iicrcReference: 'R9' }), { now: at('2026-12-29'), ...failed }, [LOST('2026-12-29'), LOST('2027-01-18')]);
+  both('the date moved and the start changed', hold('2027-01-02', { approvedAt: '2024-02-18' }), { now: at('2026-12-29'), ...failed }, [LOST('2026-12-29'), LOST('2027-01-18')]);
+  both('the date moved while the live site cannot be read', hold('2027-01-02'), { now: at('2026-12-29'), ...failed, live: null }, [LOST('2026-12-29')]);
 
-  // The same changes once the hold is live: it really ended, so it stays ended.
-  await both('an unrelated change after the hold went live', hold('2026-12-29'), '2026-12-30', held, []);
-  await both('a live hold moved later', hold('2027-01-02'), '2026-12-29', held, ['2026-12-29']);
-  await both('a live hold taken back', active, '2026-12-29', held, ['2026-12-29']);
+  // Was the earlier date ever live? A rollback reports the old register too, so GitHub is asked.
+  const move = (facts) => ({ now: at('2026-12-29'), live: before, ...facts });
+  both('the date moved after a rollback', hold('2027-01-02'), move({ runs: [run(held, 'success')] }), [SERVED(held)]);
+  both('the date moved after a release whose live smoke failed', hold('2027-01-02'), move({ runs: [run(held, 'success', { smoke: 'failure' })] }), [SERVED(held)]);
+  both('the date moved after a manual release', hold('2027-01-02'), move({ runs: [run(held, 'success', { display_title: 'Deploy Production for main (manual)', head_sha: held })] }), [SERVED(held)]);
+  both('the hold taken back after a rollback', active, move({ runs: [run(held, 'success')] }), []);
+  both('the date moved, only the older register released', hold('2027-01-02'), move({ runs: [run(before, 'success')] }), []);
+  both('the date moved, release run never started', hold('2027-01-02'), move({ runs: [run(held, 'skipped')] }), [], /^(?![\s\S]*since then failed)/);
+  both('the date moved, the deploy job failed beside one that passed', hold('2027-01-02'), move({ runs: [run(held, 'failure', { jobs: [[DEPLOY, 'failure'], ['Another job', 'success']] })] }), [], /since then failed/);
+  both("the date moved, GitHub's clock behind the commit's", hold('2027-01-02'), move({ runs: [run(held, 'success', { at: '2026-12-19T23:30:00Z' })] }), [SERVED(held)]);
+  both('the date moved, the hold released on the second page', hold('2027-01-02'), move({ pageSize: 1, runs: [run(before, 'success'), run(held, 'success')] }), [SERVED(held)]);
+  both('the date moved, the record cannot be read', hold('2027-01-02'), move({ runs: null }), [UNSHOWN('answered 500')]);
+  both('the date moved, a release names no commit', hold('2027-01-02'), move({ runs: [run(held, 'success', { display_title: 'x', head_sha: null })] }), [UNSHOWN('which commit')]);
+  both("the date moved, CI's token may not list releases", hold('2027-01-02'), move({ tokenRefused: true, runs: [run(held, 'success')] }), [SERVED(held)]);
 
-  // The corrected hold also fails to release, and is corrected again.
-  commit(hold('2027-01-02'));
-  await both('a second correction after a second failed release', hold('2027-01-06'), '2027-01-02', before, []);
+  // The release job: DigitalOcean's record, today's date, whatever CI said before.
+  const ship = (name, register, now, record, problems, says) => check(`release, ${name}`, cli('release', register, { now, live: 'not asked', record }), problems, says);
+  const NOW = at('2026-12-29');
+  ship('a failed hold corrected', hold('2027-01-02'), NOW, { live: before, deployments: [FIRST, deployment(held, 'ERROR')] }, [], new RegExp(`live now \\(${before.slice(0, 8)}\\)`));
+  const whole = cli('release', active, { now: NOW, record: { live: before, deployments: [FIRST] } });
+  expect('cli: the release checkout keeps its whole history', whole.code === 0 && !whole.shallow, whole.out);
+  ship('a cancelled hold corrected', hold('2027-01-02'), NOW, { live: before, deployments: [FIRST, deployment(held, 'CANCELED')] }, []);
+  ship('the same correction retried after its date passed', hold('2027-01-02'), at('2027-01-03'), { live: before, deployments: [FIRST, deployment(held, 'ERROR')] }, [LOST('2026-12-29'), LOST('2027-01-18')]);
+  ship('a correction overtaken by the hold it corrects', hold('2027-01-02'), NOW, { live: held, deployments: [FIRST, deployment(held, 'ACTIVE')] }, [LOST('2026-12-29')]);
+  for (const phase of ['SUPERSEDED', 'ACTIVE', 'DEPLOYING', 'UNKNOWN', undefined]) {
+    ship(`a hold that was ${phase}, then rolled back`, hold('2027-01-02'), NOW, { live: before, deployments: [FIRST, deployment(held, phase)] }, [SERVED(held)]);
+  }
+  ship('no list of deployments', hold('2027-01-02'), NOW, { live: before, deployments: null }, [UNSHOWN('could not be read')]);
+  ship('an empty list of deployments', hold('2027-01-02'), NOW, { live: before, deployments: [] }, [UNSHOWN('could not be read')]);
+  ship('a list that starts too late', hold('2027-01-02'), NOW, { live: before, deployments: [deployment(before, 'ACTIVE')] }, [UNSHOWN('far enough')]);
+  ship('a deployment with no commit', hold('2027-01-02'), NOW, { live: before, deployments: [FIRST, deployment(null, 'SUPERSEDED')] }, [UNSHOWN('which commit')]);
+  ship('an unchanged live register with no list', active, NOW, { live: before, deployments: null }, []);
+  // The correction reached main but not live, and an unrelated change follows it: main now holds the
+  // later date already, so only main's history shows that it was ever moved.
+  const corrected = commit(hold('2027-01-02'));
+  ship('an unrelated change after a refused correction', hold('2027-01-02'), NOW, { live: before, deployments: [FIRST, deployment(held, 'SUPERSEDED')] }, [SERVED(held)]);
+  both('a second correction after a second failed release', hold('2027-01-06'), { now: at('2027-01-02'), live: before, runs: [run(held, 'failure'), run(corrected, 'failure')] }, []);
+  both('a second correction after the first was live', hold('2027-01-06'), { now: at('2027-01-02'), live: before, runs: [run(held, 'failure'), run(corrected, 'success')] }, [SERVED(corrected)]);
+
+  // Three days and three merges later, the hold is further back than CI's two commits.
+  const tip = git(origin, 'rev-parse', 'HEAD');
+  clock += 3 * 24 * 60 * 60;
+  for (const end of ['2027-01-02', '2027-01-03', '2027-01-04']) commit(hold(end));
+  both('a later correction, with the live hold three merges back', hold('2027-01-06'), { now: at('2027-01-02'), live: before, runs: [run(held, 'success')] }, [SERVED(held)]);
+  git(origin, 'reset', '--quiet', '--hard', tip);
+
+  // The hold is live and the correction failed. The live date is under a day away, then past.
+  for (const day of ['2026-12-28', '2027-01-05']) {
+    const facts = { now: at(day), live: held, runs: [run(held, 'success'), run(corrected, 'failure')] };
+    both(`putting back the date that is live, on ${day}`, hold('2026-12-29'), facts, []);
+    both(`keeping a later date than the live one, on ${day}`, hold('2027-01-02'), facts, [LOST('2026-12-29')]);
+    both(`a live hold taken back, on ${day}`, active, facts, [LOST('2027-01-02'), LOST('2026-12-29')]);
+  }
+
+  // New approvals, through the command.
+  const renewal = { status: 'approved', approvedHours: 1, approvedAt: '2027-02-08', expiresAt: '2030-02-08', iicrcReference: 'R2', evidence: 'letter' };
+  git(origin, 'reset', '--quiet', '--hard', before);
+  const facts = { now: at('2026-12-29'), live: before };
+  const renewed = (end) => ({ approvals: [{ slug: 'course-x', ...renewal, priorPeriods: [{ ...window, expiresAt: end }] }] });
+  both('a renewal', renewed('2027-01-18'), facts, []);
+  both('a hold and a renewal in one change', renewed('2027-01-03'), facts, [/ends one approval early and adds another/]);
+  const withY = (y) => ({ approvals: [...active.approvals, { slug: 'course-y', ...y }] });
+  both('a first approval', withY(renewal), facts, []);
+  both('a period pasted onto a course never approved', withY({ status: 'submitted', approvedHours: null, priorPeriods: [{ ...window, approvedAt: '2026-09-01' }] }), facts, [/never been approved/, /own "evidence"/]);
+  // Main lost a course's record that live still has. Putting it back is not a new approval.
+  const kept = commit(withY({ status: 'submitted', approvedHours: null, priorPeriods: [{ ...window, approvedAt: '2026-09-01' }] }));
+  commit(active);
+  both('a record only the live site holds, put back', withY({ status: 'submitted', approvedHours: null, priorPeriods: [{ ...window, approvedAt: '2026-09-01' }] }), { ...facts, live: kept }, []);
+  git(origin, 'reset', '--quiet', '--hard', before);
+  both('one approval continued under the same reference', { approvals: [{ slug: 'course-x', status: 'not_submitted', approvedHours: null, priorPeriods: [window, { ...window, approvedAt: '2027-01-18', expiresAt: '2027-02-08', evidence: 'x' }] }] }, facts, [/uses the reference of another approval/]);
+
+  // On a work machine nothing is asked of the network unless --live is given.
+  commit(hold('2026-12-29'));
+  const offline = cli('local', hold('2027-01-02'), { now: NOW, ...failed });
+  check('a correction on a work machine', offline, [LOST('2026-12-29')], /run it again with --live/);
+  expect('cli: a work machine asks nobody', !offline.out.includes('ASKED'), offline.out);
+  check('a correction on a work machine with --live', cli('local', hold('2027-01-02'), { now: NOW, ...failed, args: ['--live'] }), []);
+
+  // A register of the wrong shape is explained, never a crash.
+  for (const [name, text, problem] of [
+    ['approvals that are not a list', '{"approvals":"wrong"}', /must be an object with an "approvals" array/],
+    ['an empty earlier period', JSON.stringify({ approvals: [{ ...active.approvals[0], priorPeriods: [null] }] }), /priorPeriods\[0\] must record "approvedAt"/],
+    ['a date that is an object', JSON.stringify(withY({ ...renewal, expiresAt: { toString: null } })), /must record "approvedAt" before "expiresAt"/],
+  ]) {
+    const result = cli('push', text, facts);
+    expect(`cli: ${name} is explained`, result.code === 1 && problem.test(result.errors[0] ?? '') && !/TypeError|\n\s+at |ASKED/.test(result.out), result.out);
+  }
 
   rmSync(dir, { recursive: true, force: true });
 }
@@ -341,6 +551,7 @@ expect(
       JSON.stringify(got) === JSON.stringify({ ref: live.slice(0, 8), registry: liveRegister }),
       JSON.stringify(got)
     );
+    expect('live: a register of the wrong shape gives nothing', (await read(JSON.stringify({ build: { commit: commit({ approvals: 'wrong' }) } }))) === null);
     // GitHub checks out one commit, so the live one usually has to be fetched first.
     const shallow = join(root, 'shallow');
     git('clone', '--quiet', '--depth=1', `file://${root}`, shallow);
@@ -364,6 +575,7 @@ expect(
       JSON.stringify(fetched)
     );
     expect('live: a page that is not JSON gives nothing', (await read('<html>')) === null);
+    expect('live: a commit given as a list gives nothing', (await read(JSON.stringify({ build: { commit: [live] } }))) === null);
     // Both of these name a real commit here, so only the check on the commit's form refuses them.
     for (const name of ['HEAD', live.slice(0, 12)]) {
       const body = JSON.stringify({ build: { commit: name } });

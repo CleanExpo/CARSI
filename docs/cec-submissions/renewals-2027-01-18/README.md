@@ -90,31 +90,56 @@ Their live pages returned "Course Not Found"; psychrometry has no summary or out
 - [ ] IICRC renewal confirmed, then recorded in `data/seed/cec-approvals.json` (ask an agent;
       `npm run check:cec` validates it). Never overwrite the old dates: copy the old
       `approvedHours`, `approvedAt`, `expiresAt` and `iicrcReference` into `priorPeriods` first,
-      then set the new ones. Learners' past credit is read from those old dates.
+      then set the new ones, with the new approval's own reference and evidence. Learners' past
+      credit is read from those old dates.
       Never add an approval older than the first one recorded: certificates from before it keep its
       hours, and `check:cec` refuses the change.
-      To put credit on hold instead: copy the old window into `priorPeriods` and there bring only its
+- [ ] To put credit on hold instead: copy the old window into `priorPeriods` and there bring only its
       `expiresAt` forward, to a date a few days ahead. On the entry itself set `status` to
       `not_submitted` and `approvedHours` to null, remove its dates and reference, and set the
       course's `cecHours` to 0 in `courses-catalog.json` if it is above 0. Never use today or an
       earlier date: an approval ends at 00:00 UTC (10:00 am in Brisbane), so that would take credit
-      back from people who have already finished. `check:cec` needs at least 24 hours, and checks
-      again at release.
-      **Limit of that check.** After merging a hold, confirm `/api/health` reports the merged commit
-      before the end date. The end date must still be at least 24 hours away when a release starts.
-      If the release failed or is late, nothing else can be released until the hold is corrected:
-      move `expiresAt` in `priorPeriods` to a date a few days ahead, no later than the approval's
-      original end date, or take the hold back by restoring the entry as it was. `check:cec` allows
-      this only while the live site still runs the register from before the hold. Once a hold is
-      live, its end date cannot be moved later. The correction needs the live site to be readable; if
-      it is not, the check refuses the correction but only warns about anything else, so that a fix
-      for a site that is down is never blocked. Do not release anything with a passed end date while
-      the site is down.
-      **Undoing a release.** Revert the code only and keep `data/seed/cec-approvals.json` as it is. A
-      revert that also takes back a renewal or a hold is refused by `check:cec`. Restoring an older
-      build in DigitalOcean brings back that build's register too, so put the current one live again
-      as soon as the fault is fixed. If the older build is from before a hold, learners are being
-      given credit again, so the hold needs a new date as above.
+      back from people who have already finished. Release a hold on its own: `check:cec` refuses a
+      hold and a new approval of the same course until the hold is live.
+
+### What `check:cec` refuses, and when
+
+It runs on the pull request, on the merged commit, and again in the release job just before anything
+is sent to DigitalOcean, including when a release is retried by hand. Each time it uses that moment's
+date and the register that is live then.
+
+- An end date brought forward must be at least 24 hours away each time. A hold that is still days
+  away does not stop unrelated releases. Once it is under 24 hours away, or past, and not yet live,
+  every release is refused until the hold is corrected.
+- After merging a hold, confirm `/api/health` reports the merged commit before the end date.
+
+**If the release of a hold failed or is late.** Change `expiresAt` in `priorPeriods` to a date a few
+days ahead, no later than the approval's original end, or take the hold back by restoring the entry as
+it was. A later date is accepted only when the record of releases shows the earlier one was never
+live. On a pull request that record is GitHub's list of releases; at release it is DigitalOcean's own
+list, which decides. If the record cannot be read, the later date is refused.
+
+**If a correction failed to release and the live site has the earlier date.** Restore exactly the date
+that is live. That is always allowed, even with less than 24 hours to go or after it has passed.
+
+**If the live site cannot be read.** A change that moves an end date later is refused. Anything else
+gets a warning only, so that a fix for a site that is down is never blocked. Do not release anything
+with a passed end date while the site is down.
+
+**On a work machine** the live site is not asked, so a valid correction is refused there. Run
+`npm run check:cec -- --live`, or let the pull request check it.
+
+### Undoing a release
+
+Revert the code only and keep `data/seed/cec-approvals.json` as it is. A revert that also takes back a
+renewal is refused by `check:cec`. Restoring an older build in DigitalOcean brings back that build's
+register too, so put the current one live again as soon as the fault is fixed.
+
+If the older build is from before a hold, learners are being given credit again. If the hold's end
+date is still more than 24 hours away, releasing the current version again is enough. If it is closer
+than that, or has passed, stop: some learners were refused credit and others were given it, and no new
+date is right for both. `check:cec` refuses a later date, because the hold was live. Phill decides what
+each group keeps, and that decision goes through a reviewed change.
 
 ## For Rana: locate the 4 courses not found on the live site (read-only)
 
