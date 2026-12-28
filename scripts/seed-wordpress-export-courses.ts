@@ -31,6 +31,7 @@ import {
   getPublishedWpImportRows,
   type WpExportCourseRow,
 } from '../src/lib/seed/wp-export-published-import-slugs';
+import { requireLocalDatabase } from './lib/local-database-only.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const APP_ROOT = join(__dirname, '..');
@@ -160,6 +161,8 @@ async function main() {
     console.error('DATABASE_URL is not set.');
     process.exit(1);
   }
+
+  requireLocalDatabase();
 
   const catalog = await ensureInstructorsFromCatalog();
   const override = process.env.SEED_INSTRUCTOR_ID?.trim();
