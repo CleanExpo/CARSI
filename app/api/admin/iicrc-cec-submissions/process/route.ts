@@ -18,6 +18,7 @@ type ProcessBody = {
   cecHours?: number | null;
   initiatedByAdminEmail?: string;
   submissionId?: string;
+  confirmedNotSent?: boolean;
 };
 
 function isAuthorized(request: NextRequest): boolean {
@@ -44,6 +45,7 @@ export async function POST(request: NextRequest) {
     try {
       const result = await retryIicrcCecSubmission(submissionId, {
         initiatedByAdminEmail: body.initiatedByAdminEmail ?? null,
+        confirmedNotSent: body.confirmedNotSent === true,
       });
       return NextResponse.json({ ok: true, status: result.status });
     } catch (e) {
@@ -78,7 +80,7 @@ export async function POST(request: NextRequest) {
       initiatedByAdminEmail: body.initiatedByAdminEmail ?? null,
     });
     return NextResponse.json({
-      ok: result.status !== 'failed' && result.status !== 'skipped',
+      ok: result.status === 'sent',
       status: result.status,
       submissionId: result.submissionId ?? null,
       failureReason: result.failureReason ?? null,

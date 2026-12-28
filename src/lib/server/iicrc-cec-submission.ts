@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 
+import type { Prisma } from '@/generated/prisma/client';
 import { prisma } from '@/lib/prisma';
 import { getAppOrigin } from '@/lib/server/app-url';
 import { canIssueCertificate, certificateHolderDisplayName } from '@/lib/server/certificate-name';
@@ -13,7 +14,7 @@ import {
 } from '@/lib/server/cloudinary-upload';
 import { type CertificateDay, formatCertificateDay } from '@/lib/certificate/certificate-day';
 import { type CourseCredit, resolveCourseCredit } from '@/lib/server/course-cec-hours';
-import { sendEmail } from '@/lib/server/email';
+import { sendEmail, type SendEmailResult } from '@/lib/server/email';
 import { isRevokedStatus } from '@/lib/server/enrollment-access';
 import { markCertificateIssued, syncEnrollmentCompletion } from '@/lib/server/enrollment-service';
 import {
@@ -29,11 +30,25 @@ import {
   type IicrcCecSubmissionEmailContent,
 } from '@/lib/server/iicrc-cec-email';
 
-import { logRenewalCommunication } from '@/lib/server/iicrc-renewal-communication';
+import {
+  addRenewalSubmissionNote,
+  logRenewalCommunication,
+} from '@/lib/server/iicrc-renewal-communication';
 
 type LoadedEnrollment = NonNullable<Awaited<ReturnType<typeof loadEnrollmentForSubmission>>>;
 
-export type IicrcCecSubmissionStatus = 'pending' | 'sent' | 'failed' | 'skipped';
+/**
+ * `unconfirmed` means the email was handed to the mail provider and may have arrived. It is written
+ * just BEFORE the send, so a crash, a timeout or a failed database write afterwards leaves it in
+ * place. Nothing sends it again until a staff member has checked and said it did not go.
+ */
+export type IicrcCecSubmissionStatus = 'pending' | 'unconfirmed' | 'sent' | 'failed' | 'skipped';
+
+/** The IICRC has this submission, or may have it. */
+const MAY_HAVE_GONE = ['sent', 'unconfirmed'];
+
+/** A send in progress is also `unconfirmed`. Far longer than a send takes, so past it one is stuck. */
+const SEND_IN_PROGRESS_MS = 2 * 60 * 1000;
 
 export type ProcessIicrcCecSubmissionOptions = {
   initiatedByAdminEmail?: string | null;
@@ -43,6 +58,8 @@ export type ProcessIicrcCecSubmissionOptions = {
   iicrcMemberNumber?: string | null;
   /** Admin payload override for CEC hours on this submission. */
   cecHoursOverride?: number | null;
+  /** A staff member checked the mail provider and an `unconfirmed` email did not go. */
+  confirmedNotSent?: boolean;
 };
 
 function emailFromAddress(): string {
@@ -69,6 +86,8 @@ export type IicrcCecSubmissionRow = {
   failure_reason: string | null;
   provider_message_id: string | null;
   created_at: string;
+  /** The email may have gone and is no longer being sent: staff must check before anything else. */
+  needs_delivery_check: boolean;
 };
 
 async function loadEnrollmentForSubmission(enrollmentId: string) {
@@ -159,8 +178,110 @@ async function applySubmissionOverrides(
   return row;
 }
 
+type SubmissionData = Prisma.LmsIicrcCecSubmissionUncheckedUpdateManyInput;
+type SubmissionState = { id: string; status: IicrcCecSubmissionStatus };
+
+async function submissionState(enrollmentId: string): Promise<SubmissionState | null> {
+  const row = await prisma.lmsIicrcCecSubmission.findUnique({
+    where: { enrollmentId },
+    select: { id: true, status: true },
+  });
+  return row && { id: row.id, status: row.status as IicrcCecSubmissionStatus };
+}
+
 /**
- * Queue IICRC CEC submission after course completion. Idempotent per enrollment.
+ * Record that nothing has been sent yet, and why. Never touches a row whose email went or may have
+ * gone, whoever sent it, and returns the row as it stands.
+ */
+async function recordUnsent(
+  enrollment: LoadedEnrollment,
+  data: SubmissionData & { status: 'pending' | 'failed' | 'skipped' },
+  initiatedByAdminEmail: string | null
+): Promise<SubmissionState> {
+  await prisma.lmsIicrcCecSubmission.updateMany({
+    where: { enrollmentId: enrollment.id, status: { notIn: MAY_HAVE_GONE } },
+    data: { ...data, initiatedByAdminEmail: initiatedByAdminEmail ?? undefined },
+  });
+  const existing = await submissionState(enrollment.id);
+  if (existing) return existing;
+  try {
+    const { id } = await prisma.lmsIicrcCecSubmission.create({
+      data: {
+        id: randomUUID(),
+        enrollmentId: enrollment.id,
+        studentId: enrollment.studentId,
+        courseId: enrollment.courseId,
+        recipientEmail: getIicrcCecSubmissionEmail(),
+        technicianEmail: enrollment.student.email,
+        iicrcDiscipline: enrollment.course.iicrcDiscipline,
+        iicrcMemberNumber: enrollment.student.iicrcMemberNumber,
+        initiatedByAdminEmail,
+        ...data,
+      } as Prisma.LmsIicrcCecSubmissionUncheckedCreateInput,
+    });
+    return { id, status: data.status };
+  } catch (e) {
+    // One row per enrolment: another send created it first.
+    const other = await submissionState(enrollment.id);
+    if (other) return other;
+    throw e;
+  }
+}
+
+/**
+ * Take the one right to send this email. The database lets exactly one caller through, however many
+ * ask at once. `confirmedNotSent` lets staff take it back from a send that is stuck, never from one
+ * in progress.
+ */
+async function claimSend(
+  submissionId: string,
+  data: SubmissionData,
+  confirmedNotSent: boolean
+): Promise<boolean> {
+  const { count } = await prisma.lmsIicrcCecSubmission.updateMany({
+    where: {
+      id: submissionId,
+      OR: [{ status: { notIn: MAY_HAVE_GONE } }, ...(confirmedNotSent ? [stuckSend()] : [])],
+    },
+    data: { ...data, status: 'unconfirmed', renewalStatus: 'pending' },
+  });
+  return count === 1;
+}
+
+const stuckSend = () => ({
+  status: 'unconfirmed',
+  updatedAt: { lt: new Date(Date.now() - SEND_IN_PROGRESS_MS) },
+});
+
+/**
+ * Write down how a send ended. If the database will not take it, the row stays `unconfirmed`, so
+ * the email is checked by a person and never sent again by itself.
+ */
+async function recordOutcome(submissionId: string, data: SubmissionData): Promise<boolean> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await prisma.lmsIicrcCecSubmission.updateMany({
+        where: { id: submissionId, status: 'unconfirmed' },
+        data,
+      });
+      return true;
+    } catch (e) {
+      console.error('[iicrc-cec] could not record the outcome', submissionId, attempt, e);
+      if (attempt === 3) return false;
+      await new Promise((resolve) => setTimeout(resolve, 200 * attempt));
+    }
+  }
+}
+
+/** The audit entry is written after the fact, so failing to write it must not change the outcome. */
+async function logQuietly(entry: Parameters<typeof logRenewalCommunication>[0]): Promise<void> {
+  await logRenewalCommunication(entry).catch((e) =>
+    console.error('[iicrc-cec] audit log failed', entry.submissionId, e)
+  );
+}
+
+/**
+ * Queue IICRC CEC submission after course completion. The email goes at most once per enrolment.
  * Safe to call fire-and-forget from enrollment sync.
  */
 export async function processIicrcCecSubmissionForEnrollment(
@@ -169,16 +290,14 @@ export async function processIicrcCecSubmissionForEnrollment(
 ): Promise<{ status: IicrcCecSubmissionStatus; submissionId?: string }> {
   const initiatedByAdminEmail = options?.initiatedByAdminEmail?.trim() || null;
   const forceSend = options?.forceSend === true;
+  const confirmedNotSent = options?.confirmedNotSent === true;
   if (!process.env.DATABASE_URL?.trim()) {
     return { status: 'skipped' };
   }
 
-  const existing = await prisma.lmsIicrcCecSubmission.findUnique({
-    where: { enrollmentId },
-    select: { id: true, status: true },
-  });
-  if (existing?.status === 'sent') {
-    return { status: 'sent', submissionId: existing.id };
+  const existing = await submissionState(enrollmentId);
+  if (existing?.status === 'sent' || (existing?.status === 'unconfirmed' && !confirmedNotSent)) {
+    return { status: existing.status, submissionId: existing.id };
   }
 
   const rawEnrollment = await loadEnrollmentForSubmission(enrollmentId);
@@ -193,120 +312,42 @@ export async function processIicrcCecSubmissionForEnrollment(
     return { status: 'skipped' };
   }
 
-  if (earnedHours === null) {
-    if (existing) {
-      // A retry sets the row to pending first; say why nothing was sent instead of leaving it there.
-      await prisma.lmsIicrcCecSubmission.update({
-        where: { id: existing.id },
-        data: {
-          status: 'skipped',
-          renewalStatus: 'skipped',
-          failureReason: 'course_not_cec_eligible',
-          cecHours: null,
-        },
-      });
-    } else {
-      await prisma.lmsIicrcCecSubmission.create({
-        data: {
-          id: randomUUID(),
-          enrollmentId: enrollment.id,
-          studentId: enrollment.studentId,
-          courseId: enrollment.courseId,
-          recipientEmail: getIicrcCecSubmissionEmail(),
-          technicianEmail: enrollment.student.email,
-          status: 'skipped',
-          renewalStatus: 'skipped',
-          initiatedByAdminEmail,
-          failureReason: 'course_not_cec_eligible',
-          cecHours: null,
-          iicrcDiscipline: enrollment.course.iicrcDiscipline,
-          iicrcMemberNumber: enrollment.student.iicrcMemberNumber,
-        },
-      });
-    }
-    return existing ? { status: 'skipped', submissionId: existing.id } : { status: 'skipped' };
-  }
+  const skip = async (failureReason: string) => {
+    const { id, status } = await recordUnsent(
+      enrollment,
+      { status: 'skipped', renewalStatus: 'skipped', failureReason, cecHours: earnedHours },
+      initiatedByAdminEmail
+    );
+    return { status, submissionId: id };
+  };
+
+  if (earnedHours === null) return skip('course_not_cec_eligible');
 
   // A certificate must name its holder (#302). Never submit a CEC certificate
   // to IICRC addressed to an email/email-prefix; skip (retryable) until the
   // learner has a real name on file.
-  if (!canIssueCertificate(enrollment.student)) {
-    const submission = existing
-      ? await prisma.lmsIicrcCecSubmission.update({
-          where: { id: existing.id },
-          data: {
-            status: 'skipped',
-            renewalStatus: 'skipped',
-            initiatedByAdminEmail: initiatedByAdminEmail ?? undefined,
-            failureReason: 'missing_learner_name',
-          },
-        })
-      : await prisma.lmsIicrcCecSubmission.create({
-          data: {
-            id: randomUUID(),
-            enrollmentId: enrollment.id,
-            studentId: enrollment.studentId,
-            courseId: enrollment.courseId,
-            recipientEmail: getIicrcCecSubmissionEmail(),
-            technicianEmail: enrollment.student.email,
-            status: 'skipped',
-            renewalStatus: 'skipped',
-            initiatedByAdminEmail,
-            failureReason: 'missing_learner_name',
-            cecHours: earnedHours,
-            iicrcDiscipline: enrollment.course.iicrcDiscipline,
-            iicrcMemberNumber: enrollment.student.iicrcMemberNumber,
-          },
-        });
-    return { status: 'skipped', submissionId: submission.id };
-  }
+  if (!canIssueCertificate(enrollment.student)) return skip('missing_learner_name');
 
   if (!forceSend && !isIicrcCecAutoSubmitEnabled()) {
-    const submission = existing
-      ? await prisma.lmsIicrcCecSubmission.update({
-          where: { id: existing.id },
-          data: {
-            status: 'skipped',
-            renewalStatus: 'skipped',
-            initiatedByAdminEmail: initiatedByAdminEmail ?? undefined,
-            failureReason: 'auto_submit_disabled',
-          },
-        })
-      : await prisma.lmsIicrcCecSubmission.create({
-          data: {
-            id: randomUUID(),
-            enrollmentId: enrollment.id,
-            studentId: enrollment.studentId,
-            courseId: enrollment.courseId,
-            recipientEmail: getIicrcCecSubmissionEmail(),
-            technicianEmail: enrollment.student.email,
-            status: 'skipped',
-            renewalStatus: 'skipped',
-            initiatedByAdminEmail,
-            failureReason: 'auto_submit_disabled',
-            cecHours: earnedHours,
-            iicrcDiscipline: enrollment.course.iicrcDiscipline,
-            iicrcMemberNumber: enrollment.student.iicrcMemberNumber,
-          },
-        });
-
-    await logRenewalCommunication({
-      submissionId: submission.id,
-      enrollmentId: enrollment.id,
-      studentId: enrollment.studentId,
-      courseId: enrollment.courseId,
-      direction: 'outbound',
-      kind: 'iicrc_submission',
-      initiatedByAdminEmail,
-      fromEmail: emailFromAddress(),
-      toEmails: submission.recipientEmail,
-      subject: 'CEC submission skipped — auto-submit disabled',
-      textBody: 'Automatic IICRC renewal email was not sent because auto-submit is disabled.',
-      deliveryStatus: 'skipped',
-      failureReason: 'auto_submit_disabled',
-    });
-
-    return { status: 'skipped', submissionId: submission.id };
+    const skipped = await skip('auto_submit_disabled');
+    if (skipped.status === 'skipped') {
+      await logQuietly({
+        submissionId: skipped.submissionId,
+        enrollmentId: enrollment.id,
+        studentId: enrollment.studentId,
+        courseId: enrollment.courseId,
+        direction: 'outbound',
+        kind: 'iicrc_submission',
+        initiatedByAdminEmail,
+        fromEmail: emailFromAddress(),
+        toEmails: getIicrcCecSubmissionEmail(),
+        subject: 'CEC submission skipped — auto-submit disabled',
+        textBody: 'Automatic IICRC renewal email was not sent because auto-submit is disabled.',
+        deliveryStatus: 'skipped',
+        failureReason: 'auto_submit_disabled',
+      });
+    }
+    return skipped;
   }
 
   const recipient = getIicrcCecSubmissionEmail();
@@ -318,51 +359,25 @@ export async function processIicrcCecSubmissionForEnrollment(
   });
   const subject = buildIicrcCecSubmissionSubject(baseContent);
 
-  const submission =
-    existing != null
-      ? await prisma.lmsIicrcCecSubmission.update({
-          where: { id: existing.id },
-          data: {
-            status: 'pending',
-            renewalStatus: 'pending',
-            recipientEmail: recipient,
-            technicianEmail: enrollment.student.email,
-            initiatedByAdminEmail,
-            cecHours: earnedHours,
-            iicrcDiscipline: enrollment.course.iicrcDiscipline,
-            iicrcMemberNumber: enrollment.student.iicrcMemberNumber,
-            emailSubject: subject,
-            emailTextBody: null,
-            emailHtmlBody: null,
-            ccEmails: JSON.stringify(ccList),
-            failureReason: null,
-            sentAt: null,
-            providerMessageId: null,
-          },
-        })
-      : await prisma.lmsIicrcCecSubmission.create({
-          data: {
-            id: randomUUID(),
-            enrollmentId: enrollment.id,
-            studentId: enrollment.studentId,
-            courseId: enrollment.courseId,
-            recipientEmail: recipient,
-            technicianEmail: enrollment.student.email,
-            status: 'pending',
-            renewalStatus: 'pending',
-            initiatedByAdminEmail,
-            cecHours: earnedHours,
-            iicrcDiscipline: enrollment.course.iicrcDiscipline,
-            iicrcMemberNumber: enrollment.student.iicrcMemberNumber,
-            emailSubject: subject,
-            ccEmails: JSON.stringify(ccList),
-          },
-        });
+  const submission = await recordUnsent(
+    enrollment,
+    { status: 'pending', renewalStatus: 'pending', cecHours: earnedHours, failureReason: null },
+    initiatedByAdminEmail
+  );
 
-  const pdfFilename = `carsi-certificate-${enrollment.course.slug}.pdf`;
-  let textBody: string | undefined;
-  let htmlBody: string | undefined;
+  const communication = {
+    submissionId: submission.id,
+    enrollmentId: enrollment.id,
+    studentId: enrollment.studentId,
+    courseId: enrollment.courseId,
+    direction: 'outbound' as const,
+    initiatedByAdminEmail,
+    fromEmail: emailFromAddress(),
+  };
 
+  // Everything that can fail without an email having gone happens before the send is claimed.
+  let content: IicrcCecSubmissionEmailContent;
+  let pdfSize: number;
   try {
     const pdf = await buildCompletionCertificatePdf(
       completionCertificateDataFromEnrollment(
@@ -389,6 +404,7 @@ export async function processIicrcCecSubmissionForEnrollment(
         getAppOrigin()
       )
     );
+    pdfSize = pdf.length;
 
     if (!isCloudinaryConfigured()) {
       throw new Error('CLOUDINARY_NOT_CONFIGURED');
@@ -398,170 +414,146 @@ export async function processIicrcCecSubmissionForEnrollment(
       Buffer.from(pdf),
       enrollment.id
     );
-
-    const content: IicrcCecSubmissionEmailContent = {
-      ...baseContent,
-      certificateDownloadUrl,
-    };
-    textBody = buildIicrcCecSubmissionText(content);
-    htmlBody = buildIicrcCecSubmissionHtml(content);
-
-    await prisma.lmsIicrcCecSubmission.update({
-      where: { id: submission.id },
-      data: { emailTextBody: textBody, emailHtmlBody: htmlBody },
-    });
-
+    content = { ...baseContent, certificateDownloadUrl };
     await markCertificateIssued(enrollment.id);
-
-    const sentAt = new Date();
-    const iicrcResult = await sendEmail({
-      to: recipient,
-      cc: enrollment.student.email,
-      subject,
-      html: htmlBody,
-      text: textBody,
-      replyTo: enrollment.student.email,
-    });
-
-    if (!iicrcResult.sent) {
-      const failureReason = iicrcResult.reason ?? 'send_failed';
-      await prisma.lmsIicrcCecSubmission.update({
-        where: { id: submission.id },
-        data: {
-          status: 'failed',
-          renewalStatus: 'failed',
-          failureReason,
-        },
-      });
-
-      await logRenewalCommunication({
-        submissionId: submission.id,
-        enrollmentId: enrollment.id,
-        studentId: enrollment.studentId,
-        courseId: enrollment.courseId,
-        direction: 'outbound',
-        kind: 'iicrc_submission',
-        initiatedByAdminEmail,
-        fromEmail: emailFromAddress(),
-        toEmails: recipient,
-        ccEmails: ccList,
-        subject,
-        textBody,
-        htmlBody,
-        deliveryStatus: 'failed',
-        failureReason,
-        attachments: [
-          {
-            filename: pdfFilename,
-            mimeType: 'application/pdf',
-            sizeBytes: pdf.length,
-            direction: 'outbound',
-          },
-        ],
-      });
-
-      return { status: 'failed', submissionId: submission.id };
-    }
-
-    await prisma.lmsIicrcCecSubmission.update({
-      where: { id: submission.id },
-      data: {
-        status: 'sent',
-        renewalStatus: 'sent',
-        sentAt,
-        providerMessageId: iicrcResult.messageId ?? null,
-        failureReason: null,
-      },
-    });
-
-    await logRenewalCommunication({
-      submissionId: submission.id,
-      enrollmentId: enrollment.id,
-      studentId: enrollment.studentId,
-      courseId: enrollment.courseId,
-      direction: 'outbound',
-      kind: 'iicrc_submission',
-      initiatedByAdminEmail,
-      fromEmail: emailFromAddress(),
-      toEmails: recipient,
-      ccEmails: ccList,
-      subject,
-      textBody,
-      htmlBody,
-      deliveryStatus: 'sent',
-      providerMessageId: iicrcResult.messageId ?? null,
-      sentAt,
-      attachments: [
-        {
-          filename: pdfFilename,
-          mimeType: 'application/pdf',
-          sizeBytes: pdf.length,
-          direction: 'outbound',
-        },
-      ],
-    });
-
-    const receiptSubject = `CEC submitted to IICRC — ${enrollment.course.title}`;
-    const receiptText = buildTechnicianCecReceiptText(content);
-    const receiptHtml = buildTechnicianCecReceiptHtml(content);
-
-    void sendEmail({
-      to: enrollment.student.email,
-      subject: receiptSubject,
-      html: receiptHtml,
-      text: receiptText,
-    })
-      .then(async (receiptResult) => {
-        await logRenewalCommunication({
-          submissionId: submission.id,
-          enrollmentId: enrollment.id,
-          studentId: enrollment.studentId,
-          courseId: enrollment.courseId,
-          direction: 'outbound',
-          kind: 'technician_receipt',
-          initiatedByAdminEmail,
-          fromEmail: emailFromAddress(),
-          toEmails: enrollment.student.email,
-          subject: receiptSubject,
-          textBody: receiptText,
-          htmlBody: receiptHtml,
-          deliveryStatus: receiptResult.sent ? 'sent' : 'failed',
-          providerMessageId: receiptResult.messageId ?? null,
-          failureReason: receiptResult.sent ? null : (receiptResult.reason ?? 'send_failed'),
-          sentAt: receiptResult.sent ? new Date() : null,
-        });
-      })
-      .catch((e) => console.error('[iicrc-cec] technician receipt', e));
-
-    return { status: 'sent', submissionId: submission.id };
   } catch (e) {
-    const msg = e instanceof Error ? e.message : String(e);
+    const failureReason = (e instanceof Error ? e.message : String(e)).slice(0, 500);
     console.error('[iicrc-cec] submission failed', enrollmentId, e);
-    await prisma.lmsIicrcCecSubmission.update({
-      where: { id: submission.id },
-      data: { status: 'failed', renewalStatus: 'failed', failureReason: msg.slice(0, 500) },
-    });
-
-    await logRenewalCommunication({
-      submissionId: submission.id,
-      enrollmentId: enrollment.id,
-      studentId: enrollment.studentId,
-      courseId: enrollment.courseId,
-      direction: 'outbound',
+    const { status } = await recordUnsent(
+      enrollment,
+      { status: 'failed', renewalStatus: 'failed', failureReason },
+      initiatedByAdminEmail
+    );
+    await logQuietly({
+      ...communication,
       kind: 'iicrc_submission',
-      initiatedByAdminEmail,
-      fromEmail: emailFromAddress(),
       toEmails: recipient,
       ccEmails: ccList,
       subject,
-      textBody,
-      htmlBody,
       deliveryStatus: 'failed',
-      failureReason: msg.slice(0, 500),
-    }).catch((logErr) => console.error('[iicrc-cec] audit log failed', logErr));
-
-    return { status: 'failed', submissionId: submission.id };
+      failureReason,
+    });
+    return { status, submissionId: submission.id };
   }
+
+  const textBody = buildIicrcCecSubmissionText(content);
+  const htmlBody = buildIicrcCecSubmissionHtml(content);
+
+  const claimed = await claimSend(
+    submission.id,
+    {
+      recipientEmail: recipient,
+      technicianEmail: enrollment.student.email,
+      initiatedByAdminEmail,
+      cecHours: earnedHours,
+      iicrcDiscipline: enrollment.course.iicrcDiscipline,
+      iicrcMemberNumber: enrollment.student.iicrcMemberNumber,
+      emailSubject: subject,
+      emailTextBody: textBody,
+      emailHtmlBody: htmlBody,
+      ccEmails: JSON.stringify(ccList),
+      failureReason: null,
+      sentAt: null,
+      providerMessageId: null,
+    },
+    confirmedNotSent
+  );
+  if (!claimed) {
+    const now = await submissionState(enrollment.id);
+    return { status: now?.status ?? 'unconfirmed', submissionId: submission.id };
+  }
+
+  const sentAt = new Date();
+  const result: SendEmailResult = await sendEmail({
+    to: recipient,
+    cc: enrollment.student.email,
+    subject,
+    html: htmlBody,
+    text: textBody,
+    replyTo: enrollment.student.email,
+  }).catch((e) => {
+    console.error('[iicrc-cec] send ended without an answer', enrollmentId, e);
+    return { sent: false, reason: 'send_failed', mayHaveBeenSent: true };
+  });
+
+  const logged = {
+    ...communication,
+    kind: 'iicrc_submission' as const,
+    toEmails: recipient,
+    ccEmails: ccList,
+    subject,
+    textBody,
+    htmlBody,
+    attachments: [
+      {
+        filename: `carsi-certificate-${enrollment.course.slug}.pdf`,
+        mimeType: 'application/pdf',
+        sizeBytes: pdfSize,
+        direction: 'outbound' as const,
+      },
+    ],
+  };
+
+  if (!result.sent) {
+    if (result.mayHaveBeenSent) {
+      await logQuietly({
+        ...logged,
+        deliveryStatus: 'pending',
+        failureReason: 'delivery_unconfirmed',
+      });
+      return { status: 'unconfirmed', submissionId: submission.id };
+    }
+    const failureReason = result.reason ?? 'send_failed';
+    const recorded = await recordOutcome(submission.id, {
+      status: 'failed',
+      renewalStatus: 'failed',
+      failureReason,
+    });
+    await logQuietly({ ...logged, deliveryStatus: 'failed', failureReason });
+    return { status: recorded ? 'failed' : 'unconfirmed', submissionId: submission.id };
+  }
+
+  const recorded = await recordOutcome(submission.id, {
+    status: 'sent',
+    renewalStatus: 'sent',
+    sentAt,
+    providerMessageId: result.messageId ?? null,
+    failureReason: null,
+  });
+  await logQuietly({
+    ...logged,
+    deliveryStatus: 'sent',
+    providerMessageId: result.messageId ?? null,
+    sentAt,
+  });
+
+  const receiptSubject = `CEC submitted to IICRC — ${enrollment.course.title}`;
+  const receiptText = buildTechnicianCecReceiptText(content);
+  const receiptHtml = buildTechnicianCecReceiptHtml(content);
+
+  void sendEmail({
+    to: enrollment.student.email,
+    subject: receiptSubject,
+    html: receiptHtml,
+    text: receiptText,
+  })
+    .then((receiptResult) =>
+      logRenewalCommunication({
+        ...communication,
+        kind: 'technician_receipt',
+        toEmails: enrollment.student.email,
+        subject: receiptSubject,
+        textBody: receiptText,
+        htmlBody: receiptHtml,
+        deliveryStatus: receiptResult.sent ? 'sent' : 'failed',
+        providerMessageId: receiptResult.messageId ?? null,
+        failureReason: receiptResult.sent ? null : (receiptResult.reason ?? 'send_failed'),
+        sentAt: receiptResult.sent ? new Date() : null,
+      })
+    )
+    .catch((e) => console.error('[iicrc-cec] technician receipt', e));
+
+  return { status: recorded ? 'sent' : 'unconfirmed', submissionId: submission.id };
 }
 
 export async function retryIicrcCecSubmission(
@@ -572,21 +564,42 @@ export async function retryIicrcCecSubmission(
 }> {
   const row = await prisma.lmsIicrcCecSubmission.findUnique({
     where: { id: submissionId },
-    select: { enrollmentId: true, status: true, initiatedByAdminEmail: true },
+    select: { enrollmentId: true, initiatedByAdminEmail: true },
   });
   if (!row) throw new Error('SUBMISSION_NOT_FOUND');
-  if (row.status === 'sent') return { status: 'sent' };
-
-  await prisma.lmsIicrcCecSubmission.update({
-    where: { id: submissionId },
-    data: { status: 'pending', failureReason: null, sentAt: null, providerMessageId: null },
-  });
-
   const result = await processIicrcCecSubmissionForEnrollment(row.enrollmentId, {
     initiatedByAdminEmail: options?.initiatedByAdminEmail ?? row.initiatedByAdminEmail,
     forceSend: true,
+    confirmedNotSent: options?.confirmedNotSent,
   });
   return { status: result.status };
+}
+
+/**
+ * A staff member found the `unconfirmed` email in the mail provider's log: record it as sent. False
+ * when there is nothing to confirm, or the send is still in progress.
+ */
+export async function confirmIicrcCecSubmissionSent(
+  submissionId: string,
+  adminEmail: string
+): Promise<boolean> {
+  const row = await prisma.lmsIicrcCecSubmission.findUnique({
+    where: { id: submissionId },
+    select: { updatedAt: true },
+  });
+  if (!row) return false;
+  const { count } = await prisma.lmsIicrcCecSubmission.updateMany({
+    where: { id: submissionId, ...stuckSend() },
+    // The row was last written when the email was handed over.
+    data: { status: 'sent', renewalStatus: 'sent', sentAt: row.updatedAt, failureReason: null },
+  });
+  if (count === 0) return false;
+  await addRenewalSubmissionNote({
+    submissionId,
+    authorAdminEmail: adminEmail,
+    body: 'Checked with the mail provider: the email was sent. Marked as sent by hand.',
+  });
+  return true;
 }
 
 export type ManualIicrcSendResult = {
@@ -649,6 +662,8 @@ export function iicrcSubmissionFailureMessage(reason: string | null | undefined)
     case 'CLOUDINARY_NOT_CONFIGURED':
     case 'cloudinary_not_configured':
       return 'Certificate upload is not configured. Set CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET on the server.';
+    case 'delivery_unconfirmed':
+      return 'An earlier email may already have reached the IICRC. Check it in the admin submissions list before sending again.';
     case 'submission_skipped':
       return 'IICRC submission was skipped. Ensure the course is complete and CEC-eligible.';
     default:
@@ -696,31 +711,22 @@ export async function manualSendIicrcCecForEnrollment(params: {
     cecHoursOverride,
   });
 
-  const existing = await prisma.lmsIicrcCecSubmission.findUnique({
-    where: { enrollmentId },
-    select: { id: true, status: true },
-  });
+  const existing = await submissionState(enrollmentId);
   if (existing?.status === 'sent') {
     return { status: 'sent', submissionId: existing.id, alreadySent: true };
+  }
+  if (existing?.status === 'unconfirmed') {
+    return {
+      status: 'unconfirmed',
+      submissionId: existing.id,
+      failureReason: 'delivery_unconfirmed',
+      detail: iicrcSubmissionFailureMessage('delivery_unconfirmed'),
+    };
   }
 
   // After the check above: what was already sent stays sent, whatever this completion earns today.
   if (claimForEnrollment(enrollment).earnedHours === null) {
     throw new Error('COURSE_NOT_CEC_ELIGIBLE');
-  }
-
-  if (existing) {
-    await prisma.lmsIicrcCecSubmission.update({
-      where: { id: existing.id },
-      data: {
-        status: 'pending',
-        renewalStatus: 'pending',
-        failureReason: null,
-        sentAt: null,
-        providerMessageId: null,
-        iicrcMemberNumber: enrollment.student.iicrcMemberNumber,
-      },
-    });
   }
 
   const result = await processIicrcCecSubmissionForEnrollment(enrollmentId, {
@@ -736,7 +742,9 @@ export async function manualSendIicrcCecForEnrollment(params: {
       ? iicrcSubmissionFailureMessage(
           failureReason ?? (result.status === 'skipped' ? 'submission_skipped' : 'send_failed')
         )
-      : undefined;
+      : result.status === 'unconfirmed'
+        ? iicrcSubmissionFailureMessage('delivery_unconfirmed')
+        : undefined;
 
   return {
     status: result.status,
@@ -818,6 +826,8 @@ export async function listIicrcCecSubmissionsForAdmin(options?: {
     failure_reason: r.failureReason,
     provider_message_id: r.providerMessageId,
     created_at: r.createdAt.toISOString(),
+    needs_delivery_check:
+      r.status === 'unconfirmed' && Date.now() - r.updatedAt.getTime() > SEND_IN_PROGRESS_MS,
   }));
 }
 

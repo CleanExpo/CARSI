@@ -1,0 +1,66 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { sendEmail } from './email';
+
+/**
+ * GP-912: "not sent" and "no answer" are different. A caller that must not send twice may retry the
+ * first and must check the second.
+ */
+const failure = (code: string) =>
+  Object.assign(new TypeError('fetch failed'), { cause: Object.assign(new Error(code), { code }) });
+
+describe('sendEmail says when an unsent email may have gone', () => {
+  const fetchMock = vi.fn();
+  beforeEach(() => {
+    vi.stubEnv('NODE_ENV', 'production');
+    vi.stubEnv('EMAIL_DEV_CONSOLE', '');
+    vi.stubEnv('MAILTRAP_API_KEY', 'test-only');
+    vi.stubGlobal('fetch', fetchMock.mockReset());
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.spyOn(console, 'info').mockImplementation(() => {});
+  });
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+  const send = () => sendEmail({ to: 'a@example.invalid', subject: 's', html: 'h' });
+
+  it.each([
+    ['no answer in time', new DOMException('timed out', 'TimeoutError')],
+    ['a connection dropped part-way', failure('ECONNRESET')],
+  ])('%s: may have gone', async (_name, error) => {
+    fetchMock.mockRejectedValue(error);
+    expect(await send()).toEqual({ sent: false, reason: 'send_failed', mayHaveBeenSent: true });
+  });
+
+  it.each([
+    'ENOTFOUND',
+    'EAI_AGAIN',
+    'ECONNREFUSED',
+    'ENETUNREACH',
+    'EHOSTUNREACH',
+    'UND_ERR_CONNECT_TIMEOUT',
+  ])('%s, never connected: did not go', async (code) => {
+    fetchMock.mockRejectedValue(failure(code));
+    expect(await send()).toEqual({ sent: false, reason: 'send_failed' });
+  });
+
+  it('a server error from the provider: may have gone', async () => {
+    fetchMock.mockImplementation(async () => new Response('bad gateway', { status: 502 }));
+    expect(await send()).toEqual({ sent: false, reason: 'provider_error', mayHaveBeenSent: true });
+  });
+
+  it.each([
+    ['a refusal', new Response('{"errors":["bad address"]}', { status: 400 })],
+    ['success: false', new Response('{"success":false}', { status: 200 })],
+  ])('%s: did not go', async (_name, response) => {
+    fetchMock.mockResolvedValue(response);
+    expect(await send()).toEqual({ sent: false, reason: 'provider_error' });
+  });
+
+  it('accepted: sent', async () => {
+    fetchMock.mockResolvedValue(new Response('{"success":true,"message_ids":["m1"]}'));
+    expect(await send()).toEqual({ sent: true, messageId: 'm1' });
+  });
+});

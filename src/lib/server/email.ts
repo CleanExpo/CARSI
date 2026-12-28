@@ -27,6 +27,11 @@ export type SendEmailResult = {
   sent: boolean;
   messageId?: string;
   reason?: 'not_configured' | 'send_failed' | 'provider_error' | 'dev_console';
+  /**
+   * Set when `sent` is false but the provider may still have taken the email: it timed out, the
+   * connection dropped, or the provider answered with a server error. Sending again could repeat it.
+   */
+  mayHaveBeenSent?: boolean;
 };
 
 const MAILTRAP_SEND_URL = 'https://send.api.mailtrap.io/api/send';
@@ -70,6 +75,22 @@ function isEmailNetworkError(err: unknown): boolean {
     return false;
   };
   return check(err);
+}
+
+/** The request never reached the provider, so nothing can have been sent. */
+function neverConnected(err: unknown): boolean {
+  if (!err || typeof err !== 'object') return false;
+  const { code, cause } = err as { code?: string; cause?: unknown };
+  return (
+    [
+      'ENOTFOUND',
+      'EAI_AGAIN',
+      'ECONNREFUSED',
+      'ENETUNREACH',
+      'EHOSTUNREACH',
+      'UND_ERR_CONNECT_TIMEOUT',
+    ].includes(code ?? '') || neverConnected(cause)
+  );
 }
 
 function logDevConsoleEmail(params: SendEmailParams): void {
@@ -193,7 +214,11 @@ export async function sendEmail(params: SendEmailParams): Promise<SendEmailResul
         logDevConsoleEmail(params);
         return { sent: true, reason: 'dev_console' };
       }
-      return { sent: false, reason: 'provider_error' };
+      return {
+        sent: false,
+        reason: 'provider_error',
+        ...(res.status >= 500 ? { mayHaveBeenSent: true } : {}),
+      };
     }
 
     const messageId = parsed.message_ids?.[0];
@@ -226,6 +251,10 @@ export async function sendEmail(params: SendEmailParams): Promise<SendEmailResul
       logDevConsoleEmail(params);
       return { sent: true, reason: 'dev_console' };
     }
-    return { sent: false, reason: 'send_failed' };
+    return {
+      sent: false,
+      reason: 'send_failed',
+      ...(neverConnected(err) ? {} : { mayHaveBeenSent: true }),
+    };
   }
 }

@@ -3,6 +3,7 @@ import { type NextRequest, NextResponse } from 'next/server';
 import { getAdminSessionOrNull } from '@/lib/admin/admin-session';
 import { getAppOrigin } from '@/lib/server/app-url';
 import {
+  confirmIicrcCecSubmissionSent,
   listIicrcCecSubmissionsForAdmin,
 } from '@/lib/server/iicrc-cec-submission';
 import { listRenewalSubmissionsForStudent } from '@/lib/server/iicrc-renewal-communication';
@@ -12,6 +13,8 @@ export const runtime = 'nodejs';
 
 type ManualSendBody = {
   submissionId?: string;
+  /** What staff found when they checked an email that may have gone. */
+  delivery?: 'sent' | 'not_sent';
   enrollmentId?: string;
   studentId?: string;
   iicrcMemberNumber?: string;
@@ -145,8 +148,19 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  if (body.delivery === 'sent') {
+    if (await confirmIicrcCecSubmissionSent(submissionId, session.email)) {
+      return NextResponse.json({ ok: true, status: 'sent' });
+    }
+    return NextResponse.json(
+      { detail: 'There is nothing to confirm yet. Refresh the page and look again.' },
+      { status: 409 },
+    );
+  }
+
   const triggered = triggerIicrcBackgroundProcess(request, {
     submissionId,
+    confirmedNotSent: body.delivery === 'not_sent',
     initiatedByAdminEmail: session.email,
   });
 

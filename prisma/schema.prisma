@@ -401,7 +401,7 @@ model LmsIicrcCecSubmission {
   courseId              String    @map("course_id") @db.Uuid
   recipientEmail        String    @map("recipient_email") @db.VarChar(320)
   technicianEmail       String    @map("technician_email") @db.VarChar(320)
-  /// Delivery status: pending | sent | failed | skipped
+  /// Delivery status: pending | unconfirmed (handed to the mail provider, may have gone) | sent | failed | skipped
   status                String    @default("pending") @db.VarChar(16)
   /// Workflow status: pending | sent | awaiting_response | approved | rejected | completed | skipped | failed
   renewalStatus         String    @default("pending") @map("renewal_status") @db.VarChar(24)

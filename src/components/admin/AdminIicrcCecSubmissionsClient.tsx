@@ -33,6 +33,7 @@ type SubmissionRow = {
   failure_reason: string | null;
   provider_message_id: string | null;
   created_at: string;
+  needs_delivery_check: boolean;
 };
 
 function renewalStatusClass(status: RenewalStatus): string {
@@ -59,6 +60,7 @@ function statusClass(status: string): string {
     case 'failed':
       return 'border-red-500/35 bg-red-500/10 text-red-200';
     case 'pending':
+    case 'unconfirmed':
       return 'border-amber-500/35 bg-amber-500/10 text-amber-200';
     default:
       return 'border-white/15 bg-white/5 text-white/55';
@@ -97,14 +99,14 @@ export function AdminIicrcCecSubmissionsClient() {
     };
   }, [load]);
 
-  async function retry(submissionId: string) {
+  async function retry(submissionId: string, delivery?: 'sent' | 'not_sent') {
     setRetryingId(submissionId);
     try {
       const res = await fetch('/api/admin/iicrc-cec-submissions', {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ submissionId }),
+        body: JSON.stringify({ submissionId, delivery }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.status === 202) {
@@ -213,8 +215,16 @@ export function AdminIicrcCecSubmissionsClient() {
                         statusClass(row.status),
                       )}
                     >
-                      {row.status}
+                      {row.status === 'unconfirmed' && !row.needs_delivery_check
+                        ? 'sending'
+                        : row.status}
                     </span>
+                    {row.needs_delivery_check ? (
+                      <p className="mt-1 max-w-[220px] text-xs text-amber-200/90">
+                        This email may already have reached the IICRC. Look for it in the Mailtrap
+                        sending log, then say what you found.
+                      </p>
+                    ) : null}
                     {row.failure_reason ? (
                       <p className="mt-1 max-w-[220px] text-xs text-red-200/80">{row.failure_reason}</p>
                     ) : null}
@@ -263,6 +273,30 @@ export function AdminIicrcCecSubmissionsClient() {
                           ) : null}
                           Retry
                         </Button>
+                      ) : null}
+                      {row.needs_delivery_check ? (
+                        <>
+                          <Button
+                            type="button"
+                            size="sm"
+                            variant="outline"
+                            className="border-white/15 text-white/75"
+                            disabled={retryingId === row.id}
+                            onClick={() => void retry(row.id, 'sent')}
+                          >
+                            It was sent
+                          </Button>
+                          <Button
+                            type="button"
+                            size="sm"
+                            variant="outline"
+                            className="border-white/15 text-white/75"
+                            disabled={retryingId === row.id}
+                            onClick={() => void retry(row.id, 'not_sent')}
+                          >
+                            It was not sent, send it again
+                          </Button>
+                        </>
                       ) : null}
                       <Link
                         href={`/admin/users/${row.student_id}`}

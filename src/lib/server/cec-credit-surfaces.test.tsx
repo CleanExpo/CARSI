@@ -92,7 +92,18 @@ vi.mock('@/lib/prisma', () => {
         findMany: async (args?: { include?: { enrollment?: { select?: Row } } }) =>
           h.submission ? [submissionRow(args)] : [],
         create: async ({ data }: { data: Row }) => (h.submission = data),
-        update: async ({ data }: { data: Row }) => (h.submission = { ...h.submission, ...data }),
+        updateMany: async ({ where, data }: { where: Row; data: Row }) => {
+          const status = h.submission?.status as string;
+          const allowed = (rule: unknown) =>
+            typeof rule === 'string'
+              ? rule === status
+              : !(rule as { notIn: string[] }).notIn.includes(status);
+          const rules = where.OR ? (where.OR as Row[]).map((r) => r.status) : [where.status];
+          if (!h.submission || !rules.some(allowed)) return { count: 0 };
+          const written = Object.entries(data).filter(([, v]) => v !== undefined);
+          h.submission = { ...h.submission, ...Object.fromEntries(written) };
+          return { count: 1 };
+        },
       },
       lmsIicrcCecCommunication: { create: async () => ({ id: 'c' }), groupBy: async () => [] },
       $queryRaw: async () => [
