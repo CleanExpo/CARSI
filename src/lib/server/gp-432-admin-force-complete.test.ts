@@ -31,7 +31,7 @@ vi.mock('@/lib/server/current-admin', async (original) => ({
   ...(await original<typeof import('@/lib/server/current-admin')>()),
   requireCurrentAdmin: vi.fn(async () => ({ kind: 'lms_admin', ref: ADMIN_ID, email: 'admin@example.test' })),
 }));
-vi.mock('@/lib/server/course-cec-hours', () => ({ resolveLmsCourseCecHours: () => 4 }));
+vi.mock('@/lib/server/course-cec-hours', () => ({ needsAssessmentForCec: () => true }));
 vi.mock('@/lib/server/iicrc-cec-submission', () => ({
   processIicrcCecSubmissionForEnrollment: vi.fn(async () => {}),
 }));

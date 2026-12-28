@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { buildCompletionCertificatePdf } from './certificate-pdf';
+import { certificateDay } from '@/lib/certificate/certificate-day';
 
 /** First bytes of every PDF file. */
 const PDF_MAGIC = '%PDF-';
@@ -11,7 +12,8 @@ function pdfHeader(bytes: Uint8Array): string {
 
 const base = {
   courseTitle: 'Water Damage Restoration Technician',
-  completedDate: new Date('2026-03-01T00:00:00Z'),
+  completedDay: certificateDay(new Date('2026-03-01T00:00:00Z')),
+  completedOn: new Date('2026-03-01T00:00:00Z'),
   discipline: 'WRT',
   courseSlug: 'introduction-to-porous-materials-drying',
   courseLevel: 'Professional development',

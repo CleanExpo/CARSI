@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { teamRecordsToCsv, type TeamTrainingRecords } from './team-records';
+import { certificateDay } from '@/lib/certificate/certificate-day';
 
 const sample: TeamTrainingRecords = {
   teamId: 't1',
@@ -24,7 +25,7 @@ const sample: TeamTrainingRecords = {
           completedLessons: 12,
           totalLessons: 12,
           completionPct: 100,
-          completedAt: '2026-06-30T00:00:00.000Z',
+          completedDay: certificateDay(new Date('2026-06-30T00:00:00Z')),
           certificateIssued: true,
         },
       ],

@@ -1,15 +1,24 @@
 import { PDFDocument } from 'pdf-lib';
 
 import { CERT_ART_HEIGHT, CERT_ART_WIDTH } from '@/lib/certificate/CertificateArt';
+import { type CertificateDay, formatCertificateDay } from '@/lib/certificate/certificate-day';
 import { renderCertificatePng } from '@/lib/certificate/render-certificate-png';
+import {
+  type CompletionDates,
+  certificateIssuedDay,
+  resolveCourseCredit,
+} from '@/lib/server/course-cec-hours';
 import { certificateHolderDisplayName } from '@/lib/server/certificate-name';
 import { certificateKindForCourseSlug } from '@/lib/server/carsi-workshop-access';
 
 export type CompletionCertificateData = {
   studentName: string;
   courseTitle: string;
-  completedDate: Date;
-  issuedDate?: Date;
+  /** The completion the certificate prints. */
+  completedDay: CertificateDay;
+  /** The instant of that completion, which decides the credit. */
+  completedOn: Date;
+  issuedDay?: CertificateDay;
   discipline?: string;
   /** Catalogue slug: the certificate's IICRC and CEC wording is read from the register by it. */
   courseSlug?: string | null;
@@ -17,14 +26,6 @@ export type CompletionCertificateData = {
   credentialId?: string;
   certificateKind?: 'completion' | 'attendance';
 };
-
-function formatAuDate(d: Date): string {
-  return d.toLocaleDateString('en-AU', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  });
-}
 
 /** Download PDF is a print of the same light certificate the on-screen preview shows. */
 export async function buildCompletionCertificatePdf(
@@ -34,10 +35,11 @@ export async function buildCompletionCertificatePdf(
     studentName: params.studentName,
     courseName: params.courseTitle,
     discipline: params.discipline,
-    completedDate: formatAuDate(params.completedDate),
-    issuedDate: formatAuDate(params.issuedDate ?? params.completedDate),
+    completedDate: formatCertificateDay(params.completedDay),
+    issuedDate: formatCertificateDay(params.issuedDay ?? params.completedDay),
     credentialId: params.credentialId,
     courseSlug: params.courseSlug,
+    completedOn: params.completedOn,
     courseLevel: params.courseLevel,
     certificateKind: params.certificateKind,
   });
@@ -55,7 +57,7 @@ export async function buildCompletionCertificatePdf(
 }
 
 export function completionCertificateDataFromEnrollment(
-  row: {
+  row: CompletionDates & {
     id: string;
     completedAt: Date;
     certificateIssuedAt?: Date | null;
@@ -76,11 +78,18 @@ export function completionCertificateDataFromEnrollment(
 ): CompletionCertificateData {
   void verificationOrigin;
   const studentName = certificateHolderDisplayName(row.student);
+  const credit = resolveCourseCredit({
+    slug: row.course.slug,
+    enrollment: row,
+    use: 'certificate',
+  });
   return {
     studentName,
     courseTitle: row.course.title,
-    completedDate: row.completedAt,
-    issuedDate: row.certificateIssuedAt ?? row.completedAt,
+    // The first completion: it is the one the printed credit was earned by.
+    completedDay: credit.completedDay!,
+    completedOn: credit.completedOn!,
+    issuedDay: certificateIssuedDay(row)!,
     discipline: row.course.iicrcDiscipline?.trim() || undefined,
     courseSlug: row.course.slug,
     courseLevel: row.course.level,

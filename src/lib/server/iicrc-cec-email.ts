@@ -7,7 +7,10 @@ export type IicrcCecSubmissionEmailContent = {
   courseTitle: string;
   iicrcDiscipline: string;
   cecHours: number;
+  /** The completion that earned the hours: the first one. */
   completedDate: string;
+  /** A later completion of the same course, labelled as such; it does not change the credit. */
+  completedAgainDate?: string | null;
   credentialId: string;
   verificationUrl: string;
   certificateDownloadUrl?: string | null;
@@ -35,6 +38,7 @@ export function buildIicrcCecSubmissionText(params: IicrcCecSubmissionEmailConte
     `IICRC discipline: ${params.iicrcDiscipline}`,
     `CEC hours: ${params.cecHours > 0 ? params.cecHours : 'See certificate'}`,
     `Completion date: ${params.completedDate}`,
+    ...(params.completedAgainDate ? [`Completed again: ${params.completedAgainDate}`] : []),
     `CARSI credential ID: ${params.credentialId}`,
     `Online verification: ${params.verificationUrl}`,
     '',
@@ -59,6 +63,7 @@ export function buildIicrcCecSubmissionHtml(params: IicrcCecSubmissionEmailConte
       params.cecHours > 0 ? String(params.cecHours) : 'See attached certificate',
     ],
     ['Completed', params.completedDate],
+    ...(params.completedAgainDate ? [['Completed again', params.completedAgainDate]] : []),
     ['Credential ID', params.credentialId],
     [
       'Verification',

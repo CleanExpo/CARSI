@@ -7,7 +7,8 @@ import type { AdminCatalogCourse } from '@/lib/admin/load-admin-catalog';
 import { buildAdminCatalogFromSeed } from '@/lib/lms-seed-catalog';
 import { prisma } from '@/lib/prisma';
 import { isEnrollmentCompleted } from '@/lib/lms/enrollment-completion';
-import { resolveLmsCourseCecHours } from '@/lib/server/course-cec-hours';
+import type { CertificateDay } from '@/lib/certificate/certificate-day';
+import { resolveCourseCredit } from '@/lib/server/course-cec-hours';
 import { getRenewalSummaryByEnrollmentIds } from '@/lib/server/iicrc-renewal-communication';
 
 export type { AdminCatalogCourseOption };
@@ -25,7 +26,8 @@ export type AdminCourseProgressForUser = {
   courseTitle: string;
   status: string;
   enrolledAt: string;
-  completedAt: string | null;
+  /** The day of the completion `resolvedCecHours` was earned by. */
+  completedDay: CertificateDay | null;
   paymentReference: string | null;
   certificateIssuedAt: string | null;
   /** Paid through Stripe Checkout and not refunded or revoked (GP-763). */
@@ -134,6 +136,7 @@ type EnrollmentRow = {
   paymentReference: string | null;
   enrolledAt: Date;
   completedAt: Date | null;
+  firstCompletedAt: Date | null;
   certificateIssuedAt: Date | null;
   course: {
     id: string;
@@ -230,6 +233,8 @@ export function mapUserToAdminProgress(
     const pct = normalizeEnrollmentStatus(e.status) === 'completed' ? 100 : pctFromLessons;
 
     const renewal = renewalByEnrollment?.get(e.id);
+    // 'claim': the page offers the IICRC send from this figure, and the send uses the same rule.
+    const credit = resolveCourseCredit({ slug: e.course.slug, enrollment: e, use: 'claim' });
 
     return {
       enrollmentId: e.id,
@@ -237,14 +242,14 @@ export function mapUserToAdminProgress(
       courseTitle: e.course.title,
       status: e.status,
       enrolledAt: e.enrolledAt.toISOString(),
-      completedAt: e.completedAt?.toISOString() ?? null,
+      completedDay: e.completedAt ? credit.completedDay : null,
       paymentReference: e.paymentReference,
       certificateIssuedAt: e.certificateIssuedAt?.toISOString() ?? null,
       paidViaStripe: enrollmentIsStripePaid(e),
       // REGISTRY-ONLY, FAIL-CLOSED (GP-498). The admin user-detail view derives IICRC-submission
       // eligibility and the "N CEC" badge from this value — so it must be the gated registry
       // figure, never the stale WP-import `cecHours`. No approval → null (ineligible, no badge).
-      resolvedCecHours: resolveLmsCourseCecHours({ slug: e.course.slug }),
+      resolvedCecHours: credit.earnedHours ?? credit.offeredHours,
       discipline: e.course.iicrcDiscipline,
       totalLessons,
       completedLessons,
@@ -317,6 +322,7 @@ const enrollmentSelect = {
   paymentReference: true,
   enrolledAt: true,
   completedAt: true,
+  firstCompletedAt: true,
   certificateIssuedAt: true,
   course: {
     select: {

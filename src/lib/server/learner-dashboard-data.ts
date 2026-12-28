@@ -1,6 +1,7 @@
 import { prisma } from '@/lib/prisma';
 import { normalizePublicAssetUrl } from '@/lib/remote-image';
-import { resolveLmsCourseCecHours } from '@/lib/server/course-cec-hours';
+import type { CertificateDay } from '@/lib/certificate/certificate-day';
+import { resolveCourseCredit } from '@/lib/server/course-cec-hours';
 import { getCecSubmissionsByEnrollmentIds } from '@/lib/server/iicrc-cec-submission';
 import { ACCESS_GRANTING_STATUS_LIST, isEnrolmentAccessAllowed } from '@/lib/server/enrollment-access';
 import { isEnrollmentCompleted } from '@/lib/lms/enrollment-completion';
@@ -18,7 +19,8 @@ export interface EnrollmentDto {
   last_lesson_id?: string | null;
   last_lesson_title?: string | null;
   last_activity_at?: string | null;
-  completed_at?: string | null;
+  /** The day of the completion `cec_hours` was earned by. */
+  completed_at?: CertificateDay | null;
   all_lessons_complete?: boolean;
   certificate_issued_at?: string | null;
   cec_submission_status?: string | null;
@@ -79,6 +81,7 @@ function mapEnrollmentRow(
     enrolledAt: Date;
     lastAccessedLessonId: string | null;
     completedAt: Date | null;
+    firstCompletedAt: Date | null;
     certificateIssuedAt: Date | null;
     course: {
       title: string;
@@ -126,6 +129,8 @@ function mapEnrollmentRow(
     if (at && (!lastActivity || at > lastActivity)) lastActivity = at;
   }
 
+  const credit = resolveCourseCredit({ slug: e.course.slug, enrollment: e, use: 'certificate' });
+
   return {
     id: e.id,
     course_id: e.courseId,
@@ -140,14 +145,15 @@ function mapEnrollmentRow(
     last_lesson_id: lastId,
     last_lesson_title: lastTitle,
     last_activity_at: lastActivity?.toISOString() ?? e.enrolledAt.toISOString(),
-    completed_at: e.completedAt?.toISOString() ?? null,
+    // The completion the hours below were earned by, once the enrolment is completed.
+    completed_at: e.completedAt ? credit.completedDay : null,
     all_lessons_complete: allLessonsComplete,
     certificate_issued_at: e.certificateIssuedAt?.toISOString() ?? null,
     cec_submission_status: cecSubmission?.status ?? null,
     cec_submitted_at: cecSubmission?.sent_at ?? null,
     description: e.course.shortDescription?.trim() || e.course.description?.trim() || null,
     category: e.course.category ?? null,
-    cec_hours: resolveLmsCourseCecHours({ slug: e.course.slug }),
+    cec_hours: credit.earnedHours ?? credit.offeredHours,
     lessons_total: total,
     lessons_completed: completed,
   };
@@ -228,8 +234,9 @@ export async function getLearnerDashboardSummary(
         // REGISTRY-ONLY, FAIL-CLOSED (GP-498). This CEC total is shown on the learner
         // dashboard — it must never sum the stale WP-import `cecHours`. Registry approval only
         // (by slug); an unapproved course adds 0.
-        const cec = resolveLmsCourseCecHours({ slug: r.course.slug });
-        if (cec !== null) cecHoursFromCompleted += cec;
+        cecHoursFromCompleted +=
+          resolveCourseCredit({ slug: r.course.slug, enrollment: r, use: 'certificate' })
+            .earnedHours ?? 0;
       } else if (normalizeEnrollmentStatus(dto.status) === 'active') {
         active += 1;
       }

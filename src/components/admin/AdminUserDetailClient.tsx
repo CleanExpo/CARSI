@@ -27,6 +27,7 @@ import { useMemo, useState } from 'react';
 import { AdminPagination } from '@/components/admin/AdminPagination';
 import { useAdminListPaging } from '@/components/admin/use-admin-list-paging';
 import { formatRevenueAud } from '@/lib/admin/admin-ops-format';
+import { formatCertificateDay } from '@/lib/certificate/certificate-day';
 import { isEnrollmentCompleted } from '@/lib/lms/enrollment-completion';
 import type {
   AdminCatalogCourseOption,
@@ -63,7 +64,7 @@ import { renewalStatusLabel, type RenewalStatus } from '@/types/iicrc-renewal';
 function isCecEligibleEnrollment(enrollment: AdminCourseProgressForUser): boolean {
   // Registry-only, fail-closed (GP-498). Eligibility derives SOLELY from registry-resolved CEC
   // hours. A non-empty discipline is NOT IICRC approval and must never make an enrollment
-  // CEC-eligible on its own (that was the fail-open leak). Mirrors courseEligibleForIicrcCecSubmission.
+  // CEC-eligible on its own (that was the fail-open leak). The server decides it with resolveCourseCredit.
   return enrollment.resolvedCecHours != null && enrollment.resolvedCecHours > 0;
 }
 
@@ -191,8 +192,8 @@ function CourseEnrollmentCard({
             ) : null}
             <p className="text-xs text-white/40">
               Enrolled {formatAdminDate(enrollment.enrolledAt)}
-              {enrollment.completedAt
-                ? ` · finished ${formatAdminDate(enrollment.completedAt)}`
+              {enrollment.completedDay
+                ? ` · finished ${formatCertificateDay(enrollment.completedDay)}`
                 : ''}
             </p>
           </div>
@@ -276,7 +277,8 @@ function CourseEnrollmentCard({
         <div className="mt-4">
           <ProgressBar percentage={enrollment.completionPct} label="Course completion" />
         </div>
-        {isComplete && cecEligible ? (
+        {/* A submission already made stays visible even when this completion earns no claim today. */}
+        {isComplete && (cecEligible || enrollment.renewalSubmissionId) ? (
           <div className="mt-4 rounded-xl border border-[#2490ed]/20 bg-[#2490ed]/[0.06] px-4 py-3">
             <p className="text-[10px] font-semibold tracking-[0.18em] text-[#7ec5ff]/80 uppercase">
               IICRC CEC hours

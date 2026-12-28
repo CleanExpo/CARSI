@@ -1,7 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { resolveLmsCourseCecHours, formatLmsCourseCecHoursLabel } from './course-cec-hours';
-import { resolveEffectiveCecHours, courseEligibleForIicrcCecSubmission } from './iicrc-cec-config';
-import { resolveCecHoursFromCourse, suggestionReason } from './renewal-summary';
+import {
+  resolveCourseCredit,
+  resolveLmsCourseCecHours,
+  formatLmsCourseCecHoursLabel,
+} from './course-cec-hours';
+import { suggestionReason } from './renewal-summary';
 import { resolveCecHours } from '@/lib/seed/cec-hours';
 import {
   getApprovedCecHours,
@@ -17,6 +20,14 @@ import {
  * must show ZERO CEC and be ineligible for submission, regardless of the stored value or a
  * bare iicrcDiscipline string.
  */
+/** A finished course carrying every stale signal the old code trusted, on a date approvals covered. */
+const claimFor = (course: { slug: string | null } & Record<string, unknown>) =>
+  resolveCourseCredit({
+    ...course,
+    enrollment: { firstCompletedAt: null, completedAt: new Date('2026-03-01T00:00:00Z') },
+    use: 'claim',
+  }).earnedHours;
+
 const NAMED_LEAKS = [
   { slug: 'fundamental-business-framework', cecHours: 4 },
   { slug: 'glass-cleaning-course', cecHours: 1 },
@@ -33,33 +44,33 @@ describe('GP-498 CEC licence gate — production display path (registry-only)', 
 
   it('a stored positive cecHours on an unapproved slug is ignored (WP-import pollution)', () => {
     expect(resolveLmsCourseCecHours({ slug: 'any-unapproved-course', cecHours: 6 })).toBeNull();
-    expect(resolveEffectiveCecHours({ slug: 'any-unapproved-course', cecHours: 6 })).toBeNull();
+    expect(claimFor({ slug: 'any-unapproved-course', cecHours: 6 })).toBeNull();
   });
 
   it('no slug means no registry lookup means no CEC (fail-closed)', () => {
-    expect(resolveEffectiveCecHours({ slug: null, cecHours: 5 })).toBeNull();
+    expect(claimFor({ slug: null, cecHours: 5 })).toBeNull();
   });
 });
 
 describe('GP-498 CEC licence gate — IICRC submission eligibility (registry-approved only)', () => {
   it('a bare iicrcDiscipline never makes an unapproved course submission-eligible', () => {
     expect(
-      courseEligibleForIicrcCecSubmission({
+      claimFor({
         slug: 'donning-and-doffing-ppe',
         cecHours: 1,
         iicrcDiscipline: 'WRT',
       })
-    ).toBe(false);
+    ).toBeNull();
   });
 
   it('a stored positive cecHours never makes an unapproved course submission-eligible', () => {
     expect(
-      courseEligibleForIicrcCecSubmission({
+      claimFor({
         slug: 'fundamental-business-framework',
         cecHours: 4,
         iicrcDiscipline: null,
       })
-    ).toBe(false);
+    ).toBeNull();
   });
 });
 
@@ -125,21 +136,21 @@ describe('GP-498 CEC licence gate — per-surface resolvers fail closed', () => 
 
   // Surface: renewal cockpit / renewal-summary — previously credited stored hours, meta CEC keys
   // AND a bare iicrcDiscipline (default 1 estimated hour) toward a learner's IICRC renewal.
-  it('renewal-summary resolveCecHoursFromCourse credits ZERO, never estimated', () => {
+  it('renewal credit for a finished course is ZERO, never estimated', () => {
     for (const c of NAMED_LEAKS) {
       expect(
-        resolveCecHoursFromCourse({
+        claimFor({
           slug: c.slug,
           cecHours: c.cecHours,
           meta: { cec_hours: 9 },
           iicrcDiscipline: 'WRT',
         })
-      ).toEqual({ hours: 0, estimated: false });
+      ).toBeNull();
     }
     // A bare discipline with no stored hours (the old fail-open default of 1) is also ZERO now.
     expect(
-      resolveCecHoursFromCourse({ slug: 'some-unapproved', iicrcDiscipline: 'AMRT' })
-    ).toEqual({ hours: 0, estimated: false });
+      claimFor({ slug: 'some-unapproved', iicrcDiscipline: 'AMRT' })
+    ).toBeNull();
   });
 
   // Surface: renewal "suggested courses" copy — previously told the learner an unapproved course

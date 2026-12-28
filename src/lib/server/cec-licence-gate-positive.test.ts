@@ -15,12 +15,20 @@ vi.mock('@/lib/seed/cec-approvals', async (importOriginal) => {
     ...actual,
     getApprovedCecHours: (slug?: string | null) =>
       slug === 'gp498-positive-control' ? 2 : null,
+    getCecApprovalEntries: () => [
+      {
+        slug: 'gp498-positive-control',
+        status: 'approved',
+        approvedHours: 2,
+        approvedAt: '2024-01-18',
+        expiresAt: '2027-01-18',
+        iicrcReference: 'synthetic',
+      },
+    ],
   };
 });
 
-import { resolveLmsCourseCecHours } from './course-cec-hours';
-import { resolveEffectiveCecHours, courseEligibleForIicrcCecSubmission } from './iicrc-cec-config';
-import { resolveCecHoursFromCourse } from './renewal-summary';
+import { resolveCourseCredit, resolveLmsCourseCecHours } from './course-cec-hours';
 import { resolveCecHours } from '@/lib/seed/cec-hours';
 
 const APPROVED = 'gp498-positive-control';
@@ -31,25 +39,18 @@ describe('GP-498 positive control — production resolvers surface a registry ap
     expect(resolveLmsCourseCecHours({ slug: 'fundamental-business-framework', cecHours: 4 })).toBeNull();
   });
 
-  it('resolveEffectiveCecHours and resolveCecHours surface the approval', () => {
-    expect(resolveEffectiveCecHours({ slug: APPROVED, cecHours: null })).toBe(2);
+  it('resolveCecHours surfaces the approval', () => {
     expect(resolveCecHours({ slug: APPROVED })).toBe(2);
   });
 
-  it('renewal resolver credits the approved hours', () => {
-    expect(resolveCecHoursFromCourse({ slug: APPROVED })).toEqual({ hours: 2, estimated: false });
-  });
-
-  it('submission eligibility passes for the approved slug only', () => {
-    expect(
-      courseEligibleForIicrcCecSubmission({ slug: APPROVED, cecHours: null, iicrcDiscipline: null })
-    ).toBe(true);
-    expect(
-      courseEligibleForIicrcCecSubmission({
-        slug: 'fundamental-business-framework',
-        cecHours: 4,
-        iicrcDiscipline: 'WRT',
-      })
-    ).toBe(false);
+  it('a finished course claims the approved hours, for the approved slug only', () => {
+    const claim = (slug: string) =>
+      resolveCourseCredit({
+        slug,
+        enrollment: { firstCompletedAt: null, completedAt: new Date('2026-03-01T00:00:00Z') },
+        use: 'claim',
+      }).earnedHours;
+    expect(claim(APPROVED)).toBe(2);
+    expect(claim('fundamental-business-framework')).toBeNull();
   });
 });

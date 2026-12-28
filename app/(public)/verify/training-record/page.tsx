@@ -6,7 +6,11 @@ import { useSearchParams } from 'next/navigation';
 import { AlertCircle, Download, ExternalLink, Loader2 } from 'lucide-react';
 
 import { APPROVED_FOR_IICRC_CECS_LABEL } from '@/lib/iicrc/approved-wording';
-import { APPROVED_CEC_BY_DISCIPLINE_HEADING, approvedCecHoursLine } from '@/lib/proof-pack-cec-wording';
+import {
+  APPROVED_CEC_BY_DISCIPLINE_HEADING,
+  approvedCecHoursLine,
+  proofPackDates,
+} from '@/lib/proof-pack-cec-wording';
 import type { ProofPackPayload } from '@/types/proof-pack';
 
 function formatGenerated(iso: string) {
@@ -184,7 +188,7 @@ function TrainingRecordContent() {
                     {c.cec_hours != null
                       ? `${[c.iicrc_discipline?.trim() || null, approvedCecHoursLine(c.cec_hours)].filter(Boolean).join(' · ')} · `
                       : ''}
-                    issued {c.issued_date}
+                    {proofPackDates(c).join(' · ')}
                   </p>
                   <p className="mt-1 font-mono text-[11px] text-slate-600 dark:text-white/55">ID {c.credential_id}</p>
                   <a

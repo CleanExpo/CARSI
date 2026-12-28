@@ -13,11 +13,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
  */
 
 const calls = vi.hoisted(() => [] as string[]);
-const state = vi.hoisted(() => ({ inTx: false }));
 
-function rec(name: string) {
+function recorder(on: 'tx' | 'top', name: string) {
   return vi.fn(async (...args: unknown[]) => {
-    calls.push(`${state.inTx ? 'tx' : 'top'}:${name}`);
+    calls.push(`${on}:${name}`);
     return RESULTS[name]?.(...args);
   });
 }
@@ -37,39 +36,46 @@ const RESULTS: Record<string, (...args: unknown[]) => unknown> = {
   $queryRaw: () => [{ id: 'e1', studentId: 's1', courseId: 'c1', status: 'active' }],
 };
 
+// The transaction client and the plain client are different objects, as in Prisma: a read through
+// `prisma` inside the callback runs on another connection, outside the lock, and is recorded as `top`.
 vi.mock('@/lib/prisma', () => {
-  const client = {
-    lmsCourse: { findUnique: rec('lmsCourse.findUnique') },
-    lmsLesson: { findUnique: rec('lmsLesson.findUnique') },
-    lmsEnrollment: {
-      findUnique: rec('lmsEnrollment.findUnique'),
-      update: rec('lmsEnrollment.update'),
-      updateMany: rec('lmsEnrollment.updateMany'),
-    },
-    lmsLessonProgress: { count: rec('lmsLessonProgress.count'), upsert: rec('lmsLessonProgress.upsert') },
-    lmsQuiz: { findMany: rec('lmsQuiz.findMany') },
-    lmsQuizAttempt: { findMany: rec('lmsQuizAttempt.findMany') },
-    lmsPracticalAssessment: { findMany: rec('lmsPracticalAssessment.findMany') },
-    lmsAssessmentSubmission: { findMany: rec('lmsAssessmentSubmission.findMany') },
-    // SELECT ... FOR UPDATE in enrollment-row-lock.ts
-    $queryRaw: rec('$queryRaw'),
-    async $transaction(fn: (tx: unknown) => Promise<unknown>) {
-      state.inTx = true;
-      calls.push('begin');
-      try {
-        return await fn(client);
-      } finally {
-        calls.push('commit');
-        state.inTx = false;
-      }
+  const client = (on: 'tx' | 'top') => {
+    const rec = (name: string) => recorder(on, name);
+    return {
+      lmsCourse: { findUnique: rec('lmsCourse.findUnique') },
+      lmsLesson: { findUnique: rec('lmsLesson.findUnique') },
+      lmsEnrollment: {
+        findUnique: rec('lmsEnrollment.findUnique'),
+        update: rec('lmsEnrollment.update'),
+        updateMany: rec('lmsEnrollment.updateMany'),
+      },
+      lmsLessonProgress: { count: rec('lmsLessonProgress.count'), upsert: rec('lmsLessonProgress.upsert') },
+      lmsQuiz: { findMany: rec('lmsQuiz.findMany') },
+      lmsQuizAttempt: { findMany: rec('lmsQuizAttempt.findMany') },
+      lmsPracticalAssessment: { findMany: rec('lmsPracticalAssessment.findMany') },
+      lmsAssessmentSubmission: { findMany: rec('lmsAssessmentSubmission.findMany') },
+      // SELECT ... FOR UPDATE in enrollment-row-lock.ts
+      $queryRaw: rec('$queryRaw'),
+    };
+  };
+  return {
+    prisma: {
+      ...client('top'),
+      async $transaction(fn: (tx: unknown) => Promise<unknown>) {
+        calls.push('begin');
+        try {
+          return await fn(client('tx'));
+        } finally {
+          calls.push('commit');
+        }
+      },
     },
   };
-  return { prisma: client };
 });
 
 const iicrc = vi.hoisted(() => vi.fn(async () => {}));
 vi.mock('@/lib/server/iicrc-cec-submission', () => ({ processIicrcCecSubmissionForEnrollment: iicrc }));
-vi.mock('@/lib/server/course-cec-hours', () => ({ resolveLmsCourseCecHours: () => null }));
+vi.mock('@/lib/server/course-cec-hours', () => ({ needsAssessmentForCec: () => false }));
 
 const { syncEnrollmentCompletion, patchLessonProgress } = await import('./enrollment-service');
 

@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AdminCourseProgressForUser, AdminUserProgress } from '@/lib/admin/admin-user-progress';
 
 import { AdminUserDetailClient } from './AdminUserDetailClient';
+import { certificateDay } from '@/lib/certificate/certificate-day';
 
 (
   globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT?: boolean }
@@ -24,7 +25,7 @@ function enrollment(status: string): AdminCourseProgressForUser {
     courseTitle: 'Synthetic Course',
     status,
     enrolledAt: '2026-01-01T00:00:00.000Z',
-    completedAt: status === 'completed' ? '2026-02-01T00:00:00.000Z' : null,
+    completedDay: status === 'completed' ? certificateDay(new Date('2026-02-01T00:00:00Z')) : null,
     paymentReference: null,
     certificateIssuedAt: null,
     listPriceAud: 0,
