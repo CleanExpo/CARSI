@@ -341,6 +341,28 @@ expect(
       JSON.stringify(got) === JSON.stringify({ ref: live.slice(0, 8), registry: liveRegister }),
       JSON.stringify(got)
     );
+    // GitHub checks out one commit, so the live one usually has to be fetched first.
+    const shallow = join(root, 'shallow');
+    git('clone', '--quiet', '--depth=1', `file://${root}`, shallow);
+    const held = () => {
+      try {
+        execFileSync('git', ['cat-file', '-e', `${live}^{commit}`], { cwd: shallow, stdio: 'ignore' });
+        return true;
+      } catch {
+        return false;
+      }
+    };
+    expect('live: the shallow copy starts without the live commit', !held());
+    const fetched = await readLiveRegistry(
+      shallow,
+      path,
+      async () => new Response(JSON.stringify({ build: { commit: live } }))
+    );
+    expect(
+      'live: a commit missing from a shallow copy is fetched and its register read',
+      JSON.stringify(fetched) === JSON.stringify({ ref: live.slice(0, 8), registry: liveRegister }),
+      JSON.stringify(fetched)
+    );
     expect('live: a page that is not JSON gives nothing', (await read('<html>')) === null);
     // Both of these name a real commit here, so only the check on the commit's form refuses them.
     for (const name of ['HEAD', live.slice(0, 12)]) {
