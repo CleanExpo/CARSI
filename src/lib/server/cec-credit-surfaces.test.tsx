@@ -1,6 +1,9 @@
-import type { ComponentProps, ReactElement } from 'react';
+// @vitest-environment jsdom
+import { act, type ComponentProps, type ReactElement } from 'react';
 
 import { NextRequest } from 'next/server';
+import { PDFDocument, PDFRawStream, decodePDFRawStream } from 'pdf-lib';
+import { createRoot } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -8,11 +11,18 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
  * One enrolment row, every place that states its credit. Each case puts a row in a stand-in
  * database and calls the real routes and services, so a query that leaves out a date, or a page
  * that works out its own hours, shows up as a disagreement. Only the database, the session, the
- * PDF rasteriser, the file store and the mail sender are replaced.
+ * PDF rasteriser, the file store and the mail sender are replaced. What a surface prints is read
+ * from the rendered page or the decoded PDF, not from the data behind it.
  */
+
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
 type Row = Record<string, unknown>;
 
+// jsdom swaps in its own Uint8Array, which Node's Buffer is not one of, so pdf-lib refuses a Buffer.
+vi.hoisted(() => {
+  globalThis.Uint8Array = Object.getPrototypeOf(Buffer);
+});
 const h = vi.hoisted(() => ({
   register: { version: 1, approvals: [] as Record<string, unknown>[] },
   enrolment: {} as Record<string, unknown>,
@@ -99,7 +109,14 @@ vi.mock('@/lib/server/teams', () => ({
 vi.mock('next/navigation', () => ({
   usePathname: () => '/admin/users/learner',
   useRouter: () => ({ push: () => {}, refresh: () => {} }),
+  useSearchParams: () => new URLSearchParams('t=token'),
 }));
+vi.mock('@/components/auth/auth-provider', () => {
+  // One object for every render, as the real provider gives: a new one each time reloads the page.
+  const user = { id: 'learner' };
+  return { useAuth: () => ({ user, loading: false }) };
+});
+vi.mock('@/hooks/use-toast', () => ({ useToast: () => ({ toast: () => {} }) }));
 vi.mock('@/lib/server/auth-from-request', () => ({
   getSessionClaimsFromRequest: async () => ({ sub: 'learner' }),
 }));
@@ -127,6 +144,9 @@ vi.mock('@/lib/server/email', () => ({
   },
 }));
 
+import StudentCredentialsPage from '../../../app/(dashboard)/dashboard/student/credentials/page';
+import TeamRecordsPage from '../../../app/(dashboard)/dashboard/team/records/page';
+import TrainingRecordPage from '../../../app/(public)/verify/training-record/page';
 import { GET as adminCertificate } from '../../../app/api/admin/enrollments/[enrollmentId]/certificate/route';
 import { GET as myCredentials } from '../../../app/api/lms/credentials/me/route';
 import { GET as learnerCertificate } from '../../../app/api/lms/enrollments/[enrollmentId]/certificate/route';
@@ -137,7 +157,6 @@ import { EnrolledCourseList } from '@/components/lms/EnrolledCourseList';
 import { mapUserToAdminProgress } from '@/lib/admin/admin-user-progress';
 import { CertificateArt } from '@/lib/certificate/CertificateArt';
 import { type CertificateDay, formatCertificateDay } from '@/lib/certificate/certificate-day';
-import { proofPackDates } from '@/lib/proof-pack-cec-wording';
 import type { CecApprovalEntry } from '@/lib/seed/cec-approvals';
 import { resolveCourseCredit } from './course-cec-hours';
 import { getPublicCredentialJson, getPublicCredentialPdfBuffer } from './credential-public';
@@ -152,6 +171,7 @@ import {
 } from './iicrc-renewal-communication';
 import { getLearnerDashboardSummary } from './learner-dashboard-data';
 import { getProofPackPayloadForStudent } from './proof-pack';
+import { buildProofPackPdf } from './proof-pack-pdf';
 import {
   getTeamTrainingRecordsForOwner,
   type TeamTrainingRecords,
@@ -249,7 +269,7 @@ function printed(input: Row | undefined) {
     .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ');
   return {
-    hours: Number(text.match(/(\d+) IICRC CEC hour/)?.[1] ?? 0),
+    hours: cecHoursOn(text),
     date: dateAfter('Completed', text),
     issued: dateAfter('Date issued', text),
   };
@@ -264,11 +284,63 @@ async function certificateFrom(make: () => Promise<unknown>) {
   return rest;
 }
 
+const readable = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 /** The text a reader sees on a page. */
-const page = (element: ReactElement) =>
-  renderToStaticMarkup(element)
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/\s+/g, ' ');
+const page = (element: ReactElement) => readable(renderToStaticMarkup(element));
+
+/** The text of a page that fetches its own data, once `loaded` is on it. */
+async function opened(element: ReactElement, responses: Record<string, unknown>, loaded: string) {
+  vi.stubGlobal('fetch', async (url: string) => {
+    const path = url.split('?')[0];
+    return path in responses
+      ? Response.json(responses[path])
+      : Response.json({ detail: 'Not found' }, { status: 404 });
+  });
+  const host = document.createElement('div');
+  const root = createRoot(host);
+  try {
+    await act(async () => root.render(element));
+    await vi.waitFor(async () => {
+      await act(async () => {});
+      expect(readable(host.innerHTML)).toContain(loaded);
+    });
+    return readable(host.innerHTML);
+  } finally {
+    await act(async () => root.unmount());
+    vi.unstubAllGlobals();
+  }
+}
+
+/** Every text run drawn in a PDF, decoded, with wrapped lines joined. */
+async function pdfText(bytes: Uint8Array) {
+  const doc = await PDFDocument.load(bytes);
+  const runs: string[] = [];
+  for (const [, obj] of doc.context.enumerateIndirectObjects()) {
+    if (!(obj instanceof PDFRawStream)) continue;
+    const stream = Buffer.from(decodePDFRawStream(obj).decode()).toString('latin1');
+    for (const m of stream.matchAll(/<([0-9A-Fa-f]*)>\s*Tj/g)) {
+      runs.push(Buffer.from(m[1], 'hex').toString('latin1'));
+    }
+  }
+  return runs.join(' ').replace(/\s+/g, ' ');
+}
+
+type ProofPack = NonNullable<Awaited<ReturnType<typeof getProofPackPayloadForStudent>>>;
+/** The shared training record, as the employer's page and as the PDF. */
+const recordPage = (pack: ProofPack) =>
+  opened(<TrainingRecordPage />, { '/api/public/proof-pack': pack }, 'Verify credential');
+const recordPdf = async (pack: ProofPack) => pdfText(await buildProofPackPdf(pack));
+
+/** The hours and completion date on the record's course line, which prints days as YYYY-MM-DD. */
+function recordLine(text: string) {
+  const date = text.match(/(?<!again )\bcompleted (\d{4}-\d\d-\d\d) ·/)?.[1];
+  return {
+    hours: Number(text.match(/CECs: (\d+) hours? · completed/)?.[1] ?? 0),
+    date: date && formatCertificateDay(date as CertificateDay),
+  };
+}
+/** The hours a certificate or certificate card states; 0 when it states none. */
+const cecHoursOn = (text: string) => Number(text.match(/(\d+) IICRC CEC hour/)?.[1] ?? 0);
 /** "17 January 2027", where a page puts it straight after `label`. */
 const dateAfter = (label: string, text: string) =>
   text.match(new RegExp(`${label} (\\d{1,2} [A-Z][a-z]+ \\d{4})`))?.[1];
@@ -292,9 +364,16 @@ async function certificateSurfaces() {
     />
   );
   const team = (await getTeamTrainingRecordsForOwner('owner')) as TeamTrainingRecords;
-  // The list and the shared record print the day as it is sent, spelled out or as YYYY-MM-DD.
-  const record = proofPackDates(pack.credentials[0])[0].replace('completed ', '');
-  expect(record).toMatch(/^\d{4}-\d\d-\d\d$/);
+  const list = await opened(
+    <StudentCredentialsPage />,
+    { '/api/lms/credentials/me': [mine] },
+    'View certificate'
+  );
+  const teamPage = await opened(
+    <TeamRecordsPage />,
+    { '/api/lms/teams/records': { records: team } },
+    'Course title'
+  );
   return {
     learnerDownload: await certificateFrom(async () => {
       expect((await learnerCertificate(request('/certificate'), params)).status).toBe(200);
@@ -304,18 +383,26 @@ async function certificateSurfaces() {
       expect(res.status).toBe(200);
     }),
     publicDownload: await certificateFrom(() => getPublicCredentialPdfBuffer(ID)),
-    verifyPage: { hours: json!.cec_hours, date: dateAfter('Completed', verify) },
+    verifyData: { hours: json!.cec_hours, date: formatCertificateDay(json!.completed_at!) },
+    verifyPage: { hours: cecHoursOn(verify), date: dateAfter('Completed', verify) },
     verifyWording: {
       hours: Number(json!.certificate_wording.cecCreditsValue?.match(/^\d+/)?.[0] ?? 0),
       date: formatCertificateDay(json!.completed_at!),
     },
-    credentialList: { hours: mine.cec_hours, date: formatCertificateDay(mine.completed_date) },
-    trainingRecord: {
+    credentialData: { hours: mine.cec_hours, date: formatCertificateDay(mine.completed_date) },
+    credentialList: { hours: cecHoursOn(list), date: dateAfter('Completed', list) },
+    recordData: {
       hours: pack.credentials[0].cec_hours ?? 0,
-      date: formatCertificateDay(record as CertificateDay),
+      date: formatCertificateDay(pack.credentials[0].completed_date),
+    },
+    recordPage: recordLine(await recordPage(pack)),
+    recordPdf: recordLine(await recordPdf(pack)),
+    dashboardData: {
+      hours: dashboard.enrollments[0].cec_hours ?? 0,
+      date: formatCertificateDay(dashboard.enrollments[0].completed_at!),
     },
     dashboardCourse: {
-      hours: dashboard.enrollments[0].cec_hours ?? 0,
+      hours: Number(courses.match(/Approved IICRC CEC (\d+)/)?.[1] ?? 0),
       date: dateAfter('Completed', courses),
     },
     dashboardTotal: {
@@ -323,13 +410,13 @@ async function certificateSurfaces() {
       date: formatCertificateDay(dashboard.enrollments[0].completed_at!),
     },
     homePage: {
-      hours: dashboard.cecHoursFromCompleted,
+      hours: Number(home.match(/CECs earned (\d+)/)?.[1]),
       date: dateAfter('Completed', home),
     },
     // The employer's team record states no hours, but its date must be the certificate's.
     teamRecord: {
       hours: json!.cec_hours,
-      date: formatCertificateDay(team.members[0].courses[0].completedDay!),
+      date: dateAfter('100%', teamPage),
     },
     teamExport: {
       hours: json!.cec_hours,
@@ -539,8 +626,30 @@ describe('every surface states the same credit, from the same date', () => {
     enrol(original, JAN_17, JAN_19);
     const json = await getPublicCredentialJson(ID, 'https://carsi.com.au');
     expect(json).toMatchObject({ completed_again_at: '2027-01-19' });
-    const pack = await getProofPackPayloadForStudent('learner', 'https://carsi.com.au');
-    expect(pack!.credentials[0]).toMatchObject({ completed_again_date: '2027-01-19' });
+    expect(
+      page(<CredentialVerificationPageContent credential={json!} credentialId={ID} />)
+    ).toMatch(
+      /Completed again on 19 January 2027 ?\. The certificate shows the first completion\./
+    );
+    const pack = (await getProofPackPayloadForStudent('learner', 'https://carsi.com.au'))!;
+    expect(pack.credentials[0]).toMatchObject({ completed_again_date: '2027-01-19' });
+    const line = '1 hour · completed 2027-01-17 · completed again 2027-01-19 · issued 2027-03-01';
+    expect(await recordPage(pack)).toContain(line);
+    expect(await recordPdf(pack)).toContain(line);
+  });
+
+  it('a single completion prints no repeat on the verify page or training record', async () => {
+    enrol(original, JAN_17, JAN_17);
+    const json = await getPublicCredentialJson(ID, 'https://carsi.com.au');
+    const verify = page(<CredentialVerificationPageContent credential={json!} credentialId={ID} />);
+    const pack = (await getProofPackPayloadForStudent('learner', 'https://carsi.com.au'))!;
+    const line = '1 hour · completed 2027-01-17 · issued 2027-03-01';
+    const record = await recordPage(pack);
+    const pdf = await recordPdf(pack);
+    expect(dateAfter('Completed', verify)).toBe('17 January 2027');
+    expect(record).toContain(line);
+    expect(pdf).toContain(line);
+    for (const text of [verify, record, pdf]) expect(text).not.toMatch(/again/i);
   });
 
   // The last second and first instant of a day in Brisbane (14:00 UTC) and in UTC, where the

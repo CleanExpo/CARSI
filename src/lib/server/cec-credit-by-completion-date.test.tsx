@@ -124,7 +124,9 @@ describe('a course earns the credit that was approved on the day it was finished
         const summary = await getLearnerDashboardSummary('learner');
         expect(summary?.cecHoursFromCompleted, `${e.slug} dashboard`).toBe(expected);
         expect(earned('claim', e.slug, at) ?? 0, `${e.slug} claim`).toBe(expected);
-        expect(earned('certificate', e.slug, at) ?? 0, `${e.slug} certificate`).toBe(expected);
+        const printed = certificateText(e.slug, at).replace(/<[^>]+>/g, ' ');
+        const stated = Number(printed.match(/(\d+)\s+IICRC CEC hour/)?.[1] ?? 0);
+        expect(stated, `${e.slug} certificate`).toBe(expected);
       }
     }
   });

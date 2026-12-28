@@ -117,5 +117,5 @@ describe('public credential verify page (GP-757)', () => {
   });
 });
 
-// The shared training record and its PDF are owned by src/lib/proof-pack-cec-wording.ts on main
-// (GP-748, #1297), which already names the IICRC only for approved courses.
+// The shared training record and its PDF take their words from src/lib/proof-pack-cec-wording.ts
+// (GP-748, #1297). src/lib/server/cec-credit-surfaces.test.tsx reads both as printed.
