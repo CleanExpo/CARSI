@@ -7,7 +7,14 @@ vi.mock('@/lib/server/iicrc-renewal-communication', () => ({
   getRenewalSummaryByEnrollmentIds: vi.fn(),
 }));
 vi.mock('@/lib/server/course-cec-hours', () => ({
-  resolveCourseCredit: () => ({ completedOn: null, completedAgainOn: null, earnedHours: null, offeredHours: null, rule: 'none' }),
+  resolveCourseCredit: () => ({
+    completedOn: null,
+    completedDay: null,
+    completedAgainDay: null,
+    earnedHours: null,
+    offeredHours: null,
+    rule: 'none',
+  }),
 }));
 
 import { mapUserToAdminProgress } from './admin-user-progress';

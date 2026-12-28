@@ -2,7 +2,6 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
 import { CredentialVerificationPageContent } from '@/components/lms/CredentialVerificationPageContent';
-import {} from '@/lib/certificate/certificate-cec-wording';
 import { getApprovedCecHours } from '@/lib/seed/cec-approvals';
 import { certificateCecWordingForCourse } from '@/lib/server/certificate-cec-wording';
 import type { PublicCredentialJson } from '@/lib/server/credential-public';

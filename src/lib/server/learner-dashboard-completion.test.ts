@@ -14,7 +14,8 @@ vi.mock('@/lib/server/iicrc-cec-submission', () => ({
 vi.mock('@/lib/server/course-cec-hours', () => ({
   resolveCourseCredit: ({ enrollment }: { enrollment: { completedAt: Date | null } }) => ({
     completedOn: enrollment.completedAt,
-    completedAgainOn: null,
+    completedDay: enrollment.completedAt && enrollment.completedAt.toISOString().slice(0, 10),
+    completedAgainDay: null,
     earnedHours: 2,
     offeredHours: null,
     rule: 'approved-window',

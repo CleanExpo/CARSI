@@ -187,7 +187,8 @@ describe('recording a renewal does not change what past learners earned', () => 
   });
 
   it('an earlier window still counts after the course leaves the approved list', () => {
-    const lapsed: CecApprovalEntry = { ...renewed, status: 'submitted', approvedHours: null };
+    // Its hours and dates stay filled in, so only the status can stop them counting.
+    const lapsed: CecApprovalEntry = { ...renewed, status: 'submitted' };
     expect(hours(lapsed, '2026-06-01')).toBe(1);
     expect(hours(lapsed, '2027-03-01')).toBeNull();
   });

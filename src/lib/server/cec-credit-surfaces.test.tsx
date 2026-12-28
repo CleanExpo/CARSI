@@ -51,6 +51,7 @@ vi.mock('@/lib/prisma', () => {
     prisma: {
       lmsUser: {
         findUnique: async () => ({ ...(h.enrolment.student as Row), onboarding: null }),
+        findMany: async (args?: { select?: Row }) => [pick(h.enrolment.student as Row, args)],
         update: async () => ({}),
       },
       lmsTeamMember: {
@@ -103,6 +104,9 @@ vi.mock('@/lib/prisma', () => {
     },
   };
 });
+vi.mock('@/lib/admin/admin-checkout-payments', () => ({
+  loadCheckoutPaymentsForRevenue: async () => [],
+}));
 vi.mock('@/lib/server/teams', () => ({
   repairAndGetTeamForUser: async () => ({ id: 'team', name: 'Team', ownerId: 'owner' }),
 }));
@@ -154,6 +158,7 @@ import { AdminUserDetailClient } from '@/components/admin/AdminUserDetailClient'
 import { DashboardLearningSection } from '@/components/dashboard/DashboardLearningSection';
 import { CredentialVerificationPageContent } from '@/components/lms/CredentialVerificationPageContent';
 import { EnrolledCourseList } from '@/components/lms/EnrolledCourseList';
+import { getAdminDashboardData } from '@/lib/admin/admin-dashboard-data';
 import { mapUserToAdminProgress } from '@/lib/admin/admin-user-progress';
 import { CertificateArt } from '@/lib/certificate/CertificateArt';
 import { type CertificateDay, formatCertificateDay } from '@/lib/certificate/certificate-day';
@@ -458,6 +463,9 @@ async function claimSurfaces() {
   };
 }
 
+/** The staff overview's count of finished courses that earned claimable CEC credit. */
+const claimableCount = async () => (await getAdminDashboardData()).kpis.cecCompletions;
+
 /** Retries the IICRC submission and reports what was sent. */
 async function submit() {
   h.emails.length = 0;
@@ -527,6 +535,7 @@ describe('every surface states the same credit, from the same date', () => {
     expect(certificates).toEqual(all(certificates, { hours, date }));
     const claims = await claimSurfaces();
     expect(claims).toEqual(all(claims, hours));
+    expect(await claimableCount()).toBe(hours > 0 ? 1 : 0);
     expect(adminPage()).toEqual({ hours, date });
 
     const sent = await submit();
@@ -590,6 +599,7 @@ describe('every surface states the same credit, from the same date', () => {
     expect(certificates).toEqual(all(certificates, { hours: 1, date: '1 January 2023' }));
     const claims = await claimSurfaces();
     expect(claims).toEqual(all(claims, 0));
+    expect(await claimableCount()).toBe(0);
     expect(adminPage()).toEqual({ hours: 0, date: '1 January 2023' });
     expect(await submit()).toMatchObject({ status: 'skipped', hours: null });
     expect(h.emails).toEqual([]);
