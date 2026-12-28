@@ -1,5 +1,6 @@
 import { loadAgentCatalogue } from '@/lib/agents/public-catalogue';
 import { getPublicSiteUrl } from '@/lib/env/public-url';
+import { getAppOrigin } from '@/lib/server/app-url';
 import { applyRateLimit, clientIpFrom } from '@/lib/rate-limit';
 import { handleMcpMessage, MCP_PROTOCOL_VERSIONS } from '@/lib/mcp/catalogue-mcp';
 
@@ -38,7 +39,8 @@ export function OPTIONS(): Response {
 export function GET(request: Request): Response {
   const accept = request.headers.get('accept') ?? '';
   if (accept.includes('text/html') && !accept.includes('text/event-stream')) {
-    return Response.redirect(new URL('/mcp-server', request.url), 302);
+    // Never request.url: behind the host's proxy it is https://localhost:8080 (GP-700).
+    return Response.redirect(new URL('/mcp-server', getAppOrigin()), 302);
   }
   return json(
     405,

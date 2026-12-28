@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from 'framer-motion';
 import { Award, BadgeCheck, ShieldCheck } from 'lucide-react';
+import Link from 'next/link';
 
 import {
   LANDING_DISPLAY_H2_CLASS,
@@ -67,6 +68,16 @@ export function HomeCertificationsSection({
           <p className={`mt-4 ${LANDING_LEAD_CLASS}`}>
             Earn a CARSI designation, with training that spans {disciplineCountLabel} restoration
             topics. Every certificate is issued with a verification record.
+          </p>
+          <p className="mt-4 text-sm leading-relaxed text-slate-600">
+            IICRC certification is earned through schools approved by the IICRC. See{' '}
+            <Link
+              href="/restoration-training-cost-australia"
+              className="font-semibold text-[#146fc2] underline underline-offset-2 hover:text-[#0f5fa8]"
+            >
+              how water and fire restoration certification works in Australia
+            </Link>
+            .
           </p>
         </div>
 

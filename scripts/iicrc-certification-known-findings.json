@@ -14,27 +14,12 @@
     },
     {
       "file": "app/(public)/restoration-training-cost-australia/page.tsx",
-      "text": "        'Two different purchases. A certification course is a one-off you buy once per discipline from a school approved by the IICRC. CECs are the recurring cost of keeping that certification current, year after year. This page is about the recurring half, because that is the one that repeats for the life of your career.',",
-      "why": "Bare-certification rule (GP-753 follow-up). Third-person comparison on the public cost page: a certification course is bought from an IICRC-approved school; a CARSI course is continuing education. Reads as legitimate. Founder to confirm (then tighten the rule allow-list and delete the entry) or reword. app/ is outside the agent fix scope (docs/marketing, docs/content, data/seed)."
-    },
-    {
-      "file": "app/(public)/restoration-training-cost-australia/page.tsx",
       "text": "      question: 'Why is a CARSI course priced differently from a certification course?',",
       "why": "Bare-certification rule (GP-753 follow-up). Third-person comparison on the public cost page: a certification course is bought from an IICRC-approved school; a CARSI course is continuing education. Reads as legitimate. Founder to confirm (then tighten the rule allow-list and delete the entry) or reword. app/ is outside the agent fix scope (docs/marketing, docs/content, data/seed)."
     },
     {
       "file": "app/(public)/restoration-training-cost-australia/page.tsx",
       "text": "        'Chiefly because they are not the same purchase, and the prices are not substitutes for one another. A certification course buys an IICRC certification, once, through a school approved by the IICRC and its examination. A CARSI course buys a CARSI Southern Hemisphere Restoration Designation and, where that particular course has been approved by the IICRC, credits toward keeping a certification you already hold. Delivery costs differ on top of that: a classroom course carries a venue, an instructor for three days and your travel, and takes you off the tools while it runs. Treat them as two separate line items in a training budget rather than as alternatives to each other.',",
-      "why": "Bare-certification rule (GP-753 follow-up). Third-person comparison on the public cost page: a certification course is bought from an IICRC-approved school; a CARSI course is continuing education. Reads as legitimate. Founder to confirm (then tighten the rule allow-list and delete the entry) or reword. app/ is outside the agent fix scope (docs/marketing, docs/content, data/seed)."
-    },
-    {
-      "file": "app/(public)/restoration-training-cost-australia/page.tsx",
-      "text": "    'What restoration training costs in Australia: one published Australian certification-course fee, checked at source, and what per-course CARSI enrolment costs. Two different purchases — certification is bought once, continuing education recurs.',",
-      "why": "Bare-certification rule (GP-753 follow-up). Third-person comparison on the public cost page: a certification course is bought from an IICRC-approved school; a CARSI course is continuing education. Reads as legitimate. Founder to confirm (then tighten the rule allow-list and delete the entry) or reword. app/ is outside the agent fix scope (docs/marketing, docs/content, data/seed)."
-    },
-    {
-      "file": "app/(public)/restoration-training-cost-australia/page.tsx",
-      "text": "      'One published Australian certification-course fee, checked at source, and what a CARSI course costs. Different purchases, not substitutes: certification is bought once, continuing education recurs.',",
       "why": "Bare-certification rule (GP-753 follow-up). Third-person comparison on the public cost page: a certification course is bought from an IICRC-approved school; a CARSI course is continuing education. Reads as legitimate. Founder to confirm (then tighten the rule allow-list and delete the entry) or reword. app/ is outside the agent fix scope (docs/marketing, docs/content, data/seed)."
     },
     {
