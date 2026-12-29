@@ -398,6 +398,11 @@ export async function readLiveRegistry(root, path, get = fetch, known = null) {
  * that learners were already given. Nor is the parent commit: its release may have failed. So the
  * register is first compared with everything main has ever held, as if all of it had been served.
  * Only when that finds a problem is the record of releases read, to leave out what never was.
+ *
+ * Nothing here sets a problem aside for any other reason. No record, or one that cannot be read or
+ * is too short, proves nothing, so the change is refused, even when it matches the live register:
+ * after a rollback that register can lack an approval learners were given. The way back from a bad
+ * release is to roll back the code and keep the register.
  */
 export async function checkCecHistory({
   root,
@@ -426,20 +431,18 @@ export async function checkCecHistory({
     ...findHoldWithNewApproval(past, registry, current),
   ];
   const unique = (past, current) => [...new Set(past.flatMap((p) => judge(p, current)))];
-  const same = (other) => JSON.stringify(other?.approvals) === JSON.stringify(registry.approvals);
-
   let served = [live?.registry ?? (askLive ? null : base.registry)].filter(Boolean);
   let errors = unique([...served, ...versions.map((v) => v.registry)], served);
-  if (live) notes.push(`Compared with the register live now (${live.ref}).`);
-  if (!askLive && errors.length > 0) {
+  if (live) {
+    notes.push(`Compared with the register live now (${live.ref}).`);
+  } else if (askLive) {
+    notes.push(
+      '::warning title=CEC live register not compared::The live site did not report a readable commit, so the register was compared with everything main has held.'
+    );
+  }
+  if (errors.length > 0 && !askLive) {
     notes.push(
       'The live site was not asked. If this corrects a change that never went live, run it again with --live, or let the pull request check it.'
-    );
-  } else if (askLive && !live && !record && same(base.registry)) {
-    // Not a failure: a site that is down must still be able to receive the release that fixes it.
-    errors = [];
-    notes.push(
-      '::warning title=CEC live register not compared::The live site did not report a readable commit, and this change leaves the register as main has it.'
     );
   } else if (errors.length > 0) {
     const doubtful = versions.filter((v) => judge(v.registry, served).length > 0);
@@ -457,12 +460,7 @@ export async function checkCecHistory({
       }
     } catch (err) {
       const why = `it cannot be shown which registers were live (${err.message.split('\n')[0]})`;
-      if (live && same(live.registry)) {
-        errors = [];
-        notes.push(`::warning title=CEC release record not read::This releases the live register again; ${why}.`);
-      } else {
-        errors = errors.map((e) => `${e} Every register main has held was compared, because ${why}.`);
-      }
+      errors = errors.map((e) => `${e} Every register main has held was compared, because ${why}.`);
     }
   }
   // A window that was changed also looks like a new one, so these wait until the old ones are right.

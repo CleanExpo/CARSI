@@ -13,7 +13,7 @@ import {
   withCurrentCecHoursOnly,
   type CecApprovalEntry,
 } from './cec-approvals';
-import { RECORDED_APPROVED } from '@/test-utils/cec-register.mjs';
+import { RECORDED_APPROVED, RECORDED_HOURS } from '@/test-utils/cec-register.mjs';
 
 import FROZEN from '../../../config/fixtures/cec-approvals-2026-08-27.json';
 
@@ -87,7 +87,7 @@ describe('shipped registry (data/seed/cec-approvals.json)', () => {
   it('lists as approved exactly the entries whose status says so', () => {
     expect(getApprovedCecSlugs().sort()).toEqual(RECORDED_APPROVED);
     for (const slug of RECORDED_APPROVED) {
-      expect(Number.isInteger(getApprovedCecHours(slug)), slug).toBe(true);
+      expect(getApprovedCecHours(slug), slug).toBe(RECORDED_HOURS[slug]);
     }
   });
 

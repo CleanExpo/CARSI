@@ -2,6 +2,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
+import { APPLICANTS, ORIGINAL_APPROVED } from '@/test-utils/cec-register.mjs';
+
 import {
   buildCourseFallbackKeywords,
   hasContradictoryPriceClaim,
@@ -32,7 +34,7 @@ const catalogue = (
 const catalogueBySlug = new Map(catalogue.map((course) => [course.slug, course]));
 const cecApprovals = (
   JSON.parse(readFileSync(join(ROOT, 'data', 'seed', 'cec-approvals.json'), 'utf8')) as {
-    approvals: unknown[];
+    approvals: { slug: string }[];
   }
 ).approvals;
 // The 24 paid courses the old hand-maintained public/llms.txt surfaced, frozen here as the
@@ -242,9 +244,13 @@ describe('current repository truth', () => {
     expect(new Set(surfaceSlugs).size).toBe(24);
     expect(readdirSync(cardsDirectory).filter((name) => name.endsWith('.json'))).toHaveLength(80);
     expect(Object.keys(cardsIndex)).toHaveLength(80);
-    // 38 on the founder's list of 27/08/2026. A hold or a renewal keeps its entry; a course approved
-    // since then adds one (src/lib/seed/cec-approvals.test.ts checks that none of the 38 is lost).
-    expect(cecApprovals.length).toBeGreaterThanOrEqual(38);
+    // The founder's list of 27/08/2026, by name: a hold or a renewal keeps its entry. Only a course
+    // put forward for approval may join it, once.
+    const recorded = cecApprovals.map((entry) => entry.slug);
+    expect(ORIGINAL_APPROVED).toHaveLength(38);
+    expect(ORIGINAL_APPROVED.filter((slug) => !recorded.includes(slug))).toEqual([]);
+    expect(recorded.filter((slug) => ![...ORIGINAL_APPROVED, ...APPLICANTS].includes(slug))).toEqual([]);
+    expect(new Set(recorded).size).toBe(recorded.length);
     // Cards may lead the llms.txt surface. These slugs are live courses on the sitemap that
     // llms.txt does not list, so they carry a card (page metadata + FAQ JSON-LD) without being
     // a surfaced slug. Keeping the list explicit still catches a card authored by accident.

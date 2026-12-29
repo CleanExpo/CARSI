@@ -477,6 +477,7 @@ describe('deploy job when the gate refuses', () => {
             GITHUB_REPOSITORY: 'CleanExpo/CARSI',
             GITHUB_OUTPUT: output,
             GITHUB_STEP_SUMMARY: summary,
+            RUNNER_TEMP: dir,
           },
         }
       );

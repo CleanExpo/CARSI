@@ -26,9 +26,11 @@ import { IicrcDisclaimer } from '@/components/lms/IicrcDisclaimer';
 import { IICRC_DISCLAIMER } from '@/lib/iicrc/approved-wording';
 import { CEC_APPLICATION_SLUGS } from '@/lib/iicrc/cec-application-courses';
 import { getApprovedCecSlugs, isCecApprovedCourse } from '@/lib/seed/cec-approvals';
-import { RECORDED_APPROVED as approved } from '@/test-utils/cec-register.mjs';
-
-import FROZEN from '../../../config/fixtures/cec-approvals-2026-08-27.json';
+import {
+  APPLICANTS,
+  EVER_APPROVED,
+  RECORDED_APPROVED as approved,
+} from '@/test-utils/cec-register.mjs';
 
 const catalogue = (
   JSON.parse(readFileSync('data/seed/courses-catalog.json', 'utf8')) as {
@@ -72,13 +74,15 @@ describe('IICRC disclaimer', () => {
     );
   });
 
-  // When one of the 34 is recorded as approved it leaves the list in the same change, so the list
-  // and the approvals that are not on the founder's original list always add up to 34.
+  // One of the 34 leaves the list in the change that records its approval, and need not return when
+  // that approval is put on hold or ends. A course that was approved before may apply again.
   it('the application list holds the 34 courses not yet approved: in the catalogue, not ineligible', () => {
     const slugs = new Set(catalogue.map((c) => c.slug));
-    const original = FROZEN.approvals.map((a) => a.slug);
-    const approvedSince = approved.filter((s) => !original.includes(s));
-    expect([...CEC_APPLICATION_SLUGS, ...approvedSince]).toHaveLength(34);
+    expect(APPLICANTS).toHaveLength(34);
+    const waiting = APPLICANTS.filter((s) => !EVER_APPROVED.includes(s));
+    const mayBeListed = [...waiting, ...EVER_APPROVED];
+    expect(waiting.filter((s) => !CEC_APPLICATION_SLUGS.includes(s))).toEqual([]);
+    expect(CEC_APPLICATION_SLUGS.filter((s) => !mayBeListed.includes(s))).toEqual([]);
     expect(new Set(CEC_APPLICATION_SLUGS).size).toBe(CEC_APPLICATION_SLUGS.length);
     expect(CEC_APPLICATION_SLUGS.filter((s) => approved.includes(s))).toEqual([]);
     expect(CEC_APPLICATION_SLUGS.filter((s) => !slugs.has(s))).toEqual([]);
@@ -107,8 +111,8 @@ describe('IICRC disclaimer', () => {
 
   it('says an applied course is not approved, and never says that of an approved one', () => {
     const notApproved = 'not currently approved for IICRC CECs';
-    expect(disclaimer(CEC_APPLICATION_SLUGS[0])).toContain(notApproved);
-    expect(disclaimer(approved[0])).not.toContain(notApproved);
+    for (const slug of CEC_APPLICATION_SLUGS) expect(disclaimer(slug), slug).toContain(notApproved);
+    for (const slug of approved) expect(disclaimer(slug), slug).not.toContain(notApproved);
   });
 
   it('every screen that can enrol a learner renders it above its enrol button', () => {

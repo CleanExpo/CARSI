@@ -117,24 +117,26 @@ live: after a rollback the live site is an older build, without the holds and ap
 **If the release of a hold failed or is late.** Change `expiresAt` in `priorPeriods` to a date a few
 days ahead, no later than the approval's original end, or take the hold back by restoring the entry as
 it was. A later date is accepted only when the record of releases shows the earlier one was never
-live. The same goes for any other correction to an approval. On a pull request that record is GitHub's list of releases; at release it is DigitalOcean's own
-list, which decides. If the record cannot be read, the change is refused.
+live. The same goes for any other correction to an approval. On a pull request that record is GitHub's
+list of releases; at release it is DigitalOcean's own list, which decides. If the record cannot be
+read, or does not go back far enough, nothing is proven and the change is refused.
 
 **If a correction failed to release and the live site has the earlier date.** Restore exactly the date
 that is live. That is always allowed, even with less than 24 hours to go or after it has passed.
 
-**If the live site cannot be read.** A change that leaves the register as main has it gets a warning
-only, so that a fix for a site that is down is never blocked. Any other change is judged from the
-record of releases. Do not release anything
-with a passed end date while the site is down.
+**If the live site cannot be read.** The register is compared with everything main has held, and a
+warning says so. A fix that leaves the register alone passes unless an end date on it is under 24
+hours away or past; then the record of releases has to show that the date was live.
 
 **On a work machine** the live site is not asked, so a valid correction is refused there. Run
 `npm run check:cec -- --live`, or let the pull request check it.
 
 ### Undoing a release
 
-Revert the code only and keep `data/seed/cec-approvals.json` as it is. A revert that also takes back a
-renewal is refused by `check:cec`. Restoring an older build in DigitalOcean brings back that build's
+Roll back the code only and keep `data/seed/cec-approvals.json` as it is. A revert that also takes back
+an approval or a renewal is refused by `check:cec` unless the record of releases proves it was never
+live. Matching the live site is not proof: after a rollback the live register lacks what learners
+were given in between. Restoring an older build in DigitalOcean brings back that build's
 register too, so put the current one live again as soon as the fault is fixed.
 
 If the older build is from before a hold, learners are being given credit again. If the hold's end

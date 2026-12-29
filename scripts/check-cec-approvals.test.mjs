@@ -424,6 +424,10 @@ globalThis.fetch = async (url, init = {}) => {
   both('the date moved while the live site cannot be read', hold('2027-01-02'), { now: at('2026-12-29'), ...failed, live: null }, [], /1 release\(s\) since then failed/);
   both('the date moved after it was served, while the live site cannot be read', hold('2027-01-02'), { now: at('2026-12-29'), live: null, runs: [run(held, 'success')] }, [LOST('2026-12-29')]);
 
+  // The site is down, so main's history is all there is. The record of releases still has to show it.
+  both('a passed hold, unchanged, while the live site is down', hold('2026-12-29'), { now: at('2026-12-29'), live: null, runs: [run(held, 'success')] }, [], /CEC live register not compared/);
+  both('the same when the record cannot be read either', hold('2026-12-29'), { now: at('2026-12-29'), live: null, runs: null }, [UNSHOWN('2027-01-18', 'answered 500')]);
+
   // Was the earlier date ever live? A rollback reports the old register too, so GitHub is asked.
   const move = (facts) => ({ now: at('2026-12-29'), live: before, ...facts });
   both('the date moved after a rollback', hold('2027-01-02'), move({ runs: [run(held, 'success')] }), [LOST('2026-12-29')]);
@@ -522,7 +526,17 @@ globalThis.fetch = async (url, init = {}) => {
   ship('Y dropped after a rollback to before it', active, NOW, rolledBack(), [Y('2029-09-01')]);
   ship('a hold on Y that never ran and has passed, after that rollback', heldY('2027-01-02'), at('2027-01-05'), rolledBack(failedHold), [Y('2029-09-01')]);
   ship('a hold on Y that did run and has passed, after that rollback', heldY('2027-01-02'), at('2027-01-05'), rolledBack(servedHold), []);
-  ship('the live register again after that rollback, with no list', active, NOW, { live: before, deployments: null }, [], /releases the live register again/);
+  // No proof is a refusal, even for a register that matches live: Y's learners were given that credit.
+  // Both versions of Y that main has held are named: the hold and the approval before it.
+  const unproven = (why) =>
+    ['2027-01-02', '2029-09-01'].map((end) => new RegExp(`${Y(end).source}.*it cannot be shown which registers were live \\(.*${why}`));
+  ship('Y dropped, matching live, with no list', active, NOW, { live: before, deployments: null }, unproven('could not be read'));
+  ship('Y dropped, matching live, with an empty list', active, NOW, { live: before, deployments: [] }, unproven('could not be read'));
+  ship('Y dropped, matching live, on a list that starts too late', active, NOW, { live: before, deployments: [deployment(before, 'ACTIVE', '2026-12-28T00:00:00Z')] }, unproven('far enough'));
+  ship('Y dropped, live and list both unreadable', active, NOW, { live: '', deployments: null }, unproven('could not be read'));
+  ship('Y dropped, with a list that shows it never ran', active, NOW, { live: before, deployments: [FIRST, deployment(approvedY, 'ERROR', yLive), failedHold] }, []);
+  ship('the register kept while the code is rolled back, with no list', heldY('2027-01-02'), NOW, { live: before, deployments: null }, []);
+  both('Y dropped, matching live, when the record cannot be read', active, { ...facts, runs: null }, unproven('answered 500'));
   // Only the failed hold is in doubt, so the list need not reach back to the first version of all.
   ship('a failed hold on Y corrected, on a list that starts days before it', heldY('2027-01-05'), NOW, { live: approvedY, deployments: [deployment(approvedY, 'ACTIVE'), failedHold] }, []);
   ship('a hold on Y still days away, after that rollback', heldY('2027-01-02'), NOW, rolledBack(failedHold), []);

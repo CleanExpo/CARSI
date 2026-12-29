@@ -21,7 +21,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 
-import { RECORDED_APPROVED } from '../src/test-utils/cec-register.mjs';
+import { ORIGINAL_APPROVED, RECORDED_APPROVED } from '../src/test-utils/cec-register.mjs';
 import { brandHits, evaluate, loadRepoInputs } from './check-cec-course-brand.mjs';
 
 const real = loadRepoInputs(process.cwd());
@@ -66,6 +66,8 @@ test('reads the real registry and every approved course (scope floor)', () => {
   assert.deepEqual(coursesIn(/courses-catalog\.json/), RECORDED_APPROVED);
   const cards = readdirSync('data/seo/course-cards').map((name) => name.replace(/\.json$/, ''));
   const approvedCards = RECORDED_APPROVED.filter((slug) => cards.includes(slug));
+  // A hold changes which cards are checked, never how many the original courses have.
+  assert.ok(ORIGINAL_APPROVED.filter((slug) => cards.includes(slug)).length >= 20);
   assert.ok(approvedCards.length > 0);
   assert.deepEqual(coursesIn(/data\/seo\/course-cards\//).filter((slug) => cards.includes(slug)), approvedCards);
   assert.ok(kinds(/course-intro-video-briefs\.json/) >= 1);

@@ -35,11 +35,18 @@ import { fileURLToPath } from 'node:url';
 
 const here = (p) => fileURLToPath(new URL(p, import.meta.url));
 const REGISTRY = JSON.parse(readFileSync(here('../data/seed/cec-approvals.json'), 'utf8'));
-const APPROVED = REGISTRY.approvals.filter((a) => a.status === 'approved').map((a) => a.slug);
-const CEC_SLUGS = APPROVED.slice(0, 3);
-/** A real live class that is NOT in the CEC registry: the planted rule-2 fault. */
-const NOT_CEC = 'water-damage-essentials';
-if (APPROVED.includes(NOT_CEC)) throw new Error(`fixture broken: ${NOT_CEC} is in the registry`);
+/** Three courses whose approval is running today, read from the register's own dates. */
+const CEC_SLUGS = REGISTRY.approvals
+  .filter((a) => a.status === 'approved')
+  .filter((a) => Date.parse(a.approvedAt) <= Date.now() && Date.now() < Date.parse(a.expiresAt))
+  .map((a) => a.slug)
+  .slice(0, 3);
+if (CEC_SLUGS.length < 3) throw new Error('fixture broken: fewer than 3 approvals are running today');
+/** A real live class that can never be CEC-approved (floor care): the planted rule-2 fault. */
+const NOT_CEC = 'commercial-floor-care-schools-childcare';
+if (REGISTRY.approvals.some((a) => a.slug === NOT_CEC)) {
+  throw new Error(`fixture broken: ${NOT_CEC} is in the registry`);
+}
 
 const PAID_PATHS = [
   '/courses/introduction-to-improving-indoor-air-quality-after-water-damage',

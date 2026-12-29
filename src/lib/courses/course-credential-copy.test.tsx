@@ -30,7 +30,7 @@ import { getCourseAudienceItems } from '@/lib/lms/course-audience';
 import { IICRC_DISCLAIMER } from '@/lib/iicrc/approved-wording';
 import { isCecApplicationCourse } from '@/lib/iicrc/cec-application-courses';
 import { isCecApprovedCourse } from '@/lib/seed/cec-approvals';
-import { RECORDED_APPROVED } from '@/test-utils/cec-register.mjs';
+import { APPLICANTS, ORIGINAL_APPROVED, RECORDED_APPROVED } from '@/test-utils/cec-register.mjs';
 
 import { getCourseLearningOutcomes } from './course-credential-copy';
 
@@ -90,7 +90,13 @@ describe('course page credential wording (GP-748)', () => {
     // The page asks isCecApprovedCourse, so its answer for every course is compared with the file.
     const said = catalogue.courses.map((c) => c.slug).filter((s) => isCecApprovedCourse(s));
     expect(said.sort()).toEqual(RECORDED_APPROVED);
-    expect(nonApproved.length).toBeGreaterThanOrEqual(20);
+    // These are neither on the founder's list nor put forward, so no approval can ever remove them.
+    const never = catalogue.courses
+      .map((c) => c.slug)
+      .filter((s) => ![...ORIGINAL_APPROVED, ...APPLICANTS].includes(s));
+    expect(catalogue.courses.length).toBeGreaterThanOrEqual(80);
+    expect(never.length).toBeGreaterThan(0);
+    expect(nonApproved.map((c) => c.slug)).toEqual(expect.arrayContaining(never));
     expect(isCecApprovedCourse(null)).toBe(false);
   });
 
