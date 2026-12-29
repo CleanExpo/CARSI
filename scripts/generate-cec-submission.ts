@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 
 import type { CatalogCourse, CoursesCatalogFile } from '../src/lib/seed/courses-catalog-types';
 import { IICRC_APPROVED_CEC_PROVIDER } from '../src/lib/iicrc/approved-wording';
-import { cecCreditWindows, getCecApproval } from '../src/lib/seed/cec-approvals';
+import { cecCreditWindows, cecWindowCovering, getCecApproval } from '../src/lib/seed/cec-approvals';
 import { isEntryPoint } from './lib/is-entry-point.mjs';
 import { resolveDurationHours } from '../src/lib/seed/cec-hours';
 
@@ -100,7 +100,7 @@ export function buildPack(course: CatalogCourse, instructorName: string | null):
     text: `${w.approvedHours} CEC hour(s), ref ${w.iicrcReference}, ${formatAuDate(new Date(w.from))} to ${formatAuDate(new Date(w.to))}`,
   }));
   const renewal = windows.length > 0;
-  const current = windows.find((w) => w.when === 'in force now');
+  const current = cecWindowCovering(registryEntry, now);
   const history = windows.map((w) => `${w.text} (${w.when})`).join('; ');
 
   return `# IICRC CEC Course Approval ${renewal ? 'Renewal' : 'Submission'} — ${course.title}

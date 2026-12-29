@@ -9,6 +9,7 @@ import CcwTrainingPage from '../../../app/(public)/ccw-training/page';
 import CcwCarsiTruckmountPage from '../../../app/(public)/ccw-truckmount-operations/page';
 import { CcwRoadshowContent } from '../../../app/(public)/events/ccw-roadshow/page';
 import { ccwFreeTools } from '@/lib/marketing/ccw-free-tools';
+import { RECORDED_APPROVED } from '@/test-utils/cec-register.mjs';
 
 import { CcwFreeTools } from './CcwFreeTools';
 
@@ -28,16 +29,6 @@ const catalogue = JSON.parse(
   readFileSync(join(ROOT, 'data/seed/courses-catalog.json'), 'utf8')
 ) as { courses: Course[] };
 const toolUrls = ccwFreeTools.map((tool) => tool.url);
-const cecApproved = new Set(
-  (
-    JSON.parse(readFileSync(join(ROOT, 'data/seed/cec-approvals.json'), 'utf8')) as {
-      approvals: { slug: string; status: string }[];
-    }
-  ).approvals
-    .filter((a) => a.status === 'approved')
-    .map((a) => a.slug)
-);
-
 describe('Free CCW tools', () => {
   it('links both tools in a new tab with rel noopener and a one-line description', () => {
     const html = renderToStaticMarkup(<CcwFreeTools />);
@@ -82,7 +73,6 @@ describe('Free CCW tools', () => {
       .map((c) => c.slug);
     // CCW-CARSI product training cites the tools by design (NeoSan's dilution lesson).
     expect(carrying).toEqual(['ccw-carsi-truckmount-operations', 'neosan-labs-product-training']);
-    expect(cecApproved.size).toBeGreaterThan(0);
-    expect(carrying.filter((slug) => cecApproved.has(slug))).toEqual([]);
+    expect(carrying.filter((slug) => RECORDED_APPROVED.includes(slug))).toEqual([]);
   });
 });

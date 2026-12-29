@@ -23,6 +23,7 @@ import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
+import { RECORDED_APPROVED } from '../src/test-utils/cec-register.mjs';
 import { evaluate, scopeHits } from './check-iicrc-scope.mjs';
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -226,7 +227,7 @@ test('fails closed: unknown field, unknown seed file, unreadable JSON, empty reg
 test('reads the real repository at full scope (scope floor)', () => {
   const { stats } = evaluate(REPO);
   assert.ok(stats.courses.size >= 40, `only ${stats.courses.size} non-approved courses scanned`);
-  assert.ok(stats.approvedSkipped.size > 0, `only ${stats.approvedSkipped.size} approved courses seen`);
+  assert.deepEqual([...stats.approvedSkipped].sort(), RECORDED_APPROVED);
   assert.ok(stats.surfaces >= 2000, `only ${stats.surfaces} surfaces scanned`);
 });
 

@@ -32,13 +32,19 @@ function assert(cond, msg) {
   if (!cond) throw new Error(msg);
 }
 
-const APPROVALS = parseApprovals(JSON.stringify({
+const TERM = { approvedAt: '2024-01-18', expiresAt: '2027-01-18' };
+/** `on-hold` keeps its credit until the hold's date; `renewed` has a gap between its two approvals. */
+const REGISTER = JSON.stringify({
   approvals: [
-    { slug: 'approved-one', status: 'approved', approvedHours: 1 },
-    { slug: 'approved-two', status: 'approved', approvedHours: 2 },
-    { slug: 'pending-one', status: 'pending', approvedHours: 1 },
+    { slug: 'approved-one', status: 'approved', approvedHours: 1, ...TERM },
+    { slug: 'approved-two', status: 'approved', approvedHours: 2, ...TERM },
+    { slug: 'pending-one', status: 'submitted', approvedHours: 1, ...TERM },
+    { slug: 'on-hold', status: 'not_submitted', approvedHours: null, priorPeriods: [{ approvedHours: 1, ...TERM, expiresAt: '2027-01-03' }] },
+    { slug: 'renewed', status: 'approved', approvedHours: 2, approvedAt: '2027-02-08', expiresAt: '2030-02-08', priorPeriods: [{ approvedHours: 1, ...TERM }] },
   ],
-}));
+});
+const approvalsAt = (at) => parseApprovals(REGISTER, new Date(at));
+const APPROVALS = approvalsAt('2026-12-29T00:00:00Z');
 
 // ---------------------------------------------------------------- positive control
 // Before trusting any "no violations" result, prove a clean record CAN return clean.
@@ -172,7 +178,7 @@ check('CEC claim with no registry entry is a violation', () => {
 
 check('CEC claim against a non-approved status is a violation', () => {
   const v = evaluateCourse({ slug: 'pending-one', title: 'T', iicrc_discipline: null, cec_hours: 1 }, APPROVALS);
-  assert(v.some((s) => /status/.test(s)), `expected a status finding, got: ${JSON.stringify(v)}`);
+  assert(v.some((s) => /no approval is in force today \(registry status is "submitted"\)/.test(s)), `expected a status finding, got: ${JSON.stringify(v)}`);
 });
 
 check('CEC hours disagreeing with the approved figure is a violation', () => {
@@ -183,6 +189,27 @@ check('CEC hours disagreeing with the approved figure is a violation', () => {
 check('CEC claim matching an approved entry is clean', () => {
   const v = evaluateCourse({ slug: 'approved-one', title: 'T', iicrc_discipline: null, cec_hours: 1 }, APPROVALS);
   assert(v.length === 0, `approved claim must pass, got: ${JSON.stringify(v)}`);
+});
+
+check('a claim is judged by the approval in force at that moment, to the millisecond', () => {
+  const IN_FORCE = [];
+  const LAPSED = [/no approval is in force today/];
+  for (const [slug, hours, at, expected] of [
+    ['approved-one', 1, '2024-01-17T23:59:59.999Z', LAPSED],
+    ['approved-one', 1, '2024-01-18T00:00:00.000Z', IN_FORCE],
+    ['approved-one', 1, '2027-01-17T23:59:59.999Z', IN_FORCE],
+    ['approved-one', 1, '2027-01-18T00:00:00.000Z', LAPSED],
+    ['on-hold', 1, '2027-01-02T23:59:59.999Z', IN_FORCE],
+    ['on-hold', 1, '2027-01-03T00:00:00.000Z', LAPSED],
+    ['renewed', 1, '2027-01-17T23:59:59.999Z', IN_FORCE],
+    ['renewed', 2, '2027-01-17T23:59:59.999Z', [/approved figure is 1/]],
+    ['renewed', 2, '2027-01-18T00:00:00.000Z', LAPSED],
+    ['renewed', 2, '2027-02-07T23:59:59.999Z', LAPSED],
+    ['renewed', 2, '2027-02-08T00:00:00.000Z', IN_FORCE],
+  ]) {
+    const v = evaluateCourse({ slug, title: 'T', iicrc_discipline: null, cec_hours: hours }, approvalsAt(at));
+    assert(v.length === expected.length && expected.every((e, i) => e.test(v[i])), `${slug} at ${at}: got ${JSON.stringify(v)}`);
+  }
 });
 
 check('cec_hours of 0 or null is not a claim', () => {
@@ -224,7 +251,7 @@ check('a complete scan with findings exits 1', () => {
 
 // ---------------------------------------------------------------- registry parsing
 check('parseApprovals reads the documented shape and is non-empty', () => {
-  const m = parseApprovals(JSON.stringify({ version: 1, approvals: [{ slug: 's', status: 'approved', approvedHours: 3 }] }));
+  const m = parseApprovals(JSON.stringify({ version: 1, approvals: [{ slug: 's', status: 'approved', approvedHours: 3, ...TERM }] }), new Date('2026-12-29T00:00:00Z'));
   assert(m.size === 1, `expected 1 entry, got ${m.size}`);
   assert(m.get('s').hours === 3, 'approvedHours must be read');
 });

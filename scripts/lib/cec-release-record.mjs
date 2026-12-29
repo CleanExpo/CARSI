@@ -1,9 +1,9 @@
 /**
  * Which registers have learners actually been served? Used by scripts/check-cec-approvals.mjs.
  *
- * Moving an approval's end date later is only safe when no version with the earlier end was ever
- * live. The live site cannot say that: after a rollback it reports the older register, exactly as
- * it does when a release failed. So the answer comes from the record of deployments.
+ * A change to an approval is only safe when no version it disagrees with was ever live. The live
+ * site cannot say that: after a rollback it reports the older register, exactly as it does when a
+ * release failed. So the answer comes from the record of deployments.
  *
  * - On a pull request or a push, GitHub's record of "Deploy Production" runs is read. A run whose
  *   deploy job passed was live. A run whose deploy job failed proves nothing either way: it is
@@ -12,7 +12,7 @@
  *   includes rollbacks and anything started by hand, so its answer is final.
  *
  * FAIL-CLOSED: a record that cannot be read, or does not reach back far enough, proves nothing, so
- * the later date is refused.
+ * the change is refused.
  */
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -30,25 +30,31 @@ export const gitIn =
     execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
 
 /**
- * Every version of the register main has held, newest first. CI checks out one commit, so the rest
- * of the history is fetched first (without file contents, which git then reads as needed).
+ * Every version of the register main has held, newest first, and `base`: the register this change is
+ * measured against (main, or the commit before it when this checkout is main). In CI main is
+ * fetched first, with its whole history but without file contents, which git reads as needed.
  */
-export function registersOnMain(root, path) {
+export function registersOnMain(root, path, inCi) {
   const git = gitIn(root);
-  if (git('rev-parse', '--is-shallow-repository').trim() === 'true') {
+  if (inCi) {
+    const shallow = git('rev-parse', '--is-shallow-repository').trim() === 'true';
     git(
-      'fetch', '--quiet', '--no-tags', '--unshallow', '--filter=blob:none', 'origin',
-      '+refs/heads/main:refs/remotes/origin/main'
+      'fetch', '--quiet', '--no-tags', ...(shallow ? ['--unshallow', '--filter=blob:none'] : []),
+      'origin', '+refs/heads/main:refs/remotes/origin/main'
     );
   }
-  return git('log', '--first-parent', '--format=%H %cI', 'origin/main', '--', path)
+  const tip = git('rev-parse', '--verify', 'origin/main^{commit}').trim();
+  const from = tip === git('rev-parse', 'HEAD').trim() ? `${tip}^` : tip;
+  const ref = git('rev-parse', '--verify', `${from}^{commit}`).trim();
+  const versions = git('log', '--first-parent', '--format=%H %cI', tip, '--', path)
     .trim()
     .split('\n')
     .filter(Boolean)
     .map((line) => {
       const [commit, at] = line.split(' ');
-      return { at: Date.parse(at), registry: JSON.parse(git('show', `${commit}:${path}`)) };
+      return { at: Date.parse(at), registry: registerAt(root, path, commit) };
     });
+  return { base: { ref: ref.slice(0, 8), registry: registerAt(root, path, ref) }, versions };
 }
 
 /** The register in one commit, fetching the commit if this checkout does not hold it. */
@@ -73,7 +79,7 @@ export function readReleaseRecord(file) {
 }
 
 /**
- * Commits that may have been live since `since`, from DigitalOcean's list. Throws when the list
+ * Commits that may have been live since `since`, newest first, from DigitalOcean's list. Throws when the list
  * does not reach back that far, or when a deployment that may have been live names no commit.
  */
 export function servedByDigitalOcean(record, since) {
@@ -89,6 +95,7 @@ export function servedByDigitalOcean(record, since) {
   if (served.some((d) => !isSha(d.commit))) {
     throw new Error('DigitalOcean lists a deployment without saying which commit it ran');
   }
+  served.sort((a, b) => b.at - a.at);
   return { commits: [...new Set(served.map((d) => d.commit))], unsettled: [] };
 }
 
@@ -140,5 +147,5 @@ export async function servedByGitHub(since, get, token) {
   return { commits: [...commits], unsettled: [...unsettled].filter((c) => !commits.has(c)) };
 }
 
-/** Deployments are looked for from a day before the earlier date reached main: clocks differ. */
+/** Deployments are looked for from a day before the register in question reached main: clocks differ. */
 export const lookBackFrom = (at) => at - DAY;

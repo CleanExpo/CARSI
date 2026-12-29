@@ -11,7 +11,6 @@ import ledger from '../../../data/video/course-video-claims.json';
 import CourseDetailPage from '../../../app/(public)/courses/[slug]/page';
 import { GET as courseApi } from '../../../app/api/lms/courses/[slug]/route';
 import { GET as courseListApi } from '../../../app/api/lms/courses/route';
-import { getCecApprovalEntries } from '@/lib/seed/cec-approvals';
 import { projectLearnerCourseMeta } from '@/lib/lms/learner-course-meta';
 import { clearedVideoUrl } from './cleared-course-video.mjs';
 import { clearedCourseVideoUrl } from './course-video-claims';
@@ -170,16 +169,26 @@ describe('the rule itself', () => {
   });
 
   it('stops showing a video whose credit number no longer matches an approval in force', () => {
-    const approvals = getCecApprovalEntries();
-    const { slug, approvedHours, expiresAt } = approvals.find(
-      (entry) => entry.status === 'approved' && entry.expiresAt && entry.approvedHours
-    )!;
-    const lapses = Date.parse(expiresAt!);
-    const review = { slug, urls: [youtube], verdict: 'clear', saysAccredited: null, cecHoursShown: approvedHours! };
+    const slug = 'renewed-course';
+    const approvedHours = 1;
+    const first = { approvedHours, approvedAt: '2024-01-18', expiresAt: '2027-01-18' };
+    const renewal = { approvedHours: 2, approvedAt: '2027-02-08', expiresAt: '2030-02-08' };
+    const approvals = [
+      { slug, status: 'approved', ...renewal, priorPeriods: [first] },
+      { slug: 'on-hold', status: 'not_submitted', priorPeriods: [{ ...first, expiresAt: '2027-01-03' }] },
+    ];
+    const lapses = Date.parse(first.expiresAt);
+    const review = { slug, urls: [youtube], verdict: 'clear', saysAccredited: null, cecHoursShown: approvedHours };
     const shown = (over: object, at: number) => clearedVideoUrl(youtube, [{ ...review, ...over }], approvals, new Date(at));
     expect(shown({}, lapses - 1)).toBe(youtube);
     expect(shown({}, lapses)).toBeNull();
-    expect(shown({ cecHoursShown: approvedHours! + 1 }, lapses - 1)).toBeNull();
+    expect(shown({ cecHoursShown: approvedHours + 1 }, lapses - 1)).toBeNull();
+    expect(shown({}, Date.parse(first.approvedAt) - 1)).toBeNull();
+    expect(shown({}, Date.parse(first.approvedAt))).toBe(youtube);
+    expect(shown({ cecHoursShown: 2 }, Date.parse(renewal.approvedAt) - 1)).toBeNull();
+    expect(shown({ cecHoursShown: 2 }, Date.parse(renewal.approvedAt))).toBe(youtube);
+    expect(shown({ slug: 'on-hold' }, Date.parse('2027-01-03') - 1)).toBe(youtube);
+    expect(shown({ slug: 'on-hold' }, Date.parse('2027-01-03'))).toBeNull();
     expect(shown({ slug: 'not-approved' }, lapses - 1)).toBeNull();
     expect(shown({ cecHoursShown: null }, lapses)).toBe(youtube);
     expect(shown({ verdict: 'withheld' }, lapses - 1)).toBeNull();

@@ -631,6 +631,7 @@ describe('deploy job when the gate refuses', () => {
         ['a failed read', LIST, 1],
         ["doctl's error object", ERROR_OBJECT, 0],
         ['nothing', '', 0],
+        ['two lists', LIST + LIST, 0],
       ])('hands over "no list" after %s, never an empty one', (_name, list, listExit) => {
         const run = watch([status('ACTIVE', HEAD)], 60, { list, listExit });
         expect(run.record).toEqual({ live: OLD, deployments: null });

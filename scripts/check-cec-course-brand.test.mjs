@@ -16,16 +16,16 @@
  */
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 
+import { RECORDED_APPROVED } from '../src/test-utils/cec-register.mjs';
 import { brandHits, evaluate, loadRepoInputs } from './check-cec-course-brand.mjs';
 
 const real = loadRepoInputs(process.cwd());
 const clone = () => structuredClone(real);
-const CARD_SLUG = 'introduction-to-air-quality-fundamentals';
 
 function findJson(inputs, path) {
   const file = inputs.jsonFiles.find((f) => f.path === path);
@@ -45,16 +45,29 @@ function firstLesson(course) {
   return lesson;
 }
 
+/** An approved course that has every kind of surface planted below, whichever is approved today. */
+const CARD_SLUG = RECORDED_APPROVED.find(
+  (slug) =>
+    real.jsonFiles.some((f) => f.path === `data/seo/course-cards/${slug}.json`) &&
+    findJson(real, 'data/video/course-intro-video-briefs.json').briefs.some((b) => b.courseSlug === slug) &&
+    findJson(real, 'data/video/course-intro-video-results.json').results[slug]
+);
+assert.ok(CARD_SLUG, 'an approved course with a card, an intro brief and an intro video is needed');
+
 const findingsFor = (inputs, slug) => evaluate(inputs).findings.filter((f) => f.includes(slug));
 
 test('reads the real registry and every approved course (scope floor)', () => {
-  assert.ok(real.approvedSlugs.length > 0);
+  assert.deepEqual([...real.approvedSlugs].sort(), RECORDED_APPROVED);
   assert.ok(real.productNames.length >= 200);
   const { surfaces } = evaluate(real);
   const kinds = (pattern) => surfaces.filter((s) => pattern.test(s.where)).length;
+  const coursesIn = (pattern) => [...new Set(surfaces.filter((s) => pattern.test(s.where)).map((s) => s.slug))].sort();
   // Distinct courses, not surfaces: another course may link an approved one (pathway nextSteps).
-  assert.equal(new Set(surfaces.filter((s) => /courses-catalog\.json/.test(s.where)).map((s) => s.slug)).size, real.approvedSlugs.length);
-  assert.ok(kinds(/data\/seo\/course-cards\//) >= 20);
+  assert.deepEqual(coursesIn(/courses-catalog\.json/), RECORDED_APPROVED);
+  const cards = readdirSync('data/seo/course-cards').map((name) => name.replace(/\.json$/, ''));
+  const approvedCards = RECORDED_APPROVED.filter((slug) => cards.includes(slug));
+  assert.ok(approvedCards.length > 0);
+  assert.deepEqual(coursesIn(/data\/seo\/course-cards\//).filter((slug) => cards.includes(slug)), approvedCards);
   assert.ok(kinds(/course-intro-video-briefs\.json/) >= 1);
   assert.ok(kinds(/course-thumbnail-briefs\.json/) >= 1);
 });

@@ -13,6 +13,8 @@ import {
   withCurrentCecHoursOnly,
   type CecApprovalEntry,
 } from './cec-approvals';
+import { RECORDED_APPROVED } from '@/test-utils/cec-register.mjs';
+
 import FROZEN from '../../../config/fixtures/cec-approvals-2026-08-27.json';
 
 const ORIGINAL = FROZEN.approvals;
@@ -83,15 +85,13 @@ describe('shipped registry (data/seed/cec-approvals.json)', () => {
   });
 
   it('lists as approved exactly the entries whose status says so', () => {
-    const approved = getCecApprovalEntries().filter((e) => e.status === 'approved');
-    expect(getApprovedCecSlugs()).toEqual(approved.map((e) => e.slug));
-    expect(approved.every((e) => Number.isInteger(e.approvedHours) && e.approvedHours! >= 1)).toBe(
-      true
-    );
+    expect(getApprovedCecSlugs().sort()).toEqual(RECORDED_APPROVED);
+    for (const slug of RECORDED_APPROVED) {
+      expect(Number.isInteger(getApprovedCecHours(slug)), slug).toBe(true);
+    }
   });
 
   it('resolves hours for approved slugs only — everything else stays fail-closed', () => {
-    expect(getApprovedCecHours('introduction-to-water-damage-restoration')).toBe(1);
     // Near-miss course NOT on the class list — no entry, no hours (fail-closed).
     expect(getApprovedCecHours('wrt-water-damage-essentials')).toBeNull();
     expect(getCecApproval('wrt-water-damage-essentials')).toBeNull();

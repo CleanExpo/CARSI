@@ -100,13 +100,14 @@ Their live pages returned "Course Not Found"; psychrometry has no summary or out
       course's `cecHours` to 0 in `courses-catalog.json` if it is above 0. Never use today or an
       earlier date: an approval ends at 00:00 UTC (10:00 am in Brisbane), so that would take credit
       back from people who have already finished. Release a hold on its own: `check:cec` refuses a
-      hold and a new approval of the same course until the hold is live.
+      new approval of the same course, in the same change or a later one, until the hold is live.
 
 ### What `check:cec` refuses, and when
 
 It runs on the pull request, on the merged commit, and again in the release job just before anything
 is sent to DigitalOcean, including when a release is retried by hand. Each time it uses that moment's
-date and the register that is live then.
+date and compares the register with every one learners may have been served, not only the one that is
+live: after a rollback the live site is an older build, without the holds and approvals released since.
 
 - An end date brought forward must be at least 24 hours away each time. A hold that is still days
   away does not stop unrelated releases. Once it is under 24 hours away, or past, and not yet live,
@@ -116,14 +117,15 @@ date and the register that is live then.
 **If the release of a hold failed or is late.** Change `expiresAt` in `priorPeriods` to a date a few
 days ahead, no later than the approval's original end, or take the hold back by restoring the entry as
 it was. A later date is accepted only when the record of releases shows the earlier one was never
-live. On a pull request that record is GitHub's list of releases; at release it is DigitalOcean's own
-list, which decides. If the record cannot be read, the later date is refused.
+live. The same goes for any other correction to an approval. On a pull request that record is GitHub's list of releases; at release it is DigitalOcean's own
+list, which decides. If the record cannot be read, the change is refused.
 
 **If a correction failed to release and the live site has the earlier date.** Restore exactly the date
 that is live. That is always allowed, even with less than 24 hours to go or after it has passed.
 
-**If the live site cannot be read.** A change that moves an end date later is refused. Anything else
-gets a warning only, so that a fix for a site that is down is never blocked. Do not release anything
+**If the live site cannot be read.** A change that leaves the register as main has it gets a warning
+only, so that a fix for a site that is down is never blocked. Any other change is judged from the
+record of releases. Do not release anything
 with a passed end date while the site is down.
 
 **On a work machine** the live site is not asked, so a valid correction is refused there. Run
@@ -138,8 +140,9 @@ register too, so put the current one live again as soon as the fault is fixed.
 If the older build is from before a hold, learners are being given credit again. If the hold's end
 date is still more than 24 hours away, releasing the current version again is enough. If it is closer
 than that, or has passed, stop: some learners were refused credit and others were given it, and no new
-date is right for both. `check:cec` refuses a later date, because the hold was live. Phill decides what
-each group keeps, and that decision goes through a reviewed change.
+date is right for both. `check:cec` refuses every date except the one that is live now, which changes
+nothing for anyone; use that if the site needs a fix in the meantime. Phill decides what each group
+keeps, and that decision goes through a reviewed change.
 
 ## For Rana: locate the 4 courses not found on the live site (read-only)
 

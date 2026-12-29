@@ -35,6 +35,7 @@
  */
 import { readFileSync } from 'node:fs';
 
+import { cecHoursOn } from '../src/lib/seed/cec-windows.mjs';
 import { blockBrowserRequest } from './check-live-buy-path.mjs';
 import { isEntryPoint } from './lib/is-entry-point.mjs';
 
@@ -107,17 +108,12 @@ export function judgeFirstScreen({ site, label, courseLinks, links }) {
   return { fault, pricedClasses, cecLinks };
 }
 
-/** Slugs with an approval in force at `now` (mirrors isCecApprovalCurrent; fails closed). */
+/** Slugs with an approval in force at `now` (the site's own rule; fails closed). */
 export function currentCecSlugs(registry, now = new Date()) {
-  const out = new Set();
-  for (const e of registry?.approvals || []) {
-    if (!e || typeof e.slug !== 'string' || e.status !== 'approved') continue;
-    const hours = e.approvedHours;
-    if (!(typeof hours === 'number' && Number.isFinite(hours) && hours > 0)) continue;
-    const expires = e.expiresAt ? Date.parse(e.expiresAt) : Number.NaN;
-    if (Number.isFinite(expires) && now.getTime() < expires) out.add(e.slug.toLowerCase());
-  }
-  return out;
+  const slugs = (registry?.approvals || []).map((e) => e?.slug).filter((s) => typeof s === 'string');
+  return new Set(
+    slugs.filter((s) => cecHoursOn(registry.approvals, s, now) !== null).map((s) => s.toLowerCase())
+  );
 }
 
 /** Rule 2 on what the CEC link opened. `error` means it could not be judged (exit 2). */

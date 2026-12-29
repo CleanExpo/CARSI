@@ -44,6 +44,7 @@
  * telling the truth about 35 live courses.
  */
 import { readFileSync } from 'node:fs';
+import { cecHoursOn } from '../src/lib/seed/cec-windows.mjs';
 import { isEntryPoint } from './lib/is-entry-point.mjs';
 
 import { IICRC_CODES, IICRC_ORDINARY_WORD_CODES } from './iicrc-codes.mjs';
@@ -61,7 +62,7 @@ export const TEXT_FIELDS = ['title', 'description', 'short_description'];
  *
  * @param {object} course  API record: { slug, title, description, short_description,
  *                         iicrc_discipline, cec_hours }
- * @param {Map<string, {status: string, hours: number|undefined}>} approvals  CEC registry
+ * @param {Map<string, {status: string, hours: number|null}>} approvals  parseApprovals()
  * @returns {string[]} violation strings; empty means clean
  */
 export function evaluateCourse(course, approvals) {
@@ -104,9 +105,9 @@ export function evaluateCourse(course, approvals) {
     const a = approvals.get(course.slug);
     if (!a) {
       v.push(`claims cec_hours=${claimed} with NO entry in the CEC approvals registry`);
-    } else if (a.status !== 'approved') {
-      v.push(`claims cec_hours=${claimed} but registry status is "${a.status}"`);
-    } else if (a.hours !== undefined && Number(a.hours) !== Number(claimed)) {
+    } else if (a.hours === null) {
+      v.push(`claims cec_hours=${claimed} but no approval is in force today (registry status is "${a.status}")`);
+    } else if (a.hours !== Number(claimed)) {
       v.push(`claims cec_hours=${claimed} but the approved figure is ${a.hours}`);
     }
   }
@@ -138,17 +139,12 @@ export function evaluateRun({ scanned, unreachable, total, approvalsCount, findi
   return { code: 0, reason: `${scanned} live course(s) checked, all clean` };
 }
 
-/** Parse the CEC approvals registry into a slug -> {status, hours} map. */
-export function parseApprovals(raw) {
-  const reg = JSON.parse(raw);
-  const entries = Array.isArray(reg) ? reg : (reg.approvals || reg.entries || []);
-  const map = new Map();
-  for (const e of entries) {
-    const slug = e.slug || e.courseSlug;
-    if (!slug) continue;
-    map.set(slug, { status: e.status || 'approved', hours: e.approvedHours ?? e.hours ?? e.cecHours });
-  }
-  return map;
+/** The CEC approvals registry as slug -> {status, hours}, with the hours in force at `now` or null. */
+export function parseApprovals(raw, now = new Date()) {
+  const { approvals = [] } = JSON.parse(raw);
+  return new Map(
+    approvals.map((e) => [e.slug, { status: e.status, hours: cecHoursOn(approvals, e.slug, now) }])
+  );
 }
 
 async function main() {

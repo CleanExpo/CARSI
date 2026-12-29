@@ -203,25 +203,22 @@ expect(
   expect('history: a hold a millisecond under 24 hours fails', only(notice('2026-12-27T00:00:00.001Z'), [LOST('R1')]));
 }
 
-// The comparison with the base must hold on its own, not lean on the later one with the live site.
+// The end learners are given now may always stay, and only for the approval it belongs to.
 {
   const now = new Date('2026-12-29T03:00:00Z');
   const older = { approvedHours: 1, approvedAt: '2021-01-18', expiresAt: '2024-01-18', iicrcReference: 'R0' };
   const real = { approvedHours: 1, approvedAt: '2024-01-18', expiresAt: '2027-01-18', iicrcReference: 'R1' };
-  const held = (list) => ({ approvals: [{ slug: 'course-x', status: 'not_submitted', approvedHours: null, priorPeriods: list }] });
-  const live = { approvals: [{ slug: 'course-x', status: 'approved', ...real, priorPeriods: [older] }] };
-  const base = held([older, { ...real, expiresAt: '2026-12-29' }]);
-  const errors = (end) => findChangedCecHistory(base, held([older, { ...real, expiresAt: end }]), now, live).length;
-  expect('unreleased hold: moved within the real approval passes', errors('2027-01-02') === 0);
-  expect('unreleased hold: moved past the real end fails', errors('2027-02-01') > 0);
-  expect('unreleased hold: moved to under a day away fails', errors('2026-12-30') > 0);
-
-  // A later approval on the live site says nothing about when an earlier one ended.
-  const renewed = (end) => ({ approvals: [{ ...live.approvals[0], priorPeriods: [{ ...older, expiresAt: end }] }] });
-  expect(
-    'an ended approval cannot be stretched because a newer one is live',
-    findChangedCecHistory(renewed('2023-06-01'), renewed('2027-01-10'), now, renewed('2023-06-01')).length > 0
-  );
+  const held = (end) => ({ approvals: [{ slug: 'course-x', status: 'not_submitted', approvedHours: null, priorPeriods: [older, { ...real, expiresAt: end }] }] });
+  const active = held(real.expiresAt);
+  const without = { approvals: [] };
+  const errors = (past, next, current) => findChangedCecHistory(past, next, now, current).length;
+  expect('now: a passed end that is live passes', errors(active, held('2026-12-01'), [held('2026-12-01'), active]) === 0);
+  expect('now: a passed end that is not live fails', errors(active, held('2026-12-01'), [active, held('2026-12-01')]) === 1);
+  expect('now: a live build without the course says nothing, so the newest served one decides', errors(active, held('2026-12-01'), [without, held('2026-12-01'), active]) === 0);
+  expect('now: a later end than a served one fails', errors(held('2027-01-02'), held('2027-01-03'), [without, held('2027-01-02')]) === 1);
+  // A later approval that is live says nothing about when an earlier one ended.
+  const renewed = (end) => ({ approvals: [{ slug: 'course-x', status: 'approved', ...real, priorPeriods: [{ ...older, expiresAt: end }] }] });
+  expect('now: an ended approval cannot be stretched because a newer one is live', errors(renewed('2023-06-01'), renewed('2027-01-10'), [renewed('2023-06-01')]) === 1);
 }
 
 // A new approval grants credit, so it needs its own proof. Each refused case differs from an accepted
@@ -274,7 +271,7 @@ expect(
     ['a new approval once the early end is live', reg({ approvedHours: null }, [early], 'not_submitted'), reg(second, [early]), []],
   ];
   for (const [name, live, next, problems] of pairs) {
-    const errors = findHoldWithNewApproval(live, next);
+    const errors = findHoldWithNewApproval(live, next, [live]);
     expect(`together: ${name} ${problems.length ? 'fails' : 'passes'}`, only(errors, problems), errors.join(' ') || 'nothing refused');
   }
 }
@@ -399,10 +396,11 @@ globalThis.fetch = async (url, init = {}) => {
       expect(`cli: ${name}, ${event} asks the live site`, result.out.includes('ASKED carsi.com.au/api/health'));
     }
   };
-  /** The approval ending on this date is reported as changed. */
-  const LOST = (end) => new RegExp(`to ${end}, reference "R1" is no longer on the register`);
-  const SERVED = (sha) => new RegExp(`had an earlier end on main, and that earlier end was live \\(${sha.slice(0, 8)}\\)`);
-  const UNSHOWN = (why) => new RegExp(`it cannot be shown that it never went live \\(.*${why}`);
+  /** The approval learners were served, ending on this date, is reported as changed. */
+  const LOST = (end) => new RegExp(`to ${end}, reference "R1" is no longer on the register as recorded.*released\\.$`);
+  /** The same for one main has held, because the record of releases does not say what was served. */
+  const UNSHOWN = (end, why) =>
+    new RegExp(`to ${end}, reference "R1" is no longer on the register.*it cannot be shown which registers were live \\(.*${why}`);
   const at = (date) => `${date}T03:00:00Z`;
 
   both('the first hold', hold('2026-12-29'), { now: at('2026-12-26'), live: before }, []);
@@ -418,27 +416,28 @@ globalThis.fetch = async (url, init = {}) => {
   both('the date moved after it passed', hold('2027-01-02'), { now: at('2026-12-29'), ...failed }, [], /1 release\(s\) since then failed/);
   both('the date moved before it passed', hold('2027-01-02'), { now: at('2026-12-27'), ...failed }, []);
   both('the hold taken back', active, { now: at('2026-12-29'), ...failed }, []);
-  both('the date moved, but under a day away', hold('2026-12-30'), { now: at('2026-12-29'), ...failed }, [LOST('2026-12-29'), LOST('2027-01-18')]);
-  both('the date moved past the real end', hold('2027-02-01'), { now: at('2026-12-29'), ...failed }, [LOST('2026-12-29'), LOST('2027-01-18')]);
-  both('the date moved and the hours changed', hold('2027-01-02', { approvedHours: 2 }), { now: at('2026-12-29'), ...failed }, [LOST('2026-12-29'), LOST('2027-01-18')]);
-  both('the date moved and the reference changed', hold('2027-01-02', { iicrcReference: 'R9' }), { now: at('2026-12-29'), ...failed }, [LOST('2026-12-29'), LOST('2027-01-18')]);
-  both('the date moved and the start changed', hold('2027-01-02', { approvedAt: '2024-02-18' }), { now: at('2026-12-29'), ...failed }, [LOST('2026-12-29'), LOST('2027-01-18')]);
-  both('the date moved while the live site cannot be read', hold('2027-01-02'), { now: at('2026-12-29'), ...failed, live: null }, [LOST('2026-12-29')]);
+  both('the date moved, but under a day away', hold('2026-12-30'), { now: at('2026-12-29'), ...failed }, [LOST('2027-01-18')]);
+  both('the date moved past the real end', hold('2027-02-01'), { now: at('2026-12-29'), ...failed }, [LOST('2027-01-18')]);
+  both('the date moved and the hours changed', hold('2027-01-02', { approvedHours: 2 }), { now: at('2026-12-29'), ...failed }, [LOST('2027-01-18')]);
+  both('the date moved and the reference changed', hold('2027-01-02', { iicrcReference: 'R9' }), { now: at('2026-12-29'), ...failed }, [LOST('2027-01-18')]);
+  both('the date moved and the start changed', hold('2027-01-02', { approvedAt: '2024-02-18' }), { now: at('2026-12-29'), ...failed }, [LOST('2027-01-18')]);
+  both('the date moved while the live site cannot be read', hold('2027-01-02'), { now: at('2026-12-29'), ...failed, live: null }, [], /1 release\(s\) since then failed/);
+  both('the date moved after it was served, while the live site cannot be read', hold('2027-01-02'), { now: at('2026-12-29'), live: null, runs: [run(held, 'success')] }, [LOST('2026-12-29')]);
 
   // Was the earlier date ever live? A rollback reports the old register too, so GitHub is asked.
   const move = (facts) => ({ now: at('2026-12-29'), live: before, ...facts });
-  both('the date moved after a rollback', hold('2027-01-02'), move({ runs: [run(held, 'success')] }), [SERVED(held)]);
-  both('the date moved after a release whose live smoke failed', hold('2027-01-02'), move({ runs: [run(held, 'success', { smoke: 'failure' })] }), [SERVED(held)]);
-  both('the date moved after a manual release', hold('2027-01-02'), move({ runs: [run(held, 'success', { display_title: 'Deploy Production for main (manual)', head_sha: held })] }), [SERVED(held)]);
+  both('the date moved after a rollback', hold('2027-01-02'), move({ runs: [run(held, 'success')] }), [LOST('2026-12-29')]);
+  both('the date moved after a release whose live smoke failed', hold('2027-01-02'), move({ runs: [run(held, 'success', { smoke: 'failure' })] }), [LOST('2026-12-29')]);
+  both('the date moved after a manual release', hold('2027-01-02'), move({ runs: [run(held, 'success', { display_title: 'Deploy Production for main (manual)', head_sha: held })] }), [LOST('2026-12-29')]);
   both('the hold taken back after a rollback', active, move({ runs: [run(held, 'success')] }), []);
   both('the date moved, only the older register released', hold('2027-01-02'), move({ runs: [run(before, 'success')] }), []);
   both('the date moved, release run never started', hold('2027-01-02'), move({ runs: [run(held, 'skipped')] }), [], /^(?![\s\S]*since then failed)/);
   both('the date moved, the deploy job failed beside one that passed', hold('2027-01-02'), move({ runs: [run(held, 'failure', { jobs: [[DEPLOY, 'failure'], ['Another job', 'success']] })] }), [], /since then failed/);
-  both("the date moved, GitHub's clock behind the commit's", hold('2027-01-02'), move({ runs: [run(held, 'success', { at: '2026-12-19T23:30:00Z' })] }), [SERVED(held)]);
-  both('the date moved, the hold released on the second page', hold('2027-01-02'), move({ pageSize: 1, runs: [run(before, 'success'), run(held, 'success')] }), [SERVED(held)]);
-  both('the date moved, the record cannot be read', hold('2027-01-02'), move({ runs: null }), [UNSHOWN('answered 500')]);
-  both('the date moved, a release names no commit', hold('2027-01-02'), move({ runs: [run(held, 'success', { display_title: 'x', head_sha: null })] }), [UNSHOWN('which commit')]);
-  both("the date moved, CI's token may not list releases", hold('2027-01-02'), move({ tokenRefused: true, runs: [run(held, 'success')] }), [SERVED(held)]);
+  both("the date moved, GitHub's clock behind the commit's", hold('2027-01-02'), move({ runs: [run(held, 'success', { at: '2026-12-19T23:30:00Z' })] }), [LOST('2026-12-29')]);
+  both('the date moved, the hold released on the second page', hold('2027-01-02'), move({ pageSize: 1, runs: [run(before, 'success'), run(held, 'success')] }), [LOST('2026-12-29')]);
+  both('the date moved, the record cannot be read', hold('2027-01-02'), move({ runs: null }), [UNSHOWN('2026-12-29', 'answered 500')]);
+  both('the date moved, a release names no commit', hold('2027-01-02'), move({ runs: [run(held, 'success', { display_title: 'x', head_sha: null })] }), [UNSHOWN('2026-12-29', 'which commit')]);
+  both("the date moved, CI's token may not list releases", hold('2027-01-02'), move({ tokenRefused: true, runs: [run(held, 'success')] }), [LOST('2026-12-29')]);
 
   // The release job: DigitalOcean's record, today's date, whatever CI said before.
   const ship = (name, register, now, record, problems, says) => check(`release, ${name}`, cli('release', register, { now, live: 'not asked', record }), problems, says);
@@ -447,28 +446,37 @@ globalThis.fetch = async (url, init = {}) => {
   const whole = cli('release', active, { now: NOW, record: { live: before, deployments: [FIRST] } });
   expect('cli: the release checkout keeps its whole history', whole.code === 0 && !whole.shallow, whole.out);
   ship('a cancelled hold corrected', hold('2027-01-02'), NOW, { live: before, deployments: [FIRST, deployment(held, 'CANCELED')] }, []);
-  ship('the same correction retried after its date passed', hold('2027-01-02'), at('2027-01-03'), { live: before, deployments: [FIRST, deployment(held, 'ERROR')] }, [LOST('2026-12-29'), LOST('2027-01-18')]);
+  ship('the same correction retried after its date passed', hold('2027-01-02'), at('2027-01-03'), { live: before, deployments: [FIRST, deployment(held, 'ERROR')] }, [LOST('2027-01-18')]);
   ship('a correction overtaken by the hold it corrects', hold('2027-01-02'), NOW, { live: held, deployments: [FIRST, deployment(held, 'ACTIVE')] }, [LOST('2026-12-29')]);
   for (const phase of ['SUPERSEDED', 'ACTIVE', 'DEPLOYING', 'UNKNOWN', undefined]) {
-    ship(`a hold that was ${phase}, then rolled back`, hold('2027-01-02'), NOW, { live: before, deployments: [FIRST, deployment(held, phase)] }, [SERVED(held)]);
+    ship(`a hold that was ${phase}, then rolled back`, hold('2027-01-02'), NOW, { live: before, deployments: [FIRST, deployment(held, phase)] }, [LOST('2026-12-29')]);
   }
-  ship('no list of deployments', hold('2027-01-02'), NOW, { live: before, deployments: null }, [UNSHOWN('could not be read')]);
-  ship('an empty list of deployments', hold('2027-01-02'), NOW, { live: before, deployments: [] }, [UNSHOWN('could not be read')]);
-  ship('a list that starts too late', hold('2027-01-02'), NOW, { live: before, deployments: [deployment(before, 'ACTIVE')] }, [UNSHOWN('far enough')]);
-  ship('a deployment with no commit', hold('2027-01-02'), NOW, { live: before, deployments: [FIRST, deployment(null, 'SUPERSEDED')] }, [UNSHOWN('which commit')]);
+  ship('no list of deployments', hold('2027-01-02'), NOW, { live: before, deployments: null }, [UNSHOWN('2026-12-29', 'could not be read')]);
+  ship('an empty list of deployments', hold('2027-01-02'), NOW, { live: before, deployments: [] }, [UNSHOWN('2026-12-29', 'could not be read')]);
+  ship('a list that starts too late', hold('2027-01-02'), NOW, { live: before, deployments: [deployment(before, 'ACTIVE')] }, [UNSHOWN('2026-12-29', 'far enough')]);
+  ship('a deployment with no commit', hold('2027-01-02'), NOW, { live: before, deployments: [FIRST, deployment(null, 'SUPERSEDED')] }, [UNSHOWN('2026-12-29', 'which commit')]);
   ship('an unchanged live register with no list', active, NOW, { live: before, deployments: null }, []);
   // The correction reached main but not live, and an unrelated change follows it: main now holds the
   // later date already, so only main's history shows that it was ever moved.
   const corrected = commit(hold('2027-01-02'));
-  ship('an unrelated change after a refused correction', hold('2027-01-02'), NOW, { live: before, deployments: [FIRST, deployment(held, 'SUPERSEDED')] }, [SERVED(held)]);
+  ship('an unrelated change after a refused correction', hold('2027-01-02'), NOW, { live: before, deployments: [FIRST, deployment(held, 'SUPERSEDED')] }, [LOST('2026-12-29')]);
   both('a second correction after a second failed release', hold('2027-01-06'), { now: at('2027-01-02'), live: before, runs: [run(held, 'failure'), run(corrected, 'failure')] }, []);
-  both('a second correction after the first was live', hold('2027-01-06'), { now: at('2027-01-02'), live: before, runs: [run(held, 'failure'), run(corrected, 'success')] }, [SERVED(corrected)]);
+  both('a second correction after the first was live', hold('2027-01-06'), { now: at('2027-01-02'), live: before, runs: [run(held, 'failure'), run(corrected, 'success')] }, [LOST('2027-01-02')]);
+
+  // The later date is on main and was refused. A retry that cannot see what is live must refuse it too.
+  ship('a refused correction retried, live unknown', hold('2027-01-02'), NOW, { live: '', deployments: [FIRST, deployment(held, 'SUPERSEDED')] }, [LOST('2026-12-29')]);
+  ship('a refused correction retried, nothing readable', hold('2027-01-02'), NOW, { live: '', deployments: null }, [UNSHOWN('2026-12-29', 'could not be read')]);
+  // The hold is served and over. Everything after it is measured against what is live, not the past.
+  ship('an unrelated change long after a hold was served', hold('2026-12-29'), at('2027-02-01'), { live: held, deployments: [FIRST, deployment(held, 'ACTIVE')] }, []);
+  ship('the same, live unknown', hold('2026-12-29'), at('2027-02-01'), { live: '', deployments: [{ ...FIRST, createdAt: '2026-12-19T00:00:00Z' }, FIRST, deployment(before, 'SUPERSEDED', '2026-12-20T05:00:00Z'), deployment(held, 'SUPERSEDED')] }, []);
+  ship('a passed hold rolled back, released again', hold('2026-12-29'), at('2027-02-01'), { live: before, deployments: [FIRST, deployment(held, 'SUPERSEDED')] }, [LOST('2027-01-18')]);
+  ship('the register that is live after a rollback', active, at('2027-01-05'), { live: before, deployments: null }, []);
 
   // Three days and three merges later, the hold is further back than CI's two commits.
   const tip = git(origin, 'rev-parse', 'HEAD');
   clock += 3 * 24 * 60 * 60;
   for (const end of ['2027-01-02', '2027-01-03', '2027-01-04']) commit(hold(end));
-  both('a later correction, with the live hold three merges back', hold('2027-01-06'), { now: at('2027-01-02'), live: before, runs: [run(held, 'success')] }, [SERVED(held)]);
+  both('a later correction, with the live hold three merges back', hold('2027-01-06'), { now: at('2027-01-02'), live: before, runs: [run(held, 'success')] }, [LOST('2026-12-29')]);
   git(origin, 'reset', '--quiet', '--hard', tip);
 
   // The hold is live and the correction failed. The live date is under a day away, then past.
@@ -476,7 +484,7 @@ globalThis.fetch = async (url, init = {}) => {
     const facts = { now: at(day), live: held, runs: [run(held, 'success'), run(corrected, 'failure')] };
     both(`putting back the date that is live, on ${day}`, hold('2026-12-29'), facts, []);
     both(`keeping a later date than the live one, on ${day}`, hold('2027-01-02'), facts, [LOST('2026-12-29')]);
-    both(`a live hold taken back, on ${day}`, active, facts, [LOST('2027-01-02'), LOST('2026-12-29')]);
+    both(`a live hold taken back, on ${day}`, active, facts, [LOST('2026-12-29')]);
   }
 
   // New approvals, through the command.
@@ -494,6 +502,48 @@ globalThis.fetch = async (url, init = {}) => {
   commit(active);
   both('a record only the live site holds, put back', withY({ status: 'submitted', approvedHours: null, priorPeriods: [{ ...window, approvedAt: '2026-09-01' }] }), { ...facts, live: kept }, []);
   git(origin, 'reset', '--quiet', '--hard', before);
+
+  // Course Y was approved and served, then the site was rolled back to a build from before Y. The
+  // live register cannot show what Y's learners were given; the list of deployments can.
+  const early = { ...renewal, approvedAt: '2026-09-01', expiresAt: '2029-09-01' };
+  const next = { ...renewal, approvedAt: '2029-09-01', expiresAt: '2032-09-01', iicrcReference: 'R3' };
+  const { status: _status, ...period } = early;
+  const heldY = (end, current = { status: 'not_submitted', approvedHours: null }) =>
+    withY({ ...current, priorPeriods: [{ ...period, expiresAt: end }] });
+  const Y = (end) => new RegExp(`"course-y": the approval of .* to ${end}, reference "R2" is no longer on the register`);
+  const TOGETHER = /"course-y": this ends one approval early and adds another/;
+  const approvedY = commit(withY(early));
+  const onHold = commit(heldY('2027-01-02'));
+  const [yLive, yHold] = ['2026-12-27T00:00:00Z', '2026-12-28T00:00:00Z'];
+  const rolledBack = (...rest) => ({ live: before, deployments: [FIRST, deployment(approvedY, 'SUPERSEDED', yLive), ...rest] });
+  const failedHold = deployment(onHold, 'ERROR', yHold);
+  const servedHold = deployment(onHold, 'SUPERSEDED', yHold);
+  ship('Y kept after a rollback to before it', withY(early), NOW, rolledBack(), []);
+  ship('Y dropped after a rollback to before it', active, NOW, rolledBack(), [Y('2029-09-01')]);
+  ship('a hold on Y that never ran and has passed, after that rollback', heldY('2027-01-02'), at('2027-01-05'), rolledBack(failedHold), [Y('2029-09-01')]);
+  ship('a hold on Y that did run and has passed, after that rollback', heldY('2027-01-02'), at('2027-01-05'), rolledBack(servedHold), []);
+  ship('the live register again after that rollback, with no list', active, NOW, { live: before, deployments: null }, [], /releases the live register again/);
+  // Only the failed hold is in doubt, so the list need not reach back to the first version of all.
+  ship('a failed hold on Y corrected, on a list that starts days before it', heldY('2027-01-05'), NOW, { live: approvedY, deployments: [deployment(approvedY, 'ACTIVE'), failedHold] }, []);
+  ship('a hold on Y still days away, after that rollback', heldY('2027-01-02'), NOW, rolledBack(failedHold), []);
+  ship('a hold and a renewal of Y together, after that rollback', heldY('2027-01-03', next), NOW, rolledBack(), [TOGETHER]);
+  // The failed hold and the renewal are separate commits, so the parent already holds the early end.
+  ship('a renewal of Y after its hold failed', heldY('2027-01-02', next), NOW, { live: approvedY, deployments: [FIRST, deployment(approvedY, 'ACTIVE', yLive), failedHold] }, [TOGETHER]);
+  ship('a renewal of Y once its hold is live', heldY('2027-01-02', next), NOW, { live: onHold, deployments: [FIRST, deployment(approvedY, 'SUPERSEDED', yLive), servedHold] }, []);
+  const renewedY = commit(heldY('2027-01-02', next));
+  ship('a hold and a renewal of Y that both ran, rolled back, released again', heldY('2027-01-02', next), NOW, rolledBack(servedHold, deployment(renewedY, 'SUPERSEDED', yHold)), []);
+  git(origin, 'reset', '--quiet', '--hard', approvedY);
+  const renewedEarly = commit(heldY(early.expiresAt, next));
+  ship('a hold on Y whose renewal is already live', heldY('2027-01-03', next), NOW, { live: renewedEarly, deployments: [FIRST, deployment(approvedY, 'SUPERSEDED', yLive), deployment(renewedEarly, 'ACTIVE', yHold)] }, []);
+  git(origin, 'reset', '--quiet', '--hard', approvedY);
+  ship('a first hold on Y with its renewal, after that rollback', heldY('2027-01-03', next), NOW, rolledBack(), [TOGETHER]);
+  git(origin, 'reset', '--quiet', '--hard', before);
+
+  // A build that main never held is live. Its register counts like any other that was served.
+  const offMain = commit(withY(early));
+  git(origin, 'reset', '--quiet', '--hard', before);
+  both('Y dropped while a build from outside main has it live', active, { ...facts, live: offMain, runs: [] }, [Y('2029-09-01')]);
+
   both('one approval continued under the same reference', { approvals: [{ slug: 'course-x', status: 'not_submitted', approvedHours: null, priorPeriods: [window, { ...window, approvedAt: '2027-01-18', expiresAt: '2027-02-08', evidence: 'x' }] }] }, facts, [/uses the reference of another approval/]);
 
   // On a work machine nothing is asked of the network unless --live is given.

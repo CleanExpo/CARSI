@@ -7,8 +7,9 @@
  * misspelt, shortened or decorated address is simply not on the list and is not shown.
  *
  * @typedef {{ slug: string, urls: string[], verdict: string, saysAccredited: string | null, cecHoursShown: number | null }} VideoReview
- * @typedef {{ slug: string, status: string, approvedHours?: number | null, expiresAt?: string | null }} Approval
+ * @typedef {import('../seed/cec-windows.mjs').Entry & { slug: string }} Approval
  */
+import { cecHoursOn } from '../seed/cec-windows.mjs';
 
 /**
  * Cleared, and any credit number it shows is still the approved one. An approval can lapse after
@@ -21,12 +22,7 @@
 export function isReviewInForce(review, approvals, now = new Date()) {
   if (review.verdict !== 'clear' || review.saysAccredited !== null) return false;
   if (review.cecHoursShown === null) return true;
-  const approval = approvals.find((a) => a.slug === review.slug && a.status === 'approved');
-  return (
-    approval !== undefined &&
-    approval.approvedHours === review.cecHoursShown &&
-    now.getTime() < Date.parse(approval.expiresAt ?? '')
-  );
+  return cecHoursOn(approvals, review.slug, now) === review.cecHoursShown;
 }
 
 /**

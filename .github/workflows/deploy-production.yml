@@ -206,11 +206,11 @@ jobs:
             echo "### ALREADY LIVE: $SHA was live before this run; no new deployment was made." >> "$GITHUB_STEP_SUMMARY"
           else
             # The last look before anything is sent (GP-912). Only three fields of each deployment are
-            # kept: the rest of the reply holds the app's settings. An unreadable list is saved as
+            # kept: the rest of the reply holds the app's settings. Anything but one list is saved as
             # null, which the check treats as "no proof", never as "nothing was ever live".
             record=$(mktemp)
             deployments=$(doctl apps list-deployments "$DO_APP_ID" -o json 2>/dev/null |
-              jq -ce 'map({commit: .services[0].source_commit_hash, phase, createdAt: .created_at})' 2>/dev/null) || deployments=null
+              jq -cse 'if length == 1 then .[0] else null end | map({commit: .services[0].source_commit_hash, phase, createdAt: .created_at})' 2>/dev/null) || deployments=null
             jq -n --arg live "$live" --argjson deployments "$deployments" \
               '{live: $live, deployments: $deployments}' > "$record"
             if ! CI=true CEC_RELEASE_RECORD="$record" node candidate/scripts/check-cec-approvals.mjs; then

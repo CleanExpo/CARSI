@@ -3,11 +3,20 @@
  * the publish gate refuses one that gives the learner no quiz to take. A course not on the
  * register completes on lessons and is not held to this.
  */
-import { describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it, vi } from 'vitest';
+
+// The frozen list of 27/08/2026, on a day inside its approvals, so neither a hold on the real
+// register nor the day the test runs on can turn the CEC course below into one without credit.
+vi.mock(
+  '../../../data/seed/cec-approvals.json',
+  () => import('../../../config/fixtures/cec-approvals-2026-08-27.json')
+);
+vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-01T00:00:00Z') });
+afterAll(() => vi.useRealTimers());
 
 import { assessmentBlockers, evaluatePublishGate, type PublishGateCourse } from './course-publish-gate';
 
-// On data/seed/cec-approvals.json with status 'approved' (the registry the completion rule reads).
+// Approved on that list (the completion rule reads the same register).
 const CEC_SLUG = 'introduction-to-porous-materials-drying';
 const NON_CEC_SLUG = 'gp-827-course-with-no-cec-approval';
 const QUIZ_ID = '11111111-2222-4333-8444-555555555555';

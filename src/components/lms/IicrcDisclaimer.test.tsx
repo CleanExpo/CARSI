@@ -26,13 +26,15 @@ import { IicrcDisclaimer } from '@/components/lms/IicrcDisclaimer';
 import { IICRC_DISCLAIMER } from '@/lib/iicrc/approved-wording';
 import { CEC_APPLICATION_SLUGS } from '@/lib/iicrc/cec-application-courses';
 import { getApprovedCecSlugs, isCecApprovedCourse } from '@/lib/seed/cec-approvals';
+import { RECORDED_APPROVED as approved } from '@/test-utils/cec-register.mjs';
+
+import FROZEN from '../../../config/fixtures/cec-approvals-2026-08-27.json';
 
 const catalogue = (
   JSON.parse(readFileSync('data/seed/courses-catalog.json', 'utf8')) as {
     courses: { slug: string; title: string }[];
   }
 ).courses;
-const approved = getApprovedCecSlugs();
 
 /** Floor-care, product, admin and CCW courses carry no IICRC text (docs/agents/CLAUDE.md). */
 const NOT_ELIGIBLE = [
@@ -70,17 +72,21 @@ describe('IICRC disclaimer', () => {
     );
   });
 
-  // A course may be approved while it is still on this list: both show the disclaimer.
-  it('the application list holds the 34 courses: in the catalogue, not ineligible', () => {
+  // When one of the 34 is recorded as approved it leaves the list in the same change, so the list
+  // and the approvals that are not on the founder's original list always add up to 34.
+  it('the application list holds the 34 courses not yet approved: in the catalogue, not ineligible', () => {
     const slugs = new Set(catalogue.map((c) => c.slug));
-    expect(CEC_APPLICATION_SLUGS).toHaveLength(34);
-    expect(new Set(CEC_APPLICATION_SLUGS).size).toBe(34);
+    const original = FROZEN.approvals.map((a) => a.slug);
+    const approvedSince = approved.filter((s) => !original.includes(s));
+    expect([...CEC_APPLICATION_SLUGS, ...approvedSince]).toHaveLength(34);
+    expect(new Set(CEC_APPLICATION_SLUGS).size).toBe(CEC_APPLICATION_SLUGS.length);
+    expect(CEC_APPLICATION_SLUGS.filter((s) => approved.includes(s))).toEqual([]);
     expect(CEC_APPLICATION_SLUGS.filter((s) => !slugs.has(s))).toEqual([]);
     expect(CEC_APPLICATION_SLUGS.filter((s) => NOT_ELIGIBLE.includes(s))).toEqual([]);
   });
 
   it('shows on every approved and applied course page, before the first enrol button', () => {
-    expect(approved.length).toBeGreaterThan(0);
+    expect(getApprovedCecSlugs().sort()).toEqual(approved);
     for (const slug of [...approved, ...CEC_APPLICATION_SLUGS]) {
       const html = renderCoursePage(slug);
       expect(html, slug).toContain(IICRC_DISCLAIMER);

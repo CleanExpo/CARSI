@@ -29,7 +29,8 @@ import { getDesignationForCourseSlug } from '@/lib/designations/registry';
 import { getCourseAudienceItems } from '@/lib/lms/course-audience';
 import { IICRC_DISCLAIMER } from '@/lib/iicrc/approved-wording';
 import { isCecApplicationCourse } from '@/lib/iicrc/cec-application-courses';
-import { getApprovedCecSlugs, isCecApprovedCourse } from '@/lib/seed/cec-approvals';
+import { isCecApprovedCourse } from '@/lib/seed/cec-approvals';
+import { RECORDED_APPROVED } from '@/test-utils/cec-register.mjs';
 
 import { getCourseLearningOutcomes } from './course-credential-copy';
 
@@ -37,7 +38,7 @@ const REPO = join(__dirname, '..', '..', '..');
 const catalogue = JSON.parse(readFileSync(join(REPO, 'data/seed/courses-catalog.json'), 'utf8')) as {
   courses: { slug: string; title: string }[];
 };
-const approved = new Set(getApprovedCecSlugs());
+const approved = new Set(RECORDED_APPROVED);
 const nonApproved = catalogue.courses.filter((c) => !approved.has(c.slug));
 const anApproved = catalogue.courses.find((c) => approved.has(c.slug));
 
@@ -86,10 +87,10 @@ function withoutDisclaimer(slug: string, html: string): string {
 
 describe('course page credential wording (GP-748)', () => {
   it('reads the real registry and catalogue (scope floor)', () => {
-    expect(approved.size).toBeGreaterThan(0);
+    // The page asks isCecApprovedCourse, so its answer for every course is compared with the file.
+    const said = catalogue.courses.map((c) => c.slug).filter((s) => isCecApprovedCourse(s));
+    expect(said.sort()).toEqual(RECORDED_APPROVED);
     expect(nonApproved.length).toBeGreaterThanOrEqual(20);
-    expect(isCecApprovedCourse('water-damage-restoration-fundamentals')).toBe(false);
-    expect(anApproved && isCecApprovedCourse(anApproved.slug)).toBe(true);
     expect(isCecApprovedCourse(null)).toBe(false);
   });
 

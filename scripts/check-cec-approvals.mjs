@@ -14,8 +14,8 @@
  * the registry has not approved. That keeps the registry the effective SSOT without changing
  * the resolver. The pure `validateCecApprovals` is unit-tested by check-cec-approvals.test.mjs.
  *
- * It ALSO compares every approval window with the version on the base branch, because learners'
- * past credit is read from those windows (`findChangedCecHistory`).
+ * It ALSO compares every approval window with every register learners may have been served, because
+ * their past credit is read from those windows (`checkCecHistory`).
  *
  *   node scripts/check-cec-approvals.mjs          # CI + manual
  *   node scripts/check-cec-approvals.mjs --live   # manual, also comparing with the live site
@@ -28,7 +28,6 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  gitIn,
   lookBackFrom,
   readReleaseRecord,
   registerAt,
@@ -245,98 +244,79 @@ const windowText = (w) =>
   `${w.approvedHours} hour(s), ${w.approvedAt} to ${w.expiresAt}, reference "${w.iicrcReference}"`;
 
 /**
- * Approval windows on the base register that the new register no longer records exactly: same
- * course, hours, start, end and reference. Learners' past credit is read from these windows, so a
- * renewal typed over one, or a changed hour or reference, silently changes what people earned.
- * Recording a renewal means copying the old window into `priorPeriods` first, every time.
- *
- * The one change allowed is closing a window early (credit withdrawn or put on hold): the same
- * window with an earlier end at least 24 hours away. An approval ends at 00:00 UTC on its end date,
- * so ending it "today" would take credit back from everyone who finished since that midnight. The
- * day also covers the time the change takes to go live. This runs again on the merged commit, before
- * the live site is updated, so a change that waited too long to be merged is refused there.
- *
- * Pass the register live now as `liveRegistry`. Restoring exactly the end date live now is always
- * allowed, with no notice, because it changes nothing for anyone. When the base holds an early end
- * and live still honours a later one, the end may also be moved to any date at least 24 hours away
- * and no later than live's; `checkCecHistory` then asks for proof that the early end never went live.
+ * The end learners are given now for this approval: the first register that holds it, live first and
+ * then the newest served. Undefined when none does.
+ */
+const endNow = (current, slug, window) =>
+  current
+    .flatMap((r) => recordedWindows(bySlug(r).get(slug)))
+    .find((w) => sameApproval(w, window))?.expiresAt;
+
+/**
+ * What `registry` would change for learners who were served the register `past`. Certificates and
+ * past credit are read from the approval windows, so every window `past` held must still be there
+ * with the same hours, start and reference. Its end may only:
+ * - stay as it is, or stay as learners are given it now (`current`): that changes nothing; or
+ * - come forward, to a date at least 24 hours away. An approval ends at 00:00 UTC on its end date,
+ *   so ending it "today" would take credit back from everyone who finished since that midnight.
+ * An end later than one learners were served would give back credit they have been refused.
  * Pure; returns one message per problem.
  */
-export function findChangedCecHistory(
-  baseRegistry,
-  registry,
-  now = new Date(),
-  liveRegistry = null
-) {
+export function findChangedCecHistory(past, registry, now = new Date(), current = []) {
   const errors = [];
   const earliestEnd = now.getTime() + 24 * 60 * 60 * 1000;
-  const current = bySlug(registry);
-  const live = bySlug(liveRegistry);
-  /** `to` is `from` unchanged, or `from` closed early with enough notice. */
-  const keptOrClosedEarly = (from, to) => {
-    if (to.expiresAt === from.expiresAt) return true;
-    const end = Date.parse(to.expiresAt);
-    return end < Date.parse(from.expiresAt) && end >= earliestEnd;
-  };
-
-  for (const baseEntry of baseRegistry?.approvals ?? []) {
-    const windows = recordedWindows(current.get(norm(baseEntry?.slug)));
-    const liveWindows = recordedWindows(live.get(norm(baseEntry?.slug)));
+  const next = bySlug(registry);
+  for (const [slug, entry] of bySlug(past)) {
+    const before = recordedWindows(entry);
+    const windows = recordedWindows(next.get(slug));
     // Certificates from before the first recorded approval keep its hours (`before-register` in
     // resolveCourseCredit). An older approval added in front moves that boundary and changes them.
-    const starts = (list) => list.map((w) => Date.parse(w.approvedAt)).filter(Number.isFinite);
-    const recordedStarts = starts(recordedWindows(baseEntry));
     // A course with nothing on record yet is being approved for the first time.
-    if (
-      recordedStarts.length > 0 &&
-      starts(windows).some((from) => from < Math.min(...recordedStarts))
-    ) {
+    const first = Math.min(...before.map((w) => Date.parse(w.approvedAt)));
+    if (before.length > 0 && windows.some((w) => Date.parse(w.approvedAt) < first)) {
       errors.push(
-        `"${baseEntry.slug}": an approval older than the first one on record was added. Certificates ` +
+        `"${slug}": an approval older than the first one on record was added. Certificates ` +
           'from before the first approval keep its hours, so this would change what they say. ' +
           'Change resolveCourseCredit to protect them before recording it.'
       );
     }
-    for (const old of recordedWindows(baseEntry)) {
-      const liveNow = liveWindows.find((l) => sameApproval(l, old));
-      const kept = windows.some(
-        (w) =>
-          sameApproval(w, old) &&
-          (w.expiresAt === liveNow?.expiresAt ||
-            keptOrClosedEarly(old, w) ||
-            (liveNow && keptOrClosedEarly(liveNow, w)))
+    for (const old of before) {
+      const kept = windows.find((w) => sameApproval(w, old));
+      const end = Date.parse(kept?.expiresAt);
+      const unchanged = [old.expiresAt, endNow(current, slug, old)].includes(kept?.expiresAt);
+      if (kept && (unchanged || (end < Date.parse(old.expiresAt) && end >= earliestEnd))) continue;
+      errors.push(
+        `"${slug}": the approval of ${windowText(old)} is no longer on the register as recorded. ` +
+          'Copy it into "priorPeriods" unchanged before setting new dates. To end an approval ' +
+          'early, change only its expiresAt, to a date at least 24 hours away; allow a few days, ' +
+          'because this is checked again when the change is released.'
       );
-      if (!kept) {
-        errors.push(
-          `"${baseEntry.slug}": the approval of ${windowText(old)} is no longer on the register as ` +
-            'recorded. Copy it into "priorPeriods" unchanged before setting new dates. To end an ' +
-            'approval early, change only its expiresAt, to a date at least 24 hours away; allow a ' +
-            'few days, because this is checked again when the change is released. If an early end was ' +
-            'merged but never went live, move it forward the same way.'
-        );
-      }
     }
   }
   return errors;
 }
 
 /**
- * Courses where one change ends an approval early AND adds another approval. If that release failed,
- * the old end could no longer be moved without overlapping the new approval, and no correction would
- * be accepted. The early end has to be live first. `previous` is the register live now.
+ * Courses where `registry` ends an approval `past` held early AND adds another one. If that release
+ * failed, the early end could no longer be moved without overlapping the new approval, and no
+ * correction would be accepted. The early end has to be what learners are given now (`current`)
+ * before a new approval joins it.
  */
-export function findHoldWithNewApproval(previous, registry) {
-  const before = bySlug(previous);
+export function findHoldWithNewApproval(past, registry, current = []) {
+  const before = bySlug(past);
   const errors = [];
   for (const [slug, entry] of bySlug(registry)) {
     const old = recordedWindows(before.get(slug));
     const windows = recordedWindows(entry);
-    const endedEarly = windows.some((w) =>
-      old.some((o) => sameApproval(o, w) && Date.parse(w.expiresAt) < Date.parse(o.expiresAt))
+    const endedEarly = windows.some(
+      (w) =>
+        w.expiresAt !== endNow(current, slug, w) &&
+        old.some((o) => sameApproval(o, w) && Date.parse(w.expiresAt) < Date.parse(o.expiresAt))
     );
-    if (endedEarly && windows.some((w) => !old.some((o) => sameApproval(o, w)))) {
+    const added = (w) => !old.some((o) => sameApproval(o, w)) && !endNow(current, slug, w);
+    if (endedEarly && windows.some(added)) {
       errors.push(
-        `"${entry.slug}": this ends one approval early and adds another. Release the early end on ` +
+        `"${slug}": this ends one approval early and adds another. Release the early end on ` +
           'its own, confirm it is live, then add the new approval.'
       );
     }
@@ -348,7 +328,7 @@ export function findHoldWithNewApproval(previous, registry) {
 const ORIGINAL_LIST_RECORDED = '2026-08-27';
 
 /**
- * Approvals on the register that none of the `known` registers (main and live) hold for that course.
+ * Approvals on the register that none of the `known` registers (main and served) hold for that course.
  * Each one grants credit, so each needs its own proof: evidence, a reference no other approval of
  * the course uses (two rows under one reference are one approval made longer), and hours the course
  * is long enough for.
@@ -391,103 +371,6 @@ export function findUnprovenApprovals(registry, catalog, known) {
 }
 
 /**
- * End dates that are later than one main has held before, where learners may already have been served
- * the earlier one. Returns errors and notes. Only an end date that is not the live one is looked at:
- * what is live already changes nothing when it is released again.
- */
-async function checkLaterEnds({ root, path, registry, live, record, env, get }) {
-  const errors = [];
-  const notes = [];
-  const liveBySlug = bySlug(live);
-  const moved = [...bySlug(registry)].flatMap(([slug, entry]) =>
-    recordedWindows(entry)
-      .filter((w) =>
-        recordedWindows(liveBySlug.get(slug)).some(
-          (l) => sameApproval(l, w) && l.expiresAt !== w.expiresAt
-        )
-      )
-      .map((w) => ({ slug, w }))
-  );
-  if (moved.length === 0) return { errors, notes };
-  const shorterIn = (past, { slug, w }) =>
-    recordedWindows(bySlug(past).get(slug)).some(
-      (p) => sameApproval(p, w) && Date.parse(p.expiresAt) < Date.parse(w.expiresAt)
-    );
-  const refuse = (item, why) =>
-    errors.push(
-      `"${item.slug}": the approval of ${windowText(item.w)} had an earlier end on main, and ${why}. ` +
-        'Credit already refused to learners must not come back by moving a date. Restore the end ' +
-        'date that is live now, or stop and have a person work out what learners were given.'
-    );
-
-  let later = moved;
-  try {
-    const past = registersOnMain(root, path);
-    later = moved.filter((item) => past.some((p) => shorterIn(p.registry, item)));
-    if (later.length === 0) return { errors, notes };
-    const first = Math.min(
-      ...past.filter((p) => later.some((item) => shorterIn(p.registry, item))).map((p) => p.at)
-    );
-    const { commits, unsettled } = env.CEC_RELEASE_RECORD
-      ? servedByDigitalOcean(record, lookBackFrom(first))
-      : await servedByGitHub(lookBackFrom(first), get, env.GH_TOKEN);
-    const served = commits.map((commit) => ({ commit, registry: registerAt(root, path, commit) }));
-    for (const item of later) {
-      const hit = served.find((s) => shorterIn(s.registry, item));
-      if (hit) refuse(item, `that earlier end was live (${hit.commit.slice(0, 8)})`);
-    }
-    if (unsettled.length > 0) {
-      notes.push(
-        `::warning title=CEC end date moved later::${unsettled.length} release(s) since then failed, and GitHub cannot say whether they were live. The release job reads DigitalOcean's own record and decides.`
-      );
-    }
-  } catch (err) {
-    errors.length = 0;
-    for (const item of later) refuse(item, `it cannot be shown that it never went live (${err.message.split('\n')[0]})`);
-  }
-  return { errors, notes };
-}
-
-/**
- * The register this change is measured against: the pull request's base branch in CI, `origin/main`
- * on a work machine, and the previous commit when the checkout is already the base (a push to
- * main). Returns null when git cannot supply one; the caller fails closed in CI.
- */
-function readBaseRegistry(root, path, env) {
-  const git = gitIn(root);
-  const attempt = (fn) => {
-    try {
-      return fn();
-    } catch {
-      return null;
-    }
-  };
-  const branch = env.GITHUB_BASE_REF || 'main';
-  if (env.CI) {
-    // CI checks out one commit. Fetch the base, and the parent for a push to the base itself. A
-    // checkout that already holds the whole history (the release job's) must not be cut short.
-    const shallow = attempt(() => git('rev-parse', '--is-shallow-repository').trim()) === 'true';
-    attempt(() =>
-      git(
-        'fetch',
-        '--quiet',
-        '--no-tags',
-        ...(shallow ? ['--depth=2'] : []),
-        'origin',
-        `+refs/heads/${branch}:refs/remotes/origin/${branch}`
-      )
-    );
-  }
-  const commit = (ref) =>
-    attempt(() => git('rev-parse', '--verify', '--quiet', `${ref}^{commit}`).trim());
-  let base = commit(`origin/${branch}`);
-  if (base && base === commit('HEAD')) base = commit(`${base}^`);
-  if (!base) return null;
-  const text = attempt(() => git('show', `${base}:${path}`));
-  return text === null ? null : { ref: base.slice(0, 8), registry: JSON.parse(text) };
-}
-
-/**
  * The register in the commit that is live, or null when that cannot be read. The release job names
  * the commit (`known`, from DigitalOcean); everywhere else the live site is asked.
  */
@@ -509,12 +392,12 @@ export async function readLiveRegistry(root, path, get = fetch, known = null) {
 }
 
 /**
- * Compares the register with the one it replaces and, in CI, with the one learners see now.
+ * Compares the register with every register learners may have been served, by one pair of rules.
  *
- * The live register matters when a release has failed: the parent commit may already hold a change
- * that never went live, and an end date that was days away when it was written may have passed. It
- * is read on pull requests too, so a correction can be checked before it is merged and nobody finds
- * out only after merging that a release will be refused.
+ * "Live" alone is not enough: after a rollback it is an older build, without a hold or an approval
+ * that learners were already given. Nor is the parent commit: its release may have failed. So the
+ * register is first compared with everything main has ever held, as if all of it had been served.
+ * Only when that finds a problem is the record of releases read, to leave out what never was.
  */
 export async function checkCecHistory({
   root,
@@ -526,46 +409,65 @@ export async function checkCecHistory({
   get = fetch,
   askLive,
 }) {
-  const errors = [];
   const notes = [];
-  const base = readBaseRegistry(root, path, env);
-  const record = env.CEC_RELEASE_RECORD ? readReleaseRecord(env.CEC_RELEASE_RECORD) : null;
+  let main;
+  try {
+    main = registersOnMain(root, path, Boolean(env.CI));
+  } catch {
+    const problem = 'cannot read the register on main, so past approvals are unchecked.';
+    if (env.CI) return { errors: [problem], notes, baseRef: null };
+    return { errors: [], notes: [`⚠ ${problem} CI checks them.`], baseRef: null };
+  }
+  const { base, versions } = main;
+  const record = env.CEC_RELEASE_RECORD ? (readReleaseRecord(env.CEC_RELEASE_RECORD) ?? {}) : null;
   const live = askLive ? await readLiveRegistry(root, path, get, record?.live) : null;
-  if (base) {
-    errors.push(...findChangedCecHistory(base.registry, registry, now, live?.registry));
-  } else if (env.CI) {
-    errors.push('cannot read the register on the base branch, so past approvals are unchecked.');
-  } else {
-    notes.push('⚠ No base branch to compare with: past approvals were NOT checked. CI checks them.');
-  }
-  if (live) {
-    const changed = findChangedCecHistory(live.registry, registry, now);
-    errors.push(...changed.filter((e) => !errors.includes(e)));
-    notes.push(`Compared with the register live now (${live.ref}).`);
-  } else if (askLive) {
-    // Not a failure: a site that is down must still be able to receive the release that fixes it.
-    notes.push(
-      '::warning title=CEC live register not compared::The live site did not report a readable commit, so past approvals were compared with the base commit only.'
-    );
-  }
+  const judge = (past, current) => [
+    ...findChangedCecHistory(past, registry, now, current),
+    ...findHoldWithNewApproval(past, registry, current),
+  ];
+  const unique = (past, current) => [...new Set(past.flatMap((p) => judge(p, current)))];
+  const same = (other) => JSON.stringify(other?.approvals) === JSON.stringify(registry.approvals);
+
+  let served = [live?.registry ?? (askLive ? null : base.registry)].filter(Boolean);
+  let errors = unique([...served, ...versions.map((v) => v.registry)], served);
+  if (live) notes.push(`Compared with the register live now (${live.ref}).`);
   if (!askLive && errors.length > 0) {
     notes.push(
       'The live site was not asked. If this corrects a change that never went live, run it again with --live, or let the pull request check it.'
     );
+  } else if (askLive && !live && !record && same(base.registry)) {
+    // Not a failure: a site that is down must still be able to receive the release that fixes it.
+    errors = [];
+    notes.push(
+      '::warning title=CEC live register not compared::The live site did not report a readable commit, and this change leaves the register as main has it.'
+    );
+  } else if (errors.length > 0) {
+    const doubtful = versions.filter((v) => judge(v.registry, served).length > 0);
+    try {
+      const since = lookBackFrom(Math.min(now.getTime(), ...doubtful.map((v) => v.at)));
+      const { commits, unsettled } = record
+        ? servedByDigitalOcean(record, since)
+        : await servedByGitHub(since, get, env.GH_TOKEN);
+      served = [...served, ...commits.map((commit) => registerAt(root, path, commit))];
+      errors = unique(served, served);
+      if (unsettled.length > 0) {
+        notes.push(
+          `::warning title=CEC release record incomplete::${unsettled.length} release(s) since then failed, and GitHub cannot say whether they were live. The release job reads DigitalOcean's own record and decides.`
+        );
+      }
+    } catch (err) {
+      const why = `it cannot be shown which registers were live (${err.message.split('\n')[0]})`;
+      if (live && same(live.registry)) {
+        errors = [];
+        notes.push(`::warning title=CEC release record not read::This releases the live register again; ${why}.`);
+      } else {
+        errors = errors.map((e) => `${e} Every register main has held was compared, because ${why}.`);
+      }
+    }
   }
-  const previous = live ?? base;
-  if (previous) errors.push(...findHoldWithNewApproval(previous.registry, registry));
   // A window that was changed also looks like a new one, so these wait until the old ones are right.
-  if (errors.length === 0 && base) {
-    const known = [base, live].filter(Boolean).map((r) => r.registry);
-    errors.push(...findUnprovenApprovals(registry, catalog, known));
-  }
-  if (errors.length === 0 && live) {
-    const later = await checkLaterEnds({ root, path, registry, live: live.registry, record, env, get });
-    errors.push(...later.errors);
-    notes.push(...later.notes);
-  }
-  return { errors, notes, baseRef: base?.ref ?? null };
+  if (errors.length === 0) errors = findUnprovenApprovals(registry, catalog, [base.registry, ...served]);
+  return { errors, notes, baseRef: base.ref };
 }
 
 /**

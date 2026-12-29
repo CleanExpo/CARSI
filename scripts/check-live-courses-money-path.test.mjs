@@ -32,12 +32,12 @@ const SITE = 'https://carsi.com.au';
 const NOW = new Date('2026-11-04T04:00:00Z');
 const REGISTRY = {
   approvals: [
-    { slug: 'approved-a', status: 'approved', approvedHours: 1, expiresAt: '2027-01-18' },
-    { slug: 'approved-b', status: 'approved', approvedHours: 2, expiresAt: '2028-05-15' },
-    { slug: 'lapsed', status: 'approved', approvedHours: 1, expiresAt: '2026-11-04' },
-    { slug: 'no-expiry', status: 'approved', approvedHours: 1 },
-    { slug: 'zero-hours', status: 'approved', approvedHours: 0, expiresAt: '2028-01-01' },
-    { slug: 'submitted', status: 'submitted', expiresAt: '2028-01-01' },
+    { slug: 'approved-a', status: 'approved', approvedHours: 1, approvedAt: '2024-01-18', expiresAt: '2027-01-18' },
+    { slug: 'Approved-B', status: 'approved', approvedHours: 2, approvedAt: '2025-05-15', expiresAt: '2028-05-15' },
+    { slug: 'lapsed', status: 'approved', approvedHours: 1, approvedAt: '2023-11-04', expiresAt: '2026-11-04' },
+    { slug: 'no-expiry', status: 'approved', approvedHours: 1, approvedAt: '2024-01-18' },
+    { slug: 'zero-hours', status: 'approved', approvedHours: 0, approvedAt: '2025-01-01', expiresAt: '2028-01-01' },
+    { slug: 'submitted', status: 'submitted', approvedHours: 1, approvedAt: '2025-01-01', expiresAt: '2028-01-01' },
   ],
 };
 
@@ -129,6 +129,27 @@ check('a free class whose description mentions a dollar amount is not a priced c
 check('only current approvals count as CEC-approved (same rule as isCecApprovalCurrent)', () => {
   const s = currentCecSlugs(REGISTRY, NOW);
   assert.deepEqual([...s].sort(), ['approved-a', 'approved-b']);
+});
+
+check('a course on hold counts until its date, and a renewal only from its own', () => {
+  const first = { approvedHours: 1, approvedAt: '2024-01-18', expiresAt: '2027-01-18' };
+  const registry = {
+    approvals: [
+      { slug: 'on-hold', status: 'not_submitted', approvedHours: null, priorPeriods: [{ ...first, expiresAt: '2027-01-03' }] },
+      { slug: 'renewed', status: 'approved', approvedHours: 1, approvedAt: '2027-02-08', expiresAt: '2030-02-08', priorPeriods: [first] },
+    ],
+  };
+  for (const [at, slugs] of [
+    ['2024-01-17T23:59:59.999Z', []],
+    ['2024-01-18T00:00:00.000Z', ['on-hold', 'renewed']],
+    ['2027-01-02T23:59:59.999Z', ['on-hold', 'renewed']],
+    ['2027-01-03T00:00:00.000Z', ['renewed']],
+    ['2027-01-18T00:00:00.000Z', []],
+    ['2027-02-07T23:59:59.999Z', []],
+    ['2027-02-08T00:00:00.000Z', ['renewed']],
+  ]) {
+    assert.deepEqual([...currentCecSlugs(registry, new Date(at))], slugs, at);
+  }
 });
 
 check('a CEC tab listing a class that is not CEC-approved is a fault (GP-676 rule 2)', () => {
