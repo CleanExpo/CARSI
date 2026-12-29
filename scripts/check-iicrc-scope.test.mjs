@@ -48,7 +48,7 @@ function quiz(slug) {
   return {
     version: 1, courseSlug: slug, note: 'internal note', disclaimer: 'This is a CARSI course and a CARSI credential.',
     quizzes: [{ quizId: 'q1', title: 'Check', lessonTitle: 'Read the room', passPercentage: 80, attemptsAllowed: 3,
-      questions: [{ questionText: 'How big is the room?', options: ['2 m', '3 m'], correctIndex: 0, points: 1, explanation: 'Measure it.', sourceRef: 'lesson 1' }] }],
+      questions: [{ questionText: 'How big is the room?', options: ['2 m', '3 m'], correctIndex: 0, points: 1, explanation: 'Measure it.', sourceRef: 'lesson 1', sourceQuote: 'Measure the room in metres.' }] }],
   };
 }
 
@@ -133,6 +133,7 @@ const SURFACES = [
   ['quiz question', (f) => { f[`data/seed/${NO}-quiz.json`].quizzes[0].questions[0].questionText = 'Under S 500, how big is the room?'; }, `data/seed/${NO}-quiz.json`, 'questionText'],
   ['quiz option', (f) => { f[`data/seed/${NO}-quiz.json`].quizzes[0].questions[0].options[1] = 'IICRC certification'; }, `data/seed/${NO}-quiz.json`, 'options[1]'],
   ['quiz explanation', (f) => { f[`data/seed/${NO}-quiz.json`].quizzes[0].questions[0].explanation = 'The ASD course says so.'; }, `data/seed/${NO}-quiz.json`, 'explanation'],
+  ['quiz source quote', (f) => { f[`data/seed/${NO}-quiz.json`].quizzes[0].questions[0].sourceQuote = 'IICRC S500 says so.'; }, `data/seed/${NO}-quiz.json`, 'sourceQuote'],
   ['quiz title', (f) => { f[`data/seed/${NO}-quiz.json`].quizzes[0].title = 'S500 check'; }, `data/seed/${NO}-quiz.json`, 'quizzes[0].title'],
   ['assessment criterion', (f) => { f[`data/seed/${NO}-assessment.json`].assessment.criteria[0].description = 'Meets the IICRC benchmark.'; }, `data/seed/${NO}-assessment.json`, 'criteria'],
   ['assessment-draft disclaimer', (f) => { f[`data/seed/assessment-drafts/${NO}.quizzes.json`].disclaimer = 'Not IICRC certification.'; }, `data/seed/assessment-drafts/${NO}.quizzes.json`, 'disclaimer'],
