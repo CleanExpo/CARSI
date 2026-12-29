@@ -14,7 +14,9 @@ const entry = (over) => ({
   slug: 'a-course', urls: [`${HOST}/v1/a.mp4`], verdict: 'clear', reviewedAt: '2026-12-27',
   saysAccredited: null, cecHoursShown: null, ...over,
 });
-const approval = { slug: 'a-course', status: 'approved', approvedHours: 1, expiresAt: '2027-01-18' };
+const approval = {
+  slug: 'a-course', status: 'approved', approvedHours: 1, approvedAt: '2024-01-18', expiresAt: '2027-01-18',
+};
 
 test('the committed ledger is valid', () => {
   assert.deepEqual(ledgerProblems(ledger, approvals, NOW), []);
@@ -44,6 +46,7 @@ test('a credit number must match an approval that is in force', () => {
   assert.match(ledgerProblems(shows(2), [approval], NOW)[0], /shows 2 CEC, which no approval in force/);
   assert.match(ledgerProblems(shows(1), [], NOW)[0], /no approval in force/);
   assert.match(ledgerProblems(shows(1), [approval], new Date('2027-01-18T00:00:00Z'))[0], /no approval in force/);
+  assert.match(ledgerProblems(shows(1), [approval], new Date('2024-01-17T00:00:00Z'))[0], /no approval in force/);
 });
 
 test('an entry that leaves out a finding is a problem', () => {
