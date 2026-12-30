@@ -86,22 +86,56 @@ describe('scanRelatedForStandardExcerpts', () => {
   const FILL = 'Moisture is recorded at each point before the drying plan is agreed. '.repeat(3);
   const title = { text: 'Aligned to AS-IICRC S500:2025', where: 'title' };
 
-  it('counts signs spread thinly over several parts', () => {
-    const parts = [1, 2, 3].map((n) => ({
-      text: `${FILL}The restorer shall record it. See 12.3.${n}.`,
-      where: `lesson ${n}`,
+  /** `n` of one sign, one to a part. Each sign has its own case, so losing either one fails. */
+  const spread = (sign: (n: number) => string, count: number) =>
+    Array.from({ length: count }, (_, i) => ({
+      text: `${FILL}${sign(i + 1)}`,
+      where: `lesson ${i + 1}`,
     }));
-    expect(scanRelatedForStandardExcerpts([title, ...parts]).map((h) => h.where)).toEqual([
-      'lesson 1',
-      'lesson 2',
-      'lesson 3',
-    ]);
-    expect(scanRelatedForStandardExcerpts(parts)).toEqual([]);
+
+  it.each([
+    ['clause numbers', (n: number) => `See 12.3.${n}.`],
+    ['"shall" clauses', () => 'The restorer shall record it.'],
+    ['numbered sections', (n: number) => `Section ${n + 9} sets this out.`],
+  ])('adds up %s over the parts: three are refused, two are not', (_, sign) => {
+    const where = (n: number) =>
+      scanRelatedForStandardExcerpts([title, ...spread(sign, n)]).map((h) => h.where);
+    expect(where(3)).toEqual(['lesson 1', 'lesson 2', 'lesson 3']);
+    expect(where(2)).toEqual([]);
+    expect(scanRelatedForStandardExcerpts(spread(sign, 3))).toEqual([]);
+  });
+
+  it.each([
+    ['S500:2025', true],
+    ['S520-2024', true],
+    ['AS-IICRC S500:2025', true],
+    ['IICRC Standard S500', true],
+    ['room S500', false],
+  ])('knows the standard when it is written as "%s"', (name, known) => {
+    const body = `${FILL}${FILL}See 12.3.1, 12.3.2 and 12.3.3.`;
+    const joined = scanTextForStandardExcerpt(`${name} ${body}`) !== null;
+    const split = scanRelatedForStandardExcerpts([{ text: name }, { text: body }]).length > 0;
+    expect([joined, split]).toEqual([known, known]);
+    expect(scanTextForStandardExcerpt(`${name} ${FILL}${FILL}`)).toBeNull();
+  });
+
+  it('gives the same answer for text that is joined or split into three', () => {
+    const texts = [10, 11, 12].map((n) => `${FILL}AS-IICRC S500:2025, Section ${n}, covers this.`);
+    expect(scanTextForStandardExcerpt(texts.join('\n'))).not.toBeNull();
+    expect(
+      scanRelatedForStandardExcerpts(texts.map((text, i) => ({ text, where: `${i}` })))
+    ).toHaveLength(3);
+  });
+
+  it('takes the name from the text the parts came from, without scanning that text', () => {
+    const body = { text: `${FILL}${FILL}See 12.3.1, 12.3.2 and 12.3.3.`, where: 'x' };
+    expect(scanRelatedForStandardExcerpts([body], [title])).toHaveLength(1);
+    expect(scanRelatedForStandardExcerpts([{ text: FILL }], [title, body])).toEqual([]);
   });
 
   it('lets a course that names a standard cite sections of an Act', () => {
     const act = {
-      text: `${FILL}${FILL}Section 19 sets the primary duty, section 27 covers officers and section 28 covers workers.`,
+      text: `${FILL}${FILL}Under the Work Health and Safety Act, section 19 sets the primary duty, section 27 covers officers and section 28 covers workers.`,
       where: 'lesson 1',
     };
     expect(scanRelatedForStandardExcerpts([title, act])).toEqual([]);

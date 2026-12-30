@@ -22,7 +22,7 @@
 | Suspect materials (textured ceilings, older linings, vinyl, underlay) | |
 | Competent person booked to assess and sample / results due | |
 
-If yes or unsure: **do not cut.** Treat suspect material as asbestos until results return. You cannot tell by looking. CARSI working rule: technicians do not remove any amount; call a licensed asbestos removalist. By law, removing more than 10 m² of non-friable asbestos needs a licence in both countries; in the ACT, homeowners and tradespeople may not remove any amount.
+If yes or unsure: **do not cut, drill, lift, move or remove it.** Treat suspect material as asbestos until results return. You cannot tell by looking. CARSI working rule: technicians do not remove any amount; call a licensed asbestos removalist. By law, removing more than 10 m² of non-friable asbestos needs a licence in both countries; in the ACT, homeowners and tradespeople may not remove any amount.
 
 ## 3. Size the loss (m²)
 

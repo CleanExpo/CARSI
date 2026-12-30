@@ -62,6 +62,10 @@ describe('courses rewritten after their class approval', () => {
     expect(creditHoldImportRefusal({ slug, status: 'in_review' }, now)).toContain(slug);
     expect(creditHoldImportRefusal({ slug }, now)).toContain(slug);
     expect(creditHoldImportRefusal({ slug, status: 'draft' }, now)).toBeNull();
+    expect(creditHoldImportRefusal({ slug, status: 'draft', isPublished: false }, now)).toBeNull();
+    expect(creditHoldImportRefusal({ slug, status: 'draft', isPublished: true }, now)).toContain(
+      slug
+    );
     expect(
       creditHoldImportRefusal({ slug: 'another-course', status: 'published' }, now)
     ).toBeNull();

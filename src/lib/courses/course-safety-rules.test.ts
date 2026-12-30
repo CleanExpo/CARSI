@@ -66,14 +66,25 @@ function lessons(file: string, label: string): Unit[] {
     }));
 }
 
+/** Course files in data/seed name their course inside, and some file names do not match it. */
+const seedFiles = files('data/seed')
+  .filter((f) => f.endsWith('.json') && !f.endsWith('courses-catalog.json'))
+  .map((f) => {
+    const data = JSON.parse(readFileSync(f, 'utf8')) as { courseSlug?: string; slug?: string };
+    return { f, slug: data?.courseSlug ?? data?.slug };
+  });
+const seedFilesFor = (slug: string) => seedFiles.filter((s) => s.slug === slug).map((s) => s.f);
+
 const units: Unit[] = [
   ...lessons('data/seed/courses-catalog.json', 'catalogue'),
   ...COURSES.flatMap((slug) => [
     ...lessons(`data/courses/${slug}/v1-draft/courses-catalog.json`, 'staged'),
     ...[
+      ...seedFilesFor(slug),
       ...files(`public/courses/${slug}`).filter((f) => /\.(md|svg)$/.test(f)),
-      ...files(`data/courses/${slug}`).filter((f) => /(quiz\w*\.json|ledger\.jsonl)$/.test(f)),
-      `data/seed/${slug}-quiz.json`,
+      ...files(`data/courses/${slug}`).filter((f) =>
+        /(quiz\w*\.json|ledger\.jsonl|assessment\.json|case-assessments\/.*\.md)$/.test(f)
+      ),
     ]
       .filter((f) => existsSync(f))
       .map((f) => ({ where: f, text: plain(readFileSync(f, 'utf8')) })),
@@ -99,7 +110,12 @@ const RULES: { rule: string; finds: RegExp; needs?: RegExp }[] = [
   },
   {
     rule: 'asbestos is assessed before anything is disturbed, not only before a cut',
-    finds: /asbestos[^.]{0,40} before (the first cut|any cutting)/i,
+    finds:
+      /asbestos[^.]{0,40} before (the first cut|any (new )?cutting)|stops cutting until sampled|before cutting any lining/i,
+  },
+  {
+    rule: 'a standby person is outside whether or not it is a confined space',
+    finds: /(if|where) it is (a confined space|one)\b[^.[]*\ba trained standby/i,
   },
   {
     rule: 'gloves alone are never the control for a needle',
@@ -120,6 +136,18 @@ describe('safety rules repeated across courses', () => {
   it('reads every course', () => {
     for (const slug of COURSES) expect(units.some((u) => u.where.includes(slug))).toBe(true);
     expect(units.length).toBeGreaterThan(400);
+    // A file that names one of these courses, under any folder or file name, must be read.
+    const read = new Set(units.map((u) => u.where));
+    const missed = seedFiles.filter((s) => COURSES.includes(s.slug ?? '') && !read.has(s.f));
+    expect(missed).toEqual([]);
+    for (const f of [
+      'data/seed/commercial-floor-care-quiz.json',
+      'data/seed/assessment-drafts/whs-fundamentals-for-restoration-and-cleaning-professionals.quizzes.json',
+      'data/seed/flashcards/commercial-floor-care-schools-childcare.json',
+      'data/seed/mould-remediation-fundamentals-assessment.json',
+    ]) {
+      expect(read.has(f), f).toBe(true);
+    }
   });
 
   it.each(RULES)('$rule', ({ finds, needs }) => {
@@ -135,6 +163,8 @@ describe('safety rules repeated across courses', () => {
     '6.3 A, about 1,450 W at 230 V',
     'Nobody resets a tripped board in a wet building',
     'The asbestos check comes before the first cut here as well.',
+    'Asbestos check arranged before any cutting for a building from before 2004',
+    'If it is a confined space: air tested first, and a trained standby person stays outside.',
     'Switch the air conditioning off at the controller.',
     'Needles, pins and staples: use tongs or puncture-resistant gloves',
     'Risk of falling 5 m or more? Notify WorkSafe before work starts.',

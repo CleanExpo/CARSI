@@ -35,8 +35,7 @@ import { readdirSync } from 'node:fs';
 import { isAbsolute, join } from 'node:path';
 
 import { prisma } from '../src/lib/prisma';
-import { writeQuizQuestions } from '../src/lib/lms/quiz-explanation-carry';
-import { preflightQuizFiles, type QuizzesFile } from '../src/lib/lms/quiz-seed';
+import { seedQuizPaths } from '../src/lib/lms/quiz-seed';
 
 function resolvePath(path: string): string {
   return isAbsolute(path) ? path : join(process.cwd(), path);
@@ -71,64 +70,9 @@ function resolveTargetFiles(): string[] {
   );
 }
 
-async function findCourseId(path: string, parsed: QuizzesFile): Promise<string> {
-  const course = await prisma.lmsCourse.findUnique({
-    where: { slug: parsed.courseSlug },
-    select: { id: true },
-  });
-  if (!course) {
-    throw new Error(
-      `Course "${parsed.courseSlug}" not found (from "${path}"). Run ` +
-        `"npm run db:seed-courses -- --slug=${parsed.courseSlug} --apply" first.`
-    );
-  }
-  return course.id;
-}
-
-async function seedFile(path: string, parsed: QuizzesFile, courseId: string): Promise<number> {
-  let seeded = 0;
-  for (const quiz of parsed.quizzes) {
-    await prisma.lmsQuiz.upsert({
-      where: { id: quiz.quizId },
-      create: {
-        id: quiz.quizId,
-        courseId,
-        title: quiz.title,
-        passPercentage: quiz.passPercentage,
-        attemptsAllowed: quiz.attemptsAllowed,
-      },
-      update: {
-        courseId,
-        title: quiz.title,
-        passPercentage: quiz.passPercentage,
-        attemptsAllowed: quiz.attemptsAllowed,
-      },
-    });
-
-    // Replace questions so re-runs stay in sync with the JSON.
-    // Unchanged questions keep their ids; authored explanations are never erased.
-    await writeQuizQuestions(prisma, quiz.quizId, quiz.questions);
-    seeded += 1;
-  }
-
-  console.log(`Seeded ${seeded} quiz(zes) for course "${parsed.courseSlug}" from "${path}".`);
-  return seeded;
-}
-
 async function main() {
-  // Every file and every course is checked before the first write, so a refusal writes nothing.
-  const allowDraft = process.argv.includes('--allow-draft');
-  const checked = preflightQuizFiles(resolveTargetFiles(), { allowDraft });
-  const targets: { path: string; file: QuizzesFile; courseId: string }[] = [];
-  for (const { path, file } of checked) {
-    targets.push({ path, file, courseId: await findCourseId(path, file) });
-  }
-
-  let totalSeeded = 0;
-  for (const { path, file, courseId } of targets) {
-    totalSeeded += await seedFile(path, file, courseId);
-  }
-  console.log(`Done. Seeded ${totalSeeded} quiz(zes) across ${targets.length} file(s).`);
+  const { quizzes, courses } = await seedQuizPaths(prisma, resolveTargetFiles(), process.argv);
+  console.log(`Done. Seeded ${quizzes} quiz(zes) across ${courses.length} file(s).`);
 }
 
 main()

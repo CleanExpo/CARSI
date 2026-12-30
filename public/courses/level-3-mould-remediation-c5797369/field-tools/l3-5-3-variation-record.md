@@ -15,7 +15,7 @@ Job address: ______________________   Date: ____/____/______   Supervisor: _____
 - [ ] Notified: client, insurer or builder, other tenants, owner or owners corporation, hygienist.
 - [ ] Approval in writing: name, organisation, date. No work on the new scope before this.
 - [ ] Plan, scope, SWMS: updated. Crew briefed at pre-start and signed on.
-- [ ] Asbestos and structure re-checked before any new cutting.
+- [ ] Asbestos and structure re-checked before anything is cut, drilled, lifted, moved or removed in the new area.
 
 Notes:
 

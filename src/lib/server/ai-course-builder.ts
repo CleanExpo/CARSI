@@ -239,10 +239,7 @@ export async function generateCourseDraft(input: AiCourseBuilderInput): Promise<
       where: `module ${mi + 1} lesson ${li + 1}`,
     })),
   ]);
-  const hits = scanRelatedForStandardExcerpts([
-    { text: submission, where: 'submission' },
-    ...scanEntries,
-  ]);
+  const hits = scanRelatedForStandardExcerpts(scanEntries, [{ text: submission }]);
   if (hits.length > 0) {
     throw new AiCourseBuilderError(
       'Generated content was flagged as a possible reproduced standard excerpt and was blocked. ' +

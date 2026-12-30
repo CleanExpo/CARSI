@@ -27,5 +27,5 @@ Job: ________  Date and time: ________  Completed by: ________
 
 - [ ] Air conditioning mechanic: ducts and insulation
 - [ ] Gasfitter: any gas heater
-- [ ] Competent person: suspect asbestos, structure, confined space decision
+- [ ] Competent person: suspect asbestos, structure, confined space decision before any entry. Every entry, confined space or not: a trained standby person stays outside. The standby person does not go in to attempt a rescue.
 - [ ] Electrician: supply isolated before anyone goes under or above

@@ -64,12 +64,35 @@ describe('a course rewritten after its approval', () => {
     await expect(
       adminGrantEnrollment({ studentId, courseSlug: 'another-course' })
     ).resolves.toMatchObject({ kind: 'created' });
-    db.enrolmentByCourse.mockResolvedValue({ id: 'e1' });
-    db.enrolment.mockResolvedValue({ id: 'e1' });
-    await expect(
-      adminGrantEnrollment({ studentId, courseSlug: CREDIT_HOLD_SLUGS[0]! })
-    ).resolves.toEqual({ kind: 'already_enrolled', enrollmentId: 'e1' });
+    for (const status of ['active', 'completed']) {
+      db.enrolmentByCourse.mockResolvedValue({ id: 'e1', status });
+      db.enrolment.mockResolvedValue({ id: 'e1', status });
+      await expect(
+        adminGrantEnrollment({ studentId, courseSlug: CREDIT_HOLD_SLUGS[0]! })
+      ).resolves.toEqual({ kind: 'already_enrolled', enrollmentId: 'e1' });
+    }
   });
+
+  it.each(['revoked', 'refunded', 'disputed', 'unknown'])(
+    'does not report a %s learner as enrolled, and refuses the whole selection',
+    async (status) => {
+      const held = CREDIT_HOLD_SLUGS[0]!;
+      db.enrolmentByCourse.mockResolvedValue({ id: 'e1', status });
+      db.enrolment.mockResolvedValue({ id: 'e1', status });
+      await expect(adminGrantEnrollment({ studentId, courseSlug: held })).rejects.toThrow(
+        'COURSE_ON_CREDIT_HOLD'
+      );
+      await expect(
+        adminGrantEnrollments({ studentId, courseSlugs: ['another-course', held] })
+      ).rejects.toThrow('COURSE_ON_CREDIT_HOLD');
+      // Access removed between the first check and the grant.
+      db.enrolmentByCourse.mockResolvedValue({ id: 'e1', status: 'active' });
+      await expect(adminGrantEnrollment({ studentId, courseSlug: held })).rejects.toThrow(
+        'COURSE_ON_CREDIT_HOLD'
+      );
+      expect(db.create).not.toHaveBeenCalled();
+    }
+  );
 
   it.each(CREDIT_HOLD_SLUGS)('%s shows credit only for the old text', async (slug) => {
     const row = (completedAt: Date | null) => ({

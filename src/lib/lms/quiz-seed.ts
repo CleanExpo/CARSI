@@ -4,15 +4,14 @@
  * Two modes, chosen explicitly on the command line:
  *   --slug=<course-slug>  seed ONLY that course's quiz file(s). Validation and DB checks all run
  *                         before the first write, so any failure found there exits non-zero having
- *                         written nothing. The writes themselves are sequential (not one
- *                         transaction, as before): a connection drop mid-write can leave a quiz with
- *                         some or none of its questions. Re-run the same command to repair it.
+ *                         written nothing. The writes run in one transaction, so a failure part-way
+ *                         also leaves the database as it was.
  *   --all                 the previous behaviour: every file on QUIZ_FILES, fault-tolerant (a bad
  *                         file is logged and skipped, exit code 0).
  * With neither flag the run refuses (exit 1) and writes nothing.
  *
  * Write semantics (unchanged from the original seeder):
- *   - `lms_quizzes`: upsert by the file's stable `quizId` (title, pass mark, attempts, courseId).
+ *   - `lms_quizzes`: upsert by the file's stable `quizId` (title, pass mark, attempts).
  *   - `lms_quiz_questions`: via `writeQuizQuestions` — unchanged questions keep their ids and only
  *     explanations are updated; any changed question set DELETES and re-creates that quiz's
  *     questions (new ids, so learners' saved quiz content versions go stale).
@@ -116,6 +115,11 @@ export type ResolvedQuizFile = {
 };
 
 export type QuizSeedDb = QuizQuestionWriter & {
+  /** Present on the real client. The writes for one run then all happen, or none do. */
+  $transaction?<T>(
+    fn: (tx: QuizSeedDb) => Promise<T>,
+    options?: { maxWait?: number; timeout?: number }
+  ): Promise<T>;
   lmsCourse: {
     findUnique(args: {
       where: { slug: string };
@@ -136,7 +140,7 @@ export type QuizSeedDb = QuizQuestionWriter & {
         passPercentage: number;
         attemptsAllowed: number;
       };
-      update: { courseId: string; title: string; passPercentage: number; attemptsAllowed: number };
+      update: { title: string; passPercentage: number; attemptsAllowed: number };
     }): Promise<unknown>;
   };
 };
@@ -202,12 +206,26 @@ export function loadQuizzesFile(path: string): QuizzesFile {
   return parsed;
 }
 
-/** Throws on the first structural problem; called for the whole file before any write. */
+const isText = (value: unknown): value is string =>
+  typeof value === 'string' && value.trim().length > 0;
+
+const isWhole = (value: unknown, min: number, max: number): boolean =>
+  Number.isInteger(value) && (value as number) >= min && (value as number) <= max;
+
+/** Throws on the first problem; called for the whole file before any write. */
 export function validateQuizzesFile(file: QuizzesFile, label: string): void {
   if (file.quizzes.length === 0) throw new Error(`${label} has no quizzes.`);
+  assertUniqueQuizIds([{ path: label, file }]);
   for (const quiz of file.quizzes) {
     if (typeof quiz.quizId !== 'string' || !quiz.quizId) {
       throw new Error(`${label}: a quiz has no quizId.`);
+    }
+    if (!isText(quiz.title)) throw new Error(`${label}: quiz ${quiz.quizId} has no title.`);
+    if (!isWhole(quiz.passPercentage, 1, 100)) {
+      throw new Error(`Quiz "${quiz.title}" needs a whole pass mark from 1 to 100.`);
+    }
+    if (!isWhole(quiz.attemptsAllowed, 1, 1000)) {
+      throw new Error(`Quiz "${quiz.title}" needs a whole number of attempts, 1 or more.`);
     }
     if (!Array.isArray(quiz.questions) || quiz.questions.length === 0) {
       throw new Error(`Quiz "${quiz.title}" has no questions.`);
@@ -216,10 +234,37 @@ export function validateQuizzesFile(file: QuizzesFile, label: string): void {
       if (!Array.isArray(q.options) || q.options.length < 2) {
         throw new Error(`Quiz "${quiz.title}" has a question with fewer than 2 options.`);
       }
-      if (q.correctIndex < 0 || q.correctIndex >= q.options.length) {
-        throw new Error(`Quiz "${quiz.title}" has a correctIndex out of range.`);
+      if (!isText(q.questionText)) {
+        throw new Error(`Quiz "${quiz.title}" has a question with no text.`);
+      }
+      if (!q.options.every(isText)) {
+        throw new Error(`Quiz "${quiz.title}" has an option with no text.`);
+      }
+      if (new Set(q.options.map((o) => o.trim())).size !== q.options.length) {
+        throw new Error(`Quiz "${quiz.title}" has a question with the same option twice.`);
+      }
+      if (!isWhole(q.correctIndex, 0, q.options.length - 1)) {
+        throw new Error(`Quiz "${quiz.title}" has a correctIndex that is missing or out of range.`);
+      }
+      if (q.points !== undefined && !isWhole(q.points, 1, 1000)) {
+        throw new Error(`Quiz "${quiz.title}" has a question whose points are not a whole number.`);
       }
     });
+  }
+}
+
+/** Two quizzes with one id would overwrite each other, within a file or across a batch. */
+function assertUniqueQuizIds(files: readonly { path: string; file: QuizzesFile }[]): void {
+  const seen = new Map<string, string>();
+  for (const { path, file } of files) {
+    for (const { quizId } of file.quizzes) {
+      const key = String(quizId).trim().toLowerCase();
+      const first = seen.get(key);
+      if (first !== undefined) {
+        throw new Error(`Quiz id ${quizId} is used twice (in ${first} and ${path}).`);
+      }
+      seen.set(key, path);
+    }
   }
 }
 
@@ -279,14 +324,8 @@ export function describeQuizzesFile(resolved: ResolvedQuizFile): string[] {
   return lines;
 }
 
-/** Validates the file and every DB precondition, then writes. Returns quizzes written. */
-export async function seedQuizzesFile(
-  db: QuizSeedDb,
-  file: QuizzesFile,
-  label: string
-): Promise<number> {
-  validateQuizzesFile(file, label);
-
+/** The course a file writes to. Throws if it is missing, or if a quiz id belongs to another course. */
+async function resolveTarget(db: QuizSeedDb, file: QuizzesFile): Promise<string> {
   const course = await db.lmsCourse.findUnique({
     where: { slug: file.courseSlug },
     select: { id: true },
@@ -309,30 +348,70 @@ export async function seedQuizzesFile(
       );
     }
   }
+  return course.id;
+}
 
-  let seeded = 0;
-  for (const quiz of file.quizzes) {
-    await db.lmsQuiz.upsert({
-      where: { id: quiz.quizId },
-      create: {
-        id: quiz.quizId,
-        courseId: course.id,
-        title: quiz.title,
-        passPercentage: quiz.passPercentage,
-        attemptsAllowed: quiz.attemptsAllowed,
-      },
-      update: {
-        courseId: course.id,
-        title: quiz.title,
-        passPercentage: quiz.passPercentage,
-        attemptsAllowed: quiz.attemptsAllowed,
-      },
-    });
-    // Unchanged questions keep their ids; authored explanations are never erased.
-    await writeQuizQuestions(db, quiz.quizId, quiz.questions);
-    seeded += 1;
-  }
-  return seeded;
+/**
+ * The only writer of quiz files. Every file, course and quiz owner is checked before the first
+ * write, and the writes run in one transaction, so a failure leaves the database as it was.
+ */
+async function writeQuizFiles(
+  db: QuizSeedDb,
+  files: readonly { path: string; file: QuizzesFile }[]
+): Promise<number> {
+  for (const { path, file } of files) validateQuizzesFile(file, path);
+  assertUniqueQuizIds(files);
+
+  const write = async (tx: QuizSeedDb): Promise<number> => {
+    const targets: { file: QuizzesFile; courseId: string }[] = [];
+    for (const { file } of files) targets.push({ file, courseId: await resolveTarget(tx, file) });
+    let seeded = 0;
+    for (const { file, courseId } of targets) {
+      for (const quiz of file.quizzes) {
+        const settings = {
+          title: quiz.title,
+          passPercentage: quiz.passPercentage,
+          attemptsAllowed: quiz.attemptsAllowed,
+        };
+        await tx.lmsQuiz.upsert({
+          where: { id: quiz.quizId },
+          create: { id: quiz.quizId, courseId, ...settings },
+          // Never the course: an existing quiz stays where it is.
+          update: settings,
+        });
+        // Unchanged questions keep their ids; authored explanations are never erased.
+        await writeQuizQuestions(tx, quiz.quizId, quiz.questions);
+        seeded += 1;
+      }
+    }
+    return seeded;
+  };
+  return db.$transaction
+    ? db.$transaction(write, { maxWait: 10_000, timeout: 120_000 })
+    : write(db);
+}
+
+/** Validates the file and every DB precondition, then writes. Returns quizzes written. */
+export async function seedQuizzesFile(
+  db: QuizSeedDb,
+  file: QuizzesFile,
+  label: string
+): Promise<number> {
+  return writeQuizFiles(db, [{ path: label, file }]);
+}
+
+/**
+ * What each single-purpose seed script runs: preflight on every file, then one all-or-nothing
+ * write. A draft is refused unless `argv` holds --allow-draft.
+ */
+export async function seedQuizPaths(
+  db: QuizSeedDb,
+  paths: readonly string[],
+  argv: readonly string[]
+): Promise<{ quizzes: number; courses: string[] }> {
+  const files = preflightQuizFiles(paths, { allowDraft: argv.includes('--allow-draft') });
+  const quizzes = await writeQuizFiles(db, files);
+  return { quizzes, courses: files.map(({ file }) => file.courseSlug) };
 }
 
 /**
@@ -344,13 +423,15 @@ export function preflightQuizFiles(
   paths: readonly string[],
   opts: { allowDraft: boolean }
 ): { path: string; file: QuizzesFile }[] {
-  return paths.map((path) => {
+  const files = paths.map((path) => {
     const file = loadQuizzesFile(path);
     const isDraft = isDraftStatus(file.status) || path.split(/[\\/]/).includes(DRAFTS_DIR);
     if (isDraft && !opts.allowDraft) throw draftRefusal(path, file.status);
     validateQuizzesFile(file, path);
     return { path, file };
   });
+  assertUniqueQuizIds(files);
+  return files;
 }
 
 export type RunDeps = {
@@ -387,15 +468,12 @@ export async function runQuizSeed(argv: readonly string[], deps: RunDeps): Promi
     }
     try {
       const db = await deps.getDb();
-      let total = 0;
-      for (const r of resolved) total += await seedQuizzesFile(db, r.file, r.path);
+      const total = await writeQuizFiles(db, resolved);
       deps.log(`✓ Seeded ${total} quiz(zes) for "${args.slug}".`);
       return 0;
     } catch (e) {
       deps.error(`✗ ${args.slug}: ${e instanceof Error ? e.message : String(e)}`);
-      deps.error(
-        `  Some quizzes for "${args.slug}" may have been partly written. Re-run the same command to finish.`
-      );
+      deps.error('  Nothing was written.');
       return 1;
     }
   }

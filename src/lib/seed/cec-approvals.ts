@@ -11,6 +11,7 @@
  * allow-list from the same file, so there is exactly one place approval lives.
  */
 
+import { COURSE_REWRITES, isUnapprovedRewrite } from './course-rewrites';
 import { formatCecHoursForDisplay } from '@/lib/cec-display';
 
 import registryJson from '../../../data/seed/cec-approvals.json';
@@ -177,13 +178,16 @@ export function isCecApprovalCurrent(entry: CecApprovalEntry, now: Date = new Da
 export function getCurrentCecApproval(
   slug: string | null | undefined,
   now: Date = new Date(),
-  entries: readonly CecApprovalEntry[] = getCecApprovalEntries()
+  entries: readonly CecApprovalEntry[] = getCecApprovalEntries(),
+  rewrites = COURSE_REWRITES
 ): CecApprovalEntry | null {
   if (!slug?.trim()) return null;
   const key = slug.trim().toLowerCase();
   const entry = entries.find((e) => e.slug.trim().toLowerCase() === key);
   const window = cecWindowCovering(entry, now);
   if (!entry || !window) return null;
+  // Rewritten after its approval: the listing, the count and the page all drop its hours together.
+  if (isUnapprovedRewrite(key, now, rewrites)) return null;
   const { approvedHours, approvedAt, expiresAt, iicrcReference } = window;
   return { ...entry, status: 'approved', approvedHours, approvedAt, expiresAt, iicrcReference };
 }

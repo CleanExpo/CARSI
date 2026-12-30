@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { getAllSeedSlugs } from '@/lib/lms-seed-catalog';
 import { getOrCreateLmsCourseFromWorkbookCatalog } from '@/lib/admin/admin-course-materialize';
 import { prisma } from '@/lib/prisma';
-import { isCreditHeld } from '@/lib/seed/credit-hold';
+import { creditHoldReason } from '@/lib/seed/credit-hold';
 import {
   courseWithCurriculum,
   getOrCreateCourseBySlug,
@@ -11,7 +11,7 @@ import {
 } from '@/lib/server/course-catalog-sync';
 import type { AdminSessionProvenance } from '@/lib/server/current-admin';
 import { forceCompleteEnrollment } from '@/lib/server/enrollment-service';
-import { isRevokedStatus } from '@/lib/server/enrollment-access';
+import { isEnrolmentAccessAllowed, isRevokedStatus } from '@/lib/server/enrollment-access';
 import { withLockedEnrollment } from '@/lib/server/enrollment-row-lock';
 
 function isWorkbookInfrastructureError(message: string): boolean {
@@ -48,15 +48,16 @@ async function resolveCourseForAdminGrant(slug: string): Promise<CourseWithCurri
 
 /**
  * Courses rewritten after their approval are drafts, so staff may not enrol anyone new in one.
- * Learners who already hold an enrolment keep it. Checked before anything is written.
+ * Learners with a working enrolment keep it. A revoked, refunded or disputed one gives no access, so
+ * it counts as none. Checked before anything is written, and again for each course as it is granted.
  */
 async function refuseHeldCourses(studentId: string, slugs: string[]): Promise<void> {
-  for (const slug of slugs.filter((s) => isCreditHeld(s))) {
+  for (const slug of slugs.filter((s) => creditHoldReason(s) !== null)) {
     const held = await prisma.lmsEnrollment.findFirst({
       where: { studentId, course: { slug } },
-      select: { id: true },
+      select: { status: true },
     });
-    if (!held) throw new Error('COURSE_ON_CREDIT_HOLD');
+    if (!held || !isEnrolmentAccessAllowed(held.status)) throw new Error('COURSE_ON_CREDIT_HOLD');
   }
 }
 
@@ -81,7 +82,13 @@ export async function adminGrantEnrollment(params: {
   const existing = await prisma.lmsEnrollment.findUnique({
     where: { studentId_courseId: { studentId: params.studentId, courseId: course.id } },
   });
-  if (existing) return { kind: 'already_enrolled' as const, enrollmentId: existing.id };
+  if (existing) {
+    // Read again here, in case access was removed after the check above.
+    if (creditHoldReason(courseSlug) !== null && !isEnrolmentAccessAllowed(existing.status)) {
+      throw new Error('COURSE_ON_CREDIT_HOLD');
+    }
+    return { kind: 'already_enrolled' as const, enrollmentId: existing.id };
+  }
 
   const enrollment = await prisma.lmsEnrollment.create({
     data: {

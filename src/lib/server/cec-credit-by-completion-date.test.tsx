@@ -97,8 +97,12 @@ function dashboardRow(slug: string, completedAt: Date) {
 }
 
 describe('a course earns the credit that was approved on the day it was finished', () => {
-  // Courses on credit hold are tested in credit-hold-note.test.ts: their new text earns nothing.
-  const unheld = approvals.filter((e) => !isCreditHeld(e.slug));
+  /** What finishing `e` at `at` must earn: a course rewritten after approval earns nothing new. */
+  const due = (e: CecApprovalEntry, at: Date) =>
+    at.getTime() < Date.parse(e.expiresAt!) && !(isCreditHeld(e.slug) && at.getTime() >= REWRITE)
+      ? e.approvedHours!
+      : 0;
+  const REWRITE = Date.parse('2026-12-30T00:00:00+10:00');
 
   beforeEach(() => {
     vi.stubEnv('DATABASE_URL', 'postgresql://synthetic.invalid/test');
@@ -110,8 +114,8 @@ describe('a course earns the credit that was approved on the day it was finished
   });
 
   it('every approved course keeps its hours up to the last moment, and prints none after', () => {
-    for (const e of unheld) {
-      const lapse = Date.parse(e.expiresAt!);
+    for (const e of approvals) {
+      const lapse = Math.min(Date.parse(e.expiresAt!), isCreditHeld(e.slug) ? REWRITE : Infinity);
       const before = certificateText(e.slug, new Date(lapse - 1));
       const after = certificateText(e.slug, new Date(lapse));
       expect(before, e.slug).toContain('IICRC CEC');
@@ -120,10 +124,13 @@ describe('a course earns the credit that was approved on the day it was finished
   });
 
   it('the certificate, the dashboard total and the renewal claim agree on either side of a lapse', async () => {
-    for (const e of unheld) {
-      for (const offset of [-DAY, 0, DAY]) {
-        const at = new Date(Date.parse(e.expiresAt!) + offset);
-        const expected = offset < 0 ? e.approvedHours! : 0;
+    // The credit dates that matter for any course, checked for every course on the register.
+    const lapses = [...new Set(approvals.map((e) => Date.parse(e.expiresAt!)))];
+    const moments = [...lapses, REWRITE].flatMap((t) => [t - DAY, t - 1, t, t + DAY]);
+    expect(approvals.filter((e) => isCreditHeld(e.slug))).toHaveLength(7);
+    for (const e of approvals) {
+      for (const at of moments.map((t) => new Date(t))) {
+        const expected = due(e, at);
         mocks.findMany.mockResolvedValue([dashboardRow(e.slug, at)]);
         const summary = await getLearnerDashboardSummary('learner');
         expect(summary?.cecHoursFromCompleted, `${e.slug} dashboard`).toBe(expected);
