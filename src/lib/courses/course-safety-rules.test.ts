@@ -118,8 +118,9 @@ const RULES: { rule: string; finds: RegExp; needs?: RegExp }[] = [
   },
   {
     rule: 'asbestos is assessed before anything is disturbed, not only before a cut',
+    // "Before" and only a cut, with asbestos in the same sentence or the one beside it.
     finds:
-      /asbestos[^.]{0,40} before (the first cut|any (new )?cut(ting)?(?! into)|cutting(?!,? [^.]{0,30}(lift|drill))|anyone cuts|(anything|it) is cut(?! or|,))\b|stops cutting until sampled|before cutting (any|a)( wall)? lining|before you cut: check for asbestos/i,
+      /asbestos[^.]{0,60}\b(before|until)\b (it is |anything is |any |a |the first |anyone |you )?(new |ceiling |wall )*(cut|cuts|cutting|cut-out)\b(?!,? (or |and )?(lift|drill|strip|roll|sand)| into)|(before|until) (you cut|any cut-out|any cutting|anyone cuts|cutting( a| any)?( wall)? linings?)\b(?!,? (or |and )?(lift|drill|repair|roll|sand))[^.]{0,60}asbestos|stops cutting until sampled|before cutting any lining/i,
   },
   {
     rule: 'a standby person is outside whether or not it is a confined space',
@@ -172,6 +173,8 @@ describe('safety rules repeated across courses', () => {
 
   it.each([
     'fire-smoke-damage-restoration-fundamentals/field-tools/smoke-migration-survey-sheet.md',
+    'asbestos-awareness-for-restoration-technicians/field-tools/aa-ft-2-2-where-to-look.md',
+    'whs-fundamentals-for-restoration-and-cleaning-professionals/field-tools/whs-ft-6-1-emergency-plan.md',
     'introduction-to-biological-contaminants-and-treatments/field-tools/m2l1-entry-and-survey-sheet.md',
     'introduction-to-developing-a-drying-protocol/field-tools/m1l1-first-visit-map.md',
     'introduction-to-drying-difficult-materials/field-tools/m3l2-unrolled-map.md',
@@ -189,6 +192,10 @@ describe('safety rules repeated across courses', () => {
   });
 
   it.each([
+    'Before you cut, check that the asbestos result is back',
+    'Have it tested for asbestos before you cut.',
+    'Asbestos check before cutting, then lift the boards.',
+    'Before any cut-out: old adhesive assessed for asbestos',
     'Criterion 1: asbestos check done before cutting',
     'including the asbestos check before any cut; psychrometry',
     'Breaker trips? Do not keep resetting it.',

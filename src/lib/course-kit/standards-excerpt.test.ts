@@ -96,6 +96,7 @@ describe('scanRelatedForStandardExcerpts', () => {
   it.each([
     ['clause numbers', (n: number) => `See 12.3.${n}.`],
     ['"shall" clauses', () => 'The restorer shall record it.'],
+    ['clauses', (n: number) => `Clause 10.${n} sets this out.`],
     ['numbered sections', (n: number) => `Section ${n + 9} sets this out.`],
   ])('adds up %s over the parts: three are refused, two are not', (_, sign) => {
     const where = (n: number) =>
@@ -111,6 +112,8 @@ describe('scanRelatedForStandardExcerpts', () => {
     ['AS-IICRC S500:2025', true],
     ['IICRC Standard S500', true],
     ['room S500', false],
+    ['the S600 dehumidifier', false],
+    ['Under s155 of the Act', false],
   ])('knows the standard when it is written as "%s"', (name, known) => {
     const body = `${FILL}${FILL}See 12.3.1, 12.3.2 and 12.3.3.`;
     const joined = scanTextForStandardExcerpt(`${name} ${body}`) !== null;
@@ -163,6 +166,13 @@ describe('scanRelatedForStandardExcerpts', () => {
     'IICRC Std S500',
     'the S500 standard',
     'aligned to S520',
+    'S500',
+    '(S500)',
+    'S500 says',
+    'S500, 5th edition',
+    'the 2025 S500',
+    'the ANSI S500',
+    'S500 [2025]',
   ])('knows the standard when it is written as %s', (name) => {
     const body = `${FILL}${FILL}See 12.3.1, 12.3.2 and 12.3.3.`;
     expect(scanTextForStandardExcerpt(`${name} ${body}`)).not.toBeNull();
@@ -180,4 +190,12 @@ describe('scanRelatedForStandardExcerpts', () => {
       expect(scanRelatedForStandardExcerpts([title, { text: texts.join(' ') }])).toHaveLength(1);
     }
   );
+
+  it('counts every section in a list, and no measurements', () => {
+    const list = (text: string) =>
+      scanRelatedForStandardExcerpts([title, { text: `${FILL}${FILL}${text}` }]).length;
+    expect(list('See Sections 10.2, 10.3 and 10.4.')).toBe(1);
+    expect(list('The rooms are 10.2, 10.3 and 10.4 m long.')).toBe(0);
+    expect(list('Readings fell from 16.5, 14.2 and 12.8 to 11.1.')).toBe(0);
+  });
 });

@@ -15,17 +15,26 @@
  */
 
 /**
- * Mentions an IICRC S-standard: the name in full, a code with an edition year in any punctuation
- * ("S500:2025", "S500 (2025)"), or a bare code used as a standard ("the S500"), but not "room S500".
+ * Names an IICRC S-standard: in full, or a code with an edition year ("S500:2025", "S410 (2025)").
  */
-const STANDARD_MENTION =
-  /\bANSI\s*\/\s*IICRC\b|\bIICRC\b[^.\n]{0,24}?\bS\s?-?\d{3}\b|\bS\s?-?[1-9]\d{2}\s*[:,/(–-]?\s*\(?(?:19|20)\d{2}\b|\b(?:the|standard|under|per|with|to)\s+S-?[1-9]\d{2}\b|\bS-?[1-9]\d{2}\s+(?:standard|section|clause)\b/i;
+const FULL_NAME =
+  /\bANSI\s*\/\s*IICRC\b|\bIICRC\b[^.\n]{0,24}?\bS\s?-?\d{3}\b|\bS-?[1-9]\d{2}\s*[:/(–-]\s*\(?(?:19|20)\d{2}\b/i;
+
+/**
+ * The restoration standards by code alone ("S500 says", "in S520"). Capital S, so section 155 of an
+ * Act ("s155") is not one, and not a room or a machine ("room S500").
+ */
+const BARE_CODE =
+  /(?<!\b(?:[Rr]oom|[Mm]odel|[Uu]nit|[Tt]ype)\s)\bS[ -]?(?:500|520|540|590|700|710)\b/;
+
+const namesStandard = (text: string): boolean => FULL_NAME.test(text) || BARE_CODE.test(text);
 
 /** Deep clause numbers ("12.3.4") — measurement decimals ("2.5 m") have one dot, not two. */
 const CLAUSE_NUMBER = /\b\d{1,2}\.\d{1,2}\.\d{1,3}\b/g;
 
-/** Explicit section citations ("Section 4.2", "§ 12.3"). */
-const SECTION_CITE = /(?:\bSection|§)\s*\d{1,2}(?:\.\d{1,2})*/gi;
+/** Explicit section citations ("Section 4.2", "Clause 4.2", "§ 12.3"), and the rest of a list of them. */
+const SECTION_CITE =
+  /(?:\bSections?|\bSec\.|\bClauses?|§)\s*\d{1,2}(?:\.\d{1,2})*|(?<=(?:Sections?|Sec\.|Clauses?|§)\s*(?:\d{1,2}(?:\.\d{1,2})+(?:, and|,| and)\s)+)\d{1,2}(?:\.\d{1,2})+/gi;
 
 /** Normative requirement language characteristic of standard body text. */
 const NORMATIVE_SHALL = /\bshall\b/gi;
@@ -54,7 +63,7 @@ export function scanTextForStandardExcerpt(
   where?: string
 ): StandardExcerptHit | null {
   if (!text || text.length < MIN_LENGTH) return null;
-  if (!STANDARD_MENTION.test(text)) return null;
+  if (!namesStandard(text)) return null;
 
   const clauseNumbers = countMatches(text, CLAUSE_NUMBER);
   const sectionCites = countMatches(text, SECTION_CITE);
@@ -93,7 +102,7 @@ export function scanManyForStandardExcerpts(
 }
 
 /** As SECTION_CITE, but only "Section 4.2". An Act is cited as "section 19", which is not a clause. */
-const DOTTED_SECTION = /(?:\bSection|§)\s*\d{1,2}(?:\.\d{1,2})+/gi;
+const DOTTED_SECTION = /(?:\bSections?|\bSec\.|\bClauses?|§)\s*\d{1,2}(?:\.\d{1,2})+/gi;
 
 /** Something else whose sections a course may cite: a law, or a public guide. */
 const OTHER_SOURCE =
@@ -104,13 +113,14 @@ type Density = { cites: number; spread: number; shalls: number };
 /**
  * Signs of standard body text in one part. `cites` judges the part on its own. `spread` is what it
  * adds to the total over all parts: clause numbers, plus the section citations in every sentence
- * that does not itself name a law or a public guide. A word like "code" nearby excuses nothing.
+ * that does not itself name a law or a public guide. A law named in the next
+ * sentence excuses nothing. A sentence that names both still needs a person's eye.
  */
 function densityOf(text: string): Density {
   const clauses = countMatches(text, CLAUSE_NUMBER);
   const ownSections = text
     .split(/(?<=[.!?])\s+(?=[A-Z§])|\n/)
-    .filter((sentence) => STANDARD_MENTION.test(sentence) || !OTHER_SOURCE.test(sentence))
+    .filter((sentence) => namesStandard(sentence) || !OTHER_SOURCE.test(sentence))
     .reduce((sum, sentence) => sum + countMatches(sentence, SECTION_CITE), 0);
   return {
     cites: clauses + Math.max(ownSections, countMatches(text, DOTTED_SECTION)),
@@ -132,7 +142,7 @@ export function scanRelatedForStandardExcerpts(
   parts: Array<{ text: string; where?: string }>,
   context: Array<{ text: string }> = []
 ): StandardExcerptHit[] {
-  if (![...parts, ...context].some((p) => STANDARD_MENTION.test(p.text))) return [];
+  if (![...parts, ...context].some((p) => namesStandard(p.text))) return [];
   const named = scanManyForStandardExcerpts(parts);
   const scored = parts.map((p) => ({ ...p, ...densityOf(p.text) }));
   const total = (key: 'spread' | 'shalls') => scored.reduce((sum, p) => sum + p[key], 0);

@@ -28,16 +28,19 @@ export function creditHoldReason(
   return 'This course was rewritten after its class was approved, and the approvals register still gives it credit from the old text. It stays a draft until the founder settles the credit.';
 }
 
+type ImportRow = { slug: string; status?: string | null; isPublished?: boolean | null };
+
+/** Published by either field: `status` is canonical, and the old column still opens it for admins. */
+function isPublishedRow(c: ImportRow): boolean {
+  return (c.status ?? '').trim().toLowerCase() !== 'draft' || c.isPublished === true;
+}
+
 /**
  * The importers' rule: a held course may be loaded as a draft, never as published. Both fields are
  * read, because the admin pages treat a course as published when either one says so.
  */
-export function creditHoldImportRefusal(
-  course: { slug: string; status?: string | null; isPublished?: boolean | null },
-  now: Date = new Date()
-): string | null {
-  const isDraft = (course.status ?? '').trim().toLowerCase() === 'draft';
-  if (isDraft && course.isPublished !== true) return null;
+export function creditHoldImportRefusal(course: ImportRow, now: Date = new Date()): string | null {
+  if (!isPublishedRow(course)) return null;
   const reason = creditHoldReason(course.slug, now);
   return reason ? `${course.slug}: ${reason}` : null;
 }

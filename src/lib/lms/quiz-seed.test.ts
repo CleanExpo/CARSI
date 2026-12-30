@@ -211,6 +211,10 @@ describe('runQuizSeed --all', () => {
     expect(r.error).not.toHaveBeenCalled();
   });
 
+  it('can load the Level 3 mould quiz, which was once left off the list', () => {
+    expect(QUIZ_FILES).toContain('level-3-mould-remediation-c5797369-quiz.json');
+  });
+
   it('skips a second file that uses a quiz id an earlier file already used', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'quiz-seed-'));
     tmpDirs.push(dir);
