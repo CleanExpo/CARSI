@@ -13,6 +13,7 @@ Job address: ______________________   Date: ____/____/______   Supervisor: _____
 - [ ] Hygiene set up: no eating, drinking or smoking in work areas, wash facilities, cuts covered, clothes bagged before leaving site.
 - [ ] PPE: fluid-resistant coveralls, puncture-resistant gloves, eye protection, respiratory protection per the SWMS.
 - [ ] Soaked porous materials listed for removal: carpet, underlay, plasterboard to above the water and growth lines, insulation, particleboard.
+- [ ] Sharps, medicines, clinical waste and gas cylinders: not sorted by our crew. Who collects them, name and time.
 - [ ] Contents: inventory, condition, owner's written consent before disposal.
 - [ ] Order: remove, then clean and sanitise, then dry, then finish mould work. No air movers before removal and cleaning are complete.
 - [ ] Infection control lead involved for healthcare or aged care premises.

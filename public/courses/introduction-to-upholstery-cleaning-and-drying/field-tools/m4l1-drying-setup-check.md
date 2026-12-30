@@ -16,15 +16,15 @@
 - [ ] No heater against fabric or leather
 - [ ] Dehumidifier on with doors and windows closed, OR drier outdoor air with dehumidifier off
 
-## Power (read each rating plate)
+## Power (do this before you plug anything in)
 
-| Machine | Amps |
+| Machine | Amps on the rating plate |
 | --- | --- |
 | | |
 | | |
 | TOTAL on this 10 A outlet | |
 
-Watts / 230 = amps. Total must stay under 10 A.
+Plain heater with no amps shown: watts / 230 = amps. Never use that sum for a machine with a motor. It draws more, and more again at start-up. Total must stay under 10 A.
 
 - [ ] RCD (safety switch) fitted and test button pressed
 - [ ] Leads clear of water and walkways

@@ -14,9 +14,11 @@ Job: ________  Date and time: ________  Completed by: ________
 - [ ] Sensor mid-room, chest height, same spot each day
 - [ ] Every machine on a working safety switch (RCD)
 
-## Power (10 A outlet: 2,300 W at most. CARSI margin: 1,840 W a circuit)
+## Power (work this out before you plug in. CARSI margin: 8 A a circuit)
 
-| Circuit (from the electrician) | Machines | Total W | Amps = W / 230 |
+Use the amps on each rating plate. For a motor, W / 230 gives only the least current. It draws more, and more again at start-up.
+
+| Circuit (from the electrician) | Machines | Amps on each rating plate | Total amps |
 | --- | --- | --- | --- |
 | A | | | |
 | B | | | |

@@ -8,6 +8,8 @@ One sheet for the whole building envelope.
 - [ ] Ground or garden above weep holes or inside floor level
 - [ ] Paving falls to the wall [ ] downpipe empties at wall [ ] sprinklers
 
+- [ ] Before any hole in the slab: heating pipes, cables and tendons located, asbestos assessed, silica dust controls in place. The flooring contractor or tester drills.
+
 **Concrete:** thickness ____ mm · test method ____________ · tested by ____________
 
 | Date | Result | Change |

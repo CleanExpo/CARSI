@@ -16,7 +16,7 @@
 
 - [ ] Category 3 — record why: ______________________________________
 - [ ] Evidence mixed? **Call the worse category** and write the reason.
-- [ ] Photos taken: source, water line, solids, each room.
+- [ ] Photos taken from the doorway or a dry spot: source, water line, solids. Photos inside each room wait until a licensed electrician has confirmed the power is off and the hazard walk is done.
 
 ## 3. Size the loss (metric)
 

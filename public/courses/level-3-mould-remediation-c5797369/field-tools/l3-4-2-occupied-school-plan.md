@@ -8,13 +8,14 @@ Job address: ______________________   Date: ____/____/______   Supervisor: _____
 
 - [ ] Approved provider, nominated supervisor or principal, and the facilities contact named.
 - [ ] Plan agreed in writing: rooms closed, where children go, work hours, separation, communication.
-- [ ] Rooms with visible growth: written recommendation on day one to close them until the work has passed.
+- [ ] Rooms with visible growth: written recommendation on day one to close them, move cots out and have the air-conditioning serving them switched off until the work has passed.
 - [ ] Service told in writing of anything it may need to notify to its regulator.
 - [ ] Dusty work timed for holidays, weekends, nights or closure days. Programme worked back from the return date.
 - [ ] If children are present: separate outside entry, solid barriers, negative pressure, no shared air-conditioning.
 - [ ] Waste route children never use, at times they are not moving through.
 - [ ] Cleaning of rooms and play areas used by the waste route, including toys and soft furnishings if requested.
-- [ ] School: asbestos register read; contractor requirements met; need for working with children checks confirmed with the school before starting.
+- [ ] Childcare centre or school: asbestos register read before any work. No register for an older building: a competent person inspects first (Lesson 2.3).
+- [ ] School: contractor requirements met. School or childcare: need for working with children checks confirmed before starting.
 - [ ] Families informed by the service, not by the crew.
 
 Notes:

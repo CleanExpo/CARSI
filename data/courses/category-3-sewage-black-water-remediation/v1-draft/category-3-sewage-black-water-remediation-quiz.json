@@ -348,7 +348,7 @@
           ],
           "correctIndex": 2,
           "points": 1,
-          "explanation": "A 1:20 dilution is 1 part in 21 parts total: 5 L ÷ 21 ≈ 0.24 L, about 240 mL, topped up with water to 5 L."
+          "explanation": "A 1:20 dilution is 1 part in 21 parts total: 5 L ÷ 21 ≈ 0.24 L, about 240 mL, added to about 4.76 L of water to make 5 L. Water goes in first unless the label says otherwise."
         },
         {
           "questionText": "What do you record for each disinfectant used?",

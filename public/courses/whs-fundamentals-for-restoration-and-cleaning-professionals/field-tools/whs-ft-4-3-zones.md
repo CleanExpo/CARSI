@@ -11,7 +11,7 @@ Job address: ______________________   Date: ____/____/______   Technician: _____
 - [ ] Clean zone for donning, rest and clean storage.
 - [ ] One-way movement explained to every worker.
 - [ ] Doffing order posted in the transition zone. All used PPE comes off there, respirator last, hands cleaned before and after.
-- [ ] Products: clean first, then disinfect for the label contact time; TGA listing checked where a claim is made.
+- [ ] Products: clean first, then disinfect for the label contact time. Australia: TGA listing checked where a claim is made. New Zealand: product label and EPA New Zealand approval checked.
 - [ ] Waste: segregated, labelled, licensed pathway, records kept.
 
 Notes:

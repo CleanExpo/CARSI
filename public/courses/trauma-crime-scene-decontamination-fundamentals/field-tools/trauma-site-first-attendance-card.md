@@ -25,6 +25,8 @@ Do not start until both release and authority are recorded. If either is unclear
 
 ## 3. Size the job (metric)
 
+Estimate from the doorway. Measure inside only after the hazard walk and crew briefing (Module 3), in PPE. Fluid on power: stay out until a licensed electrician isolates it and confirms it is off.
+
 | Area | Length (m) | Width (m) | Area (m²) | Porous / non-porous |
 | --- | --- | --- | --- | --- |
 | | | | | |

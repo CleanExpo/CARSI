@@ -3,6 +3,10 @@
 **CARSI Fire & Smoke Restoration Practitioner — field tool (Module 5)**
 *DRAFT v1 for SME review. Australian and New Zealand. 230 V / 50 Hz, metric, AS/NZS.*
 
+**Before you start any part of this sheet:** power isolated and confirmed by an electrician, hazardous-materials check cleared, gloves, eye protection and respirator on.
+
+**Fire-damaged battery, gas bottle or chemical container:** leave it, keep everyone out and get a competent person to assess it.
+
 ## Corrosion priority (start early; corrosion worsens with time and humidity)
 
 | Priority | Item | Location | Start time | Action taken | Result |
@@ -11,8 +15,6 @@
 | 2 | Bare metal: stainless, aluminium, copper | | | | |
 | 3 | Chrome and plated fittings | | | | |
 | 4 | Tools and equipment | | | | |
-
-Before you start: power isolated and confirmed by an electrician, hazardous-materials check cleared, gloves, eye protection and respirator on.
 
 ## Air log
 
@@ -28,7 +30,9 @@ Before you start: power isolated and confirmed by an electrician, hazardous-mate
 
 Food, drinks and medicines exposed to fire, smoke or water: discard, including food in cans and jars (FSANZ; Fire and Emergency New Zealand). Photograph and list them first. Sentimental items: talk to the owner.
 
-## HVAC check (look only; switch off at the controller; the contractor opens it)
+## HVAC check (look only; the contractor opens it)
+
+**First:** power isolated and confirmed by an electrician (Module 1). If the unit, the controller or the wall around it is wet or burnt, keep clear, do not touch it and leave it to the electrician. Only if it is dry and undamaged: set the controller to off and tag it "do not use".
 
 | Check | Finding |
 | --- | --- |

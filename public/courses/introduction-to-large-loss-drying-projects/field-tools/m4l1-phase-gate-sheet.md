@@ -13,7 +13,7 @@
 | 5. Before release | Every point meets the goal after the 24-hour rest check | | |
 
 No signature, no next phase. Broken roof or wall sheets stay where they are until asbestos is assessed.
-New Zealand: risk of falling 5 m or more? Ask whether WorkSafe must be notified before work starts.
+New Zealand: risk of falling 5 m or more? WorkSafe must be notified before work starts, unless an exclusion applies. Ask WorkSafe before relying on one.
 
 ## Programme
 | Zone | Strip and clean (days) | Dry (days, planning only) | Verify (day) |

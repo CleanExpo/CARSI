@@ -174,7 +174,7 @@
           "explanation": "60 × 0.30 = 18 L. Replace the figure with your own measurement after day one."
         },
         {
-          "questionText": "Four machines draw 900 W, 900 W, 250 W and 250 W. Two more air movers of 250 W are added. What is right about one 10 A outlet?",
+          "questionText": "Four machines have 4 A, 4 A, 1 A and 1 A on their rating plates. Two more air movers of 1 A each are added. What is right about one 10 A outlet?",
           "options": [
             "The new load is exactly its limit",
             "The new load is over its limit",
@@ -184,7 +184,7 @@
           "correctIndex": 1,
           "points": 1,
           "sourceRef": "Size the equipment and check the power",
-          "explanation": "The first four draw 2,300 W, which is already the maximum. Adding 500 W makes 2,800 W, so the load must be split across circuits."
+          "explanation": "The first four draw 10 A, which is already the maximum. Adding 2 A makes 12 A, so the load must be split across circuits."
         }
       ]
     },
@@ -409,7 +409,7 @@
           "explanation": "A desiccant machine keeps working in cold air, and gentle electric heat helps. A refrigerant coil may freeze, and fuel-burning heaters are not used indoors."
         },
         {
-          "questionText": "A job needs three dehumidifiers at 800 W and two air movers at 200 W. Which split keeps two separate 10 A circuits within 2,300 W each?",
+          "questionText": "A job needs three dehumidifiers at 4 A and two air movers at 1 A, by their rating plates. Which split keeps two separate 10 A circuits within 10 A each?",
           "options": [
             "Two dehumidifiers, then one with both movers",
             "Three dehumidifiers, then the two movers alone",
@@ -419,7 +419,7 @@
           "correctIndex": 0,
           "points": 1,
           "sourceRef": "Size the equipment and check the power",
-          "explanation": "Two dehumidifiers draw 1,600 W. One dehumidifier and both air movers draw 1,200 W. Three dehumidifiers together draw 2,400 W, which is over the limit."
+          "explanation": "Two dehumidifiers draw 8 A. One dehumidifier and both air movers draw 6 A. Three dehumidifiers together draw 12 A, which is over the limit."
         },
         {
           "questionText": "On the day 2 visit you see mould on a wall with an air mover blowing across it. What do you do first?",

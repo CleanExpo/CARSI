@@ -4,14 +4,14 @@ Do not start a step until the one before it is finished.
 
 ## 1. Clean
 
-- [ ] Bulk removed  - [ ] Washed with detergent, high to low, clean to dirty  - [ ] Rinsed, no film left
+- [ ] Protective gear on first (see the Gear on, gear off card)  - [ ] Bulk removed  - [ ] Washed with detergent, high to low, clean to dirty  - [ ] Rinsed, no film left
 
 ## 2. Disinfect (hard surfaces touched by sewage, flood water or body fluids)
 
 - Product: ____________________  Suits this surface: [ ]  Safety data sheet read: [ ]
 - [ ] Gloves and goggles on, room aired
 - AU: if it claims to kill viruses, spores or fungi, ARTG number: ____________________
-- Label dilution: ____ mL in ____ L. I need ____ L, so ____ mL.
+- Label dilution: ____ mL of product to ____ L of water. I need ____ L of water, so ____ mL of product.
 - Label wet time: ____ minutes
 
 | Patch | Wet at | Dried early? Time | Wet again at | Finished at |

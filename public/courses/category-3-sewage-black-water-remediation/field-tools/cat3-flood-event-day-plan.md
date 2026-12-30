@@ -10,7 +10,7 @@
 - [ ] Competent person has checked the structure. Any basement or underfloor space: confined space decision made, nobody in alone, trained standby person outside. The standby person does not go in to attempt a rescue.
 - [ ] Our own equipment that was in water: out of service until a licensed electrician has checked it
 - [ ] Every lead tested and tagged, on an RCD
-- [ ] Generator (if no mains): equipment outside, never indoors or in a garage or basement. Equipment plugged into the generator's own outlets only, through an RCD. Never into a power point or the building's wiring
+- [ ] Generator (if no mains): keep the generator outside, never indoors or in a garage or basement. Equipment plugged into the generator's own outlets only, through an RCD. Never into a power point or the building's wiring
 - [ ] Hazard walk done (Module 2). Suspect fibro or other asbestos: leave it, licensed removalist
 - [ ] Category 3 until shown otherwise. Decontaminate before you dry
 

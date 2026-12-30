@@ -7,7 +7,8 @@
 - [ ] Dirty, transition and clean areas drawn on the floor plan and posted at each entry with a phone number.
 - [ ] Protective gear comes off in a separate dirty section of the transition area.
 - [ ] Waste route and clean equipment route are separate.
-- [ ] Air conditioning off at the controller. Vents sealed. Unit not opened.
+- [ ] Air conditioning controller, unit or floor around them wet? Do not touch. Keep clear and call a licensed electrician.
+- [ ] All dry: air conditioning off at the controller. Vents sealed. Unit not opened.
 - [ ] No air mover over visible mould or uncleaned surfaces.
 - [ ] Asbestos assessed before the first cut.
 

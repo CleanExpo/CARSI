@@ -36,7 +36,7 @@
 <text x="191.2" y="221" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">1.2 kW</text>
 <path d="M150,72 L150,262" stroke="#9aa5b1" stroke-width="1" fill="none"/>
 <text x="150" y="292" font-size="16" font-weight="700" fill="#1f2933" text-anchor="start">Total: 22.0 kW = 528 kWh a day</text>
-<text x="150" y="314" font-size="12" fill="#52606d" text-anchor="start">Illustrative nameplate figures</text>
+<text x="150" y="314" font-size="12" fill="#52606d" text-anchor="start">Illustrative watts. Also list the amps on each rating plate.</text>
 <rect x="540" y="92" width="236" height="146" rx="10" fill="url(#gWarn)" stroke="#b54708" stroke-width="2" filter="url(#sh)"/>
 <text x="554" y="118" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">Licensed electrician</text>
 <text x="554" y="140" font-size="12" fill="#52606d" text-anchor="start">Isolates and confirms first</text>

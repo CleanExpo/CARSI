@@ -16,7 +16,7 @@ Job: ________  Date and time: ________  Completed by: ________
 
 Material: ________  Points: ________  Reason: ________
 
-If A is above B, stop and ask the supervisor why the reference is so high.
+If the reference average itself, before the margin, is above B, stop and ask the supervisor why it is so high.
 
 ## 2. Not in this scope
 

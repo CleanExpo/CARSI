@@ -7,13 +7,15 @@
 Electrician: ____________  Confirmed at: ______  Date: ____/____/______
 
 ## Load list for the electrician
-| Zone | Machine | Number | Nameplate watts | Total watts |
-| --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | **Total** | |
+| Zone | Machine | Number | Nameplate watts | Total watts | Amps on the rating plate | Total amps |
+| --- | --- | --- | --- | --- | --- | --- |
+| | | | | | | |
+| | | | | | | |
+| | | | **Total** | | | |
 
 kW = total watts ÷ 1,000.  Energy a day in kWh = kW × 24.
+
+Watts ÷ 230 gives only the least current. Motors draw more, and more again at start-up, so give the electrician the rating plate amps.
 
 - [ ] Sketch of machine positions attached.
 - [ ] Electrician has decided how the load is supplied. Technicians do not design or connect it.

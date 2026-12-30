@@ -5,6 +5,8 @@
 
 ## Wastewater (never to stormwater)
 
+**Before pumping a flooded basement:** power confirmed off by a licensed electrician; competent person has checked the structure and decided whether it is a confined space; nobody in alone; trained standby person outside, who does not go in to attempt a rescue. **Never run a petrol or diesel pump or generator inside the building: the exhaust can kill.**
+
 | Date | Litres | Route: sewer with approval / liquid-waste contractor | Approval or docket no. | Authority or contractor | Signed |
 | --- | --- | --- | --- | --- | --- |
 | | | | | | |

@@ -16,7 +16,7 @@ Contain → Remove → Clean and disinfect → **Verify clean** → Dry → **Ve
 | A | | | |
 | B | | | |
 
-Plan no more than 10 A on any outlet or circuit unless an electrician has confirmed the circuit rating. Power (W) = 230 V x total A. Every lead tested and tagged and on an RCD.
+Plan no more than 10 A on any outlet or circuit unless an electrician has confirmed the circuit rating. Load (VA) = 230 V x total A. Every lead tested and tagged and on an RCD.
 
 ## Verify clean
 

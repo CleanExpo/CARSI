@@ -19,8 +19,8 @@ Job: ________  Date and time: ________  Completed by: ________
 | Check | Day 1 | Day 2 | Day 3 | Day 4 | Day 5 |
 | --- | --- | --- | --- | --- | --- |
 | People and path | | | | | |
+| New water, mould, movement (before touching anything) | | | | | |
 | RCD test | | | | | |
-| New water, mould, movement | | | | | |
 | Same points read | | | | | |
 | Water collected (L) | | | | | |
 | Unplugged, filters cleaned | | | | | |
@@ -30,5 +30,5 @@ Job: ________  Date and time: ________  Completed by: ________
 
 - RCD will not reset, burning smell, hot plug: **electrician**
 - Ceiling or wall has moved: **keep out, builder**
-- New water: **plumber**
+- New water: **keep out until the electrician says the power is safe, and call the plumber**
 - Visible mould: **air movers off there, supervisor**

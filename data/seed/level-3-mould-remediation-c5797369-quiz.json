@@ -57,7 +57,7 @@
           ],
           "correctIndex": 3,
           "points": 1,
-          "explanation": "A running system can carry spores to every room it serves. Have it switched off at the controller, with the building manager, before scoping further."
+          "explanation": "A running system can carry spores to every room it serves. Once wet areas are confirmed safe to enter, have it switched off at the controller, with the building manager, before scoping further. If the controller or unit is wet, keep clear and have a licensed electrician isolate it."
         },
         {
           "questionText": "Several businesses share a duty on one site. What must each one do?",
@@ -210,7 +210,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "Asbestos and live wiring are checked first. Then opening up for inspection uses source control: a HEPA nozzle at the cut and a small film barrier. Full containment comes before full opening."
+          "explanation": "Asbestos and live wiring are checked first. Then, with a fit-tested P2 respirator, gloves and eye protection on, opening up for inspection uses source control: a HEPA nozzle at the cut and a small film barrier. Full containment comes before full opening."
         },
         {
           "questionText": "A bearer under the wall may be rotten. Who decides what happens to it?",

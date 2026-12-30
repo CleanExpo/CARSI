@@ -12,6 +12,7 @@ Job address: ______________________   Date: ____/____/______   Supervisor: _____
 - [ ] Written notice before work: what, where, when, hours, what to do, contact.
 - [ ] Update schedule: day, format, who receives it.
 - [ ] Rules for sharing readings and sampling results.
+- [ ] Anyone struggling to breathe or collapsed: call 000 (111 in New Zealand) first.
 - [ ] Worried occupants: listen, explain controls, suggest their doctor, record symptoms reported.
 - [ ] Interpreter offered where needed (TIS National 131 450 in Australia).
 - [ ] Complaints log: received, action, closed.

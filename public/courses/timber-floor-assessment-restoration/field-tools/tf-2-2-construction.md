@@ -8,7 +8,7 @@ Fill this in before you set the drying plan.
 - [ ] Fixing: nailed / glued / floating; underlay type
 - [ ] Base: suspended timber subfloor / slab-on-ground
 - [ ] Before any cut-out: old coverings, sheet underlay and adhesive assessed for asbestos by
-- [ ] How confirmed: owner, documents, cut-out, subfloor inspection
+- [ ] How confirmed: owner, documents, cut-out, subfloor inspection (entry cleared first, Lesson 5.1)
 - [ ] Slab readings, if slab-on-ground
 - [ ] Previous sanding visible at edges or vents
 - [ ] Weak point named and limit on drying named

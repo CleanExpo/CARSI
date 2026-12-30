@@ -15,6 +15,8 @@
 | Site address, building type, build year | |
 | NCC climate zone (AU) or location (NZ) | |
 
+**Stop: complete section 4 before you go in or measure anything.**
+
 ## 2. Space
 
 | Room | Length (m) | Width (m) | Ceiling (m) | Floor (m²) | Volume (m³) |

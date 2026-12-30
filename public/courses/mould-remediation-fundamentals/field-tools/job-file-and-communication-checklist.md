@@ -37,7 +37,7 @@
 | --- | --- | --- | --- | --- |
 | | | | | |
 
-No health advice: anyone unwell or worried is referred to their GP (000 in an emergency). No "safe level" promised — there is no exposure limit or health guideline value for mould (enHealth).
+No health advice: anyone unwell or worried is referred to their GP, or in New Zealand their doctor or Healthline 0800 611 116 (emergency: 000 in Australia, 111 in New Zealand). No "safe level" promised — there is no exposure limit or health guideline value for mould (enHealth).
 
 ## 5. Approvals register (scope and variations, in writing before the work)
 

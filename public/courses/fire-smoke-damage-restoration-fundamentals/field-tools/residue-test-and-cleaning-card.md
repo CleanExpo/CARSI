@@ -3,6 +3,8 @@
 **CARSI Fire & Smoke Restoration Practitioner — field tool (Module 4)**
 *DRAFT v1 for SME review. Australian and New Zealand. 230 V / 50 Hz, metric, AS/NZS.*
 
+**Before Step 1:** make-safe finished, hazardous-materials check cleared for the area, occupants out, fresh air moving through, gloves and fit-tested respirator on.
+
 ## Step 1 — identify the residue (CARSI working labels)
 
 | Type | Usual source | Look and feel |

@@ -7,9 +7,9 @@ Fill in before drying starts; review each visit.
 - [ ] Dry standard (%) and wettest point (%)
 - [ ] Estimated water to remove (kg) and how worked out
 - [ ] Dehumidifiers: number, placement, circuit
-- [ ] Air movers: number, low speed, direction
+- [ ] Air movers: none until any mould is cleaned and cleared and any dirty floor is cleaned and disinfected (Lesson 1.2); then number, low speed, direction
 - [ ] No heaters aimed at the floor
-- [ ] Underside: subfloor or slab drying arrangements
+- [ ] Underside: subfloor or slab drying arrangements; subfloor entry cleared first, every visit (Lesson 5.1)
 - [ ] Room and outdoor T and RH each visit
 - [ ] Over-drying check: stop at the dry standard
 

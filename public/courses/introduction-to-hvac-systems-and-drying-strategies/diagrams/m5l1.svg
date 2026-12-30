@@ -52,7 +52,7 @@
 <path d="M690,128 L690,140 L114,140 L114,151" stroke="#52606d" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
 <rect x="232" y="152" width="544" height="66" rx="10" fill="url(#gRed)" stroke="#912018" stroke-width="2"/>
 <text x="244" y="176" font-size="14" font-weight="700" fill="#1f2933">Hold point: nothing closes until all four are on file</text>
-<text x="244" y="196" font-size="12" fill="#52606d">Dry readings. Photos of ducts and drain. Trade notes. Builder&#x27;s go-ahead.</text>
+<text x="244" y="196" font-size="12" fill="#52606d">Dry after 24 h rest. Photos of ducts and drain. Trade notes. Builder&#x27;s go-ahead.</text>
 <path d="M204,185 L231,185" stroke="#52606d" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
 <path d="M504,218 L504,240 L114,240 L114,263" stroke="#912018" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
 <path d="M204,297 L215,297" stroke="#52606d" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>

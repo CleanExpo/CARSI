@@ -2,10 +2,10 @@
 
 CARSI · Introduction to Exterior Envelope Drying Strategies · Lesson 5.1
 
-Nobody enters until the first four lines are ticked.
+Nobody enters until the first five lines are ticked.
 
 - [ ] Licensed electrician has isolated the building, solar and batteries included
-- [ ] Competent person has checked structure and decided on confined space. Controls: ____________
+- [ ] Competent person has checked structure and decided on confined space. If it is one: air tested and entry permit issued before entry, no. ______ Controls, protective gear included: ____________
 - [ ] Trained standby person outside. The standby person does not go in to attempt a rescue.
 - [ ] Asbestos assessed, debris included, if the building is older than 31/12/2003 (Australia) or 2000 (New Zealand)
 - [ ] No petrol engine under the floor or beside an opening

@@ -25,7 +25,7 @@ Fill this in before the first bag moves.
 | Boots, wheels, hoses | Wipe or change at the edge | |
 | Hands, handles, phones | Gloves off before touching clean things | |
 | Waste | Bag it first, use the short path | |
-| Air | No air movers, no dry sweeping, air conditioning off | |
+| Air | No air movers, no dry sweeping, air conditioning off (unit or switch wet: do not touch, call an electrician) | |
 
 ## Exit path (sketch on the back)
 

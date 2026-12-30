@@ -5,7 +5,7 @@
 | Check | Cleared by (name) | Time |
 | --- | --- | --- |
 | Power isolated and confirmed by a licensed electrician, solar and batteries included | | |
-| Structure sound. Underfloor, roof void or basement: competent person has checked structure and decided on confined space, trained standby outside | | |
+| Structure sound. Underfloor, roof void or basement: competent person has checked structure and decided on confined space. If it is one: entry permit issued and air tested before entry. Trained standby outside | | |
 | Suspect asbestos assessed before cutting, lifting, drilling or sampling (AU: built or renovated before 31/12/2003. NZ: before 01/01/2000) | | |
 | Source stopped by the right trade | | |
 

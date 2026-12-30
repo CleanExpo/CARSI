@@ -26,6 +26,9 @@ Before any cut or lift:
 
 - [ ] Sharps search finished
 - [ ] Asbestos check cleared for every layer to be disturbed
+- [ ] Floorboards or walls: licensed electrician has confirmed any cables behind or below are dead; a builder or carpenter lifts or opens them
+
+Any check not done: leave the material in place and keep the room closed.
 
 Cut-out = visible stain plus the margin your procedure sets on each side. Check the floor beneath before setting the boundary.
 
@@ -39,6 +42,7 @@ Concentrate (mL) = dilution (mL per L) x water (L). Example: 20 mL per L x 5 L =
 
 - [ ] Cleaned before disinfecting (high to low, clean to dirty) and detergent rinsed off
 - [ ] Surface kept wet for the full contact time, worked in sections
-- [ ] No products mixed
+- [ ] No products mixed. Mixed by mistake, or fumes: everyone out to fresh air, area closed, call Poisons 13 11 26 (AU) or 0800 764 766 (NZ); 000 or 111 if anyone has trouble breathing
+- [ ] No fogging or misting with other people in the area
 - [ ] AU: specific claim (for example against viruses) checked on the ARTG
 - [ ] NZ: hazard label, SDS and supplier test evidence for any kill claim held on file

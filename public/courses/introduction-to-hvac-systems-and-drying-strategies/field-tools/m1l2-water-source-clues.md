@@ -7,8 +7,8 @@ Job: ________  Date and time: ________  Completed by: ________
 
 ## Stop first
 
-- [ ] Floor and controller dry: switched off at the controller at ____
 - [ ] Water at a controller, power point, cable or unit: touch nothing, call a licensed electrician
+- [ ] None of those wet, and the floor is dry: switched off at the controller at ____
 
 ## Match the pattern
 

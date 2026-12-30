@@ -22,7 +22,7 @@
 
 - New Zealand: notify WorkSafe as soon as possible after a notifiable event; a death is reported immediately on 0800 030 040.
 - Australia: follow your state or territory WHS regulator's notification process.
-- Poisons: Australia 13 11 26 · New Zealand 0800 764 766. Safety data sheets on site for every chemical used (required in New Zealand under the hazardous-substances rules).
+- Poisons: Australia 13 11 26 · New Zealand 0800 764 766. Safety data sheets on site for every hazardous chemical used (required in Australia and in New Zealand).
 
 ## Completion — the drying file
 

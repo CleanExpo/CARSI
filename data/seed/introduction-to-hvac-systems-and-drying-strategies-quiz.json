@@ -174,17 +174,17 @@
           "explanation": "Air near vents, doors and machines may not represent the room. A fixed spot makes the trend fair."
         },
         {
-          "questionText": "You have a 1,200 W dehumidifier and two 350 W air movers. Your limit is 1,840 W a circuit. Do they fit on one?",
+          "questionText": "The rating plates say 6.2 A for a dehumidifier and 1.6 A for each of two air movers. Your limit is 8 A a circuit. Do they fit on one?",
           "options": [
-            "Yes, they need 1,550 W",
-            "Yes, they need 1,200 W",
-            "No, they need 1,900 W",
-            "No, they need 2,300 W"
+            "Yes, they need 7.8 A",
+            "Yes, they need 6.2 A",
+            "No, they need 9.4 A",
+            "No, they need 12.4 A"
           ],
           "correctIndex": 2,
           "points": 1,
           "sourceRef": "Set up drying around vents, sensors and power",
-          "explanation": "1,200 + 700 = 1,900 W, which is over the 1,840 W working margin."
+          "explanation": "6.2 + (2 × 1.6) = 9.4 A, which is over the 8 A working margin. Use the plate amps, because motors draw more than watts ÷ 230."
         }
       ]
     },

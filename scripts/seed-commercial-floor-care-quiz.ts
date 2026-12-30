@@ -24,6 +24,7 @@ import { fileURLToPath } from 'node:url';
 
 import { prisma } from '../src/lib/prisma';
 import { writeQuizQuestions } from '../src/lib/lms/quiz-explanation-carry';
+import { isDraftStatus } from '../src/lib/lms/quiz-seed';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const QUIZZES_PATH = join(__dirname, '..', 'data', 'seed', 'commercial-floor-care-quiz.json');
@@ -48,6 +49,7 @@ type QuizDef = {
 
 type QuizzesFile = {
   version: number;
+  status?: string;
   courseSlug: string;
   quizzes: QuizDef[];
 };
@@ -62,6 +64,9 @@ async function main() {
   const parsed: unknown = JSON.parse(readFileSync(QUIZZES_PATH, 'utf8'));
   if (!isQuizzesFile(parsed)) {
     throw new Error('commercial-floor-care-quiz.json is not in the expected shape');
+  }
+  if (isDraftStatus(parsed.status)) {
+    throw new Error('commercial-floor-care-quiz.json is a draft that nobody has signed off, so it is not seeded.');
   }
 
   const course = await prisma.lmsCourse.findUnique({

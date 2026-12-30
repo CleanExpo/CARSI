@@ -11,7 +11,7 @@ Job address: ______________________   Date: ____/____/______   Technician: _____
 - [ ] Licensed electrician's inspection: name, date, result.
 - [ ] Portable RCD (30 mA or less) at every supply point; push-button tested today.
 - [ ] Leads and equipment inspected and tested; tags current.
-- [ ] Load per circuit or generator outlet added up in amps from compliance plates.
+- [ ] Load per circuit or generator outlet added up in amps from compliance plates, not from watts. Motors draw more at start-up: start machines one at a time, and have the generator supplier allow for it.
 - [ ] Generator, if used: outdoors, away from openings, through an RCD the electrician says suits it, never connected to the house wiring.
 - [ ] Leads and connections kept off wet floors and out of walkways.
 

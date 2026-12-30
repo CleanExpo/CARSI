@@ -8,7 +8,7 @@
 - [ ] Licensed electrician has isolated power to wet areas and confirmed it is off, and has been told about any solar panels or batteries and made them safe. **Nobody goes in before this.**
 - [ ] Where the water seems to come from is recorded; plumber called if it is still running or not known
 - [ ] Ceiling linings checked from the doorway. If sagging: keep out from under and call a builder
-- [ ] Flooded basement or underfloor: a competent person has checked the structure, decided whether it is a confined space and set what must be in place. Nobody enters alone. A trained standby person stays outside. The standby person does not go in to attempt a rescue.
+- [ ] Flooded basement or underfloor: a competent person has checked the structure, decided whether it is a confined space and set what must be in place. If it is a confined space, nobody goes in until the air has been tested and an entry permit issued. Nobody enters alone. A trained standby person stays outside. The standby person does not go in to attempt a rescue.
 - [ ] Hazards noted: electrical, slip, structural, biological, chemical
 - [ ] Duty holder recorded (the business, as PCBU — Australia: WHS laws, or OHS Act 2004 in Victoria; New Zealand: HSWA 2015)
 

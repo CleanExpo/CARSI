@@ -6,8 +6,9 @@ Australian-produced, with New Zealand differences. Metric units. Educational mat
 
 Job address: ______________________   Date: ____/____/______   Technician: ______________________
 
-- [ ] Is any task high-risk construction work (fall over 2 m, asbestos, confined space, demolition, energised electrical)?
-- [ ] Has a SWMS been prepared for each high-risk task, before work starts?
+- [ ] Australia: is any task high-risk construction work? Check all 19 categories; common ones are a fall over 2 m, asbestos, confined space, demolition and energised electrical.
+- [ ] New Zealand: no SWMS rule. Follow the principal's safety plan, manage any fall risk from any height, and check whether work with a fall of 5 m or more must be notified to WorkSafe New Zealand 24 hours ahead.
+- [ ] Australia: has a SWMS been prepared for each high-risk task, before work starts?
 - [ ] Does it name the hazards, the controls and how they will be monitored and reviewed?
 - [ ] Has the crew been consulted and has each worker read it and signed on?
 - [ ] Has every worker completed the site induction and, in Australia, holds a White Card?

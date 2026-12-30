@@ -7,13 +7,13 @@
 
 ## Set up in this order
 
-1. [ ] People and pets out of the area. Access closed.
-2. [ ] Air conditioning off at the controller. Openings sealed. Unit not opened.
+1. [ ] People and pets out of the area. Access closed. Then every worker puts full gear on before going into the affected room.
+2. [ ] Look first: is the air conditioner, its controller or the wall around them wet? If so, do not touch, keep clear and call a licensed electrician. If dry: off at the controller. Openings sealed. Unit not opened.
 3. [ ] Sheeting floor to ceiling, edges taped.
 4. [ ] Dust control: light mist or H-class vacuum. No dry sweeping, household vacuum or compressed air.
 5. [ ] Bags and wipes inside the work zone. Double bag.
 6. [ ] Place to clean the tools.
-7. [ ] Every worker in full gear before removal starts.
+7. [ ] Gear check: every worker still in full gear before removal starts.
 
 Wear your gear whenever you are in the affected room, set-up included.
 
@@ -29,6 +29,6 @@ No air movers over visible mould or unclean surfaces.
 
 ## Sheet size
 
-(Width ____ + 0.6) × (height ____ + 0.6) = ____ m². Tape: 2 × (width + height) × 2 rounds = ____ m.
+(Width ____ + 0.6) × (height ____ + 0.6) = ____ m². Tape, round the edge of the sheet: 2 × ((width + 0.6) + (height + 0.6)) = ____ m. Times 2 rounds = ____ m.
 
 Job: ____________________  Date: __________  Completed by: ____________________

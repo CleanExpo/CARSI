@@ -36,3 +36,4 @@ Plasterboard cut line: ____ mm above floor (above the highest wet reading of ___
 - [ ] SDS held for every product (AU: in the hazardous chemicals register; NZ: current HSNO-compliant SDS)
 - [ ] Products never mixed. If they have been: everyone out to fresh air, nobody back in until a competent person has assessed it
 - [ ] Disinfectant wiped, mopped or brushed on. No misting or fogging
+- [ ] Everyone without PPE kept out until the contact time is over and the air has cleared

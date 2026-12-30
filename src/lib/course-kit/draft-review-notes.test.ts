@@ -138,6 +138,7 @@ describe('hasUsableAnswer', () => {
   it('refuses a marked answer that is not on the list, and repeated options', () => {
     expect(hasUsableAnswer(q(['a', 'b'], 2))).toBe(false);
     expect(hasUsableAnswer(q(['Same', 'same '], 0))).toBe(false);
+    expect(hasUsableAnswer(q(['Call the electrician', 'Call  the\nelectrician'], 0))).toBe(false);
     expect(hasUsableAnswer(q(['a', ''], 0))).toBe(false);
     expect(hasUsableAnswer(q(['a', 'b'], -1))).toBe(false);
     expect(hasUsableAnswer(q(['a', 'b'], 0.5))).toBe(false);

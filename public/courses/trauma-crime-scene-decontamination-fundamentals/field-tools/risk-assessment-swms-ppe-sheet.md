@@ -40,7 +40,7 @@ AU: eliminate, otherwise minimise, so far as is reasonably practicable (model WH
 
 - Fluid-resistant disposable coveralls with hood · boot covers or washable boots · eye protection or face shield
 - Disposable nitrile gloves (double); occupational gloves to AS/NZS 2161.10 where required
-- Respirator to AS/NZS 1716, fit-tested before first use and fit-checked each time it goes on
+- Respirator to AS/NZS 1716, fit-tested before first use, for each new make, model or size, after a facial change, and at least once a year (CARSI practice, AU and NZ); fit-checked each time it goes on
 
 | Worker | Respirator make / model / size | Fit test date | Clean-shaven at seal? |
 | --- | --- | --- | --- |

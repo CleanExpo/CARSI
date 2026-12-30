@@ -24,6 +24,7 @@ const lesson = (title: string, question: string, correct_index: number) => ({
   content: 'Call the electrician first.',
   quiz_questions: [{ question, options: ['Electrician', 'Painter'], correct_index }],
 });
+type Draft = { modules: Array<{ name: string; lessons: Array<ReturnType<typeof lesson>> }> };
 const reply = (secondAnswer: number) =>
   JSON.stringify({
     modules: [
@@ -89,5 +90,31 @@ describe('AI course builder rules', () => {
     const faults = draft.review_notes.filter((n) => n.includes('Rewrite it'));
     expect(faults).toHaveLength(1);
     expect(faults[0]).toContain('"Finish": the question "Who confirms it is off?"');
+  });
+
+  // Invented filler in the shape of pasted standard text; no real standard is quoted.
+  const PASTED = `As set out in ANSI/IICRC S500, ${'the example widget shall be placed on the example shelf and '.repeat(5)}then left.`;
+
+  it.each([
+    ['a module name', 'module 1 name', (d: Draft) => (d.modules[0].name = PASTED)],
+    ['a lesson title', 'lesson 2', (d: Draft) => (d.modules[0].lessons[1].title = PASTED)],
+    [
+      'a question',
+      'lesson 1',
+      (d: Draft) => (d.modules[0].lessons[0].quiz_questions[0].question = PASTED),
+    ],
+    [
+      'an option',
+      'lesson 1',
+      (d: Draft) => (d.modules[0].lessons[0].quiz_questions[0].options[1] = PASTED),
+    ],
+  ])('blocks text that looks copied from a standard in %s', async (_, where, plant) => {
+    const draft = JSON.parse(reply(0)) as Draft;
+    plant(draft);
+    chat.mockResolvedValue(JSON.stringify(draft));
+    await expect(generateCourseDraft(input)).rejects.toMatchObject({
+      status: 422,
+      detail: [expect.objectContaining({ where: expect.stringContaining(where) })],
+    });
   });
 });

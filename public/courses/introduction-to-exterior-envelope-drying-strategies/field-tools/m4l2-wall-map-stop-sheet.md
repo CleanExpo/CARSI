@@ -2,6 +2,8 @@
 
 CARSI · Introduction to Exterior Envelope Drying Strategies · Lesson 4.2
 
+- [ ] Before you touch the wall: isolated by a licensed electrician, solar and batteries included
+
 Non-invasive readings on the inside lining. Scale numbers are not moisture content.
 
 Dry reference: ____ · Raised at or above: ____

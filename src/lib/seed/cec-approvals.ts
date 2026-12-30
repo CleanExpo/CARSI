@@ -147,6 +147,21 @@ export function cecWindowCovering(
 }
 
 /**
+ * True while the register gives this entry credit now or later: an approval in force, an approval
+ * recorded ahead of its start, or an earlier period still running while a renewal is pending.
+ * FAIL-CLOSED: a period whose hours or dates cannot be read counts as still giving credit.
+ */
+export function registerStillGivesCredit(
+  entry: CecApprovalEntry | null | undefined,
+  now: Date = new Date()
+): boolean {
+  if (!entry) return false;
+  const recorded = (entry.priorPeriods?.length ?? 0) + (entry.status === 'approved' ? 1 : 0);
+  const readable = cecCreditWindows(entry);
+  return readable.length < recorded || readable.some((w) => w.to > now.getTime());
+}
+
+/**
  * True when an approval window covers `now`. A renewal recorded before its start date is not in
  * force yet, and an approval lapses at 00:00 UTC on its `expiresAt` date.
  */

@@ -52,7 +52,7 @@
           "explanation": "The crew writes the load list. The licensed electrician decides how it is supplied and connected."
         },
         {
-          "questionText": "A crew has 10 air movers at 250 W and 4 dehumidifiers at 900 W. What load goes on the list?",
+          "questionText": "A crew has 10 air movers at 250 W and 4 dehumidifiers at 900 W. What load in watts goes on the list?",
           "options": [
             "3,600 W",
             "6,100 W",
@@ -62,7 +62,7 @@
           "correctIndex": 1,
           "points": 1,
           "sourceRef": "Scope, power and logistics: the plan that keeps moving",
-          "explanation": "10 × 250 = 2,500 W and 4 × 900 = 3,600 W. Together that is 6,100 W."
+          "explanation": "10 × 250 = 2,500 W and 4 × 900 = 3,600 W. Together that is 6,100 W. The rating plate amps go beside it, because motors draw more than watts ÷ 230."
         }
       ]
     },

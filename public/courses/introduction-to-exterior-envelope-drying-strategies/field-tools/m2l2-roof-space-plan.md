@@ -5,7 +5,7 @@ CARSI · Introduction to Exterior Envelope Drying Strategies · Lesson 2.2
 No entry until all of the first four lines are ticked.
 
 - [ ] Power, solar and batteries confirmed off by the licensed electrician
-- [ ] Competent person has checked structure and decided: [ ] confined space [ ] not, with these controls: ______
+- [ ] Competent person has checked structure and decided: [ ] confined space: air tested and entry permit issued before entry, no. ______ [ ] not, with these controls: ______
 - [ ] Asbestos assessment read
 - [ ] Trained standby person outside, if entry is needed. The standby person does not go in to attempt a rescue.
 

@@ -17,6 +17,8 @@
 
 **Restorer's rule, both countries:** a later build date never proves a building is asbestos-free, and you cannot tell asbestos by looking. On suspect fire-damaged material: **stop, do not disturb or sample, keep people out, hand over** to a licensed assessor and Class A removalist (in Victoria, a Class B holder only where a competent person has found the material still non-friable). Clean that area only after clearance.
 
+**Before any lead, silica or ash work below:** asbestos check finished and the area cleared. Do not scrape, sand, cut, drill or sample before then. If a wall, slab or hob may be holding something up, a builder or engineer decides before it is cut.
+
 ## Lead paint
 
 | Australia | New Zealand |
@@ -30,6 +32,8 @@ Test or presume. No open-flame torches (lead fumes). No dry sanding or dry sweep
 | Australia | New Zealand |
 | --- | --- |
 | **0.05 mg/m³** 8-hour TWA; mandatory; a workplace exposure limit (WEL) since 1 December 2026, same value as the old standard | **0.025 mg/m³** (from November 2023); WES are advisory, but the HSWA duty to eliminate or minimise still applies |
+
+**Australia, before work starts:** assess whether processing any material with at least 1% crystalline silica is high risk. If it is, a written silica risk control plan is required (for high risk construction work, a SWMS that covers the same points can be used). Victoria: a crystalline silica hazard control statement for high risk crystalline silica work. **New Zealand:** eliminate or minimise the risk under HSWA.
 
 Wet cutting and on-tool extraction first. Respirators to AS/NZS 1716, selected under AS/NZS 1715, fit-tested before first use and fit-checked every time.
 

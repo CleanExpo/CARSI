@@ -8,12 +8,12 @@
 - Written question a sample can answer: ______________________________
 - Decision the result will change: ______________________________
 - [ ] Mould is **not** already visible in the area in question (where it is visible, testing is generally not considered necessary — enHealth).
-- [ ] Comparison samples planned (for example outdoor and an unaffected indoor area, same time, same method).
+- [ ] Comparison samples agreed with the occupational hygienist and the laboratory (for example outdoor and an unaffected indoor area, same time, same method).
 
 - [ ] Nothing to be sampled or opened may contain asbestos (or a competent person has assessed it).
 - [ ] Power isolated by a licensed electrician before any cavity is opened.
 
-**If the first line is empty, do not sample.**
+**If the first line is empty, do not sample. If the asbestos or power check is not done, do not sample there or open anything.**
 
 ## 2. Laboratory
 

@@ -36,6 +36,8 @@ A blood stain alone does not settle what class of waste it is. Confirm before an
 
 Class given: ____________ Confirmed by: ____________ Date and time: ____________
 
+**Contaminated rinse water (AU and NZ):** never to a stormwater drain. No other drain until the local water authority (AU) or council (NZ) has said yes.
+
 Once the waste is classed as clinical waste:
 
 | Where | What to complete |

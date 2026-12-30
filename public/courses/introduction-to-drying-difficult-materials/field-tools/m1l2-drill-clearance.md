@@ -14,7 +14,7 @@ No line may be blank. If one cannot be cleared, do not drill.
 | Cables, pipes, in-slab heating and tensioned cables located | | |
 | Silica: capture hood on the drill, joined to an extractor (AU: M-class or H-class. NZ: H-class) | | |
 | Respirator fit-tested to the wearer, clean shaven at the seal | | |
-| Written silica plan or work method in place if the business requires one | | |
+| Silica risk of this drilling assessed in writing before work (AU). High risk, or cannot tell: written silica risk control plan in place, or a safe work method statement that covers it, and workers trained in silica. NZ: no set plan is named, but the business must still assess and control the risk | | |
 
 ## Depth (slab drying from one side)
 

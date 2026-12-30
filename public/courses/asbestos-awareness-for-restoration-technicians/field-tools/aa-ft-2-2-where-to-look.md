@@ -6,7 +6,8 @@ Australian-produced, with New Zealand differences. Metric units. Awareness only:
 
 Job address: ______________________   Date: ____/____/______   Technician: ______________________
 
-- [ ] Roof: sheeting, ridge capping, vents, flashings.
+- [ ] Wet or damaged building: has a licensed electrician isolated the power, solar and batteries, and confirmed it is safe to enter? If not, stay out.
+- [ ] Roof, from the ground only: sheeting, ridge capping, vents, flashings. Nobody walks on a suspect roof.
 - [ ] Eaves and soffits, inside and outside.
 - [ ] Ceilings: sheet, tiles, textured coatings. Do not open or enter the roof space until your supervisor confirms it is safe.
 - [ ] Wet areas: wall linings, behind tiles, bath panels, hot water cupboard.

@@ -19,7 +19,7 @@ Job: ________  Date and time: ________  Completed by: ________
 
 ## Hold point: do not close until all four are on file
 
-- [ ] Every framing reading meets the limit and the job's own goal
+- [ ] Drying machines off for 24 hours, then every framing reading meets the limit and the job's own goal
 - [ ] Photos of the finished ducts and drain
 - [ ] A note from each trade that opened something
 - [ ] Builder's go-ahead: ________

@@ -18,9 +18,11 @@ Job: ________  Date and time: ________  Completed by: ________
 - Rated litres a day ____ × 0.30 = ____ L a day (CARSI starting figure)
 - Collected on day 1: ____ L. **Use this from now on.**
 
-## 3. Power (10 A outlet: 2,300 W at most)
+## 3. Power (10 A outlet: 10 A at most)
 
-| Circuit (confirmed by electrician) | Machines | Total W | Amps (W ÷ 230) | What else is on it |
+Use the amps on each rating plate. These machines have motors, so W ÷ 230 gives only the least they draw. Start them one at a time.
+
+| Circuit (confirmed by electrician) | Machines | Amps on each rating plate | Total amps | What else is on it |
 | --- | --- | --- | --- | --- |
 | A | | | | |
 | B | | | | |

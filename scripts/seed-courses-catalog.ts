@@ -34,6 +34,7 @@ import {
   isCoursesCatalogFile,
 } from '../src/lib/seed/courses-catalog-types';
 import { getApprovedCecHours } from '../src/lib/seed/cec-approvals';
+import { creditHoldImportRefusal } from '../src/lib/seed/credit-hold';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CATALOG_PATH = join(__dirname, '..', 'data', 'seed', 'courses-catalog.json');
@@ -87,6 +88,8 @@ async function deleteCourseCurriculum(tx: PrismaTx, courseId: string) {
 }
 
 async function seedCourse(c: CatalogCourse, instructorOverride: string | undefined) {
+  const held = creditHoldImportRefusal(c);
+  if (held) throw new Error(`refusing: ${held}`);
   const instructorId = instructorOverride?.trim() || c.instructorId;
   // CEC hours come ONLY from the approvals registry (data/seed/cec-approvals.json, the SSOT)
   // or the catalog's explicit founder-set value, stored verbatim (0 = the not-CEC-approved
@@ -380,6 +383,11 @@ async function main() {
   // "NOTHING has been written" when instructor rows had in fact already been committed. The
   // preflight reads only lmsCourse and lmsLessonProgress, so it does not need them; the override
   // check does, because on a fresh database that instructor exists only once this has run.
+  const held = courses.map((c) => creditHoldImportRefusal(c)).filter(Boolean);
+  if (held.length > 0) {
+    console.error(`\nrefusing: ${held.join('\n  ')}\n  NOTHING has been written.\n`);
+    process.exit(1);
+  }
   await ensureInstructors(data);
 
   if (override) {

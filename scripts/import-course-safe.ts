@@ -49,6 +49,7 @@ import { Prisma } from '../src/generated/prisma/client';
 import { prisma } from '../src/lib/prisma';
 import { catalogueIdConflicts } from '../src/lib/seed/catalogue-ids';
 import { getApprovedCecHours } from '../src/lib/seed/cec-approvals';
+import { creditHoldImportRefusal } from '../src/lib/seed/credit-hold';
 
 const CATALOG = 'data/seed/courses-catalog.json';
 
@@ -203,6 +204,12 @@ function refuseOnCatalogueConflicts(courses: Course[]) {
       `  the catalogue, not a database conflict, so no consent flag applies -- there is no\n` +
       `  correct import of a curriculum id that belongs to two courses. Fix the catalogue ids.`
   );
+}
+
+/** Refuse a held course that the catalogue marks as published. No consent flag exists for this. */
+function refuseOnCreditHold(courses: Course[]) {
+  const held = courses.map((c) => creditHoldImportRefusal(c)).filter(Boolean);
+  if (held.length) die(`${held.join('\n    ')}\n  Nothing was written.`);
 }
 
 type Instructor = { id: string; email: string; fullName?: string | null };
@@ -600,6 +607,7 @@ async function importAll(
   // Before everything else, and needing no database: a duplicate id inside the catalogue would
   // otherwise pass every plan and then abort part-way through the apply loop.
   refuseOnCatalogueConflicts(courses);
+  refuseOnCreditHold(courses);
 
   // Read-only, and before the planning loop: a catalogue that names an instructor nobody can
   // supply is refused with an explanation rather than a foreign-key error on course 1 of 80.
@@ -721,6 +729,7 @@ async function main() {
   // One course cannot collide with another incoming course, but it can list the same module or
   // lesson id twice, in which case the second upsert silently wins.
   refuseOnCatalogueConflicts([course]);
+  refuseOnCreditHold([course]);
   const plan = await planImport(course);
 
   // An import that would leave the course with NO curriculum is refused. The progress guard does

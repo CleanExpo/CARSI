@@ -11,7 +11,7 @@ Job: ________  Date and time: ________  Completed by: ________
 | --- | --- | --- |
 | Power isolated and confirmed by a licensed electrician, solar and batteries included | | |
 | Structure looks sound from a dry, safe spot. If not: keep out, call a builder or engineer | | |
-| Underfloor, roof void or basement: competent person has checked structure and decided on confined space; trained standby outside | | |
+| Underfloor, roof void or basement: competent person has checked structure and decided on confined space. If it is one: entry permit issued and air tested before entry. Trained standby outside | | |
 | Suspect asbestos assessed before cutting, lifting, drilling or sampling (AU: before 31/12/2003. NZ: before 01/01/2000) | | |
 
 The standby person does not go in to attempt a rescue.

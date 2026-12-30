@@ -3,6 +3,10 @@
 **CARSI Mould Remediation Practitioner — field tool (Module 2)**
 *DRAFT v1 for SME review. Use the condition terms you learned in Level 2 (1.1 and 2.3); your supervisor confirms them against the licensed standard.*
 
+**Before touching a wet wall or ceiling, meter readings included:** licensed electrician has isolated the power and confirmed it is dead ______
+
+**Before moving anything that may hide growth:** fit-tested P2 respirator, gloves and eye protection on ______
+
 ## Part A — one panel per area
 
 | Area | See (growth, staining, dust; m²) | Measure (material vs reference; °C / %RH / g/kg; surface °C) | Connects (doors, shared air, airflow) | Smell | Decision | Reason and photo nos. |

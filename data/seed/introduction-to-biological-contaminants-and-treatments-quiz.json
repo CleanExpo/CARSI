@@ -209,7 +209,7 @@
           "explanation": "Sheeting protects everyone in the building. A mask protects only its wearer."
         },
         {
-          "questionText": "A split-system air conditioner is running beside a mouldy wall. What do you do with it?",
+          "questionText": "A split-system air conditioner is running beside a mouldy wall. The unit, its controller and the wall around them are dry. What do you do with it?",
           "options": [
             "Turn it up to clear air",
             "Open it and wash the coil",

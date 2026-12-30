@@ -12,10 +12,11 @@ Total visible growth: ______ m² Size band (WorkSafe Queensland): under 1 m² / 
 | First visit and scope (wet wall or ceiling: licensed electrician has isolated the power and confirmed it dead) | | | | 2.1 The inspection route and finding the water |
 | Moisture map from a dry reference | | | | 2.2 Moisture readings, dry references and the drying goal |
 | Scope and work plan | | | | 2.3 Writing the scope and work plan |
-| Moisture cause fixed (plumbing or building repair record) | | | | 2.1 |
-| Containment and negative air | | | | 3.1 Choosing and building containment; 3.2 Negative air |
+| Asbestos result received before anything is cut, drilled, lifted or opened | | | | 1.3 Health risks and when to stop |
 | PPE: AS/NZS 1716 respirator, fit-test date, fit check | | | | 3.3 Respirators and PPE |
 | Power: amps per circuit at 230 V, RCD, tagged leads | | | | 3.4 Site safety on a mould job |
+| Moisture cause fixed (plumbing or building repair record). If a mouldy wall must be opened to reach it, containment goes up first | | | | 2.1 |
+| Containment and negative air | | | | 3.1 Choosing and building containment; 3.2 Negative air |
 | Remove or clean (porous wet over 48 h or with growth removed) | | | | 4.1 Remove or clean? Deciding by material |
 | HEPA vacuum and damp wipe; final clean | | | | 4.2 HEPA vacuuming and damp wiping |
 | Waste sealed, route, disposal | | | | 5.1 Bagging and removing waste |

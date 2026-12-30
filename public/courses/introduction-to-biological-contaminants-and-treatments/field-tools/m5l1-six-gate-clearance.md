@@ -13,7 +13,7 @@ Inspect while the area is still open. All six must pass. One fail means hold.
 
 ## Moisture points
 
-Reference (same material, never wet): ____ %. Limit = reference + 2 points = ____ % (CARSI working rule). New Zealand: timber framing must also be below 20% before plasterboard is replaced.
+Reference (same material, never wet): ____ %. Limit = reference + 2 points = ____ % (CARSI working rule). Before linings go back, timber framing must also be below 16% (Australia, QBCC guide) or below 20% (New Zealand, MBIE).
 
 | Point | Reading % | Within limit? |
 | --- | --- | --- |

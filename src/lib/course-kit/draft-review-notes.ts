@@ -35,7 +35,7 @@ const MIN_QUESTIONS_FOR_TWO_POSITIONS = 8;
 
 /** True when the question is written, its marked answer is on the list and no option is blank or repeated. */
 export function hasUsableAnswer(q: ReviewableQuestion): boolean {
-  const seen = q.options.map((o) => o.trim().toLowerCase());
+  const seen = q.options.map((o) => o.trim().replace(/\s+/g, ' ').toLowerCase());
   return (
     q.question.trim() !== '' &&
     Number.isInteger(q.correct_index) &&

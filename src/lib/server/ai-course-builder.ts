@@ -217,9 +217,15 @@ export async function generateCourseDraft(input: AiCourseBuilderInput): Promise<
 
   // 2. Post-generation excerpt scan — release-blocker if the output looks like standard text.
   const scanEntries = draft.modules.flatMap((m, mi) => [
-    { text: m.description, where: `module ${mi + 1} description` },
+    { text: `${m.name}\n${m.description}`, where: `module ${mi + 1} name and description` },
+    // One block per lesson, questions included, so an excerpt spread over the parts still adds up.
     ...m.lessons.map((l, li) => ({
-      text: `${l.content}\n${l.key_takeaways.join('\n')}`,
+      text: [
+        l.title,
+        l.content,
+        ...l.key_takeaways,
+        ...l.quiz_questions.flatMap((q) => [q.question, ...q.options]),
+      ].join('\n'),
       where: `module ${mi + 1} lesson ${li + 1}`,
     })),
   ]);

@@ -42,4 +42,5 @@ Any circuit above **8 A**: take a second look and split it (start-up surge headr
 
 **Both**
 - [ ] Every cord and plug checked visually each visit
+- [ ] Breaker or RCD trips? Do not keep resetting it. Unplug the machines and find out why. Trips again: call the electrician
 - [ ] Generator (if any) outside, away from openings — never indoors or in an internal garage

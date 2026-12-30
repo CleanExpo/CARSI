@@ -11,6 +11,7 @@ Job address: ______________________   Date: ____/____/______   Supervisor: _____
 - [ ] High risk construction work categories present: falls over 2 m, asbestos, temporary support, confined space, energised electrical, powered mobile plant, temperature extremes, other.
 - [ ] SWMS for each: hazards, controls, how controls are put in place and then checked.
 - [ ] SWMS written in plain language and given to the principal contractor (if any).
+- [ ] New Zealand: written step-by-step safe method for each high-risk part. WorkSafe New Zealand given at least 24 hours' notice of particular hazardous work, such as a possible fall of 5 m or more (exclusions apply).
 - [ ] Crew briefed on the SWMS and signed on before work starts.
 - [ ] Stop rule written: work stops if the SWMS is not being followed.
 - [ ] Review triggers: scope change, a control failing, an incident, new hazard found.
