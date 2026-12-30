@@ -24,7 +24,8 @@ interface Module {
 
 interface AIBuilderResult {
   modules: Module[];
-  review_notes: string[];
+  /** Missing when the server is still on an older release than this page. */
+  review_notes?: string[];
 }
 
 export default function AIBuilderPage() {
@@ -165,14 +166,14 @@ export default function AIBuilderPage() {
             </h2>
           </div>
 
-          {result.review_notes.length > 0 && (
+          {(result.review_notes ?? []).length > 0 && (
             <div className="flex flex-col gap-2 rounded-sm border border-amber-500/30 bg-amber-950/20 p-4">
               <h3 className="font-mono text-xs tracking-widest text-amber-300 uppercase">
                 Fix before use
               </h3>
               <ul className="flex flex-col gap-1 pl-4">
-                {result.review_notes.map((note) => (
-                  <li key={note} className="list-disc text-sm text-amber-100/80">
+                {(result.review_notes ?? []).map((note, ni) => (
+                  <li key={ni} className="list-disc text-sm text-amber-100/80">
                     {note}
                   </li>
                 ))}

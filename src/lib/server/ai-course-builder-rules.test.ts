@@ -11,7 +11,7 @@ vi.mock('@/lib/openrouter/client', () => ({
   },
 }));
 
-import { generateCourseDraft, SYSTEM_PROMPT } from './ai-course-builder';
+import { generateCourseDraft } from './ai-course-builder';
 
 const input = {
   title: 'Drying a wet timber floor',
@@ -19,40 +19,61 @@ const input = {
   category: '',
   module_count: 2,
 };
-const reply = (correct_index: number) =>
+const lesson = (title: string, question: string, correct_index: number) => ({
+  title,
+  content: 'Call the electrician first.',
+  quiz_questions: [{ question, options: ['Electrician', 'Painter'], correct_index }],
+});
+const reply = (secondAnswer: number) =>
   JSON.stringify({
     modules: [
       {
         name: 'One',
         description: 'First',
         lessons: [
-          {
-            title: 'Start',
-            content: 'Call the electrician first.',
-            quiz_questions: [
-              { question: 'Who?', options: ['Electrician', 'Painter'], correct_index },
-            ],
-          },
+          lesson('Start', 'Who isolates the power?', 0),
+          lesson('Finish', 'Who confirms it is off?', secondAnswer),
         ],
       },
     ],
   });
 
+/** The system message the model is really sent, not the constant the module exports. */
+async function sentRules(): Promise<string> {
+  chat.mockResolvedValue(reply(0));
+  await generateCourseDraft(input);
+  expect(chat).toHaveBeenCalledTimes(1);
+  const { messages } = chat.mock.calls[0][0] as {
+    messages: Array<{ role: string; content: string }>;
+  };
+  return messages
+    .filter((m) => m.role === 'system')
+    .map((m) => m.content)
+    .join('\n');
+}
+
 afterEach(() => chat.mockReset());
 
 describe('AI course builder rules', () => {
-  it('cites the current edition and never the old one', () => {
-    expect(SYSTEM_PROMPT).toContain('AS-IICRC S500:2025');
-    expect(SYSTEM_PROMPT).not.toContain('S500:2021');
+  it('cites the current edition and never the old one', async () => {
+    const rules = await sentRules();
+    expect(rules).toContain('AS-IICRC S500:2025');
+    expect(rules).not.toContain('S500:2021');
   });
 
   it.each([
     'New Zealand',
     'never do its work',
     'licensed electrician',
-    'standby person',
-    'asbestos',
-  ])('tells the model about: %s', (rule) => expect(SYSTEM_PROMPT).toContain(rule));
+    'isolated the power and confirmed it is off',
+    'The standby person does not go in to attempt a rescue',
+    'Never send one person in alone',
+    'until they are assessed for asbestos',
+    'ask only what the lesson teaches',
+    '[CHECK SOURCE]',
+  ])('sends the model the rule: %s', async (rule) => {
+    expect(await sentRules()).toContain(rule);
+  });
 
   it('returns the draft with review notes', async () => {
     chat.mockResolvedValue(reply(0));
@@ -64,6 +85,9 @@ describe('AI course builder rules', () => {
   it('keeps the draft but names a question whose marked answer is not one of its options', async () => {
     chat.mockResolvedValue(reply(5));
     const draft = await generateCourseDraft(input);
-    expect(draft.review_notes.join('\n')).toContain('Rewrite it');
+    expect(draft.modules[0].lessons.map((l) => l.title)).toEqual(['Start', 'Finish']);
+    const faults = draft.review_notes.filter((n) => n.includes('Rewrite it'));
+    expect(faults).toHaveLength(1);
+    expect(faults[0]).toContain('"Finish": the question "Who confirms it is off?"');
   });
 });

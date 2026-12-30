@@ -30,12 +30,19 @@ export const LONGEST_ANSWER_LIMIT = 0.4;
 export const SAME_POSITION_LIMIT = 0.6;
 /** Fewer questions than this say nothing about a pattern. */
 const MIN_QUESTIONS_FOR_PATTERN = 4;
+/** From this many questions on, right answers that only ever use two positions are a pattern too. */
+const MIN_QUESTIONS_FOR_TWO_POSITIONS = 8;
 
-/** True when the marked answer is on the list and no option is blank or repeated. */
+/** True when the question is written, its marked answer is on the list and no option is blank or repeated. */
 export function hasUsableAnswer(q: ReviewableQuestion): boolean {
   const seen = q.options.map((o) => o.trim().toLowerCase());
   return (
-    q.correct_index < q.options.length && seen.every(Boolean) && new Set(seen).size === seen.length
+    q.question.trim() !== '' &&
+    Number.isInteger(q.correct_index) &&
+    q.correct_index >= 0 &&
+    q.correct_index < q.options.length &&
+    seen.every(Boolean) &&
+    new Set(seen).size === seen.length
   );
 }
 
@@ -47,7 +54,8 @@ function rightAnswerIsLongest(q: ReviewableQuestion): boolean {
 export function draftReviewNotes(draft: ReviewableDraft): string[] {
   const notes: string[] = [];
   const lessons = draft.modules.flatMap((m) => m.lessons);
-  const questions = lessons.flatMap((l) => l.quiz_questions);
+  // A question with no usable answer has no right answer to measure, so it stays out of the patterns.
+  const questions = lessons.flatMap((l) => l.quiz_questions).filter(hasUsableAnswer);
   const text = draft.modules
     .flatMap((m) => [
       m.name,
@@ -67,18 +75,18 @@ export function draftReviewNotes(draft: ReviewableDraft): string[] {
     }
     for (const q of lesson.quiz_questions.filter((x) => !hasUsableAnswer(x))) {
       notes.push(
-        `"${lesson.title}": the question "${q.question}" has a missing right answer, or a blank or repeated option. Rewrite it.`
+        `"${lesson.title}": the question "${q.question.trim() || '(blank)'}" is blank, has a missing right answer, or has a blank or repeated option. Rewrite it.`
       );
     }
   }
-  const gaps = text.split('[CHECK SOURCE]').length - 1;
+  const gaps = (text.match(/\[\s*check source\s*\]/gi) ?? []).length;
   if (gaps > 0) {
     notes.push(
       `${gaps} point(s) are marked [CHECK SOURCE]. Find a source for each one or remove it.`
     );
   }
   if (
-    /\bCECs?\b|continuing education|\baccredit|IICRC[\s-]+(?:approv|certif|endors)|certified/i.test(
+    /\bCECs?\b|continuing education|\baccredit|IICRC[\s-]+(?:approv|certif|endors)|(?:approved|endorsed|recognised) by (?:the )?IICRC|\b(?:earns?|worth|counts? (?:for|towards?))\b[^.\n]{0,40}\bcredits?\b|\bcertified\b(?!\s+(?:electrician|plumber|gasfitter|builder|laborator))/i.test(
       text
     )
   ) {
@@ -91,7 +99,7 @@ export function draftReviewNotes(draft: ReviewableDraft): string[] {
     const longest = questions.filter(rightAnswerIsLongest).length;
     if (longest / questions.length > LONGEST_ANSWER_LIMIT) {
       notes.push(
-        `The right answer is the longest option in ${longest} of ${questions.length} questions, so learners can guess it. Even out the options.`
+        `The right answer is the longest option in ${longest} of ${questions.length} usable questions, so learners can guess it. Even out the options.`
       );
     }
     const counts = new Map<number, number>();
@@ -99,11 +107,22 @@ export function draftReviewNotes(draft: ReviewableDraft): string[] {
     const most = Math.max(...counts.values());
     if (most / questions.length > SAME_POSITION_LIMIT) {
       notes.push(
-        `The right answer is in the same position in ${most} of ${questions.length} questions. Move some of them.`
+        `The right answer is in the same position in ${most} of ${questions.length} usable questions. Move some of them.`
+      );
+    } else if (
+      questions.length >= MIN_QUESTIONS_FOR_TWO_POSITIONS &&
+      counts.size <= 2 &&
+      questions.every((q) => q.options.length > 2)
+    ) {
+      notes.push(
+        `The right answer only ever sits in ${counts.size} positions across ${questions.length} usable questions. Use the other positions too.`
       );
     }
   }
-  if (/\bS500[\s:(-]*20(?!25)\d{2}\b/i.test(text) || /ANSI\/IICRC\s+S500/i.test(text)) {
+  if (
+    /\bS500[\s:(\u2010-\u2015-]*20(?!25)\d{2}\b/i.test(text) ||
+    /ANSI\/IICRC\s+S500/i.test(text)
+  ) {
     notes.push(
       'The draft cites an old edition of the water damage standard. Use AS-IICRC S500:2025.'
     );

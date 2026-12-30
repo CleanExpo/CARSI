@@ -4,7 +4,9 @@ CARSI · Timber Floor Assessment and Restoration · Lesson 5.1
 
 Complete for every suspended timber floor.
 
-- [ ] Entry cleared, every visit: power confirmed off; structure and confined space checked by; standby person outside; or inspected from outside only
+- [ ] Entry cleared, every visit: power isolated and confirmed off by a licensed electrician; structure and confined space checked by a competent person (name): ____________
+- [ ] Trained standby person outside, in contact with the person inside. The standby person does not go in to attempt a rescue. No standby person, no entry.
+- [ ] Or inspected from outside only
 - [ ] Perimeter length (m) and NCC climate zone (or NZ floor area m²)
 - [ ] Vent count: clear / blocked / covered; free area per vent
 - [ ] Total open area vs the new-build reference figure

@@ -399,7 +399,7 @@
           "questionText": "It is 8 °C inside an empty house in Queenstown and the heating is off. Which first choice suits a closed-up drying plan?",
           "options": [
             "Refrigerant machine with every window open",
-            "Air movers with a gas heater",
+            "Air movers with portable gas heating",
             "Desiccant machine with gentle electric heat",
             "Refrigerant machine without any additional heating"
           ],
@@ -424,10 +424,10 @@
         {
           "questionText": "On the day 2 visit you see mould on a wall with an air mover blowing across it. What do you do first?",
           "options": [
-            "Turn up that air mover",
-            "Move the air mover closer",
-            "Leave everything running until tomorrow",
-            "Turn off that air mover"
+            "Turn up the air mover speed",
+            "Move the air mover much closer",
+            "Leave it all running until tomorrow",
+            "Turn off the air mover there"
           ],
           "correctIndex": 3,
           "points": 1,
@@ -463,10 +463,10 @@
         {
           "questionText": "Framing points all pass the rest check, but the concrete slab was also wet. A timber meter reads low on it. What is the next step?",
           "options": [
-            "Sign off the slab today",
+            "Sign off the concrete slab",
             "Arrange a flooring hygrometer test",
-            "Average the slab and framing",
-            "Install flooring now, recheck afterwards"
+            "Average slab and framing readings",
+            "Install flooring now, recheck later"
           ],
           "correctIndex": 1,
           "points": 1,
