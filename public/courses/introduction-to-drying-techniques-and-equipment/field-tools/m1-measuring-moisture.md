@@ -7,6 +7,7 @@
 
 - [ ] Meter set to the right material scale; checked on the maker's check block or a known reference.
 - [ ] Safety switch (RCD) working on any supply used; cables located before probing a wall.
+- [ ] Pins make holes. Before pins go into a wall, lining or floor covering: power confirmed off by a licensed electrician, and asbestos checked by a competent person (built or renovated before 2004; New Zealand: built or renovated before 2000, or not sure). Until then, use a pinless meter on a dry surface.
 - [ ] Air reading taken: temperature (C) and relative humidity (%), same spot each visit.
 
 ## 2. Dry reference

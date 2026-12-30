@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 336" width="800" height="336" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
 <title id="t">The whole-job routine</title>
-<desc id="d">Six numbered cards in two rows connected by arrows. Before step one, isolate wet circuits and stay out from under a wet ceiling. Then: read the water, set the finish, pick equipment, open the structure, sort contents, log and release.</desc>
+<desc id="d">Six numbered cards in two rows connected by arrows. Before step one, a licensed electrician confirms the power is off. Stay out from under a wet ceiling. Then: read the water, set the finish, pick equipment, open the structure, sort contents, log and release.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#52606d"/></marker></defs>
 <rect width="800" height="336" fill="#ffffff"/>
 <text x="24" y="36" font-size="20" font-weight="700" fill="#1f2933">The whole-job routine</text>
@@ -34,6 +34,6 @@
 <text x="561.3333333333333" y="206" font-size="13" font-weight="700" fill="#1f2933">6 Log and release</text>
 <text x="561.3333333333333" y="226" font-size="13" fill="#1f2933">Same points daily</text>
 <text x="561.3333333333333" y="246" font-size="13" fill="#1f2933">Date as a range</text>
-<text x="24" y="302" font-size="12" fill="#3e4c59" font-weight="700">Before step 1: isolate wet circuits, and stay out from under a wet ceiling until the water above is let out.</text>
+<text x="24" y="302" font-size="12" fill="#3e4c59" font-weight="700">Before step 1: electrician confirms power is off. Stay out from under a wet ceiling until a builder makes it safe.</text>
 <text x="24" y="322" font-size="11" fill="#616e7c">CARSI · Introduction to Drying Techniques and Equipment · schematic, not to scale</text>
 </svg>

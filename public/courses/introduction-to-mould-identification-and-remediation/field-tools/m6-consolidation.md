@@ -8,7 +8,7 @@
 - [ ] Find the water.
 - [ ] Look, measure and record.
 - [ ] Refer when unclear.
-- [ ] Protect and contain.
+- [ ] Protect and contain. Nothing is cut, drilled, lifted, moved or removed until a competent person has checked for asbestos and a licensed electrician has confirmed the power is off.
 - [ ] Clean, check and hand over.
 - [ ] Check yourself against the six common mistakes.
 

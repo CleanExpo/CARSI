@@ -576,7 +576,7 @@
           "explanation": "Queensland Health says abrasive cleaning such as dry brushing could release spores into the air."
         },
         {
-          "questionText": "Why is an asbestos check made before cutting an older lining?",
+          "questionText": "Why is an asbestos check made before an older lining is disturbed?",
           "options": [
             "Asbestos always shows as a stain",
             "Asbestos cannot be identified by looking",
@@ -587,7 +587,7 @@
           "points": 1,
           "sourceRef": "Removal and cleaning: what goes, what stays and how waste leaves",
           "sourceQuote": "You can\u2019t tell if something has asbestos just by looking at it.",
-          "explanation": "Safe Work Australia says you cannot tell if something has asbestos just by looking at it, so a competent person checks before cutting."
+          "explanation": "Safe Work Australia says you cannot tell if something has asbestos just by looking at it, so a competent person checks before anything is cut, drilled, lifted, moved or removed."
         },
         {
           "questionText": "Which item is listed by SafeWork NSW as a general sign a clean-up has been completed?",

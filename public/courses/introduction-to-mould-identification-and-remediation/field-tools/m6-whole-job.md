@@ -8,6 +8,7 @@
 - [ ] Understand and look: measure, record and check the building age.
 - [ ] People and health: refer health questions to a doctor. Occupants, above all anyone at higher risk, stay somewhere else until the final clean is done.
 - [ ] Duty and protection: plan fit-tested respirators and breaks.
+- [ ] Before anything is cut, drilled, lifted, moved or removed: asbestos checked by a competent person, power confirmed off by a licensed electrician.
 - [ ] Control and remove: fix the water, contain, remove and wrap.
 - [ ] Finish and check: final clean, inspection, referral if unclear.
 - [ ] Keep it from returning: humidity log and a handover sheet.

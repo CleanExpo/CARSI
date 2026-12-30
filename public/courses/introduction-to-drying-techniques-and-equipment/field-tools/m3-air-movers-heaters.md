@@ -6,14 +6,16 @@
 ## 1. Placement
 
 - [ ] Air movers aim along wet walls and floors; the air has somewhere to go (the dehumidifier).
+- [ ] No air mover over visible mould, or over a surface wet by contaminated water that has not been cleaned.
 - [ ] Heaters one metre clear of anything that burns; never left unattended (CFA Victoria).
 - [ ] Heater plugged straight into a wall outlet on its own circuit, never a power board or extension lead (CFA Victoria).
 - [ ] Heat kept moderate and some ventilation kept: too much heat can warp and split wood (QBCC).
 
-## 2. Before drilling or injecting
+## 2. Before anything is cut, drilled, lifted, moved or removed
 
-- [ ] Building built or renovated before 2004 (New Zealand: built or renovated before 2000, or not sure)? Treat as possibly containing asbestos; check before any hole is drilled (Asbestos Safety and Eradication Agency).
-- [ ] Cables and pipes located, and the circuit turned off, before any hole is drilled.
+- [ ] Building built or renovated before 2004 (New Zealand: built or renovated before 2000, or not sure)? Treat as possibly containing asbestos; a competent person checks before any hole is drilled or skirting pulled (Asbestos Safety and Eradication Agency).
+- [ ] Power isolated and confirmed off by a licensed electrician, solar and batteries included.
+- [ ] Cables and pipes located.
 - [ ] Use existing openings (removed skirting, plinth gap) where possible.
 - [ ] New Zealand job: check WorkSafe NZ.
 

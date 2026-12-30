@@ -84,13 +84,18 @@ describe('shipped registry (data/seed/cec-approvals.json)', () => {
     expect(notApproved.map((e) => e.slug).sort()).toEqual([...held].sort());
     for (const slug of held) {
       expect(getApprovedCecHours(slug), slug).toBeNull();
-      expect(getCurrentCecApproval(slug, new Date('2026-12-28T00:00:00Z')), slug).toBeNull();
+      // The 2024 approval of the old version stays on record until 03/01/2027, then no credit.
+      expect(getCecApproval(slug)?.priorPeriods, slug).toEqual([
+        expect.objectContaining({ approvedAt: '2024-01-18', expiresAt: '2027-01-03' }),
+      ]);
+      expect(getCurrentCecApproval(slug, new Date('2027-01-02T23:59:59Z')), slug).not.toBeNull();
+      expect(getCurrentCecApproval(slug, new Date('2027-01-03T00:00:00Z')), slug).toBeNull();
     }
   });
 
   it('resolves hours for approved slugs only — everything else stays fail-closed', () => {
     expect(getApprovedCecHours('introduction-to-water-damage-restoration')).toBe(1);
-    expect(getCecApproval('introduction-to-porous-materials-drying')?.approvedAt).toBe(
+    expect(getCecApproval('introduction-to-water-damage-restoration')?.approvedAt).toBe(
       '2024-01-18'
     );
     // Near-miss course NOT on the class list — no entry, no hours (fail-closed).

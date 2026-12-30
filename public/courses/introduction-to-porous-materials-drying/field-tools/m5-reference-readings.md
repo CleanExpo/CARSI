@@ -11,7 +11,7 @@
 - [ ] Margin = affected reading - reference. Fall = yesterday - today.
 - [ ] Check any published guide figure as well, and use the stricter of the two.
 - [ ] Agree the finish line and the margin with the builder and adjuster in writing before you start.
-- [ ] Do not close up until hidden places have been opened and checked.
+- [ ] Do not close up until hidden places have been opened and checked. Open them only after the power and asbestos checks.
 
 ## 2. Record line
 

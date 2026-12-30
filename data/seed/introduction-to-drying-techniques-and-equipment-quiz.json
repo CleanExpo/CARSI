@@ -255,7 +255,7 @@
           "explanation": "The Country Fire Authority gives one metre as the minimum distance for drying items from any heating."
         },
         {
-          "questionText": "What comes first before drilling a lining in a house built in 1975?",
+          "questionText": "What comes first before a lining is drilled or a skirting pulled in a house built in 1975?",
           "options": [
             "Drill a trial hole",
             "Switch on the heater",
@@ -266,7 +266,7 @@
           "points": 1,
           "sourceRef": "Air movers, heaters and injection systems",
           "sourceQuote": "any Australian building from before 2004 gets the check",
-          "explanation": "Asbestos was banned in Australia in 2003, and a 1975 house is well before that, so the lining is checked before any hole is drilled."
+          "explanation": "Asbestos was banned in Australia in 2003, and a 1975 house is well before that, so the lining and skirting are checked before anything is drilled or removed. The power is isolated as well."
         },
         {
           "questionText": "A 2,000 W heater runs at 230 V. About what current does it draw?",
@@ -320,7 +320,7 @@
           "explanation": "The QBCC says such absorbent items, including wet insulation, must be disposed of, not dried in place."
         },
         {
-          "questionText": "Which checks come before cutting or drilling a wall?",
+          "questionText": "Which checks come before any part of a wall is opened or removed?",
           "options": [
             "Quote signed and invoice sent out",
             "Fans collected and skirting repainted today",
@@ -330,8 +330,8 @@
           "correctIndex": 3,
           "points": 1,
           "sourceRef": "Walls, ceilings and wall cavities",
-          "sourceQuote": "Two safety checks come before any cutting or drilling.",
-          "explanation": "The two checks are power, made safe by disconnecting it, and asbestos, checked if the building dates from before 2004 (before 2000 in New Zealand)."
+          "sourceQuote": "Two safety checks come before anything is cut, drilled, lifted, moved or removed.",
+          "explanation": "The two checks are power, isolated by a licensed electrician, and asbestos, checked by a competent person if the building dates from before 2004 (before 2000 in New Zealand)."
         },
         {
           "questionText": "What does the QBCC say about timber laid on concrete?",
@@ -632,7 +632,7 @@
           "explanation": "The Archives says mould digests and stains paper, sometimes irreversibly, and is a health risk to those working with records."
         },
         {
-          "questionText": "Which step comes before anyone cuts or drills the lining of the 1985 townhouse?",
+          "questionText": "Which step comes before anything is opened or lifted in the 1985 townhouse?",
           "options": [
             "Painting the lining",
             "Switching on heaters",
@@ -642,8 +642,8 @@
           "correctIndex": 3,
           "points": 1,
           "sourceRef": "Whole-job review: a burst pipe in a Canberra townhouse",
-          "sourceQuote": "the lining is checked for asbestos before anyone cuts or drills it",
-          "explanation": "A building from 1985 might contain asbestos, so the lining is tested before any cutting or drilling. If it is asbestos, a licensed asbestos removalist takes over."
+          "sourceQuote": "the linings, skirtings and floor coverings are checked for asbestos before anything is cut, drilled, lifted, moved or removed",
+          "explanation": "A building from 1985 might contain asbestos, so linings, skirtings and floor coverings are checked before anything is disturbed. If it is asbestos, a licensed asbestos removalist takes over."
         }
       ]
     }

@@ -6,7 +6,7 @@
 ## 1. The five-step routine
 
 - [ ] 1. Know the material: porosity, where the water sits.
-- [ ] 2. Open and clear: cavities, layers, kickers, wet insulation. Check asbestos and bracing first.
+- [ ] 2. Open and clear: cavities, layers, kickers, wet insulation. Check power, asbestos and bracing first.
 - [ ] 3. Drive evaporation: dry air, moving air, moderate heat. Dry hardwood slowly.
 - [ ] 4. Read daily against a reference reading from unaffected material.
 - [ ] 5. Agree the finish line in writing. Report the trend.
@@ -20,6 +20,6 @@
 - [ ] Using new-concrete drying times for a re-wetted slab.
 - [ ] Overloading an outlet. Keep the plate amps well under 10 A. Use an RCD.
 - [ ] Closing up before hidden places are checked.
-- [ ] Leaving rubber underlay or sealed layers in place.
+- [ ] Leaving rubber underlay or sealed layers in place. Lift them once the power and asbestos checks are clear.
 
 Example (CARSI arithmetic): (250 - 200) / 200 x 100 = 25%; 3.3 A + 4 x 1.3 A = 8.5 A.

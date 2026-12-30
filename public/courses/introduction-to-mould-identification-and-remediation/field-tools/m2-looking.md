@@ -10,7 +10,8 @@
 - [ ] Photograph each patch before touching it.
 - [ ] Measure length and width in metres.
 - [ ] Multiply to get the area of each patch, then add the patches.
-- [ ] Look behind linings, under carpet and in ceiling spaces only where you can see in without opening or cutting. No lining is opened until the asbestos check is done and you have the right protection.
+- [ ] Look behind linings, under carpet and in ceiling spaces only where you can see in without opening or cutting. Nothing is cut, drilled, lifted, moved or removed until the asbestos check is done, the power is confirmed off by a licensed electrician and you have the right protection.
+- [ ] Nobody goes under a floor or into a roof space until a competent person has decided whether it is a confined space. If someone goes in, a trained standby person stays outside and never goes in to attempt a rescue.
 - [ ] Note any smell with no visible source.
 - [ ] Place the total against your regulator's size bands and note the band.
 

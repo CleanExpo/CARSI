@@ -3,11 +3,11 @@
 **Introduction to Drying Techniques and Equipment, field tool (Module 4)**
 *Australian-produced: metric units, 230 V, 50 Hz.*
 
-## 1. Before any cutting
+## 1. Before anything is cut, drilled, lifted, moved or removed
 
 - [ ] Floodwater or sewage is contaminated: other people out; coveralls, waterproof gloves, boots, eye protection and a fitted P2 mask on (clean-shaven where it seals).
-- [ ] Power disconnected and outlets made safe by a licensed electrician.
-- [ ] Built or renovated before 2004 (New Zealand: built or renovated before 2000, or not sure)? Lining checked for asbestos before cutting or drilling (Asbestos Safety and Eradication Agency). If it is asbestos, stop: a licensed asbestos removalist takes over.
+- [ ] Power isolated and confirmed off by a licensed electrician, solar and batteries included.
+- [ ] Built or renovated before 2004 (New Zealand: built or renovated before 2000, or not sure)? Linings, skirtings, cladding and floor coverings checked for asbestos by a competent person (Asbestos Safety and Eradication Agency). If it is asbestos, stop: a licensed asbestos removalist takes over.
 - [ ] Wet areas cleaned, and disinfected if necessary, before drying starts (QBCC). No fans until then.
 - [ ] New Zealand job: check WorkSafe NZ.
 

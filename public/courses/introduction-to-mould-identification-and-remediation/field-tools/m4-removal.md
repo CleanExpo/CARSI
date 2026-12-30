@@ -6,8 +6,11 @@
 ## 1. Steps
 
 - [ ] Sort materials into porous and hard before anything is cut.
-- [ ] Arrange an asbestos check on older linings before cutting. If asbestos is found, stop: a licensed asbestos removalist takes over.
-- [ ] Find the cables and pipes, and turn off the circuits close to the work, before the first cut.
+- [ ] Power isolated and confirmed off by a licensed electrician, solar and batteries included.
+- [ ] Asbestos checked by a competent person (built or renovated before 2004; New Zealand: built or renovated before 2000, or not sure). If it is asbestos, stop: a licensed asbestos removalist takes over.
+- [ ] Until both checks are clear, nothing is cut, drilled, lifted, moved or removed.
+- [ ] Cables and pipes found before the first cut.
+- [ ] Coverall, goggles, gloves and fit-tested respirator on before the first cut.
 - [ ] Framing soft, sagging or cracked? Stop and ask a builder.
 - [ ] Mist or use an H-class vacuum to keep dust down while cutting.
 - [ ] Wrap and seal removed material in plastic as it comes off.

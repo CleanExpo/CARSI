@@ -10,6 +10,7 @@
 - [ ] Add the plate amps on one outlet. Keep the total well under 10 A.
 - [ ] Use an RCD (safety switch). Check each lead and machine for a current test tag (AS/NZS 3760).
 - [ ] Wet day: close the room and run the dehumidifier. Dry day: ventilate if outside air is drier.
+- [ ] No air mover over visible mould, or over a surface wet by contaminated water that has not been cleaned.
 - [ ] Keep air along the wet surface. Do not overheat.
 
 ## 2. Record line
