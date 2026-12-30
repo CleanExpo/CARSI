@@ -170,8 +170,9 @@ Registry status for this course: ${
   }.
 On IICRC approval, the founder records {slug, status: "approved", approvedHours, approvedAt,
 expiresAt, iicrcReference, evidence} in \`data/seed/cec-approvals.json\` — only then may the course
-display CEC hours (validated by \`npm run check:cec\`). Any approval already on record is copied into
-\`priorPeriods\` unchanged first, because learners' past credit is read from it.
+display CEC hours (validated by \`npm run check:cec\`). The approvedHours, approvedAt, expiresAt,
+iicrcReference and evidence of any approval already on record are copied into \`priorPeriods\` unchanged first,
+because learners' past credit is read from them.
 `;
 }
 
@@ -181,6 +182,10 @@ function main() {
   let outPath: string | null = null;
   if (outFlag !== -1) {
     outPath = args[outFlag + 1] ?? null;
+    if (!outPath || outPath.startsWith('-')) {
+      console.error('--out needs a file name, so nothing was written.');
+      process.exit(1);
+    }
     args.splice(outFlag, 2);
   }
   const slug = args[0]?.trim();

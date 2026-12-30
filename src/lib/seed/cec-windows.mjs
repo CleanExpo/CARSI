@@ -11,28 +11,60 @@
  */
 
 /**
+ * "YYYY-MM-DD" and a real day. A time without a zone means a different moment on each machine, and
+ * 30 February silently becomes 2 March; either would move the end of an approval.
+ *
+ * @param {unknown} value
+ * @returns {value is string}
+ */
+export function isCalendarDate(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d\d-\d\d$/.test(value)) return false;
+  const at = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(at.getTime()) && at.toISOString().startsWith(value);
+}
+
+/**
+ * One CEC is one whole hour, so 1.5 is not an approval, and nor is a number too big to be exact.
+ *
+ * @param {unknown} value
+ * @returns {value is number}
+ */
+export function isCecHours(value) {
+  return typeof value === 'number' && Number.isSafeInteger(value) && value >= 1;
+}
+
+/** @param {unknown} value */
+const isRecord = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
+
+/** @param {unknown} slug */
+export const slugKey = (slug) => (typeof slug === 'string' ? slug.trim().toLowerCase() : '');
+
+/**
  * Every readable approval window on an entry, oldest first: the earlier ones in `priorPeriods` and,
- * while the entry is approved, the current one. FAIL-CLOSED: a window with no hours, or with a
- * missing or unparseable start or end, is dropped, because "we do not know when it applies" must
- * not support a CEC claim.
+ * while the entry is approved, the current one. FAIL-CLOSED, by the same rules as `check:cec`: a
+ * window without whole hours, or without two real dates in order, is dropped, because "we do not
+ * know when it applies" must not support a CEC claim. When `priorPeriods` is not a list of records
+ * the entry as a whole cannot be trusted, so it has no windows at all.
  *
  * @param {Entry | null | undefined} entry
  * @returns {CecCreditWindow[]}
  */
 export function cecCreditWindows(entry) {
-  if (!entry) return [];
-  const periods = [...(entry.priorPeriods ?? []), ...(entry.status === 'approved' ? [entry] : [])];
-  return periods
-    .map((p) => ({
-      approvedHours: typeof p.approvedHours === 'number' ? p.approvedHours : Number.NaN,
-      approvedAt: p.approvedAt ?? '',
-      expiresAt: p.expiresAt ?? '',
-      iicrcReference: p.iicrcReference ?? '',
-      from: p.approvedAt ? Date.parse(p.approvedAt) : Number.NaN,
-      to: p.expiresAt ? Date.parse(p.expiresAt) : Number.NaN,
-    }))
-    .filter((w) => w.approvedHours > 0 && [w.approvedHours, w.from, w.to].every(Number.isFinite))
-    .sort((a, b) => a.from - b.from);
+  if (!isRecord(entry)) return [];
+  const prior = entry?.priorPeriods ?? [];
+  if (!Array.isArray(prior) || !prior.every(isRecord)) return [];
+  /** @type {CecCreditWindow[]} */
+  const windows = [];
+  for (const p of [...prior, ...(entry?.status === 'approved' ? [entry] : [])]) {
+    const { approvedHours, approvedAt, expiresAt, iicrcReference } = p;
+    if (!isCecHours(approvedHours) || !isCalendarDate(approvedAt) || !isCalendarDate(expiresAt)) continue;
+    const from = Date.parse(approvedAt);
+    const to = Date.parse(expiresAt);
+    if (from < to) {
+      windows.push({ approvedHours, approvedAt, expiresAt, iicrcReference: iicrcReference ?? '', from, to });
+    }
+  }
+  return windows.sort((a, b) => a.from - b.from);
 }
 
 /**
@@ -54,7 +86,7 @@ export function cecWindowCovering(entry, at) {
  * @param {Date} at
  */
 export function cecHoursOn(approvals, slug, at) {
-  const key = slug.trim().toLowerCase();
-  const entry = approvals.find((e) => e?.slug?.trim().toLowerCase() === key);
+  const key = slugKey(slug);
+  const entry = key ? approvals.find((e) => slugKey(e?.slug) === key) : undefined;
   return cecWindowCovering(entry, at)?.approvedHours ?? null;
 }

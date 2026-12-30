@@ -12,6 +12,7 @@ import {
   currentCecSlugs,
   isCecLink,
   judgeCecList,
+  readCecListWithApprovals,
   judgeFirstScreen,
   pricedAud,
   summarise,
@@ -151,6 +152,38 @@ check('a course on hold counts until its date, and a renewal only from its own',
     assert.deepEqual([...currentCecSlugs(registry, new Date(at))], slugs, at);
   }
 });
+
+check('spaces or capitals around a course name raise no false alarm', () => {
+  const registry = { approvals: [{ ...REGISTRY.approvals.find((a) => a.slug === 'approved-a'), slug: ' Approved-A ' }, { slug: 7 }, null] };
+  const approved = currentCecSlugs(registry, NOW);
+  assert.deepEqual([...approved], ['approved-a']);
+  assert.deepEqual(judgeCecList({ slugs: ['Approved-a'], counter: 1, activeTab: 'IICRC CEC', approved }).faults, []);
+});
+
+{
+  // The approval of one course ends at midnight while the list is being read.
+  const registry = {
+    approvals: [{ slug: 'ending', status: 'approved', approvedHours: 1, approvedAt: '2024-01-18', expiresAt: '2027-01-18' }],
+  };
+  const [before, after] = ['2027-01-17T23:59:58Z', '2027-01-18T00:00:01Z'];
+  const read = async (...times) => {
+    let reads = 0;
+    const clock = () => new Date(times.length > 1 ? times.shift() : times[0]);
+    try {
+      const { approved } = await readCecListWithApprovals(async () => ({ slugs: [], reads: (reads += 1) }), registry, clock);
+      return [reads, ...approved];
+    } catch (e) {
+      return [reads, e.message];
+    }
+  };
+  const results = [await read(before, before), await read(after, after), await read(before, after, after, after), await read(before, after, before, after)];
+  check('the CEC list is judged by the approvals in force when it was read', () => {
+    assert.deepEqual(results[0], [1, 'ending']);
+    assert.deepEqual(results[1], [1]);
+    assert.deepEqual(results[2], [2]);
+    assert.match(String(results[3][1]), /within one UTC day/);
+  });
+}
 
 check('a CEC tab listing a class that is not CEC-approved is a fault (GP-676 rule 2)', () => {
   const approved = currentCecSlugs(REGISTRY, NOW);

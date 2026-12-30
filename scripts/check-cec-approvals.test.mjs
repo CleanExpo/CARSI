@@ -46,6 +46,7 @@ const PRIOR = {
   approvedAt: '2023-01-01',
   expiresAt: '2026-01-01',
   iicrcReference: 'REF-0',
+  evidence: 'letter',
 };
 const renewed = (priorPeriods, current = {}) => ({
   version: 1,
@@ -88,6 +89,18 @@ const cases = [
   ['an earlier window with part hours fails', renewed([{ ...PRIOR, approvedHours: 1.5 }]), courses(2), [/priorPeriods\[0\] must record "approvedHours" as a whole number/]],
   ['an earlier window with no hours fails', renewed([{ ...PRIOR, approvedHours: 0 }]), courses(2), [/priorPeriods\[0\] must record "approvedHours" as a whole number/]],
   ['an earlier window with no reference fails', renewed([{ ...PRIOR, iicrcReference: ' ' }]), courses(2), [/priorPeriods\[0\] must record "iicrcReference"/]],
+  ['an earlier window with no evidence fails', renewed([{ ...PRIOR, evidence: undefined }]), courses(2), [/priorPeriods\[0\] must record "evidence"/]],
+  ['an earlier window with a note passes', renewed([{ ...PRIOR, note: 'moved here on renewal' }]), courses(2), []],
+  // A whole entry pasted in is refused even beside a valid earlier window of the same course.
+  ['another course pasted in whole fails', renewed([PRIOR, { ...PRIOR, approvedAt: '2026-01-01', slug: 'other-course', status: 'approved', title: 'Other' }], { approvedAt: '2029-01-01', expiresAt: '2032-01-01' }), courses(2), [/priorPeriods\[1\] must hold only .*not slug, status, title/]],
+  ['this course pasted in whole fails', renewed([{ ...PRIOR, status: 'approved' }]), courses(2), [/priorPeriods\[0\] must hold only .*not status/]],
+  ['an hour figure too large to be exact fails', renewed([{ ...PRIOR, approvedHours: 2 ** 54 }]), courses(2), [/priorPeriods\[0\] must record "approvedHours" as a whole number/]],
+  ['a catalogue figure above the approved one fails', approvedRegistry, courses(3), [/advertises cecHours 3 but the approval on the register is for 2/]],
+  ['a course name with a space after it fails', { approvals: [{ ...approvedRegistry.approvals[0], slug: 'water-damage-restoration ' }] }, courses(2), [/must be in lower case, without spaces/]],
+  ['a course listed twice in the catalogue fails', approvedRegistry, { courses: [...courses(2).courses, { ...courses(2).courses[0], durationHours: 1 }] }, [/lists the course "water-damage-restoration" twice/]],
+  ['an empty catalogue row is explained', approvedRegistry, { courses: [null, ...courses(2).courses] }, [/courses\[0\] needs a "slug"/]],
+  ['a register row that is a list is explained', { approvals: [[]] }, courses(0), [/entry must be an object/]],
+  ['a status that is an object is explained', { approvals: [{ slug: 'water-damage-restoration', status: { toString: null } }] }, courses(0), [/status {"toString":null} invalid/]],
   ['a first approval with no end date fails', renewed(undefined, { expiresAt: undefined }), courses(2), [WINDOW('the current approval')]],
   ['a first approval that ends before it starts fails', renewed(undefined, { expiresAt: '2025-01-01' }), courses(2), [WINDOW('the current approval')]],
 ];
@@ -261,6 +274,21 @@ expect(
     expect(`new approval: ${name} ${problems.length ? 'fails' : 'passes'}`, only(errors, problems), errors.join(' ') || 'nothing refused');
   }
 
+  // Courses share a batch reference, so two may rightly hold the same approval. An earlier period that
+  // this course has never had, and another one has, is a paste.
+  {
+    const batch = { ...first, approvedAt: '2027-02-08', expiresAt: '2027-03-08', iicrcReference: 'BATCH', evidence: 'letter' };
+    const other = { slug: 'course-b', status: 'approved', ...batch };
+    const pasted = { approvals: [...reg(later, [first, batch]).approvals, other] };
+    const known = { approvals: [...reg(first).approvals, other] };
+    const both = { courses: [...long.courses, { slug: 'course-b', durationHours: 2 }] };
+    const said = (next, ...k) => findUnprovenApprovals(next, both, k);
+    expect('new approval: another course\'s approval beside a valid renewal fails', only(said(pasted, known), [/is the approval recorded for "course-b"/]), said(pasted, known).join(' '));
+    expect('new approval: the same when only the served register holds the owner', only(said({ approvals: [pasted.approvals[0]] }, known), [/is the approval recorded for "course-b"/]));
+    const sameBatch = { approvals: [...reg({ ...batch }).approvals, other] };
+    expect('new approval: two courses approved in one batch pass', only(said(sameBatch, waiting), []), said(sameBatch, waiting).join(' '));
+  }
+
   // An early end and a new approval may not wait on the same release.
   const BOTH = /ends one approval early and adds another/;
   const early = { ...first, expiresAt: '2027-01-03' };
@@ -285,8 +313,8 @@ expect(
   const origin = join(dir, 'origin');
   const REGISTER = 'data/seed/cec-approvals.json';
   const CATALOGUE = 'data/seed/courses-catalog.json';
-  const window = { approvedHours: 1, approvedAt: '2024-01-18', expiresAt: '2027-01-18', iicrcReference: 'R1' };
-  const active = { approvals: [{ slug: 'course-x', status: 'approved', evidence: 'list', ...window }] };
+  const window = { approvedHours: 1, approvedAt: '2024-01-18', expiresAt: '2027-01-18', iicrcReference: 'R1', evidence: 'list' };
+  const active = { approvals: [{ slug: 'course-x', status: 'approved', ...window }] };
   const hold = (expiresAt, changes = {}) => ({
     approvals: [
       { slug: 'course-x', status: 'not_submitted', approvedHours: null, priorPeriods: [{ ...window, expiresAt, ...changes }] },
@@ -303,6 +331,8 @@ expect(
     recursive: true,
     filter: (from) => from === here || /(check-cec-approvals\.mjs|[\\/]lib|is-entry-point\.mjs|cec-release-record\.mjs)$/.test(from),
   });
+  mkdirSync(join(origin, 'src/lib/seed'), { recursive: true });
+  cpSync(join(here, '../src/lib/seed/cec-windows.mjs'), join(origin, 'src/lib/seed/cec-windows.mjs'));
   let clock = Date.parse('2026-12-20T00:00:00Z') / 1000;
   const commit = (register, repo = origin) => {
     mkdirSync(join(repo, 'data/seed'), { recursive: true });
@@ -335,12 +365,16 @@ globalThis.fetch = async (url, init = {}) => {
   if (u.host !== 'api.github.com' || !f.runs) return json({}, 500);
   if (f.tokenRefused && init.headers.authorization) return json({}, 403);
   const jobs = /runs\\/(\\d+)\\/jobs$/.exec(u.pathname);
-  if (jobs) return json({ jobs: f.runs[jobs[1]].jobs.map(([name, conclusion]) => ({ name, conclusion })) });
+  if (jobs) {
+    const list = f.runs[jobs[1]].jobs.map(([name, conclusion], id) => ({ id, name, conclusion }));
+    const [p, n] = [Number(u.searchParams.get('page')), f.jobPageSize ?? 100];
+    return json({ total_count: list.length, jobs: list.slice((p - 1) * n, p * n) });
+  }
   const from = Real.parse(u.searchParams.get('created').slice(2));
-  const all = f.runs.map((r, id) => ({ id, ...r })).filter((r) => Real.parse(r.at) >= from);
-  const page = Number(u.searchParams.get('page'));
+  const all = f.runs.map((r, id) => ({ id, created_at: r.at, updated_at: r.ended ?? r.at, ...r })).filter((r) => Real.parse(r.at) >= from);
+  const page = f.samePage ? 1 : Number(u.searchParams.get('page'));
   const size = f.pageSize ?? 100;
-  return json({ total_count: all.length, workflow_runs: all.slice((page - 1) * size, page * size) });
+  return json({ total_count: f.total ?? all.length, workflow_runs: all.slice((page - 1) * size, page * size) });
 };
 `
   );
@@ -500,7 +534,7 @@ globalThis.fetch = async (url, init = {}) => {
   both('a hold and a renewal in one change', renewed('2027-01-03'), facts, [/ends one approval early and adds another/]);
   const withY = (y) => ({ approvals: [...active.approvals, { slug: 'course-y', ...y }] });
   both('a first approval', withY(renewal), facts, []);
-  both('a period pasted onto a course never approved', withY({ status: 'submitted', approvedHours: null, priorPeriods: [{ ...window, approvedAt: '2026-09-01' }] }), facts, [/never been approved/, /own "evidence"/]);
+  both('a period pasted onto a course never approved', withY({ status: 'submitted', approvedHours: null, priorPeriods: [{ ...window, approvedAt: '2026-09-01' }] }), facts, [/never been approved/]);
   // Main lost a course's record that live still has. Putting it back is not a new approval.
   const kept = commit(withY({ status: 'submitted', approvedHours: null, priorPeriods: [{ ...window, approvedAt: '2026-09-01' }] }));
   commit(active);
@@ -559,6 +593,75 @@ globalThis.fetch = async (url, init = {}) => {
   both('Y dropped while a build from outside main has it live', active, { ...facts, live: offMain, runs: [] }, [Y('2029-09-01')]);
 
   both('one approval continued under the same reference', { approvals: [{ slug: 'course-x', status: 'not_submitted', approvedHours: null, priorPeriods: [window, { ...window, approvedAt: '2027-01-18', expiresAt: '2027-02-08', evidence: 'x' }] }] }, facts, [/uses the reference of another approval/]);
+
+
+  // ---- What learners were really given (Codex review of 43270360).
+  git(origin, 'reset', '--quiet', '--hard', before);
+  const NOTHING_CHANGED = /every approval is the same as on main \([a-f0-9]{8}\)/;
+  const RAN = '2026-12-27T00:00:00Z';
+  // A build started by hand from outside main gave learners Y's credit and was then rolled back. Main
+  // never held Y, so nothing main has held disagrees with a register that lacks it.
+  const byHand = commit(withY(early));
+  git(origin, 'reset', '--quiet', '--hard', before);
+  const afterByHand = { live: before, deployments: [FIRST, deployment(byHand, 'SUPERSEDED', RAN), deployment(before, 'ACTIVE', '2026-12-27T01:00:00Z')] };
+  ship('Y missing after a build by hand gave it', active, NOW, afterByHand, [Y('2029-09-01')]);
+  ship('Y recorded after a build by hand gave it', withY(early), NOW, afterByHand, [], /1 course\(s\) differ from main .*allowed: course-y/);
+  ship('Y missing when that build failed', active, NOW, { live: before, deployments: [FIRST, deployment(byHand, 'ERROR', RAN)] }, [], NOTHING_CHANGED);
+  both('Y missing after a release from outside main gave it', active, { ...facts, runs: [run(byHand, 'success')] }, [Y('2029-09-01')]);
+  // A build nobody can read is said out loud. It blocks a change, not a release that changes nothing.
+  const lost = deployment('f'.repeat(40), 'SUPERSEDED', RAN);
+  ship('nothing changed beside a build that cannot be read', active, NOW, { live: before, deployments: [FIRST, lost] }, [], /release record not compared.*1 release\(s\) we cannot read/);
+  ship('nothing changed and no list', active, NOW, { live: before, deployments: null }, [], /release record not compared.*could not be read/);
+
+  // A build still on its way is protected, but nobody has been given what it holds.
+  const waitingHold = commit(hold('2026-12-29'));
+  for (const phase of ['PENDING_BUILD', 'BUILDING', 'DEPLOYING', 'UNKNOWN', undefined]) {
+    ship(`an overdue hold that is ${phase}`, hold('2026-12-29'), NOW, { live: before, deployments: [FIRST, deployment(waitingHold, phase)] }, [LOST('2027-01-18')]);
+  }
+  ship('an overdue hold on its way, live unknown', hold('2026-12-29'), NOW, { live: '', deployments: [{ ...FIRST, createdAt: '2026-12-01T00:00:00Z' }, deployment(before, 'SUPERSEDED', '2026-12-20T05:00:00Z'), deployment(waitingHold, 'DEPLOYING')] }, [LOST('2027-01-18')]);
+  git(origin, 'reset', '--quiet', '--hard', before);
+  const yApproved = commit(withY(early));
+  const yWaiting = commit(heldY('2027-01-02'));
+  const yRan = deployment(yApproved, 'ACTIVE', yLive);
+  ship('a renewal of Y while its hold is on its way', heldY('2027-01-02', next), NOW, { live: yApproved, deployments: [FIRST, yRan, deployment(yWaiting, 'DEPLOYING', yHold)] }, [TOGETHER]);
+
+  // The first approval of Y reached main and its release failed, so it excuses nothing that follows.
+  git(origin, 'reset', '--quiet', '--hard', before);
+  const never = commit(withY(early));
+  const neverRan = { live: before, deployments: [FIRST, deployment(never, 'ERROR', RAN)] };
+  const backdated = withY({ ...early, approvedAt: '2026-06-01' });
+  const EARLY = /"course-y": the new approval of .* starts before 2026-08-27/;
+  ship('a failed first approval corrected to an old start', backdated, NOW, neverRan, [EARLY]);
+  both('the same, before release', backdated, { ...facts, runs: [run(before, 'success'), run(never, 'failure')] }, [EARLY]);
+  ship('a failed first approval released again', withY(early), NOW, neverRan, []);
+  ship('a failed first approval corrected to a later start', withY({ ...early, approvedAt: '2026-10-01' }), NOW, neverRan, [], /1 version\(s\) main has held were left out/);
+  ship('a failed first approval turned into an earlier period', heldY(early.expiresAt), NOW, neverRan, [/earlier period of a course that has never been approved/]);
+  git(origin, 'reset', '--quiet', '--hard', before);
+  const tooLong = commit(withY({ ...next, priorPeriods: [{ ...period, approvedHours: 3 }] }));
+  ship('an earlier period with too many hours, from a release that failed', withY({ ...next, priorPeriods: [{ ...period, approvedHours: 3 }] }), NOW, { live: before, deployments: [FIRST, deployment(tooLong, 'ERROR', RAN)] }, [/more hours than the course is long \(1\)/]);
+
+  // A record that is not what it should be proves nothing.
+  git(origin, 'reset', '--quiet', '--hard', before);
+  const moved = commit(hold('2026-12-29'));
+  const movedAt = clock;
+  const correct = hold('2027-01-02');
+  for (const createdAt of [0, 1766000000000, '2026-12-20', '2026-13-40T00:00:00Z']) {
+    ship(`a deployment dated ${createdAt}`, correct, NOW, { live: before, deployments: [{ ...FIRST, createdAt }, deployment(moved, 'ERROR')] }, [UNSHOWN('2026-12-29', 'could not be read')]);
+  }
+  const record = (changes) => ({ now: NOW, live: before, runs: [run(before, 'success'), run(moved, 'failure')], ...changes });
+  const once = (name, changes, problems, says) => check(name, cli('pull_request', correct, record(changes)), problems, says);
+  once('GitHub lists the failed hold', {}, []);
+  once('GitHub counts fewer than no runs', { total: -1 }, [UNSHOWN('2026-12-29', 'could not be read')]);
+  once('GitHub counts more runs than it lists', { total: 3 }, [UNSHOWN('2026-12-29', 'incomplete')]);
+  once('GitHub sends the first page twice', { pageSize: 1, samePage: true }, [UNSHOWN('2026-12-29', 'incomplete')]);
+  once('GitHub gives a run no date', { runs: [run(moved, 'success', { created_at: null })] }, [UNSHOWN('2026-12-29', 'could not be read')]);
+  once('the deploy job is on the second page of jobs', { jobPageSize: 1, runs: [run(moved, 'success', { jobs: [['Another job', 'success'], [DEPLOY, 'success']] })] }, [LOST('2026-12-29')]);
+  // A run started by hand releases what main holds when it gets there, not when it was started.
+  const minutes = (n) => new Date((movedAt + n * 60) * 1000).toISOString();
+  const manual = { display_title: 'Deploy Production for main (manual)', head_sha: before };
+  once('main took the hold while a release by hand ran', { runs: [run(before, 'success', { ...manual, at: minutes(-5), ended: minutes(20) })] }, [LOST('2026-12-29')]);
+  once('main took the hold after a release by hand ended', { runs: [run(before, 'success', { ...manual, at: minutes(-25), ended: minutes(-5) })] }, []);
+  git(origin, 'reset', '--quiet', '--hard', before);
 
   // On a work machine nothing is asked of the network unless --live is given.
   commit(hold('2026-12-29'));

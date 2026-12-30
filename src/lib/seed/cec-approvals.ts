@@ -48,6 +48,9 @@ export interface CecApprovalPeriod {
   approvedAt: string;
   expiresAt: string;
   iicrcReference: string;
+  /** Where the proof of this approval lives. `check:cec` requires it. */
+  evidence?: string | null;
+  note?: string | null;
 }
 
 interface CecApprovalsFile {

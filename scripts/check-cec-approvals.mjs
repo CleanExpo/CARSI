@@ -27,27 +27,27 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isCalendarDate, isCecHours, slugKey } from '../src/lib/seed/cec-windows.mjs';
 import {
   lookBackFrom,
   readReleaseRecord,
   registerAt,
+  registerVersion,
   registersOnMain,
-  servedByDigitalOcean,
-  servedByGitHub,
+  releasesOnDigitalOcean,
+  releasesOnGitHub,
 } from './lib/cec-release-record.mjs';
 import { isEntryPoint } from './lib/is-entry-point.mjs';
 
-/**
- * "YYYY-MM-DD" and a real day. A time without a zone means a different moment on each machine, and
- * 30 February silently becomes 2 March; either would move the end of an approval.
- */
-function isCalendarDate(value) {
-  if (typeof value !== 'string' || !/^\d{4}-\d\d-\d\d$/.test(value)) return false;
-  const at = new Date(`${value}T00:00:00Z`);
-  return !Number.isNaN(at.getTime()) && at.toISOString().startsWith(value);
-}
-
 const VALID_STATUSES = ['approved', 'submitted', 'not_submitted'];
+
+/**
+ * What an earlier approval may record. Anything else, a slug or a status above all, means that a
+ * whole entry was pasted in, perhaps another course's.
+ */
+const PERIOD_FIELDS = ['approvedHours', 'approvedAt', 'expiresAt', 'iicrcReference', 'evidence', 'note'];
+
+const isRecord = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
 
 /**
  * Validate a parsed registry against a parsed catalogue. Pure (no I/O, no process.exit) so it
@@ -63,7 +63,18 @@ export function validateCecApprovals(registry, catalog) {
   }
 
   const courses = Array.isArray(catalog?.courses) ? catalog.courses : [];
-  const catalogBySlug = new Map(courses.map((c) => [c.slug, c]));
+  const catalogBySlug = new Map();
+  courses.forEach((course, i) => {
+    const slug = course?.slug;
+    if (typeof slug !== 'string' || !slug || slug !== slugKey(slug)) {
+      fail(`courses-catalog.json courses[${i}] needs a "slug" in lower case, without spaces around it.`);
+    } else if (catalogBySlug.has(slug)) {
+      // Two rows could give two lengths, and only one of them would be compared with the hours.
+      fail(`courses-catalog.json lists the course "${slug}" twice.`);
+    } else {
+      catalogBySlug.set(slug, course);
+    }
+  });
   if (catalogBySlug.size === 0) {
     fail('courses catalog has no courses; cannot validate registry slugs.');
     return { errors, approvedCount: 0 };
@@ -99,12 +110,23 @@ export function validateCecApprovals(registry, catalog) {
     };
     priorPeriods.forEach((period, n) => {
       const name = `priorPeriods[${n}]`;
+      const extra = isRecord(period) ? Object.keys(period).filter((k) => !PERIOD_FIELDS.includes(k)) : [];
+      if (extra.length > 0) {
+        fail(
+          `${label}: ${name} must hold only ${PERIOD_FIELDS.join(', ')}, not ${extra.join(', ')}. ` +
+            'Copy those fields of this course\'s own approval, never a whole entry.'
+        );
+        return;
+      }
       checkWindow(period, name);
-      if (!Number.isInteger(period?.approvedHours) || period.approvedHours < 1) {
+      if (!isCecHours(period?.approvedHours)) {
         fail(`${label}: ${name} must record "approvedHours" as a whole number of 1 or more.`);
       }
       if (typeof period?.iicrcReference !== 'string' || !period.iicrcReference.trim()) {
         fail(`${label}: ${name} must record "iicrcReference".`);
+      }
+      if (typeof period?.evidence !== 'string' || !period.evidence.trim()) {
+        fail(`${label}: ${name} must record "evidence" (where the approval proof lives).`);
       }
     });
     if (entry.status === 'approved') checkWindow(entry, 'the current approval');
@@ -112,9 +134,9 @@ export function validateCecApprovals(registry, catalog) {
 
   const seen = new Set();
   registry.approvals.forEach((entry, i) => {
-    const label = `approvals[${i}]${entry?.slug ? ` (${entry.slug})` : ''}`;
+    const label = `approvals[${i}]${typeof entry?.slug === 'string' ? ` (${entry.slug})` : ''}`;
 
-    if (typeof entry !== 'object' || entry === null) {
+    if (!isRecord(entry)) {
       fail(`${label}: entry must be an object.`);
       return;
     }
@@ -123,6 +145,9 @@ export function validateCecApprovals(registry, catalog) {
       return;
     }
     const slug = entry.slug.trim();
+    if (entry.slug !== slugKey(entry.slug)) {
+      fail(`${label}: "slug" must be in lower case, without spaces around it.`);
+    }
     if (seen.has(slug.toLowerCase())) {
       fail(`${label}: duplicate entry for slug "${slug}".`);
     }
@@ -135,7 +160,7 @@ export function validateCecApprovals(registry, catalog) {
 
     if (!VALID_STATUSES.includes(entry.status)) {
       fail(
-        `${label}: status "${entry.status}" invalid — must be one of ${VALID_STATUSES.join(' | ')}.`
+        `${label}: status ${JSON.stringify(entry.status)} invalid — must be one of ${VALID_STATUSES.join(' | ')}.`
       );
       return;
     }
@@ -147,9 +172,9 @@ export function validateCecApprovals(registry, catalog) {
       if (typeof hours !== 'number' || !Number.isFinite(hours)) {
         fail(`${label}: approved entry must record numeric "approvedHours".`);
       } else {
-        if (!Number.isInteger(hours)) {
+        if (!Number.isSafeInteger(hours)) {
           fail(
-            `${label}: approvedHours ${hours} is fractional — 1 CEC = 1 whole educational hour (iicrc.org).`
+            `${label}: approvedHours ${hours} is not a whole number — 1 CEC = 1 whole educational hour (iicrc.org).`
           );
         }
         if (hours < 1) {
@@ -175,7 +200,7 @@ export function validateCecApprovals(registry, catalog) {
       !(typeof entry.approvedHours === 'number' && entry.approvedHours === 0)
     ) {
       fail(
-        `${label}: status "${entry.status}" must not carry approvedHours (${entry.approvedHours}) — hours are recorded only on approval.`
+        `${label}: status "${entry.status}" must not carry approvedHours (${JSON.stringify(entry.approvedHours)}) — hours are recorded only on approval.`
       );
     }
   });
@@ -185,10 +210,8 @@ export function validateCecApprovals(registry, catalog) {
   // would be parsed to a positive by resolveCatalogCecHours (parseFloat), so a non-number is a
   // hazard and is rejected. Every finite positive value MUST have an `approved` registry entry,
   // so an unapproved positive can never exist in the catalogue for the resolver to surface.
-  const approvedSlugs = new Set(
-    registry.approvals
-      .filter((e) => e && e.status === 'approved' && typeof e.slug === 'string')
-      .map((e) => e.slug.trim().toLowerCase())
+  const approvedHours = new Map(
+    registry.approvals.filter((e) => e?.status === 'approved').map((e) => [slugKey(e.slug), e.approvedHours])
   );
   for (const course of courses) {
     const hours = course?.cecHours;
@@ -206,7 +229,13 @@ export function validateCecApprovals(registry, catalog) {
       fail(`courses-catalog.json course "${slug}" has cecHours ${hours}, not a whole number of 0 or more.`);
       continue;
     }
-    if (hours > 0 && (!slug || !approvedSlugs.has(slug.toLowerCase()))) {
+    const approved = approvedHours.get(slugKey(slug));
+    if (hours > 0 && slug && approvedHours.has(slugKey(slug)) && hours !== approved) {
+      fail(
+        `courses-catalog.json course "${slug}" advertises cecHours ${hours} but the approval on the ` +
+          `register is for ${JSON.stringify(approved)}.`
+      );
+    } else if (hours > 0 && (!slug || !approvedHours.has(slugKey(slug)))) {
       fail(
         `courses-catalog.json course "${slug || '(no slug)'}" advertises cecHours ${hours} but has no ` +
           `approved registry entry — CEC hours require a founder-confirmed IICRC approval in ` +
@@ -219,20 +248,23 @@ export function validateCecApprovals(registry, catalog) {
   return { errors, approvedCount };
 }
 
-/** Every approval window on an entry, as recorded: earlier ones, then the current one if approved. */
+/**
+ * Every approval window on an entry, as recorded: earlier ones, then the current one if approved.
+ * One the site cannot read gave nobody credit, so it is left out (cecCreditWindows).
+ */
 function recordedWindows(entry) {
-  const prior = (Array.isArray(entry?.priorPeriods) ? entry.priorPeriods : []).filter(Boolean);
-  return entry?.status === 'approved' ? [...prior, entry] : prior;
+  const prior = Array.isArray(entry?.priorPeriods) ? entry.priorPeriods : [];
+  return [...prior, ...(entry?.status === 'approved' ? [entry] : [])].filter(
+    (w) => isCecHours(w?.approvedHours) && isCalendarDate(w.approvedAt) && isCalendarDate(w.expiresAt)
+  );
 }
 
-const norm = (slug) =>
-  String(slug ?? '')
-    .trim()
-    .toLowerCase();
 /** Course slug to its entry. Anything that is not a register gives an empty map. */
 const bySlug = (registry) =>
   new Map(
-    (Array.isArray(registry?.approvals) ? registry.approvals : []).map((e) => [norm(e?.slug), e])
+    (Array.isArray(registry?.approvals) ? registry.approvals : [])
+      .filter((e) => slugKey(e?.slug))
+      .map((e) => [slugKey(e.slug), e])
   );
 /** Two records of one approval: only its end may differ. */
 const sameApproval = (a, b) =>
@@ -244,8 +276,9 @@ const windowText = (w) =>
   `${w.approvedHours} hour(s), ${w.approvedAt} to ${w.expiresAt}, reference "${w.iicrcReference}"`;
 
 /**
- * The end learners are given now for this approval: the first register that holds it, live first and
- * then the newest served. Undefined when none does.
+ * The end learners are given now for this approval: the first of the `current` registers that holds
+ * it, live first and then the newest that was served. Undefined when none does. A build that is still
+ * on its way is never one of them: what it holds is protected, but nobody has been given it yet.
  */
 const endNow = (current, slug, window) =>
   current
@@ -324,17 +357,21 @@ export function findHoldWithNewApproval(past, registry, current = []) {
   return errors;
 }
 
-/** Certificates from before a first approval older than this keep its hours (course-cec-hours.ts). */
+/** The day the founder's original list became the register. Nothing it holds starts later than 2025. */
 const ORIGINAL_LIST_RECORDED = '2026-08-27';
 
 /**
- * Approvals on the register that none of the `known` registers (main and served) hold for that course.
+ * Approvals on the register that none of the `known` registers hold for that course. `known` is
+ * what learners have been given, not what main has held: an approval whose release failed was never
+ * settled, and may not excuse a corrected version of itself from these checks.
  * Each one grants credit, so each needs its own proof: evidence, a reference no other approval of
  * the course uses (two rows under one reference are one approval made longer), and hours the course
  * is long enough for.
  */
 export function findUnprovenApprovals(registry, catalog, known) {
-  const courses = new Map((catalog?.courses ?? []).map((c) => [norm(c?.slug), c]));
+  const courses = new Map(
+    (Array.isArray(catalog?.courses) ? catalog.courses : []).map((c) => [slugKey(c?.slug), c])
+  );
   const errors = [];
   for (const [slug, entry] of bySlug(registry)) {
     const old = known.flatMap((k) => recordedWindows(bySlug(k).get(slug)));
@@ -348,15 +385,28 @@ export function findUnprovenApprovals(registry, catalog, known) {
       }
       if (old.length === 0 && w.approvedAt < ORIGINAL_LIST_RECORDED) {
         fail(
-          `starts before ${ORIGINAL_LIST_RECORDED}, so certificates from before it would gain its ` +
-            'hours. Change resolveCourseCredit to prevent that before recording it.'
+          `starts before ${ORIGINAL_LIST_RECORDED}, when the founder's list was recorded, and is not ` +
+            'on that list. Check its start date.'
         );
       }
       if (earlier && (typeof w.evidence !== 'string' || !w.evidence.trim())) {
         fail('must record its own "evidence" (where the approval proof lives).');
       }
-      const reference = norm(w.iicrcReference);
-      if (windows.some((o) => o !== w && norm(o.iicrcReference) === reference)) {
+      // The IICRC approves courses in batches under one reference, so two courses can rightly share
+      // one. An earlier period nobody has seen on this course is different: it looks like a paste.
+      const owner = earlier
+        ? [registry, ...known]
+            .flatMap((r) => [...bySlug(r)])
+            .find(([other, e]) => other !== slug && recordedWindows(e).some((o) => sameApproval(o, w)))
+        : null;
+      if (owner) {
+        fail(
+          `is the approval recorded for "${owner[0]}". If the IICRC approved both courses, record it ` +
+            'as the current approval first and release that.'
+        );
+      }
+      const reference = slugKey(w.iicrcReference);
+      if (windows.some((o) => o !== w && slugKey(o.iicrcReference) === reference)) {
         fail('uses the reference of another approval of this course. A new approval has its own.');
       }
       const duration = courses.get(slug)?.durationHours;
@@ -368,6 +418,13 @@ export function findUnprovenApprovals(registry, catalog, known) {
     }
   }
   return errors;
+}
+
+/** The courses whose approvals differ between two registers, sorted. */
+export function changedApprovals(a, b) {
+  const text = (registry, slug) => recordedWindows(bySlug(registry).get(slug)).map(windowText).join('; ');
+  const slugs = new Set([...bySlug(a).keys(), ...bySlug(b).keys()]);
+  return [...slugs].filter((slug) => text(a, slug) !== text(b, slug)).sort();
 }
 
 /**
@@ -395,14 +452,18 @@ export async function readLiveRegistry(root, path, get = fetch, known = null) {
  * Compares the register with every register learners may have been served, by one pair of rules.
  *
  * "Live" alone is not enough: after a rollback it is an older build, without a hold or an approval
- * that learners were already given. Nor is the parent commit: its release may have failed. So the
- * register is first compared with everything main has ever held, as if all of it had been served.
- * Only when that finds a problem is the record of releases read, to leave out what never was.
+ * that learners were already given. Nor is main: a build started by hand may have served a register
+ * main never held, and a release from main may have failed. So the register is first compared with
+ * everything main has ever held, as if all of it had been served, and with everything the record of
+ * releases says was served or may have been. Only when that finds a problem is the same record used
+ * to leave out what never was.
  *
  * Nothing here sets a problem aside for any other reason. No record, or one that cannot be read or
  * is too short, proves nothing, so the change is refused, even when it matches the live register:
  * after a rollback that register can lack an approval learners were given. The way back from a bad
  * release is to roll back the code and keep the register.
+ *
+ * `summary` says what was found, for the line printed when nothing is wrong.
  */
 export async function checkCecHistory({
   root,
@@ -420,19 +481,12 @@ export async function checkCecHistory({
     main = registersOnMain(root, path, Boolean(env.CI));
   } catch {
     const problem = 'cannot read the register on main, so past approvals are unchecked.';
-    if (env.CI) return { errors: [problem], notes, baseRef: null };
-    return { errors: [], notes: [`⚠ ${problem} CI checks them.`], baseRef: null };
+    if (env.CI) return { errors: [problem], notes, summary: '' };
+    return { errors: [], notes: [`⚠ ${problem} CI checks them.`], summary: 'past approvals unchecked' };
   }
-  const { base, versions } = main;
+  const { head, base, versions } = main;
   const record = env.CEC_RELEASE_RECORD ? (readReleaseRecord(env.CEC_RELEASE_RECORD) ?? {}) : null;
   const live = askLive ? await readLiveRegistry(root, path, get, record?.live) : null;
-  const judge = (past, current) => [
-    ...findChangedCecHistory(past, registry, now, current),
-    ...findHoldWithNewApproval(past, registry, current),
-  ];
-  const unique = (past, current) => [...new Set(past.flatMap((p) => judge(p, current)))];
-  let served = [live?.registry ?? (askLive ? null : base.registry)].filter(Boolean);
-  let errors = unique([...served, ...versions.map((v) => v.registry)], served);
   if (live) {
     notes.push(`Compared with the register live now (${live.ref}).`);
   } else if (askLive) {
@@ -440,19 +494,85 @@ export async function checkCecHistory({
       '::warning title=CEC live register not compared::The live site did not report a readable commit, so the register was compared with everything main has held.'
     );
   }
-  if (errors.length > 0 && !askLive) {
+
+  /** The record of releases, or why there is none. Each release is given the register it ran. */
+  let releases = { rows: [], reaches: () => false };
+  let noRecord = null;
+  if (askLive) {
+    try {
+      releases = record
+        ? releasesOnDigitalOcean(record)
+        : await releasesOnGitHub({
+            since: lookBackFrom(Math.min(now.getTime(), ...versions.map((v) => v.at))),
+            get,
+            token: env.GH_TOKEN,
+            versionOf: (commit) => registerVersion(root, path, commit),
+            versions,
+          });
+    } catch (err) {
+      noRecord = err;
+    }
+  }
+  const read = new Map();
+  const ran = releases.rows
+    .filter((row) => row.fate === 'live' || row.fate === 'maybe')
+    .map((row) => {
+      if (row.commit && !read.has(row.commit)) {
+        let found = null;
+        try {
+          if (registerVersion(root, path, row.commit) === null) found = { registry: null };
+          else found = { registry: registerAt(root, path, row.commit) };
+        } catch {
+          // Left as null: `commit` is named, and what it held cannot be read.
+        }
+        read.set(row.commit, found);
+      }
+      return { ...row, held: row.commit ? read.get(row.commit) : null };
+    });
+  const registersOf = (rows) => rows.map((row) => row.held?.registry).filter(Boolean);
+  // `given` is what learners have been given, live first. `served` adds what they may be given yet.
+  const given = [
+    live?.registry ?? (askLive ? null : base.registry),
+    ...registersOf(ran.filter((row) => row.fate === 'live')),
+  ].filter(Boolean);
+  const served = [...given, ...registersOf(ran)];
+
+  const judge = (past) => [
+    ...findChangedCecHistory(past, registry, now, given),
+    ...findHoldWithNewApproval(past, registry, given),
+  ];
+  const unique = (past) => [...new Set([...new Set(past)].flatMap(judge))];
+  const doubtful = versions.filter((v) => judge(v.registry).length > 0);
+  let errors = unique([...served, ...versions.map((v) => v.registry)]);
+  let leftOut = 0;
+  const unread = new Set(ran.filter((row) => !row.held).map((row) => row.commit ?? 'one with no commit'));
+  if (errors.length === 0 && (noRecord || unread.size > 0)) {
+    const why = noRecord ? noRecord.message.split('\n')[0] : `it names ${unread.size} release(s) we cannot read`;
+    notes.push(
+      `::warning title=CEC release record not compared::Nothing main has held is contradicted, but a build started by hand from outside main could not be ruled out: ${why}.`
+    );
+  } else if (errors.length > 0 && !askLive) {
     notes.push(
       'The live site was not asked. If this corrects a change that never went live, run it again with --live, or let the pull request check it.'
     );
   } else if (errors.length > 0) {
-    const doubtful = versions.filter((v) => judge(v.registry, served).length > 0);
     try {
       const since = lookBackFrom(Math.min(now.getTime(), ...doubtful.map((v) => v.at)));
-      const { commits, unsettled } = record
-        ? servedByDigitalOcean(record, since)
-        : await servedByGitHub(since, get, env.GH_TOKEN);
-      served = [...served, ...commits.map((commit) => registerAt(root, path, commit))];
-      errors = unique(served, served);
+      if (noRecord) throw noRecord;
+      if (!releases.reaches(since)) {
+        throw new Error("DigitalOcean's list of deployments does not go back far enough");
+      }
+      const recent = ran.filter((row) => row.at >= since);
+      if (recent.some((row) => !row.commit)) {
+        throw new Error('the record lists a release without saying which commit it ran');
+      }
+      if (recent.some((row) => !row.held)) {
+        throw new Error('the record lists a release whose register cannot be read');
+      }
+      errors = unique(served);
+      const kept = new Set(served.map((r) => JSON.stringify(r)));
+      leftOut = doubtful.filter((v) => !kept.has(JSON.stringify(v.registry))).length;
+      const unsettled = releases.rows.filter((row) => row.fate === 'unsettled' && row.at >= since);
       if (unsettled.length > 0) {
         notes.push(
           `::warning title=CEC release record incomplete::${unsettled.length} release(s) since then failed, and GitHub cannot say whether they were live. The release job reads DigitalOcean's own record and decides.`
@@ -464,8 +584,25 @@ export async function checkCecHistory({
     }
   }
   // A window that was changed also looks like a new one, so these wait until the old ones are right.
-  if (errors.length === 0) errors = findUnprovenApprovals(registry, catalog, [base.registry, ...served]);
-  return { errors, notes, baseRef: base.ref };
+  if (errors.length === 0) {
+    // Main's own versions excuse nothing once the record can say which of them learners were given.
+    // The first version always does: it is the founder's list, from before the record was read.
+    const untold = versions.filter(
+      (v, i) =>
+        v.commit !== head &&
+        (i === versions.length - 1 || !askLive || noRecord || !releases.reaches(lookBackFrom(v.at)))
+    );
+    errors = findUnprovenApprovals(registry, catalog, [...given, ...untold.map((v) => v.registry)]);
+  }
+  const changed = changedApprovals(base.registry, registry);
+  const summary =
+    (changed.length === 0
+      ? `every approval is the same as on main (${base.ref})`
+      : `${changed.length} course(s) differ from main (${base.ref}) in a way that is allowed: ${changed.join(', ')}`) +
+    (leftOut > 0
+      ? `; ${leftOut} version(s) main has held were left out, because the record does not show them live`
+      : '');
+  return { errors, notes, summary };
 }
 
 /**
@@ -526,7 +663,7 @@ if (isEntryPoint(import.meta.url)) {
   if (registry?.approvals?.length === 0) {
     errors.push('the register has no entries, so there was nothing to check.');
   }
-  let baseRef = null;
+  let summary = '';
   if (errors.length === 0) {
     const history = await checkCecHistory({
       root: ROOT,
@@ -537,7 +674,7 @@ if (isEntryPoint(import.meta.url)) {
     });
     errors.push(...history.errors);
     for (const note of history.notes) console.log(note);
-    baseRef = history.baseRef;
+    summary = history.summary;
   } else {
     console.log('Past approvals are compared once the problems below are fixed.');
   }
@@ -564,7 +701,7 @@ if (isEntryPoint(import.meta.url)) {
   const total = registry.approvals.length;
   console.log(
     `✓ CEC approvals registry valid — ${total} entr${total === 1 ? 'y' : 'ies'} (${approvedCount} approved)` +
-      (baseRef ? `; every past approval matches ${baseRef}.` : '.')
+      (summary ? `; ${summary}.` : '.')
   );
   process.exit(0);
 }

@@ -3,11 +3,15 @@ import { type CertificateDay, certificateDay } from '@/lib/certificate/certifica
 import { isCecExcludedSlug } from '@/lib/seed/cec-professional-assignments';
 import {
   type CecApprovalEntry,
+  type CecCreditWindow,
   cecCreditWindows,
   cecWindowCovering,
   getApprovedCecHours,
   getCecApprovalEntries,
 } from '@/lib/seed/cec-approvals';
+
+// The founder's list as it was recorded on 27/08/2026, kept unchanged. See `isOriginalApproval`.
+import originalList from '../../../config/fixtures/cec-approvals-2026-08-27.json';
 
 /** Course fields used to resolve IICRC CEC hours for certificates and credentials. */
 export type LmsCourseCecSource = {
@@ -83,8 +87,21 @@ export type CourseCredit = {
   rule: CourseCreditRule;
 };
 
-/** The day the founder's list of existing approvals became the register. Its newest starts in 2025. */
-const ORIGINAL_LIST_RECORDED = Date.parse('2026-08-27');
+/**
+ * True when this is the approval the founder's original list records for this course: same start,
+ * hours and reference (its end may since have come forward). A date alone is not enough. An approval
+ * recorded later with an early start date would otherwise give credit on certificates issued before
+ * anybody had applied for it.
+ */
+function isOriginalApproval(slug: string, window: CecCreditWindow): boolean {
+  return originalList.approvals.some(
+    (o) =>
+      o.slug === slug &&
+      o.approvedAt === window.approvedAt &&
+      o.approvedHours === window.approvedHours &&
+      o.iicrcReference === window.iicrcReference
+  );
+}
 
 /**
  * THE ONE PLACE a learner's CEC credit is decided: which date counts, how many hours, and why.
@@ -144,7 +161,7 @@ export function resolveCourseCredit({
   if (
     use === 'certificate' &&
     first &&
-    first.from < ORIGINAL_LIST_RECORDED &&
+    isOriginalApproval(key, first) &&
     completedOn.getTime() < first.from
   ) {
     return { ...credit, earnedHours: first.approvedHours, rule: 'before-register' };

@@ -175,6 +175,7 @@ jobs:
           sparse-checkout: |
             scripts
             data/seed
+            src/lib/seed
           persist-credentials: false
 
       - name: Deploy main, cancelling it before it goes live if it is not the checked commit
@@ -189,13 +190,17 @@ jobs:
           set -euo pipefail
           # Main may have moved while the checks were read; DigitalOcean would build the newer,
           # unchecked head. Refuse before asking for a build.
-          main_now=$(gh api "repos/${GITHUB_REPOSITORY}/commits/main" --jq .sha)
-          if [ "$main_now" != "$SHA" ]; then
-            msg="NOT DEPLOYED: main moved to $main_now after $SHA was checked. Nothing was sent to DigitalOcean; $main_now deploys when its own CI run completes."
-            echo "### $msg" >> "$GITHUB_STEP_SUMMARY"
-            echo "::error::$msg"
-            exit 1
-          fi
+          refuse_if_main_moved() {
+            local main_now msg
+            main_now=$(gh api "repos/${GITHUB_REPOSITORY}/commits/main" --jq .sha)
+            if [ "$main_now" != "$SHA" ]; then
+              msg="NOT DEPLOYED: main moved to $main_now after $SHA was checked. Nothing was sent to DigitalOcean; $main_now deploys when its own CI run completes."
+              echo "### $msg" >> "$GITHUB_STEP_SUMMARY"
+              echo "::error::$msg"
+              exit 1
+            fi
+          }
+          refuse_if_main_moved
           app=$(doctl apps get "$DO_APP_ID" -o json)
           live=$(jq -r '.[0].active_deployment.services[0].source_commit_hash // ""' <<<"$app")
           # Recorded for the live smoke's rollback instructions: what was live before this run.
@@ -219,6 +224,8 @@ jobs:
               echo "::error::$msg"
               exit 1
             fi
+            # Asked again: the credit check takes time, and DigitalOcean builds whatever main holds.
+            refuse_if_main_moved
             dep=$(doctl apps create-deployment "$DO_APP_ID" --format ID --no-header)
             echo "deployment $dep created"
             deadline=$((SECONDS + 1800))

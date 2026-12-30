@@ -1,3 +1,5 @@
+import { spawnSync } from 'node:child_process';
+
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const h = vi.hoisted(() => ({ register: { version: 1, approvals: [] as unknown[] } }));
@@ -92,4 +94,17 @@ describe('IICRC submission pack', () => {
     expect(text).toContain('`priorPeriods` unchanged first');
     expect(text).toContain('Prepared 29 December 2026');
   });
+});
+
+it('refuses --out without a file name instead of printing the pack as if it had been saved', () => {
+  for (const after of [[], ['--other']]) {
+    const run = spawnSync(
+      process.execPath,
+      ['--import', 'tsx', 'scripts/generate-cec-submission.ts', 'water-damage-essentials', '--out', ...after],
+      { encoding: 'utf8' }
+    );
+    expect(run.status).toBe(1);
+    expect(run.stdout).toBe('');
+    expect(run.stderr).toContain('--out needs a file name');
+  }
 });

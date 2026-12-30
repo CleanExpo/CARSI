@@ -202,8 +202,11 @@ describe('recording a renewal does not change what past learners earned', () => 
   });
 
   it('a completion before the first window keeps its certificate but is not counted as approved', () => {
-    expect(hours(renewed, '2023-06-01')).toBe(1);
-    expect(earned('claim', 'course-x', new Date('2023-06-01'), [renewed])).toBeNull();
+    const { slug, ...first } = ORIGINAL[0];
+    const entry = { ...renewed, slug, priorPeriods: [originalOf(slug)] };
+    const before = new Date(Date.parse(first.approvedAt) - DAY);
+    expect(earned('certificate', slug, before, [entry])).toBe(first.approvedHours);
+    expect(earned('claim', slug, before, [entry])).toBeNull();
   });
 
   it('a course approved for the first time gives nothing to people who finished before', () => {
@@ -271,35 +274,33 @@ describe('recording a renewal does not change what past learners earned', () => 
     });
   });
 
-  // The founder's list became the register on 27/08/2026. Only an approval that starts before that
-  // day covers certificates from before it.
+  // Only an approval the founder's list recorded, for that course, covers certificates from before it.
+  // A date alone does not: an approval recorded later can be given any start.
+  const listed = originalOf(ORIGINAL[0].slug);
+  const elsewhere = ORIGINAL.find((o) => o.approvedAt !== listed.approvedAt)!;
   it.each([
-    ['2026-08-26', 1],
-    ['2026-08-27', null],
-    ['2026-08-28', null],
-  ])('an approval that starts on %s gives an earlier certificate %s hour(s)', (start, before) => {
-    const from = Date.parse(start);
-    const now: CecApprovalEntry = {
-      slug: 'course-x',
-      status: 'approved',
-      approvedHours: 1,
-      approvedAt: start,
-      expiresAt: '2029-08-26',
-      iicrcReference: 'A',
-    };
+    ['the original approval', ORIGINAL[0].slug, {}, listed.approvedHours],
+    ['the original approval, ended early', ORIGINAL[0].slug, { expiresAt: '2026-12-01' }, listed.approvedHours],
+    ['the same dates under another reference', ORIGINAL[0].slug, { iicrcReference: 'A' }, null],
+    ['the same reference from a day earlier', ORIGINAL[0].slug, { approvedAt: '2024-01-17' }, null],
+    ['the same approval with more hours', ORIGINAL[0].slug, { approvedHours: 2 }, null],
+    ['the same approval on a course the list does not hold', 'course-x', {}, null],
+    ['the approval the list records for another course', elsewhere.slug, {}, null],
+  ])('%s gives an earlier certificate the right hours', (_name, slug, change, before) => {
+    const period = { ...listed, ...change };
+    const from = Date.parse(period.approvedAt);
+    const now: CecApprovalEntry = { slug, status: 'approved', ...period };
     const later: CecApprovalEntry = {
-      slug: 'course-x',
+      slug,
       status: 'not_submitted',
       approvedHours: null,
-      priorPeriods: [
-        { approvedHours: 1, approvedAt: start, expiresAt: '2029-08-26', iicrcReference: 'A' },
-      ],
+      priorPeriods: [period],
     };
     for (const entry of [now, later]) {
-      expect(earned('certificate', 'course-x', new Date(from - DAY), [entry])).toBe(before);
-      expect(earned('claim', 'course-x', new Date(from - DAY), [entry])).toBeNull();
-      expect(earned('certificate', 'course-x', new Date(from), [entry])).toBe(1);
-      expect(earned('claim', 'course-x', new Date(from), [entry])).toBe(1);
+      expect(earned('certificate', slug, new Date(from - DAY), [entry])).toBe(before);
+      expect(earned('claim', slug, new Date(from - DAY), [entry])).toBeNull();
+      expect(earned('certificate', slug, new Date(from), [entry])).toBe(period.approvedHours);
+      expect(earned('claim', slug, new Date(from), [entry])).toBe(period.approvedHours);
     }
   });
 

@@ -88,7 +88,7 @@ async function collectLive(base) {
         if (course?.slug !== slug || !(url === null || typeof url === 'string')) {
           throw new Error(`no definite video answer for ${slug}`);
         }
-        if (url !== null) shown.push({ slug, url });
+        if (url !== null) shown.push({ slug, url, at: new Date() });
       }
     })
   );
@@ -108,8 +108,9 @@ export async function main(args = process.argv.slice(2)) {
       console.error('COULD NOT CHECK: no course shows a video; an empty run is never a pass');
       return 2;
     }
-    for (const { slug, url } of shown) {
-      if (clearedVideoUrl(url, ledger.videos, approvals) === url) continue;
+    for (const { slug, url, at } of shown) {
+      // Judged as at the moment it was read: an approval can end at midnight UTC during the run.
+      if (clearedVideoUrl(url, slug, ledger.videos, approvals, at) === url) continue;
       const listed = ledger.videos.some((video) => video.urls.includes(url));
       problems.push(`${listed ? 'WITHHELD' : 'NOT REVIEWED'}: ${slug} shows ${url}`);
     }

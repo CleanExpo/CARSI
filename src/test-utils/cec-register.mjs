@@ -29,6 +29,12 @@ export const EVER_APPROVED = slugs(
   register.filter((entry) => entry.status === 'approved' || entry.priorPeriods?.length > 0)
 );
 
+/** Every approval recorded for a course, earlier and current, with its dates. */
+export const registerPeriods = (slug) => {
+  const entry = register.find((e) => e.slug === slug);
+  return [...(entry?.priorPeriods ?? []), ...(entry?.status === 'approved' ? [entry] : [])];
+};
+
 /** The 34 courses the founder put forward for approval on 19/12/2026. */
 export const APPLICANTS = [
   'psychrometry-building-science-for-drying',

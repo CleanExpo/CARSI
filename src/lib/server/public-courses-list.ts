@@ -575,7 +575,7 @@ export async function getPublishedCourseDetailBySlugFromDatabase(slug: string) {
       };
     }),
     instructor: row.instructor?.fullName ? { full_name: row.instructor.fullName } : null,
-    intro_video_url: readIntroVideoUrlFromMeta(row.meta),
+    intro_video_url: readIntroVideoUrlFromMeta(row.meta, row.slug),
   };
 }
 
@@ -584,11 +584,11 @@ export async function getPublishedCourseDetailBySlugFromDatabase(slug: string) {
  * (see admin-courses-service). Surface it to the public course page so it can render a
  * hero player and emit VideoObject JSON-LD (video rich results + GEO). Returns null unless
  * that exact address is on the list of videos whose credit and accreditation wording a review
- * has cleared (data/video/course-video-claims.json).
+ * has cleared for this course (data/video/course-video-claims.json).
  */
-function readIntroVideoUrlFromMeta(meta: unknown): string | null {
+function readIntroVideoUrlFromMeta(meta: unknown, slug: string): string | null {
   if (!meta || typeof meta !== 'object' || Array.isArray(meta)) return null;
-  return clearedCourseVideoUrl((meta as Record<string, unknown>).introVideoUrl);
+  return clearedCourseVideoUrl((meta as Record<string, unknown>).introVideoUrl, slug);
 }
 
 /**

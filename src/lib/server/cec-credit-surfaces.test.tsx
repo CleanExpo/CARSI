@@ -32,6 +32,14 @@ const h = vi.hoisted(() => ({
 }));
 
 vi.mock('../../../data/seed/cec-approvals.json', () => ({ default: h.register }));
+// `FIRST` below, as if the founder's original list had recorded it for this course.
+vi.mock('../../../config/fixtures/cec-approvals-2026-08-27.json', () => ({
+  default: {
+    approvals: [
+      { slug: 'course-x', approvedHours: 1, approvedAt: '2024-01-18', iicrcReference: 'first' },
+    ],
+  },
+}));
 
 vi.mock('@/lib/prisma', () => {
   /** Returns only the columns a query selects, as the database would. */

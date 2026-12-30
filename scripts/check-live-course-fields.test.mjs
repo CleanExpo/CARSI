@@ -10,7 +10,7 @@
  *
  * Run: node scripts/check-live-course-fields.test.mjs   (exit 0 = all passed)
  */
-import { evaluateCourse, evaluateRun, parseApprovals, BANNED_ACRONYMS, TEXT_FIELDS } from './check-live-course-fields.mjs';
+import { auditCourses, evaluateCourse, evaluateRun, isRecordOf, parseApprovals, BANNED_ACRONYMS, TEXT_FIELDS } from './check-live-course-fields.mjs';
 import { IICRC_ORDINARY_WORD_CODES } from './iicrc-codes.mjs';
 
 // Codes that are also ordinary words (data/iicrc-codes.json) must be written as the designation;
@@ -23,6 +23,14 @@ const failures = [];
 function check(name, fn) {
   try {
     fn();
+    passed++;
+  } catch (e) {
+    failures.push(`${name}: ${e.message}`);
+  }
+}
+async function checkAsync(name, fn) {
+  try {
+    await fn();
     passed++;
   } catch (e) {
     failures.push(`${name}: ${e.message}`);
@@ -263,6 +271,61 @@ check('parseApprovals on a stub with an empty array yields size 0, which evaluat
   assert(m.size === 0, 'stub must parse to zero');
   const r = evaluateRun({ scanned: 80, unreachable: 0, total: 80, approvalsCount: m.size, findings: [] });
   assert(r.code === 2, 'a zero-entry registry must force exit 2');
+});
+
+check('a figure that cannot be read is a violation, never "no claim"', () => {
+  for (const h of [-1, '2 AUD', '', ' ', 'one', true, [], {}, Number.NaN]) {
+    const v = evaluateCourse({ slug: 'approved-one', title: 'T', iicrc_discipline: null, cec_hours: h }, APPROVALS);
+    assert(v.length === 1 && /not a number of hours/.test(v[0]), `${JSON.stringify(h)}: got ${JSON.stringify(v)}`);
+  }
+  for (const h of ['0', '1', '1.0']) {
+    const v = evaluateCourse({ slug: 'approved-one', title: 'T', iicrc_discipline: null, cec_hours: h }, APPROVALS);
+    assert(v.length === 0, `${JSON.stringify(h)}: got ${JSON.stringify(v)}`);
+  }
+});
+
+// ---------------------------------------------------------------- the whole scan
+const RECORD = (slug, over) => ({ slug, title: 'T', description: null, short_description: 's', iicrc_discipline: null, cec_hours: null, ...over });
+const NOON = () => new Date('2026-12-29T12:00:00Z');
+
+await checkAsync('each course must answer with its own complete record', async () => {
+  const good = await auditCourses(['approved-one', 'b'], async (s) => RECORD(s), REGISTER, NOON);
+  assert(good.scanned === 2 && good.unreachable === 0 && good.findings.length === 0, JSON.stringify(good));
+  // One clean course answering for every address used to read as a clean site.
+  const same = await auditCourses(['approved-one', 'b', 'c'], async () => RECORD('approved-one'), REGISTER, NOON);
+  assert(same.scanned === 1 && same.unreachable === 2, JSON.stringify(same));
+  const { cec_hours: _c, ...noCredit } = RECORD('b');
+  for (const bad of [null, [], 'text', {}, { error: 'x' }, noCredit, RECORD('b', { title: '' }), RECORD('b', { description: 7 }), RECORD(' b ')]) {
+    assert(!isRecordOf(bad, 'b'), `accepted ${JSON.stringify(bad)}`);
+    const r = await auditCourses(['b'], async () => bad, REGISTER, NOON);
+    assert(r.scanned === 0 && r.unreachable === 1, JSON.stringify(r));
+  }
+});
+
+/** A clock that gives these times in turn, then stays at the last. */
+const clockOf = (...times) => {
+  const left = [...times];
+  return () => new Date(left.length > 1 ? left.shift() : left[0]);
+};
+const claims = async (slug) => RECORD(slug, { cec_hours: '1' });
+
+await checkAsync('each course is judged by the approvals in force when it was read', async () => {
+  const before = '2027-01-17T23:59:58Z';
+  const after = '2027-01-18T00:00:01Z';
+  // The first course is read before the approval ends and the second after it.
+  const r = await auditCourses(['approved-one', 'renewed'], claims, REGISTER, clockOf(before, before, after, after));
+  assert(r.scanned === 2 && r.findings.length === 1 && r.findings[0].slug === 'renewed', JSON.stringify(r));
+});
+
+await checkAsync('a read that spans midnight is made again, and is unread if it happens twice', async () => {
+  const before = '2027-01-17T23:59:58Z';
+  const after = '2027-01-18T00:00:01Z';
+  let reads = 0;
+  const read = async (slug) => RECORD(slug, { cec_hours: (reads += 1) === 1 ? '1' : null });
+  const again = await auditCourses(['approved-one'], read, REGISTER, clockOf(before, after, after, after));
+  assert(reads === 2 && again.scanned === 1 && again.findings.length === 0, JSON.stringify({ reads, again }));
+  const never = await auditCourses(['approved-one'], claims, REGISTER, clockOf(before, after, before, after));
+  assert(never.scanned === 0 && never.unreachable === 1, JSON.stringify(never));
 });
 
 // ---------------------------------------------------------------- report

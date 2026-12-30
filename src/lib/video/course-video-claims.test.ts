@@ -165,7 +165,7 @@ describe('paths that carry no course video address', () => {
 
 describe('the rule itself', () => {
   it('ignores only spaces around a stored address', () => {
-    expect(clearedCourseVideoUrl(` ${youtube}\n`)).toBe(youtube);
+    expect(clearedCourseVideoUrl(` ${youtube}\n`, SLUG)).toBe(youtube);
   });
 
   it('stops showing a video whose credit number no longer matches an approval in force', () => {
@@ -179,7 +179,10 @@ describe('the rule itself', () => {
     ];
     const lapses = Date.parse(first.expiresAt);
     const review = { slug, urls: [youtube], verdict: 'clear', saysAccredited: null, cecHoursShown: approvedHours };
-    const shown = (over: object, at: number) => clearedVideoUrl(youtube, [{ ...review, ...over }], approvals, new Date(at));
+    const shown = (over: object, at: number) => {
+      const video = { ...review, ...over };
+      return clearedVideoUrl(youtube, video.slug, [video], approvals, new Date(at));
+    };
     expect(shown({}, lapses - 1)).toBe(youtube);
     expect(shown({}, lapses)).toBeNull();
     expect(shown({ cecHoursShown: approvedHours + 1 }, lapses - 1)).toBeNull();
@@ -195,8 +198,33 @@ describe('the rule itself', () => {
     expect(shown({ saysAccredited: 'on screen' }, lapses - 1)).toBeNull();
   });
 
+  // The number would be read as the credit of the course whose page shows it.
+  it('shows a video with a credit number only on the course it was cleared for', () => {
+    const term = { approvedHours: 1, approvedAt: '2024-01-18', expiresAt: '2027-01-18' };
+    const approvals = [
+      { slug: 'made-for', status: 'approved', ...term },
+      { slug: 'also-approved', status: 'approved', ...term },
+      { slug: 'waiting', status: 'submitted' },
+    ];
+    const at = new Date('2026-12-29T00:00:00Z');
+    const on = (course: string, cecHoursShown: number | null) =>
+      clearedVideoUrl(
+        youtube,
+        course,
+        [{ slug: 'made-for', urls: [youtube], verdict: 'clear', saysAccredited: null, cecHoursShown }],
+        approvals,
+        at
+      );
+    expect(on('made-for', 1)).toBe(youtube);
+    expect(on(' Made-For ', 1)).toBe(youtube);
+    for (const course of ['waiting', 'also-approved', 'not-listed', '']) {
+      expect(on(course, 1), course).toBeNull();
+      expect(on(course, null), course).toBe(youtube);
+    }
+  });
+
   it('withholds an address that any review withholds', () => {
     const review = { slug: 'x', urls: [youtube], verdict: 'clear', saysAccredited: null, cecHoursShown: null };
-    expect(clearedVideoUrl(youtube, [review, { ...review, verdict: 'withheld' }], [])).toBeNull();
+    expect(clearedVideoUrl(youtube, 'x', [review, { ...review, verdict: 'withheld' }], [])).toBeNull();
   });
 });

@@ -411,7 +411,7 @@ describe('deploy job when the gate refuses', () => {
     function watch(
       replies: Reply[],
       limitSeconds = 60,
-      { list = '[]', listExit = 0, creditCheck = 0, live = OLD, force = 'false' } = {}
+      { list = '[]', listExit = 0, creditCheck = 0, live = OLD, force = 'false', mainAfterCheck = HEAD } = {}
     ) {
       const script = steps.find((s) => s.id === 'release')?.run ?? '';
       expect(script).toContain('SECONDS + 1800');
@@ -434,7 +434,8 @@ describe('deploy job when the gate refuses', () => {
       writeFileSync(join(dir, 'list'), list);
       const stub = (name: string, body: string) =>
         writeFileSync(join(bin, name), `#!/bin/sh\n${body}\n`, { mode: 0o755 });
-      stub('gh', `echo ${HEAD}`);
+      // Main may move while the credit check runs.
+      stub('gh', `if grep -q 'credit check' '${order}'; then echo ${mainAfterCheck}; else echo ${HEAD}; fi`);
       stub('sleep', 'exit 0');
       stub('curl', `echo "curl $*" >> '${calls}'`);
       stub(
@@ -622,6 +623,15 @@ describe('deploy job when the gate refuses', () => {
         expect(run.summary).not.toContain('LIVE:');
       });
 
+      it('asks for no build when main moved during the credit check', () => {
+        const run = watch([status('ACTIVE', HEAD)], 60, { list: LIST, mainAfterCheck: OTHER });
+        expect(run.status).toBe(1);
+        expect(run.order).toEqual(['credit check CI=true']);
+        expect(run.calls).toBe('');
+        expect(run.summary).toContain(`NOT DEPLOYED: main moved to ${OTHER}`);
+        expect(run.summary).not.toContain('LIVE:');
+      });
+
       it('compares again on a forced release of what is already live', () => {
         const run = watch([status('ACTIVE', HEAD)], 60, { list: LIST, live: HEAD, force: 'true' });
         expect(run.status).toBe(0);
@@ -653,7 +663,32 @@ describe('deploy job when the gate refuses', () => {
         expect(String(step.with['sparse-checkout']).trim().split('\n')).toEqual([
           'scripts',
           'data/seed',
+          'src/lib/seed',
         ]);
+      });
+
+      // The check runs from that partial checkout, with nothing installed. A file it imports from
+      // anywhere else would stop every release.
+      it('checks out every file the credit check needs', () => {
+        const step = steps.find((s) => s.name === 'Checkout the commit being released') as Step & {
+          with: Record<string, unknown>;
+        };
+        const folders = String(step.with['sparse-checkout']).trim().split('\n');
+        const seen = new Set<string>();
+        const visit = (file: string) => {
+          if (seen.has(file)) return;
+          seen.add(file);
+          const source = readFileSync(join(root, file), 'utf8');
+          for (const [, from] of source.matchAll(/^(?:import|export)\b[^;]*?from '([^']+)'/gm)) {
+            if (from.startsWith('.')) visit(join(file, '..', from));
+            else expect(from, file).toMatch(/^node:/);
+          }
+        };
+        visit('scripts/check-cec-approvals.mjs');
+        expect(seen.size).toBeGreaterThan(3);
+        for (const file of seen) {
+          expect(folders.some((folder) => file.startsWith(`${folder}/`)), file).toBe(true);
+        }
       });
     });
 

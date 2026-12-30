@@ -35,7 +35,7 @@
  */
 import { readFileSync } from 'node:fs';
 
-import { cecHoursOn } from '../src/lib/seed/cec-windows.mjs';
+import { cecHoursOn, slugKey } from '../src/lib/seed/cec-windows.mjs';
 import { blockBrowserRequest } from './check-live-buy-path.mjs';
 import { isEntryPoint } from './lib/is-entry-point.mjs';
 
@@ -110,10 +110,24 @@ export function judgeFirstScreen({ site, label, courseLinks, links }) {
 
 /** Slugs with an approval in force at `now` (the site's own rule; fails closed). */
 export function currentCecSlugs(registry, now = new Date()) {
-  const slugs = (registry?.approvals || []).map((e) => e?.slug).filter((s) => typeof s === 'string');
-  return new Set(
-    slugs.filter((s) => cecHoursOn(registry.approvals, s, now) !== null).map((s) => s.toLowerCase())
-  );
+  const slugs = (registry?.approvals || []).map((e) => slugKey(e?.slug)).filter(Boolean);
+  return new Set(slugs.filter((s) => cecHoursOn(registry.approvals, s, now) !== null));
+}
+
+/**
+ * Read the CEC list and the approvals in force at the moment it was read. An approval can end at
+ * 00:00 UTC, so a list whose reading spans that midnight is read again: a page loaded yesterday
+ * cannot be judged by today's approvals, nor the reverse.
+ */
+export async function readCecListWithApprovals(read, registry, clock = () => new Date()) {
+  const day = (at) => at.toISOString().slice(0, 10);
+  for (let tries = 0; tries < 2; tries += 1) {
+    const started = clock();
+    const list = await read();
+    const ended = clock();
+    if (day(started) === day(ended)) return { ...list, approved: currentCecSlugs(registry, ended) };
+  }
+  throw new Error('the list could not be read within one UTC day');
 }
 
 /** Rule 2 on what the CEC link opened. `error` means it could not be judged (exit 2). */
@@ -125,7 +139,7 @@ export function judgeCecList({ slugs, counter, activeTab, approved }) {
     );
   }
   for (const slug of slugs) {
-    if (!approved.has(slug.toLowerCase())) {
+    if (!approved.has(slugKey(slug))) {
       faults.push(
         `NOT CEC-APPROVED /courses/${slug} is listed under ${CEC_PATH} but has no current approval in data/seed/cec-approvals.json`
       );
@@ -270,7 +284,6 @@ export async function audit(faults = [], errors = []) {
   const registry = JSON.parse(
     readFileSync(new URL('../data/seed/cec-approvals.json', import.meta.url), 'utf8')
   );
-  const approved = currentCecSlugs(registry);
   let screensRead = 0;
   let cecRead = 0;
 
@@ -308,19 +321,22 @@ export async function audit(faults = [], errors = []) {
     const page = await browser.newPage({ viewport: VIEWPORTS[0].viewport });
     try {
       await guardRequests(page, CEC_PATH, faults);
-      await page.goto(SITE + CEC_PATH, { waitUntil: 'domcontentloaded', timeout: 30000 });
-      await page.waitForSelector(RESULTS, { timeout: 20000 });
-      // Show every row; a pager would otherwise hide all but the first 12. A choice made before
-      // React hydrates is silently dropped (seen live: 12 of 27 read), so choose again until the
-      // list matches its counter or 20 s pass. A list still short then is exit 2, never green.
-      const rows = page.locator('select[aria-label="Rows per page"]');
-      let list = await page.evaluate(readCecList, RESULTS);
-      for (let i = 0; i < 20 && list.slugs.length !== list.counter; i += 1) {
-        if (await rows.count()) await rows.first().selectOption('all');
-        await page.waitForTimeout(1000);
-        list = await page.evaluate(readCecList, RESULTS);
-      }
-      const r = judgeCecList({ ...list, approved });
+      const list = await readCecListWithApprovals(async () => {
+        await page.goto(SITE + CEC_PATH, { waitUntil: 'domcontentloaded', timeout: 30000 });
+        await page.waitForSelector(RESULTS, { timeout: 20000 });
+        // Show every row; a pager would otherwise hide all but the first 12. A choice made before
+        // React hydrates is silently dropped (seen live: 12 of 27 read), so choose again until the
+        // list matches its counter or 20 s pass. A list still short then is exit 2, never green.
+        const rows = page.locator('select[aria-label="Rows per page"]');
+        let seen = await page.evaluate(readCecList, RESULTS);
+        for (let i = 0; i < 20 && seen.slugs.length !== seen.counter; i += 1) {
+          if (await rows.count()) await rows.first().selectOption('all');
+          await page.waitForTimeout(1000);
+          seen = await page.evaluate(readCecList, RESULTS);
+        }
+        return seen;
+      }, registry);
+      const r = judgeCecList(list);
       faults.push(...r.faults);
       if (r.error) errors.push(r.error);
       else cecRead = list.slugs.length;

@@ -149,3 +149,13 @@ test('live: a run that could not see every course is not a pass', async (t) => {
     'video in an unknown shape': { '/api/lms/courses/b': { slug: 'b', intro_video_url: [WITHHELD] } },
   })) await assert.rejects(runLive(t, { a: CLEAR, b: null }, change), undefined, name);
 });
+
+test('live: a video with a credit number is allowed only on the course it was cleared for', async (t) => {
+  const numbered = ledger.videos.find((v) => v.verdict === 'clear' && v.cecHoursShown !== null);
+  if (!numbered) return t.skip('no cleared video shows a credit number');
+  t.mock.timers.enable({ apis: ['Date'], now: NOW });
+  assert.equal((await runLive(t, { [numbered.slug]: numbered.urls[0], b: null })).code, 0);
+  const reused = await runLive(t, { [numbered.slug]: numbered.urls[0], b: numbered.urls[0] });
+  assert.equal(reused.code, 1);
+  assert.match(reused.errors, /WITHHELD: b shows/);
+});

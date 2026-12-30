@@ -37,8 +37,12 @@ const here = (p) => fileURLToPath(new URL(p, import.meta.url));
 const REGISTRY = JSON.parse(readFileSync(here('../data/seed/cec-approvals.json'), 'utf8'));
 /** Three courses whose approval is running today, read from the register's own dates. */
 const CEC_SLUGS = REGISTRY.approvals
-  .filter((a) => a.status === 'approved')
-  .filter((a) => Date.parse(a.approvedAt) <= Date.now() && Date.now() < Date.parse(a.expiresAt))
+  .filter((a) =>
+    // An earlier approval counts while it runs: a course on hold or waiting for a renewal has one.
+    [...(a.priorPeriods ?? []), ...(a.status === 'approved' ? [a] : [])].some(
+      (p) => Date.parse(p.approvedAt) <= Date.now() && Date.now() < Date.parse(p.expiresAt)
+    )
+  )
   .map((a) => a.slug)
   .slice(0, 3);
 if (CEC_SLUGS.length < 3) throw new Error('fixture broken: fewer than 3 approvals are running today');

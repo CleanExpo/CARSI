@@ -89,7 +89,7 @@ Their live pages returned "Course Not Found"; psychrometry has no summary or out
 - [ ] Sent to `CECCourse@iicrcnet.org` (date: ____)
 - [ ] IICRC renewal confirmed, then recorded in `data/seed/cec-approvals.json` (ask an agent;
       `npm run check:cec` validates it). Never overwrite the old dates: copy the old
-      `approvedHours`, `approvedAt`, `expiresAt` and `iicrcReference` into `priorPeriods` first,
+      `approvedHours`, `approvedAt`, `expiresAt`, `iicrcReference` and `evidence` into `priorPeriods` first,
       then set the new ones, with the new approval's own reference and evidence. Learners' past
       credit is read from those old dates.
       Never add an approval older than the first one recorded: certificates from before it keep its
@@ -108,6 +108,14 @@ It runs on the pull request, on the merged commit, and again in the release job 
 is sent to DigitalOcean, including when a release is retried by hand. Each time it uses that moment's
 date and compares the register with every one learners may have been served, not only the one that is
 live: after a rollback the live site is an older build, without the holds and approvals released since.
+That includes a build started by hand from outside main, which the record of releases shows and main
+does not. If such a build gave learners an approval that main lacks, add that approval to the register.
+
+- A build that is still on its way counts as one learners may be served, never as proof of what they
+  have been given. A hold or an approval counts as given only once its build has been live.
+- An approval whose release failed excuses nothing. A corrected version of it is checked as a new one.
+- An earlier period holds only `approvedHours`, `approvedAt`, `expiresAt`, `iicrcReference`,
+  `evidence` and, if wanted, `note`. A whole entry pasted in is refused.
 
 - An end date brought forward must be at least 24 hours away each time. A hold that is still days
   away does not stop unrelated releases. Once it is under 24 hours away, or past, and not yet live,
@@ -120,6 +128,12 @@ it was. A later date is accepted only when the record of releases shows the earl
 live. The same goes for any other correction to an approval. On a pull request that record is GitHub's
 list of releases; at release it is DigitalOcean's own list, which decides. If the record cannot be
 read, or does not go back far enough, nothing is proven and the change is refused.
+
+**If DigitalOcean's list no longer goes back far enough.** Nothing can be shown to have never been
+live, so keep every approval that main has ever held for the course as it is recorded. That needs no
+record and is always allowed, and so is bringing a running approval's end forward to a date a few
+days ahead. Only a change that takes back or corrects an old approval needs the list. If one is ever
+needed after the list has been cut short, stop: Phill decides, from GitHub's list of releases.
 
 **If a correction failed to release and the live site has the earlier date.** Restore exactly the date
 that is live. That is always allowed, even with less than 24 hours to go or after it has passed.
