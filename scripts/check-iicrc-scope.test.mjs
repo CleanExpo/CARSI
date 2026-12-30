@@ -305,3 +305,17 @@ test('a course that names a standard may not declare "None named." in meta.stand
   assert.deepEqual(findingsFor((f) => { plant(f, cat(f)); cat(f).meta.standardsReferenced = 'Nominative only (AS/NZS 3760).'; }), []);
   assert.deepEqual(findingsFor((f) => { cat(f).meta = { standardsReferenced: 'None named.' }; }), []);
 });
+
+test('a scan that inspects nothing is not a pass: the CLI exits 2 and says 0', () => {
+  const root = fixture((f) => {
+    for (const path of Object.keys(f)) if (path !== 'data/seed/cec-approvals.json') f[path] = undefined;
+    f['data/seed/courses-catalog.json'] = { version: 1, courses: [course(OK)] };
+  });
+  try {
+    const run = spawnSync(process.execPath, [GUARD, `--root=${root}`], { encoding: 'utf8' });
+    assert.equal(run.status, 2, run.stdout + run.stderr);
+    assert.match(run.stderr, /scanned 0 learner-facing strings and files/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});

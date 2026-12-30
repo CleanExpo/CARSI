@@ -422,6 +422,12 @@ function main() {
     console.error(`\n${notScanned}\n`);
     process.exit(1);
   }
+  // An empty scan is not a pass: exit 2 tells it apart from findings (exit 1).
+  if (stats.surfaces === 0) {
+    console.error('✖ IICRC scope guard scanned 0 learner-facing strings and files; refusing to pass.');
+    console.error(notScanned);
+    process.exit(2);
+  }
   console.log(
     `✓ IICRC scope guard passed — ${stats.courses.size} non-approved courses, ${stats.surfaces} learner-facing strings and files, ` +
       `no IICRC content (${stats.approvedSkipped.size} CEC-approved courses skipped).`

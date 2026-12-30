@@ -5,9 +5,9 @@
 
 ## 1. Steps
 
-- [ ] Wet area? Stay out until a licensed electrician has confirmed the power is off, solar and batteries included. Wet ceiling? Stay out until a builder has made it safe.
+- [ ] Wet area? Stay out until a licensed electrician has confirmed the power is off, solar and batteries included. Wet ceiling? Clear everyone out from under it, close off the room, keep ladders away and stay out until a builder has made it safe.
 - [ ] Power isolated and confirmed off by a licensed electrician, solar and batteries included.
-- [ ] Asbestos checked by a competent person (built or renovated before 2004; New Zealand: built or renovated before 2000, or not sure). If it is asbestos, stop: a licensed asbestos removalist takes over.
+- [ ] Asbestos checked by a competent person (built or renovated before 2004; New Zealand: built or renovated before 2000, or not sure). If asbestos is found, stop: a licensed asbestos removalist takes over.
 - [ ] Until both checks are clear, nothing is cut, drilled, lifted, moved or removed.
 - [ ] Plasterboard: look for softening, sagging, splitting or loss of bond to the studs. Record the height of the wet line.
 - [ ] Particleboard floor: lay a long straight edge across the joints and measure swelling in mm. Over 4 mm: sand flat. Over 6 to 8 mm: replace the floor (Queensland guide).

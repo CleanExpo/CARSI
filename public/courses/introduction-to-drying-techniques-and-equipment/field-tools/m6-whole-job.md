@@ -5,7 +5,7 @@
 
 | Step | What the file must show |
 | --- | --- |
-| Before you start | Power isolated and confirmed off by a licensed electrician before anyone steps into the wet; asbestos checked by a competent person before a ceiling is drained or meter pins go in; nobody under a wet ceiling until a builder makes it safe; water source recorded |
+| Before you start | Power isolated and confirmed off by a licensed electrician before anyone steps into the wet; asbestos checked by a competent person before a ceiling is drained or meter pins go in; nobody under a wet ceiling until a builder makes it safe; water source recorded. If asbestos is found, stop: a licensed asbestos removalist takes over. |
 | 1 Read the water | Marked grid, dry reference, air C / RH % / g/kg |
 | 2 Set the finish | Figure agreed with builder and lining maker, and who agreed it |
 | 3 Pick equipment | Class chosen from the dew point; plate amps per circuit under 10 A with a margin |

@@ -5,7 +5,7 @@
 
 ## 1. Steps
 
-- [ ] Wet area? Stay out until a licensed electrician has confirmed the power is off, solar and batteries included. Wet ceiling? Stay out until a builder has made it safe.
+- [ ] Wet area? Stay out until a licensed electrician has confirmed the power is off, solar and batteries included. Wet ceiling? Clear everyone out from under it, close off the room, keep ladders away and stay out until a builder has made it safe.
 - [ ] Record the date, time and address of the visit.
 - [ ] Write down what you can see and smell, in your own words. Do not name a cause you have not confirmed.
 - [ ] Ask when the water started and who told you. Record the person and the time.

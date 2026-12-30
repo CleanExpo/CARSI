@@ -5,10 +5,10 @@
 
 ## 1. Which kind of water?
 
-- [ ] Wet area? Stay out until a licensed electrician has confirmed the power is off, solar and batteries included. Wet ceiling? Stay out until a builder has made it safe.
+- [ ] Wet area? Stay out until a licensed electrician has confirmed the power is off, solar and batteries included. Wet ceiling? Clear everyone out from under it, close off the room, keep ladders away and stay out until a builder has made it safe.
 - [ ] Surface water on a sealed surface: wipe or extract first.
 - [ ] Water inside a porous material (timber, plasterboard, underlay): needs drying, not wiping.
-- [ ] Water in a hidden space (wall cavity, under floor): read it before closing it up. Nothing is cut, drilled, lifted, moved or removed until a licensed electrician has confirmed the power is off and a competent person has checked for asbestos (built or renovated before 2004; New Zealand: built or renovated before 2000, or not sure).
+- [ ] Water in a hidden space (wall cavity, under floor): read it before closing it up. Nothing is cut, drilled, lifted, moved or removed until a licensed electrician has confirmed the power is off and a competent person has checked for asbestos (built or renovated before 2004; New Zealand: built or renovated before 2000, or not sure). If asbestos is found, stop: a licensed asbestos removalist takes over.
 
 ## 2. Moisture content from two weighings
 
