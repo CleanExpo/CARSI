@@ -28,18 +28,18 @@
           "explanation": "Everything in a flooded zone is treated as live until a licensed electrician confirms isolation in writing."
         },
         {
-          "questionText": "Before anyone goes into a flooded subfloor space, what must happen first?",
+          "questionText": "A flooded subfloor needs its air checked. Who does that, and when?",
           "options": [
-            "Pump out all the standing water",
-            "A competent person tests the air",
-            "Run air movers through the void",
-            "Probe the bearers for structural damage"
+            "First technician in, wearing a mask",
+            "A competent person, before anyone enters",
+            "Any crew member, before pumping starts",
+            "The electrician, after power is restored"
           ],
           "correctIndex": 1,
           "points": 1,
           "sourceRef": "M1 — Module 1: Assessing Hazards",
-          "sourceQuote": "Any subfloor space that has been flooded must be treated as a confined space until a competent person with calibrated gas detection equipment has tested the atmosphere.",
-          "explanation": "A flooded subfloor is a confined space until a competent person with calibrated gas detection has tested the atmosphere. Oxygen depletion and toxic gas cannot be seen or smelled in time."
+          "sourceQuote": "Any subfloor space that has been flooded must be treated as a confined space. A competent person with calibrated gas detection equipment must test the air from outside before anyone enters. A good reading is not enough on its own: a licensed electrician must confirm in writing that the power is off, and entry also needs a written permit, trained people, a rescue plan and a standby person outside.",
+          "explanation": "Treat a flooded subfloor as a confined space. A competent person with calibrated gas detection equipment tests the air from outside before anyone enters. Low oxygen and toxic gas may give no warning. Air testing is not the only step: a licensed electrician must confirm the power is off, and confined space entry also needs a written permit, trained people, a rescue plan and a standby person outside."
         },
         {
           "questionText": "A splash of Category 3 water hits your face while you are working. What does the lesson say to do first?",

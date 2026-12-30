@@ -8,6 +8,8 @@
 - [ ] Power to the wet area confirmed safe by the site supervisor (an assessment alone is not enough; no confirmation, no readings): __________
 - [ ] Pins stay well away from GPOs, switches, light fittings and the vertical and horizontal lines where cables and pipes usually run.
 - [ ] Pinless scan first on walls; pins only where I have checked what is behind the surface.
+- [ ] Asbestos ruled out by a competent person before pins or drills go into any lining, floor covering or adhesive in a building built or renovated before 31 December 2003 (New Zealand: 1 January 2000). Until then, pinless only.
+- [ ] Subfloor or roof space: nobody enters until asbestos is ruled out, a licensed electrician confirms the power is off and any solar panels and batteries are safe, a competent person clears the entry and a standby person is outside. The standby person does not go in to attempt a rescue. A confined space also needs a permit, air testing from outside, trained people and a rescue plan.
 - [ ] Hands dry. Meter and charger never tested with wet hands.
 - [ ] Batteries charged from an RCD-protected 230 V, 10 A GPO.
 - [ ] Contaminated water or visible mould: PPE set by the site safe work method statement worn; electrodes wiped and bagged between areas.

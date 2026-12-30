@@ -10,7 +10,7 @@
 - [ ] Plasterboard: read a known-dry patch of the same board first (the baseline), then trace and mark the boundary
 - [ ] Plasterboard: re-read the baseline every visit
 - [ ] Concrete: check the slab temperature against the room dew point; record surface readings as qualitative
-- [ ] Concrete: before any hole is drilled, get the point cleared for in-slab heating, services, reinforcement and post-tensioned cables; if it cannot be cleared, do not drill there
+- [ ] Concrete: before any hole is drilled, get the point cleared for in-slab heating, services, reinforcement, post-tensioned cables and asbestos in any floor covering or adhesive; if it cannot be cleared, do not drill there
 - [ ] Concrete: specify a hygrometer test to the named method; the floor covering maker and the standard named in the job specification set the limit
 - [ ] Odd number? Run the false-reading table below before you record it
 
