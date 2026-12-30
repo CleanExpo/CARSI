@@ -72,15 +72,15 @@
           "questionText": "Which reading shows the absolute moisture content of air, regardless of temperature?",
           "options": [
             "Dry bulb temperature",
-            "Grains per kilogram",
+            "Grams per kilogram",
             "Relative humidity percentage",
             "Moisture content percentage"
           ],
           "correctIndex": 1,
           "points": 1,
           "sourceRef": "M3 — Module 3: Psychrometrics",
-          "sourceQuote": "The three variables you will use most are dry bulb temperature (your standard air temp reading), relative humidity (how much moisture the air is holding as a percentage of the maximum it could hold at that temperature), and grains per kilogram (the absolute moisture content of the air, regardless of temperature).",
-          "explanation": "Relative humidity depends on temperature, while grains per kilogram measures the actual moisture the air holds."
+          "sourceQuote": "The three variables you will use most are dry bulb temperature (your standard air temp reading), relative humidity (how much moisture the air is holding as a percentage of the maximum it could hold at that temperature), and grams per kilogram (the absolute moisture content of the air, regardless of temperature).",
+          "explanation": "Relative humidity depends on temperature, while grams per kilogram measures the actual moisture the air holds."
         },
         {
           "questionText": "What effect does raising the temperature in the drying zone have?",

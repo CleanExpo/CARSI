@@ -44,16 +44,16 @@
         {
           "questionText": "You need to push a concentrated stream of air into a wall cavity through the gap at the base. Which air mover suits this?",
           "options": [
-            "Centrifugal mover with broad flow",
+            "Axial mover with broad flow",
             "Air scrubber with HEPA filter",
-            "Axial mover with narrow beam",
+            "Centrifugal mover, focused stream",
             "Heated blower with ducted outlet"
           ],
           "correctIndex": 2,
           "points": 1,
           "sourceRef": "M2 \u2014 Module 2: Mechanical Drying Elements",
-          "sourceQuote": "An axial mover produces a high-velocity, narrow beam of air, which makes it ideal for floor-level carpet and subfloor drying, and for directing airflow into wall cavities.",
-          "explanation": "Axial movers give a directed, high-velocity stream, while centrifugal movers give broad coverage with less precision."
+          "sourceQuote": "A centrifugal mover produces a focused, higher-pressure stream of air, which makes it ideal for floor-level carpet drying along the wall base, and for directing airflow into wall cavities.",
+          "explanation": "Centrifugal movers give a focused, higher-pressure stream, while axial movers give broad coverage with less precision."
         },
         {
           "questionText": "At a monitoring visit an air mover motor feels far too hot to touch. What is the right response?",

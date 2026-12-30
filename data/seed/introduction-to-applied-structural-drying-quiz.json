@@ -16,7 +16,7 @@
         {
           "questionText": "Air movers have run against a plasterboard wall for two days with little change in readings. What opens the cavity to airflow?",
           "options": [
-            "Cut holes at the wall base",
+            "Cut base holes after safety checks",
             "Add three more air movers outside",
             "Turn the dehumidifier up to maximum",
             "Run the air movers harder overnight"
@@ -25,7 +25,7 @@
           "points": 1,
           "sourceRef": "M1 \u2014 Module 1: Building Components",
           "sourceQuote": "You need to score the paper face or cut holes at the base of the wall to get airflow moving through the cavity.",
-          "explanation": "Pointing air at the face only dries the surface; the bottom plate can stay saturated until an airflow path is created."
+          "explanation": "Pointing air at the face only dries the surface; the bottom plate can stay saturated until an airflow path is created. Before anyone cuts, the wall is checked for asbestos, cables and pipes."
         },
         {
           "questionText": "How do you confirm a concrete slab is ready before floor coverings are reinstated?",
