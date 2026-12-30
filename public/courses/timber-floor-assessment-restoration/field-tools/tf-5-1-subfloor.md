@@ -4,6 +4,7 @@ CARSI · Timber Floor Assessment and Restoration · Lesson 5.1
 
 Complete for every suspended timber floor.
 
+- [ ] Entry cleared, every visit: power confirmed off; structure and confined space checked by; standby person outside; or inspected from outside only
 - [ ] Perimeter length (m) and NCC climate zone (or NZ floor area m²)
 - [ ] Vent count: clear / blocked / covered; free area per vent
 - [ ] Total open area vs the new-build reference figure

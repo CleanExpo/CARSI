@@ -22,6 +22,7 @@ import {
   CourseBuilderInputError,
   assertNoStandardText,
 } from '@/lib/course-kit/ai-course-builder-guard';
+import { draftReviewNotes } from '@/lib/course-kit/draft-review-notes';
 import { scanManyForStandardExcerpts } from '@/lib/course-kit/standards-excerpt';
 
 // A full course draft can be large; give the model room beyond the client's
@@ -83,11 +84,12 @@ const ModuleSchema = z.object({
 
 const DraftSchema = z.object({ modules: z.array(ModuleSchema).min(1) });
 
-export type AiCourseDraft = z.infer<typeof DraftSchema>;
+/** The model's draft plus what a reviewer must fix. Notes are hints; none is an approval. */
+export type AiCourseDraft = z.infer<typeof DraftSchema> & { review_notes: string[] };
 
-const SYSTEM_PROMPT = [
+export const SYSTEM_PROMPT = [
   'You are a senior Australian instructional designer authoring original course content for CARSI,',
-  'an Australian restoration & cleaning training provider. You write for the Australian market.',
+  'an Australian restoration & cleaning training provider. You write for Australia and New Zealand.',
   '',
   'ABSOLUTE RULES (a violation makes the output unusable):',
   '1. Australian-produced only: Australian English spelling (odour, colour, metre, mould, licence,',
@@ -96,13 +98,33 @@ const SYSTEM_PROMPT = [
   '   available in Australia in 240 V form, AS/NZS + Safe Work Australia standards, AUD pricing.',
   '2. NEVER reproduce IICRC (or any third-party) standard text — no sections, tables, clause numbers,',
   '   procedures or definitions. You MAY reference a standard nominatively only ("aligned to',
-  '   ANSI/IICRC S500:2021"). Do not paste or paraphrase standard body text.',
+  '   AS-IICRC S500:2025"). Do not paste or paraphrase standard body text.',
   '3. NEVER brand the course with IICRC Registered-Training-School discipline acronyms',
   '   (WRT/ASD/AMRT/FSRT/CCT/TCST) and never call it "[discipline]-aligned".',
   '4. NEVER state or imply that CARSI delivers IICRC certification. CARSI issues its own CARSI',
-  '   designations and (separately) earns IICRC CECs; do not state or imply any CEC hours in the content.',
+  '   designations. Do not mention CECs, credits, approval or accreditation anywhere in the content.',
   '5. Write from general domain knowledge and the CARSI-authored outline supplied — not from any',
-  '   copyrighted standard.',
+  '   copyrighted standard. Never invent a source, law, figure or quotation. Where a point needs a',
+  '   figure or a legal duty you are not certain of, write [CHECK SOURCE] in its place.',
+  '6. New Zealand: where its law, regulator or limits differ, state the New Zealand position beside',
+  '   the Australian one (Health and Safety at Work Act 2015, WorkSafe New Zealand).',
+  '7. Other trades: restorers suggest the right trade; they never do its work. Never teach a learner',
+  '   to do electrical, plumbing, gas, air conditioning, structural, pest or asbestos removal work.',
+  '   Say what the technician sees, records and stops, and which licensed trade to call.',
+  '   Technicians never dye test for leaks: a plumber or leak detection company finds the leak.',
+  '8. Entry safety: nobody steps onto a wet floor near power, or enters a flooded or underfloor area,',
+  '   until a licensed electrician has isolated the power and confirmed it is off, solar panels and',
+  '   batteries included. For a flooded basement or underfloor area, a competent person first checks',
+  '   the structure and decides whether it is a confined space, and a trained standby person stays',
+  '   outside. The standby person does not go in to attempt a rescue. Never send one person in alone.',
+  '   If it is not a confined space, the competent person still decides what must be in place first.',
+  '   Treat flood water from outside as contaminated. Protective gear comes off in a separate dirty',
+  '   area. Isolate and unplug a machine before opening it.',
+  '   No cutting, drilling, sanding or lifting of old materials until they are assessed for asbestos.',
+  '   Keep everyone away from damaged chemical containers until a competent person has assessed them.',
+  '9. Quizzes: ask only what the lesson teaches. One option is clearly right; the others are mistakes',
+  '   a real technician could make, never silly. Keep all options about the same length, so the right',
+  '   one is not usually the longest, and vary its position.',
   '',
   'OUTPUT FORMAT: respond with ONLY valid minified JSON, no markdown, no commentary. Shape:',
   '{"modules":[{"name":string,"description":string,"lessons":[{"title":string,"content":string,',
@@ -188,7 +210,7 @@ export async function generateCourseDraft(input: AiCourseBuilderInput): Promise<
 
   let draft: AiCourseDraft;
   try {
-    draft = DraftSchema.parse(JSON.parse(stripJsonFences(raw)));
+    draft = { ...DraftSchema.parse(JSON.parse(stripJsonFences(raw))), review_notes: [] };
   } catch {
     throw new AiCourseBuilderError('AI returned malformed course content', 502);
   }
@@ -211,5 +233,5 @@ export async function generateCourseDraft(input: AiCourseBuilderInput): Promise<
     );
   }
 
-  return draft;
+  return { ...draft, review_notes: draftReviewNotes(draft) };
 }

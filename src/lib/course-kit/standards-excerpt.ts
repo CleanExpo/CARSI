@@ -4,7 +4,7 @@
  * Licence-critical (CLAUDE.md § "IICRC standards IP + AI use"): IICRC standards are
  * copyright-protected, and the IICRC's published AI Use Policy prohibits entering its
  * standards into AI tooling and creating AI derivatives of them. CARSI courses may
- * reference a standard nominatively ("aligned to ANSI/IICRC S500:2021") but must never
+ * reference a standard nominatively ("aligned to AS-IICRC S500:2025") but must never
  * reproduce its text beyond a brief, attributed reference.
  *
  * This is a REPORTER, like the banned-phrase scanner: it flags lesson text that LOOKS

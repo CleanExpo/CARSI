@@ -4,9 +4,11 @@ CARSI · Timber Floor Assessment and Restoration · Lesson 1.2
 
 Complete and sign before the first machine runs.
 
+- [ ] Power isolated and confirmed off by a licensed electrician before entry, solar and batteries included; name and time
 - [ ] Mould: none seen / present (containment plan attached)
 - [ ] Old floor coverings and asbestos: none / present; building age (AU before 1990, NZ before 2000; a later home is not proven clear); assessed for asbestos before lifting, scraping or sanding; assessed by
-- [ ] Circuits identified at the switchboard; load per outlet (10 A) and per circuit (breaker rating) in amps
+- [ ] Flood water from outside: treated as contaminated; PPE on; floor cleaned and disinfected before air movers
+- [ ] Safe circuits named and turned on by the electrician; load per outlet (10 A) and per circuit (breaker rating) in amps
 - [ ] RCD protection on every lead and machine
 - [ ] Test tags current on every lead and machine (AU). NZ: testing and tagging is not mandatory; equipment must still be electrically safe, with RCD protection in damp conditions
 - [ ] Leads routed clear of water and walkways

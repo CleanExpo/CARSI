@@ -92,9 +92,12 @@ body. Finding one of these is a successful terminal state; write it up and stop.
 
 ## Wiring status
 
-Intended as a mandatory Course Builder stage. The Course Builder is GP-560 runner
-2 and **does not exist yet**, so this skill is not wired into it — stating
-otherwise would be a false capability claim. When the Course Builder is built,
+Intended as a mandatory Course Builder stage. Two things carry that name:
+the admin **AI Course Builder** page (`/instructor/ai-builder`, GP-129), which drafts
+from an outline and lists review notes, and the automatic Course Builder in GP-560
+(runner 2), which **does not exist yet**. This skill is wired into neither — stating
+otherwise would be a false capability claim. Run it by hand on any draft from the
+AI Course Builder. When the GP-560 builder is built,
 stages 1-3 run before content generation completes and stage 4 gates publish.
 
 Related: `carsi-course-production` (Australian production standard),

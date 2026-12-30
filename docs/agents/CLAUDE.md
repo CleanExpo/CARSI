@@ -158,7 +158,7 @@ Per the IICRC's published AI Use Policy and copyright terms on its official stan
   access suspension and legal action against the licence holder.
 - **Never reproduce standard text beyond a brief, attributed reference.** Standards are
   copyright-protected and not printable ("printing limited to small sections for reference only").
-  Courses may reference a standard nominatively ("aligned to ANSI/IICRC S500:2021") — never paste
+  Courses may reference a standard nominatively ("aligned to AS-IICRC S500:2025") — never paste
   its sections, tables or procedures. The course-kit excerpt heuristic
   (`src/lib/course-kit/standards-excerpt.ts`, `scanCourseForStandardExcerpts`) flags suspected
   pasted standard text at scaffold time — treat a hit as a release blocker until cleared.

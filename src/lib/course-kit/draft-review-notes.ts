@@ -1,0 +1,118 @@
+/**
+ * Review notes for an AI-generated course draft: faults a person must fix before the draft is used.
+ *
+ * Each check answers a fault the December 2026 quiz check or lesson corrections found in real CARSI
+ * courses. They are hints for the reviewer, never a pass: an empty list is not an approval.
+ */
+
+export interface ReviewableQuestion {
+  question: string;
+  options: string[];
+  correct_index: number;
+}
+
+export interface ReviewableDraft {
+  modules: Array<{
+    name: string;
+    description: string;
+    lessons: Array<{
+      title: string;
+      content: string;
+      key_takeaways: string[];
+      quiz_questions: ReviewableQuestion[];
+    }>;
+  }>;
+}
+
+/** The right answer may be the single longest option in at most this share of questions. */
+export const LONGEST_ANSWER_LIMIT = 0.4;
+/** The right answer may sit in the same position in at most this share of questions. */
+export const SAME_POSITION_LIMIT = 0.6;
+/** Fewer questions than this say nothing about a pattern. */
+const MIN_QUESTIONS_FOR_PATTERN = 4;
+
+/** True when the marked answer is on the list and no option is blank or repeated. */
+export function hasUsableAnswer(q: ReviewableQuestion): boolean {
+  const seen = q.options.map((o) => o.trim().toLowerCase());
+  return (
+    q.correct_index < q.options.length && seen.every(Boolean) && new Set(seen).size === seen.length
+  );
+}
+
+function rightAnswerIsLongest(q: ReviewableQuestion): boolean {
+  const right = q.options[q.correct_index]?.trim().length ?? 0;
+  return q.options.every((o, i) => i === q.correct_index || o.trim().length < right);
+}
+
+export function draftReviewNotes(draft: ReviewableDraft): string[] {
+  const notes: string[] = [];
+  const lessons = draft.modules.flatMap((m) => m.lessons);
+  const questions = lessons.flatMap((l) => l.quiz_questions);
+  const text = draft.modules
+    .flatMap((m) => [
+      m.name,
+      m.description,
+      ...m.lessons.flatMap((l) => [
+        l.title,
+        l.content,
+        ...l.key_takeaways,
+        ...l.quiz_questions.flatMap((q) => [q.question, ...q.options]),
+      ]),
+    ])
+    .join('\n');
+
+  for (const lesson of lessons) {
+    if (lesson.quiz_questions.length === 0) {
+      notes.push(`"${lesson.title}" has no quiz questions.`);
+    }
+    for (const q of lesson.quiz_questions.filter((x) => !hasUsableAnswer(x))) {
+      notes.push(
+        `"${lesson.title}": the question "${q.question}" has a missing right answer, or a blank or repeated option. Rewrite it.`
+      );
+    }
+  }
+  const gaps = text.split('[CHECK SOURCE]').length - 1;
+  if (gaps > 0) {
+    notes.push(
+      `${gaps} point(s) are marked [CHECK SOURCE]. Find a source for each one or remove it.`
+    );
+  }
+  if (
+    /\bCECs?\b|continuing education|\baccredit|IICRC[\s-]+(?:approv|certif|endors)|certified/i.test(
+      text
+    )
+  ) {
+    notes.push(
+      'The draft mentions credits, accreditation, approval or IICRC certification. Remove it unless the approval is on file: a wrong claim can cost CARSI its licence.'
+    );
+  }
+
+  if (questions.length >= MIN_QUESTIONS_FOR_PATTERN) {
+    const longest = questions.filter(rightAnswerIsLongest).length;
+    if (longest / questions.length > LONGEST_ANSWER_LIMIT) {
+      notes.push(
+        `The right answer is the longest option in ${longest} of ${questions.length} questions, so learners can guess it. Even out the options.`
+      );
+    }
+    const counts = new Map<number, number>();
+    for (const q of questions) counts.set(q.correct_index, (counts.get(q.correct_index) ?? 0) + 1);
+    const most = Math.max(...counts.values());
+    if (most / questions.length > SAME_POSITION_LIMIT) {
+      notes.push(
+        `The right answer is in the same position in ${most} of ${questions.length} questions. Move some of them.`
+      );
+    }
+  }
+  if (/\bS500[\s:(-]*20(?!25)\d{2}\b/i.test(text) || /ANSI\/IICRC\s+S500/i.test(text)) {
+    notes.push(
+      'The draft cites an old edition of the water damage standard. Use AS-IICRC S500:2025.'
+    );
+  }
+  if (!/\b(New Zealand|NZ)\b/i.test(text)) {
+    notes.push('New Zealand is not mentioned. State the New Zealand position wherever it differs.');
+  }
+  notes.push(
+    'Check every fact, figure and law against its source before use. An AI wrote this draft and no person has checked it.'
+  );
+  return notes;
+}

@@ -101,6 +101,49 @@ edit is saved.
 - Getting this wrong can cost the licence to sell courses — treat as a release blocker. Enforced by
   `npm run check:iicrc-terminology`.
 
+### 9. Other trades: suggest, never perform (MUST, founder 12/2026)
+Phill: "We can suggest these Professional Trades, we dont perform them." It covers every course, old
+and new. The lesson says what the technician sees, records and stops, and which trade to call.
+- **Electrical:** a licensed electrician isolates and confirms. Nobody steps onto a wet floor near
+  power until that is done. Solar panels and batteries can stay live with the mains off, so the
+  electrician's check covers them.
+- **Leaks:** technicians narrow down where water comes from with a thermal camera and moisture
+  meter. A plumber or leak detection company finds the leak. No dye testing by technicians.
+- **Air conditioning:** technicians look, switch it off at the controller, seal the vents and record.
+  A qualified technician opens, cleans and repairs it.
+- **Structure, pests, gas, asbestos removal:** recommend the licensed trade in writing.
+
+### 10. Entry and disturbance safety (MUST)
+Every fault below was found in a real CARSI lesson in December 2026. Look for all of them.
+- **Flooded basements and underfloor areas:** never one person alone. Power confirmed off, a competent
+  person checks the structure and decides whether it is a confined space, and a trained standby
+  person stays outside. Use the approved sentence word for word: "The standby person does not go in
+  to attempt a rescue." If it is not a confined space, the competent person still decides what must
+  be in place before anyone enters.
+- **Damaged chemical containers:** keep everyone out until a competent person has assessed the area.
+  Never send a technician to put up barriers first.
+- **Cutting, drilling, sanding or lifting old materials:** asbestos check first, samples included.
+- **Protective gear** comes off in a separate dirty area, never in the clean zone.
+- **Isolate and unplug** a machine before opening it or pulling a filter.
+
+### 11. Quiz rules (MUST)
+- Ask only what the lesson teaches. If the lesson does not settle it, replace the question.
+- One clearly right answer. Wrong options are mistakes a real technician could make, never silly.
+- The right answer is not usually the longest, and its position varies
+  (`npm run check:quiz-balance -- --enforce=<slug>`).
+- Test it: a fresh AI sits the quiz from the lesson text without the answer key, and another tries it
+  without the lesson. A quiz that can be passed without the lesson is too easy.
+- When a lesson changes, check its quiz, field tool, diagram, course page, objectives, learning time
+  and application papers too. Load a lesson and its quiz together, so no learner is marked wrong for
+  answering what the lesson says.
+- Never put quiz answers for a live course in a pull request description or a ticket that copies to
+  GitHub.
+
+### 12. Hours
+- Work out learning time from a word count (founder's rate: 6,000 to 7,000 words an hour) and say it is
+  an estimate. Record it in `meta.measuredLength` and update it when the text changes. The founder
+  sets the hours; never stretch or trim a displayed number to fit a credit.
+
 ## Course quality bar (applies with the AU standard)
 - Real, substantive modules (not stubs); consistent structure; correct `iicrcDiscipline` (or neutral
   for general/knowledge courses); CEC hours only when the IICRC has approved the course in `data/seed/cec-approvals.json`
@@ -280,7 +323,7 @@ Per the IICRC's published AI Use Policy and copyright terms on its official stan
   access suspension and legal action against the licence holder.
 - **Never reproduce standard text beyond a brief, attributed reference.** Standards are
   copyright-protected and not printable ("printing limited to small sections for reference only").
-  Courses may reference a standard nominatively ("aligned to ANSI/IICRC S500:2021") — never paste
+  Courses may reference a standard nominatively ("aligned to AS-IICRC S500:2025") — never paste
   its sections, tables or procedures. The course-kit excerpt heuristic
   (`src/lib/course-kit/standards-excerpt.ts`, `scanCourseForStandardExcerpts`) flags suspected
   pasted standard text at scaffold time — treat a hit as a release blocker until cleared.
