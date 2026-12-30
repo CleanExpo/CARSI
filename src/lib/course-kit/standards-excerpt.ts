@@ -14,8 +14,12 @@
  * "shall" language, which authored course prose essentially never has.
  */
 
-/** The IICRC's own standard numbers, so "s155" of an Act and most model numbers are not one. */
-const CODE = 'S[ -]?(?:100|210|220|300|410|500|520|530|540|550|590|600|700|710|760|800)';
+/**
+ * The IICRC's own standard numbers. Capital S, so section 210 of an Act ("s 210") is not one. Only the
+ * restoration standards also count in lower case ("aligned to s500").
+ */
+const CODE =
+  '(?:S[ -]?(?:100|210|220|300|410|500|520|530|540|550|590|600|700|710|760|800)|s-?(?:500|520|540|590|700|710))';
 
 /** A room or a machine that happens to share a number: "the S600 dehumidifier", "to S300 mode". */
 const NOT_A_THING =
@@ -23,14 +27,18 @@ const NOT_A_THING =
 
 const STANDARD_NAMES = [
   // In full, with any number.
-  /\bANSI\s*\/\s*IICRC\b|\bIICRC\b[^.\n]{0,24}?\bS[ -]?\d{3}\b/i,
-  // A code with an edition year: "S500:2025", "S410 (2025)", "S100, 2021".
-  new RegExp(`\\b${CODE}\\s?[:,/(\\[–-]?\\s?[(\\[]?(?:19|20)\\d{2}\\b`, 'i'),
+  /\bANSI\s*\/\s*IICRC\b|\bIICRC\b[^.]{0,24}?\bS[ -]?\d{3}\b/i,
+  // Any code joined to an edition year: "S500:2025", "S410-2020".
+  /\bS[ -]?[1-9]\d{2}\s?[:/–-]\s?(?:19|20)\d{2}\b/,
+  // A known code beside an edition year: "s500:2025", "S410 (2025)", "S100, 2021".
+  new RegExp(`\\b${CODE}\\s?[:,/(\\[–-]?\\s?[(\\[]?(?:19|20)\\d{2}\\b`),
   // A code used as a standard: "the S100", "aligned to s520", "S300 section 4".
-  new RegExp(`\\b(?:the|standards?|under|per|with|to|in|of)\\s${CODE}\\b${NOT_A_THING}`, 'i'),
-  new RegExp(`\\b${CODE}\\s(?:standard|section|clause)\\b`, 'i'),
+  new RegExp(
+    `\\b(?:[Tt]he|[Ss]tandards?|[Uu]nder|[Pp]er|[Ww]ith|[Tt]o|[Ii]n|[Oo]f)\\s${CODE}\\b${NOT_A_THING}`
+  ),
+  new RegExp(`\\b${CODE}\\s(?:[Ss]tandard|[Ss]ection|[Cc]lause)\\b`),
   // The restoration standards alone, unless the word before says it is a room or a machine.
-  /(?<!\b(?:room|model|unit|type|suite|locker|dehumidifier|no)\b[ .:]{1,2})\bS[ -]?(?:500|520|540|590|700|710)\b/i,
+  /(?<!\b(?:room|model|unit|type|suite|locker|dehumidifier|no\.)\s)\bS[ -]?(?:500|520|540|590|700|710)\b/i,
 ];
 
 const namesStandard = (text: string): boolean => {
@@ -139,7 +147,9 @@ type Density = { cites: number; spread: number; shalls: number };
 function densityOf(text: string): Density {
   const clauses = countMatches(text, CLAUSE_NUMBER);
   const ownSections = text
-    .split(/(?<=[.!?])\s+(?=[A-Z§])|\n(?=\s*(?:[-*#•|]|[A-Z]))/)
+    // A list that wraps onto the next line is one sentence. Any other new line starts a new one.
+    .replace(/([,;&]|\band|\bor)[ \t]*\r?\n[ \t]*(?=(?:and |or )?\d)/g, '$1 ')
+    .split(/(?<=[.!?])\s+(?=[A-Z§])|\n/)
     .filter((sentence) => namesStandard(sentence) || !OTHER_SOURCE.test(sentence))
     .reduce((sum, sentence) => sum + countSections(sentence), 0);
   return {

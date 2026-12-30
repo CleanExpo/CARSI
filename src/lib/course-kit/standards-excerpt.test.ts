@@ -119,6 +119,16 @@ describe('scanRelatedForStandardExcerpts', () => {
     ['Model no. S500', false],
     ['Unit S500', false],
     ['Suite S500', false],
+    ['Under s 210 of the Act', false],
+    ['Under s220 of the WHS Act', false],
+    ['Dry the affected room. S500 says', true],
+    ['Move the dehumidifier. S500 says', true],
+    ['One room: S500 says', true],
+    ['There is no S500 rule', true],
+    ['IICRC\nS100', true],
+    ['S900:2020', true],
+    ['S210:2021', true],
+    ['the S220', true],
     ['dehumidifier S500', false],
   ])('knows the standard when it is written as "%s"', (name, known) => {
     const body = `${FILL}${FILL}See 12.3.1, 12.3.2 and 12.3.3.`;
@@ -222,9 +232,33 @@ describe('scanRelatedForStandardExcerpts', () => {
     expect(list('Readings fell from 16.5, 14.2 and 12.8 to 11.1.')).toBe(0);
   });
 
-  it('stays quick on a very long list', () => {
+  it('starts a new sentence on each line, so a guide on the line above excuses nothing', () => {
+    const parts = [
+      `${FILL}${FILL}Use the guide\n1. see section 10.1\n2. see section 11.1`,
+      'Use the guide\n(a) see section 12.1\n(b) see section 13.1',
+    ].map((text, i) => ({ text, where: `${i}` }));
+    expect(scanRelatedForStandardExcerpts([title, ...parts])).toHaveLength(2);
+    const whole = `${FILL}${FILL}Read the guide\n(a) Section 10\n(b) Section 11\n(c) Section 12`;
+    expect(scanRelatedForStandardExcerpts([title, { text: whole }])).toHaveLength(1);
+  });
+
+  it('lets a safety data sheet be read section by section', () => {
+    const sds = `${FILL}${FILL}Read sections 2, 4, 8 and 11 of the safety data sheet.`;
+    expect(scanRelatedForStandardExcerpts([title, { text: sds }])).toEqual([]);
+  });
+
+  it.each([
+    ['a list', '10.2, '],
+    ['blank lines', '\n'],
+    ['blank lines with spaces', '\r\n '],
+    ['spaces', ' '],
+    ['wrapped commas', ',\n'],
+    ['section words', 'Section '],
+  ])('stays quick on very long text: %s', (_, piece) => {
+    const text = `IICRC S500 Section ${piece.repeat(Math.floor(240_000 / piece.length))}`;
     const started = performance.now();
-    scanTextForStandardExcerpt(`S500 Section ${'10.2, '.repeat(40_000)}`);
+    scanTextForStandardExcerpt(text);
+    scanRelatedForStandardExcerpts([{ text }]);
     expect(performance.now() - started).toBeLessThan(1_000);
   });
 });

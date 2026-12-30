@@ -178,6 +178,11 @@ describe('safety rules repeated across courses', () => {
     expect(wrong.map((u) => u.where)).toEqual([]);
   });
 
+  it('the asbestos card has an electrician confirm the power is off before roof entry', () => {
+    const card = units.find((u) => u.where.endsWith('aa-ft-2-2-where-to-look.md'))?.text;
+    expect(card).toMatch(/licensed electrician confirms the power is off/i);
+  });
+
   it.each([
     'fire-smoke-damage-restoration-fundamentals/field-tools/smoke-migration-survey-sheet.md',
     'asbestos-awareness-for-restoration-technicians/field-tools/aa-ft-2-2-where-to-look.md',
