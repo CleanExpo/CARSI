@@ -419,8 +419,9 @@ model LmsIicrcCecSubmission {
   attemptId             String?   @map("attempt_id") @db.Uuid
   /// When that email was handed over. Never changed by later edits, unlike updatedAt.
   handedOverAt          DateTime? @map("handed_over_at") @db.Timestamptz(6)
-  /// False on rows last written before sends were tracked: "failed" there may still have gone.
-  sendTracked           Boolean   @default(false) @map("send_tracked")
+  /// Equal to updatedAt while the code that tracks sends wrote the row last. An older release
+  /// changes updatedAt only, and its "failed" may still have gone.
+  trackedAt             DateTime? @map("tracked_at") @db.Timestamptz(6)
   sentAt                DateTime? @map("sent_at") @db.Timestamptz(6)
   createdAt             DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt             DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)

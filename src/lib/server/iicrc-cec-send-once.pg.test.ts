@@ -154,7 +154,7 @@ describe.runIf(TARGET.runnable)('IICRC submission is sent once (real PostgreSQL)
   /** Make the hand-over look this old, as if the process had died then. */
   const age = (minutes: number) =>
     db.query(
-      `UPDATE lms_iicrc_cec_submissions SET handed_over_at = now() - make_interval(mins => $2), updated_at = now() - make_interval(mins => $2) WHERE enrollment_id = $1`,
+      `UPDATE lms_iicrc_cec_submissions SET handed_over_at = now() - make_interval(mins => $2), updated_at = date_trunc('milliseconds', now()) - make_interval(mins => $2), tracked_at = date_trunc('milliseconds', now()) - make_interval(mins => $2) WHERE enrollment_id = $1`,
       [ids.enrolment, minutes]
     );
   /** An unclear email that is due for a check. */
@@ -354,6 +354,30 @@ describe.runIf(TARGET.runnable)('IICRC submission is sent once (real PostgreSQL)
     expect(toIicrc()).toBe(1);
   });
 
+  it('a late "it went" for an older email still counts after a newer one was refused', async () => {
+    let finish = (_: unknown) => {};
+    sendEmail.mockImplementationOnce(() => new Promise((r) => (finish = r)));
+    const first = auto();
+    await vi.waitFor(() => expect(toIicrc()).toBe(1));
+    await age(3);
+    await answer('not_sent');
+    sendEmail.mockResolvedValueOnce({ sent: false, reason: 'provider_error' });
+    expect((await retry()).status).toBe('failed');
+    finish({ sent: true, messageId: 'm1' });
+    expect((await first).status).toBe('sent');
+    expect(await row()).toMatchObject({ status: 'sent', provider_message_id: 'm1' });
+    expect(await log()).toEqual(['sent', 'failed']);
+    expect((await retry()).status).toBe('sent');
+    expect(toIicrc()).toBe(2);
+  });
+
+  it('a renewal marked sent by hand does not stay so once the email is known not to have gone', async () => {
+    await unclear();
+    await renewals.updateRenewalSubmissionStatus((await row()).id, 'sent');
+    await answer('not_sent');
+    expect((await row()).renewal_status).toBe('failed');
+  });
+
   it('a "not sent" answer survives a certificate that cannot be made', async () => {
     await unclear();
     await answer('not_sent');
@@ -464,6 +488,10 @@ describe.runIf(TARGET.runnable)('IICRC submission is sent once (real PostgreSQL)
     ])('%s %o may have gone, so nothing sends it until staff have looked', async (status, extra) => {
       await older(status, extra);
       expect(await shown()).toMatchObject({ status: 'unconfirmed', needs_delivery_check: true });
+      const seen = (await shown()).delivery_attempt;
+      // Working on the renewal is not a sign that anything is being sent.
+      await renewals.updateRenewalSubmissionStatus((await row()).id, 'awaiting_response');
+      expect(await shown()).toMatchObject({ needs_delivery_check: true, delivery_attempt: seen });
       expect((await auto()).status).toBe('unconfirmed');
       expect((await retry()).status).toBe('unconfirmed');
       expect((await manual()).status).toBe('unconfirmed');
@@ -471,8 +499,35 @@ describe.runIf(TARGET.runnable)('IICRC submission is sent once (real PostgreSQL)
       expect(await answer('not_sent')).toBe('recorded');
       expect((await retry()).status).toBe('sent');
       expect(toIicrc()).toBe(1);
-      expect(await answer('not_sent', 'before-tracking')).toBe('conflict');
+      expect(await answer('not_sent', seen)).toBe('conflict');
     });
+
+    /** The older server's writes, as it makes them: it knows none of the new columns. */
+    const olderServer = async (...statuses: string[]) => {
+      for (const status of statuses) {
+        await db.query(
+          "UPDATE lms_iicrc_cec_submissions SET status = $2, updated_at = date_trunc('milliseconds', clock_timestamp()) - interval '3 minutes' WHERE enrollment_id = $1",
+          [ids.enrolment, status]
+        );
+      }
+    };
+
+    it.each([[['pending', 'failed']], [['pending']]])(
+      'a new record that an older server then wrote %j on may have gone too',
+      async (statuses) => {
+        sendEmail.mockResolvedValueOnce({ sent: false, reason: 'provider_error' });
+        expect((await auto()).status).toBe('failed');
+        const before = (await shown()).delivery_attempt;
+        await olderServer(...statuses);
+        expect(await shown()).toMatchObject({ status: 'unconfirmed', needs_delivery_check: true });
+        expect((await retry()).status).toBe('unconfirmed');
+        expect(await answer('not_sent', before)).toBe('conflict');
+        expect(toIicrc()).toBe(1);
+        // The answer is about the older server's send. The first message keeps its own ending.
+        expect(await answer('sent')).toBe('recorded');
+        expect(await log()).toEqual(['failed']);
+      }
+    );
 
     it('one that did go is settled without inventing a date', async () => {
       await older('failed');

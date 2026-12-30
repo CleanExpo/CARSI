@@ -36,7 +36,7 @@ import {
   type SendOutcome,
   submissionState,
 } from '@/lib/server/iicrc-cec-attempt';
-import { deliveryView, SEND_EVIDENCE, UNSETTLED } from '@/lib/server/iicrc-cec-delivery-state';
+import { deliveryView, SEND_EVIDENCE, unsettled } from '@/lib/server/iicrc-cec-delivery-state';
 import { logRenewalCommunication } from '@/lib/server/iicrc-renewal-communication';
 import type { DeliveryView } from '@/types/iicrc-renewal';
 
@@ -429,9 +429,9 @@ async function sendClaimed(
   const { enrollment, submissionId, communication, email } = context;
   const learner = enrollment.student.email;
   const outcome = await send({ ...email, cc: learner, replyTo: learner });
-  const { status, current } = await recordOutcome(enrollment.id, attemptId, outcome);
-  // The learner is told only about a send that went and is still the latest one.
-  if (outcome.status === 'sent' && current) {
+  const { status, counts } = await recordOutcome(enrollment.id, attemptId, outcome);
+  // The learner is told only about the send that the record rests on, so never twice.
+  if (outcome.status === 'sent' && counts) {
     void sendReceipt(content, learner, enrollment.course.title, communication);
   }
   return { status, submissionId };
@@ -690,15 +690,15 @@ export async function listIicrcCecSubmissionsForAdmin(options?: {
     include,
   });
   // An email that still needs a decision stays on the list however old it is.
-  const unsettled =
+  const older =
     newest.length < limit
       ? []
       : await prisma.lmsIicrcCecSubmission.findMany({
-          where: { AND: [UNSETTLED, { id: { notIn: newest.map((r) => r.id) } }] },
+          where: { AND: [unsettled(), { id: { notIn: newest.map((r) => r.id) } }] },
           orderBy: { createdAt: 'desc' },
           include,
         });
-  const rows = [...newest, ...unsettled];
+  const rows = [...newest, ...older];
 
   const submissionIds = rows.map((r) => r.id);
   const countBySubmission = new Map<string, number>();

@@ -91,7 +91,8 @@ function renewalSendState(enrollment: AdminCourseProgressForUser): 'sent' | 'che
   if (enrollment.renewalDeliveryStatus === 'unconfirmed') return 'check';
   if (
     enrollment.renewalDeliveryStatus === 'sent' ||
-    ['sent', 'approved', 'completed'].includes(enrollment.renewalStatus ?? '')
+    // The IICRC's decision settles it, however the report reached them.
+    ['approved', 'completed'].includes(enrollment.renewalStatus ?? '')
   ) {
     return 'sent';
   }

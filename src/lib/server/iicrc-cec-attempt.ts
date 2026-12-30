@@ -5,13 +5,15 @@ import { prisma } from '@/lib/prisma';
 import { withLockedEnrollment } from '@/lib/server/enrollment-row-lock';
 import {
   deliveryView,
+  isTracked,
   SEND_EVIDENCE,
-  UNTRACKED_ATTEMPT,
+  trackedNow,
 } from '@/lib/server/iicrc-cec-delivery-state';
 import {
   addRenewalSubmissionNote,
   type LogCommunicationParams,
   logRenewalCommunication,
+  setRenewalStatus,
 } from '@/lib/server/iicrc-renewal-communication';
 import type { DeliveryView } from '@/types/iicrc-renewal';
 
@@ -38,6 +40,7 @@ export type SubmissionState = {
   enrollmentId: string;
   status: IicrcCecSubmissionStatus;
   attempt: string;
+  tracked: boolean;
   handedOverAt: Date | null;
   sentAt: Date | null;
   view: DeliveryView;
@@ -61,6 +64,7 @@ export async function submissionState(
     enrollmentId: row.enrollmentId,
     status: view.status as IicrcCecSubmissionStatus,
     attempt: view.delivery_attempt,
+    tracked: isTracked(row),
     handedOverAt: row.handedOverAt,
     sentAt: row.sentAt,
     view,
@@ -83,11 +87,10 @@ function locked<T>(
 }
 
 /** Move the renewal workflow along with the email, unless staff have already taken it further. */
-async function moveWorkflow(tx: Tx, id: string, renewalStatus: string): Promise<void> {
-  await tx.lmsIicrcCecSubmission.updateMany({
-    where: { id, renewalStatus: { in: ['pending', 'failed', 'skipped'] } },
-    data: { renewalStatus },
-  });
+async function moveWorkflow(tx: Tx, id: string, to: SubmissionState['status']): Promise<void> {
+  const from = ['pending', 'failed', 'skipped'];
+  // "Sent" cannot stand once the email is known not to have gone.
+  await setRenewalStatus(id, to, { from: to === 'failed' ? [...from, 'sent'] : from }, tx);
 }
 
 /**
@@ -105,7 +108,7 @@ export async function recordUnsent(
     if (row) {
       await tx.lmsIicrcCecSubmission.update({
         where: { id: row.id },
-        data: { ...data, sendTracked: true },
+        data: { ...data, ...trackedNow() },
       });
       await moveWorkflow(tx, row.id, data.status);
       return { id: row.id, status: data.status, recorded: true };
@@ -118,7 +121,7 @@ export async function recordUnsent(
         id: randomUUID(),
         enrollmentId,
         renewalStatus: data.status,
-        sendTracked: true,
+        ...trackedNow(),
       },
     });
     return { id, status: data.status, recorded: true };
@@ -153,7 +156,7 @@ export async function claimSend(
         status: 'unconfirmed',
         attemptId,
         handedOverAt,
-        sendTracked: true,
+        ...trackedNow(),
         sentAt: null,
         providerMessageId: null,
         failureReason: null,
@@ -170,26 +173,29 @@ export type SendOutcome =
   | { status: 'unconfirmed' };
 
 /**
- * Write down how one attempt ended, and return how the submission now stands. A result for an older
- * attempt goes on that attempt's own message only. If the database will not take it, the row stays
- * `unconfirmed`, so a person checks the email and it is never sent again by itself.
+ * Write down how one attempt ended, and return how the submission now stands. A refusal or silence
+ * about an older attempt goes on that attempt's own message only. "It went" counts whichever
+ * attempt it is about, unless the submission is already sent or a newer email may have gone.
+ * `counts` says whether this attempt is the one the submission rests on.
+ *
+ * If the database will not take it, the row stays `unconfirmed`, so a person checks the email and
+ * it is never sent again by itself.
  */
 export async function recordOutcome(
   enrollmentId: string,
   attemptId: string,
   outcome: SendOutcome
-): Promise<{ status: IicrcCecSubmissionStatus; current: boolean }> {
+): Promise<{ status: IicrcCecSubmissionStatus; counts: boolean }> {
   for (let attempt = 1; ; attempt++) {
     try {
       return await locked(enrollmentId, async (tx, row) => {
-        const current = row?.attempt === attemptId;
-        // A late "it went" still counts after staff said it had not, as long as nothing newer went.
-        const applies =
-          current &&
-          (outcome.status === 'sent' ? row.status !== 'sent' : row.status === 'unconfirmed');
-        // Staff have answered: a late "no clear answer" adds nothing to that.
-        if (outcome.status === 'unconfirmed' && !applies) {
-          return { status: row?.status ?? 'unconfirmed', current };
+        if (!row) throw new Error('SUBMISSION_NOT_FOUND');
+        const latest = row.attempt === attemptId;
+        const waiting = latest && row.status === 'unconfirmed';
+        const settles = waiting || (outcome.status === 'sent' && !mayHaveGone(row));
+        // Staff have already answered for this email. Only "it went" can add to that.
+        if (!settles && latest && outcome.status !== 'sent') {
+          return { status: row.status, counts: true };
         }
         const failureReason =
           outcome.status === 'failed'
@@ -197,33 +203,46 @@ export async function recordOutcome(
             : outcome.status === 'unconfirmed'
               ? 'delivery_unconfirmed'
               : null;
-        const sentAt = outcome.status === 'sent' ? (row?.handedOverAt ?? new Date()) : null;
+        const message = await tx.lmsIicrcCecCommunication.findUniqueOrThrow({
+          where: { id: attemptId },
+          select: { createdAt: true, deliveryStatus: true },
+        });
         const providerMessageId = outcome.status === 'sent' ? outcome.messageId : null;
-        // Staff said this one was sent; a late refusal must not contradict the record they made.
-        if (applies || !current || outcome.status === 'sent') {
+        const handedOverAt = latest ? row.handedOverAt : message.createdAt;
+        const sentAt = outcome.status === 'sent' ? handedOverAt : null;
+        // An older message that staff have settled keeps their answer, unless it is now known to have gone.
+        if (outcome.status !== 'unconfirmed' || message.deliveryStatus === 'pending') {
           await tx.lmsIicrcCecCommunication.update({
             where: { id: attemptId },
             data: {
               deliveryStatus: outcome.status === 'unconfirmed' ? 'pending' : outcome.status,
               failureReason,
               providerMessageId,
-              ...(current ? { sentAt } : outcome.status === 'sent' ? { sentAt: new Date() } : {}),
+              sentAt,
             },
           });
         }
-        if (!applies) return { status: row?.status ?? 'unconfirmed', current };
+        if (!settles) return { status: row.status, counts: latest };
         if (outcome.status !== 'unconfirmed') {
           await tx.lmsIicrcCecSubmission.update({
             where: { id: row.id },
-            data: { status: outcome.status, failureReason, sentAt, providerMessageId },
+            data: {
+              status: outcome.status,
+              failureReason,
+              sentAt,
+              providerMessageId,
+              attemptId,
+              handedOverAt,
+              ...trackedNow(),
+            },
           });
           await moveWorkflow(tx, row.id, outcome.status);
         }
-        return { status: outcome.status, current };
+        return { status: outcome.status, counts: true };
       });
     } catch (e) {
       console.error('[iicrc-cec] could not record the outcome', attemptId, attempt, e);
-      if (attempt === 3) return { status: 'unconfirmed', current: true };
+      if (attempt === 3) return { status: 'unconfirmed', counts: true };
       await new Promise((resolve) => setTimeout(resolve, 200 * attempt));
     }
   }
@@ -258,14 +277,19 @@ export async function answerDelivery(params: {
     const result =
       answer === 'sent'
         ? // Handed over is when it went. For an older row that time is not known, so none is given.
-          { status: 'sent', sentAt: row.handedOverAt ?? row.sentAt, failureReason: null }
+          { status: 'sent', sentAt: row.tracked ? row.handedOverAt : row.sentAt, failureReason: null }
         : { status: 'failed', sentAt: null, failureReason: 'staff_confirmed_not_sent' };
     await tx.lmsIicrcCecSubmission.update({
       where: { id: row.id },
-      data: { ...result, sendTracked: true },
+      data: {
+        ...result,
+        ...trackedNow(),
+        // This was about a send with no message of its own, so none is named.
+        ...(row.tracked ? {} : { attemptId: null, handedOverAt: null }),
+      },
     });
     await moveWorkflow(tx, row.id, answer === 'sent' ? 'sent' : 'failed');
-    if (attempt !== UNTRACKED_ATTEMPT) {
+    if (row.tracked) {
       await tx.lmsIicrcCecCommunication.update({
         where: { id: attempt },
         data: {

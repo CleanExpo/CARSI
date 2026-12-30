@@ -1,4 +1,5 @@
 import type { Prisma } from '@/generated/prisma/client';
+import { prisma } from '@/lib/prisma';
 import type { DeliveryView } from '@/types/iicrc-renewal';
 
 /**
@@ -9,8 +10,14 @@ import type { DeliveryView } from '@/types/iicrc-renewal';
 /** A send in progress is also `unconfirmed`. Far longer than a send takes, so past it one is stuck. */
 export const SEND_IN_PROGRESS_MS = 2 * 60 * 1000;
 
-/** Stands in for the attempt id where no tracked send has been made. */
-export const UNTRACKED_ATTEMPT = 'before-tracking';
+/** Names no send, so no answer about one can match it. */
+const NO_ATTEMPT = 'none';
+
+/** Every write of a submission's delivery state carries this, to show the row is tracked. */
+export const trackedNow = () => {
+  const now = new Date();
+  return { updatedAt: now, trackedAt: now };
+};
 
 const HANDED_OVER = {
   kind: 'iicrc_submission',
@@ -24,7 +31,7 @@ export const SEND_EVIDENCE = {
   attemptId: true,
   handedOverAt: true,
   updatedAt: true,
-  sendTracked: true,
+  trackedAt: true,
   emailTextBody: true,
   providerMessageId: true,
   communications: { where: HANDED_OVER, select: { id: true }, take: 1 },
@@ -35,11 +42,18 @@ type SendEvidence = {
   attemptId: string | null;
   handedOverAt: Date | null;
   updatedAt: Date;
-  sendTracked: boolean;
+  trackedAt: Date | null;
   emailTextBody: string | null;
   providerMessageId: string | null;
   communications: { id: string; kind?: string; deliveryStatus?: string; textBody?: string | null }[];
 };
+
+/**
+ * Whether the older code wrote this row last. That includes an older server still running while a
+ * new release starts, and one put back by a rollback.
+ */
+export const isTracked = (row: Pick<SendEvidence, 'trackedAt' | 'updatedAt'>): boolean =>
+  row.trackedAt?.getTime() === row.updatedAt.getTime();
 
 /**
  * The older code wrote `failed` after a timeout, after a database error that followed a successful
@@ -47,8 +61,8 @@ type SendEvidence = {
  * that never went, so each needs one look by staff. `skipped` was normally written before anything
  * was sent, so it counts only when something shows an email was made.
  */
-function sentBeforeTracking(row: SendEvidence): boolean {
-  if (row.sendTracked) return false;
+function mayHaveGoneUntracked(row: SendEvidence): boolean {
+  if (isTracked(row)) return false;
   if (row.status !== 'skipped') return row.status !== 'sent';
   return (
     row.emailTextBody !== null ||
@@ -62,13 +76,20 @@ function sentBeforeTracking(row: SendEvidence): boolean {
   );
 }
 
+const untracked = (): Prisma.LmsIicrcCecSubmissionWhereInput => ({
+  OR: [
+    { trackedAt: null },
+    { NOT: { updatedAt: { equals: prisma.lmsIicrcCecSubmission.fields.trackedAt } } },
+  ],
+});
+
 /** The same rule as a query: rows staff may have to settle. */
-export const UNSETTLED: Prisma.LmsIicrcCecSubmissionWhereInput = {
+export const unsettled = (): Prisma.LmsIicrcCecSubmissionWhereInput => ({
   OR: [
     { status: 'unconfirmed' },
-    { sendTracked: false, status: { in: ['pending', 'failed'] } },
+    { ...untracked(), status: { in: ['pending', 'failed'] } },
     {
-      sendTracked: false,
+      AND: [untracked()],
       status: 'skipped',
       OR: [
         { emailTextBody: { not: null } },
@@ -77,14 +98,19 @@ export const UNSETTLED: Prisma.LmsIicrcCecSubmissionWhereInput = {
       ],
     },
   ],
-};
+});
 
 export function deliveryView(row: SendEvidence, now = Date.now()): DeliveryView {
-  const status = sentBeforeTracking(row) ? 'unconfirmed' : row.status;
-  const checkAt = (row.handedOverAt ?? row.updatedAt).getTime() + SEND_IN_PROGRESS_MS;
+  const tracked = isTracked(row);
+  const status = mayHaveGoneUntracked(row) ? 'unconfirmed' : row.status;
+  // An older server may be sending this very moment, and its last write is the only sign of it.
+  const handedOver = (tracked && row.handedOverAt) || row.updatedAt;
+  const checkAt = handedOver.getTime() + SEND_IN_PROGRESS_MS;
   return {
     status,
-    delivery_attempt: row.attemptId ?? UNTRACKED_ATTEMPT,
+    delivery_attempt: tracked
+      ? (row.attemptId ?? NO_ATTEMPT)
+      : `untracked-${row.updatedAt.toISOString()}`,
     needs_delivery_check: status === 'unconfirmed' && now >= checkAt,
     delivery_check_at: status === 'unconfirmed' && now < checkAt ? new Date(checkAt).toISOString() : null,
   };

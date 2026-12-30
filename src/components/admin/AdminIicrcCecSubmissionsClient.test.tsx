@@ -84,6 +84,25 @@ describe('IICRC submissions list', () => {
     await screen.findByRole('button', { name: 'It was sent' }, { timeout: 3000 });
   });
 
+  it('keeps asking when this computer runs ahead of the server, or a load fails', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const sending = { ...row('unconfirmed'), delivery_check_at: new Date().toISOString() };
+    const answers = [sending, sending, null, row('unconfirmed', true)];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => {
+        const next = answers.shift();
+        if (!next) throw new Error('offline');
+        return new Response(JSON.stringify({ submissions: [next] }));
+      })
+    );
+    render(<AdminIicrcCecSubmissionsClient />);
+    await screen.findByText('sending');
+    for (let i = 0; i < 3; i++) await vi.advanceTimersByTimeAsync(11_000);
+    await screen.findByRole('button', { name: 'It was sent' });
+    vi.useRealTimers();
+  });
+
   it('says why a send did not go, and keeps saying it after the list is loaded again', async () => {
     vi.stubGlobal(
       'fetch',

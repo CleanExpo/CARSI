@@ -94,18 +94,14 @@ vi.mock('@/lib/prisma', () => {
         create: async ({ data }: { data: Row }) => (h.submission = data),
         update: async ({ data }: { data: Row }) =>
           (h.submission = { ...h.submission, ...data }),
-        updateMany: async ({ where, data }: { where: Row; data: Row }) => {
-          const from = (where.renewalStatus as { in: string[] }).in;
-          if (!from.includes(h.submission?.renewalStatus as string)) return { count: 0 };
-          h.submission = { ...h.submission, ...data };
-          return { count: 1 };
-        },
       },
       lmsIicrcCecCommunication: {
         create: async () => ({ id: 'c' }),
         update: async () => ({ id: 'c' }),
+        findUniqueOrThrow: async () => ({ createdAt: new Date(), deliveryStatus: 'pending' }),
         groupBy: async () => [],
       },
+      $executeRaw: async () => 1,
       $queryRaw: async () => [
         { id: 'enrolment', studentId: 'learner', courseId: 'course', status: 'completed' },
       ],
@@ -265,7 +261,7 @@ function enrol(entry: CecApprovalEntry, first: string | null, latest: string) {
     courseId: 'course',
     status: 'failed',
     renewalStatus: 'failed',
-    sendTracked: true,
+    trackedAt: NOW,
     recipientEmail: 'renewals@example.invalid',
     createdAt: NOW,
     updatedAt: NOW,

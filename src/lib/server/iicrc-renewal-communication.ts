@@ -301,14 +301,27 @@ export async function listRenewalSubmissionsForStudent(
   }));
 }
 
+/**
+ * Set the workflow status and nothing else. It is written directly so that `updated_at` keeps
+ * meaning "when the email's own state last changed", which decides whether a send is still running.
+ */
+export async function setRenewalStatus(
+  submissionId: string,
+  to: string,
+  options: { from?: string[] } = {},
+  client: Prisma.TransactionClient = prisma,
+): Promise<void> {
+  await client.$executeRaw`
+    UPDATE lms_iicrc_cec_submissions SET renewal_status = ${to}
+    WHERE id = ${submissionId}::uuid
+      AND (${options.from === undefined} OR renewal_status = ANY(${options.from ?? []}))`;
+}
+
 export async function updateRenewalSubmissionStatus(
   submissionId: string,
   renewalStatus: RenewalStatus,
 ): Promise<void> {
-  await prisma.lmsIicrcCecSubmission.update({
-    where: { id: submissionId },
-    data: { renewalStatus },
-  });
+  await setRenewalStatus(submissionId, renewalStatus);
 }
 
 export async function addRenewalSubmissionNote(params: {
@@ -374,10 +387,7 @@ export async function logInboundRenewalReply(params: {
   });
 
   const nextStatus = params.setRenewalStatus ?? 'awaiting_response';
-  await prisma.lmsIicrcCecSubmission.update({
-    where: { id: submission.id },
-    data: { renewalStatus: nextStatus },
-  });
+  await setRenewalStatus(submission.id, nextStatus);
 }
 
 export async function getRenewalSummaryByEnrollmentIds(
