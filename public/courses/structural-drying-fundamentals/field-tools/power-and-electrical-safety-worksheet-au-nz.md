@@ -15,7 +15,7 @@ Inside ______ g/kg. Outside ______ g/kg at ______ °C.
 
 ## 2. Power budget — 230 V, 10 A circuits
 
-Budget in amps, from each rating plate. One 10 A circuit ≈ 230 V × 10 A = **2300 VA** (volt-amps). That equals 2300 W only for a plain heater. Never turn a motor's amps into watts. Several GPOs often share one breaker: ask the electrician which ones. No more than 10 A through any 10 A outlet, plug, lead or power board, and no more than 10 A on a circuit even if the breaker is marked higher. Do not open the switchboard.
+Budget in amps, from each rating plate. One 10 A circuit ≈ 230 V × 10 A = **2300 VA** (volt-amps). That equals 2300 W only for a plain heater. Never turn a motor's amps into watts. Several GPOs often share one breaker: ask the electrician which ones. No more than 10 A through any 10 A outlet, plug, lead or power board, and no more than 10 A on a circuit even if the breaker is marked higher. Open the hinged door of a switchboard only to read the labels, and only if the site allows it and the board, your hands, your footwear and the floor are dry. Never take off the safety panel. Board wet or damaged, or may have been: stay away and call the electrician.
 
 - [ ] A licensed electrician has confirmed these circuits are safe to use after the water
 - [ ] Each electric heater on its own circuit (2000 W ÷ 230 V = 8.7 A)
