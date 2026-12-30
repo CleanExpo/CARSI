@@ -542,6 +542,9 @@ export async function generateOptimizedCourseDraft(
   const sources = optimizerSources(dto);
   try {
     assertNoStandardText(sources);
+    // Titles and labels are sent as typed. Read them again without tags, which can split a citation.
+    // Two checks, not one longer list, so that no citation is counted twice.
+    assertNoStandardText(sources.map((s) => ({ ...s, text: htmlToPlain(s.text) })));
   } catch (e) {
     if (e instanceof CourseBuilderInputError) {
       throw new OptimizeCourseError(e.message, 400);

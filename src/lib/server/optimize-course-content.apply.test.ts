@@ -238,21 +238,21 @@ describe('copied standard text split from the name of the standard', () => {
     }
   );
 
-  it.each(['a module', 'the description'])(
-    'is refused when copied text in %s sits between "less than" and "greater than" signs',
-    async (place) => {
-      const html = `<p>Keep humidity &lt; 40%. ${copied} Air above &gt; 20 C.</p>`;
-      mocks.courseToAdminDto.mockReturnValue(
-        place === 'a module'
-          ? dto(html, { title: named })
-          : dto('Read the meter.', { title: named, description: html })
-      );
-      await expect(generateOptimizedCourseDraft('course-id')).rejects.toMatchObject({
-        status: 400,
-      });
-      expect(mocks.complete).not.toHaveBeenCalled();
-    }
-  );
+  const plainCourse = 'Read the meter and write the number down with the date. '.repeat(8);
+  const hidden = 'Below &lt; 40%. Section 4.1, Section 4.2, Section 4.3. Above &gt; 20 C.';
+  const tagged = 'Section <b>4.1</b>, Section&nbsp;4.2 and Section <i>4.3</i>';
+
+  it.each([
+    ['lesson text between "less than" and "greater than" signs', () => dto(`<p>${plainCourse}${hidden}</p>`, { title: named })],
+    ['a description between those signs', () => dto(plainCourse, { title: named, description: hidden })],
+    ['a category between those signs', () => dto(plainCourse, { title: named, category: 'A < 4. Section 4.1, Section 4.2, Section 4.3 > 2' })],
+    ['a title with tags inside the citations', () => dto(plainCourse, { title: `${named} ${tagged}` })],
+    ['a level with tags inside the citations', () => dto(plainCourse, { title: named, level: tagged })],
+  ])('is refused before the model is called for %s', async (_, course) => {
+    mocks.courseToAdminDto.mockReturnValue(course());
+    await expect(generateOptimizedCourseDraft('course-id')).rejects.toMatchObject({ status: 400 });
+    expect(mocks.complete).not.toHaveBeenCalled();
+  });
 
   it.each([
     ['title', () => dto('Read the meter and write it down.', { title: named })],
