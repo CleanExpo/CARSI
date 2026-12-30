@@ -1,0 +1,91 @@
+-- CARSI · 29 · CHANGES DATA · Using the front of a switchboard safely: training wording in five courses
+-- WORDING: approved by the owner on 31/12/2026. Checked by AI only. No electrician or other qualified person has
+-- reviewed it. Merging changes no live lesson. A live run needs its own approval from the owner.
+-- Run after files 16, 18, 20 and 23: it replaces wording that 16, 18 and 20 add. Undo this before undoing any of
+-- them. Undo: run db/ops/write/30-revert-switchboard-front-use.sql.
+-- Keep these courses closed in the course editor while this runs: a form opened before the run and saved
+-- after it would put the other wording back.
+-- Changes only lms_lessons.content_body (5 passages in 5 courses). No quiz, course hours, credits, enrolment,
+-- attempt or learner progress row is touched.
+-- Each lesson is found by its course and by the passage itself. The passage must appear exactly once in the whole
+-- course and its replacement not at all. All-or-nothing: any other state stops the run and saves nothing.
+DO $do$
+DECLARE
+  r record;
+  found integer;
+  has_old integer;
+  has_new integer;
+  target uuid;
+  changed integer;
+  done integer := 0;
+BEGIN
+  CREATE TEMP TABLE lesson_wording ON COMMIT DROP AS
+    SELECT * FROM (VALUES
+      ('SB1', 'water-damage-restoration-fundamentals',
+       $t$Switch off at the switchboard yourself only if you can reach it dry-footed and there is no chance water has got into it. Otherwise stay away from it, warn others and wait for the electrician. A switch in the off position does not prove a circuit is dead. Then connect your own$t$,
+       $t$You can use the switches on the front of a switchboard yourself, but only when all of this is true: your employer or business has trained and authorised you, the person in charge of the building agrees, the board is dry and undamaged with its safety panel in place, your hands and footwear are dry, and you can reach the board without going through a wet area. First ask what the board feeds. If it feeds medical equipment, or nobody is sure, do not switch off. Keep everyone out and call a licensed electrician, and call 000 in Australia or 111 in New Zealand if anyone is in danger. Check with the person in charge before you cut power to alarms, pumps or fridges. Note which lights and appliances are working. Then read the labels and switch off the circuits for the affected area. Switch off the main switch instead if any label is missing or unclear, or if anyone will go into a subfloor or roof space or cut into a wall, floor or ceiling. There may be more than one main switch or switchboard. Lock the switches off. If a lock cannot be fitted, attach a danger tag with your name, phone number, and the date and time. New Zealand law says you must lock the isolation where the board has a way to do it. Then, from a dry spot and without touching anything wet, check that the lights and appliances you noted no longer come on. If anything still works, or you cannot check, treat the power as on and call a licensed electrician. Even a good check does not prove that every wire is dead. Never take off the safety panel, reach behind it, or test, change or repair the wiring. That is a licensed electrician's work. Solar panels and batteries can stay live when the mains are off. If the building has either, nobody goes into a subfloor or roof space or cuts into a wall, floor or ceiling until a licensed electrician says it is safe. After a storm or flood, stay away from the panels, the batteries and their switches. Never reset a tripped safety switch on a switchboard. You can still test and reset your own portable safety switch before you use it. Never reset a tripped circuit breaker if water may be involved or the cause is unknown. Never remove someone else's lock or tag, and leave the power off until a licensed electrician says it is safe to turn on. If water has reached the switchboard, or may have, stay away from it, warn others and call a licensed electrician. Switching off yourself does not replace the electrician. Nobody goes into a subfloor or roof space until a licensed electrician has confirmed that the power is off. Where water may have reached any power, nobody goes into the wet area until a licensed electrician has confirmed that the power is off. Your employer or business must give you the training, instruction and supervision to do this safely. That is a duty under work health and safety law in Australia and under the Health and Safety at Work Act 2015 in New Zealand. Once the electrician has confirmed it, connect your own$t$),
+      ('SB2', 'air-movers-for-professional-restoration-specs-selection-on-site-assessment',
+       $t$Leave the switchboard cover on. There are live parts behind it, and only a licensed electrician takes it off. Read the circuit labels instead, and ask the owner which outlets share a circuit. If the labels are missing or unclear, treat nearby outlets as one circuit until an electrician has traced them. If the switchboard is wet, or may have been, stay away from it and call the electrician.$t$,
+       $t$You can open the hinged door of the switchboard and read the circuit labels, as long as the site's rules allow it, the board is dry and undamaged, and your hands, footwear and the floor are dry. Leave the safety panel on. There are live parts behind it, and only a licensed electrician takes it off. Ask the owner which outlets share a circuit. If the labels are missing or unclear, treat nearby outlets as one circuit until an electrician has traced them. If your employer or business has trained and authorised you, and the person in charge of the building agrees, you can switch a circuit off at the front of the board. First ask what it feeds. If it feeds medical equipment, or nobody is sure, do not switch it off, and call a licensed electrician. After switching off, lock it, or attach a danger tag if a lock cannot be fitted. In New Zealand you must lock it where the board has a way to do it. If a circuit breaker trips, leave it off and unplug your machines. Reset it once only if you are trained and authorised, everything is dry, there has been no storm or flood, and you know your machines overloaded it. Then run fewer machines on it. A breaker with a test button is also a safety switch, so do not reset it. If a safety switch has tripped, if water may be the cause, if you do not know the cause, or if it trips again, call a licensed electrician. If the switchboard is wet, or may have been, stay away from it and call the electrician. Where water may have reached any power, nobody goes into the wet area until a licensed electrician has confirmed that the power is off.$t$),
+      ('SB3', 'water-damage-essentials',
+       $t$Switch off at the switchboard yourself only if you can reach it dry-footed and there is no chance water has got into it. Otherwise stay away from it, warn others and call a licensed electrician.$t$,
+       $t$You can use the switches on the front of a switchboard yourself, but only when all of this is true: your employer or business has trained and authorised you, the person in charge of the building agrees, the board is dry and undamaged with its safety panel in place, your hands and footwear are dry, and you can reach the board without going through a wet area. First ask what the board feeds. If it feeds medical equipment, or nobody is sure, do not switch off. Keep everyone out and call a licensed electrician, and call 000 in Australia or 111 in New Zealand if anyone is in danger. Check with the person in charge before you cut power to alarms, pumps or fridges. Note which lights and appliances are working. Then read the labels and switch off the circuits for the affected area. Switch off the main switch instead if any label is missing or unclear, or if anyone will go into a subfloor or roof space or cut into a wall, floor or ceiling. There may be more than one main switch or switchboard. Lock the switches off. If a lock cannot be fitted, attach a danger tag with your name, phone number, and the date and time. New Zealand law says you must lock the isolation where the board has a way to do it. Then, from a dry spot and without touching anything wet, check that the lights and appliances you noted no longer come on. If anything still works, or you cannot check, treat the power as on and call a licensed electrician. Even a good check does not prove that every wire is dead. Never take off the safety panel, reach behind it, or test, change or repair the wiring. That is a licensed electrician's work. Solar panels and batteries can stay live when the mains are off. If the building has either, nobody goes into a subfloor or roof space or cuts into a wall, floor or ceiling until a licensed electrician says it is safe. After a storm or flood, stay away from the panels, the batteries and their switches. Never reset a tripped safety switch on a switchboard. You can still test and reset your own portable safety switch before you use it. Never reset a tripped circuit breaker if water may be involved or the cause is unknown. Never remove someone else's lock or tag, and leave the power off until a licensed electrician says it is safe to turn on. If water has reached the switchboard, or may have, stay away from it, warn others and call a licensed electrician. Switching off yourself does not replace the electrician. Nobody goes into a subfloor or roof space until a licensed electrician has confirmed that the power is off. Where water may have reached any power, nobody goes into the wet area until a licensed electrician has confirmed that the power is off. Your employer or business must give you the training, instruction and supervision to do this safely. That is a duty under work health and safety law in Australia and under the Health and Safety at Work Act 2015 in New Zealand.$t$),
+      ('SB4', 'introduction-to-water-extraction-methods',
+       $t$Switch off at the switchboard yourself only if you can reach it dry-footed and there is no chance water has got into it. Otherwise stay away from it, warn others and call a licensed electrician. A switch in the off position does not prove a circuit is dead.$t$,
+       $t$You can use the switches on the front of a switchboard yourself, but only when all of this is true: your employer or business has trained and authorised you, the person in charge of the building agrees, the board is dry and undamaged with its safety panel in place, your hands and footwear are dry, and you can reach the board without going through a wet area. First ask what the board feeds. If it feeds medical equipment, or nobody is sure, do not switch off. Keep everyone out and call a licensed electrician, and call 000 in Australia or 111 in New Zealand if anyone is in danger. Check with the person in charge before you cut power to alarms, pumps or fridges. Note which lights and appliances are working. Then read the labels and switch off the circuits for the affected area. Switch off the main switch instead if any label is missing or unclear, or if anyone will go into a subfloor or roof space or cut into a wall, floor or ceiling. There may be more than one main switch or switchboard. Lock the switches off. If a lock cannot be fitted, attach a danger tag with your name, phone number, and the date and time. New Zealand law says you must lock the isolation where the board has a way to do it. Then, from a dry spot and without touching anything wet, check that the lights and appliances you noted no longer come on. If anything still works, or you cannot check, treat the power as on and call a licensed electrician. Even a good check does not prove that every wire is dead. Never take off the safety panel, reach behind it, or test, change or repair the wiring. That is a licensed electrician's work. Solar panels and batteries can stay live when the mains are off. If the building has either, nobody goes into a subfloor or roof space or cuts into a wall, floor or ceiling until a licensed electrician says it is safe. After a storm or flood, stay away from the panels, the batteries and their switches. Never reset a tripped safety switch on a switchboard. You can still test and reset your own portable safety switch before you use it. Never reset a tripped circuit breaker if water may be involved or the cause is unknown. Never remove someone else's lock or tag, and leave the power off until a licensed electrician says it is safe to turn on. If water has reached the switchboard, or may have, stay away from it, warn others and call a licensed electrician. Switching off yourself does not replace the electrician. Nobody goes into a subfloor or roof space until a licensed electrician has confirmed that the power is off. Where water may have reached any power, nobody goes into the wet area until a licensed electrician has confirmed that the power is off. Your employer or business must give you the training, instruction and supervision to do this safely. That is a duty under work health and safety law in Australia and under the Health and Safety at Work Act 2015 in New Zealand.$t$),
+      ('SB5', 'introduction-to-drying-educational-and-institutional-sites',
+       $t$You do not switch off, open or work on a distribution board. That is a licensed electrician's job.$t$,
+       $t$On educational and institutional sites, you do not switch off a distribution board yourself, even from the front, because one board can feed equipment and experiments you cannot see. A licensed electrician arranged with the site does that. Only a licensed electrician takes off a board's safety panel or works on its wiring.$t$)
+    ) AS v(ref, slug, old_text, new_text);
+  ALTER TABLE lesson_wording ADD COLUMN lesson_id uuid;
+
+  -- Lock the courses, then their lessons, the order the course editor uses.
+  PERFORM 1 FROM lms_courses WHERE slug IN (
+      'air-movers-for-professional-restoration-specs-selection-on-site-assessment',
+      'introduction-to-drying-educational-and-institutional-sites',
+      'introduction-to-water-extraction-methods',
+      'water-damage-essentials',
+      'water-damage-restoration-fundamentals'
+    ) ORDER BY slug FOR UPDATE;
+  GET DIAGNOSTICS found = ROW_COUNT;
+  IF found <> 5 THEN
+    RAISE EXCEPTION 'Stopped: expected 5 courses, found %. Nothing was saved.', found;
+  END IF;
+  PERFORM 1 FROM lms_lessons l
+    JOIN lms_modules m ON m.id = l.module_id
+    JOIN lms_courses c ON c.id = m.course_id
+    WHERE c.slug IN (SELECT slug FROM lesson_wording)
+    ORDER BY l.id FOR UPDATE OF l;
+
+  -- Check every passage before changing any.
+  FOR r IN SELECT * FROM lesson_wording LOOP
+    SELECT coalesce(sum((length(b) - length(replace(b, r.old_text, ''))) / length(r.old_text)), 0),
+           coalesce(sum((length(b) - length(replace(b, r.new_text, ''))) / length(r.new_text)), 0),
+           (array_agg(id) FILTER (WHERE strpos(b, r.old_text) > 0))[1]
+      INTO has_old, has_new, target
+    FROM (SELECT l.id, coalesce(l.content_body, '') AS b
+          FROM lms_lessons l
+          JOIN lms_modules m ON m.id = l.module_id
+          JOIN lms_courses c ON c.id = m.course_id
+          WHERE c.slug = r.slug) x;
+    -- Some passages add to the earlier sentence or shorten it, so one wording can sit inside the other. That
+    -- copy is not a separate appearance.
+    has_new := has_new - (length(r.old_text) - length(replace(r.old_text, r.new_text, ''))) / length(r.new_text);
+    IF has_old <> 1 OR has_new <> 0 THEN
+      RAISE EXCEPTION 'Stopped: % in % holds the passage % times and its replacement % times, expected 1 and 0. Nothing was saved.', r.ref, r.slug, has_old, has_new;
+    END IF;
+    UPDATE lesson_wording SET lesson_id = target WHERE ref = r.ref;
+  END LOOP;
+
+  FOR r IN SELECT * FROM lesson_wording LOOP
+    UPDATE lms_lessons SET content_body = replace(content_body, r.old_text, r.new_text)
+      WHERE id = r.lesson_id AND strpos(content_body, r.old_text) > 0;
+    GET DIAGNOSTICS changed = ROW_COUNT;
+    IF changed <> 1 THEN
+      RAISE EXCEPTION 'Stopped: % did not change exactly one lesson. Nothing was saved.', r.ref;
+    END IF;
+    done := done + 1;
+  END LOOP;
+
+  RAISE NOTICE 'Switchboard front use: % passages changed.', done;
+END $do$;
