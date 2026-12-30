@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
 <title id="t">A sheeted hallway and the power check</title>
-<desc id="d">A plan of a hallway with a plastic barrier at each end and an air scrubber, an H-class vacuum for dust and a wet vacuum for leftover water only inside. A note says the plates give 2.0 amps plus 6.0 amps, which is 8.0 amps, under a 10 amp outlet.</desc>
+<desc id="d">A plan of a hallway with a plastic barrier at each end and an air scrubber, an H-class vacuum for dust and a wet vacuum for leftover water only inside. A note says the plates give 2.0 amps plus 6.0 amps, which is 8.0 amps with the H-class vacuum off, under a 10 amp outlet.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#52606d"/></marker></defs>
 <rect width="800" height="400" fill="#ffffff"/>
 <text x="24" y="36" font-size="20" font-weight="700" fill="#1f2933">A sheeted hallway and the power check</text>
@@ -18,7 +18,7 @@
 <rect x="520" y="64" width="256" height="130" rx="8" fill="#e8f5ec" stroke="#2f855a" stroke-width="1.5"/>
 <text x="530" y="86" font-size="14" font-weight="700" fill="#1f2933">Power check at 230 V</text>
 <text x="530" y="106" font-size="12" fill="#3e4c59">Scrubber plate 2.0 A + wet vac plate 6.0 A</text>
-<text x="530" y="123" font-size="12" fill="#3e4c59">Total = 8.0 A, under the 10 A outlet</text>
+<text x="530" y="123" font-size="12" fill="#3e4c59">Total = 8.0 A with the H-class vacuum off</text>
 <text x="530" y="140" font-size="12" fill="#3e4c59">10 A outlet limit: 10 A</text>
 <text x="530" y="157" font-size="12" fill="#3e4c59">8.0 A is under 10 A</text>
 <rect x="24" y="250" width="752" height="100" rx="8" fill="#e6f0fa" stroke="#2b6cb0" stroke-width="1.5"/>

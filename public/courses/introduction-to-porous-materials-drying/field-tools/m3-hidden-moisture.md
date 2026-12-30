@@ -10,6 +10,7 @@
 - [ ] Power isolated and confirmed off by a licensed electrician, solar and batteries included.
 - [ ] Asbestos checked by a competent person (built or renovated before 2004; New Zealand: built or renovated before 2000, or not sure). If it is asbestos, stop: a licensed asbestos removalist takes over.
 - [ ] Until both checks are clear, nothing is cut, drilled, lifted, moved or removed.
+- [ ] Wall lining: ask a registered engineer or licensed builder if it is bracing. If it is, or nobody can say, it stays on until they have put any temporary bracing in place. Bracing sheets are replaced whole.
 - [ ] Then remove kickers and lift vinyl, tiles or sealed coatings where they trap water.
 - [ ] Set inside air about 20 C, or at least 8 C above outside. Do not overheat.
 - [ ] Keep some ventilation so warm moist air can leave.

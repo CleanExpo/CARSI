@@ -22,8 +22,8 @@
 <path d="M654.67,153 L654.67,167 L145.33,167 L145.33,178" stroke="#52606d" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
 <rect x="40" y="182" width="210.66666666666666" height="84" rx="8" fill="#fdf0e6" stroke="#b45309" stroke-width="1.5"/>
 <text x="52" y="206" font-size="13" font-weight="700" fill="#1f2933">4 Open structure</text>
-<text x="52" y="226" font-size="13" fill="#1f2933">Power and asbestos</text>
-<text x="52" y="246" font-size="13" fill="#1f2933">checked first</text>
+<text x="52" y="226" font-size="13" fill="#1f2933">Power, asbestos and</text>
+<text x="52" y="246" font-size="13" fill="#1f2933">bracing checked first</text>
 <path d="M254.66666666666666,224 L290.66666666666663,224" stroke="#52606d" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
 <rect x="294.66666666666663" y="182" width="210.66666666666666" height="84" rx="8" fill="#e8f5ec" stroke="#2f855a" stroke-width="1.5"/>
 <text x="306.66666666666663" y="206" font-size="13" font-weight="700" fill="#1f2933">5 Sort contents</text>

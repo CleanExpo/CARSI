@@ -629,7 +629,7 @@
           "points": 1,
           "sourceRef": "Whole-job review: a burst pipe in a Brisbane unit",
           "sourceQuote": "February is humid, so the windows stay shut.",
-          "explanation": "Outside air at 14.2 g/kg is wetter than the 12.6 g/kg target, so ventilation would add water."
+          "explanation": "Outside air at 14.2 g/kg is wetter than the 12.6 g/kg target, so open windows would add water once the room is drier than 14.2 g/kg."
         },
         {
           "questionText": "What does this course not replace?",

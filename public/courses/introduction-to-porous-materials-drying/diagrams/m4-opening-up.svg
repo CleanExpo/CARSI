@@ -22,7 +22,7 @@
 <text x="440" y="96" font-size="14" font-weight="700" fill="#1f2933">1. Find where the water went</text>
 <rect x="430" y="124" width="340" height="60" rx="8" fill="#fff6f5" stroke="#b42318" stroke-width="1.5"/>
 <text x="440" y="150" font-size="14" font-weight="700" fill="#1f2933">2. Check power, asbestos, bracing</text>
-<text x="440" y="168" font-size="12" fill="#3e4c59">Before anything is cut, lifted or removed.</text>
+<text x="440" y="168" font-size="12" fill="#3e4c59">Bracing stays until a builder supports it.</text>
 <rect x="430" y="194" width="340" height="60" rx="8" fill="#fdf0e6" stroke="#b45309" stroke-width="1.5"/>
 <text x="440" y="220" font-size="14" font-weight="700" fill="#1f2933">3. Remove what cannot dry in place</text>
 <text x="440" y="238" font-size="12" fill="#3e4c59">Wet insulation, waterlogged lining.</text>
