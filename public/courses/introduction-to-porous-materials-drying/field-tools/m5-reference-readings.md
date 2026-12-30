@@ -5,6 +5,7 @@
 
 ## 1. Steps
 
+- [ ] No pins into a wall, lining or floor covering until a licensed electrician has confirmed the power is off and a competent person has checked for asbestos (built or renovated before 2004; New Zealand: built or renovated before 2000, or not sure).
 - [ ] Find unaffected material of the same type in the same building. Take the reference reading with the same meter and method.
 - [ ] Record room temperature and RH beside every reading.
 - [ ] Log affected material each day at the same points, at depth where you can.

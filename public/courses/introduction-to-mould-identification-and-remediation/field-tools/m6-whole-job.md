@@ -5,6 +5,7 @@
 
 ## 1. Steps
 
+- [ ] Wet area? Stay out until a licensed electrician has confirmed the power is off, solar and batteries included. Wet ceiling? Stay out until a builder has made it safe.
 - [ ] Understand and look: measure, record and check the building age.
 - [ ] People and health: refer health questions to a doctor. Occupants, above all anyone at higher risk, stay somewhere else until the final clean is done.
 - [ ] Duty and protection: plan fit-tested respirators and breaks.

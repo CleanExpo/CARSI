@@ -34,7 +34,7 @@
 <rect x="24" y="220" width="360" height="76" rx="8" fill="#fdf0e6" stroke="#b45309" stroke-width="1.5"/>
 <text x="34" y="246" font-size="14" font-weight="700" fill="#1f2933">Before you read</text>
 <text x="34" y="264" font-size="12" fill="#3e4c59">Wipe the surface. Check the calibration block. Note</text>
-<text x="34" y="280" font-size="12" fill="#3e4c59">the temperature.</text>
+<text x="34" y="280" font-size="12" fill="#3e4c59">the temperature. Pins: power and asbestos checks first.</text>
 <rect x="416" y="220" width="360" height="76" rx="8" fill="#e8f5ec" stroke="#2f855a" stroke-width="1.5"/>
 <text x="426" y="246" font-size="14" font-weight="700" fill="#1f2933">Use a second method</text>
 <text x="426" y="264" font-size="12" fill="#3e4c59">A flooring hygrometer is the QBCC's most reliable</text>

@@ -6,7 +6,7 @@
 ## 1. Questions before removing equipment
 
 - [ ] Is the material at the agreed target on two visits in a row, with the daily drop levelled off? A small drop alone is not a finish line.
-- [ ] Is a reading taken only at the surface? Read at depth first. Nothing is cut, drilled, lifted, moved or removed, and no pins go into a lining or floor covering, until a licensed electrician has confirmed the power is off and a competent person has checked for asbestos (built or renovated before 2004; New Zealand: built or renovated before 2000, or not sure). Open the cavity only once it is safe to open. Mould inside? Stop and refer before any fan runs.
+- [ ] Is a reading taken only at the surface? Once both checks below are clear, read at depth. Nothing is cut, drilled, lifted, moved or removed, and no pins go into a lining or floor covering, until a licensed electrician has confirmed the power is off and a competent person has checked for asbestos (built or renovated before 2004; New Zealand: built or renovated before 2000, or not sure). Open the cavity only once it is safe to open. Mould inside? Stop and refer before any fan runs.
 - [ ] Is there a sealed layer (paint, vinyl, laminate, foil-backed insulation) trapping water?
 - [ ] Is the wettest area (the lowest point, the corner under the fixture) read as well as the open area?
 

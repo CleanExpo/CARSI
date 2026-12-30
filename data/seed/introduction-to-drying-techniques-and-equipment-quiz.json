@@ -172,7 +172,7 @@
           "correctIndex": 0,
           "points": 1,
           "sourceRef": "The dry standard and when drying is finished",
-          "sourceQuote": "Re-lining should not be carried out until the moisture content in the timber wall framing has dropped below 16%",
+          "sourceQuote": "re-lining should not be carried out until the moisture content in the timber wall framing has dropped below 16%",
           "explanation": "The QBCC ties re-lining to the framing dropping below 16 percent and presenting as sound, not to how the surface feels."
         },
         {
@@ -402,7 +402,7 @@
           "questionText": "How is a wet appliance treated?",
           "options": [
             "Plugged in briefly to test",
-            "Dried with a heater first",
+            "Dried with a heater, then used",
             "Run empty for an hour",
             "Stays unplugged until checked safe"
           ],
@@ -628,7 +628,7 @@
           "correctIndex": 3,
           "points": 1,
           "sourceRef": "Paper, books and photographs",
-          "sourceQuote": "Mould digests and stains paper, sometimes irreversibly",
+          "sourceQuote": "mould digests and stains paper, sometimes irreversibly",
           "explanation": "The Archives says mould digests and stains paper, sometimes irreversibly, and is a health risk to those working with records."
         },
         {

@@ -5,6 +5,7 @@
 
 ## 1. Steps
 
+- [ ] Use only a circuit a licensed electrician has tested and cleared after the water.
 - [ ] Read the rating plate on each machine: watts (W) or amps (A) at 230 V.
 - [ ] Watts / 230 gives only the least amps. Motors draw more, so use the plate amps. One 10 A outlet carries 10 A.
 - [ ] Add the plate amps on one outlet. Keep the total well under 10 A.

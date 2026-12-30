@@ -475,7 +475,7 @@
           "correctIndex": 2,
           "points": 1,
           "sourceRef": "Hidden moisture, layers and drying too fast",
-          "sourceQuote": "The second is underneath layers: vinyl, tiles, sealed boards and carpet.",
+          "sourceQuote": "The first is concealed cavities: inside wall frames, behind cabinets and above ceilings.",
           "explanation": "Moisture can hide inside wall cavities and underneath layers such as vinyl, where it is not visible from the room."
         }
       ]
@@ -624,7 +624,7 @@
           "correctIndex": 0,
           "points": 1,
           "sourceRef": "Opening up: cavities, floors and the dry or replace decision",
-          "sourceQuote": "the wall is 5 m long: 5 \u00d7 0.75 =",
+          "sourceQuote": "The wall is 5 m long: 5 \u00d7 0.75 =",
           "explanation": "Area is length times height: 5 m x 0.75 m = 3.75 m2."
         },
         {
