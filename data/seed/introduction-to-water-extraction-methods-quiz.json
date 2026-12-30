@@ -69,7 +69,7 @@
           "explanation": "If structural integrity is in doubt, get a structural assessment before extraction begins rather than after someone goes through the floor."
         },
         {
-          "questionText": "Standing water is 30 millimetres deep across the floor. What do you use first?",
+          "questionText": "An electrician has confirmed the power is off. Standing water is 30 millimetres deep across the floor. What do you use first?",
           "options": [
             "A weighted carpet wand",
             "A submersible pump unit",
@@ -79,7 +79,7 @@
           "correctIndex": 1,
           "points": 1,
           "sourceRef": "M3 — Module 3: Extraction Equipment",
-          "sourceQuote": "If you are walking into a laundry loss or a burst pipe situation where the water is sitting 25 to 30 millimetres deep or more across the floor, get the submersible pump in first.",
+          "sourceQuote": "If you are walking into a laundry loss or a burst pipe situation where the water is sitting 25 to 30 millimetres deep or more across the floor, everyone stays out until a licensed electrician has confirmed that the power is off. Then get the submersible pump in first, run from a supply the electrician says is safe.",
           "explanation": "Where water is 25 to 30 millimetres deep or more, get the submersible pump in first to remove bulk volume, then follow with wand extraction."
         },
         {

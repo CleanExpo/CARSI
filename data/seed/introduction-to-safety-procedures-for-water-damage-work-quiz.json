@@ -38,7 +38,7 @@
           "correctIndex": 1,
           "points": 1,
           "sourceRef": "M1 — Module 1: Assessing Hazards",
-          "sourceQuote": "Any subfloor space that has been flooded must be treated as a confined space. A competent person with calibrated gas detection equipment must test the air from outside before anyone enters. A good reading is not enough on its own: a licensed electrician must confirm in writing that the power is off, and entry also needs a written permit, trained people, a rescue plan and a standby person outside.",
+          "sourceQuote": "Any subfloor space that has been flooded must be treated as a confined space. A competent person with calibrated gas detection equipment must test the air from outside before anyone enters. A good reading is not enough on its own: a licensed electrician must confirm in writing that the power is off and that any solar panels and batteries are safe, and entry also needs a written permit, trained people, a rescue plan and a standby person outside.",
           "explanation": "Treat a flooded subfloor as a confined space. A competent person with calibrated gas detection equipment tests the air from outside before anyone enters. Low oxygen and toxic gas may give no warning. Air testing is not the only step: a licensed electrician must confirm the power is off, and confined space entry also needs a written permit, trained people, a rescue plan and a standby person outside."
         },
         {
@@ -108,7 +108,7 @@
           "correctIndex": 2,
           "points": 1,
           "sourceRef": "M4 — Module 4: Equipment Safety",
-          "sourceQuote": "Before you plug in a single air mover or dehumidifier, you press the test button on that RCD and confirm it trips and resets correctly.",
+          "sourceQuote": "Before you plug in a single air mover or dehumidifier, you press the test button on your own portable RCD and confirm it trips and resets correctly.",
           "explanation": "Press the test button and confirm the RCD trips and resets correctly before any equipment is plugged in. If it does not trip, it does not go on the job."
         },
         {
@@ -131,13 +131,13 @@
             "Immediately unplug the domestic fan",
             "Wear rubber gloves, then unplug",
             "Switch the RCD off, unplug",
-            "Stop, back off, confirm isolation"
+            "Stop, back off, call an electrician"
           ],
           "correctIndex": 3,
           "points": 1,
           "sourceRef": "M5 — Module 5: Working Safely Around Water and Electricity",
-          "sourceQuote": "The correct move is to stop, ask the owner to step back, and not touch the lead or the GPO until you have confirmed the circuit is isolated.",
-          "explanation": "Do not assume the fan running or the RCD tripping means the circuit is safe. Confirm isolation first."
+          "sourceQuote": "The correct move is to stop, keep everyone out of the wet area, and not touch the lead or the GPO until a licensed electrician has confirmed in writing that the circuit is isolated.",
+          "explanation": "Do not assume the fan running or the RCD tripping means the circuit is safe. Keep everyone out until a licensed electrician has confirmed in writing that the power is off."
         },
         {
           "questionText": "A plumber arrives to repair the water source. What must they be told?",
@@ -150,7 +150,7 @@
           "correctIndex": 1,
           "points": 1,
           "sourceRef": "M6 — Module 6: Communicating Hazards on Site",
-          "sourceQuote": "If a plumber arrives on site to repair the source, they need to be told the water category, the PPE requirements for the zone, and where the clean boundary is.",
+          "sourceQuote": "If a plumber arrives on site to repair the source, they stay out of the wet zone until a licensed electrician has confirmed in writing that the power is off, and they need to be told the water category, the PPE requirements for the zone, and where the clean boundary is.",
           "explanation": "A plumber entering the zone needs the water category, the PPE required and where the clean boundary is, ideally shown on a visible hazard notice."
         },
         {
@@ -165,7 +165,7 @@
           "points": 1,
           "sourceRef": "M7 — Module 7: Emergency Response and Incident Reporting",
           "sourceQuote": "The correct response is to call out to him, keep him talking, get fresh air moving into the space immediately if you can do so safely from outside, and call emergency services.",
-          "explanation": "Going in without a tested atmosphere turns one casualty into two, so you stay out and call for help."
+          "explanation": "Going in after him can turn one casualty into two. Stay out, call for help and leave the rescue to emergency services or a trained rescue team."
         },
         {
           "questionText": "At the end of a job, what should happen to contaminated PPE?",

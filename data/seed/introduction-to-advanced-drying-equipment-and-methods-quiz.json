@@ -115,7 +115,7 @@
           "questionText": "A non-invasive meter lights up across an entire tiled bathroom floor. What should you do next?",
           "options": [
             "Declare the whole subfloor saturated now",
-            "Confirm using a pin meter reading",
+            "After safety checks, use a pin meter",
             "Log the reading and move on",
             "Order desiccant plant for the room"
           ],
@@ -123,7 +123,7 @@
           "points": 1,
           "sourceRef": "M4 \u2014 Module 4: Monitoring Equipment",
           "sourceQuote": "Before you tell the owner the whole subfloor is saturated, you confirm with a pin meter through a grout joint or a small test hole, but only after a competent person has confirmed that the floor, including any adhesive and backing, does not contain asbestos, and after any hidden cables and pipes have been located.",
-          "explanation": "Conductive materials can throw a non-invasive meter, so a pin meter confirms whether the material is actually wet."
+          "explanation": "Conductive materials can throw a non-invasive meter, so a pin meter confirms whether the material is actually wet. Check for asbestos, cables, pipes and power before you make a test hole."
         },
         {
           "questionText": "Weeks after pack-up, an assessor asks why you ran four dehumidifiers. What best supports your answer?",

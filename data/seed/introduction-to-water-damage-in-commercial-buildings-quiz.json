@@ -24,7 +24,7 @@
           "points": 1,
           "sourceRef": "M1 — Module 1: Common Causes",
           "sourceQuote": "A recurring leak in the same location after rain almost always points to a failed flashing or a blocked drain causing ponding, not a random membrane failure.",
-          "explanation": "A recurring leak in the same spot after rain usually means a failed flashing or a blocked drain causing ponding. Check the drains and penetration flashings and photograph them before the roofer arrives."
+          "explanation": "A recurring leak in the same spot after rain usually means a failed flashing or a blocked drain causing ponding. Stay off the roof and ask a roofing contractor to check and photograph the drains and flashings."
         },
         {
           "questionText": "A flexi hose fails in a level four bathroom. Why can tenancies several floors below be affected?",
@@ -41,7 +41,7 @@
           "explanation": "Pipes, conduits and cables through the slab give water a path to lower floors, so you walk every floor below the source."
         },
         {
-          "questionText": "Where should you probe and lift panels on a commercial loss?",
+          "questionText": "Once the power and asbestos checks are clear, where should you probe and lift panels?",
           "options": [
             "Only after something visibly looks wet",
             "Only when the tenant reports leaks",
@@ -51,8 +51,8 @@
           "correctIndex": 3,
           "points": 1,
           "sourceRef": "M2 — Module 2: Major System Vulnerabilities",
-          "sourceQuote": "On a commercial loss, you probe above the ceiling line and you lift access floor tiles in the affected zone and in the zones around it.",
-          "explanation": "Water hides in ceiling cavities and access floor voids, so you check the affected zone and the zones around it."
+          "sourceQuote": "On a commercial loss, the spaces above the ceiling line and under the access floor tiles need checking in the affected zone and in the zones around it.",
+          "explanation": "Water hides in ceiling cavities and access floor voids, so once the power and asbestos checks are clear you check the affected zone and the zones around it."
         },
         {
           "questionText": "Why ask the facilities manager for building management system data?",
