@@ -26,6 +26,8 @@ const isSha = (value) => typeof value === 'string' && SHA.test(value);
  * DigitalOcean's phases. Only the first two show that a build served visitors. The next two ended
  * without ever serving one. Anything else, such as DEPLOYING or a phase we do not know, may be
  * serving someone by now: what it holds is protected, and it proves nothing.
+ * We take DigitalOcean's word that SUPERSEDED means "was live, then replaced". Not confirmed: whether
+ * a build replaced while still waiting can be given the same name.
  */
 const WAS_LIVE = new Set(['ACTIVE', 'SUPERSEDED']);
 const NEVER_LIVE = new Set(['ERROR', 'CANCELED']);
@@ -65,9 +67,27 @@ export function registersOnMain(root, path, inCi) {
     .filter(Boolean)
     .map((line) => {
       const [commit, at] = line.split(' ');
-      return { commit, at: Date.parse(at), registry: registerAt(root, path, commit) };
+      // A version that is not a register, or is gone, gave nobody credit the site could read. It is
+      // kept as null and named, because one bad commit must not stop every release after it.
+      let registry = null;
+      try {
+        registry = registerAt(root, path, commit);
+      } catch {
+        registry = null;
+      }
+      return { commit, at: Date.parse(at), registry };
     });
-  return { head, base: { ref: ref.slice(0, 8), registry: registerAt(root, path, ref) }, versions };
+  // When main's own register is broken, the change that mends it is measured against the newest one
+  // that could be read.
+  let base;
+  try {
+    base = { ref: ref.slice(0, 8), registry: registerAt(root, path, ref) };
+  } catch (err) {
+    const last = versions.find((v) => v.commit !== head && v.registry);
+    if (!last) throw err;
+    base = { ref: last.commit.slice(0, 8), registry: last.registry };
+  }
+  return { head, base, versions };
 }
 
 /** The register in one commit, fetching the commit if this checkout does not hold it. */
@@ -85,10 +105,35 @@ function holdCommit(root, commit) {
   }
 }
 
-/** git's name for the register's contents in one commit, or null when that commit has no register. */
-export function registerVersion(root, path, commit) {
-  holdCommit(root, commit);
-  return gitIn(root)('ls-tree', '--format=%(objectname)', commit, '--', path).trim() || null;
+/**
+ * git's name for the register's contents in each commit, or null when that commit has no register. A
+ * commit that cannot be read is left out. One git process answers for all of them: there are
+ * hundreds of releases, and most hold the same register.
+ */
+export function registerVersions(root, path, commits) {
+  const found = new Map();
+  const ask = (list) => {
+    if (list.length === 0) return [];
+    const lines = execFileSync('git', ['cat-file', '--batch-check=%(objectname)'], {
+      cwd: root,
+      encoding: 'utf8',
+      input: list.map((c) => `${c}:${path}\n`).join(''),
+      stdio: ['pipe', 'pipe', 'ignore'],
+    }).split('\n');
+    list.forEach((c, i) => isSha(lines[i]) && found.set(c, lines[i]));
+    return list.filter((c) => !found.has(c));
+  };
+  const all = [...new Set(commits)].filter(isSha);
+  const held = ask(all).filter((c) => {
+    try {
+      holdCommit(root, c);
+      return true;
+    } catch {
+      return false;
+    }
+  });
+  for (const c of ask(held)) found.set(c, null);
+  return found;
 }
 
 /** What the release job saved from DigitalOcean: `{ live, deployments }`, or null if unreadable. */
@@ -130,17 +175,18 @@ export function releasesOnDigitalOcean(record) {
 
 /**
  * GitHub's "Deploy Production" runs since `since`. Asking about each run costs a request, so runs of
- * the same register (`versionOf`) are asked about newest first, only until one of them was live.
+ * the same register (`versionsOf`) are asked about newest first, only until one of them was live.
  *
  * @param {object} options
  * @param {number} options.since
  * @param {typeof fetch} options.get
  * @param {string} [options.token]
- * @param {(commit: string) => string | null} options.versionOf  null when the commit has no register
+ * @param {number} options.now
+ * @param {(commits: string[]) => Map<string, string | null>} options.versionsOf  see registerVersions
  * @param {{ commit: string, at: number }[]} options.versions  main's versions of the register
  * @returns {Promise<Releases>}
  */
-export async function releasesOnGitHub({ since, get, token, versionOf, versions }) {
+export async function releasesOnGitHub({ since, now, get, token, versionsOf, versions }) {
   const api = 'https://api.github.com/repos/CleanExpo/CARSI/actions';
   const read = async (url) => {
     const ask = (headers) =>
@@ -155,7 +201,7 @@ export async function releasesOnGitHub({ since, get, token, versionOf, versions 
     return res.json();
   };
   /** Every item on every page, each once. A page sent twice, or a missing one, is not a full list. */
-  const readAll = async (url, field) => {
+  const readAll = async (url, field, tooMany) => {
     const items = new Map();
     // GitHub lists at most 1,000 items for one search.
     for (let page = 1; page <= 10; page += 1) {
@@ -164,6 +210,7 @@ export async function releasesOnGitHub({ since, get, token, versionOf, versions 
       if (!Array.isArray(list) || !Number.isInteger(total) || total < 0) {
         throw new Error("GitHub's record of releases could not be read");
       }
+      if (total > 1000 && tooMany) return tooMany();
       for (const item of list) {
         if (!Number.isInteger(item?.id)) throw new Error("GitHub's record of releases could not be read");
         items.set(item.id, item);
@@ -173,8 +220,19 @@ export async function releasesOnGitHub({ since, get, token, versionOf, versions 
     }
     throw new Error("GitHub's record of releases is incomplete");
   };
-  const created = encodeURIComponent(`>=${new Date(since).toISOString()}`);
-  const runs = (await readAll(`${api}/workflows/deploy-production.yml/runs?created=${created}`, 'workflow_runs'))
+  /** The runs between two moments, in halves when there are more than one search can list. */
+  const runsBetween = async (from, to) => {
+    const iso = (at) => new Date(at).toISOString();
+    const created = encodeURIComponent(`${iso(from)}..${iso(to)}`);
+    return readAll(`${api}/workflows/deploy-production.yml/runs?created=${created}`, 'workflow_runs', async () => {
+      const middle = Math.floor((from + to) / 2);
+      if (to - from < 60_000) throw new Error("GitHub's record of releases is incomplete");
+      return [...(await runsBetween(from, middle)), ...(await runsBetween(middle, to))];
+    });
+  };
+  // A day past now, because clocks differ. A run on the line between two halves is listed twice.
+  const listed = new Map((await runsBetween(since, now + DAY)).map((run) => [run.id, run]));
+  const runs = [...listed.values()]
     .filter((run) => run.conclusion !== 'skipped')
     .map((run) => {
       // A run started by CI names the commit it released in its title; its own head is main's newest.
@@ -192,14 +250,12 @@ export async function releasesOnGitHub({ since, get, token, versionOf, versions 
     });
   const rows = [];
   const live = new Set();
+  const versionOf = versionsOf(runs.map((run) => run.commit).filter(Boolean));
   for (const { id, at, commit, during } of newestFirst(runs)) {
-    let version = commit;
-    try {
-      version = commit && versionOf(commit);
-      if (commit && version === null) continue; // from before there was a register
-    } catch {
-      // Not a commit we can read. It is still listed, and whoever needs its register finds that out.
-    }
+    // Undefined when the commit cannot be read. It is still listed, and whoever needs its register
+    // finds that out.
+    const version = versionOf.get(commit);
+    if (version === null && during.length === 0) continue; // from before there was a register
     if (during.length === 0 && version && live.has(version)) continue;
     // The live smoke is a later job: it can turn a run red after the site was updated.
     const jobs = await readAll(`${api}/runs/${id}/jobs?filter=all`, 'jobs');

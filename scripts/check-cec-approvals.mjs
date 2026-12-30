@@ -32,7 +32,7 @@ import {
   lookBackFrom,
   readReleaseRecord,
   registerAt,
-  registerVersion,
+  registerVersions,
   registersOnMain,
   releasesOnDigitalOcean,
   releasesOnGitHub,
@@ -363,24 +363,26 @@ const ORIGINAL_LIST_RECORDED = '2026-08-27';
 /**
  * Approvals on the register that none of the `known` registers hold for that course. `known` is
  * what learners have been given, not what main has held: an approval whose release failed was never
- * settled, and may not excuse a corrected version of itself from these checks.
+ * settled, and may not excuse a corrected version of itself from these checks. `untold` is what main
+ * has held and nobody can say was live; it answers only whether the course was approved before.
  * Each one grants credit, so each needs its own proof: evidence, a reference no other approval of
  * the course uses (two rows under one reference are one approval made longer), and hours the course
  * is long enough for.
  */
-export function findUnprovenApprovals(registry, catalog, known) {
+export function findUnprovenApprovals(registry, catalog, known, untold = []) {
   const courses = new Map(
     (Array.isArray(catalog?.courses) ? catalog.courses : []).map((c) => [slugKey(c?.slug), c])
   );
   const errors = [];
   for (const [slug, entry] of bySlug(registry)) {
     const old = known.flatMap((k) => recordedWindows(bySlug(k).get(slug)));
+    const everApproved = [...known, ...untold].some((k) => recordedWindows(bySlug(k).get(slug)).length > 0);
     const windows = recordedWindows(entry);
     for (const w of windows) {
       if (old.some((o) => sameApproval(o, w))) continue;
       const fail = (why) => errors.push(`"${entry.slug}": the new approval of ${windowText(w)} ${why}`);
       const earlier = w !== entry;
-      if (old.length === 0 && entry.status !== 'approved') {
+      if (!everApproved && entry.status !== 'approved') {
         fail('is an earlier period of a course that has never been approved.');
       }
       if (old.length === 0 && w.approvedAt < ORIGINAL_LIST_RECORDED) {
@@ -448,6 +450,15 @@ export async function readLiveRegistry(root, path, get = fetch, known = null) {
   }
 }
 
+/** The founder's list of 27/08/2026, kept unchanged. Null when missing, which excuses nothing. */
+function foundersList(root) {
+  try {
+    return JSON.parse(readFileSync(join(root, 'config/fixtures/cec-approvals-2026-08-27.json'), 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Compares the register with every register learners may have been served, by one pair of rules.
  *
@@ -485,6 +496,12 @@ export async function checkCecHistory({
     return { errors: [], notes: [`⚠ ${problem} CI checks them.`], summary: 'past approvals unchecked' };
   }
   const { head, base, versions } = main;
+  const broken = versions.filter((v) => !Array.isArray(v.registry?.approvals)).map((v) => v.commit.slice(0, 8));
+  if (broken.length > 0) {
+    notes.push(
+      `::warning title=CEC register once unreadable::Main held a register that could not be read at ${broken.join(', ')}. It was skipped, because the site could not have read it either.`
+    );
+  }
   const record = env.CEC_RELEASE_RECORD ? (readReleaseRecord(env.CEC_RELEASE_RECORD) ?? {}) : null;
   const live = askLive ? await readLiveRegistry(root, path, get, record?.live) : null;
   if (live) {
@@ -506,29 +523,29 @@ export async function checkCecHistory({
             since: lookBackFrom(Math.min(now.getTime(), ...versions.map((v) => v.at))),
             get,
             token: env.GH_TOKEN,
-            versionOf: (commit) => registerVersion(root, path, commit),
+            now: now.getTime(),
+            versionsOf: (commits) => registerVersions(root, path, commits),
             versions,
           });
     } catch (err) {
       noRecord = err;
     }
   }
-  const read = new Map();
-  const ran = releases.rows
-    .filter((row) => row.fate === 'live' || row.fate === 'maybe')
-    .map((row) => {
-      if (row.commit && !read.has(row.commit)) {
-        let found = null;
-        try {
-          if (registerVersion(root, path, row.commit) === null) found = { registry: null };
-          else found = { registry: registerAt(root, path, row.commit) };
-        } catch {
-          // Left as null: `commit` is named, and what it held cannot be read.
-        }
-        read.set(row.commit, found);
+  const wasServed = releases.rows.filter((row) => row.fate === 'live' || row.fate === 'maybe');
+  const versionOf = registerVersions(root, path, wasServed.map((row) => row.commit));
+  const contents = new Map();
+  const ran = wasServed.map((row) => {
+    const version = versionOf.get(row.commit);
+    if (version && !contents.has(version)) {
+      try {
+        contents.set(version, { registry: registerAt(root, path, row.commit) });
+      } catch {
+        contents.set(version, { registry: null }); // not a register, so it gave nobody credit
       }
-      return { ...row, held: row.commit ? read.get(row.commit) : null };
-    });
+    }
+    // Nothing `held` means that the commit itself cannot be read.
+    return { ...row, held: version === null ? { registry: null } : contents.get(version) };
+  });
   const registersOf = (rows) => rows.map((row) => row.held?.registry).filter(Boolean);
   // `given` is what learners have been given, live first. `served` adds what they may be given yet.
   const given = [
@@ -546,12 +563,18 @@ export async function checkCecHistory({
   let errors = unique([...served, ...versions.map((v) => v.registry)]);
   let leftOut = 0;
   const unread = new Set(ran.filter((row) => !row.held).map((row) => row.commit ?? 'one with no commit'));
-  if (errors.length === 0 && (noRecord || unread.size > 0)) {
-    const why = noRecord ? noRecord.message.split('\n')[0] : `it names ${unread.size} release(s) we cannot read`;
+  const tooShort = askLive && !noRecord && !releases.reaches(lookBackFrom(Math.min(...versions.map((v) => v.at))));
+  if (noRecord || unread.size > 0 || tooShort) {
+    const why = noRecord
+      ? noRecord.message.split('\n')[0]
+      : unread.size > 0
+        ? `it names ${unread.size} release(s) we cannot read`
+        : 'it does not go back to the first register';
     notes.push(
-      `::warning title=CEC release record not compared::Nothing main has held is contradicted, but a build started by hand from outside main could not be ruled out: ${why}.`
+      `::warning title=CEC release record not compared::A build started by hand from outside main could not be ruled out: ${why}.`
     );
-  } else if (errors.length > 0 && !askLive) {
+  }
+  if (errors.length > 0 && !askLive) {
     notes.push(
       'The live site was not asked. If this corrects a change that never went live, run it again with --live, or let the pull request check it.'
     );
@@ -585,14 +608,17 @@ export async function checkCecHistory({
   }
   // A window that was changed also looks like a new one, so these wait until the old ones are right.
   if (errors.length === 0) {
-    // Main's own versions excuse nothing once the record can say which of them learners were given.
-    // The first version always does: it is the founder's list, from before the record was read.
+    // An approval on main that nobody can show was live or failed is not called "never approved", but
+    // it still needs its proof. One the record shows was never live is not excused at all.
     const untold = versions.filter(
-      (v, i) =>
-        v.commit !== head &&
-        (i === versions.length - 1 || !askLive || noRecord || !releases.reaches(lookBackFrom(v.at)))
+      (v) => v.commit !== head && (!askLive || noRecord || !releases.reaches(lookBackFrom(v.at)))
     );
-    errors = findUnprovenApprovals(registry, catalog, [...given, ...untold.map((v) => v.registry)]);
+    errors = findUnprovenApprovals(
+      registry,
+      catalog,
+      [...given, foundersList(root)].filter(Boolean),
+      untold.map((v) => v.registry)
+    );
   }
   const changed = changedApprovals(base.registry, registry);
   const summary =

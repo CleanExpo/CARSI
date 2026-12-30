@@ -664,6 +664,7 @@ describe('deploy job when the gate refuses', () => {
           'scripts',
           'data/seed',
           'src/lib/seed',
+          'config/fixtures',
         ]);
       });
 

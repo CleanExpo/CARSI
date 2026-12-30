@@ -176,6 +176,7 @@ jobs:
             scripts
             data/seed
             src/lib/seed
+            config/fixtures
           persist-credentials: false
 
       - name: Deploy main, cancelling it before it goes live if it is not the checked commit

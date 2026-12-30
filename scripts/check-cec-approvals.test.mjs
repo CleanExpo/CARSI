@@ -333,6 +333,8 @@ expect(
   });
   mkdirSync(join(origin, 'src/lib/seed'), { recursive: true });
   cpSync(join(here, '../src/lib/seed/cec-windows.mjs'), join(origin, 'src/lib/seed/cec-windows.mjs'));
+  mkdirSync(join(origin, 'config/fixtures'), { recursive: true });
+  writeFileSync(join(origin, 'config/fixtures/cec-approvals-2026-08-27.json'), JSON.stringify(active));
   let clock = Date.parse('2026-12-20T00:00:00Z') / 1000;
   const commit = (register, repo = origin) => {
     mkdirSync(join(repo, 'data/seed'), { recursive: true });
@@ -370,11 +372,11 @@ globalThis.fetch = async (url, init = {}) => {
     const [p, n] = [Number(u.searchParams.get('page')), f.jobPageSize ?? 100];
     return json({ total_count: list.length, jobs: list.slice((p - 1) * n, p * n) });
   }
-  const from = Real.parse(u.searchParams.get('created').slice(2));
-  const all = f.runs.map((r, id) => ({ id, created_at: r.at, updated_at: r.ended ?? r.at, ...r })).filter((r) => Real.parse(r.at) >= from);
+  const [from, to] = u.searchParams.get('created').split('..').map((d) => Real.parse(d));
+  const all = f.runs.map((r, id) => ({ id, created_at: r.at, updated_at: r.ended ?? r.at, ...r })).filter((r) => Real.parse(r.at) >= from && Real.parse(r.at) <= to);
   const page = f.samePage ? 1 : Number(u.searchParams.get('page'));
   const size = f.pageSize ?? 100;
-  return json({ total_count: f.total ?? all.length, workflow_runs: all.slice((page - 1) * size, page * size) });
+  return json({ total_count: f.total ?? (all.length > (f.most ?? 1000) ? 1001 : all.length), workflow_runs: all.slice((page - 1) * size, page * size) });
 };
 `
   );
@@ -640,6 +642,27 @@ globalThis.fetch = async (url, init = {}) => {
   const tooLong = commit(withY({ ...next, priorPeriods: [{ ...period, approvedHours: 3 }] }));
   ship('an earlier period with too many hours, from a release that failed', withY({ ...next, priorPeriods: [{ ...period, approvedHours: 3 }] }), NOW, { live: before, deployments: [FIRST, deployment(tooLong, 'ERROR', RAN)] }, [/more hours than the course is long \(1\)/]);
 
+  // A backdated first approval that reached main unchecked. Not being able to read the record, or a
+  // record that is too short, is no excuse for it, and nor is main having held it.
+  git(origin, 'reset', '--quiet', '--hard', before);
+  const slipped = commit(backdated);
+  const fails = deployment(slipped, 'ERROR', RAN);
+  for (const [name, deployments] of [['read', [FIRST, fails]], ['unreadable', null], ['too short', [deployment(before, 'ACTIVE', '2026-12-28T00:00:00Z')]]]) {
+    ship(`an unproven approval already on main, record ${name}`, backdated, NOW, { live: before, deployments }, [EARLY]);
+  }
+  both('an unproven approval already on main, GitHub answering 500', backdated, { ...facts, runs: null }, [EARLY]);
+  // The founder's list needs no other proof, even when nothing can be read.
+  git(origin, 'reset', '--quiet', '--hard', before);
+  both('the original list, live down and no release listed', active, { now: NOW, live: null, runs: [] }, []);
+
+  // One unreadable version on main's past is skipped and named. It does not stop every release.
+  commit('{"approvals": [');
+  both('the change that mends a broken register', active, facts, [], /once unreadable/);
+  both('one that mends it but drops an approval', { approvals: [{ slug: 'course-x', status: 'submitted' }] }, facts, [new RegExp(LOST('2027-01-18').source.replace('.*released\\.$', ''))]);
+  const mended = commit(active);
+  ship('a register that was once unreadable', active, NOW, { live: mended, deployments: [FIRST, deployment(mended, 'ACTIVE')] }, [], /once unreadable.*It was skipped/);
+  ship('an approval dropped after it', { approvals: [{ slug: 'course-x', status: 'submitted' }] }, NOW, { live: mended, deployments: [FIRST, deployment(mended, 'ACTIVE')] }, [LOST('2027-01-18')]);
+
   // A record that is not what it should be proves nothing.
   git(origin, 'reset', '--quiet', '--hard', before);
   const moved = commit(hold('2026-12-29'));
@@ -654,6 +677,10 @@ globalThis.fetch = async (url, init = {}) => {
   once('GitHub counts fewer than no runs', { total: -1 }, [UNSHOWN('2026-12-29', 'could not be read')]);
   once('GitHub counts more runs than it lists', { total: 3 }, [UNSHOWN('2026-12-29', 'incomplete')]);
   once('GitHub sends the first page twice', { pageSize: 1, samePage: true }, [UNSHOWN('2026-12-29', 'incomplete')]);
+  // More runs than one search can list are asked for in halves.
+  for (const [half, held, other] of [['first', '2026-12-21', '2026-12-28'], ['second', '2026-12-28', '2026-12-21']]) {
+    once(`GitHub has more runs than it lists at once, the hold in the ${half} half`, { most: 1, runs: [run(moved, 'success', { at: `${held}T00:00:00Z` }), run(before, 'success', { at: `${other}T00:00:00Z` })] }, [LOST('2026-12-29')]);
+  }
   once('GitHub gives a run no date', { runs: [run(moved, 'success', { created_at: null })] }, [UNSHOWN('2026-12-29', 'could not be read')]);
   once('the deploy job is on the second page of jobs', { jobPageSize: 1, runs: [run(moved, 'success', { jobs: [['Another job', 'success'], [DEPLOY, 'success']] })] }, [LOST('2026-12-29')]);
   // A run started by hand releases what main holds when it gets there, not when it was started.

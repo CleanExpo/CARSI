@@ -110,6 +110,8 @@ date and compares the register with every one learners may have been served, not
 live: after a rollback the live site is an older build, without the holds and approvals released since.
 That includes a build started by hand from outside main, which the record of releases shows and main
 does not. If such a build gave learners an approval that main lacks, add that approval to the register.
+If the two overlap for one course, no register can hold both and every release is refused: Phill
+decides what those learners keep.
 
 - A build that is still on its way counts as one learners may be served, never as proof of what they
   have been given. A hold or an approval counts as given only once its build has been live.
