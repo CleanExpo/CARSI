@@ -98,7 +98,8 @@ export function DashboardMobileNav() {
 
       {open ? (
         <div
-          className="fixed inset-0 z-50 md:hidden"
+          // Above Margot (z-50), which otherwise covers Sign out; below the cookie notice (z-60).
+          className="fixed inset-0 z-[55] md:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Navigation"

@@ -295,6 +295,43 @@ describe('payment-success guest screen with the survey flag off', () => {
     expect(container.innerHTML).toBe(readFileSync(GOLDEN, 'utf8'));
   });
 
+  it('every label and the button can be read on the black card (WCAG AA, 4.5:1)', async () => {
+    // Without their own colour these inherit the page's dark text: 1.14:1 and 3.47:1 measured in
+    // a browser on 30/12/2026. The card is #050505 and the button #146fc2 whatever the theme.
+    await renderGuestSetup({ surveyEnabled: false });
+    const luminance = (rgb: number[]) => {
+      const [r, g, b] = rgb.map((v) => {
+        const c = v / 255;
+        return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const contrast = (a: number[], b: number[]) => {
+      const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+      return (hi + 0.05) / (lo + 0.05);
+    };
+    const hex = (h: string) => [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+    /** The white text class on the element, mixed with what is behind it. */
+    const whiteOn = (el: Element, behind: number[]) => {
+      const match = el.className.match(/(?:^| )text-white(?:\/(\d+))?(?: |$)/);
+      if (!match) throw new Error(`no text colour of its own: ${el.textContent}`);
+      const alpha = Number(match[1] ?? 100) / 100;
+      return behind.map((v) => 255 * alpha + v * (1 - alpha));
+    };
+    const card = hex('050505');
+    const labels = [...container.querySelectorAll('form label')];
+    expect(labels).toHaveLength(2);
+    for (const label of labels) {
+      expect(contrast(whiteOn(label, card), card)).toBeGreaterThanOrEqual(4.5);
+    }
+    const button = lessonButton();
+    const fills = [...button.className.matchAll(/(?:^| )(?:hover:)?bg-\[#([0-9a-f]{6})\]/g)];
+    expect(fills).toHaveLength(2); // at rest and on hover
+    for (const [, fill] of fills) {
+      expect(contrast(whiteOn(button, hex(fill)), hex(fill))).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
   it('a guest can type and submit the password form (completion request fires)', async () => {
     await renderGuestSetup({ surveyEnabled: false });
     await passwordFormUsable();

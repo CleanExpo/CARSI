@@ -155,7 +155,9 @@ export async function updateSession(request: NextRequest) {
     }
     const url = request.nextUrl.clone();
     url.pathname = '/login';
-    const redirectPath = pathname;
+    url.search = '';
+    // Keep the query: `?lesson=…` is what makes an emailed or bookmarked link open the right lesson.
+    const redirectPath = `${pathname}${request.nextUrl.search}`;
     if (redirectPath.startsWith('/') && !redirectPath.startsWith('//')) {
       url.searchParams.set('next', redirectPath);
     }

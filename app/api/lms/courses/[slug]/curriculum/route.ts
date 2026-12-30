@@ -1,10 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 import { parseOnboardingMeta, isOnboardingCourse } from '@/lib/onboarding/enterprise';
+import { isEnrollmentCompleted } from '@/lib/lms/enrollment-completion';
 import { projectLearnerCourseMeta } from '@/lib/lms/learner-course-meta';
 import { getSessionClaimsFromRequest } from '@/lib/server/auth-from-request';
 import { shouldStaffAutoEnrol } from '@/lib/server/carsi-workshop-access';
-import { ensureAdminEnrollmentForCourse } from '@/lib/server/enrollment-service';
+import {
+  ensureAdminEnrollmentForCourse,
+  hasPassedCourseAssessments,
+} from '@/lib/server/enrollment-service';
 import { isEnrolmentAccessAllowed } from '@/lib/server/enrollment-access';
 import { prisma } from '@/lib/prisma';
 import { getUpstreamBaseUrl } from '@/lib/server/upstream-api';
@@ -94,6 +98,13 @@ export async function GET(request: NextRequest, ctx: Ctx) {
         });
   const progressByLesson = new Map(progressRows.map((p) => [p.lessonId, p]));
 
+  // Asked only once every lesson is done: that is the only time the learner is shown it.
+  const allLessonsDone =
+    lessonIds.length > 0 && lessonIds.every((id) => progressByLesson.get(id)?.completed === true);
+  const assessmentPassed = allLessonsDone
+    ? await hasPassedCourseAssessments(course.id, claims.sub)
+    : false;
+
   return NextResponse.json({
     course: {
       id: course.id,
@@ -110,6 +121,8 @@ export async function GET(request: NextRequest, ctx: Ctx) {
       delivery_profile: projectShortCourseDelivery(course),
     },
     enrollment_id: enrollment.id,
+    course_completed: isEnrollmentCompleted(enrollment.status),
+    assessment_passed: assessmentPassed,
     resume_lesson_id: enrollment.lastAccessedLessonId && lessonIds.includes(enrollment.lastAccessedLessonId)
       ? enrollment.lastAccessedLessonId : null,
     modules: course.modules.map((mod) => ({

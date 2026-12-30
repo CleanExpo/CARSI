@@ -50,6 +50,28 @@ async function requiredAssessmentsPassed(
   courseSlug: string | null,
   studentId: string
 ): Promise<boolean> {
+  const outcome = await courseAssessmentOutcome(db, courseId, studentId);
+  if (outcome === 'none') return courseSlug == null ? false : !needsAssessmentForCec(courseSlug);
+  return outcome === 'passed';
+}
+
+/**
+ * True only when the course HAS an assessment and the learner has passed every one. Unlike the
+ * completion gate above, a course with no assessment is false: the learner is told they passed
+ * an assessment only when there was one.
+ */
+export async function hasPassedCourseAssessments(
+  courseId: string,
+  studentId: string
+): Promise<boolean> {
+  return (await courseAssessmentOutcome(prisma, courseId, studentId)) === 'passed';
+}
+
+async function courseAssessmentOutcome(
+  db: Prisma.TransactionClient,
+  courseId: string,
+  studentId: string
+): Promise<'none' | 'passed' | 'outstanding'> {
   const [quizzes, practicals] = await Promise.all([
     db.lmsQuiz.findMany({ where: { courseId }, select: { id: true } }),
     db.lmsPracticalAssessment.findMany({
@@ -60,9 +82,7 @@ async function requiredAssessmentsPassed(
   const quizIds = quizzes.map((q) => q.id);
   const practicalIds = practicals.map((p) => p.id);
 
-  if (quizIds.length === 0 && practicalIds.length === 0) {
-    return courseSlug == null ? false : !needsAssessmentForCec(courseSlug);
-  }
+  if (quizIds.length === 0 && practicalIds.length === 0) return 'none';
 
   if (quizIds.length > 0) {
     const passed = await db.lmsQuizAttempt.findMany({
@@ -70,7 +90,7 @@ async function requiredAssessmentsPassed(
       select: { quizId: true },
       distinct: ['quizId'],
     });
-    if (new Set(passed.map((p) => p.quizId)).size < quizIds.length) return false;
+    if (new Set(passed.map((p) => p.quizId)).size < quizIds.length) return 'outstanding';
   }
 
   if (practicalIds.length > 0) {
@@ -79,10 +99,10 @@ async function requiredAssessmentsPassed(
       select: { assessmentId: true },
       distinct: ['assessmentId'],
     });
-    if (new Set(passed.map((p) => p.assessmentId)).size < practicalIds.length) return false;
+    if (new Set(passed.map((p) => p.assessmentId)).size < practicalIds.length) return 'outstanding';
   }
 
-  return true;
+  return 'passed';
 }
 
 /**

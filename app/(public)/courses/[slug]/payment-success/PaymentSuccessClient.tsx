@@ -254,7 +254,9 @@ function PaymentSuccessForSession({ surveyEnabled = false }: { surveyEnabled?: b
             {surveyEnabled ? <PurchaseSurvey sessionId={sessionId} /> : null}
             <form onSubmit={handleGuestComplete} className="space-y-3">
               <div className="space-y-1.5">
-                <Label htmlFor="ps-full-name">Full name</Label>
+                <Label htmlFor="ps-full-name" className="text-white/80">
+                  Full name
+                </Label>
                 <Input
                   id="ps-full-name"
                   value={fullName}
@@ -264,7 +266,9 @@ function PaymentSuccessForSession({ surveyEnabled = false }: { surveyEnabled?: b
                 />
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="ps-password">Password</Label>
+                <Label htmlFor="ps-password" className="text-white/80">
+                  Password
+                </Label>
                 <Input
                   id="ps-password"
                   type="password"
@@ -276,7 +280,7 @@ function PaymentSuccessForSession({ surveyEnabled = false }: { surveyEnabled?: b
                 />
               </div>
               {confirmError ? <p className="text-sm text-amber-200/90">{confirmError}</p> : null}
-              <Button type="submit" disabled={submitting} className="w-full bg-[#146fc2]">
+              <Button type="submit" disabled={submitting} className="w-full bg-[#146fc2] text-white hover:bg-[#0f5fa8]">
                 {submitting ? 'Setting up…' : 'Start lesson 1'}
               </Button>
             </form>
@@ -327,7 +331,7 @@ function PaymentSuccessForSession({ surveyEnabled = false }: { surveyEnabled?: b
                 </a>{' '}
                 so we can sort it out.
               </p>
-              <Button asChild className="w-full bg-[#146fc2]">
+              <Button asChild className="w-full bg-[#146fc2] text-white hover:bg-[#0f5fa8]">
                 <Link href={learnUrl}>Open the class</Link>
               </Button>
             </>

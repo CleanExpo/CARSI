@@ -994,6 +994,22 @@ describe('GP-432 design guard: one owner locks, re-checks and runs every learner
   });
 });
 
+describe('"Assessment passed" is only said when there was an assessment', () => {
+  it.each([
+    ['no assessment on the course', {}, false],
+    ['a quiz passed', { quizzes: [{ id: 'q1' }], passedQuizIds: ['q1'] }, true],
+    ['a quiz not passed', { quizzes: [{ id: 'q1' }] }, false],
+    [
+      'the quiz passed, a practical still outstanding',
+      { quizzes: [{ id: 'q1' }], passedQuizIds: ['q1'], practicals: [{ id: 'p1' }] },
+      false,
+    ],
+  ])('%s', async (_label, given, expected) => {
+    reset({ courseSlug: PLAIN_SLUG, ...given });
+    expect(await service.hasPassedCourseAssessments('course-plain', 'student-1')).toBe(expected);
+  });
+});
+
 describe('GP-432 path 4b: one gated writer of a completed enrolment', () => {
   const root = join(__dirname, '..', '..', '..');
 

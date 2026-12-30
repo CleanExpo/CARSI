@@ -36,7 +36,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       </div>
 
       <OnboardingCheck />
-      <FloatingChatGate />
+      <FloatingChatGate aboveTabBar />
     </div>
   );
 }

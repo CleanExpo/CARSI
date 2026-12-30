@@ -23,6 +23,8 @@ type Props = {
   courseSlug?: string;
   onShare?: () => void;
   variant?: 'default' | 'enterprise';
+  /** True only when the server says the course has assessments and this learner passed them. */
+  assessmentPassed?: boolean;
 };
 
 export function CourseCompletionBanner({
@@ -31,6 +33,7 @@ export function CourseCompletionBanner({
   courseSlug,
   onShare,
   variant = 'default',
+  assessmentPassed = false,
 }: Props) {
   const enterprise = variant === 'enterprise';
   const certViewHref = `/dashboard/credentials/${encodeURIComponent(enrollmentId)}${
@@ -111,7 +114,7 @@ export function CourseCompletionBanner({
       <h2 className={`mt-2 ${dash.h2}`}>{courseTitle}</h2>
       <ul className="mt-4 space-y-1 text-sm text-slate-600">
         <li>Course completed</li>
-        <li>Assessment passed</li>
+        {assessmentPassed ? <li>Assessment passed</li> : null}
         <li>{cecSubmitted ? 'CEC submitted' : 'Certificate available'}</li>
       </ul>
       <div className="mt-5 flex flex-wrap gap-2">
