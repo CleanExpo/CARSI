@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { carsiCoachingMonthlyPath } from '@/lib/marketing/carsi-coaching-monthly';
 import { getAppOrigin, getCheckoutReturnUrl } from '@/lib/server/app-url';
 import { getSessionClaimsFromRequest } from '@/lib/server/auth-from-request';
+import { coachingCheckoutDecisionFor } from '@/lib/server/carsi-coaching-checkout-guard';
 import { createCarsiCoachingMonthlyCheckoutSession } from '@/lib/server/carsi-coaching-monthly-checkout';
 import { isCarsiCoachingMonthlyEnabled } from '@/lib/server/carsi-coaching-monthly-flag';
 
@@ -24,6 +25,22 @@ export async function POST(request: NextRequest) {
 
   if (!isCarsiCoachingMonthlyEnabled()) {
     return NextResponse.json({ detail: UNAVAILABLE }, { status: 503 });
+  }
+
+  const guard = await coachingCheckoutDecisionFor(claims.sub);
+  if (!guard.allowed) {
+    return guard.block === 'already_subscribed'
+      ? NextResponse.json(
+          {
+            detail:
+              'You already have a Business Coaching subscription. Open Billing in your coaching workspace to manage it.',
+          },
+          { status: 409 }
+        )
+      : NextResponse.json(
+          { detail: 'We could not check your coaching subscription. Please try again shortly.' },
+          { status: 503 }
+        );
   }
 
   const body = (await request.json().catch(() => ({}))) as {
