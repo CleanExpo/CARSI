@@ -1,0 +1,479 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-drying-difficult-materials",
+  "disclaimer": "Educational assessment. This is a CARSI course, written as original Australian training.",
+  "note": "Draft. Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "bf436717-5b94-5293-a059-6420e5c7838b",
+      "lessonTitle": "Module 1 check",
+      "title": "Introduction to Drying Difficult Materials — Module 1 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "A solid brick wall is 230 mm thick and both faces are open. How far is the wettest hidden point from air?",
+          "options": [
+            "About 230 mm",
+            "About 460 mm",
+            "About 115 mm",
+            "About 57 mm"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Dense materials: a dry face can hide a wet core",
+          "explanation": "With two open faces the furthest point is the middle: 230 ÷ 2 = 115 mm."
+        },
+        {
+          "questionText": "The face of a concrete slab reads low, five days after a leak. What can you say?",
+          "options": [
+            "The core may still be wet",
+            "The slab is ready to cover",
+            "The meter must be faulty now",
+            "The leak never reached the slab"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Dense materials: a dry face can hide a wet core",
+          "explanation": "CCAA warns that the surface layer can read low while pores below may still be saturated."
+        },
+        {
+          "questionText": "A slab dries from one side and is 150 mm thick. How deep is the test probe set?",
+          "options": [
+            "75 mm",
+            "40 mm",
+            "110 mm",
+            "60 mm"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Test and drill dense materials safely",
+          "explanation": "The one-sided rule is 40% of the thickness: 0.40 × 150 = 60 mm."
+        },
+        {
+          "questionText": "You need one hole in a 1985 brick wall coated with old textured paint. What comes first?",
+          "options": [
+            "A shallow test hole through the paintwork",
+            "Get asbestos assessed by a competent person",
+            "A small paint sample collected by yourself",
+            "A water spray to dampen the paint"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Test and drill dense materials safely",
+          "explanation": "Suspect material is assessed by a competent person before drilling or sampling. Taking your own sample is also disturbance."
+        }
+      ]
+    },
+    {
+      "quizId": "87b15bef-8aca-5102-8d0e-11e9e4e889d5",
+      "lessonTitle": "Module 2 check",
+      "title": "Introduction to Drying Difficult Materials — Module 2 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "A floor is vinyl on particleboard, with clean open air under the board. Where can the board dry?",
+          "options": [
+            "Upward, straight through the vinyl",
+            "Down, through its open underside",
+            "Sideways, along the vinyl joints",
+            "Nowhere until vinyl is lifted"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Read a composite assembly layer by layer",
+          "explanation": "Vinyl closes the top. One open side is enough for a wet layer to dry, and here it is the underside."
+        },
+        {
+          "questionText": "You find a 5 mm swollen ridge at a particleboard joint. What is your job?",
+          "options": [
+            "Sand the ridge flat that same day",
+            "Screw the ridge down until it dries",
+            "Ignore it, since only 8 mm matters",
+            "Measure, photograph and report to a builder"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Read a composite assembly layer by layer",
+          "explanation": "Sanding or replacing the floor is a repair decision for a builder. The technician measures, photographs and reports."
+        },
+        {
+          "questionText": "Creek water soaked plasterboard and glass fibre insulation. What is the right recommendation?",
+          "options": [
+            "Remove and dispose of both",
+            "Dry both where they stand",
+            "Dry the board, keep insulation",
+            "Spray both, then add heat"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Open it, wait or recommend replacement",
+          "explanation": "These are absorbent items soaked by contaminated water. If they cannot be cleaned they are disposed of, not dried in place."
+        },
+        {
+          "questionText": "A lining must come off, and nobody knows whether it is bracing. What do you do?",
+          "options": [
+            "Cut only below 300 mm",
+            "Remove it in narrow strips",
+            "Stop and ask a builder",
+            "Take it off, then check"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Open it, wait or recommend replacement",
+          "explanation": "Bracing is structural. BRANZ says temporary bracing is needed when it is removed, so a builder or engineer decides first."
+        }
+      ]
+    },
+    {
+      "quizId": "d4c3abf8-6cbb-5009-bd4c-0b5904f56273",
+      "lessonTitle": "Module 3 check",
+      "title": "Introduction to Drying Difficult Materials — Module 3 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "A strong air mover faces a staircase, but tissue under one nosing hangs still. What is the best next step?",
+          "options": [
+            "Add a second fan behind it",
+            "Turn up the heat instead now",
+            "Turn the fan along the step",
+            "Leave it, since fans take time"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Corners, folds and pockets: where air misses",
+          "explanation": "Still tissue means air is not reaching the surface. Change the direction before adding equipment."
+        },
+        {
+          "questionText": "A curved bench has a clean, closed pocket with one small hole. How do you help it dry?",
+          "options": [
+            "Blow harder into the hole",
+            "Seal the hole with tape",
+            "Give air a second opening",
+            "Heat the bench top instead"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Corners, folds and pockets: where air misses",
+          "explanation": "Air needs a way in and a way out. One hole gives it no path through."
+        },
+        {
+          "questionText": "Eleven points on a curved wall match the reference. One corner is well above it. How do you report the wall?",
+          "options": [
+            "Dry, because the average is fine",
+            "Not dry, because of the corner",
+            "Dry, except for a faulty reading",
+            "Not known until all points rise"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Map an awkward shape so nothing is skipped",
+          "explanation": "Judge the job by the wettest point. An average hides the wet corner."
+        },
+        {
+          "questionText": "The only wet reading left is inside a roof void. Who decides whether you may go in?",
+          "options": [
+            "The property owner, who knows it",
+            "The technician who found the reading",
+            "The standby person at the hatch",
+            "A competent person, after checking it"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Map an awkward shape so nothing is skipped",
+          "explanation": "A competent person checks the structure and decides whether it is a confined space before anyone enters."
+        }
+      ]
+    },
+    {
+      "quizId": "97cb081e-9100-5507-b1ea-e2c92d17e26f",
+      "lessonTitle": "Module 4 check",
+      "title": "Introduction to Drying Difficult Materials — Module 4 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Which item goes in the red group?",
+          "options": [
+            "A road atlas bought new recently",
+            "A plastic crate of garden tools",
+            "A matching set of printed tablecloths",
+            "A grandparent's old handwritten recipe book"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Sort and handle delicate contents first",
+          "explanation": "Unique or sentimental items are red whatever they would sell for."
+        },
+        {
+          "questionText": "Glossy brochure pages are soaked but still separate. The owner wants them kept. What do you do?",
+          "options": [
+            "Stack them flat under heavy weights",
+            "Separate the pages and blot them",
+            "Let them dry as one block",
+            "Wipe each page with a sponge"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Sort and handle delicate contents first",
+          "explanation": "Coated paper becomes like glue once wet and then dried. Separate the pages while wet and blot off the excess."
+        },
+        {
+          "questionText": "How should a wet, plain dining chair be dried?",
+          "options": [
+            "Raised, in a steady room",
+            "Close beside a fan heater",
+            "Outside in strong afternoon sun",
+            "Flat on the wet carpet"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Dry gently and know when to call a conservator",
+          "explanation": "Raise it so air reaches underneath and keep conditions steady. Fast heat can warp and split wood."
+        },
+        {
+          "questionText": "An inlaid antique cabinet is wet, and the owner tells you not to bother with a specialist. What do you do?",
+          "options": [
+            "Dry it gently yourself without comment",
+            "Force the doors open to help",
+            "Still recommend a conservator in writing",
+            "Glue loose inlay before it lifts"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Dry gently and know when to call a conservator",
+          "explanation": "Put the recommendation and the reason in writing. If the owner declines, record that too."
+        }
+      ]
+    },
+    {
+      "quizId": "8e44abb2-6335-5b08-ab4c-91b29130ab8e",
+      "lessonTitle": "Module 5 check",
+      "title": "Introduction to Drying Difficult Materials — Module 5 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "The drying path in one material grows from 10 mm to 20 mm. By the rule, how much longer does it take?",
+          "options": [
+            "About four times as long",
+            "About twice as long again",
+            "About eight times as long",
+            "About the same time overall"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Diffusion: why depth costs so much time",
+          "explanation": "Double the path and square it: 2² = 4."
+        },
+        {
+          "questionText": "Readings in a slab fall more slowly each day, with no leak and no blocked face. What is the likely reason?",
+          "options": [
+            "The dehumidifiers have stopped working",
+            "The slab is absorbing moisture",
+            "The driving difference is shrinking",
+            "The meter battery is failing"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Diffusion: why depth costs so much time",
+          "explanation": "As the inside dries, the difference that drives diffusion gets smaller, so a flattening curve is normal."
+        },
+        {
+          "questionText": "A surface sits at 23.4 hPa and the room at 11.4 hPa. What is the vapour pressure gap?",
+          "options": [
+            "12.0 hPa",
+            "34.8 hPa",
+            "11.4 hPa",
+            "17.4 hPa"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Keep the vapour moving out",
+          "explanation": "The gap is the surface value minus the room value: 23.4 − 11.4 = 12.0 hPa."
+        },
+        {
+          "questionText": "You run dehumidifiers in a cold shop. What do you do with the doors and windows?",
+          "options": [
+            "Open all of them wide",
+            "Keep all of them closed",
+            "Open one beside each machine",
+            "Open them all at night"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Keep the vapour moving out",
+          "explanation": "BRANZ says doors and windows should be closed if you use dehumidifiers."
+        }
+      ]
+    },
+    {
+      "quizId": "a6dea791-f82f-58f4-9f35-23b9782ef6b5",
+      "lessonTitle": "Final knowledge check",
+      "title": "Introduction to Drying Difficult Materials — Final knowledge check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "A burst pipe wets a 200 mm concrete wall. One face is tiled and the other is open. The owner asks about removing the tiles. What would that change?",
+          "options": [
+            "The longest path drops to 50 mm",
+            "The longest path stays at 200 mm",
+            "The longest path grows to 400 mm",
+            "The longest path drops to 100 mm"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Dense materials: a dry face can hide a wet core",
+          "explanation": "Two open faces put the furthest point in the middle: 200 ÷ 2 = 100 mm."
+        },
+        {
+          "questionText": "The client wants to paint a brick wall because it looks pale and dry after a week. What evidence would settle it?",
+          "options": [
+            "Photographs of the pale face",
+            "Readings from inside the wall",
+            "A thermal image showing warmth",
+            "A dry feel by hand"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Dense materials: a dry face can hide a wet core",
+          "explanation": "The face dries first. Only a reading at depth shows what the core is doing."
+        },
+        {
+          "questionText": "A slab may contain hydronic heating pipes, and nobody on site can locate them. What happens to your drilling plan?",
+          "options": [
+            "No drilling until they are located",
+            "Drill slowly while watching for water",
+            "Drill to half the usual depth",
+            "Drill beside a wall for safety"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Test and drill dense materials safely",
+          "explanation": "If the services cannot be cleared by someone qualified, do not drill. Depth and position are guesses without that check."
+        },
+        {
+          "questionText": "Your extractor has failed, but your respirator was fit-tested last month. A client wants the concrete drilled today. What is right?",
+          "options": [
+            "Postpone until the extraction is working",
+            "Drill now with the respirator on",
+            "Drill now with every window open",
+            "Drill quickly, then sweep the dust"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Test and drill dense materials safely",
+          "explanation": "The respirator is an extra layer. Dust is controlled at the drill first."
+        },
+        {
+          "questionText": "Timber flooring is fixed on a damp concrete slab and sealed on top. The scope says to wait two weeks. What is wrong with it?",
+          "options": [
+            "The timber needs only more heat",
+            "Two weeks is always too long",
+            "The timber has no open side",
+            "The sealer will draw water out"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Read a composite assembly layer by layer",
+          "explanation": "Concrete below and sealer above block both sides. QBCC says timber on concrete will not dry out."
+        },
+        {
+          "questionText": "Clean water has run behind sound wall tiles into an open, uninsulated stud space. Nothing is damaged and there is no mould. What fits best?",
+          "options": [
+            "Strip every tile off that day",
+            "Replace the wall without any testing",
+            "Seal the space until it dries",
+            "Dry in place and keep reading"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Open it, wait or recommend replacement",
+          "explanation": "All four questions allow drying in place: clean water, no damage, access to air, no mould or dirt."
+        },
+        {
+          "questionText": "The mud line is 600 mm up a wall lining. Using the BRANZ strip figure, how high might a removed strip reach?",
+          "options": [
+            "600 mm",
+            "900 mm",
+            "1200 mm",
+            "300 mm"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Open it, wait or recommend replacement",
+          "explanation": "BRANZ allows a strip to 300 mm above the damaged zone: 600 + 300 = 900 mm."
+        },
+        {
+          "questionText": "Carved skirting in an old hall is wet and full of dirt. What do you do before aiming an air mover along it?",
+          "options": [
+            "Double the fan speed",
+            "Tape over the carving",
+            "Clean the detail first",
+            "Raise the room temperature"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Corners, folds and pockets: where air misses",
+          "explanation": "Dirt holds moisture and slows drying, and air movers do not run over unclean surfaces."
+        },
+        {
+          "questionText": "A thermal image shows a cold patch on a curved wall, well away from the leak. What do you write?",
+          "options": [
+            "Cold patch, to be meter tested",
+            "Wet patch, confirmed by the camera",
+            "Dry patch, too far from leak",
+            "Missing insulation, no further testing needed"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Map an awkward shape so nothing is skipped",
+          "explanation": "Dampness, missing insulation, cold bridging and draughts can all look cold. Test it before naming a cause."
+        },
+        {
+          "questionText": "A flood-soaked box holds the owner's old family letters. How do you handle it?",
+          "options": [
+            "Open it carefully and separate everything",
+            "Dry it beside the clean books",
+            "Throw it out with wet carpet",
+            "Bag, label, isolate, call a conservator"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Sort and handle delicate contents first",
+          "explanation": "The letters are red and contaminated. Keep them apart and tell the conservator what the water was."
+        },
+        {
+          "questionText": "A wet chair weighs 7.20 kg. Two days later it weighs 6.85 kg, and an identical dry chair weighs 6.60 kg. About how much water is left to lose?",
+          "options": [
+            "0.35 kg",
+            "0.60 kg",
+            "0.25 kg",
+            "0.10 kg"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Dry gently and know when to call a conservator",
+          "explanation": "Compare today with the dry match: 6.85 − 6.60 = 0.25 kg. The 0.35 kg has already gone."
+        },
+        {
+          "questionText": "Room humidity reads lower after the heaters start, yet windows still run with water at night. What should change?",
+          "options": [
+            "Add more heaters that night",
+            "Remove vapour from the building",
+            "Trust the lower humidity reading",
+            "Cover windows with plastic sheet"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Keep the vapour moving out",
+          "explanation": "Heating lowers relative humidity without removing water. Dehumidify a closed room, or ventilate, so vapour leaves."
+        }
+      ]
+    }
+  ]
+}

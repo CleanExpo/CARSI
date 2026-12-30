@@ -1,0 +1,479 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-large-loss-drying-projects",
+  "disclaimer": "Educational assessment. This is a CARSI course, written as original Australian training.",
+  "note": "Draft. Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "58532b98-b7ff-54fd-baa4-a183c5a98270",
+      "lessonTitle": "Module 1 check",
+      "title": "Introduction to Large Loss Drying Projects — Module 1 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "What does each zone need under this course's working rule?",
+          "options": [
+            "A separate crew and separate insurer",
+            "An area above 300 square metres",
+            "A clear edge and one lead",
+            "A mix of two adjoining floors"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "What makes a loss large, and who runs it",
+          "explanation": "A zone has a clear edge, one named lead and its own page, on one floor and no larger than 150 m²."
+        },
+        {
+          "questionText": "A slab below the burst riser looks as if it is sagging. What should the technician do?",
+          "options": [
+            "Clear people, record it, recommend an engineer",
+            "Prop it, photograph it, then continue extracting",
+            "Measure it, then judge whether it holds",
+            "Drill it, drain it, and check tomorrow"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "What makes a loss large, and who runs it",
+          "explanation": "Structure belongs to the trade qualified to judge it. The technician sees, records, keeps people clear and recommends that trade in writing."
+        },
+        {
+          "questionText": "Who decides how the total equipment load will be supplied?",
+          "options": [
+            "The experienced technician",
+            "The equipment supplier",
+            "The insurance assessor",
+            "The licensed electrician"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Scope, power and logistics: the plan that keeps moving",
+          "explanation": "The crew writes the load list. The licensed electrician decides how it is supplied and connected."
+        },
+        {
+          "questionText": "A crew has 10 air movers at 250 W and 4 dehumidifiers at 900 W. What load goes on the list?",
+          "options": [
+            "3,600 W",
+            "6,100 W",
+            "1,150 W",
+            "12,500 W"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Scope, power and logistics: the plan that keeps moving",
+          "explanation": "10 × 250 = 2,500 W and 4 × 900 = 3,600 W. Together that is 6,100 W."
+        }
+      ]
+    },
+    {
+      "quizId": "e1b67f0e-2ca8-590d-b44f-9e9fff1b7ba0",
+      "lessonTitle": "Module 2 check",
+      "title": "Introduction to Large Loss Drying Projects — Module 2 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Power is confirmed off, the structure is cleared and the source is stopped. Three units are wet and forty are dry. What comes first?",
+          "options": [
+            "Strip skirtings in the wet units",
+            "Hold the edge beside dry units",
+            "Set air movers in every hallway",
+            "Lift all carpet across the building"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Stop the spread: the first hours",
+          "explanation": "Once the site is safe and the water type is known, hold the dry edge so the loss stops growing."
+        },
+        {
+          "questionText": "River water has crossed the ground floor. How do you treat it?",
+          "options": [
+            "Assume clear water is clean",
+            "Assume rain has diluted it",
+            "Assume extraction makes it clean",
+            "Assume it is all contaminated"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Stop the spread: the first hours",
+          "explanation": "Outside floodwater is assumed to be contaminated. Remove and clean before any drying air."
+        },
+        {
+          "questionText": "Where is used protective gear taken off?",
+          "options": [
+            "In the transition area's dirty section",
+            "On the clean side, beside exits",
+            "At the site office, after shifts",
+            "Outside each clean bedroom, before entering"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Barriers, routes and dirty zones",
+          "explanation": "Gear comes off in its own dirty section of the transition area, never on the clean side."
+        },
+        {
+          "questionText": "The best line for a plastic barrier crosses a marked exit. What does the site supervisor do?",
+          "options": [
+            "Fits it and posts a warning",
+            "Leaves a slit for people's escape",
+            "Stops until any change is agreed",
+            "Props the nearby fire door open"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Barriers, routes and dirty zones",
+          "explanation": "A barrier never blocks an exit. The building manager and fire safety adviser agree any change before the sheet goes up."
+        }
+      ]
+    },
+    {
+      "quizId": "91d883fb-9b1d-5532-9878-9a0f357fb700",
+      "lessonTitle": "Module 3 check",
+      "title": "Introduction to Large Loss Drying Projects — Module 3 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Which pair of readings tells you whether outside air could help dry the space?",
+          "options": [
+            "Humidity ratio inside and outside",
+            "Relative humidity inside and outside",
+            "Air temperature inside and outside",
+            "Air speed inside and outside"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Drawing the edge of a conditioned space",
+          "explanation": "Relative humidity depends on temperature. Grams of water per kilogram of air can be compared directly."
+        },
+        {
+          "questionText": "Outside air is 19 g/kg and inside air is 12 g/kg. What is the right choice?",
+          "options": [
+            "Open up and ventilate",
+            "Open doors, run dehumidifiers",
+            "Close up and dehumidify",
+            "Stop machines until night"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Drawing the edge of a conditioned space",
+          "explanation": "Outside air carries more water than inside air, so letting it in adds to the load."
+        },
+        {
+          "questionText": "Bucket totals have halved, but the timber readings are flat. What does this suggest?",
+          "options": [
+            "A building ready for final handover",
+            "A good result for the owner",
+            "A meter reading that needs averaging",
+            "A drying fault to find today"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Holding the conditions day after day",
+          "explanation": "Less water is progress only if the materials are drying too. Look for cold, ice, a stopped machine or an air leak."
+        },
+        {
+          "questionText": "Air passing through a machine totals 500 kg an hour and loses 4 g/kg. How much water is removed each hour?",
+          "options": [
+            "0.8 L",
+            "2.0 L",
+            "4.0 L",
+            "12.5 L"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Holding the conditions day after day",
+          "explanation": "500 × 4 = 2,000 g, which is 2.0 L."
+        }
+      ]
+    },
+    {
+      "quizId": "e531e9fd-caee-52c9-b40a-47487d5dcf11",
+      "lessonTitle": "Module 4 check",
+      "title": "Introduction to Large Loss Drying Projects — Module 4 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "What must be true before cutting starts in a 1970s wing?",
+          "options": [
+            "Tenants have been rehoused",
+            "Builders have been booked",
+            "Asbestos has been assessed",
+            "Dehumidifiers have been running"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Phases and gates: putting the work in order",
+          "explanation": "Gate three: asbestos is assessed before any cutting."
+        },
+        {
+          "questionText": "A job has one strip-out crew and plenty of spare drying machines. What would bring the finish date forward?",
+          "options": [
+            "Adding more machines per block",
+            "Adding a second strip-out crew",
+            "Shortening each block's final check",
+            "Starting air movers before cleaning"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Phases and gates: putting the work in order",
+          "explanation": "The crew is the only thing in short supply, so it sets the pace."
+        },
+        {
+          "questionText": "How should the daily monitoring round be scheduled?",
+          "options": [
+            "As spare time after strip-out finishes",
+            "As a weekly task for supervisors",
+            "As something each trade does itself",
+            "As booked hours with named people"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Scheduling people, noise and nights",
+          "explanation": "Monitoring is real work. Count it, book it and give it to people who are not also stripping out."
+        },
+        {
+          "questionText": "There are 80 points at 1.5 minutes each and 3 zones at 10 minutes each. How long is the round before writing up?",
+          "options": [
+            "150 minutes",
+            "120 minutes",
+            "110 minutes",
+            "240 minutes"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Scheduling people, noise and nights",
+          "explanation": "80 × 1.5 = 120 minutes and 3 × 10 = 30 minutes. Total 150 minutes."
+        }
+      ]
+    },
+    {
+      "quizId": "f889a446-eec0-5e35-8ade-6059030d4e11",
+      "lessonTitle": "Module 5 check",
+      "title": "Introduction to Large Loss Drying Projects — Module 5 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "What makes a reading point useful to a reviewer who has never visited?",
+          "options": [
+            "A high number, circled in red",
+            "A code, photos and a height",
+            "A technician who remembers the room",
+            "An average across the whole floor"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Building the evidence file from day one",
+          "explanation": "The point must be findable by someone else. A code, plan mark, height and photos do that."
+        },
+        {
+          "questionText": "There are 50 points read daily for 4 days, and 186 readings are logged. How complete is the file?",
+          "options": [
+            "93%",
+            "97%",
+            "86%",
+            "107%"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Building the evidence file from day one",
+          "explanation": "50 × 4 = 200 readings expected. 186 ÷ 200 = 93%."
+        },
+        {
+          "questionText": "The zone's average meets the goal, but one stud does not. Can it be released?",
+          "options": [
+            "Yes, the average already passes",
+            "Yes, one stud is acceptable",
+            "No, every point must pass",
+            "No, two averages are needed"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Proving a zone is dry and handing it over",
+          "explanation": "Verification is by point. An average can hide a wet stud."
+        },
+        {
+          "questionText": "When are the final readings taken?",
+          "options": [
+            "24 hours after buckets stay empty",
+            "While the drying equipment still runs",
+            "Once the building contractor has started",
+            "24 hours after equipment is removed"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Proving a zone is dry and handing it over",
+          "explanation": "The rest check comes first. If readings climb after the equipment goes, water is still moving out."
+        }
+      ]
+    },
+    {
+      "quizId": "77b74555-0061-5597-83a4-628b4aeae976",
+      "lessonTitle": "Final knowledge check",
+      "title": "Introduction to Large Loss Drying Projects — Final knowledge check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "A hotel has 380 m² wet on level 2 and 140 m² wet on level 1. How many zones does the working rule give?",
+          "options": [
+            "Three zones",
+            "Four zones",
+            "Two zones",
+            "Six zones"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "What makes a loss large, and who runs it",
+          "explanation": "380 ÷ 150 = 2.5, so 3 zones. 140 ÷ 150 = 0.9, so 1 zone. Total 4."
+        },
+        {
+          "questionText": "A plumber, an electrician and your crew share one floor in Auckland. What does the law expect of the businesses?",
+          "options": [
+            "Follow the largest business",
+            "Protect only their workers",
+            "Leave coordination to insurers",
+            "Work together and coordinate"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "What makes a loss large, and who runs it",
+          "explanation": "Businesses that share a duty must consult, cooperate and coordinate. This is the rule in both countries."
+        },
+        {
+          "questionText": "You arrive at a flooded school. The mains are off and there are solar panels on the roof. May you walk in?",
+          "options": [
+            "Not until an electrician confirms isolation",
+            "Yes, because mains power is off",
+            "Yes, provided everyone wears rubber boots",
+            "Not until after dark, without sunlight"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Scope, power and logistics: the plan that keeps moving",
+          "explanation": "Panels keep making voltage in daylight and batteries can hold charge. The electrician isolates and confirms all of it."
+        },
+        {
+          "questionText": "Rain is forecast, and a helper wants to move the running generator into the attached garage. What do you say?",
+          "options": [
+            "Move it inside, with doors opened",
+            "Move it inside, until rain passes",
+            "Keep it outdoors, clear of openings",
+            "Keep it outdoors, beneath a window"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Scope, power and logistics: the plan that keeps moving",
+          "explanation": "Carbon monoxide can kill. Generators run outdoors, away from windows, doors and vents, and never in an internal garage."
+        },
+        {
+          "questionText": "Water 20 mm deep covers 150 m². One machine moves 60 L a minute. What is the pumping time?",
+          "options": [
+            "25 minutes",
+            "75 minutes",
+            "50 minutes",
+            "30 minutes"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Stop the spread: the first hours",
+          "explanation": "150 × 0.020 = 3.0 m³ = 3,000 L. 3,000 ÷ 60 = 50 minutes."
+        },
+        {
+          "questionText": "The space under a wet hallway may be holding water. What happens before anyone goes in?",
+          "options": [
+            "A competent person checks and decides",
+            "A technician looks quickly by torch",
+            "A standby person enters to test",
+            "A supervisor signs the site sheet"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Stop the spread: the first hours",
+          "explanation": "A competent person checks the structure and decides whether it is a confined space and what must be in place. The standby person stays outside."
+        },
+        {
+          "questionText": "In a wing hit by a toilet overflow, when may air movers start?",
+          "options": [
+            "After standing water is extracted",
+            "After disinfectant has been sprayed",
+            "After plastic sheeting is sealed",
+            "After removal, cleaning and inspection"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Barriers, routes and dirty zones",
+          "explanation": "Drying air is introduced only after the surfaces are clean and inspected. Otherwise it spreads what is on them."
+        },
+        {
+          "questionText": "One air change brings outside air into a 200 m³ space. The outside air is 10 g/kg wetter, and air is 1.2 kg per m³. How much water comes in?",
+          "options": [
+            "2.0 L",
+            "2.4 L",
+            "1.2 L",
+            "12.0 L"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Drawing the edge of a conditioned space",
+          "explanation": "200 × 1.2 = 240 kg. 240 × 10 = 2,400 g, or 2.4 L."
+        },
+        {
+          "questionText": "Refrigerant machines keep icing up in an unheated stone hall in winter. Which change makes sense?",
+          "options": [
+            "Bigger refrigerant machines, chosen by label",
+            "More refrigerant machines, spread more widely",
+            "Desiccant machines, after a load check",
+            "Fuel heaters indoors, with doors shut"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Holding the conditions day after day",
+          "explanation": "Frost can form on a refrigerant coil in cool, low dew point air. A desiccant machine can keep going there. The electrician still checks the new load."
+        },
+        {
+          "questionText": "One crew needs 2 days to strip each of two blocks, starting on day 3. Drying is planned at 5 days and the final check at 1 day. When is the second block verified?",
+          "options": [
+            "Day 10",
+            "Day 14",
+            "Day 13",
+            "Day 12"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Phases and gates: putting the work in order",
+          "explanation": "Block one is stripped on days 3 and 4. Block two is stripped on days 5 and 6, dries on days 7 to 11 and is verified on day 12."
+        },
+        {
+          "questionText": "A room was locked on Tuesday, so its points were not read. What goes in the file?",
+          "options": [
+            "Monday's number, with a tick",
+            "Not taken, with the reason",
+            "The average, with a note",
+            "Wednesday's number, with an arrow"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Building the evidence file from day one",
+          "explanation": "Record the gap honestly on the day. A copied or averaged number is false evidence."
+        },
+        {
+          "questionText": "References average 12.0%, the agreed goal is 2 points above, and a Brisbane stud reads 15.0%. Can the stud be signed off?",
+          "options": [
+            "No, it exceeds 14%",
+            "Yes, 15% beats 16%",
+            "Yes, 15% beats 20%",
+            "No, it exceeds 12%"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Proving a zone is dry and handing it over",
+          "explanation": "The goal is 14.0%, so 15.0% fails. It is under the Queensland 16% figure, but the tougher test wins."
+        }
+      ]
+    }
+  ]
+}

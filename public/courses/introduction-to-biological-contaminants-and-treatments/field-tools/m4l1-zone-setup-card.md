@@ -1,0 +1,34 @@
+# Three-zone set-up card
+
+## Is this job ours?
+
+- Mould area: ____ m². Under 1 m² small. 1 to 10 m² medium. Over 10 m² large.
+- Medium or large: written plan by a trained person. Name: ____________________. No plan? Stop and refer.
+
+## Set up in this order
+
+1. [ ] People and pets out of the area. Access closed.
+2. [ ] Air conditioning off at the controller. Openings sealed. Unit not opened.
+3. [ ] Sheeting floor to ceiling, edges taped.
+4. [ ] Dust control: light mist or H-class vacuum. No dry sweeping, household vacuum or compressed air.
+5. [ ] Bags and wipes inside the work zone. Double bag.
+6. [ ] Place to clean the tools.
+7. [ ] Every worker in full gear before removal starts.
+
+Wear your gear whenever you are in the affected room, set-up included.
+
+No air movers over visible mould or unclean surfaces.
+
+## Zones
+
+| Zone | What happens there | Clean or dirty |
+| --- | --- | --- |
+| Work | Removal and cleaning | Dirty |
+| Change | Gear off, bags wiped | Dirty |
+| Clean | Everything else | Clean |
+
+## Sheet size
+
+(Width ____ + 0.6) × (height ____ + 0.6) = ____ m². Tape: 2 × (width + height) × 2 rounds = ____ m.
+
+Job: ____________________  Date: __________  Completed by: ____________________

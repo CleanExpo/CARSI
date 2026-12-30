@@ -1,0 +1,479 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-biological-contaminants-and-treatments",
+  "disclaimer": "Educational assessment. This is a CARSI course, written as original Australian training.",
+  "note": "Draft. Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "73664253-b5f1-5320-a17c-7ed3b0fd802b",
+      "lessonTitle": "Module 1 check",
+      "title": "Introduction to Biological Contaminants and Treatments — Module 1 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "A 1960s house has rat droppings in the pantry. You clean and disinfect the shelves. What must also happen?",
+          "options": [
+            "The owner repaints the pantry shelves",
+            "You lay rat baits behind shelves",
+            "A pest controller stops the rats",
+            "A hygienist identifies the rat species"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Where biological contamination comes from",
+          "explanation": "If rats still get in, the shelf will be dirty again. Pest work belongs to the pest controller."
+        },
+        {
+          "questionText": "A supply pipe leak has run through a wet toilet surround and into a hallway. How do you treat the hallway water?",
+          "options": [
+            "As dirty water",
+            "As clean water",
+            "As drinking water",
+            "As condensation water"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Where biological contamination comes from",
+          "explanation": "Supply water picks up whatever it crosses. The CARSI rule is to treat it as dirty water."
+        },
+        {
+          "questionText": "Silt covers a flooded floor and is still wet. When is the best time to remove it?",
+          "options": [
+            "Later, once fans dry it",
+            "Tomorrow, when it has set",
+            "Last, after washing the walls",
+            "Now, while it is wet"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "How it reaches people and clean rooms",
+          "explanation": "Dried silt becomes airborne and is a health risk if breathed in. Move it wet."
+        },
+        {
+          "questionText": "Two exit paths are open. Which one do you choose for bags of sewage-wet carpet?",
+          "options": [
+            "The path with the smoothest flooring",
+            "The path crossing no clean room",
+            "The path past the kitchen sink",
+            "The path nearest the family bedrooms"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "How it reaches people and clean rooms",
+          "explanation": "Each crossing is another chance to drop or track dirt into a room that was clean."
+        }
+      ]
+    },
+    {
+      "quizId": "dc0b518c-a1f2-5785-b0bb-546442b730b9",
+      "lessonTitle": "Module 2 check",
+      "title": "Introduction to Biological Contaminants and Treatments — Module 2 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "The mains is off at a flooded house with roof solar and a battery. Who says you may step onto the wet floor?",
+          "options": [
+            "The home owner after checking lights",
+            "A licensed electrician after isolating everything",
+            "Your supervisor after phoning the retailer",
+            "Any technician wearing dry rubber boots"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Make entry safe, then read the evidence",
+          "explanation": "Solar and batteries can stay live with the mains off. The electrician isolates and confirms them all."
+        },
+        {
+          "questionText": "You are surveying a house after a sewage overflow in one bathroom. Where do you start walking?",
+          "options": [
+            "At the drain in that bathroom",
+            "Along the wettest part of carpet",
+            "Under the floor below the bathroom",
+            "In the rooms you think clean"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Make entry safe, then read the evidence",
+          "explanation": "Working from clean to dirty keeps your boots from carrying contamination into clean rooms."
+        },
+        {
+          "questionText": "Mould is plainly visible on a wall. The client wants a number to show whether it is a health risk. What is correct?",
+          "options": [
+            "No health guideline value exists",
+            "Under three colours is safe",
+            "A home kit shows it",
+            "A moisture meter shows it"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "What tests can and cannot tell you",
+          "explanation": "enHealth says there is no health guideline value for mould, so a test result cannot settle a health risk."
+        },
+        {
+          "questionText": "An ATP reading on a bench falls after cleaning. What has it shown?",
+          "options": [
+            "No viruses left on the bench",
+            "No bacteria left in the room",
+            "Less organic residue on the bench",
+            "No mould spores in the air"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "What tests can and cannot tell you",
+          "explanation": "ATP is a general measure of cleanliness. It cannot name an organism or prove an area is safe."
+        }
+      ]
+    },
+    {
+      "quizId": "3b6ca28d-be5c-539a-9919-95f1ff1e9369",
+      "lessonTitle": "Module 3 check",
+      "title": "Introduction to Biological Contaminants and Treatments — Module 3 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Glass fibre insulation was soaked by river water. What is the right decision?",
+          "options": [
+            "Dry it in full sun",
+            "Spray it with strong disinfectant",
+            "Leave it and add fans",
+            "Remove it and record it"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Keep, clean or remove",
+          "explanation": "It is absorbent, was soaked by contaminated water, and cannot be cleaned all the way through."
+        },
+        {
+          "questionText": "The owner wants the wet carpet thrown out straight away after a flood. What comes first?",
+          "options": [
+            "A coat of disinfectant and perfume",
+            "Photos, a list and written agreement",
+            "A second quote for new carpet",
+            "A full week of drying time"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Keep, clean or remove",
+          "explanation": "Once it is in the skip nobody can inspect it. Record it, get agreement, and suggest the owner asks the insurer."
+        },
+        {
+          "questionText": "Sewage has left a brown film on sound tiles. What is the first step?",
+          "options": [
+            "Pour disinfectant over the film",
+            "Wash it off with detergent",
+            "Set air movers across it",
+            "Seal it under clear varnish"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Clean first, disinfect second, dry third",
+          "explanation": "Dirt can stop effective disinfection. Remove and wash first."
+        },
+        {
+          "questionText": "A disinfectant needs 10 minutes of wet contact. One patch dries at 6 minutes. What do you do?",
+          "options": [
+            "Wet it again for ten minutes",
+            "Wait another four minutes, then rinse",
+            "Add bleach and wait two minutes",
+            "Wipe it dry and move on"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Clean first, disinfect second, dry third",
+          "explanation": "The surface must stay wet for the full time. Start that patch again."
+        }
+      ]
+    },
+    {
+      "quizId": "a0c5f5e8-4a2c-5ce9-bf44-9820fcb7ac29",
+      "lessonTitle": "Module 4 check",
+      "title": "Introduction to Biological Contaminants and Treatments — Module 4 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Which control should you put in place before you rely on masks?",
+          "options": [
+            "Sealed plastic sheeting round the work",
+            "A second mask for each worker",
+            "A stronger air freshener in rooms",
+            "A sign asking residents to hurry"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Keep the contamination where it is",
+          "explanation": "Sheeting protects everyone in the building. A mask protects only its wearer."
+        },
+        {
+          "questionText": "A split-system air conditioner is running beside a mouldy wall. What do you do with it?",
+          "options": [
+            "Turn it up to clear air",
+            "Open it and wash the coil",
+            "Switch it off and seal openings",
+            "Set it to heat the wall"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Keep the contamination where it is",
+          "explanation": "Moving air spreads spores. Opening and cleaning the unit is work for a qualified technician."
+        },
+        {
+          "questionText": "When does the respirator come off after dirty work?",
+          "options": [
+            "First, before the outer gloves",
+            "Second, before the coveralls open",
+            "Whenever the wearer feels hot",
+            "Last, once hands are washed"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Protective gear, clean hands and a bad moment",
+          "explanation": "The airway stays protected while the dirty outer layers come off."
+        },
+        {
+          "questionText": "A worker is pricked by a used needle. What is right in the first minutes?",
+          "options": [
+            "Squeeze the wound until it bleeds",
+            "Wash the wound with soapy water",
+            "Cover the wound and finish work",
+            "Soak the hand in neat bleach"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Protective gear, clean hands and a bad moment",
+          "explanation": "Wash for at least 30 seconds, do not squeeze, then go straight to a doctor or emergency department."
+        }
+      ]
+    },
+    {
+      "quizId": "d47c994c-2dc9-5f02-8ed2-d8e6cba49cb1",
+      "lessonTitle": "Module 5 check",
+      "title": "Introduction to Biological Contaminants and Treatments — Module 5 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Four studs are checked against a limit of 13%. They read 11, 12, 12 and 17%. What is the result?",
+          "options": [
+            "Pass, because three points pass",
+            "Hold, because one point fails",
+            "Pass, because the average fits",
+            "Pass, because timber always varies"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "The clearance inspection",
+          "explanation": "Every point must pass on its own. The average of 13% hides the wet stud."
+        },
+        {
+          "questionText": "A treated bathroom smells strongly of perfumed cleaner. What about the smell gate?",
+          "options": [
+            "Air the room, then recheck",
+            "Pass it, it smells clean",
+            "Fail it, remove the tiles",
+            "Skip it, check only dryness"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "The clearance inspection",
+          "explanation": "A strong product smell hides anything beneath it, so you cannot judge yet."
+        },
+        {
+          "questionText": "Which line belongs in a handover report?",
+          "options": [
+            "This home is now mould free",
+            "All rooms are safe and sterile",
+            "No visible mould in inspected areas",
+            "Every surface is certified germ free"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Handover: say what you checked",
+          "explanation": "It says what was seen and where. The others promise more than an inspection can prove."
+        },
+        {
+          "questionText": "Built-in cabinets stopped you checking two of 18 points. What do you write?",
+          "options": [
+            "All eighteen points were inspected",
+            "Sixteen points were originally planned",
+            "Two points were not inspected",
+            "Two points were probably fine"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Handover: say what you checked",
+          "explanation": "The limits of the inspection are part of the handover. Say what was not checked and why."
+        }
+      ]
+    },
+    {
+      "quizId": "cc2c090b-fa6b-5245-b478-8bbef577648d",
+      "lessonTitle": "Final knowledge check",
+      "title": "Introduction to Biological Contaminants and Treatments — Final knowledge check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "An empty Gisborne house has dark spotting on one wall, droppings in a cupboard and a sewage tide mark in the laundry. How should the report set this out?",
+          "options": [
+            "One source, listed as general mould",
+            "One area, listed as total metres",
+            "Three sources, each with its cause",
+            "Three smells, ranked by their strength"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Where biological contamination comes from",
+          "explanation": "Each source has its own cause, trade and treatment, so each gets its own line."
+        },
+        {
+          "questionText": "Smelly black liquid is backing up in the toilet of a rural home after a flood. What does this suggest?",
+          "options": [
+            "A flooded septic tank",
+            "A burst hot cylinder",
+            "A leaking roof valley",
+            "A blocked range hood"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Where biological contamination comes from",
+          "explanation": "Health New Zealand lists this backup as a sign of a flooded septic tank. Call a plumber or drainlayer."
+        },
+        {
+          "questionText": "A technician with an uncovered cut is about to lift flood-wet carpet in Townsville. Why stop them?",
+          "options": [
+            "Wet carpet can shrink the cut",
+            "Carpet dye can hide the cut",
+            "Cold water can numb the cut",
+            "Bacteria can enter through the cut"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "How it reaches people and clean rooms",
+          "explanation": "Leptospirosis and tetanus bacteria can both get in through cuts. Clean it, cover it and glove up."
+        },
+        {
+          "questionText": "Your workmate wants to blast silt off a garage wall with a high pressure washer. What is the better method?",
+          "options": [
+            "Leaf blower and an open door",
+            "Low pressure hose and a broom",
+            "Air mover and a dry brush",
+            "Compressed air and a paper mask"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "How it reaches people and clean rooms",
+          "explanation": "WorkSafe New Zealand says water blasters put harmful germs into the air. Push it along wet at low pressure."
+        },
+        {
+          "questionText": "A stain in a Darwin unit measures 2.0 m by 1.5 m, open on all sides. Using the CARSI 0.5 m rule, what area do you survey?",
+          "options": [
+            "3.0 square metres",
+            "7.5 square metres",
+            "5.0 square metres",
+            "6.0 square metres"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Make entry safe, then read the evidence",
+          "explanation": "(2.0 + 1.0) × (1.5 + 1.0) = 3.0 × 2.5 = 7.5 m²."
+        },
+        {
+          "questionText": "An underfloor space in Dunedin has sewage in it. Who decides whether it is a confined space?",
+          "options": [
+            "The first technician, once safely underneath",
+            "The home owner, from the doorway",
+            "The standby person, during a rescue",
+            "A competent person, before any entry"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Make entry safe, then read the evidence",
+          "explanation": "The structure and the confined space decision are settled before anyone goes in. The standby person stays outside."
+        },
+        {
+          "questionText": "You can smell mould in a Perth office but cannot find it, and one worker has a weak immune system. What do you recommend?",
+          "options": [
+            "An occupational hygienist to investigate",
+            "A mail-order kit on site",
+            "Holes in every office wall",
+            "Stronger fragrance in the ducts"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "What tests can and cannot tell you",
+          "explanation": "Hidden mould with someone at high risk is a job for a specialist, who decides what to open or sample."
+        },
+        {
+          "questionText": "Sewage reached the plasterboard, the underlay and a steel door frame. Which one do you plan to clean and keep?",
+          "options": [
+            "The carpet underlay",
+            "The wet plasterboard",
+            "The steel frame",
+            "The soaked insulation"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Keep, clean or remove",
+          "explanation": "Cleaning can reach all of the steel surface. Soaked absorbent materials cannot be cleaned through."
+        },
+        {
+          "questionText": "A label says 200 mL of product in 10 L of water. You need 4 L of water. How much product do you measure?",
+          "options": [
+            "50 millilitres",
+            "80 millilitres",
+            "200 millilitres",
+            "800 millilitres"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Clean first, disinfect second, dry third",
+          "explanation": "200 ÷ 10 = 20 mL for each litre. 20 × 4 = 80 mL."
+        },
+        {
+          "questionText": "A Hamilton lounge has 14 m² of mould and your firm has no trained mould supervisor. What do you do?",
+          "options": [
+            "Start with the smallest patch",
+            "Use extra masks and begin",
+            "Spray everything and paint over",
+            "Stop and refer the work"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Keep the contamination where it is",
+          "explanation": "More than 10 m² is a large job that needs professional advice. Without a trained supervisor, refer it."
+        },
+        {
+          "questionText": "Two workers will each leave the work zone four times a day for three days. With two spares, how many coverall sets do you pack?",
+          "options": [
+            "26 sets",
+            "24 sets",
+            "14 sets",
+            "8 sets"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Protective gear, clean hands and a bad moment",
+          "explanation": "2 × 4 × 3 = 24, plus 2 spare = 26 sets."
+        },
+        {
+          "questionText": "A small mould job in Hobart has passed all six gates today. What is still to come?",
+          "options": [
+            "A certificate saying it is sterile",
+            "A fogging treatment every single month",
+            "A return visit in two weeks",
+            "A public list of organisms found"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Handover: say what you checked",
+          "explanation": "Regrowth shows up later. The CARSI rule is a return visit about 14 days after handover."
+        }
+      ]
+    }
+  ]
+}

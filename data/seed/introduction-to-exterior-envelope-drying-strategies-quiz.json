@@ -1,0 +1,479 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-exterior-envelope-drying-strategies",
+  "disclaimer": "Educational assessment. This is a CARSI course, written as original Australian training.",
+  "note": "Draft. Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "25546dcb-4869-534a-a7aa-d4c172cc8049",
+      "lessonTitle": "Module 1 check",
+      "title": "Introduction to Exterior Envelope Drying Strategies — Module 1 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "What makes a sheet in a wall a vapour barrier?",
+          "options": [
+            "It sheds liquid rain",
+            "It stops moving air",
+            "It slows water vapour",
+            "It holds wet insulation"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Name the layers before you dry the wall",
+          "explanation": "A sheet can stop rain and still pass vapour. A vapour barrier is the kind that also stops vapour."
+        },
+        {
+          "questionText": "A wall bay holds wet insulation. What do QBCC and BRANZ advise?",
+          "options": [
+            "Remove the wet insulation",
+            "Fan the wet insulation",
+            "Compress the wet insulation",
+            "Heat the wet insulation"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Name the layers before you dry the wall",
+          "explanation": "Both say to remove wet insulation. It keeps the framing beside it damp."
+        },
+        {
+          "questionText": "Outside air is 31.8 hPa and room air is 15.5 hPa. Which way is vapour pushed?",
+          "options": [
+            "From inside to outside",
+            "Equally in both directions",
+            "Straight down the cavity",
+            "From outside to inside"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Work out which way the wall can dry",
+          "explanation": "Vapour moves from the higher vapour pressure to the lower."
+        },
+        {
+          "questionText": "Where should temporary plastic go around an opened wet wall?",
+          "options": [
+            "Flat on the framing, sealing the bare timber",
+            "Around the work area, enclosing the wet face",
+            "Over the insulation, holding the wet batts upright",
+            "Behind the cladding, closing off the drained cavity"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Work out which way the wall can dry",
+          "explanation": "Sheet the room off from the wall, never the wall off from its drying air."
+        }
+      ]
+    },
+    {
+      "quizId": "6e6712fa-b8df-5232-8c88-0b95bb49be7b",
+      "lessonTitle": "Module 2 check",
+      "title": "Introduction to Exterior Envelope Drying Strategies — Module 2 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "What does a ceiling stain tell you about a roof leak?",
+          "options": [
+            "Where the roof was broken",
+            "Where the water came out",
+            "How long the leak ran",
+            "Which trade caused the problem"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Read a wet roof from the ground",
+          "explanation": "Water can run along framing or sheeting before it drops, so the stain is not the entry point."
+        },
+        {
+          "questionText": "An owner offers a ladder so you can check a tile 2 m up. What do you do?",
+          "options": [
+            "Climb once while the owner steadies it",
+            "Climb only to gutter height for photos",
+            "Stay down and photograph from the ground",
+            "Wait for dry weather and then climb"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Read a wet roof from the ground",
+          "explanation": "The rule in this course is that our technicians stay on the ground. Roof work belongs to the roofer."
+        },
+        {
+          "questionText": "Roof air is at 11.2 hPa. The cold sheet allows 8.1 hPa. What happens?",
+          "options": [
+            "Water forms on the sheet",
+            "The sheet dries the air",
+            "Nothing until it next rains",
+            "The batts lose their moisture"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Dry the roof space, not just the ceiling",
+          "explanation": "The air holds more vapour than the cold surface allows, so some condenses."
+        },
+        {
+          "questionText": "A damp roof space is heated but no vapour is removed. What is the risk?",
+          "options": [
+            "The roof sheets dry out too quickly",
+            "The eave vents pull in warm air",
+            "The ceiling batts shrink off the frame",
+            "Vapour condenses on the cold roof sheets"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Dry the roof space, not just the ceiling",
+          "explanation": "Heat drives water into the air. If the vapour stays, the cold roof has more to condense."
+        }
+      ]
+    },
+    {
+      "quizId": "c1370478-b81e-56d2-bcc3-2baf0a29ab20",
+      "lessonTitle": "Module 3 check",
+      "title": "Introduction to Exterior Envelope Drying Strategies — Module 3 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Two wraps have permeance of 0.5 and 0.01 µg/N.s. How do they compare?",
+          "options": [
+            "The first passes far more vapour",
+            "The second passes far more vapour",
+            "Both pass equal amounts of vapour",
+            "Neither lets through any water vapour"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "What building wrap stops and what it lets through",
+          "explanation": "The bigger the permeance, the faster vapour passes. Here the ratio is 50 to 1."
+        },
+        {
+          "questionText": "A wet frame sits behind sound wrap with no lining inside. What is the simplest plan?",
+          "options": [
+            "Cut several slits in the wrap",
+            "Clad now, then dry it later",
+            "Strip all the wrap by hand",
+            "Dry from the open room side"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "What building wrap stops and what it lets through",
+          "explanation": "The room side is open, and drying from there leaves the weather skin alone."
+        },
+        {
+          "questionText": "Daily readings fall 4, 3, 2 and then 1 point. What does the pattern show?",
+          "options": [
+            "The meter battery is running low",
+            "Drying slows as the frame dries",
+            "The leak has started up again",
+            "The frame will finish on schedule"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Use the weather window while the wrap is exposed",
+          "explanation": "The daily drop gets smaller as the frame dries, so the first day is a poor guide to the finish."
+        },
+        {
+          "questionText": "Rain is due tonight and the opened frame is still wet. What should the builder fit?",
+          "options": [
+            "The finished cladding before the rain arrives",
+            "A temporary cover that sheds water outward",
+            "A tight plastic wrap against the studs",
+            "Nothing, because rain will wash it clean"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Use the weather window while the wrap is exposed",
+          "explanation": "Cover for the weather without finishing the wall. Finished cladding or tight plastic would hold the water in."
+        }
+      ]
+    },
+    {
+      "quizId": "5f36ab74-59af-550a-ab61-f9df01acee0b",
+      "lessonTitle": "Module 4 check",
+      "title": "Introduction to Exterior Envelope Drying Strategies — Module 4 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "What should you do with blocked weep holes in brick veneer?",
+          "options": [
+            "Drill each one out wider",
+            "Seal them until it dries",
+            "Flush them with high pressure",
+            "Clear loose dirt by hand"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Drain and air the wall cavity",
+          "explanation": "Weep holes are cleared so the cavity can dry. Drilling makes silica dust and may damage the flashing."
+        },
+        {
+          "questionText": "Air leaving a cavity is now as dry as the air entering. What comes next?",
+          "options": [
+            "Check the framing with a meter",
+            "Pack up because it is dry",
+            "Double the total airflow straight away",
+            "Close off the top opening entirely"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Drain and air the wall cavity",
+          "explanation": "The air may be missing the wet part. The framing reading settles it."
+        },
+        {
+          "questionText": "A raised patch starts at a window corner and widens as it goes down. What does it suggest?",
+          "options": [
+            "Water is rising from the slab",
+            "The meter needs a new battery",
+            "Water may enter near that corner",
+            "The whole wall leaks quite evenly"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Map the wet wall and know when to stop",
+          "explanation": "The shape points to the corner as a place to look. A qualified person confirms the cause."
+        },
+        {
+          "questionText": "A tower has metal-faced panels with an unknown core. What is your next step?",
+          "options": [
+            "Drill one small hole and look inside",
+            "Warm one panel to test the core",
+            "Leave it alone and refer in writing",
+            "Lift one edge and photograph the core"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Map the wet wall and know when to stop",
+          "explanation": "Possible combustible cladding is stop-and-refer. Do not cut, drill, lift, sample or heat it."
+        }
+      ]
+    },
+    {
+      "quizId": "57e61c80-3b95-5e18-80d8-a480eda65ece",
+      "lessonTitle": "Module 5 check",
+      "title": "Introduction to Exterior Envelope Drying Strategies — Module 5 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Which order suits a flooded space under a raised floor, once entry is safe?",
+          "options": [
+            "Dry, drain, open, clean, check",
+            "Drain, clean, open, dry, check",
+            "Open, dry, clean, drain, check",
+            "Clean, dry, drain, check, open"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Dry the space under a raised floor",
+          "explanation": "Standing water and mud go first. Air is moved only over clean surfaces."
+        },
+        {
+          "questionText": "Vents are open on the north wall only. Why is the floor drying slowly?",
+          "options": [
+            "Air has no opposite way out",
+            "North air is always too cold",
+            "Vents should be shut while drying",
+            "Timber floors never dry from below"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Dry the space under a raised floor",
+          "explanation": "Cross-ventilation needs openings on opposite sides."
+        },
+        {
+          "questionText": "A meter reads low on a wet slab's surface. What may still be true?",
+          "options": [
+            "The whole slab is dry",
+            "The slab stayed dry throughout",
+            "The meter reads too deep",
+            "Pores below may be wet"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Slabs, wall bases and the final release",
+          "explanation": "Concrete can dry at the surface while the pores below stay full."
+        },
+        {
+          "questionText": "A wall base has not improved in nine days. What do you check first?",
+          "options": [
+            "Whether a bigger dehumidifier will fit",
+            "Whether the skirting can be repainted",
+            "Whether water is still reaching it",
+            "Whether the readings could be averaged"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Slabs, wall bases and the final release",
+          "explanation": "A foundation can keep taking water from the ground. Look outside before adding machines."
+        }
+      ]
+    },
+    {
+      "quizId": "9a480366-1608-51e9-a7b2-50a44cf6d43a",
+      "lessonTitle": "Final knowledge check",
+      "title": "Introduction to Exterior Envelope Drying Strategies — Final knowledge check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "You find foil-backed board, wet batts and no data sheets in a 2015 wall. What goes on the card for the foil?",
+          "options": [
+            "It is harmless, so leave it blank",
+            "It passes vapour, so ignore it completely",
+            "It is asbestos, so abandon the job",
+            "It may slow vapour, so check it"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Name the layers before you dry the wall",
+          "explanation": "Foil facings can slow vapour. Record the layer and ask for the data sheet."
+        },
+        {
+          "questionText": "Six bays each hold 3.0 kg of water in the batts. About how much leaves with the batts?",
+          "options": [
+            "9 litres",
+            "18 litres",
+            "21 litres",
+            "36 litres"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Name the layers before you dry the wall",
+          "explanation": "6 × 3.0 = 18 kg, and a kilogram of water is about a litre."
+        },
+        {
+          "questionText": "It is a sticky day in Darwin and the wall is open to outside air. The client wants the bedroom very cold. What do you advise?",
+          "options": [
+            "Cool less and keep outdoor air out",
+            "Cool harder and open up every window",
+            "Cool harder and seal the wet framing",
+            "Turn everything off and wait for winter"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Work out which way the wall can dry",
+          "explanation": "Cold surfaces and humid air make condensation. Limit the cooling, exclude outdoor air and dehumidify."
+        },
+        {
+          "questionText": "Winter air outside is 7.5 hPa and the opened room is 13 hPa. Which plan makes sense?",
+          "options": [
+            "Keep outside air out at all times",
+            "Wrap the wet frame in clear plastic",
+            "Use outside air while it stays dry",
+            "Add some moisture until both sides match"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Work out which way the wall can dry",
+          "explanation": "The outside air holds less vapour, so it can carry water away."
+        },
+        {
+          "questionText": "A ceiling bulges under a wet roof. The power is still on. What is your first move?",
+          "options": [
+            "Pierce the bulge and drain it quickly",
+            "Shift the heavy furniture from underneath it",
+            "Keep everyone out and call the electrician",
+            "Enter the roof space and find water"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Read a wet roof from the ground",
+          "explanation": "Keep people clear. The electrician isolates before anyone goes in, and the builder handles the ceiling."
+        },
+        {
+          "questionText": "Batts are wet on Tuesday after a frosty, rainless night. The roofer found no fault. What will you compare?",
+          "options": [
+            "Roof air vapour with the cold sheet's limit",
+            "Last month's rain with this month's total rain",
+            "Room paint colour with the roof sheet's colour",
+            "Batt thickness with the depth of the joists"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Dry the roof space, not just the ceiling",
+          "explanation": "The pattern suggests condensation. Compare the vapour in the roof air with what the coldest surface allows."
+        },
+        {
+          "questionText": "A builder says the wrap looks dry, so cladding can start. What evidence do you want?",
+          "options": [
+            "Several photographs of the wrap's outer face",
+            "Readings from the timber behind the wrap",
+            "A promise that the storm has passed",
+            "The wrap maker's name and phone number"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "What building wrap stops and what it lets through",
+          "explanation": "Wrap can be dry outside and wet behind. The framing decides."
+        },
+        {
+          "questionText": "A New Zealand frame reads 19%. The lining maker asks for 18% or less. Can lining go on?",
+          "options": [
+            "Yes, it is below 20%",
+            "Yes, it will finish drying",
+            "No, wait for exactly 9%",
+            "No, meet the maker's figure"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Use the weather window while the wrap is exposed",
+          "explanation": "Under 20% is the general figure. This maker asks for less, so follow the maker."
+        },
+        {
+          "questionText": "Weatherboards must come off to drain a 1955 wall in Wellington. What has to happen before a board is lifted?",
+          "options": [
+            "Power isolated and asbestos assessed",
+            "Fans started and windows opened",
+            "Weatherboards numbered and photographs taken",
+            "Insulation dried and then weighed"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Drain and air the wall cavity",
+          "explanation": "The electrician isolates, and a building of that age is assessed for asbestos. Then the builder lifts the boards."
+        },
+        {
+          "questionText": "A coated Auckland townhouse has musty smells, swollen skirting and a repainted stain. The owner wants a drying price. What do you recommend?",
+          "options": [
+            "A bigger dehumidifier before winter weather arrives",
+            "A completely fresh exterior coating before inspection",
+            "A second coat of paint over everything",
+            "A weathertightness assessment before drying is priced"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Map the wet wall and know when to stop",
+          "explanation": "Several leaky-home signs together mean the source must be assessed first."
+        },
+        {
+          "questionText": "The owner wants plastic laid over muddy soil under the house today. What do you say?",
+          "options": [
+            "Lay it now and tape it",
+            "Lay two sheets for extra strength",
+            "Drain and clean the ground first",
+            "Blow air under the plastic sheet"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Dry the space under a raised floor",
+          "explanation": "A ground sheet goes over drained, cleaned ground. Mud under plastic stays wet and contaminated."
+        },
+        {
+          "questionText": "Framing is dry, the slab test has passed and the cladding is back. The gutter repair is not confirmed. How do you close the job?",
+          "options": [
+            "Release it because readings are all low",
+            "Leave that line open, named and dated",
+            "Release it and mention gutters by phone",
+            "Delete that line and sign the sheet"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Slabs, wall bases and the final release",
+          "explanation": "All five lines are closed, or the open one is written down with a name and date."
+        }
+      ]
+    }
+  ]
+}
