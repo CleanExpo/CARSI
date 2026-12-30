@@ -75,9 +75,11 @@ vi.mock('@/lib/server/transactional-email', () => ({
   }),
 }));
 
-const { grantYearlyMembership, describeWelcomeEmailDelivery } = await import(
-  './admin-yearly-membership'
-);
+const recordGrantedMembership = vi.hoisted(() => vi.fn());
+vi.mock('@/lib/server/membership-grant-record', () => ({ recordGrantedMembership }));
+
+const { grantYearlyMembership, describeWelcomeEmailDelivery } =
+  await import('./admin-yearly-membership');
 
 const grant = () =>
   grantYearlyMembership({
@@ -102,6 +104,10 @@ beforeEach(() => {
   // prisma client itself is mocked above, so this value is never dialled.
   vi.stubEnv('DATABASE_URL', 'postgresql://test:test@127.0.0.1:5432/test');
   vi.clearAllMocks();
+  recordGrantedMembership.mockResolvedValue({
+    kind: 'recorded',
+    currentPeriodEnd: new Date('2027-12-31T00:00:00.000Z'),
+  });
   state.courses = [];
   state.enrolments = [];
   state.user = null;
@@ -363,5 +369,37 @@ describe('grantYearlyMembership — a failed welcome email must not read as succ
 
     expect(result.welcomeEmail.delivered).toBe(false);
     expect(result.welcomeEmail.reason).toBe('dev_console');
+  });
+});
+
+describe('grantYearlyMembership: the membership record', () => {
+  beforeEach(() => catalogue(['water']));
+
+  it('records the 12 months and reports when they end', async () => {
+    const result = await grant();
+    expect(recordGrantedMembership).toHaveBeenCalledWith('usr');
+    expect(result.membershipRecord).toBe('recorded');
+    expect(result.membershipEndsAt).toBe('2027-12-31T00:00:00.000Z');
+  });
+
+  it('says so when a paid membership was kept instead', async () => {
+    recordGrantedMembership.mockResolvedValue({ kind: 'kept_existing' });
+    const result = await grant();
+    expect(result.membershipRecord).toBe('kept_existing');
+    expect(result.membershipEndsAt).toBeNull();
+  });
+
+  it('leaves the password alone and sends nothing when the record cannot be written', async () => {
+    state.user = { id: 'usr', email: 'member@example.com', fullName: 'A', isActive: true };
+    recordGrantedMembership.mockRejectedValue(new Error('db down'));
+    await expect(grant()).rejects.toThrow('db down');
+    expect(state.userUpdates).toHaveLength(0);
+    expect(state.sentEmails).toHaveLength(0);
+  });
+
+  it('records nothing when the grant reaches no course', async () => {
+    catalogue(['water'], { water: 'revoked' });
+    await expect(grant()).rejects.toThrow('ENROLLMENT_FAILED');
+    expect(recordGrantedMembership).not.toHaveBeenCalled();
   });
 });

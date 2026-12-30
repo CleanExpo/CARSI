@@ -32,7 +32,11 @@
  * very duplicate this module exists to prevent. Change one, change the other.
  */
 import { prisma } from '@/lib/prisma';
-import { CHECKOUT_RESERVATION_STATUS, PAST_DUE_GRACE_DAYS } from '@/lib/server/entitlements';
+import {
+  CHECKOUT_RESERVATION_STATUS,
+  GRANTED_MEMBERSHIP_STATUS,
+  PAST_DUE_GRACE_DAYS,
+} from '@/lib/server/entitlements';
 
 export { CHECKOUT_RESERVATION_STATUS };
 
@@ -97,7 +101,7 @@ function isUniqueConstraintViolation(error: unknown): boolean {
  * live ones), so an unrecognised or oddly-cased status is left alone rather than
  * stolen: unknown means refuse, not proceed.
  */
-function claimableWhere(now: Date) {
+export function claimableWhere(now: Date) {
   const staleBefore = new Date(now.getTime() - CHECKOUT_RESERVATION_TTL_MS);
   const graceCutoff = new Date(now.getTime() - PAST_DUE_GRACE_DAYS * 24 * 60 * 60 * 1000);
 
@@ -112,6 +116,9 @@ function claimableWhere(now: Date) {
       // `decideMembershipEntitlement` already treats it as lapsed.
       { status: 'past_due', currentPeriodEnd: null },
       { status: 'past_due', currentPeriodEnd: { lt: graceCutoff } },
+      // An admin-granted year that has ended (or has no end date, which is also lapsed).
+      { status: GRANTED_MEMBERSHIP_STATUS, currentPeriodEnd: null },
+      { status: GRANTED_MEMBERSHIP_STATUS, currentPeriodEnd: { lt: now } },
     ],
   };
 }

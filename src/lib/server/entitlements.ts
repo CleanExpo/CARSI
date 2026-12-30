@@ -33,6 +33,13 @@
  */
 export const CHECKOUT_RESERVATION_STATUS = 'checkout_pending';
 
+/**
+ * A yearly membership granted by an admin, with no Stripe subscription behind it (see
+ * `membership-grant-record.ts`). Not a Stripe status. Nothing external ever ends it, so it is
+ * entitled only until `currentPeriodEnd`, with no grace: there is no payment to recover.
+ */
+export const GRANTED_MEMBERSHIP_STATUS = 'granted';
+
 /** Days of grace after `currentPeriodEnd` while a subscription is `past_due`. */
 export const PAST_DUE_GRACE_DAYS = 7;
 const GRACE_MS = PAST_DUE_GRACE_DAYS * 24 * 60 * 60 * 1000;
@@ -45,12 +52,7 @@ const GRACE_MS = PAST_DUE_GRACE_DAYS * 24 * 60 * 60 * 1000;
  */
 const ACTIVE_STATUSES = new Set(['active', 'trialing']);
 
-export type MembershipDecisionReason =
-  | 'active'
-  | 'grace'
-  | 'lapsed'
-  | 'none'
-  | 'unknown';
+export type MembershipDecisionReason = 'active' | 'grace' | 'lapsed' | 'none' | 'unknown';
 
 export interface MembershipDecision {
   /** True only when the holder may start a NEW enrolment. */
@@ -74,7 +76,7 @@ export interface MembershipSubscriptionInput {
  */
 export function decideMembershipEntitlement(
   sub: MembershipSubscriptionInput | null,
-  now: Date = new Date(),
+  now: Date = new Date()
 ): MembershipDecision {
   // No subscription row at all → not entitled.
   if (!sub || !sub.status) {
@@ -98,6 +100,14 @@ export function decideMembershipEntitlement(
     return { entitled: true, reason: 'active' };
   }
 
+  // Admin-granted: entitled until its end date. An unknown end date fails closed.
+  if (status === GRANTED_MEMBERSHIP_STATUS) {
+    const end = sub.currentPeriodEnd?.getTime();
+    return end !== undefined && now.getTime() <= end
+      ? { entitled: true, reason: 'active' }
+      : { entitled: false, reason: 'lapsed' };
+  }
+
   // Past-due: entitled only inside the grace window measured from period end.
   if (status === 'past_due') {
     const periodEnd = sub.currentPeriodEnd;
@@ -114,11 +124,7 @@ export function decideMembershipEntitlement(
   }
 
   // Explicitly terminal Stripe statuses → lapsed.
-  if (
-    status === 'canceled' ||
-    status === 'unpaid' ||
-    status === 'incomplete_expired'
-  ) {
+  if (status === 'canceled' || status === 'unpaid' || status === 'incomplete_expired') {
     return { entitled: false, reason: 'lapsed' };
   }
 
@@ -187,7 +193,7 @@ export async function getEntitlements(
     });
 
     const decision = decideMembershipEntitlement(
-      sub ? { status: sub.status, currentPeriodEnd: sub.currentPeriodEnd } : null,
+      sub ? { status: sub.status, currentPeriodEnd: sub.currentPeriodEnd } : null
     );
 
     return {
@@ -241,14 +247,14 @@ export interface TeamSeatDecision {
  */
 export function decideTeamSeatSubscription(
   sub: TeamSeatSubscriptionInput | null,
-  now: Date = new Date(),
+  now: Date = new Date()
 ): TeamSeatDecision {
   if (!sub) {
     return { subscriptionEntitled: false, reason: 'none', seatLimit: 0 };
   }
   const base = decideMembershipEntitlement(
     { status: sub.status, currentPeriodEnd: sub.currentPeriodEnd },
-    now,
+    now
   );
   const seatLimit = Number.isFinite(sub.seatLimit) && sub.seatLimit > 0 ? sub.seatLimit : 0;
   return { subscriptionEntitled: base.entitled, reason: base.reason, seatLimit };
@@ -263,7 +269,7 @@ export function decideTeamSeatSubscription(
  */
 export function isSeatEntitled(
   decision: TeamSeatDecision,
-  memberSeatIndex: number,
+  memberSeatIndex: number
 ): { entitled: boolean; reason: TeamSeatReason } {
   if (!decision.subscriptionEntitled) {
     return { entitled: false, reason: decision.reason };
@@ -476,9 +482,10 @@ export async function getOrgEntitlements(
     });
 
     for (const org of orgSubs) {
-      const decision = decideMembershipEntitlement(
-        { status: org.status, currentPeriodEnd: org.currentPeriodEnd },
-      );
+      const decision = decideMembershipEntitlement({
+        status: org.status,
+        currentPeriodEnd: org.currentPeriodEnd,
+      });
       if (decision.entitled) {
         return {
           hasActiveOrg: true,

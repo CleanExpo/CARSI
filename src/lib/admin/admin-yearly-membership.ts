@@ -3,6 +3,10 @@ import { randomUUID } from 'node:crypto';
 import { adminGrantEnrollment } from '@/lib/admin/admin-enrollment-mutations';
 import { publishedCourseAccess } from '@/lib/admin/comp-access-grant';
 import { prisma } from '@/lib/prisma';
+import {
+  recordGrantedMembership,
+  type GrantRecordOutcome,
+} from '@/lib/server/membership-grant-record';
 import { lmsPublishedCourseWhere } from '@/lib/server/public-courses-list';
 import { generateMemberTempPassword } from '@/lib/server/member-temp-password';
 import { hashPassword, setPasswordEndingSessions } from '@/lib/server/lms-auth';
@@ -77,6 +81,10 @@ export async function grantYearlyMembership(params: {
   /** Published courses whose enrolment row exists but is denied by the read gates. */
   deniedCourseSlugs: string[];
   priceLabel: string;
+  /** `kept_existing`: a live paid membership or open checkout was left as it is. */
+  membershipRecord: GrantRecordOutcome['kind'];
+  /** ISO end date of the granted year, or null when an existing membership was kept. */
+  membershipEndsAt: string | null;
   /**
    * Whether the member can actually READ the password this grant issued.
    * Callers must surface a non-delivery: the grant still stands, but the
@@ -162,6 +170,10 @@ export async function grantYearlyMembership(params: {
     throw new Error('ENROLLMENT_FAILED');
   }
 
+  // The membership itself, before the password changes: if this write throws, the grant is
+  // reported as failed and an existing member can still sign in with the password they know.
+  const membership = await recordGrantedMembership(user.id);
+
   // Safe to rotate credentials now: the only remaining step is the email that carries them.
   if (existing) {
     // GP-760: rotating the password ends the member's older sessions (setPasswordEndingSessions).
@@ -217,6 +229,9 @@ export async function grantYearlyMembership(params: {
     reachableCourseCount,
     deniedCourseSlugs,
     priceLabel: formatYearlyMembershipPriceLabel(priceAud),
+    membershipRecord: membership.kind,
+    membershipEndsAt:
+      membership.kind === 'recorded' ? membership.currentPeriodEnd.toISOString() : null,
     welcomeEmail,
   };
 }

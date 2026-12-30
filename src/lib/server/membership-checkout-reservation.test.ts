@@ -256,6 +256,21 @@ describe('a payer whose subscription lapsed can buy again', () => {
     expect(pastDue).toContainEqual({ status: 'past_due', currentPeriodEnd: { lt: graceCutoff } });
   });
 
+  it('offers an admin-granted year only once it has ended', async () => {
+    mocks.create.mockRejectedValue(uniqueViolation());
+    mocks.updateMany.mockResolvedValue({ count: 1 });
+
+    await reserveMembershipCheckout('user-1', NOW);
+
+    const granted = (
+      claimableStatuses(mocks.updateMany.mock.calls[0][0]) as Array<{ status?: string }>
+    ).filter((b) => b.status === 'granted');
+    expect(granted).toEqual([
+      { status: 'granted', currentPeriodEnd: null },
+      { status: 'granted', currentPeriodEnd: { lt: NOW } },
+    ]);
+  });
+
   it('never offers a live status as claimable', async () => {
     mocks.create.mockRejectedValue(uniqueViolation());
     mocks.updateMany.mockResolvedValue({ count: 0 });

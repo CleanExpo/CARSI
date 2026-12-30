@@ -22,6 +22,7 @@ import { getAppOrigin, getCheckoutReturnUrl } from '@/lib/server/app-url';
 
 import { createPortalSession } from '@/lib/api/stripe';
 import { getSessionClaimsFromRequest } from '@/lib/server/auth-from-request';
+import { GRANTED_MEMBERSHIP_STATUS } from '@/lib/server/entitlements';
 import { subscriptionsEnabled } from '@/lib/server/subscriptions-flag';
 
 const UNAVAILABLE = 'Membership management is not yet available.';
@@ -34,42 +35,42 @@ export async function POST(request: NextRequest) {
 
   const claims = await getSessionClaimsFromRequest(request);
   if (!claims) {
-    return NextResponse.json(
-      { detail: 'Sign in to manage your membership.' },
-      { status: 401 },
-    );
+    return NextResponse.json({ detail: 'Sign in to manage your membership.' }, { status: 401 });
   }
 
   if (!process.env.STRIPE_SECRET_KEY?.trim()) {
     return NextResponse.json(
       { detail: 'Payments not configured. Set STRIPE_SECRET_KEY.' },
-      { status: 503 },
+      { status: 503 }
     );
   }
 
   // Look up the user's Stripe customer id from their individual membership row.
   let stripeCustomerId: string | null = null;
+  let granted = false;
   try {
     const { prisma } = await import('@/lib/prisma');
     const sub = await prisma.lmsSubscription.findUnique({
       where: { userId: claims.sub },
-      select: { stripeCustomerId: true },
+      select: { stripeCustomerId: true, status: true },
     });
     stripeCustomerId = sub?.stripeCustomerId ?? null;
+    granted = sub?.status === GRANTED_MEMBERSHIP_STATUS;
   } catch (error) {
     console.error('[subscription/portal] subscription lookup failed:', error);
-    return NextResponse.json(
-      { detail: 'Failed to open the billing portal.' },
-      { status: 500 },
-    );
+    return NextResponse.json({ detail: 'Failed to open the billing portal.' }, { status: 500 });
   }
 
   if (!stripeCustomerId) {
     // No customer on file → the user has never started a membership, so there is
     // nothing to manage. Honest 404 rather than a broken portal link.
     return NextResponse.json(
-      { detail: 'No membership found to manage.' },
-      { status: 404 },
+      {
+        detail: granted
+          ? 'CARSI set up this membership for you, so there is no billing to manage.'
+          : 'No membership found to manage.',
+      },
+      { status: 404 }
     );
   }
 
@@ -87,17 +88,11 @@ export async function POST(request: NextRequest) {
     });
 
     if (!session.url) {
-      return NextResponse.json(
-        { detail: 'Failed to open the billing portal.' },
-        { status: 500 },
-      );
+      return NextResponse.json({ detail: 'Failed to open the billing portal.' }, { status: 500 });
     }
     return NextResponse.json({ url: session.url });
   } catch (error) {
     console.error('[subscription/portal] Stripe error:', error);
-    return NextResponse.json(
-      { detail: 'Failed to open the billing portal.' },
-      { status: 500 },
-    );
+    return NextResponse.json({ detail: 'Failed to open the billing portal.' }, { status: 500 });
   }
 }
