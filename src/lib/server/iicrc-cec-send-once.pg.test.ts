@@ -529,6 +529,15 @@ describe.runIf(TARGET.runnable)('IICRC submission is sent once (real PostgreSQL)
       }
     );
 
+    it('an answer given before the older server sent once more is refused', async () => {
+      await older('failed');
+      const seen = (await shown()).delivery_attempt;
+      await olderServer('pending', 'failed');
+      expect(await answer('not_sent', seen)).toBe('conflict');
+      expect((await retry()).status).toBe('unconfirmed');
+      expect(toIicrc()).toBe(0);
+    });
+
     it('one that did go is settled without inventing a date', async () => {
       await older('failed');
       expect(await answer('sent')).toBe('recorded');
