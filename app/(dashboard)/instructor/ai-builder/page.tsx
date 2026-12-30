@@ -24,6 +24,8 @@ interface Module {
 
 interface AIBuilderResult {
   modules: Module[];
+  /** Missing when the server is still on an older release than this page. */
+  review_notes?: string[];
 }
 
 export default function AIBuilderPage() {
@@ -80,7 +82,7 @@ export default function AIBuilderPage() {
         <p className="text-sm text-white/40">
           Generate AU-original lesson drafts from your own course outline. Do not paste IICRC (or
           any third-party) standard text — describe the topic in your own words; reference a
-          standard nominatively only (e.g. &ldquo;aligned to ANSI/IICRC S500&rdquo;).
+          standard nominatively only (e.g. &ldquo;aligned to AS-IICRC S500:2025&rdquo;).
         </p>
       </div>
 
@@ -163,6 +165,21 @@ export default function AIBuilderPage() {
               Generated Content — {result.modules.length} Modules
             </h2>
           </div>
+
+          {(result.review_notes ?? []).length > 0 && (
+            <div className="flex flex-col gap-2 rounded-sm border border-amber-500/30 bg-amber-950/20 p-4">
+              <h3 className="font-mono text-xs tracking-widest text-amber-300 uppercase">
+                Fix before use
+              </h3>
+              <ul className="flex flex-col gap-1 pl-4">
+                {(result.review_notes ?? []).map((note, ni) => (
+                  <li key={ni} className="list-disc text-sm text-amber-100/80">
+                    {note}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {result.modules.map((mod, mi) => (
             <div key={mi} className="rounded-sm border border-white/[0.06] bg-zinc-900/50">
