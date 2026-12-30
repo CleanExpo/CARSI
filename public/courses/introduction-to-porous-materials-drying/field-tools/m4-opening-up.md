@@ -11,7 +11,7 @@
 - [ ] Power isolated and confirmed off by a licensed electrician, solar and batteries included.
 - [ ] Asbestos checked by a competent person (built or renovated before 2004; New Zealand: built or renovated before 2000, or not sure). If it is asbestos, stop: a licensed asbestos removalist takes over.
 - [ ] Until both checks are clear, nothing is cut, drilled, lifted, moved or removed.
-- [ ] Nobody goes under a floor or into a roof space until a competent person has decided whether it is a confined space. If someone goes in, a trained standby person stays outside and never goes in to attempt a rescue.
+- [ ] Nobody goes under a floor or into a roof space until a licensed electrician has confirmed the power is off and a competent person has decided whether it is a confined space. If someone goes in, a trained standby person stays outside and never goes in to attempt a rescue.
 - [ ] Ask: is this lining bracing? If unclear, stop and ask the builder or engineer.
 - [ ] Open those spaces: wedge out bottom weatherboards, remove a lining strip, open vents and access doors.
 - [ ] Mould showing? Stop, seal the room and get advice before any fan runs.
