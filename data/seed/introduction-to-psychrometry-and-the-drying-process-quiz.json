@@ -401,7 +401,7 @@
         {
           "questionText": "Room air is 22 \u00b0C and 75% RH, dew point 17.4 \u00b0C. A lining is at 16 \u00b0C. What happens?",
           "options": [
-            "The lining collects condensation water on it",
+            "Condensation forms on the lining",
             "The lining stays dry at 16 \u00b0C",
             "The lining warms to the dew point",
             "The room air falls to 16 \u00b0C"

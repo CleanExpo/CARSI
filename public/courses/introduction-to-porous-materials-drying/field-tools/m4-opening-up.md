@@ -5,8 +5,9 @@
 
 ## 1. Steps
 
+- [ ] Wet area? Stay out until a licensed electrician has confirmed the power is off, solar and batteries included. Wet ceiling? Stay out until a builder has made it safe.
 - [ ] Find where the water went: wall cavity, ceiling void, subfloor.
-- [ ] Ceiling holding water? Clear and close off the room below; nobody and no ladder under the wet area. Call a builder or ceiling fixer to let the water out and make it safe. Sagging, cracking or noise: nobody goes in at all.
+- [ ] Ceiling holding water? Clear and close off the room below; nobody and no ladder under the wet area. After a competent person has checked it for asbestos, a builder or ceiling fixer lets the water out and makes it safe. Sagging, cracking or noise: nobody goes in at all.
 - [ ] Power isolated and confirmed off by a licensed electrician, solar and batteries included.
 - [ ] Asbestos checked by a competent person (built or renovated before 2004; New Zealand: built or renovated before 2000, or not sure). If it is asbestos, stop: a licensed asbestos removalist takes over.
 - [ ] Until both checks are clear, nothing is cut, drilled, lifted, moved or removed.

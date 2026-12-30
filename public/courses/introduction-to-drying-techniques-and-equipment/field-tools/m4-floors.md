@@ -5,6 +5,7 @@
 
 ## 1. Before any covering or board is lifted
 
+- [ ] Wet area? Stay out until a licensed electrician has confirmed the power is off, solar and batteries included. Wet ceiling? Stay out until a builder has made it safe.
 - [ ] Power isolated and confirmed off by a licensed electrician, solar and batteries included.
 - [ ] Asbestos checked by a competent person (built or renovated before 2004; New Zealand: built or renovated before 2000, or not sure). If it is asbestos, stop: a licensed asbestos removalist takes over.
 - [ ] Until both checks are clear, nothing is cut, drilled, lifted, moved or removed.
