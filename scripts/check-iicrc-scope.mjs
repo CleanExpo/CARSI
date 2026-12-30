@@ -66,7 +66,7 @@
  * its text names an AS, AS/NZS, NZS or ISO standard fails, so cutting an IICRC standard cannot
  * blank the course's real standards list.
  *
- * FAIL CLOSED: exits 1 on a hit, on no approved slugs, on no catalogue course read, on a JSON
+ * FAIL CLOSED: exits 2 when it scanned nothing, and 1 on a hit, on no approved slugs, on no catalogue course read, on a JSON
  * file that will not parse, on a data/seed JSON file that is neither a course file nor a known
  * registry, and on any field this header does not classify (a new field must be classified here
  * before it can pass). Files are enumerated from the filesystem, so a new untracked file is seen.

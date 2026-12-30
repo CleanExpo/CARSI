@@ -8,7 +8,7 @@
 - [ ] Wet area or wet ceiling? Stay out until a licensed electrician has confirmed the power is off and a builder has made the ceiling safe. Then find the water.
 - [ ] Look, measure and record.
 - [ ] Refer when unclear.
-- [ ] Protect and contain. Nothing is cut, drilled, lifted, moved or removed until a competent person has checked for asbestos and a licensed electrician has confirmed the power is off. If asbestos is found, stop: a licensed asbestos removalist takes over.
+- [ ] Protect and contain. Nothing is cut, drilled, lifted, moved or removed until a competent person has checked for asbestos and a licensed electrician has confirmed the power is off. Wall lining also stays on until a builder says it is not bracing, or has put temporary bracing in place. If asbestos is found, stop: a licensed asbestos removalist takes over.
 - [ ] Clean, check and hand over.
 - [ ] Check yourself against the six common mistakes.
 

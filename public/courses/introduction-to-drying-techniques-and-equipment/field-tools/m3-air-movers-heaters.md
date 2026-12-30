@@ -6,7 +6,7 @@
 ## 1. Placement
 
 - [ ] Wet area? Stay out until a licensed electrician has confirmed the power is off, solar and batteries included. Wet ceiling? Clear everyone out from under it, close off the room, keep ladders away and stay out until a builder has made it safe.
-- [ ] Opening anything up? Do section 2 first. Then plug equipment only into outlets the electrician has tested and restored.
+- [ ] Opening anything up? Do section 2 first. On every job, plug equipment only into outlets the electrician has tested and restored.
 - [ ] Air movers aim along wet walls and floors; the air has somewhere to go (the dehumidifier).
 - [ ] No air mover over visible mould, or over a surface wet by contaminated water that has not been cleaned.
 - [ ] Heaters one metre clear of anything that burns; never left unattended (CFA Victoria).
@@ -17,6 +17,7 @@
 
 - [ ] Building built or renovated before 2004 (New Zealand: built or renovated before 2000, or not sure)? Treat as possibly containing asbestos; a competent person checks before any hole is drilled or skirting pulled (Asbestos Safety and Eradication Agency). If asbestos is found, stop: a licensed asbestos removalist takes over.
 - [ ] Power isolated and confirmed off by a licensed electrician, solar and batteries included.
+- [ ] Wall lining stays on until a builder says it is not bracing, or has put temporary bracing in place.
 - [ ] Cables and pipes located.
 - [ ] Use existing openings (removed skirting, plinth gap) where possible.
 - [ ] New Zealand job: check WorkSafe NZ.

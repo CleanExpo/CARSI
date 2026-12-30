@@ -12,7 +12,7 @@
 - [ ] Margin = affected reading - reference. Fall = yesterday - today.
 - [ ] Check any published guide figure as well, and use the stricter of the two.
 - [ ] Agree the finish line and the margin with the builder and adjuster in writing before you start.
-- [ ] Do not close up until hidden places have been opened and checked. Open them only once the power is confirmed off and the asbestos check is clear. If asbestos is found, stop: a licensed asbestos removalist takes over.
+- [ ] Do not close up until hidden places have been opened and checked. Open them only once the power is confirmed off and the asbestos check is clear. Wall lining also stays on until a builder says it is not bracing, or has put temporary bracing in place. If asbestos is found, stop: a licensed asbestos removalist takes over.
 
 ## 2. Record line
 
