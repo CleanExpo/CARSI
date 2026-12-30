@@ -29,7 +29,7 @@
         {
           "questionText": "A supervisor asks you to enter a subfloor to place a hose. What do you need first?",
           "options": [
-            "A safe work method statement",
+            "Power off, assessment, SWMS, standby",
             "Verbal approval from the owner",
             "An approved quote from insurer",
             "A photograph of the entry"
@@ -38,7 +38,7 @@
           "points": 1,
           "sourceRef": "M1 — Module 1: Health and Safety",
           "sourceQuote": "Safe work method statements are required for high-risk activities that come up regularly in water damage work: confined space entry such as a subfloor or roof void, work at heights when you are accessing a roof cavity to assess or dry structural material, and any work where asbestos is present or suspected.",
-          "explanation": "Confined space entry is a high-risk activity that needs a safe work method statement before work starts."
+          "explanation": "Before anyone goes in, a licensed electrician confirms the power is off and any solar panels and batteries are safe, the space is assessed, a safe work method statement is completed and a trained standby person is outside. A confined space also needs a written permit."
         },
         {
           "questionText": "What must you confirm before beginning extraction or drying?",
@@ -79,7 +79,7 @@
           "correctIndex": 1,
           "points": 1,
           "sourceRef": "M3 — Module 3: Controlling Moisture Sources",
-          "sourceQuote": "If your moisture readings are elevated but you cannot find a plumbing failure, a roof leak, or any other intrusion pathway, stop and assess the ventilation conditions and vapour barrier before you commit to a full water damage scope.",
+          "sourceQuote": "If your moisture readings are elevated but you cannot find a plumbing failure, a roof leak, or any other intrusion pathway, stop and assess the ventilation conditions and vapour barrier, with subfloor or roof space entry cleared first, before you commit to a full water damage scope.",
           "explanation": "Condensation is often misread as an intrusion event, so check ventilation and the vapour barrier first."
         },
         {

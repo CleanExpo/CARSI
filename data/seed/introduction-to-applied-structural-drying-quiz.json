@@ -61,13 +61,13 @@
             "Stack more air movers above floor",
             "Seal the void and leave it",
             "Raise room temperature, ignore the void",
-            "Get under and push dry air"
+            "Once entry is cleared, dry the void"
           ],
           "correctIndex": 3,
           "points": 1,
           "sourceRef": "M2 \u2014 Module 2: Drying Dynamics",
           "sourceQuote": "The underside of that deck and the tops of the joists sit in a damp, poorly ventilated space that you simply cannot reach effectively from above, no matter how many air movers you stack on the floor above.",
-          "explanation": "The void must be treated directly; if access is impossible, document that for the assessor and adjust expectations."
+          "explanation": "The void must be treated directly, but only once entry has been cleared. If entry is not cleared, or access is impossible, document that for the assessor and adjust expectations."
         },
         {
           "questionText": "Why must the drain hose be connected and routed to a drain before you leave a dehumidifier overnight?",
@@ -109,7 +109,7 @@
           "points": 1,
           "sourceRef": "M4 \u2014 Module 4: Drying Techniques",
           "sourceQuote": "The rule is straightforward: cut horizontally at 300 to 400 mm above the visible waterline, and cut to stud centres wherever you can.",
-          "explanation": "Cutting above the visible waterline removes all wet material, and cutting to stud centres makes reinstatement easier."
+          "explanation": "Cutting above the visible waterline removes all wet material, and cutting to stud centres makes reinstatement easier. Before anyone cuts, the asbestos, cable, pipe and power checks must be clear."
         },
         {
           "questionText": "Why should you resist blasting heat and airflow at a cupping glued-down hardwood surface?",
@@ -144,7 +144,7 @@
           "options": [
             "Open the windows for fresh air",
             "Remove the dehumidifier from the room",
-            "Warm the room using a heater",
+            "Warm the room with an electric heater",
             "Switch off equipment overnight to cool"
           ],
           "correctIndex": 2,
