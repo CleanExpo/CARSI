@@ -65,14 +65,50 @@ expect(
   'f63c730d24a9fceb'
 );
 
+const explanation = (sql, word) => sql.match(new RegExp(`${word} \\$t\\$([\\s\\S]*?)\\$t\\$`))?.[1];
+const quiz = {
+  id: '618e4230-aa48-4ed6-977b-2389f20971e2',
+  text: 'There is standing water near a live 230 V power board. What do you do first?',
+  from: explanation(go, 'q.explanation ='),
+  to: explanation(go, 'SET explanation ='),
+};
+expect(
+  '30 reverses the quiz explanation',
+  [explanation(undo, 'q.explanation ='), explanation(undo, 'SET explanation =')],
+  [quiz.to, quiz.from]
+);
+expect(
+  'file 16 adds the old explanation',
+  read('16-switchboard-safety-wording').includes(`$t$${quiz.from}$t$`)
+);
+const seeded = JSON.parse(
+  readFileSync('data/seed/water-damage-restoration-fundamentals-quiz.json', 'utf8')
+)
+  .quizzes.flatMap((z) => z.questions)
+  .find((q) => q.questionText === quiz.text);
+expect('the seed quiz matches', [seeded.explanation, seeded.correctIndex], [quiz.to, 2]);
+
 const uuid = (n) => `10000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 const db = new PGlite();
 async function seed() {
   await db.exec(`
-    DROP TABLE IF EXISTS lms_lessons, lms_modules, lms_courses;
+    DROP TABLE IF EXISTS lms_quiz_questions, lms_quizzes, lms_lessons, lms_modules, lms_courses;
     CREATE TABLE lms_courses (id uuid primary key, slug text unique);
     CREATE TABLE lms_modules (id uuid primary key, course_id uuid);
-    CREATE TABLE lms_lessons (id uuid primary key, module_id uuid, content_body text);`);
+    CREATE TABLE lms_lessons (id uuid primary key, module_id uuid, content_body text);
+    CREATE TABLE lms_quizzes (id uuid primary key, course_id uuid);
+    CREATE TABLE lms_quiz_questions (id uuid primary key, quiz_id uuid, question_text text, correct_index int, explanation text);`);
+  await db.query('INSERT INTO lms_quizzes VALUES ($1, $2)', [quiz.id, uuid(0)]);
+  for (const [k, text] of [
+    [900, quiz.text],
+    [901, 'Another?'],
+  ])
+    await db.query('INSERT INTO lms_quiz_questions VALUES ($1, $2, $3, 2, $4)', [
+      uuid(k),
+      quiz.id,
+      text,
+      quiz.from,
+    ]);
   const all = [...rows, { slug: 'another-course' }];
   for (const [i, r] of all.entries()) {
     await db.query('INSERT INTO lms_courses VALUES ($1, $2)', [uuid(i), r.slug]);
@@ -87,7 +123,10 @@ async function seed() {
   }
 }
 const snapshot = async () =>
-  JSON.stringify((await db.query('SELECT * FROM lms_lessons ORDER BY id')).rows);
+  JSON.stringify([
+    (await db.query('SELECT * FROM lms_lessons ORDER BY id')).rows,
+    (await db.query('SELECT * FROM lms_quiz_questions ORDER BY id')).rows,
+  ]);
 const run = (sql) =>
   db.exec(sql).then(
     () => 'ran',
@@ -96,12 +135,14 @@ const run = (sql) =>
 
 await seed();
 const before = await snapshot();
-const wanted = JSON.stringify(
-  JSON.parse(before).map((l, i) => {
+const [lessons, questions] = JSON.parse(before);
+const wanted = JSON.stringify([
+  lessons.map((l, i) => {
     const r = rows[Math.floor(i / 2)];
     return r ? { ...l, content_body: l.content_body.replace(r.from, () => r.to) } : l;
-  })
-);
+  }),
+  questions.map((q) => (q.question_text === quiz.text ? { ...q, explanation: quiz.to } : q)),
+]);
 expect('29 runs', await run(go), 'ran');
 expect('29 makes the approved changes and nothing else', (await snapshot()) === wanted);
 expect(
@@ -134,6 +175,16 @@ for (const r of rows)
       [1, 'stopped', true]
     );
   }
+for (const set of ["explanation = 'edited'", 'correct_index = 1', "question_text = 'edited'"]) {
+  await seed();
+  await db.query(`UPDATE lms_quiz_questions SET ${set} WHERE id = $1`, [uuid(900)]);
+  const start = await snapshot();
+  expect(
+    `29 stops when the quiz question has ${set}`,
+    [await run(go), (await snapshot()) === start],
+    ['stopped', true]
+  );
+}
 await seed();
 await db.query('DELETE FROM lms_courses WHERE slug = $1', [rows[0].slug]);
 expect('29 stops when a course is missing', await run(go), 'stopped');
