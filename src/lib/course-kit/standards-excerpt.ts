@@ -14,27 +14,50 @@
  * "shall" language, which authored course prose essentially never has.
  */
 
-/**
- * Names an IICRC S-standard: in full, or a code with an edition year ("S500:2025", "S410 (2025)").
- */
-const FULL_NAME =
-  /\bANSI\s*\/\s*IICRC\b|\bIICRC\b[^.\n]{0,24}?\bS\s?-?\d{3}\b|\bS-?[1-9]\d{2}\s*[:/(–-]\s*\(?(?:19|20)\d{2}\b/i;
+/** The IICRC's own standard numbers, so "s155" of an Act and most model numbers are not one. */
+const CODE = 'S[ -]?(?:100|210|220|300|410|500|520|530|540|550|590|600|700|710|760|800)';
 
-/**
- * The restoration standards by code alone ("S500 says", "in S520"). Capital S, so section 155 of an
- * Act ("s155") is not one, and not a room or a machine ("room S500").
- */
-const BARE_CODE =
-  /(?<!\b(?:[Rr]oom|[Mm]odel|[Uu]nit|[Tt]ype)\s)\bS[ -]?(?:500|520|540|590|700|710)\b/;
+/** A room or a machine that happens to share a number: "the S600 dehumidifier", "to S300 mode". */
+const NOT_A_THING =
+  '(?!\\d|\\s+(?:mode|dehumidifiers?|units?|machines?|models?|series|rooms?|fans?)\\b)';
 
-const namesStandard = (text: string): boolean => FULL_NAME.test(text) || BARE_CODE.test(text);
+const STANDARD_NAMES = [
+  // In full, with any number.
+  /\bANSI\s*\/\s*IICRC\b|\bIICRC\b[^.\n]{0,24}?\bS[ -]?\d{3}\b/i,
+  // A code with an edition year: "S500:2025", "S410 (2025)", "S100, 2021".
+  new RegExp(`\\b${CODE}\\s?[:,/(\\[–-]?\\s?[(\\[]?(?:19|20)\\d{2}\\b`, 'i'),
+  // A code used as a standard: "the S100", "aligned to s520", "S300 section 4".
+  new RegExp(`\\b(?:the|standards?|under|per|with|to|in|of)\\s${CODE}\\b${NOT_A_THING}`, 'i'),
+  new RegExp(`\\b${CODE}\\s(?:standard|section|clause)\\b`, 'i'),
+  // The restoration standards alone, unless the word before says it is a room or a machine.
+  /(?<!\b(?:room|model|unit|type|suite|locker|dehumidifier|no)\b[ .:]{1,2})\bS[ -]?(?:500|520|540|590|700|710)\b/i,
+];
+
+const namesStandard = (text: string): boolean => {
+  const plain = text.replace(/\u00a0/g, ' ');
+  return STANDARD_NAMES.some((name) => name.test(plain));
+};
 
 /** Deep clause numbers ("12.3.4") — measurement decimals ("2.5 m") have one dot, not two. */
 const CLAUSE_NUMBER = /\b\d{1,2}\.\d{1,2}\.\d{1,3}\b/g;
 
-/** Explicit section citations ("Section 4.2", "Clause 4.2", "§ 12.3"), and the rest of a list of them. */
-const SECTION_CITE =
-  /(?:\bSections?|\bSec\.|\bClauses?|§)\s*\d{1,2}(?:\.\d{1,2})*|(?<=(?:Sections?|Sec\.|Clauses?|§)\s*(?:\d{1,2}(?:\.\d{1,2})+(?:, and|,| and)\s)+)\d{1,2}(?:\.\d{1,2})+/gi;
+const CITE_NUMBER = String.raw`\d{1,2}(?:\.\d{1,2})*(?:\([a-z0-9]{1,3}\))*`;
+
+/** "Section 4.2", "Clause 4.2", "§ 12.3", with the rest of a list: "Sections 10.2, 10.3 and 10.4". */
+const SECTION_LIST = new RegExp(
+  String.raw`(?:\bSections?|\bSecs?\.|\bClauses?|§)\s*(${CITE_NUMBER}(?:\s?(?:[,;&]|\band\b|\bor\b)(?:\s?(?:and|or)\b)?\s?${CITE_NUMBER})*)`,
+  'gi'
+);
+
+/** How many sections are cited. `dotted` counts only "4.2": an Act is cited as "section 19". */
+function countSections(text: string, dotted = false): number {
+  let count = 0;
+  for (const [, list] of text.matchAll(SECTION_LIST)) {
+    count +=
+      list.match(dotted ? /\d+(?:\.\d+)+/g : /\d+(?:\.\d+)*(?:\([a-z0-9]{1,3}\))*/gi)?.length ?? 0;
+  }
+  return count;
+}
 
 /** Normative requirement language characteristic of standard body text. */
 const NORMATIVE_SHALL = /\bshall\b/gi;
@@ -66,7 +89,7 @@ export function scanTextForStandardExcerpt(
   if (!namesStandard(text)) return null;
 
   const clauseNumbers = countMatches(text, CLAUSE_NUMBER);
-  const sectionCites = countMatches(text, SECTION_CITE);
+  const sectionCites = countSections(text);
   const shallCount = countMatches(text, NORMATIVE_SHALL);
 
   const citeCount = clauseNumbers + sectionCites;
@@ -101,12 +124,9 @@ export function scanManyForStandardExcerpts(
   return hits;
 }
 
-/** As SECTION_CITE, but only "Section 4.2". An Act is cited as "section 19", which is not a clause. */
-const DOTTED_SECTION = /(?:\bSections?|\bSec\.|\bClauses?|§)\s*\d{1,2}(?:\.\d{1,2})+/gi;
-
 /** Something else whose sections a course may cite: a law, or a public guide. */
 const OTHER_SOURCE =
-  /\b(?:Act|Regulations?|Code|guide|guidelines?|guidance|handbook|legislation|WorkSafe|SafeWork)\b/i;
+  /\b(?:Act|Regulations?|Code|guide|guidelines?|guidance|handbook|legislation|WorkSafe|SafeWork|contract|agreement|SDS|safety data sheets?)\b/i;
 
 type Density = { cites: number; spread: number; shalls: number };
 
@@ -119,11 +139,11 @@ type Density = { cites: number; spread: number; shalls: number };
 function densityOf(text: string): Density {
   const clauses = countMatches(text, CLAUSE_NUMBER);
   const ownSections = text
-    .split(/(?<=[.!?])\s+(?=[A-Z§])|\n/)
+    .split(/(?<=[.!?])\s+(?=[A-Z§])|\n(?=\s*(?:[-*#•|]|[A-Z]))/)
     .filter((sentence) => namesStandard(sentence) || !OTHER_SOURCE.test(sentence))
-    .reduce((sum, sentence) => sum + countMatches(sentence, SECTION_CITE), 0);
+    .reduce((sum, sentence) => sum + countSections(sentence), 0);
   return {
-    cites: clauses + Math.max(ownSections, countMatches(text, DOTTED_SECTION)),
+    cites: clauses + Math.max(ownSections, countSections(text, true)),
     spread: clauses + ownSections,
     shalls: countMatches(text, NORMATIVE_SHALL),
   };

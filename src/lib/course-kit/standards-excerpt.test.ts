@@ -114,6 +114,12 @@ describe('scanRelatedForStandardExcerpts', () => {
     ['room S500', false],
     ['the S600 dehumidifier', false],
     ['Under s155 of the Act', false],
+    ['Under s155 (2011) of the Act', false],
+    ['Switch to S300 mode', false],
+    ['Model no. S500', false],
+    ['Unit S500', false],
+    ['Suite S500', false],
+    ['dehumidifier S500', false],
   ])('knows the standard when it is written as "%s"', (name, known) => {
     const body = `${FILL}${FILL}See 12.3.1, 12.3.2 and 12.3.3.`;
     const joined = scanTextForStandardExcerpt(`${name} ${body}`) !== null;
@@ -169,6 +175,13 @@ describe('scanRelatedForStandardExcerpts', () => {
     'S500',
     '(S500)',
     'S500 says',
+    'the S100',
+    'S100, 2021',
+    'aligned to S300',
+    'S600 section',
+    'the S760',
+    'aligned to s500',
+    'the S\u00a0500',
     'S500, 5th edition',
     'the 2025 S500',
     'the ANSI S500',
@@ -194,8 +207,24 @@ describe('scanRelatedForStandardExcerpts', () => {
   it('counts every section in a list, and no measurements', () => {
     const list = (text: string) =>
       scanRelatedForStandardExcerpts([title, { text: `${FILL}${FILL}${text}` }]).length;
-    expect(list('See Sections 10.2, 10.3 and 10.4.')).toBe(1);
+    for (const cites of [
+      'Sections 10.2, 10.3 and 10.4',
+      'Sections 10.2, 10.3,\nor 10.4',
+      'Secs. 10.2 & 10.3 & 10.4',
+      '§ 10.2; 10.3; 10.4',
+      'clauses 10.2(a),10.3(b),10.4(c)',
+      'Sections 10, 11 and 12',
+    ]) {
+      expect(list(`See ${cites}.`), cites).toBe(1);
+    }
+    expect(list('See clause 4, clause 5 and clause 6 of the hire agreement.')).toBe(0);
     expect(list('The rooms are 10.2, 10.3 and 10.4 m long.')).toBe(0);
     expect(list('Readings fell from 16.5, 14.2 and 12.8 to 11.1.')).toBe(0);
+  });
+
+  it('stays quick on a very long list', () => {
+    const started = performance.now();
+    scanTextForStandardExcerpt(`S500 Section ${'10.2, '.repeat(40_000)}`);
+    expect(performance.now() - started).toBeLessThan(1_000);
   });
 });

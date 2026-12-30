@@ -85,6 +85,9 @@ const seedFilesFor = (slug: string) => seedFiles.filter((s) => s.slug === slug).
 
 const units: Unit[] = [
   ...lessons('data/seed/courses-catalog.json', 'catalogue'),
+  ...files('docs/sign-off')
+    .filter((f) => f.endsWith('.md'))
+    .map((f) => ({ where: f, text: plain(readFileSync(f, 'utf8')) })),
   ...COURSES.flatMap((slug) => [
     ...lessons(`data/courses/${slug}/v1-draft/courses-catalog.json`, 'staged'),
     ...[
@@ -120,11 +123,15 @@ const RULES: { rule: string; finds: RegExp; needs?: RegExp }[] = [
     rule: 'asbestos is assessed before anything is disturbed, not only before a cut',
     // "Before" and only a cut, with asbestos in the same sentence or the one beside it.
     finds:
-      /asbestos[^.]{0,60}\b(before|until)\b (it is |anything is |any |a |the first |anyone |you )?(new |ceiling |wall )*(cut|cuts|cutting|cut-out)\b(?!,? (or |and )?(lift|drill|strip|roll|sand)| into)|(before|until) (you cut|any cut-out|any cutting|anyone cuts|cutting( a| any)?( wall)? linings?)\b(?!,? (or |and )?(lift|drill|repair|roll|sand))[^.]{0,60}asbestos|stops cutting until sampled|before cutting any lining/i,
+      /asbestos[^.]{0,60}\b(before|until)\b (it is |anything is |any |a |the first |anyone |you )?(new |ceiling |wall )*(cut|cuts|cutting|cut-out)\b(?!,? (or |and )?(lift|drill|strip|roll|sand)| into)|(before|until) (you cut|any cut-out|any cutting|anyone cuts|cutting( a| any)?( wall)? linings?)\b(?!,? (or |and )?(lift|drill|repair|roll|sand))[^.]{0,60}asbestos|stops cutting until sampled|before cutting any lining|\b(nothing|no \w+) is cut (until|before)|before you (drill or cut|cut or drill) any lining\b|before any( \w+)? lining is cut\b(?!,)|before cutting starts|test(ed)? before cutting|can they start cutting/i,
   },
   {
     rule: 'a standby person is outside whether or not it is a confined space',
     finds: /(if|where) it is (a confined space|one)\b[^.[]*\ba trained standby/i,
+  },
+  {
+    rule: 'a supervisor saying it is safe is never the only check before entry',
+    finds: /(open|enter)[^.]{0,40} until your supervisor confirms it is safe/i,
   },
   {
     rule: 'gloves alone are never the control for a needle',
@@ -187,11 +194,19 @@ describe('safety rules repeated across courses', () => {
     'level-3-mould-remediation-c5797369/field-tools/l3-4-3-strata-job-pack.md',
     'timber-floor-assessment-restoration/field-tools/tf-5-1-subfloor.md',
     'whs-fundamentals-for-restoration-and-cleaning-professionals/field-tools/whs-ft-5-2-confined-entry.md',
+    'category-3-sewage-black-water-remediation/diagrams/pre-entry-hazard-walk.svg',
   ])('the entry card names the standby person: %s', (card) => {
     expect(units.find((u) => u.where.endsWith(card))?.text).toMatch(/trained standby/i);
   });
 
   it.each([
+    'Nothing is cut until the asbestos result is back.',
+    'Asbestos is just as relevant: before you drill or cut any lining, check for a survey',
+    'What is done before any ceiling lining is cut?',
+    'What must be true before cutting starts in a 1970s wing?',
+    'Whatever the date, test before cutting if unsure.',
+    'The next zone is a 1970s wing. Can they start cutting?',
+    'Do not open or enter the roof space until your supervisor confirms it is safe.',
     'Before you cut, check that the asbestos result is back',
     'Have it tested for asbestos before you cut.',
     'Asbestos check before cutting, then lift the boards.',
