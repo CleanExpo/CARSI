@@ -73,7 +73,18 @@ export type RenewalSubmissionNote = {
   created_at: string;
 };
 
-export type RenewalSubmissionDetail = {
+/** Where a submission's email stands, and what staff may do about it. */
+export type DeliveryView = {
+  status: string;
+  /** Names the send staff are looking at. An answer about any other send is refused. */
+  delivery_attempt: string;
+  /** The email may have gone and is no longer being sent: staff must check before anything else. */
+  needs_delivery_check: boolean;
+  /** While an email is being sent: when staff can be asked to check it. */
+  delivery_check_at: string | null;
+};
+
+export type RenewalSubmissionDetail = DeliveryView & {
   id: string;
   enrollment_id: string;
   student_id: string;
@@ -84,7 +95,6 @@ export type RenewalSubmissionDetail = {
   course_slug: string;
   recipient_email: string;
   technician_email: string;
-  status: string;
   renewal_status: RenewalStatus;
   initiated_by_admin_email: string | null;
   cec_hours: number | null;

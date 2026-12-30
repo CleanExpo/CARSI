@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ArrowDownLeft,
   ArrowLeft,
@@ -16,6 +16,13 @@ import {
 } from 'lucide-react';
 
 import { adminGlassCard, formatAdminDateTime } from '@/components/admin/admin-learner-ui';
+import {
+  type DeliveryAnswer,
+  DeliveryCheck,
+  deliveryLabel,
+  postSubmission,
+} from '@/components/admin/DeliveryCheck';
+import { useDeliveryRecheck } from '@/components/admin/useDeliveryRecheck';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import {
@@ -216,6 +223,7 @@ export function AdminIicrcCecSubmissionDetailClient({ submissionId }: { submissi
   const [savingStatus, setSavingStatus] = useState(false);
   const [savingNote, setSavingNote] = useState(false);
   const [savingReply, setSavingReply] = useState(false);
+  const [answering, setAnswering] = useState(false);
 
   const [noteBody, setNoteBody] = useState('');
   const [followUpAction, setFollowUpAction] = useState('');
@@ -256,6 +264,20 @@ export function AdminIicrcCecSubmissionDetailClient({ submissionId }: { submissi
       cancelled = true;
     };
   }, [load]);
+
+  const checked = useMemo(() => (detail ? [detail] : []), [detail]);
+  useDeliveryRecheck(checked, load);
+
+  async function answerDelivery(answer: DeliveryAnswer) {
+    setAnswering(true);
+    try {
+      const message = await postSubmission({ submissionId, ...answer });
+      await load();
+      if (message) setError(message);
+    } finally {
+      setAnswering(false);
+    }
+  }
 
   async function updateStatus(renewalStatus: RenewalStatus) {
     setSavingStatus(true);
@@ -430,7 +452,14 @@ export function AdminIicrcCecSubmissionDetailClient({ submissionId }: { submissi
             </div>
             <div>
               <dt className="text-xs text-white/35">Email status</dt>
-              <dd className="mt-0.5 capitalize text-white/75">{detail.status}</dd>
+              <dd className="mt-0.5 text-white/75">
+                <span className="capitalize">{deliveryLabel(detail)}</span>
+                <DeliveryCheck
+                  row={detail}
+                  disabled={answering}
+                  onAnswer={(answer) => void answerDelivery(answer)}
+                />
+              </dd>
             </div>
             <div>
               <dt className="text-xs text-white/35">Sent at</dt>

@@ -1,7 +1,9 @@
 import { randomUUID } from 'node:crypto';
 
+import type { Prisma } from '@/generated/prisma/client';
 import { prisma } from '@/lib/prisma';
 import { resolveCourseCredit } from '@/lib/server/course-cec-hours';
+import { deliveryView, SEND_EVIDENCE } from '@/lib/server/iicrc-cec-delivery-state';
 import type {
   CommunicationDirection,
   CommunicationKind,
@@ -62,9 +64,10 @@ export type LogCommunicationParams = {
 
 export async function logRenewalCommunication(
   params: LogCommunicationParams,
+  client: Prisma.TransactionClient = prisma,
 ): Promise<string> {
   const id = randomUUID();
-  await prisma.lmsIicrcCecCommunication.create({
+  await client.lmsIicrcCecCommunication.create({
     data: {
       id,
       submissionId: params.submissionId,
@@ -215,7 +218,7 @@ export async function getRenewalSubmissionDetail(
     course_slug: row.course.slug,
     recipient_email: row.recipientEmail,
     technician_email: row.technicianEmail,
-    status: row.status,
+    ...deliveryView(row),
     renewal_status: row.renewalStatus as RenewalStatus,
     initiated_by_admin_email: row.initiatedByAdminEmail,
     // REGISTRY-ONLY, FAIL-CLOSED (GP-498). Re-resolve the displayed CEC hours from the
@@ -271,7 +274,7 @@ export async function listRenewalSubmissionsForStudent(
     course_slug: row.course.slug,
     recipient_email: row.recipientEmail,
     technician_email: row.technicianEmail,
-    status: row.status,
+    ...deliveryView(row),
     renewal_status: row.renewalStatus as RenewalStatus,
     initiated_by_admin_email: row.initiatedByAdminEmail,
     // REGISTRY-ONLY, FAIL-CLOSED (GP-498). Re-resolve the displayed CEC hours from the
@@ -314,8 +317,8 @@ export async function addRenewalSubmissionNote(params: {
   body: string;
   followUpAction?: string | null;
   followUpDueAt?: Date | null;
-}): Promise<RenewalSubmissionNote> {
-  const row = await prisma.lmsIicrcCecSubmissionNote.create({
+}, client: Prisma.TransactionClient = prisma): Promise<RenewalSubmissionNote> {
+  const row = await client.lmsIicrcCecSubmissionNote.create({
     data: {
       id: randomUUID(),
       submissionId: params.submissionId,
@@ -408,9 +411,9 @@ export async function getRenewalSummaryByEnrollmentIds(
     select: {
       id: true,
       enrollmentId: true,
-      status: true,
       renewalStatus: true,
       sentAt: true,
+      ...SEND_EVIDENCE,
     },
   });
 
@@ -430,7 +433,7 @@ export async function getRenewalSummaryByEnrollmentIds(
   for (const r of rows) {
     out.set(r.enrollmentId, {
       submission_id: r.id,
-      status: r.status,
+      status: deliveryView(r).status,
       renewal_status: isRenewalStatus(r.renewalStatus) ? r.renewalStatus : 'pending',
       sent_at: r.sentAt?.toISOString() ?? null,
       communication_count: countBySubmission.get(r.id) ?? 0,

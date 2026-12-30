@@ -29,7 +29,8 @@ export type SendEmailResult = {
   reason?: 'not_configured' | 'send_failed' | 'provider_error' | 'dev_console';
   /**
    * Set when `sent` is false but the provider may still have taken the email: it timed out, the
-   * connection dropped, or the provider answered with a server error. Sending again could repeat it.
+   * connection dropped, the provider answered with a server error, or its answer could not be read
+   * as a yes or a no. Sending again could repeat it.
    */
   mayHaveBeenSent?: boolean;
 };
@@ -202,7 +203,7 @@ export async function sendEmail(params: SendEmailParams): Promise<SendEmailResul
     const bodyText = await res.text().catch(() => '');
     let parsed: { success?: boolean; message_ids?: string[]; errors?: string[] } = {};
     try {
-      parsed = JSON.parse(bodyText) as typeof parsed;
+      parsed = (JSON.parse(bodyText) as typeof parsed | null) ?? {};
     } catch {
       // non-JSON body
     }
@@ -217,11 +218,16 @@ export async function sendEmail(params: SendEmailParams): Promise<SendEmailResul
       return {
         sent: false,
         reason: 'provider_error',
-        ...(res.status >= 500 ? { mayHaveBeenSent: true } : {}),
+        ...(res.status >= 500 || res.status === 408 ? { mayHaveBeenSent: true } : {}),
       };
     }
 
     const messageId = parsed.message_ids?.[0];
+    if (parsed.success !== true && !messageId) {
+      // A cut-off, empty or unexpected answer is not an acceptance.
+      console.error('[email] Mailtrap gave no clear answer', res.status);
+      return { sent: false, reason: 'provider_error', mayHaveBeenSent: true };
+    }
     if (messageId) {
       // WS6: do not write recipient email addresses (PII) to prod logs.
       console.info(

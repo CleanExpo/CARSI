@@ -1,25 +1,18 @@
 import { type NextRequest, NextResponse } from 'next/server';
 
 import {
+  IicrcSendRefused,
+  type ManualIicrcSendResult,
   manualSendIicrcCecForEnrollment,
   retryIicrcCecSubmission,
 } from '@/lib/server/iicrc-cec-submission';
 import { captureServerError } from '@/lib/server/sentry';
+import { isUuidParam } from '@/lib/server/uuid-param';
 
-/** PDF + Cloudinary + Resend can exceed the default serverless limit. */
+/** Making the certificate, uploading it and sending the email can exceed the default limit. */
 export const maxDuration = 60;
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
-
-type ProcessBody = {
-  enrollmentId?: string;
-  studentId?: string;
-  iicrcMemberNumber?: string;
-  cecHours?: number | null;
-  initiatedByAdminEmail?: string;
-  submissionId?: string;
-  confirmedNotSent?: boolean;
-};
 
 function isAuthorized(request: NextRequest): boolean {
   const secret = process.env.CRON_SECRET?.trim();
@@ -28,68 +21,62 @@ function isAuthorized(request: NextRequest): boolean {
   return authHeader === `Bearer ${secret}`;
 }
 
+/** The one answer for every kind of send: `ok` only when the email went. */
+function answer(result: ManualIicrcSendResult) {
+  return NextResponse.json({
+    ok: result.status === 'sent',
+    status: result.status,
+    submissionId: result.submissionId ?? null,
+    alreadySent: result.alreadySent === true,
+    failureReason: result.failureReason ?? null,
+    detail: result.detail ?? null,
+  });
+}
+
+const text = (value: unknown): string => (typeof value === 'string' ? value.trim() : '');
+
 export async function POST(request: NextRequest) {
   if (!isAuthorized(request)) {
     return NextResponse.json({ detail: 'Unauthorized' }, { status: 401 });
   }
 
-  let body: ProcessBody;
-  try {
-    body = await request.json();
-  } catch {
+  const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
+  if (!body || typeof body !== 'object') {
     return NextResponse.json({ detail: 'Invalid JSON' }, { status: 400 });
   }
 
-  const submissionId = typeof body.submissionId === 'string' ? body.submissionId.trim() : '';
-  if (submissionId) {
-    try {
-      const result = await retryIicrcCecSubmission(submissionId, {
-        initiatedByAdminEmail: body.initiatedByAdminEmail ?? null,
-        confirmedNotSent: body.confirmedNotSent === true,
-      });
-      return NextResponse.json({ ok: true, status: result.status });
-    } catch (e) {
-      const msg = e instanceof Error ? e.message : String(e);
-      if (msg === 'SUBMISSION_NOT_FOUND') {
-        return NextResponse.json({ detail: 'Submission not found' }, { status: 404 });
-      }
-      console.error('[iicrc-cec-submissions/process] retry', e);
-      void captureServerError(e, { route: '/api/admin/iicrc-cec-submissions/process' });
-      return NextResponse.json({ detail: 'Retry failed' }, { status: 500 });
-    }
-  }
-
-  const enrollmentId = typeof body.enrollmentId === 'string' ? body.enrollmentId.trim() : '';
-  const studentId = typeof body.studentId === 'string' ? body.studentId.trim() : '';
-  const iicrcMemberNumber =
-    typeof body.iicrcMemberNumber === 'string' ? body.iicrcMemberNumber.trim() : '';
-
-  if (!enrollmentId || !studentId || !iicrcMemberNumber) {
+  const initiatedByAdminEmail = text(body.initiatedByAdminEmail) || null;
+  const submissionId = text(body.submissionId);
+  const enrollmentId = text(body.enrollmentId);
+  const studentId = text(body.studentId);
+  const isRetry = submissionId !== '';
+  if (isRetry ? !isUuidParam(submissionId) : !isUuidParam(enrollmentId) || !isUuidParam(studentId)) {
     return NextResponse.json(
-      { detail: 'enrollmentId, studentId, and iicrcMemberNumber are required' },
-      { status: 400 },
+      { detail: 'A valid submissionId, or enrollmentId and studentId, is required' },
+      { status: 400 }
     );
   }
 
   try {
-    const result = await manualSendIicrcCecForEnrollment({
-      enrollmentId,
-      studentId,
-      iicrcMemberNumber,
-      cecHours: body.cecHours ?? null,
-      initiatedByAdminEmail: body.initiatedByAdminEmail ?? null,
-    });
-    return NextResponse.json({
-      ok: result.status === 'sent',
-      status: result.status,
-      submissionId: result.submissionId ?? null,
-      failureReason: result.failureReason ?? null,
-      detail: result.detail ?? null,
-    });
+    return answer(
+      isRetry
+        ? await retryIicrcCecSubmission(submissionId, { initiatedByAdminEmail })
+        : await manualSendIicrcCecForEnrollment({
+            enrollmentId,
+            studentId,
+            iicrcMemberNumber: text(body.iicrcMemberNumber),
+            initiatedByAdminEmail,
+          })
+    );
   } catch (e) {
-    const msg = e instanceof Error ? e.message : String(e);
-    console.error('[iicrc-cec-submissions/process] manual send', e);
+    if (e instanceof IicrcSendRefused) {
+      return NextResponse.json({ detail: e.detail, code: e.message }, { status: e.httpStatus });
+    }
+    console.error('[iicrc-cec-submissions/process]', e);
     void captureServerError(e, { route: '/api/admin/iicrc-cec-submissions/process' });
-    return NextResponse.json({ detail: msg }, { status: 500 });
+    return NextResponse.json(
+      { detail: 'The send could not be completed. Refresh the page and check its status.' },
+      { status: 500 }
+    );
   }
 }

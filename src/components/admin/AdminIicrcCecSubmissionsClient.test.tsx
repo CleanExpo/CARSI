@@ -15,6 +15,8 @@ const row = (status: string, needs_delivery_check = false) => ({
   course_slug: 'drying',
   status,
   needs_delivery_check,
+  delivery_attempt: 'attempt-1',
+  delivery_check_at: null as string | null,
   renewal_status: 'pending',
   initiated_by_admin_email: null,
   communication_count: 0,
@@ -61,13 +63,47 @@ describe('IICRC submissions list', () => {
     await screen.findByText(/may already have reached the IICRC/);
     expect(buttons()).toEqual(['It was sent', 'It was not sent, send it again']);
     fireEvent.click(screen.getByRole('button', { name: label }));
-    await waitFor(() => expect(posted).toEqual([{ submissionId: 'sub-1', delivery }]));
+    await waitFor(() => expect(posted).toEqual([{ submissionId: 'sub-1', delivery, attempt: 'attempt-1' }]));
   });
 
   it('a send in progress says so and offers nothing', async () => {
     show(row('unconfirmed'));
     await screen.findByText('sending');
     expect(buttons()).toEqual([]);
+  });
+
+  it('an open page asks for the check when it falls due, without a refresh', async () => {
+    const sending = { ...row('unconfirmed'), delivery_check_at: new Date().toISOString() };
+    const answers = [sending, row('unconfirmed', true)];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response(JSON.stringify({ submissions: [answers.shift()] })))
+    );
+    render(<AdminIicrcCecSubmissionsClient />);
+    await screen.findByText('sending');
+    await screen.findByRole('button', { name: 'It was sent' }, { timeout: 3000 });
+  });
+
+  it('says why a send did not go, and keeps saying it after the list is loaded again', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (_url: string, init?: RequestInit) =>
+        init?.method === 'POST'
+          ? new Response(JSON.stringify({ ok: false, status: 'failed', detail: 'Mailtrap said no' }))
+          : new Response(JSON.stringify({ submissions: [row('failed')] }))
+      )
+    );
+    render(<AdminIicrcCecSubmissionsClient />);
+    fireEvent.click(await screen.findByRole('button', { name: 'Retry' }));
+    await screen.findByText('Mailtrap said no');
+    await waitFor(() => expect(buttons()).toEqual(['Retry']));
+    expect(screen.queryByText('Mailtrap said no')).not.toBeNull();
+  });
+
+  it('a list that cannot be loaded says so', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
+    render(<AdminIicrcCecSubmissionsClient />);
+    await screen.findByText('Failed to load submissions');
   });
 
   it('a failed send can be retried, with no answer claimed', async () => {

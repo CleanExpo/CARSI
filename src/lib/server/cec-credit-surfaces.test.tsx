@@ -92,20 +92,20 @@ vi.mock('@/lib/prisma', () => {
         findMany: async (args?: { include?: { enrollment?: { select?: Row } } }) =>
           h.submission ? [submissionRow(args)] : [],
         create: async ({ data }: { data: Row }) => (h.submission = data),
+        update: async ({ data }: { data: Row }) =>
+          (h.submission = { ...h.submission, ...data }),
         updateMany: async ({ where, data }: { where: Row; data: Row }) => {
-          const status = h.submission?.status as string;
-          const allowed = (rule: unknown) =>
-            typeof rule === 'string'
-              ? rule === status
-              : !(rule as { notIn: string[] }).notIn.includes(status);
-          const rules = where.OR ? (where.OR as Row[]).map((r) => r.status) : [where.status];
-          if (!h.submission || !rules.some(allowed)) return { count: 0 };
-          const written = Object.entries(data).filter(([, v]) => v !== undefined);
-          h.submission = { ...h.submission, ...Object.fromEntries(written) };
+          const from = (where.renewalStatus as { in: string[] }).in;
+          if (!from.includes(h.submission?.renewalStatus as string)) return { count: 0 };
+          h.submission = { ...h.submission, ...data };
           return { count: 1 };
         },
       },
-      lmsIicrcCecCommunication: { create: async () => ({ id: 'c' }), groupBy: async () => [] },
+      lmsIicrcCecCommunication: {
+        create: async () => ({ id: 'c' }),
+        update: async () => ({ id: 'c' }),
+        groupBy: async () => [],
+      },
       $queryRaw: async () => [
         { id: 'enrolment', studentId: 'learner', courseId: 'course', status: 'completed' },
       ],
@@ -265,6 +265,7 @@ function enrol(entry: CecApprovalEntry, first: string | null, latest: string) {
     courseId: 'course',
     status: 'failed',
     renewalStatus: 'failed',
+    sendTracked: true,
     recipientEmail: 'renewals@example.invalid',
     createdAt: NOW,
     updatedAt: NOW,

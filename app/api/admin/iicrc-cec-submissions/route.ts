@@ -2,69 +2,68 @@ import { type NextRequest, NextResponse } from 'next/server';
 
 import { getAdminSessionOrNull } from '@/lib/admin/admin-session';
 import { getAppOrigin } from '@/lib/server/app-url';
-import {
-  confirmIicrcCecSubmissionSent,
-  listIicrcCecSubmissionsForAdmin,
-} from '@/lib/server/iicrc-cec-submission';
+import { answerDelivery } from '@/lib/server/iicrc-cec-attempt';
+import { listIicrcCecSubmissionsForAdmin } from '@/lib/server/iicrc-cec-submission';
 import { listRenewalSubmissionsForStudent } from '@/lib/server/iicrc-renewal-communication';
+import { isUuidParam } from '@/lib/server/uuid-param';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-type ManualSendBody = {
-  submissionId?: string;
-  /** What staff found when they checked an email that may have gone. */
-  delivery?: 'sent' | 'not_sent';
-  enrollmentId?: string;
-  studentId?: string;
-  iicrcMemberNumber?: string;
-  iicrc_member_number?: string;
-  cecHours?: number | string;
-  cec_hours?: number | string;
-};
+/** Most sends finish well inside this. A slower one carries on, and the page says so. */
+const WAIT_FOR_RESULT_MS = 10_000;
 
-function parseOptionalPositiveNumber(value: unknown): number | null {
-  if (value == null || value === '') return null;
-  const n = typeof value === 'number' ? value : Number(value);
-  return Number.isFinite(n) && n > 0 ? n : null;
-}
+const refuse = (detail: string, status = 400) => NextResponse.json({ detail }, { status });
 
-function readManualSendFields(body: ManualSendBody) {
-  const enrollmentId = typeof body.enrollmentId === 'string' ? body.enrollmentId.trim() : '';
-  const studentId = typeof body.studentId === 'string' ? body.studentId.trim() : '';
-  const iicrcMemberNumber =
-    (typeof body.iicrcMemberNumber === 'string' ? body.iicrcMemberNumber : body.iicrc_member_number)?.trim() ||
-    '';
-  const cecHours = parseOptionalPositiveNumber(body.cecHours ?? body.cec_hours);
-  return { enrollmentId, studentId, iicrcMemberNumber, cecHours };
-}
-
-function triggerIicrcBackgroundProcess(
-  request: NextRequest,
-  payload: Record<string, unknown>,
-): { ok: true } | { ok: false; detail: string } {
+/**
+ * Run the send in its own request, because it can outlast this one, and pass on what it says. Only
+ * a send that is still running after the wait is reported as in progress.
+ */
+async function runSend(request: NextRequest, payload: Record<string, unknown>) {
   const secret = process.env.CRON_SECRET?.trim();
   if (!secret) {
-    return {
-      ok: false,
-      detail:
-        'Background processing is not configured (CRON_SECRET). Set it on the server so IICRC sends can complete without timing out.',
-    };
+    return refuse(
+      'Background processing is not configured (CRON_SECRET). Set it on the server so IICRC sends can complete without timing out.',
+      503
+    );
   }
 
-  const origin = getAppOrigin(request);
-  const url = `${origin}/api/admin/iicrc-cec-submissions/process`;
-
-  void fetch(url, {
+  const finished = fetch(`${getAppOrigin(request)}/api/admin/iicrc-cec-submissions/process`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${secret}`,
     },
     body: JSON.stringify(payload),
-  }).catch((e) => console.error('[admin/iicrc-cec-submissions] background trigger failed', e));
+  })
+    .then(async (res) => NextResponse.json(await res.json(), { status: res.status }))
+    .catch((e) => {
+      console.error('[admin/iicrc-cec-submissions] send request failed', e);
+      return refuse(
+        'The send could not be confirmed. Refresh the page and check its status before trying again.',
+        502
+      );
+    });
 
-  return { ok: true };
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const stillRunning = new Promise<NextResponse>((resolve) => {
+    timer = setTimeout(
+      () =>
+        resolve(
+          NextResponse.json(
+            {
+              ok: true,
+              status: 'processing',
+              detail:
+                'IICRC renewal email is still being prepared or sent. Refresh this page in a moment to see how it ended.',
+            },
+            { status: 202 }
+          )
+        ),
+      WAIT_FOR_RESULT_MS
+    );
+  });
+  return Promise.race([finished, stillRunning]).finally(() => clearTimeout(timer));
 }
 
 export async function GET(request: NextRequest) {
@@ -86,94 +85,73 @@ export async function GET(request: NextRequest) {
   return NextResponse.json({ submissions });
 }
 
+/**
+ * One request does one thing:
+ *  - enrollmentId + studentId + iicrcMemberNumber: send this learner's report
+ *  - submissionId: try a report again that did not go
+ *  - submissionId + delivery + attempt: what staff found when they checked an unclear email.
+ *    `not_sent` also sends it again.
+ */
 export async function POST(request: NextRequest) {
   const session = await getAdminSessionOrNull();
   if (!session) {
     return NextResponse.json({ detail: 'Unauthorized' }, { status: 401 });
   }
 
-  let body: ManualSendBody;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ detail: 'Invalid JSON' }, { status: 400 });
-  }
+  const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
+  if (!body || typeof body !== 'object') return refuse('Invalid JSON');
 
-  const { enrollmentId, studentId, iicrcMemberNumber, cecHours } = readManualSendFields(body);
-
-  if (enrollmentId && studentId) {
-    if (!iicrcMemberNumber) {
-      return NextResponse.json(
-        {
-          detail:
-            'iicrcMemberNumber is required in the request body when sending a manual IICRC renewal email.',
-        },
-        { status: 400 },
-      );
+  const fields = ['submissionId', 'delivery', 'attempt', 'enrollmentId', 'studentId'] as const;
+  for (const name of [...fields, 'iicrcMemberNumber'] as const) {
+    if (body[name] !== undefined && typeof body[name] !== 'string') {
+      return refuse(`${name} must be text`);
     }
+  }
+  const read = (name: string) => ((body[name] as string | undefined) ?? '').trim();
+  const [submissionId, delivery, attempt, enrollmentId, studentId] = fields.map(read);
+  const iicrcMemberNumber = read('iicrcMemberNumber');
+  const initiatedByAdminEmail = session.email;
 
-    const triggered = triggerIicrcBackgroundProcess(request, {
+  if (enrollmentId || studentId || iicrcMemberNumber) {
+    if (submissionId || delivery || attempt) {
+      return refuse('Send a report, or answer for an earlier one, not both in one request.');
+    }
+    if (!isUuidParam(enrollmentId) || !isUuidParam(studentId) || !iicrcMemberNumber) {
+      return refuse('A valid enrollmentId, studentId and iicrcMemberNumber are required');
+    }
+    return runSend(request, {
       enrollmentId,
       studentId,
       iicrcMemberNumber,
-      cecHours,
-      initiatedByAdminEmail: session.email,
+      initiatedByAdminEmail,
     });
+  }
 
-    if (!triggered.ok) {
-      return NextResponse.json({ detail: triggered.detail }, { status: 503 });
+  if (!isUuidParam(submissionId)) {
+    return refuse(
+      'A valid submissionId, or enrollmentId, studentId and iicrcMemberNumber, is required'
+    );
+  }
+
+  if (delivery || attempt) {
+    if ((delivery !== 'sent' && delivery !== 'not_sent') || !attempt) {
+      return refuse('An answer needs delivery ("sent" or "not_sent") and the attempt it is about.');
     }
-
-    return NextResponse.json(
-      {
-        ok: true,
-        status: 'processing',
-        detail:
-          'IICRC renewal email is being sent in the background. Refresh this page in a moment, or check Admin → IICRC CEC for the communication log.',
-        iicrcMemberNumber,
-        cecHours,
-      },
-      { status: 202 },
-    );
-  }
-
-  const submissionId = typeof body.submissionId === 'string' ? body.submissionId.trim() : '';
-  if (!submissionId) {
-    return NextResponse.json(
-      {
-        detail:
-          'submissionId or enrollmentId + studentId + iicrcMemberNumber are required',
-      },
-      { status: 400 },
-    );
-  }
-
-  if (body.delivery === 'sent') {
-    if (await confirmIicrcCecSubmissionSent(submissionId, session.email)) {
-      return NextResponse.json({ ok: true, status: 'sent' });
+    const result = await answerDelivery({
+      submissionId,
+      attempt,
+      answer: delivery,
+      adminEmail: session.email,
+    });
+    if (result === 'not_found') return refuse('Submission not found', 404);
+    if (result === 'conflict') {
+      return refuse(
+        'This email has changed since the page was opened, so your answer was not used. The list now shows how it stands.',
+        409
+      );
     }
-    return NextResponse.json(
-      { detail: 'There is nothing to confirm yet. Refresh the page and look again.' },
-      { status: 409 },
-    );
+    if (delivery === 'sent') return NextResponse.json({ ok: true, status: 'sent' });
   }
 
-  const triggered = triggerIicrcBackgroundProcess(request, {
-    submissionId,
-    confirmedNotSent: body.delivery === 'not_sent',
-    initiatedByAdminEmail: session.email,
-  });
-
-  if (!triggered.ok) {
-    return NextResponse.json({ detail: triggered.detail }, { status: 503 });
-  }
-
-  return NextResponse.json(
-    {
-      ok: true,
-      status: 'processing',
-      detail: 'IICRC retry is running in the background. Check the communication log shortly.',
-    },
-    { status: 202 },
-  );
+  return runSend(request, { submissionId, initiatedByAdminEmail });
 }

@@ -52,6 +52,23 @@ describe('sendEmail says when an unsent email may have gone', () => {
   });
 
   it.each([
+    ['cut off', '{"success":fals'],
+    ['empty', ''],
+    ['a web page', '<html>Down for maintenance</html>'],
+    ['null', 'null'],
+    ['a yes to nothing', '{}'],
+  ])('an answer that is %s is not an acceptance: may have gone', async (_name, body) => {
+    fetchMock.mockResolvedValue(new Response(body, { status: 200 }));
+    expect(await send()).toEqual({ sent: false, reason: 'provider_error', mayHaveBeenSent: true });
+  });
+
+  it('an answer that breaks off while being read: may have gone', async () => {
+    const body = new ReadableStream({ start: (c) => c.error(new Error('gone')) });
+    fetchMock.mockResolvedValue(new Response(body, { status: 200 }));
+    expect(await send()).toEqual({ sent: false, reason: 'provider_error', mayHaveBeenSent: true });
+  });
+
+  it.each([
     ['a refusal', new Response('{"errors":["bad address"]}', { status: 400 })],
     ['success: false', new Response('{"success":false}', { status: 200 })],
   ])('%s: did not go', async (_name, response) => {

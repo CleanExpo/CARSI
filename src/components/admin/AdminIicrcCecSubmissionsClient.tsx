@@ -1,19 +1,26 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Loader2, Mail, RefreshCw } from 'lucide-react';
 import Link from 'next/link';
 
 import { AdminPagination } from '@/components/admin/AdminPagination';
 import { adminGlassCard, formatAdminDateTime } from '@/components/admin/admin-learner-ui';
 import { useAdminListPaging } from '@/components/admin/use-admin-list-paging';
+import {
+  type DeliveryAnswer,
+  DeliveryCheck,
+  deliveryLabel,
+  postSubmission,
+} from '@/components/admin/DeliveryCheck';
+import { useDeliveryRecheck } from '@/components/admin/useDeliveryRecheck';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
-import type { RenewalStatus } from '@/types/iicrc-renewal';
+import type { DeliveryView, RenewalStatus } from '@/types/iicrc-renewal';
 import { renewalStatusLabel } from '@/types/iicrc-renewal';
 
-type SubmissionRow = {
+type SubmissionRow = DeliveryView & {
   id: string;
   enrollment_id: string;
   student_id: string;
@@ -21,7 +28,6 @@ type SubmissionRow = {
   student_email: string;
   course_title: string;
   course_slug: string;
-  status: string;
   renewal_status: RenewalStatus;
   initiated_by_admin_email: string | null;
   communication_count: number;
@@ -33,7 +39,6 @@ type SubmissionRow = {
   failure_reason: string | null;
   provider_message_id: string | null;
   created_at: string;
-  needs_delivery_check: boolean;
 };
 
 function renewalStatusClass(status: RenewalStatus): string {
@@ -73,14 +78,26 @@ export function AdminIicrcCecSubmissionsClient() {
   const [error, setError] = useState<string | null>(null);
   const [retryingId, setRetryingId] = useState<string | null>(null);
 
+  const latest = useRef(0);
+
+  /** Replies can arrive out of order: only the newest one is shown. */
   const load = useCallback(async () => {
-    setError(null);
-    const res = await fetch('/api/admin/iicrc-cec-submissions', { credentials: 'include' });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) {
+    const mine = ++latest.current;
+    let data: { submissions?: SubmissionRow[]; detail?: unknown } = {};
+    let ok = false;
+    try {
+      const res = await fetch('/api/admin/iicrc-cec-submissions', { credentials: 'include' });
+      ok = res.ok;
+      data = await res.json().catch(() => ({}));
+    } catch {
+      // Told below, like any other failure to load.
+    }
+    if (mine !== latest.current) return;
+    if (!ok) {
       setError(typeof data.detail === 'string' ? data.detail : 'Failed to load submissions');
       return;
     }
+    setError(null);
     setRows(Array.isArray(data.submissions) ? data.submissions : []);
   }, []);
 
@@ -98,27 +115,14 @@ export function AdminIicrcCecSubmissionsClient() {
       cancelled = true;
     };
   }, [load]);
+  useDeliveryRecheck(rows, load);
 
-  async function retry(submissionId: string, delivery?: 'sent' | 'not_sent') {
+  async function act(submissionId: string, answer?: DeliveryAnswer) {
     setRetryingId(submissionId);
     try {
-      const res = await fetch('/api/admin/iicrc-cec-submissions', {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ submissionId, delivery }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (res.status === 202) {
-        setError(null);
-        await load();
-        return;
-      }
-      if (!res.ok) {
-        setError(typeof data.detail === 'string' ? data.detail : 'Retry failed');
-        return;
-      }
+      const message = await postSubmission({ submissionId, ...answer });
       await load();
+      if (message) setError(message);
     } finally {
       setRetryingId(null);
     }
@@ -215,16 +219,8 @@ export function AdminIicrcCecSubmissionsClient() {
                         statusClass(row.status),
                       )}
                     >
-                      {row.status === 'unconfirmed' && !row.needs_delivery_check
-                        ? 'sending'
-                        : row.status}
+                      {deliveryLabel(row)}
                     </span>
-                    {row.needs_delivery_check ? (
-                      <p className="mt-1 max-w-[220px] text-xs text-amber-200/90">
-                        This email may already have reached the IICRC. Look for it in the Mailtrap
-                        sending log, then say what you found.
-                      </p>
-                    ) : null}
                     {row.failure_reason ? (
                       <p className="mt-1 max-w-[220px] text-xs text-red-200/80">{row.failure_reason}</p>
                     ) : null}
@@ -266,7 +262,7 @@ export function AdminIicrcCecSubmissionsClient() {
                           variant="outline"
                           className="border-white/15 text-white/75"
                           disabled={retryingId === row.id}
-                          onClick={() => void retry(row.id)}
+                          onClick={() => void act(row.id)}
                         >
                           {retryingId === row.id ? (
                             <Loader2 className="mr-1 h-3 w-3 animate-spin" />
@@ -274,30 +270,11 @@ export function AdminIicrcCecSubmissionsClient() {
                           Retry
                         </Button>
                       ) : null}
-                      {row.needs_delivery_check ? (
-                        <>
-                          <Button
-                            type="button"
-                            size="sm"
-                            variant="outline"
-                            className="border-white/15 text-white/75"
-                            disabled={retryingId === row.id}
-                            onClick={() => void retry(row.id, 'sent')}
-                          >
-                            It was sent
-                          </Button>
-                          <Button
-                            type="button"
-                            size="sm"
-                            variant="outline"
-                            className="border-white/15 text-white/75"
-                            disabled={retryingId === row.id}
-                            onClick={() => void retry(row.id, 'not_sent')}
-                          >
-                            It was not sent, send it again
-                          </Button>
-                        </>
-                      ) : null}
+                      <DeliveryCheck
+                        row={row}
+                        disabled={retryingId === row.id}
+                        onAnswer={(answer) => void act(row.id, answer)}
+                      />
                       <Link
                         href={`/admin/users/${row.student_id}`}
                         className="text-xs text-[#7ec5ff] hover:underline"
