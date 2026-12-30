@@ -9,7 +9,6 @@ import { CREDIT_HOLD_SLUGS, creditHoldImportRefusal, creditHoldReason } from './
 interface Course {
   slug: string;
   status: string;
-  isPublished?: boolean | null;
   meta?: { creditHoldNote?: string } | null;
 }
 
@@ -50,13 +49,11 @@ describe('courses rewritten after their class approval', () => {
     expect(refused).toEqual([]);
   });
 
-  it('cannot be imported as published, by status or by the older flag', () => {
+  it('can be imported only as drafts', () => {
     expect(creditHoldImportRefusal({ slug, status: 'published' }, now)).toContain(slug);
     expect(creditHoldImportRefusal({ slug, status: 'in_review' }, now)).toContain(slug);
-    expect(creditHoldImportRefusal({ slug, status: 'draft', isPublished: true }, now)).toContain(
-      slug
-    );
-    expect(creditHoldImportRefusal({ slug, status: 'draft', isPublished: false }, now)).toBeNull();
+    expect(creditHoldImportRefusal({ slug }, now)).toContain(slug);
+    expect(creditHoldImportRefusal({ slug, status: 'draft' }, now)).toBeNull();
     expect(
       creditHoldImportRefusal({ slug: 'another-course', status: 'published' }, now)
     ).toBeNull();

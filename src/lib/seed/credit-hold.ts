@@ -33,10 +33,10 @@ export function creditHoldReason(
 
 /** The importers' rule: a held course may be loaded as a draft, never as published. */
 export function creditHoldImportRefusal(
-  course: { slug: string; status?: string | null; isPublished?: boolean | null },
+  course: { slug: string; status?: string | null },
   now: Date = new Date()
 ): string | null {
-  if ((course.status ?? '').trim().toLowerCase() === 'draft' && course.isPublished !== true) {
+  if ((course.status ?? '').trim().toLowerCase() === 'draft') {
     return null;
   }
   const reason = creditHoldReason(course.slug, now);
