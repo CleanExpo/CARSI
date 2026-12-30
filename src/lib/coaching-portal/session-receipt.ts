@@ -52,5 +52,7 @@ export function isPastSession(
   now: Date = new Date()
 ): boolean {
   if (row.status === 'completed') return true;
+  // A cancelled session never happened, so it has no receipt.
+  if (row.status === 'cancelled') return false;
   return new Date(row.scheduledAt).getTime() < now.getTime();
 }

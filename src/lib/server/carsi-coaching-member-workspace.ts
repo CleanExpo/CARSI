@@ -9,6 +9,7 @@ import {
 } from '@/lib/coaching-portal/onboarding-coach-brief';
 import { parseOnboardingSnapshotJson } from '@/lib/coaching-portal/onboarding-snapshot';
 import { prisma } from '@/lib/prisma';
+import { getCoachingMemberDelivery } from '@/lib/server/carsi-coaching-member-delivery';
 import { isCoachingMember } from '@/lib/server/carsi-coaching-learning-path';
 import {
   generateAndStoreOnboardingCoachBrief,
@@ -52,7 +53,10 @@ export async function getCoachingMemberWorkspace(userId: string) {
     }),
   ]);
 
-  const brief = await getOnboardingCoachBriefForCoach(userId);
+  const [brief, delivery] = await Promise.all([
+    getOnboardingCoachBriefForCoach(userId),
+    getCoachingMemberDelivery(userId),
+  ]);
   const chapterSlug = profile?.chapterSlug ?? DEFAULT_COACHING_CHAPTER_SLUG;
   const chapter = getCoachingChapter(chapterSlug);
 
@@ -73,6 +77,7 @@ export async function getCoachingMemberWorkspace(userId: string) {
       : null,
     subscription: sub ? { status: sub.status, startedAt: sub.createdAt.toISOString() } : null,
     hasOnboardingSnapshot: Boolean(profile?.onboardingSnapshotJson),
+    ...delivery,
   };
 }
 
@@ -159,7 +164,7 @@ export async function applyCoachBriefToDraftPlan(
   if (existing?.approvedAt || existing?.status === 'approved') {
     return {
       ok: false,
-      detail: 'Growth plan is already approved — edit in the admin review flow.',
+      detail: 'Growth plan is already approved. Edit it under Growth plan instead.',
     };
   }
 

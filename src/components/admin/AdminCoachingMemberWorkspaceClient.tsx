@@ -35,11 +35,17 @@ import {
   type AdminCoachingWorkflowStep,
 } from '@/components/admin/admin-coaching-ui';
 import {
+  AdminCoachingAssessmentReview,
+  AdminCoachingPlanForm,
+  AdminCoachingSessions,
+} from '@/components/admin/AdminCoachingMemberDelivery';
+import {
   DEFAULT_COACHING_CHAPTER_SLUG,
   DEFAULT_COACHING_COACH,
 } from '@/lib/coaching-portal/coach-routing';
 import { listCoachingChapterOptions } from '@/lib/coaching-portal/coaching-chapters';
 import type { OnboardingCoachBrief } from '@/lib/coaching-portal/onboarding-coach-brief';
+import type { CoachingMemberDelivery } from '@/lib/server/carsi-coaching-member-delivery';
 
 type Member = {
   userId: string;
@@ -64,7 +70,7 @@ type Workspace = {
   } | null;
   subscription: { status: string; startedAt: string } | null;
   hasOnboardingSnapshot: boolean;
-};
+} & Partial<CoachingMemberDelivery>;
 
 /**
  * A member's loaded workspace, tagged with the selection it was loaded for. The tag is the
@@ -214,10 +220,10 @@ export function AdminCoachingMemberWorkspaceClient() {
     setSelected(userId);
   }
 
-  async function post(op: string, extra: Record<string, unknown> = {}) {
+  async function post(op: string, extra: Record<string, unknown> = {}): Promise<boolean> {
     // Only for the member whose workspace is on screen.
     const forUser = selected;
-    if (!forUser || !workspace) return;
+    if (!forUser || !workspace) return false;
     const startedGeneration = generationRef.current;
     const stale = () => generationRef.current !== startedGeneration;
     setBusyGeneration(startedGeneration);
@@ -239,13 +245,14 @@ export function AdminCoachingMemberWorkspaceClient() {
       }
       // The admin moved to another selection while this was in flight (including away and
       // back): say nothing, and never replace what is now on screen with this old answer.
-      if (stale()) return;
+      if (stale()) return false;
       if (!ok) {
         setError(data.detail ?? 'Request failed.');
-        return;
+        return false;
       }
       if (data.workspace) showWorkspace(forUser, startedGeneration, data.workspace);
       setNotice('Saved.');
+      return true;
     } finally {
       setBusyGeneration((current) => (current === startedGeneration ? null : current));
     }
@@ -286,16 +293,13 @@ export function AdminCoachingMemberWorkspaceClient() {
       {
         id: 'plan',
         label: 'Growth plan',
-        detail: planStatus ? `${planStatus} plan` : 'No plan row yet',
-        status: !hasBrief
-          ? 'upcoming'
-          : planStatus === 'approved'
-            ? 'done'
-            : planStatus === 'draft'
-              ? 'done'
-              : hasBrief
-                ? 'current'
-                : 'upcoming',
+        detail:
+          planStatus === 'draft'
+            ? 'Draft, needs your approval'
+            : planStatus
+              ? `${planStatus} plan`
+              : 'No plan yet',
+        status: !hasBrief ? 'upcoming' : planStatus === 'approved' ? 'done' : 'current',
       },
     ];
   })();
@@ -311,12 +315,23 @@ export function AdminCoachingMemberWorkspaceClient() {
     });
   }
 
+  // Keyed by the saved plan, so applying the brief or switching member refills the form.
+  const savedPlan = workspace?.growthPlan ?? null;
+  const planForm = (
+    <AdminCoachingPlanForm
+      key={`${generation}:${savedPlan?.status}:${savedPlan?.focusTitle}:${savedPlan?.focusDescription}`}
+      plan={savedPlan}
+      busy={busy}
+      post={post}
+    />
+  );
+
   return (
     <div className={adminCoachingPage} data-testid="admin-coaching-member-workspace">
       <AdminCoachingPageHeader
         eyebrow="Coaching admin"
         title="Member workspace"
-        description="Assign coach chapters, review the AI onboarding brief, and push suggested focus into a draft growth plan — without overwriting an approved plan."
+        description="Assign coach chapters, review the onboarding brief and assessment, approve the growth plan, and run coaching sessions."
         aside={
           <div className="flex flex-col gap-2 sm:flex-row">
             <Link
@@ -512,14 +527,30 @@ export function AdminCoachingMemberWorkspaceClient() {
                     </p>
                   ) : null}
                 </div>
+                {planForm}
               </AdminCoachingSection>
             ) : (
               <AdminCoachingSection title="Growth plan" description="No growth plan row yet.">
                 <p className="text-sm text-slate-400">
-                  Use &ldquo;Apply suggested focus to draft plan&rdquo; when a brief exists.
+                  Use &ldquo;Apply suggested focus to draft plan&rdquo; when a brief exists, or
+                  write the plan here.
                 </p>
+                {planForm}
               </AdminCoachingSection>
             )}
+
+            <AdminCoachingAssessmentReview
+              key={`assessment-${generation}`}
+              assessment={workspace.assessment ?? null}
+              busy={busy}
+              post={post}
+            />
+            <AdminCoachingSessions
+              key={`sessions-${generation}`}
+              sessions={workspace.sessions ?? []}
+              busy={busy}
+              post={post}
+            />
           </div>
 
           <AdminCoachingSection
