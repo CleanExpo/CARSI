@@ -18,11 +18,11 @@ vi.mock('@/components/auth/auth-provider', () => ({
   useAuth: () => ({ user: { email: 'learner@example.test' }, signOut: vi.fn() }),
 }));
 
-import FloatingChat from '@/components/lms/FloatingChat';
+import FloatingChatGate from '@/components/lms/FloatingChatGate';
 
 /** Classes on the fixed box that holds Margot's button (not the full-screen drag bounds). */
 function chatClasses(aboveTabBar?: boolean): string[] {
-  const html = renderToStaticMarkup(<FloatingChat aboveTabBar={aboveTabBar} />);
+  const html = renderToStaticMarkup(<FloatingChatGate aboveTabBar={aboveTabBar} />);
   const match = html.match(/class="(fixed right-3[^"]*)"/);
   if (!match) throw new Error(`Margot's box not found in: ${html}`);
   return match[1].split(' ');

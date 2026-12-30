@@ -267,6 +267,10 @@ export function LearnCourseShell({
   const currentScope = useRef(learnerScope);
   useLayoutEffect(() => {
     currentScope.current = learnerScope;
+    // Leaving the page ends the scope, so a reply that arrives later cannot navigate from it.
+    return () => {
+      currentScope.current = '';
+    };
   }, [learnerScope]);
   const unknownQuizResult = unknownResultKey === learnerScope;
   const scopedQuizResult =
@@ -734,11 +738,12 @@ export function LearnCourseShell({
             }
           : prev
       );
+      // The lesson is saved, so the learner may move on while the certificate check runs.
+      completionLock.current = false;
       const certificateOpened =
         isCourseComplete && !wasCourseComplete && (await openCertificateIfIssued(scope));
       if (currentScope.current !== scope) return;
       if (!certificateOpened && lessonToAdvance) {
-        completionLock.current = false;
         void selectLesson(lessonToAdvance.id);
       }
     } catch (e) {

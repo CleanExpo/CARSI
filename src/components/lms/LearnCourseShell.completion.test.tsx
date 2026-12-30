@@ -39,7 +39,10 @@ vi.mock('@/lib/api/client', () => {
     ApiClientError,
     apiClient: {
       get: vi.fn(async (url: string) => {
-        if (url.endsWith('/curriculum')) return curriculumResponse();
+        if (url.endsWith('/curriculum')) {
+          await server.curriculumHeld;
+          return curriculumResponse();
+        }
         return [];
       }),
       post: vi.fn(async () => ({})),
@@ -73,6 +76,8 @@ let server: {
   grantsCompletion: boolean;
   assessmentPassed: boolean;
   curriculumFails: boolean;
+  /** When set, the curriculum reply waits for it: a slow connection. */
+  curriculumHeld: Promise<void> | null;
   /** The reply to the attempt is lost; whether the attempt itself was saved as a pass. */
   savedPass: boolean;
   passVisible: boolean;
@@ -236,6 +241,7 @@ beforeEach(() => {
     grantsCompletion: true,
     assessmentPassed: false,
     curriculumFails: false,
+    curriculumHeld: null,
     savedPass: false,
     passVisible: true,
     progressFails: false,
@@ -282,6 +288,35 @@ describe('finishing the last lesson', () => {
     expect(nav.push).not.toHaveBeenCalled();
     expect(container.textContent).toContain('Course completed');
     expect(container.querySelector('[role="alert"]')).toBeNull();
+  });
+
+  it('does not pull back a learner who left while the completion check was running', async () => {
+    server.completed.add(FIRST);
+    await mountShell(LAST);
+    let release = () => {};
+    server.curriculumHeld = new Promise((resolve) => (release = resolve));
+    await click(button(/^Mark/));
+    act(() => root.unmount());
+    release();
+    await settle();
+    expect(nav.push).not.toHaveBeenCalled();
+  });
+
+  it('lets the learner open the certificate link while that check is running', async () => {
+    server.completed.add(FIRST);
+    await mountShell(LAST);
+    let release = () => {};
+    server.curriculumHeld = new Promise((resolve) => (release = resolve));
+    await click(button(/^Mark/));
+    const link = [...container.querySelectorAll('a')].find(
+      (a) => a.textContent === 'View certificate'
+    );
+    await click(link!);
+    expect(nav.push).toHaveBeenCalledWith(
+      '/dashboard/credentials/enrol-1?completed=1&course=wrt'
+    );
+    release();
+    await settle();
   });
 
   it('does not open a certificate, or interrupt with a share prompt, mid-course', async () => {
