@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useAuth } from '@/components/auth/auth-provider';
 import { ErrorBanner } from '@/components/lms/ErrorBanner';
 import { apiClient, ApiClientError } from '@/lib/api/client';
+import { formatCertificateDay } from '@/lib/certificate/certificate-day';
 import type { TeamTrainingRecords } from '@/lib/server/team-records';
 
 function pctClass(pct: number): string {
@@ -161,7 +162,7 @@ export default function TeamRecordsPage() {
                               {c.completionPct}%
                             </span>
                           </td>
-                          <td className="py-2 pr-3 text-slate-600">{fmtDate(c.completedAt)}</td>
+                          <td className="py-2 pr-3 text-slate-600">{c.completedDay ? formatCertificateDay(c.completedDay) : '—'}</td>
                           <td className="py-2 text-slate-600">{c.certificateIssued ? 'Issued' : '—'}</td>
                         </tr>
                       ))}

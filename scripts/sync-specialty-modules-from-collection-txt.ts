@@ -19,6 +19,7 @@ import {
   specialtyCourseBaseTitle,
   slugifySpecialtyCourseTitle,
 } from '@/lib/seed/carsi-specialty-courses-collection-txt';
+import { requireLocalDatabase } from './lib/local-database-only.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const TXT_PATH = join(__dirname, '..', 'data', 'CARSI_Specialty_Courses_Collection.txt');
@@ -65,6 +66,8 @@ async function main() {
     console.error('DATABASE_URL is required.');
     process.exit(1);
   }
+
+  if (!dryRun) requireLocalDatabase();
 
   const parsed = parseSpecialtyCoursesCollectionTxt(readFileSync(TXT_PATH, 'utf8'));
   const byBase = new Map(parsed.map((c) => [normalizeBase(c.title), c]));

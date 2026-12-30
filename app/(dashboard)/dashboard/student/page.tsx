@@ -15,6 +15,7 @@ import {
 } from '@/components/onboarding/OnboardingProgramsStrip';
 import { apiClient } from '@/lib/api/client';
 import { markDashboardPageReady } from '@/lib/onboarding/page-ready';
+import type { CertificateDay } from '@/lib/certificate/certificate-day';
 import { formatCecHoursForDisplay } from '@/lib/cec-display';
 import { CecRenewalFigure, CecRenewalStatus } from '@/components/lms/CecRenewalStatus';
 import { useRenewalSummary } from '@/hooks/use-renewal-summary';
@@ -53,7 +54,7 @@ interface Enrollment {
   last_lesson_id?: string | null;
   last_lesson_title?: string | null;
   last_activity_at?: string | null;
-  completed_at?: string | null;
+  completed_at?: CertificateDay | null;
   all_lessons_complete?: boolean;
   certificate_issued_at?: string | null;
   cec_submission_status?: string | null;

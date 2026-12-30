@@ -1,0 +1,36 @@
+name: Live Video Claims Guard
+
+# A video's words are pixels and sound, so the text guards cannot read them. The site shows a
+# course video only when its exact address is cleared in data/video/course-video-claims.json. Each
+# day this asks the public course API which video every published course shows, and fails on any
+# that ledger does not clear, or when a course gives no definite answer. No credentials, no
+# dependencies, no `npm ci`.
+#
+# Not on pull_request: its verdict is about the live site, not about the pull request's code.
+# The ledger itself is checked on every pull request in ci.yml.
+
+on:
+  schedule:
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-video-claims-guard
+  cancel-in-progress: false
+
+jobs:
+  live-video-claims:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - name: Prove the guard can fail
+        run: node --test scripts/check-live-video-claims.test.mjs
+      - name: Check the live site
+        run: node scripts/check-live-video-claims.mjs --live

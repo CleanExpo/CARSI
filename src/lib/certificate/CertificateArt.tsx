@@ -19,6 +19,8 @@ export type CertificateArtInput = {
    * slug (GP-757); without a slug the certificate carries no IICRC wording.
    */
   courseSlug?: string | null;
+  /** The completion `completedDate` prints. Without it the certificate states no IICRC credit. */
+  completedOn?: Date | null;
   courseLevel?: string | null;
   /** 'attendance' for cohort workshops (e.g. the CARSI 2-day carpet cleaning workshop). */
   certificateKind?: 'completion' | 'attendance';
@@ -60,7 +62,10 @@ export function CertificateArt({ logoSrc, ...input }: CertificateArtInput & { lo
   const credentialRef = input.credentialId
     ? formatCredentialRef(input.credentialId)
     : 'CARSI-EXAMPLE000';
-  const cecWording = certificateCecWordingForCourse(input.courseSlug);
+  const cecWording = certificateCecWordingForCourse(input.courseSlug, {
+    firstCompletedAt: input.completedOn ?? null,
+    completedAt: input.completedOn ?? null,
+  });
   const cecValue = cecWording.cecCreditsValue;
   const courseLevel = input.courseLevel ?? 'Professional development';
 

@@ -23,7 +23,7 @@ import {
   shouldStaffAutoEnrol,
 } from '@/lib/server/carsi-workshop-access';
 import { getOrCreateCourseBySlug } from '@/lib/server/course-catalog-sync';
-import { resolveLmsCourseCecHours } from '@/lib/server/course-cec-hours';
+import { needsAssessmentForCec } from '@/lib/server/course-cec-hours';
 import {
   findCoursePrerequisiteBlock,
   PrerequisiteNotMetError,
@@ -61,7 +61,7 @@ async function requiredAssessmentsPassed(
   const practicalIds = practicals.map((p) => p.id);
 
   if (quizIds.length === 0 && practicalIds.length === 0) {
-    return courseSlug == null ? false : resolveLmsCourseCecHours({ slug: courseSlug }) == null;
+    return courseSlug == null ? false : !needsAssessmentForCec(courseSlug);
   }
 
   if (quizIds.length > 0) {
@@ -856,6 +856,7 @@ export async function getEnrollmentForCertificate(
     level: string | null;
   };
   completedAt: Date;
+  firstCompletedAt: Date | null;
   certificateIssuedAt: Date | null;
 } | null> {
   const row = await prisma.lmsEnrollment.findFirst({
@@ -914,17 +915,30 @@ export async function getEnrollmentForCertificate(
     student: refreshed.student,
     course: refreshed.course,
     completedAt: refreshed.completedAt,
+    // The credit and the printed completion date follow this one (resolveCourseCredit).
+    firstCompletedAt: refreshed.firstCompletedAt,
     certificateIssuedAt: refreshed.certificateIssuedAt,
   };
 }
 
+/**
+ * Records that a certificate was handed out. The issue date is the day of the completion, set once
+ * and never moved by another download: it is the date a certificate not yet downloaded already
+ * shows (`certificateIssuedDay`), so a file, the verify page and the records always agree, before
+ * and after the first download.
+ */
 export async function markCertificateIssued(enrollmentId: string): Promise<void> {
+  const row = await prisma.lmsEnrollment.findUnique({
+    where: { id: enrollmentId },
+    select: { completedAt: true },
+  });
+  if (!row?.completedAt) return;
   // Re-assert completion at MINT time (WS3 / P0-C): if a revocation webhook lands
   // between getEnrollmentForCertificate and here, the guarded updateMany is a no-op
   // so a refunded enrolment can never have its certificateIssuedAt (re)stamped.
   await prisma.lmsEnrollment.updateMany({
-    where: { id: enrollmentId, status: 'completed' },
-    data: { certificateIssuedAt: new Date() },
+    where: { id: enrollmentId, status: 'completed', certificateIssuedAt: null },
+    data: { certificateIssuedAt: row.completedAt },
   });
 }
 

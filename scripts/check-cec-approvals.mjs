@@ -14,12 +14,26 @@
  * the registry has not approved. That keeps the registry the effective SSOT without changing
  * the resolver. The pure `validateCecApprovals` is unit-tested by check-cec-approvals.test.mjs.
  *
+ * It ALSO compares every approval window with the version on the base branch, because learners'
+ * past credit is read from those windows (`findChangedCecHistory`).
+ *
  *   node scripts/check-cec-approvals.mjs      # CI + manual
  */
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isEntryPoint } from './lib/is-entry-point.mjs';
+
+/**
+ * "YYYY-MM-DD" and a real day. A time without a zone means a different moment on each machine, and
+ * 30 February silently becomes 2 March; either would move the end of an approval.
+ */
+function isCalendarDate(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d\d-\d\d$/.test(value)) return false;
+  const at = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(at.getTime()) && at.toISOString().startsWith(value);
+}
 
 const VALID_STATUSES = ['approved', 'submitted', 'not_submitted'];
 
@@ -42,6 +56,44 @@ export function validateCecApprovals(registry, catalog) {
     fail('courses catalog has no courses; cannot validate registry slugs.');
     return { errors, approvedCount: 0 };
   }
+
+  /**
+   * Earlier approval windows (`priorPeriods`). Learners' credit is read from these, so an
+   * overlapping or unreadable window would change what a finished course earned.
+   */
+  const checkPriorPeriods = (entry, label) => {
+    if (entry.priorPeriods == null) return;
+    if (!Array.isArray(entry.priorPeriods)) {
+      fail(`${label}: "priorPeriods" must be an array of earlier approvals, oldest first.`);
+      return;
+    }
+    let previousEnd = Number.NEGATIVE_INFINITY;
+    const checkWindow = (period, name) => {
+      const from = Date.parse(period?.approvedAt);
+      const to = Date.parse(period?.expiresAt);
+      if (!isCalendarDate(period?.approvedAt) || !isCalendarDate(period?.expiresAt) || from >= to) {
+        fail(
+          `${label}: ${name} must record "approvedAt" before "expiresAt", both real dates written YYYY-MM-DD.`
+        );
+        return;
+      }
+      if (from < previousEnd) {
+        fail(`${label}: ${name} starts before the approval listed ahead of it ends.`);
+      }
+      previousEnd = to;
+    };
+    entry.priorPeriods.forEach((period, n) => {
+      const name = `priorPeriods[${n}]`;
+      checkWindow(period, name);
+      if (!Number.isInteger(period?.approvedHours) || period.approvedHours < 1) {
+        fail(`${label}: ${name} must record "approvedHours" as a whole number of 1 or more.`);
+      }
+      if (typeof period?.iicrcReference !== 'string' || !period.iicrcReference.trim()) {
+        fail(`${label}: ${name} must record "iicrcReference".`);
+      }
+    });
+    if (entry.status === 'approved') checkWindow(entry, 'the current approval');
+  };
 
   const seen = new Set();
   registry.approvals.forEach((entry, i) => {
@@ -67,9 +119,13 @@ export function validateCecApprovals(registry, catalog) {
     }
 
     if (!VALID_STATUSES.includes(entry.status)) {
-      fail(`${label}: status "${entry.status}" invalid — must be one of ${VALID_STATUSES.join(' | ')}.`);
+      fail(
+        `${label}: status "${entry.status}" invalid — must be one of ${VALID_STATUSES.join(' | ')}.`
+      );
       return;
     }
+
+    checkPriorPeriods(entry, label);
 
     if (entry.status === 'approved') {
       const hours = entry.approvedHours;
@@ -77,7 +133,9 @@ export function validateCecApprovals(registry, catalog) {
         fail(`${label}: approved entry must record numeric "approvedHours".`);
       } else {
         if (!Number.isInteger(hours)) {
-          fail(`${label}: approvedHours ${hours} is fractional — 1 CEC = 1 whole educational hour (iicrc.org).`);
+          fail(
+            `${label}: approvedHours ${hours} is fractional — 1 CEC = 1 whole educational hour (iicrc.org).`
+          );
         }
         if (hours < 1) {
           fail(`${label}: approvedHours ${hours} must be ≥ 1 for an approved course.`);
@@ -89,11 +147,16 @@ export function validateCecApprovals(registry, catalog) {
           );
         }
       }
-      if (typeof entry.approvedAt !== 'string' || Number.isNaN(Date.parse(entry.approvedAt))) {
-        fail(`${label}: approved entry must record "approvedAt" as a parseable date.`);
+      if (!isCalendarDate(entry.approvedAt)) {
+        fail(`${label}: approved entry must record "approvedAt" as a real date, YYYY-MM-DD.`);
+      }
+      if (entry.expiresAt != null && !isCalendarDate(entry.expiresAt)) {
+        fail(`${label}: "expiresAt" must be a real date, YYYY-MM-DD.`);
       }
       if (typeof entry.iicrcReference !== 'string' || !entry.iicrcReference.trim()) {
-        fail(`${label}: approved entry must record "iicrcReference" (the IICRC approval reference).`);
+        fail(
+          `${label}: approved entry must record "iicrcReference" (the IICRC approval reference).`
+        );
       }
       if (typeof entry.evidence !== 'string' || !entry.evidence.trim()) {
         fail(`${label}: approved entry must record "evidence" (where the approval proof lives).`);
@@ -143,6 +206,138 @@ export function validateCecApprovals(registry, catalog) {
   return { errors, approvedCount };
 }
 
+/** Every approval window on an entry, as recorded: earlier ones, then the current one if approved. */
+function recordedWindows(entry) {
+  const prior = Array.isArray(entry?.priorPeriods) ? entry.priorPeriods : [];
+  return entry?.status === 'approved' ? [...prior, entry] : prior;
+}
+
+const windowText = (w) =>
+  `${w.approvedHours} hour(s), ${w.approvedAt} to ${w.expiresAt}, reference "${w.iicrcReference}"`;
+
+/**
+ * Approval windows on the base register that the new register no longer records exactly: same
+ * course, hours, start, end and reference. Learners' past credit is read from these windows, so a
+ * renewal typed over one, or a changed hour or reference, silently changes what people earned.
+ * Recording a renewal means copying the old window into `priorPeriods` first, every time.
+ *
+ * The one change allowed is closing a window early (credit withdrawn or put on hold): the same
+ * window with an earlier end at least 24 hours away. An approval ends at 00:00 UTC on its end date,
+ * so ending it "today" would take credit back from everyone who finished since that midnight. The
+ * day also covers the time the change takes to go live. This runs again on the merged commit, before
+ * the live site is updated, so a change that waited too long to be merged is refused there.
+ * Pure; returns one message per problem.
+ */
+export function findChangedCecHistory(baseRegistry, registry, now = new Date()) {
+  const errors = [];
+  const norm = (slug) =>
+    String(slug ?? '')
+      .trim()
+      .toLowerCase();
+  const earliestEnd = now.getTime() + 24 * 60 * 60 * 1000;
+  const current = new Map();
+  for (const entry of registry?.approvals ?? []) current.set(norm(entry?.slug), entry);
+
+  for (const baseEntry of baseRegistry?.approvals ?? []) {
+    const windows = recordedWindows(current.get(norm(baseEntry?.slug)));
+    // Certificates from before the first recorded approval keep its hours (`before-register` in
+    // resolveCourseCredit). An older approval added in front moves that boundary and changes them.
+    const starts = (list) => list.map((w) => Date.parse(w.approvedAt)).filter(Number.isFinite);
+    const firstStart = Math.min(...starts(recordedWindows(baseEntry)));
+    if (starts(windows).some((from) => from < firstStart)) {
+      errors.push(
+        `"${baseEntry.slug}": an approval older than the first one on record was added. Certificates ` +
+          'from before the first approval keep its hours, so this would change what they say. ' +
+          'Change resolveCourseCredit to protect them before recording it.'
+      );
+    }
+    for (const old of recordedWindows(baseEntry)) {
+      const kept = windows.some((w) => {
+        const same =
+          w.approvedHours === old.approvedHours &&
+          w.approvedAt === old.approvedAt &&
+          w.iicrcReference === old.iicrcReference;
+        if (!same) return false;
+        if (w.expiresAt === old.expiresAt) return true;
+        const end = Date.parse(w.expiresAt);
+        return end < Date.parse(old.expiresAt) && end >= earliestEnd;
+      });
+      if (!kept) {
+        errors.push(
+          `"${baseEntry.slug}": the approval of ${windowText(old)} is no longer on the register as ` +
+            'recorded. Copy it into "priorPeriods" unchanged before setting new dates. To end an ' +
+            'approval early, change only its expiresAt, to a date at least 24 hours away; allow a ' +
+            'few days, because this is checked again when the change is released.'
+        );
+      }
+    }
+  }
+  return errors;
+}
+
+/**
+ * The register this change is measured against: the pull request's base branch in CI, `origin/main`
+ * on a work machine, and the previous commit when the checkout is already the base (a push to
+ * main). Returns null when git cannot supply one; the caller fails closed in CI.
+ */
+function readBaseRegistry(root, path) {
+  const git = (...args) =>
+    execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  const attempt = (fn) => {
+    try {
+      return fn();
+    } catch {
+      return null;
+    }
+  };
+  const branch = process.env.GITHUB_BASE_REF || 'main';
+  if (process.env.CI) {
+    // CI checks out one commit. Fetch the base, and the parent for a push to the base itself.
+    attempt(() =>
+      git(
+        'fetch',
+        '--quiet',
+        '--no-tags',
+        '--depth=2',
+        'origin',
+        `+refs/heads/${branch}:refs/remotes/origin/${branch}`
+      )
+    );
+  }
+  const commit = (ref) =>
+    attempt(() => git('rev-parse', '--verify', '--quiet', `${ref}^{commit}`).trim());
+  let base = commit(`origin/${branch}`);
+  if (base && base === commit('HEAD')) base = commit(`${base}^`);
+  if (!base) return null;
+  const text = attempt(() => git('show', `${base}:${path}`));
+  return text === null ? null : { ref: base.slice(0, 8), registry: JSON.parse(text) };
+}
+
+/** The register in the commit the live site says it is running, or null when that cannot be read. */
+export async function readLiveRegistry(root, path, get = fetch) {
+  try {
+    const res = await get('https://carsi.com.au/api/health', {
+      signal: AbortSignal.timeout(15_000),
+    });
+    const commit = (await res.json())?.build?.commit;
+    if (!/^[a-f0-9]{40}$/.test(commit ?? '')) return null;
+    const git = (...args) =>
+      execFileSync('git', args, {
+        cwd: root,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      });
+    try {
+      git('cat-file', '-e', `${commit}^{commit}`);
+    } catch {
+      git('fetch', '--quiet', '--no-tags', '--depth=1', 'origin', commit);
+    }
+    return { ref: commit.slice(0, 8), registry: JSON.parse(git('show', `${commit}:${path}`)) };
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Approved entries whose IICRC approval lapses within `days` of `now`, or has already lapsed.
  * NON-BLOCKING: the caller prints these as warnings and does not fail. An expired approval is
@@ -166,7 +361,8 @@ export function findExpiringCecApprovals(registry, now = new Date(), days = 90) 
 
 /** One warning line per expiring approval; GitHub Actions renders `::warning::` as an annotation. */
 export function formatExpiryWarning({ slug, expiresAt, daysLeft }) {
-  const when = daysLeft <= 0 ? `EXPIRED on ${expiresAt}` : `expires ${expiresAt} (${daysLeft} days)`;
+  const when =
+    daysLeft <= 0 ? `EXPIRED on ${expiresAt}` : `expires ${expiresAt} (${daysLeft} days)`;
   return `::warning title=CEC approval expiring::${slug} — IICRC CEC approval ${when}. Submit the renewal (npx tsx scripts/generate-cec-submission.ts ${slug}).`;
 }
 
@@ -181,7 +377,9 @@ if (isEntryPoint(import.meta.url)) {
     registry = JSON.parse(readFileSync(REGISTRY_PATH, 'utf8'));
   } catch (err) {
     console.error(`✖ check:cec — cannot read/parse ${REGISTRY_PATH}: ${err.message}`);
-    console.error('The CEC approvals registry is the SSOT for CEC hours; a broken registry is a release blocker.');
+    console.error(
+      'The CEC approvals registry is the SSOT for CEC hours; a broken registry is a release blocker.'
+    );
     process.exit(1);
   }
 
@@ -194,6 +392,37 @@ if (isEntryPoint(import.meta.url)) {
   }
 
   const { errors, approvedCount } = validateCecApprovals(registry, catalog);
+
+  const base = readBaseRegistry(ROOT, 'data/seed/cec-approvals.json');
+  if (registry?.approvals?.length === 0) {
+    errors.push('the register has no entries, so there was nothing to check.');
+  }
+  if (base) {
+    errors.push(...findChangedCecHistory(base.registry, registry));
+  } else if (process.env.CI) {
+    errors.push('cannot read the register on the base branch, so past approvals are unchecked.');
+  } else {
+    console.warn(
+      '⚠ No base branch to compare with: past approvals were NOT checked. CI checks them.'
+    );
+  }
+
+  // Before a release, compare with what learners see now as well. If an earlier release failed, the
+  // parent commit may already hold a change that never went live, and an end date that was days
+  // away when it was written may have passed.
+  if (process.env.GITHUB_EVENT_NAME === 'push' && process.env.GITHUB_REF === 'refs/heads/main') {
+    const live = await readLiveRegistry(ROOT, 'data/seed/cec-approvals.json');
+    if (live) {
+      const changed = findChangedCecHistory(live.registry, registry);
+      errors.push(...changed.filter((e) => !errors.includes(e)));
+      console.log(`Compared with the register live now (${live.ref}).`);
+    } else {
+      // Not a failure: a site that is down must still be able to receive the release that fixes it.
+      console.log(
+        '::warning title=CEC live register not compared::The live site did not report a readable commit, so past approvals were compared with the parent commit only.'
+      );
+    }
+  }
 
   if (errors.length > 0) {
     console.error(`\n✖ CEC approvals registry check failed — ${errors.length} issue(s)\n`);
@@ -209,12 +438,15 @@ if (isEntryPoint(import.meta.url)) {
   const expiring = findExpiringCecApprovals(registry);
   for (const item of expiring) console.log(formatExpiryWarning(item));
   if (expiring.length > 0) {
-    console.log(`⚠ ${expiring.length} CEC approval(s) expire within 90 days or have expired (warning only).`);
+    console.log(
+      `⚠ ${expiring.length} CEC approval(s) expire within 90 days or have expired (warning only).`
+    );
   }
 
   const total = registry.approvals.length;
   console.log(
-    `✓ CEC approvals registry valid — ${total} entr${total === 1 ? 'y' : 'ies'} (${approvedCount} approved).`
+    `✓ CEC approvals registry valid — ${total} entr${total === 1 ? 'y' : 'ies'} (${approvedCount} approved)` +
+      (base ? `; every past approval matches ${base.ref}.` : '.')
   );
   process.exit(0);
 }

@@ -17,6 +17,7 @@ import { extractDocxParagraphs } from '@/lib/seed/docx-extract';
 import { parseMarketingBusinessCompendium } from '@/lib/seed/marketing-business-docx';
 import { prisma } from '@/lib/prisma';
 import { DEFAULT_INSTRUCTOR_ID, ensureCatalogInstructor } from '@/lib/server/course-catalog-sync';
+import { requireLocalDatabase } from './lib/local-database-only.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DOCX_PATH = join(__dirname, '..', 'data', 'CARSI_Marketing_Business_6_Courses.docx');
@@ -48,6 +49,8 @@ async function main() {
     console.log('Dry run: no database writes.');
     return;
   }
+
+  requireLocalDatabase();
 
   await ensureCatalogInstructor();
 

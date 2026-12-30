@@ -155,6 +155,16 @@ describe('actual learner metadata response boundaries', () => {
     expect(curriculum.course.delivery_profile?.totalMinutes ?? null).toBe(kind === 'valid' ? 90 : null);
     expect(course.meta).toEqual(before);
   });
+  it('keeps the marketing trailer address out of learner responses and leaves video lessons alone', async () => {
+    course.meta = { ...course.meta as object, introVideoUrl: 'https://www.youtube.com/watch?v=2Q2ZKFMMMKc' } as CourseWithCurriculum['meta'];
+    course.modules[0].lessons[0].contentType = 'video';
+    const curriculum = await (await curriculumGET(request(undefined, '/api/lms/courses/original-course/curriculum'), learnerCtx)).json();
+    const detail = await (await onboardingGET(request(undefined, '/api/lms/onboarding/original-course'), learnerCtx)).json();
+    const listing = await listOnboardingProgramsForUser(id(300));
+    for (const payload of [curriculum, detail, listing]) expect(JSON.stringify(payload)).not.toContain('2Q2ZKFMMMKc');
+    expect(curriculum.course.meta).toMatchObject({ audience: 'Operators' });
+    expect(curriculum.modules[0].lessons[0].content_type).toBe('video');
+  });
   it('withholds stale timings but preserves ordinary authorised curriculum', async () => {
     course.meta = { ...course.meta as object, shortCourseDelivery: buildShortCourseDelivery(course, profileInput(course)) } as CourseWithCurriculum['meta'];
     course.modules[0].lessons[0].contentBody = '<p>Changed.</p>';

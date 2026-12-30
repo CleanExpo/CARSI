@@ -1,7 +1,7 @@
 # IICRC CEC renewal packs — 16 approvals expiring 18/01/2027
 
 **Prepared:** 02/11/2026 (77 days before expiry) · **Decision:** DECISIONS #33 · **Generator:**
-`scripts/generate-cec-submission.ts`, which now writes a *renewal* pack for any course already
+`scripts/generate-cec-submission.ts`, which now writes a _renewal_ pack for any course already
 approved in `data/seed/cec-approvals.json`.
 
 **Nothing here has been sent.** Submitting to `CECCourse@iicrcnet.org` is founder-only. If a
@@ -15,10 +15,10 @@ The repo holds no lesson content for these 16 courses; only the live database ha
 pack's summary and curriculum outline were copied from the course's **live page on
 carsi.com.au** (CARSI's own published wording) on 02/11/2026.
 
-| Packs | State | What you need to do |
-| --- | --- | --- |
-| 12 | Summary and module outline filled from the live page | Instructor is named (Phill McGurk, DECISIONS #36). Review the flags below. |
-| 4 | **The live page returned "Course Not Found"**: `introduction-to-drying-techniques-and-equipment`, `introduction-to-mould-identification-and-remediation`, `introduction-to-porous-materials-drying`, `introduction-to-psychrometry-and-the-drying-process` | First check these courses still exist and are published. They hold a CEC approval but may be unpublished or renamed. If they are live, supply the summary and outline (or ask Rana for an LMS export). If they are retired, don't renew them. **Phill decided 2 November 2026 to renew all 4 (DECISIONS #37):** Rana locates them in the production database (preflight query below) so their summaries and outlines can be filled. |
+| Packs | State                                                                                                                                                                                                                                                      | What you need to do                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 12    | Summary and module outline filled from the live page                                                                                                                                                                                                       | Instructor is named (Phill McGurk, DECISIONS #36). Review the flags below.                                                                                                                                                                                                                                                                                                                                                          |
+| 4     | **The live page returned "Course Not Found"**: `introduction-to-drying-techniques-and-equipment`, `introduction-to-mould-identification-and-remediation`, `introduction-to-porous-materials-drying`, `introduction-to-psychrometry-and-the-drying-process` | First check these courses still exist and are published. They hold a CEC approval but may be unpublished or renamed. If they are live, supply the summary and outline (or ask Rana for an LMS export). If they are retired, don't renew them. **Phill decided 2 November 2026 to renew all 4 (DECISIONS #37):** Rana locates them in the production database (preflight query below) so their summaries and outlines can be filled. |
 
 ## Flags to review before you send
 
@@ -71,6 +71,7 @@ mould-identification-and-remediation, porous-materials-drying, psychrometry-and-
 Their live pages returned "Course Not Found"; psychrometry has no summary or outline at all.
 
 **Before batch A goes:**
+
 1. The IICRC helpdesk has answered `iicrc-helpdesk-email.md` (what a renewal must include, and the
    right address), and the packs are checked against that answer.
 2. Supporting documentation (section 7) is attached or the lines removed:
@@ -86,8 +87,27 @@ Their live pages returned "Course Not Found"; psychrometry has no summary or out
 - [x] Instructor named (section 5)
 - [ ] Summary and outline read and correct
 - [ ] Sent to `CECCourse@iicrcnet.org` (date: ____)
-- [ ] IICRC renewal confirmed, then a new `expiresAt` recorded in `data/seed/cec-approvals.json`
-      (ask an agent; `npm run check:cec` validates it)
+- [ ] IICRC renewal confirmed, then recorded in `data/seed/cec-approvals.json` (ask an agent;
+      `npm run check:cec` validates it). Never overwrite the old dates: copy the old
+      `approvedHours`, `approvedAt`, `expiresAt` and `iicrcReference` into `priorPeriods` first,
+      then set the new ones. Learners' past credit is read from those old dates.
+      Never add an approval older than the first one recorded: certificates from before it keep its
+      hours, and `check:cec` refuses the change.
+      To put credit on hold instead: copy the old window into `priorPeriods` and there bring only its
+      `expiresAt` forward, to a date a few days ahead. On the entry itself set `status` to
+      `not_submitted` and `approvedHours` to null, remove its dates and reference, and set the
+      course's `cecHours` to 0 in `courses-catalog.json` if it is above 0. Never use today or an
+      earlier date: an approval ends at 00:00 UTC (10:00 am in Brisbane), so that would take credit
+      back from people who have already finished. `check:cec` needs at least 24 hours, and checks
+      again at release.
+      **Limit of that check.** After merging a hold, confirm `/api/health` reports the merged commit
+      before the end date. If the release failed or is late, move the end date forward before anything else is
+      released. The check catches this by comparing with the live site, but when the live site
+      cannot be read it only warns, so that a fix for a site that is down is never blocked.
+      **Undoing a release.** Revert the code only and keep `data/seed/cec-approvals.json` as it is. A
+      revert that also takes back a renewal or a hold is refused by `check:cec`. Restoring an older
+      build in DigitalOcean brings back that build's register too, so put the current one live again
+      as soon as the fault is fixed.
 
 ## For Rana: locate the 4 courses not found on the live site (read-only)
 

@@ -6,7 +6,16 @@ vi.mock('@/lib/admin/admin-catalog-source', () => ({ loadAdminCatalogSource: vi.
 vi.mock('@/lib/server/iicrc-renewal-communication', () => ({
   getRenewalSummaryByEnrollmentIds: vi.fn(),
 }));
-vi.mock('@/lib/server/course-cec-hours', () => ({ resolveLmsCourseCecHours: () => null }));
+vi.mock('@/lib/server/course-cec-hours', () => ({
+  resolveCourseCredit: () => ({
+    completedOn: null,
+    completedDay: null,
+    completedAgainDay: null,
+    earnedHours: null,
+    offeredHours: null,
+    rule: 'none',
+  }),
+}));
 
 import { mapUserToAdminProgress } from './admin-user-progress';
 
@@ -32,6 +41,7 @@ function enrolment(id: string, paymentReference: string | null, status = 'active
     paymentReference,
     enrolledAt: new Date('2026-09-01T00:00:00.000Z'),
     completedAt: null,
+    firstCompletedAt: null,
     certificateIssuedAt: null,
     course: {
       id: `c-${id}`,

@@ -1,6 +1,13 @@
 import { formatCecHoursForDisplay } from '@/lib/cec-display';
+import { type CertificateDay, certificateDay } from '@/lib/certificate/certificate-day';
 import { isCecExcludedSlug } from '@/lib/seed/cec-professional-assignments';
-import { getApprovedCecHours, getCurrentCecApproval } from '@/lib/seed/cec-approvals';
+import {
+  type CecApprovalEntry,
+  cecCreditWindows,
+  cecWindowCovering,
+  getApprovedCecHours,
+  getCecApprovalEntries,
+} from '@/lib/seed/cec-approvals';
 
 /** Course fields used to resolve IICRC CEC hours for certificates and credentials. */
 export type LmsCourseCecSource = {
@@ -15,7 +22,8 @@ export type LmsCourseCecSource = {
 
 /** Deny-only admission for new uncredentialled curriculum; zero is not CEC approval. */
 export function hasUncredentialledStoredCecIdentity(course: {
-  cecHours?: unknown; iicrcDiscipline?: unknown;
+  cecHours?: unknown;
+  iicrcDiscipline?: unknown;
 }): boolean {
   return course.cecHours === 0 && course.iicrcDiscipline === null;
 }
@@ -40,6 +48,129 @@ export function resolveLmsCourseCecHours(course: LmsCourseCecSource): number | n
   return approved != null && approved > 0 ? approved : null;
 }
 
+/**
+ * An enrolment's completion dates. Both are required, and null only when the database holds null:
+ * a query that forgets to select `firstCompletedAt` must not compile, because credit would then
+ * silently follow the later date.
+ */
+export type CompletionDates = {
+  /** Set once and never moved by a revocation, re-purchase or course edit (GP-659). */
+  firstCompletedAt: Date | null;
+  completedAt: Date | null;
+};
+
+/**
+ * Why a course carries the hours it does:
+ * - `approved-window`: finished while an approval was in force.
+ * - `before-register`: finished before the first approval on the register. Certificates only.
+ * - `offer`: not finished; finishing it now would earn the hours of the approval in force.
+ * - `none`: no credit.
+ */
+export type CourseCreditRule = 'approved-window' | 'before-register' | 'offer' | 'none';
+
+export type CourseCredit = {
+  /** The instant that decides the credit: the first completion. For comparing, never printing. */
+  completedOn: Date | null;
+  /** The date to print beside the hours: the day of `completedOn`. */
+  completedDay: CertificateDay | null;
+  /** The day of a later completion of the same enrolment, or null. It never changes the credit. */
+  completedAgainDay: CertificateDay | null;
+  /** Hours this learner has earned. Null when unfinished or when no approval applied. */
+  earnedHours: number | null;
+  /** Hours finishing now would earn. Null once finished, or when no approval is in force. */
+  offeredHours: number | null;
+  rule: CourseCreditRule;
+};
+
+/**
+ * THE ONE PLACE a learner's CEC credit is decided: which date counts, how many hours, and why.
+ * Certificates, the verify page, transcripts, dashboards, renewal totals, reminders, IICRC
+ * submissions and "what would I earn today" all call this, so they cannot disagree.
+ * `cec-credit-callers.test.ts` fails if any other file works out a date or hours for itself.
+ *
+ * `use` is required, so each caller says what its figure is for:
+ * - `certificate`: evidence the learner already holds. A completion before the first recorded
+ *   window keeps that window's hours. The register starts at the founder's 2024 list and does not
+ *   say whether an earlier approval existed, so those issued certificates are not changed here.
+ * - `claim`: anything counted toward an IICRC renewal or sent to the IICRC. Only an approval on
+ *   the register that covers the completion counts.
+ *
+ * `enrollment: null` asks only what finishing the course at `now` would earn.
+ */
+export function resolveCourseCredit({
+  slug,
+  enrollment,
+  use,
+  now = new Date(),
+  entries = getCecApprovalEntries(),
+}: {
+  slug: string | null | undefined;
+  enrollment: CompletionDates | null;
+  use: 'certificate' | 'claim';
+  now?: Date;
+  entries?: readonly CecApprovalEntry[];
+}): CourseCredit {
+  const completedOn = enrollment?.firstCompletedAt ?? enrollment?.completedAt ?? null;
+  const latest = enrollment?.completedAt ?? null;
+  const credit: CourseCredit = {
+    completedOn,
+    completedDay: completedOn && !Number.isNaN(+completedOn) ? certificateDay(completedOn) : null,
+    completedAgainDay:
+      completedOn && latest && latest > completedOn ? certificateDay(latest) : null,
+    earnedHours: null,
+    offeredHours: null,
+    rule: 'none',
+  };
+
+  const key = slug?.trim().toLowerCase();
+  if (!key || isCecExcludedSlug(key)) return credit;
+  const entry = entries.find((e) => e.slug.trim().toLowerCase() === key);
+
+  if (!completedOn) {
+    const offered = cecWindowCovering(entry, now);
+    return offered ? { ...credit, offeredHours: offered.approvedHours, rule: 'offer' } : credit;
+  }
+
+  const earned = cecWindowCovering(entry, completedOn);
+  if (earned) return { ...credit, earnedHours: earned.approvedHours, rule: 'approved-window' };
+
+  const first = cecCreditWindows(entry)[0];
+  if (use === 'certificate' && first && completedOn.getTime() < first.from) {
+    return { ...credit, earnedHours: first.approvedHours, rule: 'before-register' };
+  }
+  return credit;
+}
+
+/**
+ * The day a certificate says it was issued. The first download stores the completion it was issued
+ * for (`markCertificateIssued`) and later ones leave it alone, so this gives the same day before and
+ * after. Rows stamped by older code keep the time of their last download.
+ */
+export function certificateIssuedDay(enrollment: {
+  certificateIssuedAt?: Date | null;
+  completedAt: Date | null;
+}): CertificateDay | null {
+  const at = enrollment.certificateIssuedAt ?? enrollment.completedAt;
+  return at && certificateDay(at);
+}
+
+/** CEC hours that finishing `slug` at `now` would earn, for a learner who has not finished it. */
+export function offeredCecHours(
+  slug: string | null | undefined,
+  now: Date = new Date()
+): number | null {
+  return resolveCourseCredit({ slug, enrollment: null, use: 'claim', now }).offeredHours;
+}
+
+/**
+ * True when a completion could carry CEC credit, so the course needs a passed assessment (GP-432):
+ * it is approved on the register, or an earlier approval still runs while its renewal is pending.
+ * The completion rule and the publish check both ask this, so they cannot disagree (GP-827).
+ */
+export function needsAssessmentForCec(slug: string): boolean {
+  return resolveLmsCourseCecHours({ slug }) !== null || offeredCecHours(slug) !== null;
+}
+
 /** Formatted CEC label for listings and certificates (`"4"`, `"2.5"`, or null). */
 export function formatLmsCourseCecHoursLabel(course: LmsCourseCecSource): string | null {
   return formatCecHoursForDisplay(resolveLmsCourseCecHours(course));
@@ -49,12 +180,11 @@ export function formatLmsCourseCecHoursLabel(course: LmsCourseCecSource): string
  * CEC label for public selling listings (catalogue, homepage cards, search): as
  * `formatLmsCourseCecHoursLabel`, but only while the approval is in force at `now` (GP-653).
  * A lapsed approval must not keep advertising CEC hours or a place under the IICRC CEC tab.
- * Certificates and credentials keep `formatLmsCourseCecHoursLabel`: hours earned while the
- * approval was in force stay earned.
+ * A figure about one learner's completion comes from `resolveCourseCredit` instead.
  */
 export function formatCurrentCecHoursLabel(
   course: LmsCourseCecSource,
   now: Date = new Date()
 ): string | null {
-  return getCurrentCecApproval(course.slug, now) ? formatLmsCourseCecHoursLabel(course) : null;
+  return formatCecHoursForDisplay(offeredCecHours(course.slug, now));
 }

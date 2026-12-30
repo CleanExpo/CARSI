@@ -4,6 +4,7 @@ import { Award, Building2, CheckCircle2, Download, PartyPopper } from 'lucide-re
 import { CertificatePreview } from '@/components/lms/diagrams/CertificatePreview';
 import { ReviewAsk } from '@/components/lms/ReviewAsk';
 import { dash } from '@/lib/dashboard-light-ui';
+import { formatCertificateDay } from '@/lib/certificate/certificate-day';
 import { FLOOR_CARE_ONBOARDING_SLUG, isOnboardingCourse, ONBOARDING_BRAND } from '@/lib/onboarding/enterprise';
 import type { PublicCredentialJson } from '@/lib/server/credential-public';
 
@@ -114,23 +115,22 @@ export function CredentialVerificationPageContent({
           cecWording={credential.certificate_wording}
           completedDate={
             credential.completed_at
-              ? new Date(credential.completed_at).toLocaleDateString('en-AU', {
-                  day: 'numeric',
-                  month: 'long',
-                  year: 'numeric',
-                })
+              ? formatCertificateDay(credential.completed_at)
               : undefined
           }
           issuedDate={
             credential.issued_date
-              ? new Date(credential.issued_date).toLocaleDateString('en-AU', {
-                  day: 'numeric',
-                  month: 'long',
-                  year: 'numeric',
-                })
+              ? formatCertificateDay(credential.issued_date)
               : undefined
           }
         />
+        {credential.completed_again_at ? (
+          <p className="mt-3 text-center text-sm text-slate-600">
+            Completed again on{' '}
+            {formatCertificateDay(credential.completed_again_at)}
+            . The certificate shows the first completion.
+          </p>
+        ) : null}
       </section>
 
       {/* What this credential is — and is not.

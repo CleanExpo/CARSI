@@ -5,6 +5,9 @@ import { describe, expect, it } from 'vitest';
 import type { ProofPackCredentialRow, ProofPackPayload } from '@/types/proof-pack';
 
 import { buildProofPackPdf } from './proof-pack-pdf';
+import { certificateDay } from '@/lib/certificate/certificate-day';
+
+const day = (iso: string) => certificateDay(new Date(iso));
 
 // Taken from data/seo/course-references.index.json.
 const QBCC_PDF =
@@ -18,7 +21,8 @@ function credential(over: Partial<ProofPackCredentialRow> = {}): ProofPackCreden
   return {
     credential_id: 'enr-1',
     course_title: 'Moisture Meters, Readings and Dry Standards',
-    issued_date: '2026-11-01',
+    completed_date: day('2026-10-30'),
+    issued_date: day('2026-11-01'),
     verification_url: 'https://carsi.com.au/verify/credential/enr-1',
     references: [],
     ...over,
@@ -148,6 +152,7 @@ describe('buildProofPackPdf — course references (BACKLOG #26)', () => {
       ])
     );
     const text = await drawnLatinText(bytes);
+    expect(text.replace(/\n/g, ' ')).toContain('completed 2026-10-30 · issued 2026-11-01');
     expect(text).toContain('References cited in this course');
     expect(text).toContain("Queensland Building and Construction Commission, A contractor's guide");
     // A linked public PDF is flagged as one; it is linked, never embedded.

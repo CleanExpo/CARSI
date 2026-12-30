@@ -1694,6 +1694,126 @@
       "credit": "CARSI, AI illustrations and AI moving clips made on the Higgsfield plan (stills with OpenAI gpt_image), not site photos; ElevenLabs computer voice",
       "alt": "Captioned lesson video: respirator, goggles, helmet, coverall, gloves, earmuffs and boots laid out in a van",
       "poster": "/courses/introduction-to-using-personal-protective-equipment/media/m7-poster.webp"
+    },
+    {
+      "src": "/courses/introduction-to-water-damage-restoration/media/m1-poster.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "CARSI, AI illustrations made with OpenAI gpt_image on the Higgsfield plan, not site photos",
+      "alt": "Technician stopped at the front door of a house with water across the hallway floor"
+    },
+    {
+      "src": "/courses/introduction-to-water-damage-restoration/media/m1.mp4",
+      "kind": "video",
+      "source": "generated",
+      "credit": "CARSI, AI illustrations made with OpenAI gpt_image on the Higgsfield plan, not site photos; ElevenLabs computer voice",
+      "alt": "Captioned lesson video: technician stopped at the front door of a house with water across the hallway floor",
+      "poster": "/courses/introduction-to-water-damage-restoration/media/m1-poster.webp"
+    },
+    {
+      "src": "/courses/introduction-to-water-damage-restoration/media/m2-poster.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "CARSI, AI illustrations made with OpenAI gpt_image on the Higgsfield plan, not site photos",
+      "alt": "Brown-edged water stain on a lounge room ceiling"
+    },
+    {
+      "src": "/courses/introduction-to-water-damage-restoration/media/m2.mp4",
+      "kind": "video",
+      "source": "generated",
+      "credit": "CARSI, AI illustrations made with OpenAI gpt_image on the Higgsfield plan, not site photos; ElevenLabs computer voice",
+      "alt": "Captioned lesson video: brown-edged water stain on a lounge room ceiling",
+      "poster": "/courses/introduction-to-water-damage-restoration/media/m2-poster.webp"
+    },
+    {
+      "src": "/courses/introduction-to-water-damage-restoration/media/m3-poster.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "CARSI, AI illustrations made with OpenAI gpt_image on the Higgsfield plan, not site photos",
+      "alt": "Hand turning off the tap of an overflowing bath"
+    },
+    {
+      "src": "/courses/introduction-to-water-damage-restoration/media/m3.mp4",
+      "kind": "video",
+      "source": "generated",
+      "credit": "CARSI, AI illustrations made with OpenAI gpt_image on the Higgsfield plan, not site photos; ElevenLabs computer voice",
+      "alt": "Captioned lesson video: hand turning off the tap of an overflowing bath",
+      "poster": "/courses/introduction-to-water-damage-restoration/media/m3-poster.webp"
+    },
+    {
+      "src": "/courses/introduction-to-water-damage-restoration/media/m4-poster.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "CARSI, AI illustrations made with OpenAI gpt_image on the Higgsfield plan, not site photos",
+      "alt": "Two hands wringing water out of a wet towel"
+    },
+    {
+      "src": "/courses/introduction-to-water-damage-restoration/media/m4.mp4",
+      "kind": "video",
+      "source": "generated",
+      "credit": "CARSI, AI illustrations made with OpenAI gpt_image on the Higgsfield plan, not site photos; ElevenLabs computer voice",
+      "alt": "Captioned lesson video: two hands wringing water out of a wet towel",
+      "poster": "/courses/introduction-to-water-damage-restoration/media/m4-poster.webp"
+    },
+    {
+      "src": "/courses/introduction-to-water-damage-restoration/media/m5-poster.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "CARSI, AI illustrations made with OpenAI gpt_image on the Higgsfield plan, not site photos",
+      "alt": "Air mover and dehumidifier set up in a damp, empty lounge room"
+    },
+    {
+      "src": "/courses/introduction-to-water-damage-restoration/media/m5.mp4",
+      "kind": "video",
+      "source": "generated",
+      "credit": "CARSI, AI illustrations made with OpenAI gpt_image on the Higgsfield plan, not site photos; ElevenLabs computer voice",
+      "alt": "Captioned lesson video: air mover and dehumidifier set up in a damp, empty lounge room",
+      "poster": "/courses/introduction-to-water-damage-restoration/media/m5-poster.webp"
+    },
+    {
+      "src": "/courses/introduction-to-water-damage-restoration/media/m6-poster.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "CARSI, AI illustrations made with OpenAI gpt_image on the Higgsfield plan, not site photos",
+      "alt": "Technician measuring a dry timber skirting board with a moisture meter"
+    },
+    {
+      "src": "/courses/introduction-to-water-damage-restoration/media/m6.mp4",
+      "kind": "video",
+      "source": "generated",
+      "credit": "CARSI, AI illustrations made with OpenAI gpt_image on the Higgsfield plan, not site photos; ElevenLabs computer voice",
+      "alt": "Captioned lesson video: technician measuring a dry timber skirting board with a moisture meter",
+      "poster": "/courses/introduction-to-water-damage-restoration/media/m6-poster.webp"
+    },
+    {
+      "src": "/courses/introduction-to-water-damage-restoration/media/m7-poster.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "CARSI, AI illustrations made with OpenAI gpt_image on the Higgsfield plan, not site photos",
+      "alt": "Three kinds of water: a running tap, a leaking washing machine and muddy floodwater in a house"
+    },
+    {
+      "src": "/courses/introduction-to-water-damage-restoration/media/m7.mp4",
+      "kind": "video",
+      "source": "generated",
+      "credit": "CARSI, AI illustrations made with OpenAI gpt_image on the Higgsfield plan, not site photos; ElevenLabs computer voice",
+      "alt": "Captioned lesson video: three kinds of water: a running tap, a leaking washing machine and muddy floodwater in a house",
+      "poster": "/courses/introduction-to-water-damage-restoration/media/m7-poster.webp"
+    },
+    {
+      "src": "/courses/introduction-to-water-damage-restoration/media/m8-poster.webp",
+      "kind": "image",
+      "source": "generated",
+      "credit": "CARSI, AI illustrations made with OpenAI gpt_image on the Higgsfield plan, not site photos",
+      "alt": "Work van loaded with air movers and dehumidifiers"
+    },
+    {
+      "src": "/courses/introduction-to-water-damage-restoration/media/m8.mp4",
+      "kind": "video",
+      "source": "generated",
+      "credit": "CARSI, AI illustrations made with OpenAI gpt_image on the Higgsfield plan, not site photos; ElevenLabs computer voice",
+      "alt": "Captioned lesson video: work van loaded with air movers and dehumidifiers",
+      "poster": "/courses/introduction-to-water-damage-restoration/media/m8-poster.webp"
     }
   ]
 }

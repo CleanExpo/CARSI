@@ -46,7 +46,7 @@ import type { KitCourse } from '@/lib/course-kit/types';
 import { isPublishedCourseStatus } from '@/lib/courses/course-status';
 import { extractQuizIdFromLesson } from '@/lib/lms/quiz-from-lesson';
 import { getCurrentCecApproval } from '@/lib/seed/cec-approvals';
-import { resolveLmsCourseCecHours } from '@/lib/server/course-cec-hours';
+import { needsAssessmentForCec } from '@/lib/server/course-cec-hours';
 
 export type PublishGateCheck = 'workflow' | 'evidence' | 'visuals' | 'compliance' | 'assessment' | 'approval';
 
@@ -415,7 +415,7 @@ function complianceBlockers(course: PublishGateCourse): PublishBlocker[] {
  * unreachable or empty quiz strands learners as surely as no quiz at all.
  */
 export function assessmentBlockers(course: PublishGateCourse): PublishBlocker[] {
-  if (resolveLmsCourseCecHours({ slug: course.slug }) == null) return [];
+  if (!needsAssessmentForCec(course.slug)) return [];
   const linked = new Set<string>();
   for (const m of course.modules) {
     for (const l of m.lessons) {

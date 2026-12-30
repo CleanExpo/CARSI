@@ -8,8 +8,9 @@ import {
   buildCompletionCertificatePdf,
   completionCertificateDataFromEnrollment,
 } from '@/lib/server/certificate-pdf';
-import { resolveLmsCourseCecHours } from '@/lib/server/course-cec-hours';
+import { certificateIssuedDay, resolveCourseCredit } from '@/lib/server/course-cec-hours';
 import { certificateCecWordingForCourse } from '@/lib/server/certificate-cec-wording';
+import type { CertificateDay } from '@/lib/certificate/certificate-day';
 import type { CertificateCecWording } from '@/lib/certificate/certificate-cec-wording';
 
 /** Public verification JSON (matches CredentialVerificationCard + certificate preview). */
@@ -21,11 +22,14 @@ export type PublicCredentialJson = {
   course_title: string;
   iicrc_discipline: string;
   cec_hours: number;
-  issued_date: string;
+  issued_date: CertificateDay;
   issuing_organisation: string;
   verification_url: string;
   cppp40421_unit_code?: string;
-  completed_at?: string;
+  /** The day of the first completion: the one `cec_hours` was earned by. */
+  completed_at?: CertificateDay;
+  /** A later completion of the same course, when there was one. It does not change the credit. */
+  completed_again_at?: CertificateDay;
   discipline?: string;
   /** Certificate IICRC and CEC wording from the approvals register (GP-757). */
   certificate_wording: CertificateCecWording;
@@ -54,7 +58,11 @@ export async function getPublicCredentialJson(
   if (!row) return null;
 
   const studentName = certificateHolderDisplayName(row.student);
-  const issued = row.certificateIssuedAt ?? row.completedAt!;
+  const credit = resolveCourseCredit({
+    slug: row.course.slug,
+    enrollment: row,
+    use: 'certificate',
+  });
   const disc = row.course.iicrcDiscipline?.trim() || '—';
 
   return {
@@ -64,13 +72,15 @@ export async function getPublicCredentialJson(
     student_name: studentName,
     course_title: row.course.title,
     iicrc_discipline: disc,
-    cec_hours: resolveLmsCourseCecHours(row.course) ?? 0,
-    issued_date: issued.toISOString().slice(0, 10),
+    cec_hours: credit.earnedHours ?? 0,
+    issued_date: certificateIssuedDay(row)!,
     issuing_organisation: 'CARSI Learning',
     verification_url: `${origin.replace(/\/$/, '')}/verify/credential/${row.id}`,
-    completed_at: issued.toISOString(),
+    // The first completion. `issued_date` belongs to the latest one, or to an older download.
+    completed_at: credit.completedDay!,
+    ...(credit.completedAgainDay ? { completed_again_at: credit.completedAgainDay } : {}),
     discipline: row.course.iicrcDiscipline ?? undefined,
-    certificate_wording: certificateCecWordingForCourse(row.course.slug),
+    certificate_wording: certificateCecWordingForCourse(row.course.slug, row),
   };
 }
 
@@ -111,6 +121,7 @@ export async function getPublicCredentialPdfBuffer(
       {
         id: row.id,
         completedAt: row.completedAt!,
+        firstCompletedAt: row.firstCompletedAt,
         certificateIssuedAt: row.certificateIssuedAt,
         student: row.student,
         course: row.course,

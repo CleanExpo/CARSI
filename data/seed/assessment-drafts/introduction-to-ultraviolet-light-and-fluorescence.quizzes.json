@@ -39,7 +39,7 @@
         {
           "questionText": "Which of the following does the course recommend as part of ultraviolet safety protections for workers?",
           "options": [
-            "Respirator masks, specialised eyewear, reflective outerwear and routine exposure monitoring",
+            "Eyewear made for the lamp, long sleeves, gloves and short scans",
             "Working only in brightly lit rooms without eyewear",
             "Removing all shielding to increase visible fluorescence",
             "Relying on sunscreen alone with no other precautions"
@@ -73,28 +73,28 @@
           "sourceRef": "M2 — Fluorescence Principles (Ambient Condition Impacts)"
         },
         {
-          "questionText": "Why does the course advise against unnecessary overexposure when adjusting lamp brightness intensity?",
+          "questionText": "Which lamp does the course tell you to use for an inspection?",
           "options": [
-            "It can degrade building material integrity, clog HEPA filters and cause needless pigment fading",
-            "It shortens the wavelength of the emitted fluorescence",
-            "It converts UVA light into UVC light",
-            "It permanently increases a material's autofluorescence"
+            "A UVA lamp with its wavelength on the label",
+            "A germicidal UVC lamp, because it is strongest",
+            "A UVB lamp, because the glow is brighter",
+            "Any UV lamp, if the room is dark enough"
           ],
           "correctIndex": 0,
           "points": 1,
-          "sourceRef": "M3 — Equipment Application (Brightness Intensity)"
+          "sourceRef": "M3 — Equipment Application (Lamp Types)"
         },
         {
-          "questionText": "How are UV-responsive dye tracers used during a water loss inspection?",
+          "questionText": "The owner asks you to find the leak. What does the course tell you to do?",
           "options": [
-            "Introduced into supply-side plumbing to reveal water migration pathways and pinpoint leaking fittings and joins",
-            "Sprayed onto workers' skin to check for UV exposure",
-            "Added to drying equipment to increase airflow",
-            "Applied to sterilise microbial colonies on wall surfaces"
+            "Record where readings are highest and hand over to a plumber",
+            "Put a UV dye into the pipes and follow where it glows",
+            "Open the wall and inspect each pipe join yourself",
+            "Tell the owner that the brightest glow is the leak"
           ],
           "correctIndex": 0,
           "points": 1,
-          "sourceRef": "M4 — Water Loss Inspection Uses (Tracing Leak Sources)"
+          "sourceRef": "M4 — Water Loss Inspection Uses (Narrowing down where water comes in)"
         },
         {
           "questionText": "According to the course, how does infrared thermography complement UV fluorescence inspection?",

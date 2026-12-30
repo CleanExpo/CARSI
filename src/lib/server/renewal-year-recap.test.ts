@@ -136,7 +136,7 @@ vi.mock('@/lib/server/team-subscription-store', () => ({
 }));
 
 import { sendUpcomingRenewalReminder } from './renewal-reminder';
-import { cecHoursInForceAt } from './renewal-summary';
+import { buildYearRecap } from './renewal-summary';
 
 function invoiceFor(billingEmail: string) {
   return {
@@ -334,11 +334,24 @@ describe('renewal reminder — your year with CARSI', () => {
     });
   });
 
-  it('credits nothing for a completion before the approval was granted', () => {
-    expect(cecHoursInForceAt(APPROVED_A, new Date('2024-01-17T23:59:59Z'))).toBe(0);
-    expect(cecHoursInForceAt(APPROVED_A, new Date('2024-01-18T00:00:00Z'))).toBe(1);
-    expect(cecHoursInForceAt(APPROVED_A, new Date('2027-01-17T23:59:59Z'))).toBe(1);
-    expect(cecHoursInForceAt(APPROVED_A, new Date('2027-01-18T00:00:00Z'))).toBe(0);
-    expect(cecHoursInForceAt(UNAPPROVED, new Date('2026-06-01T00:00:00Z'))).toBe(0);
+  it('credits only a completion inside an approval window', () => {
+    const credited = (slug: string, finished: string) =>
+      buildYearRecap({
+        completions: [
+          {
+            slug,
+            firstCompletedAt: null,
+            completedAt: new Date(finished),
+            certificateIssuedAt: null,
+          },
+        ],
+        suggestedCourses: [],
+        since: new Date(0),
+      }).approvedCecHours;
+    expect(credited(APPROVED_A, '2024-01-17T23:59:59Z')).toBe(0);
+    expect(credited(APPROVED_A, '2024-01-18T00:00:00Z')).toBe(1);
+    expect(credited(APPROVED_A, '2027-01-17T23:59:59Z')).toBe(1);
+    expect(credited(APPROVED_A, '2027-01-18T00:00:00Z')).toBe(0);
+    expect(credited(UNAPPROVED, '2026-06-01T00:00:00Z')).toBe(0);
   });
 });

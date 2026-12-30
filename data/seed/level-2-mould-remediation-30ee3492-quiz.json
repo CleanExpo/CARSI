@@ -8,7 +8,7 @@
       "quizId": "de882a83-fd90-4120-9c4b-9f0f95ca8379",
       "lessonTitle": "Module 1 check",
       "title": "Level 2 Mould Remediation — Module 1 check",
-      "passPercentage": 70,
+      "passPercentage": 80,
       "attemptsAllowed": 3,
       "questions": [
         {
@@ -173,7 +173,7 @@
       "quizId": "5597a15c-eb94-4237-a0e6-4bfff52cd6b7",
       "lessonTitle": "Module 2 check",
       "title": "Level 2 Mould Remediation — Module 2 check",
-      "passPercentage": 70,
+      "passPercentage": 80,
       "attemptsAllowed": 3,
       "questions": [
         {
@@ -290,7 +290,7 @@
       "quizId": "434d4042-3841-4ffc-9399-b1bcb26e9a1f",
       "lessonTitle": "Module 3 check",
       "title": "Level 2 Mould Remediation — Module 3 check",
-      "passPercentage": 70,
+      "passPercentage": 80,
       "attemptsAllowed": 3,
       "questions": [
         {
@@ -443,7 +443,7 @@
       "quizId": "d49d5ac0-5694-4c9d-8050-abeee4cd5a4e",
       "lessonTitle": "Module 4 check",
       "title": "Level 2 Mould Remediation — Module 4 check",
-      "passPercentage": 70,
+      "passPercentage": 80,
       "attemptsAllowed": 3,
       "questions": [
         {

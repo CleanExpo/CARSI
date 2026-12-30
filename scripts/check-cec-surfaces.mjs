@@ -38,7 +38,7 @@
  * or under the distinct name `resolvedCecHours` / `cecHoursLabel`, and is not scanned.
  *
  * Fix a flagged surface by routing it through `resolveLmsCourseCecHours` /
- * `getApprovedCecHours` / `courseEligibleForIicrcCecSubmission`, never by weakening this guard.
+ * `resolveCourseCredit` / `getApprovedCecHours`, never by weakening this guard.
  *
  * CAUGHT (deterministically, AST): member reads, computed reads by string literal AND by a
  * constant identifier key (`const k = 'cecHours'; x[k]`), aliased / multiline destructuring,
@@ -106,10 +106,9 @@ const ACCESSOR_ALLOWLIST = [
   'src/lib/seed/cec-hours.ts',              // resolveCecHours / resolveCatalogCecHours
   'src/lib/seed/cec-remediation.ts',        // registry-backed remediation of stale hours
   'src/lib/server/course-cec-hours.ts',     // resolveLmsCourseCecHours / label
-  'src/lib/server/iicrc-cec-submission.ts', // resolvedCecHoursForCourse + submission
-  'src/lib/server/iicrc-cec-config.ts',     // resolveEffectiveCecHours / courseEligibleForIicrcCecSubmission
+  'src/lib/server/iicrc-cec-submission.ts', // claimForEnrollment + submission
   'src/lib/server/iicrc-cec-email.ts',      // formats the already-resolved submission value
-  'src/lib/server/renewal-summary.ts',      // registry-backed renewal resolver (getApprovedCecHours)
+  'src/lib/server/renewal-summary.ts',      // renewal totals (resolveCourseCredit)
   'src/lib/cec-display.ts',                 // formatCecHoursForDisplay — pure formatter
   'src/lib/course-kit/cec-guard.ts',        // course-kit CEC guard infra
 
@@ -351,7 +350,7 @@ export function evaluateFile(file, text) {
     '(resolveLmsCourseCecHours/getApprovedCecHours); the raw `cecHours` column must not leave the accessor cluster.';
   const discMsg =
     'iicrcDiscipline used as a CEC/eligibility signal — eligibility must come from registry-approved ' +
-    'hours (courseEligibleForIicrcCecSubmission), not discipline truthiness.';
+    'hours (resolveCourseCredit), not discipline truthiness.';
   const recognitionCecMsg =
     'CEC on a gamification/share surface — XP, levels, leaderboards, achievements and LinkedIn shares must ' +
     'never award, display or imply CEC hours; show CEC only on the registry-backed credentials/renewal surfaces.';

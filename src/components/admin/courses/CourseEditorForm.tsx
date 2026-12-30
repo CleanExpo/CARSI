@@ -844,7 +844,12 @@ function CourseEditorFormContent({ courseId }: { courseId?: string }) {
                   onChange={(e) => setIntroVideoUrl(e.target.value)}
                   className={cn('h-11 font-mono text-sm', fieldClass)}
                   placeholder="YouTube, Vimeo, or direct .mp4"
+                  aria-describedby="intro-video-url-help"
                 />
+                <p id="intro-video-url-help" className="text-xs text-white/50">
+                  The course page plays a video only when its wording has been reviewed and this exact
+                  address is on the approved list. Until then it shows the course picture.
+                </p>
               </div>
 
               <div className="space-y-2">
