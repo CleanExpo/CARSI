@@ -9,7 +9,7 @@
 - [ ] Record the thickness of each wet layer in mm and the number of sides that can dry.
 - [ ] Note anything that covers or traps a wet surface: vinyl, paint, sealer, dirt, rubber underlay.
 - [ ] Record room temperature and RH, and the outside air.
-- [ ] No pins into a wall, lining or floor covering until a licensed electrician has confirmed the power is off and a competent person has checked for asbestos (built or renovated before 2004; New Zealand: built or renovated before 2000, or not sure). If asbestos is found, stop: a licensed asbestos removalist takes over.
+- [ ] No pins into a wall, lining or floor covering until a licensed electrician has confirmed the power is off and a competent person has checked for asbestos (built or renovated before 2004, or before 2000 in New Zealand, or if the age or material is not known). If asbestos is found, stop: a licensed asbestos removalist takes over.
 - [ ] Do not call a floor dry from the surface. Measure at depth or leave the finish off.
 - [ ] Do not promise a date for a thick slab. Give a range and the reason.
 

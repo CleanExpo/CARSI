@@ -8,7 +8,7 @@
 - [ ] Wet area? Stay out until a licensed electrician has confirmed the power is off, solar and batteries included. Wet ceiling? Clear everyone out from under it, close off the room, keep ladders away and stay out until a builder has made it safe.
 - [ ] Meter set to the right material scale; checked on the maker's check block or a known reference.
 - [ ] Safety switch (RCD) working on any supply used; cables located before probing a wall.
-- [ ] Pins make holes. Before pins go into a wall, lining or floor covering: power confirmed off by a licensed electrician, and asbestos checked by a competent person (built or renovated before 2004; New Zealand: built or renovated before 2000, or not sure). Power confirmed off but asbestos not yet cleared? Use a pinless meter on a dry surface. If asbestos is found, stop: a licensed asbestos removalist takes over.
+- [ ] Pins make holes. Before pins go into a wall, lining or floor covering: power confirmed off by a licensed electrician, and asbestos checked by a competent person (built or renovated before 2004, or before 2000 in New Zealand, or if the age or material is not known). Power confirmed off but asbestos not yet cleared? Use a pinless meter on a dry surface. If asbestos is found, stop: a licensed asbestos removalist takes over.
 - [ ] Air reading taken: temperature (C) and relative humidity (%), same spot each visit.
 
 ## 2. Dry reference

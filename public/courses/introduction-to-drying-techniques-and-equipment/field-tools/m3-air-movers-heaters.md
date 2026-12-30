@@ -15,7 +15,7 @@
 
 ## 2. Before anything is cut, drilled, lifted, moved or removed
 
-- [ ] Building built or renovated before 2004 (New Zealand: built or renovated before 2000, or not sure)? Treat as possibly containing asbestos; a competent person checks before any hole is drilled or skirting pulled (Asbestos Safety and Eradication Agency). If asbestos is found, stop: a licensed asbestos removalist takes over.
+- [ ] Building built or renovated before 2004, or before 2000 in New Zealand, or if the age or material is not known? Treat as possibly containing asbestos; a competent person checks before any hole is drilled or skirting pulled (Asbestos Safety and Eradication Agency). If asbestos is found, stop: a licensed asbestos removalist takes over.
 - [ ] Power isolated and confirmed off by a licensed electrician, solar and batteries included.
 - [ ] Wall lining stays on until a builder says it is not bracing, or has put temporary bracing in place.
 - [ ] Cables and pipes located.

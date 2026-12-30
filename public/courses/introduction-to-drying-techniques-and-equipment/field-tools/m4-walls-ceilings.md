@@ -9,7 +9,7 @@
 - [ ] Floodwater or sewage is contaminated: other people out; coveralls, waterproof gloves, boots, eye protection and a fitted P2 mask on (clean-shaven where it seals).
 - [ ] Power isolated and confirmed off by a licensed electrician, solar and batteries included.
 - [ ] Ceiling holding water: room below cleared and closed off, nobody and no ladder under the wet area. A competent person checks it for asbestos first. If it is asbestos, stop: a licensed asbestos removalist takes over. If it is clear, a builder or ceiling fixer lets the water out and makes it safe. Sagging, cracking or noise: nobody goes in at all.
-- [ ] Built or renovated before 2004 (New Zealand: built or renovated before 2000, or not sure)? Linings, skirtings, cladding and floor coverings checked for asbestos by a competent person (Asbestos Safety and Eradication Agency). If asbestos is found, stop: a licensed asbestos removalist takes over.
+- [ ] Built or renovated before 2004, or before 2000 in New Zealand, or if the age or material is not known? Linings, skirtings, cladding and floor coverings checked for asbestos by a competent person (Asbestos Safety and Eradication Agency). If asbestos is found, stop: a licensed asbestos removalist takes over.
 - [ ] Wall lining: ask a registered engineer or licensed builder if it is bracing. If it is, or nobody can say, it stays on until they have put any temporary bracing in place. Bracing sheets are replaced whole.
 - [ ] Wet areas cleaned, and disinfected if necessary, before drying starts (QBCC). No fans until then.
 - [ ] New Zealand job: check WorkSafe NZ.

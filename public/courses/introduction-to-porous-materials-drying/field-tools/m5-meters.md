@@ -7,7 +7,7 @@
 
 - [ ] Check the meter against its calibration block. Note the room temperature.
 - [ ] Once a licensed electrician has confirmed the power is off, wipe any surface water off before reading. Do not use a pinless meter on a wet surface.
-- [ ] Pins make holes. Before pins go into a wall, lining or floor covering: power confirmed off by a licensed electrician, and asbestos checked by a competent person (built or renovated before 2004; New Zealand: built or renovated before 2000, or not sure). Power confirmed off but asbestos not yet cleared? Use a pinless meter on a dry surface. If asbestos is found, stop: a licensed asbestos removalist takes over.
+- [ ] Pins make holes. Before pins go into a wall, lining or floor covering: power confirmed off by a licensed electrician, and asbestos checked by a competent person (built or renovated before 2004, or before 2000 in New Zealand, or if the age or material is not known). Power confirmed off but asbestos not yet cleared? Use a pinless meter on a dry surface. If asbestos is found, stop: a licensed asbestos removalist takes over.
 - [ ] Pin meter: reliable about 7 to 30%. Above 30% record "wet, above range".
 - [ ] Pinless meter: note it is influenced by density and reads an average under the plate.
 - [ ] Read at several depths where you can. Look, smell and feel as well.

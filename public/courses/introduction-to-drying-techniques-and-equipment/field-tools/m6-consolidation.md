@@ -20,7 +20,7 @@
 | No dry reference | Read the same material in a dry area |
 | Sealed and heated | Remove damp air; keep heat moderate and clear of anything that burns |
 | Circuit overloaded | Plate amps, under 10 A per outlet with a margin |
-| Opened unchecked | Before anything is cut, drilled, lifted, moved or removed: power confirmed off, and an asbestos check if built or renovated before 2004 (New Zealand: built or renovated before 2000, or not sure), and a builder has said any wall lining is not bracing, or has put temporary bracing in place. If asbestos is found, stop: a licensed asbestos removalist takes over. |
+| Opened unchecked | Before anything is cut, drilled, lifted, moved or removed: power confirmed off, and an asbestos check if built or renovated before 2004, or before 2000 in New Zealand, or if the age or material is not known, and a builder has said any wall lining is not bracing, or has put temporary bracing in place. If asbestos is found, stop: a licensed asbestos removalist takes over. |
 | Date from one drop | Quote a range; confirm on two readings |
 
 New Zealand job: check WorkSafe NZ for the local position.
