@@ -20,6 +20,8 @@
 
 ## 3. Size the loss (metric)
 
+Measure from a dry spot, or after a licensed electrician has confirmed the power is off and the hazard walk is done.
+
 | Room | Length (m) | Width (m) | Area (m²) | Water line (mm) | Volume (L) = m² x mm |
 | --- | --- | --- | --- | --- | --- |
 | | | | | | |
@@ -28,7 +30,7 @@
 
 (1 m² x 1 mm = 1 L.)
 
-## 4. People at risk — keep out of the work area
+## 4. People at risk — keep out of the work area and advise them to stay elsewhere until cleared
 
 - [ ] Babies and young children  - [ ] Older people  - [ ] Pregnant people
 - [ ] Anyone unwell, immune-compromised or with an underlying condition

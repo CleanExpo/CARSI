@@ -3,13 +3,13 @@
 **CARSI Mould Remediation Practitioner — field tool (Module 1)**
 *DRAFT v1 for SME review. Prerequisite: CARSI Level 2 Mould Remediation. One page per job you might submit for the practical task.*
 
-Job address: ______________________ Year built: ______ (asbestos check before cutting if built before 1990 in Australia, or before 1 January 2000 in New Zealand)
+Job address: ______________________ Year built: ______ (asbestos check before cutting, drilling or lifting if built before 2004 in Australia, most likely before 1990, or before 1 January 2000 in New Zealand)
 
 Total visible growth: ______ m² Size band (WorkSafe Queensland): under 1 m² / **1–10 m² (medium — suits the practical)** / over 10 m²
 
 | Stage | Date | Decision made | Evidence held (item no.) | Level 2 lesson it applies |
 | --- | --- | --- | --- | --- |
-| First visit and scope | | | | 2.1 The inspection route and finding the water |
+| First visit and scope (wet wall or ceiling: licensed electrician has isolated the power and confirmed it dead) | | | | 2.1 The inspection route and finding the water |
 | Moisture map from a dry reference | | | | 2.2 Moisture readings, dry references and the drying goal |
 | Scope and work plan | | | | 2.3 Writing the scope and work plan |
 | Moisture cause fixed (plumbing or building repair record) | | | | 2.1 |

@@ -9,13 +9,13 @@
 | --- | --- | --- |
 | Suspect asbestos if built or renovated | before **31 December 2003** (national ban); most likely before 1990 | before **2000** |
 | Asbestos register | workplaces in buildings built before 31 December 2003 (Qld: before 31 December 1989; Vic: own rules) | asbestos management plan for workplace buildings built before 1 January 2000 |
-| Fire-damaged material | Treated as friable: NSW EPA says fire-impacted ACM is friable and Class A work; WorkSafe Victoria says assume friable or have a competent person inspect | Reclassify as friable; Class A removalist (WorkSafe NZ) |
+| Fire-damaged material | Treated as friable: NSW EPA says fire-impacted ACM is friable and Class A work; in Queensland CARSI treats it the same way, confirm with Workplace Health and Safety Queensland; WorkSafe Victoria says assume friable or have a competent person inspect | Reclassify as friable; Class A removalist (WorkSafe NZ) |
 | Class A licence | all types, including friable and asbestos-contaminated dust and debris | any type or quantity, including friable and ACD |
 | Class B licence | non-friable | non-friable (over 10 m² needs Class B or A) |
 | No licence | 10 m² or less of non-friable (ACT: licence for any removal; Victoria: also no more than one hour of removal in any seven days) | up to 10 m² of non-friable, counted over the whole project; no splitting into sectors |
 | Emergency removal after a fire | check your state or territory regulator | licensed removalist notifies WorkSafe immediately by phone, in writing within 24 hours |
 
-**Restorer's rule, both countries:** a later build date never proves a building is asbestos-free, and you cannot tell asbestos by looking. On suspect fire-damaged material: **stop, do not disturb, keep people out, hand over** to a licensed assessor and Class A removalist (in Victoria, a Class B holder only where a competent person has found the material still non-friable). Clean that area only after clearance.
+**Restorer's rule, both countries:** a later build date never proves a building is asbestos-free, and you cannot tell asbestos by looking. On suspect fire-damaged material: **stop, do not disturb or sample, keep people out, hand over** to a licensed assessor and Class A removalist (in Victoria, a Class B holder only where a competent person has found the material still non-friable). Clean that area only after clearance.
 
 ## Lead paint
 
@@ -36,9 +36,13 @@ Wet cutting and on-tool extraction first. Respirators to AS/NZS 1716, selected u
 ## Treated-timber (CCA) ash
 
 - Treat it as containing copper, chromium and arsenic: up to **10 % by weight**.
-- Gloves, disposable coveralls, P2 mask. Moisten it; shovel, do not sweep; no high-pressure water.
+- Asbestos check cleared for the area first. Gloves, disposable coveralls, P2 mask. Moisten it; shovel, do not sweep; no high-pressure water.
 - Double-bag, seal and take to landfill as your council directs. Never bury it or put it in a garden or organics bin.
 - **New Zealand:** NZ EPA guidance says not to burn CCA-treated wood because of toxic smoke and ash. Check your regional or district council for disposal.
+
+## Damaged chemical containers, gas bottles and batteries
+
+Keep everyone out. Do not go in to move them or to put up barriers. A competent person assesses the area first.
 
 ## Contacts
 

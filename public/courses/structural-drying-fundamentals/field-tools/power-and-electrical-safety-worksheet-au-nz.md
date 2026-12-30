@@ -15,7 +15,10 @@ Inside ______ g/kg. Outside ______ g/kg at ______ °C.
 
 ## 2. Power budget — 230 V, 10 A circuits
 
-One 10 A circuit ≈ 230 V × 10 A = **2300 W**. Several GPOs often share one breaker: confirm at the switchboard.
+One 10 A circuit ≈ 230 V × 10 A = **2300 W**. Several GPOs often share one breaker: ask the electrician which ones. Work to 10 A per circuit even if the breaker is marked higher. Do not open the switchboard.
+
+- [ ] A licensed electrician has confirmed these circuits are safe to use after the water
+- [ ] Each electric heater on its own circuit (2000 W ÷ 230 V = 8.7 A)
 
 | Machine | Rating-plate amps | Circuit |
 | --- | --- | --- |
@@ -25,7 +28,7 @@ One 10 A circuit ≈ 230 V × 10 A = **2300 W**. Several GPOs often share one br
 | **Circuit A total** | | |
 | **Circuit B total** | | |
 
-Any circuit above **8 A**: take a second look and split it (start-up surge headroom). 15 A plug? Use a 15 A outlet or suitable supply. Never modify a plug or force an adaptor.
+Any circuit above **8 A**: take a second look and split it (start-up surge headroom). A single heater cannot be split, so nothing else goes on its circuit. 15 A plug? Use a 15 A outlet or suitable supply. Never modify a plug or force an adaptor.
 
 ## 3. Electrical safety checklist
 

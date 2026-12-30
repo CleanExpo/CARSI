@@ -12,6 +12,8 @@
 | 3 | Chrome and plated fittings | | | | |
 | 4 | Tools and equipment | | | | |
 
+Before you start: power isolated and confirmed by an electrician, hazardous-materials check cleared, gloves, eye protection and respirator on.
+
 ## Air log
 
 | Date / time | Room | °C | %RH | g/kg | Dehumidifier running? |
@@ -26,15 +28,15 @@
 
 Food, drinks and medicines exposed to fire, smoke or water: discard, including food in cans and jars (FSANZ; Fire and Emergency New Zealand). Photograph and list them first. Sentimental items: talk to the owner.
 
-## HVAC check
+## HVAC check (look only; switch off at the controller; the contractor opens it)
 
 | Check | Finding |
 | --- | --- |
 | Did the system run during or after the fire? | |
-| Supply and return outlets (soot around / inside) | |
-| Filter (photograph before removal; size in mm) | |
-| Coil and fan | |
-| Ductwork interior | |
+| Supply and return outlets (soot seen with the grille in place) | |
+| Filter (contractor removes it and photographs it first; size in mm) | |
+| Coil and fan (contractor) | |
+| Ductwork interior (contractor) | |
 
 - [ ] System switched off and isolated until professionally cleaned and filters replaced
 - [ ] Outlets in cleaned rooms sealed while work continues

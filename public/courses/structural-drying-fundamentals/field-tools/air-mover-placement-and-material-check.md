@@ -6,8 +6,9 @@
 ## Hold rules — tick before any air mover is switched on
 
 - [ ] **No visible mould** on or near the wet surfaces. If mould is present: hold air movers; dry with dehumidifiers and air filtration under containment until remediation. Treat suspected mould as mould.
-- [ ] **No contaminated (Category 3) debris** in the airflow path. Remove it first.
-- [ ] Asbestos check done before skirting is removed or holes are opened (see the Module 1 sheet).
+- [ ] **No contaminated (Category 3) debris or uncleaned area** in the airflow path. Hold air movers until the debris is removed and the area is cleaned.
+- [ ] **No damaged material that may contain asbestos** in the airflow path until it is tested and cleared.
+- [ ] Asbestos check done, and cables isolated by a licensed electrician, before skirting is removed or holes are opened (see the Module 1 sheet).
 
 ## Material list — fast or slow?
 

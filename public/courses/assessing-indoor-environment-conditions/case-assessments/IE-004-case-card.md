@@ -30,6 +30,25 @@ From the public side of the hoarding you see:
 | Particle counter | 58 000 per litre | Unaffected tenancy two doors away, 10:30 |
 | Settled dust | Grey film nearest the shared wall; little near the street door | Pharmacy shelves |
 
+## Positions you'll apply
+
+The quiz tests these regulator positions. Apply them in your answers. The exposure figures are for
+workers only. They never tell you whether a shop or a home is "clear".
+
+- **Asbestos removal (Queensland).** A class B licence covers removal of more than 10 m² of
+  non-friable asbestos. A class A licence holder may also do class B work. Source: WorkSafe
+  Queensland, *Asbestos licences* (worksafe.qld.gov.au).
+- **Asbestos removal (New Zealand).** Up to and including 10 m² of non-friable asbestos, added up
+  over the whole project, needs no licence. More than that needs a Class A or Class B removalist.
+  Source: WorkSafe New Zealand, *Asbestos licensing overview* (worksafe.govt.nz).
+- **Lead paint (Queensland).** Lead-based paint cannot be identified by its appearance, and test
+  kits can give false results. Source: WorkSafe Queensland, *Working with lead-based paint*.
+- **Workplace limits in transition (Queensland).** Softwood dust and Portland cement are two of the
+  15 transition substances: the existing workplace exposure standard (WES) continues for them until
+  1 December 2029. Diesel particulate matter, measured as respirable elemental carbon, has a
+  time-weighted average of 0.1 mg/m³ until the same date. For flour dust, no limit applies until
+  then. Source: WorkSafe Queensland, *Workplace Exposure Limits*.
+
 ## Your tasks
 
 1. Fill in **observation**, **measurement** and **hypothesis** columns.

@@ -15,46 +15,46 @@
         {
           "questionText": "A dehumidifier contributes to drying by…",
           "options": [
-            "Heating the room only",
-            "Lowering the vapour pressure/humidity of the air so materials release moisture",
-            "Blowing air across surfaces",
-            "Adding water to the air"
+            "Heating the room until wet materials release moisture",
+            "Blowing air across surfaces to carry moisture away",
+            "Lowering air humidity so wet materials release moisture",
+            "Adding water vapour so the air stays balanced"
           ],
-          "correctIndex": 1,
+          "correctIndex": 2,
           "points": 1,
           "sourceRef": "M5 — Dehumidification"
         },
         {
           "questionText": "Air movers are placed to…",
           "options": [
-            "Point straight down",
-            "Create airflow across wet surfaces at a shallow angle, moving the boundary layer",
-            "Face the doorway",
-            "Blow toward the dehumidifier intake only"
+            "Sweep air at a shallow angle across wet surfaces",
+            "Point straight down at the middle of the room",
+            "Face the doorway so that people can walk past",
+            "Blow straight into the dehumidifier intake and nowhere else"
           ],
-          "correctIndex": 1,
+          "correctIndex": 0,
           "points": 1,
           "sourceRef": "M4 — Airflow & air movers"
         },
         {
           "questionText": "On an Australian site, drying equipment power planning must respect…",
           "options": [
-            "Only the total area",
-            "230 V mains and the amperage each circuit (e.g. 10 A / 15 A) can safely carry",
-            "US 120 V ratings",
-            "The colour of the leads"
+            "The total floor area and nothing else on site",
+            "The US 120 V ratings printed on imported equipment",
+            "The colour and length of the extension leads used",
+            "The 230 V supply and each circuit’s amp limit"
           ],
-          "correctIndex": 1,
+          "correctIndex": 3,
           "points": 1,
           "sourceRef": "M6 — Power & electrical safety"
         },
         {
           "questionText": "The drying goal is set by…",
           "options": [
-            "A fixed number of days",
+            "A fixed number of days per room",
             "The dry standard taken from unaffected materials",
-            "The customer's schedule",
-            "The equipment available"
+            "The customer’s schedule for moving back in",
+            "The equipment available in the van today"
           ],
           "correctIndex": 1,
           "points": 1,
@@ -63,24 +63,24 @@
         {
           "questionText": "Daily monitoring exists to…",
           "options": [
-            "Fill in paperwork",
-            "Prove drying is progressing and trigger adjustment when it stalls",
-            "Justify the invoice",
-            "Keep the technician busy"
+            "Prove drying is progressing and trigger changes on stalls",
+            "Fill in the paperwork that the office asks for",
+            "Justify a longer hire period on the final invoice",
+            "Keep the technician busy while the equipment is running"
           ],
-          "correctIndex": 1,
+          "correctIndex": 0,
           "points": 1,
           "sourceRef": "M7 — Monitoring"
         },
         {
           "questionText": "An RCD (safety switch) on portable drying gear is…",
           "options": [
-            "Optional on dry days",
-            "A required electrical-safety control, tested before use",
-            "Only for truck-mounts",
-            "A humidity sensor"
+            "Optional on dry days when nobody is nearby",
+            "Only needed for truck-mounted machines, not portable ones",
+            "A required electrical safety control on wet jobs",
+            "A humidity sensor that switches the gear off"
           ],
-          "correctIndex": 1,
+          "correctIndex": 2,
           "points": 1,
           "sourceRef": "M6 — Electrical safety"
         }

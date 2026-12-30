@@ -23,17 +23,17 @@
 <linearGradient id="gSlabTopG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#bfe3d3"/><stop offset="1" stop-color="#9fd2bc"/></linearGradient><linearGradient id="gSlabSideG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa585"/><stop offset="1" stop-color="#2f7d5d"/></linearGradient><linearGradient id="gSlabTopW" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f9d9b0"/><stop offset="1" stop-color="#f2c48b"/></linearGradient><linearGradient id="gSlabSideW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98a43"/><stop offset="1" stop-color="#a95b17"/></linearGradient><linearGradient id="gSlabTopB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfe0ef"/><stop offset="1" stop-color="#b3cde3"/></linearGradient><linearGradient id="gSlabSideB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b8db5"/><stop offset="1" stop-color="#2d5f86"/></linearGradient><linearGradient id="gSlabTopC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e4e9ee"/><stop offset="1" stop-color="#d0d8df"/></linearGradient><linearGradient id="gSlabSideC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa5b1"/><stop offset="1" stop-color="#6b7785"/></linearGradient><linearGradient id="gSlabTopR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6c9c3"/><stop offset="1" stop-color="#eeaaa1"/></linearGradient><linearGradient id="gSlabSideR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d0564a"/><stop offset="1" stop-color="#912018"/></linearGradient>
 </defs>
 <rect x="24.0" y="76" width="224" height="90" rx="10" fill="url(#gCard)" stroke="#9aa5b1" stroke-width="2" filter="url(#sh)"/>
-<text x="38.0" y="102" font-size="14" font-weight="700" fill="#1f2933">1 to 3: Set-up</text>
+<text x="38.0" y="102" font-size="14" font-weight="700" fill="#1f2933">1 to 4: Set-up</text>
 <text x="38.0" y="124" font-size="12" fill="#52606d">Scope and question</text>
 <text x="38.0" y="140" font-size="12" fill="#52606d">Method, instruments</text>
 <text x="38.0" y="156" font-size="12" fill="#52606d">Conditions on the day</text>
 <rect x="288.0" y="76" width="224" height="90" rx="10" fill="url(#gGreen)" stroke="#0b6e4f" stroke-width="2" filter="url(#sh)"/>
-<text x="302.0" y="102" font-size="14" font-weight="700" fill="#1f2933">4 to 6: Facts</text>
+<text x="302.0" y="102" font-size="14" font-weight="700" fill="#1f2933">5 to 7: Facts</text>
 <text x="302.0" y="124" font-size="12" fill="#52606d">Observations</text>
 <text x="302.0" y="140" font-size="12" fill="#52606d">Measurements</text>
 <text x="302.0" y="156" font-size="12" fill="#52606d">Laboratory results</text>
 <rect x="552.0" y="76" width="224" height="90" rx="10" fill="url(#gBlue)" stroke="#1f5f8b" stroke-width="2" filter="url(#sh)"/>
-<text x="566.0" y="102" font-size="14" font-weight="700" fill="#1f2933">7 to 8: Opinion</text>
+<text x="566.0" y="102" font-size="14" font-weight="700" fill="#1f2933">8 and 10: Opinion</text>
 <text x="566.0" y="124" font-size="12" fill="#52606d">Interpretation</text>
 <text x="566.0" y="140" font-size="12" fill="#52606d">Recommendations</text>
 <text x="566.0" y="156" font-size="12" fill="#52606d">Each tied to a fact</text>
@@ -43,7 +43,7 @@
 <text x="170.0" y="274" font-size="12" fill="#52606d">Assumptions made</text>
 <text x="170.0" y="290" font-size="12" fill="#52606d">What would change it</text>
 <rect x="420.0" y="210" width="224" height="90" rx="10" fill="url(#gCard)" stroke="#9aa5b1" stroke-width="2" filter="url(#sh)"/>
-<text x="434.0" y="236" font-size="14" font-weight="700" fill="#1f2933">10: Sign-off</text>
+<text x="434.0" y="236" font-size="14" font-weight="700" fill="#1f2933">End of 10: Sign-off</text>
 <text x="434.0" y="258" font-size="12" fill="#52606d">Name and competency</text>
 <text x="434.0" y="274" font-size="12" fill="#52606d">Date and version</text>
 <text x="434.0" y="290" font-size="12" fill="#52606d">Who commissioned it</text>

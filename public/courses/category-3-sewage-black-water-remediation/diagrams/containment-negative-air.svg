@@ -9,7 +9,7 @@
 <text x="36.0" y="116" font-size="14" font-weight="700" fill="#1f2933">Clean area</text>
 <text x="36.0" y="138" font-size="12" fill="#3e4c59">Rest of the house.</text>
 <text x="36.0" y="154" font-size="12" fill="#3e4c59">Doors closed, HVAC off</text>
-<text x="36.0" y="170" font-size="12" fill="#3e4c59">or isolated.</text>
+<text x="36.0" y="170" font-size="12" fill="#3e4c59">and sealed.</text>
 <rect x="216.0" y="90" width="176.0" height="110" rx="8" fill="#fffaf3" stroke="#b54708" stroke-width="2"/>
 <text x="228.0" y="116" font-size="14" font-weight="700" fill="#1f2933">Sealed doorway</text>
 <text x="228.0" y="138" font-size="12" fill="#3e4c59">Sheeting and a zip</text>

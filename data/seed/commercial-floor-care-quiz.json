@@ -10,23 +10,23 @@
       "attemptsAllowed": 3,
       "questions": [
         {
-          "questionText": "You decant a floor stripper from its drum into a spray bottle for the day's work. Under the model WHS Regulations, what must you do?",
+          "questionText": "You decant a floor stripper from its drum into a bucket for the day's work. What must you do about labels?",
           "options": [
-            "Nothing — only the original drum needs a label",
-            "Correctly label the spray bottle (the decanted container) as well",
-            "Add it to a manifest before it can be used on site",
-            "Dispose of it the same day so no label is needed"
+            "Nothing, because the original drum already has a label",
+            "Correctly label the bucket as well as the drum",
+            "Label the bucket only if you store it overnight",
+            "Label the bucket only if another worker uses it"
           ],
           "correctIndex": 1,
           "points": 1
         },
         {
-          "questionText": "What is the best practice for cleaning responsibly in an occupied, child-occupied room?",
+          "questionText": "A childcare centre is open and you are booked to clean one care room. Which plan is best practice?",
           "options": [
-            "Use the strongest chemistry available to be sure surfaces are clean",
-            "Skip reading the SDS to save time, since the product name tells you enough",
-            "Select lower-tox products, read each SDS, dilute per the label, ventilate, and isolate wet or treated areas from children",
-            "Reserve gentle products for periodic deep cleans and use caustic strippers for the daily routine"
+            "Use a stronger mix than the label says, so the room is finished and reopened sooner",
+            "Work with children at the far end of the room, with a wet-floor sign between you",
+            "Have children out of the room, dilute per the label, ventilate, and reopen when fully dry",
+            "Start with a caustic stripper, then open the windows once the floor has been rinsed out"
           ],
           "correctIndex": 2,
           "points": 1
@@ -35,20 +35,20 @@
           "questionText": "Compared with encapsulation, hot water extraction (HWE) is generally associated with:",
           "options": [
             "Deeper soil removal but more moisture and a longer return to service",
-            "The lowest moisture and the fastest return to service",
-            "No need to vacuum the carpet beforehand",
-            "A guaranteed fixed dry time you can quote the client"
+            "Lighter soil removal with less moisture and a faster return to service",
+            "Deeper soil removal with less moisture and a faster return to service",
+            "Lighter soil removal but more moisture and a longer return to service"
           ],
           "correctIndex": 0,
           "points": 1
         },
         {
-          "questionText": "When cleaning carpet in a child-occupied classroom or care room, which is the better practice?",
+          "questionText": "You are cleaning carpet room by room in a school that is open. Which is the better practice?",
           "options": [
-            "Quote the client a fixed dry time so they can plan the day",
-            "Leave cords running across walkways so you can reach the far wall",
-            "Isolate and sign damp floors, manage cords, and sequence rooms so each dries and reopens while you move on",
-            "Clean every room at once so the whole job finishes quickly"
+            "Give the client a fixed dry time for each room, so they can plan classes around it",
+            "Run one long lead through the corridor, so you do not have to move it between rooms",
+            "Isolate and sign each damp room, manage leads, and let it dry while you do the next",
+            "Wet every room first, then go back through them all, so they dry at the same time"
           ],
           "correctIndex": 2,
           "points": 1
@@ -56,10 +56,10 @@
         {
           "questionText": "Why do grout lines tend to look dingy even when the tiles themselves look clean?",
           "options": [
-            "Grout is always manufactured in a darker colour than tile",
-            "Tiles are never sealed and grout always is",
-            "Grout is porous and traps soil below the surface, while the denser tile face rinses clean",
-            "Mopping cleans grout more effectively than it cleans tile"
+            "Grout is usually supplied darker than the tile",
+            "Grout is harder than tile, so brushes slip",
+            "Grout is porous and holds soil inside it",
+            "Grout is factory sealed and the sealer darkens"
           ],
           "correctIndex": 2,
           "points": 1
@@ -78,21 +78,21 @@
         {
           "questionText": "In the generic vinyl strip-and-seal process, what is the correct order of stages?",
           "options": [
-            "Apply finish, then strip, then rinse and neutralise",
-            "Strip the old finish, rinse and neutralise, dry, then apply multiple thin sealer and finish coats with drying between each coat",
-            "Dry the floor, strip, apply one thick coat, then reopen straight away",
-            "Neutralise, apply finish, strip, then rinse"
+            "Strip, dry, rinse and neutralise, then apply one thick coat",
+            "Strip, rinse and neutralise, dry, then apply several thin coats",
+            "Rinse and neutralise, strip, dry, then apply several thin coats",
+            "Strip, apply the sealer, rinse and neutralise, then apply finish"
           ],
           "correctIndex": 1,
           "points": 1
         },
         {
-          "questionText": "A freshly stripped and sealed floor is an existing, in-service surface that must be re-verified for slip resistance. Which statement is correct?",
+          "questionText": "In Australia, you re-check slip resistance on a vinyl floor you have just stripped and sealed. Which statement is correct?",
           "options": [
-            "AS 4663 measures the finished in-service floor's slip resistance but does not set cure or re-entry times",
-            "AS 4663 tells you exactly when the floor is safe to reopen to children",
-            "AS 4586 is the right basis because the floor has a new finish on it",
-            "The sealer's SDS sets the required slip-resistance class for the site"
+            "AS 4663 measures the floor in service but does not set cure or re-entry times",
+            "AS 4663 measures the floor in service and also tells you when children can return",
+            "AS 4586 is the right basis to use, because the floor has a new finish",
+            "The SDS for the sealer sets the slip-resistance class that the whole site must meet"
           ],
           "correctIndex": 0,
           "points": 1
@@ -100,10 +100,10 @@
         {
           "questionText": "You are pressure washing a sand-jointed paver path at a childcare centre. Which approach best avoids surface damage?",
           "options": [
-            "Use the narrowest jet at maximum pressure to finish faster",
-            "Use the widest practical fan, keep the nozzle moving, and test a small out-of-the-way area first",
-            "Hold a tight jet on each joint until it is fully cleared",
-            "Increase the pressure until the jointing sand washes out of the joints"
+            "Use a narrow jet at high pressure and move quickly along the path",
+            "Use the widest practical fan, keep moving, and test a small patch first",
+            "Hold a tight jet on each joint until all of it is clear",
+            "Use a wide fan but raise the pressure until the sand washes out"
           ],
           "correctIndex": 1,
           "points": 1
@@ -111,32 +111,32 @@
         {
           "questionText": "How should pressure-washing run-off be handled on a school or childcare site?",
           "options": [
-            "Hosed straight into the nearest stormwater drain once the job is done",
-            "Left to evaporate off the surface on its own",
-            "Confined and collected, then directed to sewer under a trade-waste agreement with the water authority",
-            "Tipped into a nearby garden bed away from the play area"
+            "Rinsed to the stormwater drain, provided the detergent is a biodegradable one",
+            "Diluted with plenty of clean water, then released slowly to the stormwater",
+            "Contained, collected and then sent to the sewer with written trade-waste approval",
+            "Swept onto a garden bed that is well away from children playing"
           ],
           "correctIndex": 2,
           "points": 1
         },
         {
-          "questionText": "Periodic work such as hard-floor strip and seal or carpet hot water extraction is typically scheduled into:",
+          "questionText": "You are booked to strip an old vinyl floor in a school. The asbestos register does not mention that floor. What do you do first?",
           "options": [
-            "The daily routine clean",
-            "Peak occupancy, so the client can see the work being done",
-            "Whenever a worker happens to have a spare hour",
-            "Deep-clean or school-holiday windows, then verified against the current contract spec"
+            "Test the stripper on one small floor corner first",
+            "Wear a mask and keep the pad wet throughout",
+            "Lift one loose tile and check for any backing",
+            "Stop, and have a competent person assess the floor"
           ],
           "correctIndex": 3,
           "points": 1
         },
         {
-          "questionText": "Working With Children checks for contractors at schools and childcare centres are:",
+          "questionText": "In Australia, Working With Children checks for cleaning contractors at schools and childcare centres are:",
           "options": [
-            "A single national check that is valid in every state and territory",
-            "Issued only to permanent school staff and never to contractors",
-            "State and territory based, generally not auto-transferable, and not necessarily the only screening a site requires",
-            "Fully replaced by an ordinary police check"
+            "One national check that is valid in every state and territory once issued",
+            "Needed by the permanent staff of a school but not by its contractors",
+            "Run by each state and territory, and a site may require more screening",
+            "Replaced by an ordinary police check if the contractor only works after hours"
           ],
           "correctIndex": 2,
           "points": 1

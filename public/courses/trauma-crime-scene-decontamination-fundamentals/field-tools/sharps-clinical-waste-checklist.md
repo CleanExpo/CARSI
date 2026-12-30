@@ -11,6 +11,7 @@
 - [ ] Carry the container to the sharp; place it on a stable surface
 - [ ] Never recap, bend or break a needle
 - [ ] Medication found: set aside for the client or police as instructed
+- [ ] Suspected illegal drugs or evidence: leave it, call police
 
 | Container | Size (L) | Closed at fill line? | Labelled (business name, clinical waste) |
 | --- | --- | --- | --- |
@@ -39,7 +40,7 @@ Once the waste is classed as clinical waste:
 
 | Where | What to complete |
 | --- | --- |
-| **NSW** | Licensed clinical waste contractor; rigid, leak-proof, lidded transport containers; no compaction vehicle; tracking documents for Schedule 1 waste |
+| **NSW** | Licensed clinical waste contractor; rigid, leak-proof, lidded transport containers; no compaction vehicle; ask the NSW EPA or contractor whether this load needs tracking, and keep any tracking documents |
 | **Victoria** | R100 clinical and related waste: permitted high-risk transporter; Waste Tracker record at each change of hands; producer keeps a copy |
 | **New Zealand** | NZS 4304:2002; licensed healthcare waste contractor; regional and district council rules; no discharge to drains without checking the trade waste bylaw |
 | **Other AU states and territories** | Check your EPA and contractor before the job |

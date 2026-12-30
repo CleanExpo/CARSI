@@ -30,6 +30,13 @@ anyone re-enters to clean and dry, and who needs to be called?*
 
 Readings at 10:00 am (illustrative):
 
+A licensed electrician had already isolated the house, solar and battery and confirmed it was safe to
+enter. A builder had confirmed the front entry and floors were sound. Two people then took the
+readings in protective clothing suited to sewage. They went in by the front door, away from the deck
+and the broken lining, with a trained standby person outside.
+The standby person does not go in to attempt a rescue.
+Safe to enter for readings does not mean ready to reconnect power or start cleaning.
+
 | Reading | Value | Instrument / mode | Location |
 | --- | --- | --- | --- |
 | Air temperature, RH | 27 °C, 85 %RH | Thermo-hygrometer, stabilised | Living room, 1.2 m |
@@ -116,7 +123,8 @@ clean until the first two are cleared, and no one works near the eave lining unt
 - **New Zealand learners:** relocate the case to Gisborne. Health NZ: always assume floodwater is
   contaminated with farm run-off, animal and human sewage and chemicals (IEA-138); cleaning out
   buildings where animals have been may expose people to leptospirosis and salmonella (IEA-149);
-  turn the power off at the mains and get an electrician to check before turning it on (IEA-137);
+  turn the power off at the mains and get an electrician to check before turning it on (IEA-137), but
+  never touch a wet switchboard or stand in water to do it (CARSI working rule);
   health concerns go to a doctor or Healthline 0800 611 116 (IEA-148); emergencies 111.
 
 ## 7. Instructor notes

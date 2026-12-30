@@ -11,7 +11,7 @@ Job address: ______________________   Date: ____/____/______   Technician: _____
 - [ ] Damaged suspect materials: eaves, roof, cladding, fences, ceilings.
 - [ ] Debris spread: estimated area in m² and where it lies.
 - [ ] Is anyone pressure-washing, sweeping or dumping debris? Ask them to stop.
-- [ ] Keep people, children and pets away from debris.
+- [ ] Keep people, children and pets away from debris. Nobody walks on a suspect roof. Stay clear of fallen power lines.
 - [ ] Do not run air movers over debris; do not put debris in general waste.
 - [ ] Escalate: supervisor, then assessor and licensed removalist.
 

@@ -54,6 +54,6 @@
 <text x="40" y="408" font-size="14" font-weight="700" fill="#1f2933">Hold rules: when not to run air movers</text>
 <text x="40" y="427" font-size="12" fill="#1f2933">Visible mould: hold air movers. Dry with dehumidifiers and air filtration under containment until remediation.</text>
 <text x="40" y="444" font-size="12" fill="#1f2933">Treat suspected mould as mould.</text>
-<text x="40" y="464" font-size="12" fill="#1f2933">Contaminated (Category 3) debris: no airflow across it until it is removed.</text>
+<text x="40" y="464" font-size="12" fill="#1f2933">Contaminated (Category 3) area: no airflow until debris is gone and it is cleaned.</text>
 <text x="776" y="534" font-size="12" fill="#52606d" text-anchor="end">CARSI · Structural Drying Practitioner · schematic, not to scale</text>
 </svg>

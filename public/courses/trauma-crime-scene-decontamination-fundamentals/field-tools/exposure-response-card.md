@@ -13,8 +13,8 @@
 
 ## If it happens: wash, report, get assessed
 
-1. **Needlestick or cut:** wash with soap and water for **at least 30 seconds**. Do **not** squeeze the wound.
-2. **Eyes:** irrigate well with clean water or saline. **Mouth:** spit out and rinse with water.
+1. **Needlestick or cut:** wash with soap and water for **at least 30 seconds**. Do **not** squeeze or rub the wound, or put a surface disinfectant in it. No water: use a waterless hand cleanser or a skin antiseptic. Cover it with a clean dressing.
+2. **Eyes:** take out contact lenses and irrigate with clean water or saline for at least 30 seconds, eyes open. **Mouth:** spit out and rinse with water.
 3. **Clothing:** remove contaminated clothing.
 4. **Report** to your supervisor now: time, task, what happened.
 5. **Go straight to a doctor or emergency department.** If HIV PEP is recommended it should start as soon as possible and **within 72 hours**.

@@ -3,12 +3,18 @@
 **CARSI Contaminated-Water Practitioner — field tool (Module 4)**
 *DRAFT v1 for SME review. Australian-produced for Australia and New Zealand: 230 V / 50 Hz, 10 A GPO, RCD, metric units, AUD.*
 
+## Before anything is disturbed
+
+- [ ] Licensed electrician has confirmed the power is off in the wet rooms and in any wall to be cut. Name: ____________ Time: ____
+- [ ] Old linings and floor coverings checked for asbestos before lifting, cutting, drilling, sanding or sampling. Result: ____________
+
 ## Containment
 
 - [ ] Doors closed; doorway sealed with sheeting and a zip door
 - [ ] HVAC returns in the work area switched off and sealed
 - [ ] AFD (HEPA) ducted to outside, away from windows, people and air intakes
 - [ ] Doorway sheeting bows into the work area (negative pressure working)
+- [ ] AFD switched off and unplugged before it is opened or a filter is changed
 - [ ] No water blasters or high-pressure hoses (aerosols)
 
 **AFD sum:** floor area ____ m² x ceiling height ____ m = ____ m³; x target air changes per hour ____ = ____ m³/h. Unit rating ____ m³/h.
@@ -28,4 +34,5 @@ Plasterboard cut line: ____ mm above floor (above the highest wet reading of ___
 | | | | | | | |
 
 - [ ] SDS held for every product (AU: in the hazardous chemicals register; NZ: current HSNO-compliant SDS)
-- [ ] Products never mixed
+- [ ] Products never mixed. If they have been: everyone out to fresh air, nobody back in until a competent person has assessed it
+- [ ] Disinfectant wiped, mopped or brushed on. No misting or fogging

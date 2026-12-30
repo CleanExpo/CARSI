@@ -16,7 +16,7 @@
           "options": [
             "The model WHS Act as implemented in New South Wales",
             "The Victorian Occupational Health and Safety Act 2004",
-            "No workplace law applies to cleaning contractors",
+            "The New South Wales Work Health and Safety Regulation",
             "The Health and Safety at Work Act 2015 (HSWA)"
           ],
           "correctIndex": 3,
@@ -39,9 +39,9 @@
           "questionText": "What makes trauma and biohazard decontamination different from ordinary cleaning?",
           "options": [
             "It combines biological, sharps, chemical and psychological hazards that must be controlled before work starts",
-            "It is ordinary cleaning done after hours, so the main difference is the time of day the crew arrives on site",
-            "It relies on strong fragrance products to mask odour, so the room smells clean when the family returns home",
-            "It is a task for the property owner, with the contractor only supplying the equipment and the cleaning products"
+            "It uses stronger cleaning products than ordinary cleaning, but the hazards and the planning needed are much the same",
+            "It carries a biological hazard only, so gloves and a disinfectant are enough to control the risk to the crew on site",
+            "It must be done by police or health staff, with the contractor only supplying the equipment and cleaning products"
           ],
           "correctIndex": 0,
           "points": 1,
@@ -50,22 +50,22 @@
         {
           "questionText": "When may decontamination of a scene begin?",
           "options": [
-            "As soon as a family member asks you to begin, because the family is the person most affected by the event",
-            "Before police arrive, so the room is clean and the family does not have to see it while police do their work",
-            "After police, and the coroner where involved, have released the scene and a person with authority has instructed you",
-            "When the neighbours complain about the odour, because a complaint gives you authority to enter the property"
+            "As soon as a close family member asks you to begin, because the family has authority over the affected room",
+            "Once police have left the property for the day, because leaving the site means that they have finished with it",
+            "After whoever is holding the scene, such as police or a coroner, has released it and a person with authority instructs you",
+            "Once the property manager has accepted the quote, because a signed quote covers both the release and the access"
           ],
           "correctIndex": 2,
           "points": 1,
-          "explanation": "Work starts only after release and on the instruction of someone with authority over the property; record who released it and who instructed you."
+          "explanation": "At a workplace incident the safety regulator may also be holding the site. Work starts only after release and on the instruction of someone with authority over the property; record who released it and who instructed you."
         },
         {
           "questionText": "A family member wants to walk into the affected room while you work. What do you do?",
           "options": [
-            "Let them in if they promise not to touch anything",
+            "Let them in for a minute if they agree not to touch",
             "Keep them out of the contaminated zone and explain kindly why",
-            "Hand them a pair of gloves and let them help",
-            "Leave the door open so they can watch"
+            "Give them gloves and boot covers and walk them through",
+            "Let them watch from the open doorway of the room"
           ],
           "correctIndex": 1,
           "points": 1,
@@ -77,7 +77,7 @@
             "Ask before moving or discarding personal items, and set keepsakes aside for the family where they can be cleaned or bagged",
             "Discard everything in the affected room, because any item that has been in the room could carry a biological hazard",
             "Take valuable items back to your depot for safekeeping and return them later, without first asking anyone about it",
-            "Photograph the items and clean them yourself, then put them back where they were so the room looks as it did before"
+            "Clean the items yourself straight away, then put them back where they were so that nothing appears to be missing"
           ],
           "correctIndex": 0,
           "points": 1,
@@ -86,10 +86,10 @@
         {
           "questionText": "A neighbour on the stairwell asks what happened. What do you say?",
           "options": [
-            "Confirm what happened so the rumours stop",
+            "There was a death, but you can’t give a name",
             "You can’t discuss it; the manager takes questions",
-            "Describe the room so they know it is safe",
-            "Name the resident so neighbours can help"
+            "It was only a small job and the unit is safe",
+            "Ask the family, as they are inside the unit"
           ],
           "correctIndex": 1,
           "points": 1,
@@ -131,8 +131,8 @@
         {
           "questionText": "Why are standard precautions applied on every trauma job?",
           "options": [
-            "Because the family always tells you the health status",
-            "Only when the deceased was known to be unwell",
+            "Because the family may ask to see that you used them",
+            "Because the law treats every trauma job as asbestos work",
             "Because they replace the need for a risk assessment",
             "Because you cannot tell by looking whether blood carries a virus"
           ],
@@ -145,8 +145,8 @@
           "options": [
             "Only hospital doctors and nurses who perform procedures that can expose them to a patient's blood",
             "People whose work involves handling human tissue, blood or body fluids, or used needles, who are not immune",
-            "Only workers over 60, because the vaccine is recommended by age rather than by the work a person does",
-            "Only people travelling overseas, because the vaccine is recommended for travel rather than for any occupation"
+            "Only workers who have already had a needlestick injury, because the vaccine is only given after an exposure",
+            "Every worker in any job, because the vaccine is recommended for all adults whatever work they are doing"
           ],
           "correctIndex": 1,
           "points": 1,
@@ -167,10 +167,10 @@
         {
           "questionText": "If HIV post-exposure prophylaxis is recommended, when should it start?",
           "options": [
-            "Within 14 days",
+            "Within 14 days, once the wound has healed",
             "Only after the source person is tested",
             "As soon as possible, and within 72 hours",
-            "After the 3-dose hepatitis B course is finished"
+            "After the hepatitis B vaccine course is finished"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -248,10 +248,10 @@
         {
           "questionText": "What must happen before a worker first wears a tight-fitting respirator?",
           "options": [
-            "They read the box",
+            "They watch a fitting video",
             "They pass a fit test",
-            "They shave once a month",
-            "Nothing, provided it is the right size"
+            "They try on a larger size",
+            "They wear it for ten minutes"
           ],
           "correctIndex": 1,
           "points": 1,
@@ -295,7 +295,7 @@
           "options": [
             "The clean zone",
             "The contaminated zone",
-            "The client's kitchen",
+            "Outside, next to the van",
             "The transition zone"
           ],
           "correctIndex": 3,
@@ -305,9 +305,9 @@
         {
           "questionText": "Why is the visible edge of a carpet stain not taken as the boundary of removal?",
           "options": [
-            "Carpet always has to be removed wall to wall on these jobs, whatever the size of the affected area",
-            "The insurer pays by the square metre, so removing a larger area makes the job more profitable for you",
-            "The stain will keep spreading overnight, so the boundary has to be set well before the crew goes home",
+            "Carpet has to be removed wall to wall on every trauma job, whatever the size of the affected area",
+            "Carpet shrinks once it has been cut, so a wider piece has to come out to leave a straight edge",
+            "The disinfectant spreads past the stain, so the wider area has to be removed to match where it went",
             "Fluids migrate into underlay, the floor beneath and nearby gaps beyond what shows on the surface"
           ],
           "correctIndex": 3,
@@ -329,10 +329,10 @@
         {
           "questionText": "Why must a surface be cleaned before a disinfectant is applied?",
           "options": [
-            "Cleaning first makes the disinfectant smell better in the room once it has dried",
+            "Cleaning first warms the surface so the disinfectant dries faster once it is on",
             "Cleaning first is needed only for carpets, not for hard surfaces such as benches",
             "Dirt and grime stop the disinfectant reaching the surface or working properly",
-            "Cleaning first means less disinfectant is used, so the job costs less overall"
+            "Cleaning first means the disinfectant can be mixed weaker than the label rate"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -360,7 +360,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "20 mL per litre multiplied by 5 L is 100 mL. Measure it with a graduated jug, never by eye."
+          "explanation": "20 mL per litre multiplied by 5 L is 100 mL. Measure it with a graduated jug, never by eye, and wear the PPE the SDS lists."
         },
         {
           "questionText": "The label contact time is 10 minutes, but in a warm kitchen the disinfectant dries in 4. What do you do?",
@@ -399,9 +399,9 @@
           "questionText": "How should the sharps container move during a search?",
           "options": [
             "Carry the container to the sharp",
-            "Carry the sharp to the container in your hand",
-            "Throw sharps into the container from a distance",
-            "Leave sharps for the client to collect"
+            "Carry the sharp to the container in a gloved hand",
+            "Keep the container at the door and collect sharps on a tray",
+            "Leave the container in the van until the search is finished"
           ],
           "correctIndex": 0,
           "points": 1,
@@ -503,10 +503,10 @@
         {
           "questionText": "Which is a control Safe Work Australia gives for workers exposed to traumatic events?",
           "options": [
-            "Ask workers to keep their feelings to themselves",
-            "Send the same person to every traumatic job",
+            "Use only the most experienced person each time",
+            "Hold a full retelling of the scene after each job",
             "Increase breaks, recovery time and support",
-            "Remove all breaks so the job finishes faster"
+            "Shorten the breaks so the job finishes sooner"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -515,9 +515,9 @@
         {
           "questionText": "What does the supervisor confirm in the handover walk-through?",
           "options": [
-            "That the room smells strongly of fragrance and looks tidy, so the family is not worried when they walk in",
-            "That the family has paid the invoice in full, because handover cannot happen before payment is received",
-            "That the photographs taken during the job look good enough to use in the company's marketing material",
+            "The rooms look tidy, a fragrance has been used and the windows have been left open to air the property",
+            "The client has paid the invoice, collected the keys and agreed that no further visit will be needed",
+            "The crew has finished every task on the SWMS, so there is no need to look at each surface again",
             "No visible residue, all marked porous material removed, full contact times achieved and no remaining odour source"
           ],
           "correctIndex": 3,
@@ -632,10 +632,10 @@
         {
           "questionText": "What is wrong with spraying disinfectant on a soiled bench and wiping it after ten seconds?",
           "options": [
-            "Nothing is wrong, provided the product has a strong smell and the bench looks clean afterwards",
+            "Nothing is wrong, provided the bench looks clean and dry once the product has been wiped off",
             "The bench should have been sanded back first so the disinfectant could soak into the surface",
             "The surface was not cleaned first and the product did not stay wet for its contact time",
-            "Disinfectant should always be wiped off immediately, so ten seconds was far too long to wait"
+            "The product should have been wiped off sooner, because ten seconds can damage the surface"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -719,7 +719,7 @@
             "Physical health only",
             "Physical and mental health",
             "Freedom from infectious disease only",
-            "Whatever the employer decides"
+            "Fitness for the job being done"
           ],
           "correctIndex": 1,
           "points": 1,
@@ -741,7 +741,7 @@
           "questionText": "Which record belongs in a defensible job file?",
           "options": [
             "Each disinfectant used, with its ARTG number or NZ label, the dilution, the area and the contact time",
-            "Social media posts about the job, so there is a public record of what the crew did on the day",
+            "A note that every surface was disinfected, with the crew names and the date but no product details",
             "Photographs of the family and the neighbours, so there is a record of who was present at the site",
             "A summary of the job written a month later from memory, once the invoice has been paid in full"
           ],

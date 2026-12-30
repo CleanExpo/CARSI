@@ -48,7 +48,7 @@ point **4.8 °C**, **5.3 g/kg**. Indoor air carries **3.6 g/kg** more water than
 | Corner damp to touch at 7:30 am; tenant says it is dry by mid-afternoon | Moisture 38 at corner vs 12 at reference, same meter and scale | Liquid water from roof or gutter |
 | From the manhole: ceiling insulation pulled back about 0.5 m at the eave above the corner | Mid-wall 15.5 °C, above dew point | Missing insulation makes the corner a cold spot (thermal bridge, IEA-113) |
 | Clothes airer in the room; window shut overnight; no exhaust in the bedroom | Indoor 8.9 g/kg vs outdoor 5.3 g/kg | High overnight moisture load with no ventilation |
-| Shower on the other side of the west wall | West wall unchanged after a 10-minute shower test | Shower or pipe leak into the wall |
+| Shower on the other side of the west wall | West wall unchanged after a licensed plumber ran the shower for 10 minutes | Shower or pipe leak into the wall |
 | Split system used for heating only in winter | — | Split-system condensate leaking in the wall (IEA-119) |
 | Tenant reports baby's cough for two weeks | — | Not a hypothesis for the assessor: record and refer (IEA-112) |
 

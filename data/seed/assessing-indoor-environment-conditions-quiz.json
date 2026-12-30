@@ -39,7 +39,7 @@
           "questionText": "Why does a limitation belong in the written report?",
           "options": [
             "It transfers liability to the insurer",
-            "It makes the report look longer",
+            "It lets you leave readings unexplained",
             "It shows what was not checked",
             "It replaces the need for readings"
           ],
@@ -306,7 +306,7 @@
           "questionText": "Which gap makes a sample result hardest to rely on?",
           "options": [
             "The cassettes were a new brand",
-            "The report arrived on a Friday",
+            "The report arrived after the due date",
             "No record of the collection location",
             "A courier arrived later than planned"
           ],
@@ -426,7 +426,7 @@
           ],
           "correctIndex": 2,
           "points": 1,
-          "explanation": "CO has no smell or taste. Stop, turn off the appliance only if safe, get everyone into fresh air, and call 000 (AU) or 111 (NZ) if anyone is unwell."
+          "explanation": "CO has no smell or taste. Stop, get everyone into fresh air, and call 000 (AU) or 111 (NZ) if anyone is unwell. Turn the appliance off only if safe on the way out."
         },
         {
           "questionText": "You find a cracked ceiling sheet in a 1975 house. What do you do?",
@@ -455,9 +455,9 @@
         {
           "questionText": "Someone is sanding a brick wall \"to see if it is damp inside\". Why stop it?",
           "options": [
-            "It voids the building insurance policy",
-            "It wears out the meter pins",
-            "It changes the room dew point",
+            "It hides the damp by drying the brick",
+            "It makes the wall read wetter than it is",
+            "It changes the dew point of the room",
             "It creates respirable crystalline silica dust"
           ],
           "correctIndex": 3,
@@ -795,7 +795,7 @@
           "explanation": "A liquid-water leak tracks rain; dampness that comes and goes with the night and the cold surface tracks condensation. The pattern weakens the leak hypothesis without ruling it out for good."
         },
         {
-          "questionText": "IE-001. You run the adjoining shower for 10 minutes and re-read the shared wall: no change from the reference. What do you record?",
+          "questionText": "IE-001. A licensed plumber runs the adjoining shower for 10 minutes and you re-read the shared wall: no change from the reference. What do you record?",
           "options": [
             "Plumbing completely ruled out forever",
             "Shower leak not supported today",
@@ -804,7 +804,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "One negative test narrows the hypothesis for that test only. Record the method, time and readings; a slow or intermittent leak can still need a licensed plumber later."
+          "explanation": "One negative test narrows the hypothesis for that test only. Record the method, time and readings; a slow or intermittent leak can still be there, and the plumber decides on further testing."
         },
         {
           "questionText": "IE-001. Your fourth 'why' finds two adults and an infant sleeping with door and window shut, and clothes drying on an airer. What is the fifth 'why' looking for?",
@@ -927,9 +927,9 @@
           "questionText": "IE-002. The kitchen smells strongly. Which is a plausible competing cause to the sewage hypothesis?",
           "options": [
             "Carbon dioxide from the occupants' breath",
-            "Radio signals from the meter box",
+            "Humid air condensing on the windows",
             "Food spoiling in an unpowered fridge",
-            "The relative humidity reading on screen"
+            "Carbon monoxide from the solar battery"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -945,15 +945,15 @@
           ],
           "correctIndex": 3,
           "points": 1,
-          "explanation": "Outdoor air holds as much water per kilogram as indoor air, so natural ventilation carries little moisture out that day. It is a drying decision, not a health verdict."
+          "explanation": "Outdoor air holds slightly more water per kilogram than indoor air, so opening the house will not dry it that day. It is a drying decision, not a health verdict."
         },
         {
           "questionText": "IE-002. The back stairs move underfoot and part of the deck has dropped. What happens?",
           "options": [
-            "Test it by jumping on it",
+            "Send one person across to test it",
             "Keep off; refer to structural engineer",
-            "Prop it with a dehumidifier box",
-            "Note it only if it's insured"
+            "Prop it with timber, then use it",
+            "Use it only to carry light gear"
           ],
           "correctIndex": 1,
           "points": 1,
@@ -1038,7 +1038,7 @@
           ],
           "correctIndex": 3,
           "points": 1,
-          "explanation": "Energy Safe Victoria: don't operate exhaust fans at the same time as your heater. If anyone is unwell, get into fresh air and call 000 (Australia) or 111 (New Zealand)."
+          "explanation": "Energy Safe Victoria: don't operate exhaust fans at the same time as your heater. CARSI working rule for this case: people have headaches when the heater runs, so also advise them to leave it off until it is tested. If anyone is unwell, get into fresh air and call 000 (Australia) or 111 (New Zealand)."
         },
         {
           "questionText": "IE-003. The owner asks whether the kitchen VOC reading is under 'the safe limit' in the workplace list. What do you answer?",
@@ -1107,7 +1107,7 @@
           ],
           "correctIndex": 2,
           "points": 1,
-          "explanation": "Asbestos was banned in Australia in December 2003, you cannot tell it by looking, and businesses working with it must keep an asbestos register (Safe Work Australia). Stop, keep people away and refer."
+          "explanation": "Asbestos was banned in Australia in December 2003, you cannot tell it by looking, and businesses working with it must keep an asbestos register (Safe Work Australia). Stop, keep people away, do not sweep the dust, and refer."
         },
         {
           "questionText": "IE-004. The sheet is confirmed as non-friable asbestos and 14.4 m² must come out. In Queensland, who removes it?",

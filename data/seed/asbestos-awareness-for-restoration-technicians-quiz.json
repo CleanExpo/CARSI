@@ -26,10 +26,10 @@
         {
           "questionText": "Who may remove asbestos-containing material that needs a licence?",
           "options": [
-            "The householder or tenant",
+            "A licensed asbestos assessor",
             "A licensed asbestos removalist",
             "An experienced restoration technician",
-            "The insurer's loss adjuster"
+            "A registered building contractor"
           ],
           "correctIndex": 1,
           "points": 1,
@@ -38,10 +38,10 @@
         {
           "questionText": "An owner asks you to pull down a sagging 1970s ceiling so it dries faster. What is right?",
           "options": [
-            "Yes, it is much quicker",
-            "Yes, but wear gloves first",
-            "Not until it is checked",
-            "Only the wet half today"
+            "Yes, once power is isolated",
+            "Yes, while wearing a respirator",
+            "Not until it is assessed",
+            "Only sections that already fell"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -50,10 +50,10 @@
         {
           "questionText": "Why can air movers make an asbestos disturbance worse?",
           "options": [
-            "They cool rooms down",
-            "They turn fibres gaseous",
-            "They spread released fibres",
-            "They make sheets heavier"
+            "They dry sheets too quickly",
+            "They lower the room humidity",
+            "They spread any released fibres",
+            "They hide the damaged area"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -63,9 +63,9 @@
           "questionText": "When do asbestos-related diseases often first appear after exposure?",
           "options": [
             "20 to 30 years later",
-            "On the same working day",
-            "Exactly one year later on",
-            "Within the very first week"
+            "1 to 2 years later",
+            "3 to 5 years later",
+            "Within the first few weeks"
           ],
           "correctIndex": 0,
           "points": 1,
@@ -74,10 +74,10 @@
         {
           "questionText": "In New Zealand, a business is paid to work on asbestos in a home. What is the home then?",
           "options": [
-            "A workplace for the work",
-            "Outside the reach of WorkSafe",
-            "A public place by law",
-            "Exempt from all the regulations"
+            "A workplace during the work",
+            "A workplace only if rented",
+            "Exempt because it is private",
+            "Covered only by council rules"
           ],
           "correctIndex": 0,
           "points": 1,
@@ -95,10 +95,10 @@
         {
           "questionText": "Which description matches friable asbestos?",
           "options": [
-            "Crumbles by hand pressure",
-            "Any material painted grey",
-            "Only material laid outdoors",
-            "Fibres locked in cement"
+            "Crumbles by hand when dry",
+            "Any sheet that is broken",
+            "Any material that is wet",
+            "Fibres bonded firmly in cement"
           ],
           "correctIndex": 0,
           "points": 1,
@@ -107,17 +107,17 @@
         {
           "questionText": "A fibro eave sheet has been burnt in a house fire. How should you treat it?",
           "options": [
-            "As sound, paint over",
-            "As safe, keep working",
-            "As higher risk, escalate",
-            "As waste, bin it"
+            "As sound, because still fixed",
+            "As safe, because fibres burn",
+            "As higher risk, and escalate",
+            "As ash, for general waste"
           ],
           "correctIndex": 2,
           "points": 1,
           "explanation": "Fire and other damage can break the bond in non-friable material. Treat damaged suspect material as the higher risk and escalate."
         },
         {
-          "questionText": "Australian guidance says homes built before which year are likely to contain asbestos?",
+          "questionText": "Which building year does Australian guidance use as the line for homes likely to contain asbestos?",
           "options": [
             "Before 1970",
             "Before 1960",
@@ -143,9 +143,9 @@
         {
           "questionText": "Which of these is a common location for asbestos in older homes?",
           "options": [
-            "Modern aluminium window frames",
-            "Glass shower screen panels",
-            "Stainless steel kitchen sinks",
+            "Solid hardwood floor boards",
+            "Copper hot water pipes",
+            "Fired clay roof tiles",
             "Eaves and soffit linings"
           ],
           "correctIndex": 3,
@@ -155,10 +155,10 @@
         {
           "questionText": "Why is a building built after the ban a lower risk rather than no risk?",
           "options": [
-            "Fibres decay within years",
-            "Old material can remain",
-            "New buildings are tested",
-            "Bans apply only outdoors"
+            "Fibres lose strength with age",
+            "Old material may still remain",
+            "The ban covered only imports",
+            "Tradespeople still use it legally"
           ],
           "correctIndex": 1,
           "points": 1,
@@ -176,10 +176,10 @@
         {
           "questionText": "A worker breathes in fibres on a job in December 2026 and feels well. When could disease first show?",
           "options": [
-            "Within one week only",
-            "By late 2027 only",
+            "Between 2027 and 2029",
+            "Between 2031 and 2036",
             "Between 2046 and 2056",
-            "Never, feeling well now"
+            "Between 2086 and 2096"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -188,9 +188,9 @@
         {
           "questionText": "Which list names diseases caused by breathing in asbestos fibres?",
           "options": [
-            "Asthma, hay fever, influenza",
-            "Dermatitis, eczema, skin hives",
-            "Tinnitus, vertigo, migraine headaches",
+            "Asthma, silicosis, skin cancer",
+            "Dermatitis, silicosis, occupational asthma",
+            "Bronchitis, silicosis, Legionnaires' disease",
             "Asbestosis, lung cancer, mesothelioma"
           ],
           "correctIndex": 3,
@@ -200,10 +200,10 @@
         {
           "questionText": "Why does the 2003 Australian ban not make a 1978 building safe?",
           "options": [
-            "Fibres decay over time",
-            "It removed only roofs",
-            "It applied only offices",
-            "Old material stays put"
+            "The ban covered only imports",
+            "It applied only to homes",
+            "It covered only friable products",
+            "Material installed earlier can remain"
           ],
           "correctIndex": 3,
           "points": 1,
@@ -212,10 +212,10 @@
         {
           "questionText": "What does New Zealand's 2016 prohibition order ban?",
           "options": [
-            "Owning any building with asbestos",
+            "Owning buildings that contain asbestos",
             "Importing asbestos-containing goods without permit",
-            "Painting over fibre cement sheet",
-            "Selling houses built before 2000"
+            "Removing asbestos without a licence",
+            "Selling homes that contain asbestos"
           ],
           "correctIndex": 1,
           "points": 1,
@@ -236,10 +236,10 @@
         {
           "questionText": "Who must pay for health monitoring for workers exposed to asbestos?",
           "options": [
-            "The worker from their wages",
-            "The client who owns it",
-            "The business that employs them",
-            "The regulator in each state"
+            "The worker, through their wages",
+            "The client who owns premises",
+            "The business that engages them",
+            "The regulator in that state"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -260,7 +260,7 @@
             "Class B removal licence",
             "An asbestos assessor licence",
             "Class A removal licence",
-            "No licence required here"
+            "Any asbestos removal licence"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -270,8 +270,8 @@
           "questionText": "What may a Class B licence holder remove?",
           "options": [
             "Friable asbestos of any size",
-            "Nothing without an assessor present",
-            "Only loose-fill roof insulation material",
+            "Friable asbestos under 10 m²",
+            "Loose-fill insulation in roof spaces",
             "Over 10 m² of non-friable"
           ],
           "correctIndex": 3,
@@ -282,9 +282,9 @@
           "questionText": "Which two methods must never be used on asbestos in Australia or New Zealand?",
           "options": [
             "High-pressure water and compressed air",
-            "Hand tools and damp wiping",
-            "Plastic sheeting and warning signs",
-            "Respirators and long disposable coveralls"
+            "Power tools and stiff brooms",
+            "Low-pressure water and wet rags",
+            "Hand tools and plastic sheeting"
           ],
           "correctIndex": 0,
           "points": 1,
@@ -293,10 +293,10 @@
         {
           "questionText": "How long before licensed removal must the regulator normally be notified?",
           "options": [
-            "At least 30 days",
+            "At least 14 days",
             "At least 1 day",
             "At least 5 days",
-            "No notice needed ever"
+            "At least 30 days"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -305,10 +305,10 @@
         {
           "questionText": "A builder says your crew can remove 8 m² of broken fibro because it is under 10 m². What is right?",
           "options": [
-            "Hose it down well",
-            "Sweep it up first",
-            "Leave it and escalate",
-            "Remove it with care"
+            "Wet it, then remove it",
+            "Remove it wearing a respirator",
+            "Leave it there and escalate",
+            "Let the builder remove it"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -317,10 +317,10 @@
         {
           "questionText": "After licensed removal, when may restoration restart in the affected room?",
           "options": [
-            "After one week passes",
-            "After the client agrees",
-            "After the removalist leaves",
-            "After clearance is given"
+            "After the lab result arrives",
+            "After the client signs approval",
+            "After the removalist leaves site",
+            "After clearance has been given"
           ],
           "correctIndex": 3,
           "points": 1,
@@ -330,7 +330,7 @@
           "questionText": "Under the model WHS Regulations, how often must an asbestos management plan be reviewed at least?",
           "options": [
             "Every ten years",
-            "Never after writing",
+            "Every seven years",
             "Every twenty years",
             "Every five years"
           ],
@@ -342,8 +342,8 @@
           "questionText": "Who may see a workplace's asbestos register?",
           "options": [
             "Only the state WHS regulator",
-            "Only the original building company",
-            "Only the owner of building",
+            "Only the asbestos removalist engaged",
+            "Only the building's registered owner",
             "Workers and businesses working there"
           ],
           "correctIndex": 3,
@@ -353,9 +353,9 @@
         {
           "questionText": "While licensed removal is under way, who controls the removal area?",
           "options": [
-            "The property's neighbours",
-            "The restoration technician",
-            "The insurance company",
+            "The property owner",
+            "The restoration supervisor",
+            "The client's insurer",
             "The licensed removalist"
           ],
           "correctIndex": 3,
@@ -372,12 +372,12 @@
       "attemptsAllowed": 3,
       "questions": [
         {
-          "questionText": "How can you confirm that a material contains asbestos?",
+          "questionText": "What confirms that a material contains asbestos?",
           "options": [
-            "Laboratory analysis of sample",
-            "Scratch it with keys",
-            "Look closely at it",
-            "Check its paint colour"
+            "Laboratory analysis of a sample",
+            "Its age, colour and texture",
+            "A brand name stamped behind",
+            "A close check by supervisor"
           ],
           "correctIndex": 0,
           "points": 1,
@@ -386,10 +386,10 @@
         {
           "questionText": "What should you do first when a suspect sheet snaps during your work?",
           "options": [
-            "Vacuum the floor",
+            "Photograph the sheet",
             "Stop the task",
-            "Finish the cut",
-            "Sweep the pieces"
+            "Dampen the pieces",
+            "Bag the pieces"
           ],
           "correctIndex": 1,
           "points": 1,
@@ -399,9 +399,9 @@
           "questionText": "Why do you switch off air movers near disturbed suspect material?",
           "options": [
             "Moving air spreads fibres",
-            "They dry too fast",
-            "The noise upsets clients",
-            "They use much power"
+            "Warm air weakens sheets",
+            "Fast drying cracks sheets",
+            "Motors can spark fires"
           ],
           "correctIndex": 0,
           "points": 1,
@@ -410,9 +410,9 @@
         {
           "questionText": "After a hailstorm, a homeowner is pressure-cleaning broken fibro off the driveway. What is right?",
           "options": [
-            "Help them finish faster",
-            "Bag it for them",
-            "Lend them more hose",
+            "Switch to compressed air",
+            "Help them bag it",
+            "Suggest a stiff broom",
             "Ask them to stop"
           ],
           "correctIndex": 3,
@@ -422,10 +422,10 @@
         {
           "questionText": "A register covers a block's common property but not the unit you are working in. What does it mean?",
           "options": [
-            "Treat unit materials suspect",
-            "The register is illegal",
-            "Only floors need checking",
-            "The unit is cleared"
+            "Treat unit materials as suspect",
+            "Treat the unit as cleared",
+            "Check only the floor coverings",
+            "Rely on the owner's word"
           ],
           "correctIndex": 0,
           "points": 1,
@@ -447,9 +447,9 @@
           "questionText": "Which step comes straight after stopping when you suspect asbestos was disturbed?",
           "options": [
             "Do not disturb it",
-            "Restart once it settles",
-            "Sweep up the debris",
-            "Vacuum the work area"
+            "Dampen the loose debris",
+            "Vacuum with HEPA filter",
+            "Take a small sample"
           ],
           "correctIndex": 0,
           "points": 1,
@@ -458,8 +458,8 @@
         {
           "questionText": "What does the national agency say disasters can do to bonded asbestos?",
           "options": [
-            "Turn asbestos into cement",
-            "Make fibres completely harmless",
+            "Seal fibres inside permanently",
+            "Burn every fibre away",
             "Wash every fibre away",
             "Loosen previously bonded fibres"
           ],
@@ -468,36 +468,36 @@
           "explanation": "Fires, floods, storms and cyclones can damage asbestos materials and loosen previously bonded fibres."
         },
         {
-          "questionText": "Where must suspect asbestos storm debris never be put?",
+          "questionText": "Where must suspect asbestos storm debris never go?",
           "options": [
-            "Behind a signed barrier",
-            "Away from small children",
-            "Where it first fell",
-            "Household or ordinary skips"
+            "A licensed asbestos landfill",
+            "A designated asbestos skip",
+            "A removalist's sealed vehicle",
+            "An ordinary skip bin"
           ],
           "correctIndex": 3,
           "points": 1,
           "explanation": "Asbestos waste must not go in household bins or ordinary skip bins, and must not be buried on the property."
         },
         {
-          "questionText": "In New Zealand, wet damaged asbestos is less dangerous. What happens as it dries?",
+          "questionText": "WorkSafe New Zealand warns about wet, damaged asbestos. What can happen as it dries?",
           "options": [
-            "It becomes fully bonded",
+            "It bonds together again",
             "Fibres can become airborne",
-            "It sweeps up safely",
-            "It stops being asbestos"
+            "Fibres become too heavy",
+            "It becomes general waste"
           ],
           "correctIndex": 1,
           "points": 1,
           "explanation": "WorkSafe New Zealand notes that fibres can become airborne once damaged asbestos dries."
         },
         {
-          "questionText": "What should you write if a competent person has not tested a material?",
+          "questionText": "What should you write about a suspect material that a competent person has not tested?",
           "options": [
-            "Definitely not asbestos material",
-            "Safe, so work continued",
+            "Not asbestos, looks modern",
+            "Asbestos confirmed by sight",
             "Not sampled, presumed asbestos",
-            "Definitely asbestos, now confirmed"
+            "Low risk, work continued"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -506,10 +506,10 @@
         {
           "questionText": "Who updates a commercial client's asbestos register when your crew finds new suspect material?",
           "options": [
-            "The next trade there",
-            "The client controlling it",
-            "The technician on site",
-            "A regulator site inspector"
+            "The technician who found it",
+            "The person controlling the workplace",
+            "The removalist before starting work",
+            "The regulator after an inspection"
           ],
           "correctIndex": 1,
           "points": 1,
@@ -527,10 +527,10 @@
         {
           "questionText": "Who do you contact first when you find suspect asbestos on a job?",
           "options": [
-            "The client's insurer first",
-            "The local council office",
-            "Your own supervisor first",
-            "A labourer to tidy"
+            "The client's insurer directly",
+            "A licensed asbestos removalist",
+            "Your own company supervisor",
+            "The state WHS regulator"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -552,8 +552,8 @@
           "questionText": "A rule in this course differs from the regulator's current website. Which do you follow?",
           "options": [
             "This course's printed rule",
-            "Whatever the client prefers",
-            "Whichever is quicker today",
+            "The client's own rule",
+            "The older written rule",
             "The regulator's current rule"
           ],
           "correctIndex": 3,
@@ -563,10 +563,10 @@
         {
           "questionText": "A job needs more than 10 m² of non-friable asbestos removed. Which licence does the removalist need?",
           "options": [
-            "No licence is needed here",
+            "Class A and no other",
             "Class B or Class A",
-            "Only an assessor's licence held",
-            "A building licence will do"
+            "Assessor licence on its own",
+            "A trade licence is enough"
           ],
           "correctIndex": 1,
           "points": 1,
@@ -578,7 +578,7 @@
             "Only when first employed there",
             "Every five years or so",
             "At least once a year",
-            "Never, the course covers it"
+            "Only after an asbestos incident"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -608,10 +608,10 @@
         {
           "questionText": "When in doubt about a material, what is the working rule?",
           "options": [
-            "Ask the householder first",
+            "Trust the householder's advice",
             "Presume it is asbestos",
-            "Presume it is safe",
-            "Test it by hand"
+            "Presume it is non-friable",
+            "Judge it by colour"
           ],
           "correctIndex": 1,
           "points": 1,
@@ -620,10 +620,10 @@
         {
           "questionText": "Under the model WHS Regulations, which workplace buildings need an asbestos register?",
           "options": [
-            "Only buildings with tiled roofs",
-            "Built after 1 January 2010",
+            "Only buildings under active renovation",
+            "Built after 31 December 2003",
             "Built before 31 December 2003",
-            "Only buildings over five storeys"
+            "Only buildings with confirmed asbestos"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -654,16 +654,16 @@
           "explanation": "Victoria limits unlicensed removal to 10 m² or less in total and one hour or less of removal time in any seven days."
         },
         {
-          "questionText": "Who carries out clearance inspections after Class A removal?",
+          "questionText": "Under the model WHS Regulations, who carries out clearance inspections after Class A removal?",
           "options": [
             "The property owner themselves",
-            "A licensed asbestos assessor",
+            "An independent licensed assessor",
             "The removalist's own supervisor",
             "The restoration crew leader"
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "A licensed asbestos assessor does the clearance inspection and issues the clearance certificate after Class A work, in both Australia and New Zealand."
+          "explanation": "A licensed asbestos assessor does the clearance inspection and issues the clearance certificate after Class A work, under both the model WHS Regulations and the New Zealand regulations. Victoria has its own rule."
         },
         {
           "questionText": "What must never happen to storm debris that may contain asbestos?",
@@ -690,7 +690,7 @@
           "explanation": "The Asbestos Regulations 2016 set 0.1 respirable fibres per millilitre averaged over any 8-hour period, the same figure as the Australian workplace exposure limit."
         },
         {
-          "questionText": "In Queensland, buildings built before which year need an asbestos register?",
+          "questionText": "What is Queensland's building-year cut-off for an asbestos register?",
           "options": [
             "Before 1970",
             "Before 1950",
@@ -704,10 +704,10 @@
         {
           "questionText": "Before demolishing or refurbishing a pre-2000 New Zealand structure, what must happen?",
           "options": [
-            "The owner signs a waiver",
+            "The council issues a permit",
             "A competent person inspects it",
-            "The council issues a fine",
-            "Workers wet the whole roof"
+            "The owner declares it safe",
+            "The crew strips one wall"
           ],
           "correctIndex": 1,
           "points": 1,

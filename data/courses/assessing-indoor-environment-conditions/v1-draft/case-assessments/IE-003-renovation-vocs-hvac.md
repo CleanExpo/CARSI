@@ -79,7 +79,8 @@ Derived (IEA-176): kitchen **7.7 g/kg** (dew point 10.2 °C); outdoors **6.9 g/k
 **Root causes to act on:** new-product emissions with reduced ventilation; and an unresolved
 combustion-safety question. **Recommendations:** gasfitter (Victoria: a licensed gas plumber)
 services the heater and checks for negative pressure before the next evening use (IEA-157); until
-then, no exhaust fans with the heater (IEA-156); ventilate the kitchen daily (IEA-153); licensed
+then, the heater stays off because people have headaches when it runs (CARSI working rule), and no
+exhaust fans with the heater at any time (IEA-156); ventilate the kitchen daily (IEA-153); licensed
 plumber checks the relocated floor waste; ducted-heating technician reviews the return-air
 position; re-read the TVOC indicator at the same points in 2 weeks. If anyone has symptoms, see a
 doctor; if the CO monitor alarms or anyone feels unwell with the heater on, everyone into fresh
@@ -107,8 +108,8 @@ air and call 000 (IEA-164).
 | CO alarm or anyone unwell with the heater on | 000 (Australia), 111 (NZ); fresh air first | IEA-164 |
 
 **Stop rule:** if the personal CO monitor alarms at any point, stop, get everyone into fresh air,
-turn the appliance off only if it is safe, and do not resume until a qualified person has checked
-it (course stop-and-escalate card).
+turn the appliance off only if it is safe on the way out, and do not go back in until emergency
+services or a licensed gasfitter says it is safe (course stop-and-escalate card).
 
 ## 6. Occupational extension — benzene, date-scoped (workplace only)
 

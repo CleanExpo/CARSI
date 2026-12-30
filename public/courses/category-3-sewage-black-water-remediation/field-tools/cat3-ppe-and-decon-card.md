@@ -14,7 +14,7 @@
 | Feet | Waterproof boots that can be cleaned, or overboots | |
 | Cuts | Waterproof dressing before you start | |
 
-**Fit testing:** Australia — before first use, for each new make, model or size, after a facial change, and repeated regularly by risk assessment (at least once a year in NSW; every one or two years in SA; CARSI practice is yearly) (SafeWork SA, SafeWork NSW, WorkSafe Victoria). New Zealand — at first issue, then at least yearly or after a significant facial change (WorkSafe NZ). **Beard or stubble?** Use a respirator that does not rely on a face seal, such as a hood-type powered respirator. A dust mask is not a fitted respirator.
+**Fit testing:** Australia — before first use, for each new make, model or size, after a facial change, and repeated regularly by risk assessment (at least once a year in NSW; every one or two years in SA; CARSI practice is yearly) (SafeWork SA, SafeWork NSW, WorkSafe Victoria). New Zealand — at first issue, then at least yearly or after a significant facial change (WorkSafe NZ). **Beard or stubble?** Use a respirator that does not rely on a face seal, such as a hood-type powered respirator. A dust mask is not a fitted respirator. **P2 stops particles, not gases or vapours.** Sewer gas or chemical fumes suspected: get out and stay out.
 
 ## Three zones
 
@@ -29,7 +29,9 @@ DIRTY (work area) → TRANSITION (sheeting, bags, wash station) → CLEAN (rest 
 - [ ] 5. Goggles, then respirator, by the straps
 - [ ] 6. Inner gloves off last
 - [ ] 7. Wash hands and face with soap and water
-- [ ] 8. Bag sealed, out the controlled route
+- [ ] 8. PPE bag sealed, out the controlled route
+
+Strip-out waste is bagged where it comes out, inside the work area, then goes in a second clean bag here.
 
 **Never** eat, drink, smoke or vape in the work area or in work clothes. **Cut through a glove, splash to eyes or mouth?** Stop, decontaminate, wash, seek medical advice the same day, record it and tell your supervisor.
 

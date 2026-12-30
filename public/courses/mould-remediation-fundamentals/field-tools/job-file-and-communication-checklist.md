@@ -23,7 +23,7 @@
 - [ ] Drying log (°C, %RH, g/kg) and material readings vs reference
 - [ ] Verification (before the containment came down)
 - [ ] Communication log and approvals (below)
-- [ ] Quotes and invoices in AUD with 10% GST shown
+- [ ] Quotes and invoices in AUD with 10% GST shown (New Zealand: NZD with 15% GST)
 
 ## 3. "Not recorded" register (honest gaps — never invent readings)
 
@@ -41,6 +41,6 @@ No health advice: anyone unwell or worried is referred to their GP (000 in an em
 
 ## 5. Approvals register (scope and variations, in writing before the work)
 
-| Date | Change | Area (m²) | Price ex GST | GST | Total inc GST (AUD) | Approved by |
+| Date | Change | Area (m²) | Price ex GST | GST | Total inc GST (AUD or NZD) | Approved by |
 | --- | --- | --- | --- | --- | --- | --- |
 | | | | | | | |

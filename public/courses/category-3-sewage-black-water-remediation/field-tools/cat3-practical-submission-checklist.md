@@ -11,7 +11,7 @@ Five criteria, 20 points each, pass at 80 points. Use these headings.
 | 2 Risk assessment and the law | Six-point hazard walk; controls top-down; 230 V isolation and RCD; asbestos assumption for the building age and country; SWMS (AU) or NZ record; notification steps | [ ] |
 | 3 PPE and decontamination | PPE by route; fit test and fit check for the job's country; beard option; three zones; removal order | [ ] |
 | 4 Containment, removal, cleaning and waste | Containment and HVAC; AFD m³/h sum; removal with areas and reasons; product record; wastewater route with approval or docket; solid-waste dockets | [ ] |
-| 5 Drying, clearance and the file | Drying after verified cleaning; mould rule; 230 V budget per 10 A circuit; clearance evidence; plain-English handover; consumer guarantee; AUD invoice with GST | [ ] |
+| 5 Drying, clearance and the file | Drying after verified cleaning; mould rule; 230 V budget per 10 A circuit; clearance evidence; plain-English handover; consumer guarantee; invoice with GST (AUD, or New Zealand GST for a NZ job) | [ ] |
 
 ## Before you submit
 

@@ -37,12 +37,12 @@
           "sourceRef": "Module 1 - Your WHS duties: current SDS, the chemicals register and labelling"
         },
         {
-          "questionText": "You decant a floor stripper from its drum into a spray bottle for the day's work. What must you do?",
+          "questionText": "You decant a floor stripper from its drum into a bucket for the day's work. What must you do about labels?",
           "options": [
-            "Nothing - only the original drum needs a label",
-            "Correctly label the decanted spray bottle as well",
-            "Add it to a manifest",
-            "Dispose of it the same day so no label is needed"
+            "Nothing, because the original drum already has a label",
+            "Correctly label the bucket as well as the drum",
+            "Label the bucket only if you store it overnight",
+            "Label the bucket only if another worker uses it"
           ],
           "correctIndex": 1,
           "points": 1,
@@ -121,7 +121,7 @@
           "sourceRef": "Module 4 - Sealing and finishing: cure and re-entry come from the SDS/TDS"
         },
         {
-          "questionText": "Which standard is the correct basis to verify slip resistance of a finished, in-service floor after sealing?",
+          "questionText": "In Australia, which standard is the correct basis to verify slip resistance of a finished, in-service floor after sealing?",
           "options": [
             "AS 4586:2013, which classifies new surfaces before installation",
             "AS 4663:2013, which measures existing surfaces in service",
@@ -136,9 +136,9 @@
           "questionText": "Before discharging pressure-washing wash water (trade wastewater) to the sewer, you must:",
           "options": [
             "Dilute it with clean water until it looks clear",
-            "Have prior written approval - a trade-waste agreement - from the water authority",
-            "Notify the school after the job is done",
-            "Nothing - the sewer accepts any liquid waste"
+            "Have prior written trade-waste approval",
+            "Tell the school once the job is finished",
+            "Check that the detergent is biodegradable"
           ],
           "correctIndex": 1,
           "points": 1,

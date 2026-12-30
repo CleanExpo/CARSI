@@ -22,6 +22,11 @@ Draw the contaminated zone, the transition zone and the clean zone, with arrows 
 | | | | | | |
 | | | | | | |
 
+Before any cut or lift:
+
+- [ ] Sharps search finished
+- [ ] Asbestos check cleared for every layer to be disturbed
+
 Cut-out = visible stain plus the margin your procedure sets on each side. Check the floor beneath before setting the boundary.
 
 ## 3. Clean, then disinfect
@@ -32,7 +37,7 @@ Cut-out = visible stain plus the margin your procedure sets on each side. Check 
 
 Concentrate (mL) = dilution (mL per L) x water (L). Example: 20 mL per L x 5 L = 100 mL.
 
-- [ ] Cleaned before disinfecting (high to low, clean to dirty)
+- [ ] Cleaned before disinfecting (high to low, clean to dirty) and detergent rinsed off
 - [ ] Surface kept wet for the full contact time, worked in sections
 - [ ] No products mixed
 - [ ] AU: specific claim (for example against viruses) checked on the ARTG

@@ -11,6 +11,8 @@
 
 **Check every time:** roof space, wall cavities, stairwells and risers, ductwork and outlets, adjoining units (strata and terraces need their own owner's authority), the tops of door openings, around downlights.
 
+**Before you look:** make-safe finished and the electrician has confirmed the power is off. Look into a roof space from the hatch. Do not open walls, floors, ducts or electrical cupboards. Nobody goes into a roof space or under a floor alone: a competent person decides what must be in place, and a trained standby person stays outside. The standby person does not go in to attempt a rescue.
+
 ## Boundary sketch
 
 Draw the plan on a grid (1 square = 1 m). Mark:

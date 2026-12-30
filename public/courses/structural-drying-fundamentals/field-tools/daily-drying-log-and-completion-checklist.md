@@ -18,7 +18,7 @@
 - Air dry, material static → bound or covered water: add heat, focus airflow, or open it up (asbestos check first).
 - Surface below dew point → condensation: lower g/kg or warm the surface.
 
-## If someone is hurt
+## If someone is hurt: get emergency help first
 
 - New Zealand: notify WorkSafe as soon as possible after a notifiable event; a death is reported immediately on 0800 030 040.
 - Australia: follow your state or territory WHS regulator's notification process.
@@ -35,7 +35,7 @@
 - [ ] Dated photos
 - [ ] **Final readings: every mapped point at its reference**
 - [ ] Plain-English owner summary: what was wet, what was done, how dryness was proved
-- [ ] Invoice in local currency with GST shown (Australia: GST 10 %)
+- [ ] Invoice in local currency with GST shown (GST: Australia 10 %, New Zealand 15 %)
 
 Consumers are protected in both countries: services carried out with due care and skill (Australian Consumer Law) and with reasonable care and skill (Consumer Guarantees Act 1993, New Zealand). The file is how you show it.
 

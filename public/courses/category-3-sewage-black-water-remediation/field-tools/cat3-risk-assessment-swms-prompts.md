@@ -8,11 +8,13 @@
 | # | Check | Control (top of the hierarchy first) | Stop and escalate if… |
 | --- | --- | --- | --- |
 | 1 | Look: source, depth, who is inside | Do not wade in | Source still running and cannot be stopped |
-| 2 | Power | Keep out until the supply is off and a licensed electrician confirms it; RCD on every lead; leads tested and tagged (AS/NZS 3760) | Board or fittings under water: licensed electrician |
-| 3 | Structure and slips | Keep out of the drop zone of wet ceilings; manage silt and leads | Sagging ceiling or soft floor: structural engineer |
-| 4 | Asbestos | AU: assume if built or renovated before 31 December 2003 (national ban); most likely if before 1990. NZ: before 2000. Do not break it | Suspect material: licensed assessor |
-| 5 | Confined spaces | Pits, sewers, tanks, tight subfloors: hydrogen sulphide, low oxygen | Entry needed: confined-space-trained crew only |
+| 2 | Power | Keep out until the supply is off and a licensed electrician confirms it, solar and batteries included; RCD on every lead; leads tested and tagged (AS/NZS 3760) | Board or fittings under water: licensed electrician |
+| 3 | Structure and slips | Keep out of the drop zone of wet ceilings; manage silt and leads | Sagging ceiling or soft floor: builder or structural engineer. Do not prop, poke or drain it |
+| 4 | Asbestos | AU: assume if built or renovated before 31 December 2003 (national ban); most likely if before 1990. NZ: before 2000. Do not cut, drill, sand, lift or sample it | Suspect material: licensed assessor |
+| 5 | Confined spaces | Pits, sewers, tanks, tight subfloors, flooded basements: hydrogen sulphide, low oxygen. A competent person decides if it is a confined space and what must be in place. Nobody enters alone. Trained standby person outside. The standby person does not go in to attempt a rescue. | It is a confined space: confined-space-trained crew only |
 | 6 | People | Vulnerable occupants out; children and pets away | Cannot clear the area |
+
+**Leaking, damaged or unlabelled chemical container?** Keep everyone out until a competent person has assessed the area. Do not go in to put up barriers.
 
 ## Paperwork
 

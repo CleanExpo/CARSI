@@ -34,6 +34,8 @@ The quiz tests these regulator positions. Apply them in your answers.
   fans at the same time as the heater. A heater service by a licensed gasfitter (gas plumber)
   includes a negative-pressure check. A CO alarm is a back-up, not a substitute for servicing.
   Source: Energy Safe Victoria, *Negative pressure environments* (energysafe.vic.gov.au).
+- **CARSI working rule for this case.** People have headaches when the heater runs, so advise them to
+  leave the heater off until a licensed gasfitter has tested it.
 - **Spillage testing is gas work.** Negative-pressure and carbon monoxide spillage testing is gas
   service work, guided for gasfitters by Energy Safe Victoria. You do not run the heater with the
   fans on to test it yourself: you refer it. Source: Energy Safe Victoria, *GIS 38: Testing for

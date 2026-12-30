@@ -5,13 +5,14 @@
 
 ## 1. Make safe (before any equipment)
 
-- [ ] Power to wet areas isolated; switchboard checked for which circuits feed the wet rooms
-- [ ] Water source found and stopped
-- [ ] Ceiling linings checked for sagging before anyone works under them
+- [ ] Licensed electrician has isolated power to wet areas and confirmed it is off, and has been told about any solar panels or batteries and made them safe. **Nobody goes in before this.**
+- [ ] Where the water seems to come from is recorded; plumber called if it is still running or not known
+- [ ] Ceiling linings checked from the doorway. If sagging: keep out from under and call a builder
+- [ ] Flooded basement or underfloor: a competent person has checked the structure, decided whether it is a confined space and set what must be in place. Nobody enters alone. A trained standby person stays outside. The standby person does not go in to attempt a rescue.
 - [ ] Hazards noted: electrical, slip, structural, biological, chemical
 - [ ] Duty holder recorded (the business, as PCBU — Australia: WHS laws, or OHS Act 2004 in Victoria; New Zealand: HSWA 2015)
 
-## 2. Asbestos check (before any cutting, lifting or drilling)
+## 2. Asbestos check (before any cutting, sanding, lifting, drilling or pin readings in older materials)
 
 | Question | Answer |
 | --- | --- |
@@ -19,9 +20,9 @@
 | Australia: built or renovated before 31 December 2003 (national ban)? Before 1990 = most likely | Yes / No |
 | New Zealand: built or renovated before 2000? | Yes / No |
 | Suspect materials (textured ceilings, older linings, vinyl, underlay) | |
-| Sample taken / results due | |
+| Competent person booked to assess and sample / results due | |
 
-If yes or unsure: **do not cut.** Treat suspect material as asbestos until results return. You cannot tell by looking. Above 10 m² of non-friable asbestos needs a licensed removalist in both countries; in the ACT, homeowners and tradespeople may not remove any amount.
+If yes or unsure: **do not cut.** Treat suspect material as asbestos until results return. You cannot tell by looking. CARSI working rule: technicians do not remove any amount; call a licensed asbestos removalist. By law, removing more than 10 m² of non-friable asbestos needs a licence in both countries; in the ACT, homeowners and tradespeople may not remove any amount.
 
 ## 3. Size the loss (m²)
 

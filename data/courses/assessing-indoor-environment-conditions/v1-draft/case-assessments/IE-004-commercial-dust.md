@@ -73,7 +73,9 @@ Readings (illustrative):
 5. **Why did nobody stop it?** The site had no person checking hazardous materials before cutting.
    That is the fixable cause: the PCBU's planning and supervision.
 
-**Stop and refer, in this order:** (1) stop the fibre-cement cutting and keep people away; refer to
+**Stop and refer, in this order:** (1) stop the fibre-cement cutting, keep people away (including from the dusty part of the pharmacy), do
+not sweep or vacuum the dust, and ask the property manager to switch off the shared air
+conditioning at its control; refer to
 a licensed asbestos assessor or competent person; if confirmed non-friable, 14.4 m² is more than
 10 m², so a class B (or class A) removalist does it in Queensland (IEA-187, IEA-188); (2) stop dry
 grinding and dry sanding until controls are in place; (3) the PCBU engages an occupational

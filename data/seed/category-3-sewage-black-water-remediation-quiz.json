@@ -28,8 +28,8 @@
           "options": [
             "Call Category 3 and record why",
             "Call Category 2 to save time",
-            "Average them and call it 2.5",
-            "Wait a week and look again"
+            "Leave it open until lab results",
+            "Ask the owner which it is"
           ],
           "correctIndex": 0,
           "points": 1,
@@ -38,9 +38,9 @@
         {
           "questionText": "Why does the category matter more than the volume of water?",
           "options": [
-            "It sets the price per litre",
+            "It sets the insurer’s excess amount",
             "It decides only the drying time",
-            "It names the insurer to call",
+            "It decides only the waste docket",
             "It decides the method and PPE"
           ],
           "correctIndex": 3,
@@ -50,10 +50,10 @@
         {
           "questionText": "How do leptospirosis bacteria get into the body?",
           "options": [
-            "Only by drinking treated town tap water",
+            "Only by breathing in dried silt dust",
             "Through cuts, open wounds, eyes, nose, mouth",
-            "Only through intact and completely dry skin",
-            "Only by touching clean and dry timber"
+            "Only by eating food left in floodwater",
+            "Only through bites from rats or mice"
           ],
           "correctIndex": 1,
           "points": 1,
@@ -63,9 +63,9 @@
           "questionText": "Which vaccines does the Australian Immunisation Handbook recommend for workers in regular contact with untreated sewage?",
           "options": [
             "Hepatitis A and tetanus",
-            "Influenza and chickenpox only",
-            "Measles and rubella only",
-            "No vaccine is recommended"
+            "Influenza and measles only",
+            "Typhoid and rabies only",
+            "None, if PPE fits"
           ],
           "correctIndex": 0,
           "points": 1,
@@ -98,7 +98,7 @@
             "The homeowner",
             "The PCBU",
             "The insurer",
-            "The apprentice"
+            "The supervisor"
           ],
           "correctIndex": 1,
           "points": 1,
@@ -109,7 +109,7 @@
           "options": [
             "Only after an incident has happened",
             "Only when an insurer requests it",
-            "Never, as it is optional paperwork",
+            "Only when several trades share site",
             "Before any high-risk construction work starts"
           ],
           "correctIndex": 3,
@@ -117,16 +117,16 @@
           "explanation": "A SWMS must be prepared before high-risk construction work starts. Triggers on Category 3 jobs include disturbing asbestos, confined spaces, energised electrical work and contaminated atmospheres."
         },
         {
-          "questionText": "A technician develops a serious infection after sewage work. In New Zealand, what must the PCBU do?",
+          "questionText": "A technician develops a serious infection that sewage work significantly contributed to. In New Zealand, what must the PCBU do?",
           "options": [
             "Notify WorkSafe as soon as possible",
-            "Wait for the worker to complain",
+            "Notify WorkSafe at the year’s end",
             "Tell the insurer but not WorkSafe",
             "Nothing, because infections are not notifiable"
           ],
           "correctIndex": 0,
           "points": 1,
-          "explanation": "HSWA section 23 includes a serious infection that work significantly contributed to, including contact with human bodily substances. The PCBU notifies WorkSafe as soon as possible and keeps a record for five years."
+          "explanation": "HSWA section 23 includes a serious infection that work significantly contributed to, including contact with human bodily substances. The PCBU notifies WorkSafe as soon as possible and keeps a record for at least five years."
         },
         {
           "questionText": "A Christchurch house was built in 1994. What is the asbestos assumption before cutting linings?",
@@ -134,7 +134,7 @@
             "No asbestos after 1990 in NZ",
             "Asbestos only in the roof sheets",
             "Assume asbestos until it is checked",
-            "Asbestos does not matter when wet"
+            "Wet linings are safe to cut"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -145,12 +145,12 @@
           "options": [
             "It is too small to enter",
             "It can hold hydrogen sulphide gas",
-            "It usually sits above the ground",
-            "It holds only clean rainwater now"
+            "It is always full of water",
+            "It has no lighting or power"
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "Safe Work Australia’s confined-spaces code lists hydrogen sulphide build-up in sewers and pits, and methane displacing oxygen. Entry needs a trained crew, not a torch and good intentions."
+          "explanation": "Safe Work Australia’s confined-spaces code lists hydrogen sulphide build-up in sewers and pits, and methane displacing oxygen. A competent person decides whether a space is a confined space, and nobody enters alone."
         },
         {
           "questionText": "A wet ceiling stain is 3.0 m × 2.4 m holding 10 mm of water. About how much does that water weigh?",
@@ -178,7 +178,7 @@
           "options": [
             "A tight-fitting half-face respirator",
             "A disposable dust mask",
-            "No respirator worn whatsoever",
+            "A disposable P2 respirator",
             "A hood-type powered respirator"
           ],
           "correctIndex": 3,
@@ -203,7 +203,7 @@
             "Test is formal; check is every wear",
             "The two are exactly the same thing",
             "Check is done once a year only",
-            "Test applies only to disposable dust masks"
+            "Test is self-done; check needs a tester"
           ],
           "correctIndex": 0,
           "points": 1,
@@ -212,10 +212,10 @@
         {
           "questionText": "A technician has a cut on his knuckle. What happens before he starts?",
           "options": [
-            "Leave it open to air dry",
+            "Put two gloves on over it",
             "Dab on sanitiser and then start",
             "Cover it with a waterproof dressing",
-            "Work gloveless so he can watch"
+            "Wrap it in a dry tissue"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -234,16 +234,16 @@
           "explanation": "Inner gloves come off last so your bare hands never touch the contaminated outside of the coverall, respirator or boots. Then wash hands and face."
         },
         {
-          "questionText": "Where is strip-out waste bagged and sealed?",
+          "questionText": "Where is strip-out waste first bagged or wrapped?",
           "options": [
-            "In the van, on the drive back home",
-            "In the transition zone, before the clean area",
-            "On the lounge carpet, to sort out later",
-            "At the tip, just before it is tipped"
+            "In the van, before the drive to depot",
+            "Where it comes out, inside the work area",
+            "On clean sheeting, just outside the front door",
+            "At the tip, just before it is unloaded"
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "Waste is bagged where it comes out and sealed in the transition zone, then taken out by the controlled route. Nothing contaminated crosses into the clean area unbagged."
+          "explanation": "Bag or wrap it where it comes out. It goes into a second clean bag in the transition zone, then out by the controlled route. Nothing contaminated crosses into the clean area unbagged."
         }
       ]
     },
@@ -258,9 +258,9 @@
           "questionText": "Why is containment set up before the carpet is pulled up?",
           "options": [
             "Disturbance spreads it through the house",
-            "The carpet rolls up more easily",
-            "It stops the owner watching work",
-            "Containment is only for mould jobs"
+            "It helps the carpet dry faster",
+            "It replaces the need for PPE",
+            "It keeps the extractor hose clean"
           ],
           "correctIndex": 0,
           "points": 1,
@@ -270,9 +270,9 @@
           "questionText": "How can you see that negative pressure is working?",
           "options": [
             "The AFD sounds louder than it did",
-            "The room smells more strongly than before",
+            "Doorway sheeting bows towards the clean side",
             "Doorway sheeting bows into the work area",
-            "The windows fog up on the outside"
+            "Doorway sheeting hangs straight and quite still"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -305,10 +305,10 @@
         {
           "questionText": "Why is a surface cleaned before it is disinfected?",
           "options": [
-            "Cleaning makes disinfectant smell nicer",
+            "Cleaning shortens the contact time",
             "Disinfectant cannot work through dirt",
             "Disinfecting first damages the floor",
-            "It only suits the photographs"
+            "Detergent makes the disinfectant stronger"
           ],
           "correctIndex": 1,
           "points": 1,
@@ -354,9 +354,9 @@
           "questionText": "What do you record for each disinfectant used?",
           "options": [
             "Product, approval, dilution, contact time, area",
-            "Only the price and bottle colour",
-            "Only the product brand name shown",
-            "Nothing at all unless someone asks"
+            "Only the product name and price",
+            "Only the dilution and the area",
+            "Only what the insurer asks for"
           ],
           "correctIndex": 0,
           "points": 1,
@@ -413,7 +413,7 @@
             "The restoration technician already on site",
             "An authorised drainlayer or licensed plumber",
             "The loss adjuster for the insurer",
-            "Any labourer with a good shovel"
+            "Any builder already on the job"
           ],
           "correctIndex": 1,
           "points": 1,
@@ -423,13 +423,13 @@
           "questionText": "A grey fibrous backing is found under old vinyl in a 1960s house. What happens to it?",
           "options": [
             "Stop work and call a licensed assessor",
-            "Put it in the general skip too",
-            "Snap it up and bag it quickly",
-            "Leave it there for the next owner"
+            "Double-bag it and use the general skip",
+            "Lift it whole, then have it tested",
+            "Cover it up and keep working there"
           ],
           "correctIndex": 0,
           "points": 1,
-          "explanation": "Treat it as asbestos until checked. You cannot tell by looking, and in Australia removal is licensed work (any friable asbestos, more than 10 m2 of non-friable, or any amount in the ACT). It never goes in the general skip."
+          "explanation": "Stop work in that room, keep everyone out and treat it as asbestos until checked. You cannot tell by looking, and in Australia removal is licensed work (any friable asbestos, more than 10 m2 of non-friable, or any amount in the ACT). It never goes in the general skip."
         },
         {
           "questionText": "About 400 L of wastewater is extracted with a 45 L recovery tank. How many tank-loads is that?",
@@ -457,7 +457,7 @@
           "options": [
             "Before anything is removed",
             "As the crew arrives",
-            "Whenever the insurer asks",
+            "Once extraction is finished",
             "After cleaning is verified"
           ],
           "correctIndex": 3,
@@ -481,12 +481,12 @@
           "options": [
             "No, 11.5 A, so split them",
             "Yes, 230 V allows any load",
-            "Yes, the RCD stops any overload",
-            "No, dehumidifiers each need 400 V"
+            "Yes, if the RCD is working",
+            "No, AFDs need their own generator"
           ],
           "correctIndex": 0,
           "points": 1,
-          "explanation": "4.5 + 4.5 + 2.5 = 11.5 A, more than a 10 A circuit carries; the breaker would trip. Split the load across two circuits, each run through an RCD."
+          "explanation": "4.5 + 4.5 + 2.5 = 11.5 A, more than the 10 A planned for one circuit. Split the load across two circuits, each run through an RCD."
         },
         {
           "questionText": "Why does Queensland Health advise against dry brushing mould?",
@@ -494,7 +494,7 @@
             "It is too slow for big jobs",
             "It damages the paint finish on plasterboard",
             "It can release spores into the air",
-            "It uses far too much detergent overall"
+            "It pushes stains deeper into the wall"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -529,7 +529,7 @@
           "options": [
             "They are more likely to be accepted",
             "They take much less time to type",
-            "Insurers ban all notes made at home",
+            "They do not need to be signed",
             "They never need any photographs at all"
           ],
           "correctIndex": 0,
@@ -551,9 +551,9 @@
         {
           "questionText": "What is a common reason a practical submission is sent back?",
           "options": [
-            "The file runs to more than ten pages",
+            "The file exceeds ten pages long",
             "No reason given for the category",
-            "Photos were taken on a phone camera",
+            "Photos were taken on a phone",
             "Every sum shows its working units"
           ],
           "correctIndex": 1,
@@ -563,10 +563,10 @@
         {
           "questionText": "A switchboard in a flooded house may have been under water. What do you do?",
           "options": [
-            "Switch it back on to test it",
+            "Switch it off yourself quickly",
             "Stay away and warn others",
-            "Dry it with an air mover",
-            "Spray it with disinfectant"
+            "Dry it with air movers",
+            "Open it and look inside"
           ],
           "correctIndex": 1,
           "points": 1,
@@ -576,9 +576,9 @@
           "questionText": "Your dehumidifiers sat in a flooded shed overnight. Before use they are:",
           "options": [
             "Taken out of service and checked",
-            "Run on full power to dry them",
-            "Used, as long as they still start",
-            "Wiped and plugged straight in"
+            "Run for an hour to dry",
+            "Used, as long as they start",
+            "Wiped down and plugged straight in"
           ],
           "correctIndex": 0,
           "points": 1,
@@ -587,21 +587,21 @@
         {
           "questionText": "The street has no mains power. How do you run equipment from a generator?",
           "options": [
-            "Back-feed it through a power point",
-            "Wire it to the meter box yourself",
+            "Back-feed it through a socket",
+            "Wire it to the meterbox",
             "Use the generator's own outlets",
-            "Join it to a neighbour's circuit"
+            "Join it to neighbouring circuits"
           ],
           "correctIndex": 2,
           "points": 1,
-          "explanation": "WorkSafe Queensland warns never to connect a generator to a house using a power point or any other connection point."
+          "explanation": "WorkSafe Queensland warns never to connect a generator to a house using a power point or any other connection point. Keep the generator outside, because its exhaust can kill."
         },
         {
           "questionText": "Why does a full Category 3 ensemble raise heat risk?",
           "options": [
-            "It reflects too much sunlight",
-            "It makes workers drink less water",
-            "It slows down every air mover",
+            "It makes workers drink far too often",
+            "It stops the work area airflow completely",
+            "It raises the temperature of the room",
             "It traps heat close to the body"
           ],
           "correctIndex": 3,
@@ -611,29 +611,29 @@
         {
           "questionText": "A technician is overheating inside the containment. What is the safe response?",
           "options": [
-            "Take the coverall off where they stand",
+            "Take the coverall off right where they stand",
             "Exit via decon to a cool, clean area",
-            "Keep working until the task is done",
-            "Pour cold water over the respirator"
+            "Keep working until the current task is done",
+            "Lift the respirator and breathe for a minute"
           ],
           "correctIndex": 1,
           "points": 1,
           "explanation": "Removing PPE in the dirty zone exposes the worker. Exit through the transition zone and rest in a cool, clean area."
         },
         {
-          "questionText": "Safe Work Australia says a business must deal with fatigue risk how?",
+          "questionText": "How does Safe Work Australia say a business must deal with fatigue?",
           "options": [
-            "Only after an incident is reported",
-            "By paying overtime for long shifts",
-            "Eliminate or minimise it",
-            "Leave it to each worker to judge"
+            "Act only after an incident",
+            "Pay overtime for long shifts",
+            "Eliminate or minimise the risk",
+            "Leave workers to judge it"
           ],
           "correctIndex": 2,
           "points": 1,
           "explanation": "A business must eliminate or minimise the risk of fatigue, so far as is reasonably practicable."
         },
         {
-          "questionText": "Six homes total 271 m2. At 0.5 person-hours (labour-hours) per m2, a crew of four on 8-hour days needs about:",
+          "questionText": "Six homes total 271 m2. At 0.5 person-hours (labour-hours) per m2, a crew of four, each doing 8 hours of work a day, needs about:",
           "options": [
             "5 working days",
             "1 working day",
@@ -647,8 +647,8 @@
         {
           "questionText": "A neighbour's storm pile with broken fibro sheets is next to your skip. You:",
           "options": [
-            "Add it, since it is all flood waste",
-            "Wet it and bag it with the carpet underlay",
+            "Add it, as it is flood waste",
+            "Wet it and bag it with underlay",
             "Break it smaller to save skip space",
             "Keep it out for a licensed removalist"
           ],
@@ -660,21 +660,21 @@
           "questionText": "An occupant who is unwell asks if it is safe to stay in the back bedroom. You:",
           "options": [
             "Say yes, the containment keeps it safe",
-            "Explain the work, suggest their GP",
-            "Tell them to take an antibiotic",
-            "Say no, and that they must move out"
+            "Advise staying elsewhere and asking their GP",
+            "Say yes, if they wear a mask",
+            "Say it is the insurer’s decision alone"
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "You are not their doctor. Explain what the work involves and how long, and refer health questions to their own doctor."
+          "explanation": "People at higher risk are advised to stay elsewhere until the rooms are cleared. You are not their doctor, so explain the work and refer health questions to their own doctor."
         },
         {
           "questionText": "Which belongings do health authorities say to discard after floodwater contact?",
           "options": [
-            "Food, soft toys and wooden boards",
-            "Glass jars and metal cutlery",
-            "Hard plastic toys after a quick wipe",
-            "Any item the insurer has not listed"
+            "Food, soft plastic toys, wooden boards",
+            "Glass jars, metal cutlery, glazed plates",
+            "Steel pots, glass bowls, metal trays",
+            "Only items the insurer has listed"
           ],
           "correctIndex": 0,
           "points": 1,
@@ -683,9 +683,9 @@
         {
           "questionText": "Before contaminated belongings go in the skip, you:",
           "options": [
-            "Throw them all out quickly to save time",
-            "Let the owner sort them by hand",
-            "Wait for the insurer to collect them",
+            "Get verbal consent and proceed",
+            "Let the owner sort them",
+            "Wait for insurers to collect",
             "Photograph, list, get written consent"
           ],
           "correctIndex": 3,
@@ -718,7 +718,7 @@
           "options": [
             "A burst cold-water pipe",
             "A septic tank overflowing",
-            "A leaking rainwater tank",
+            "A leaking kitchen tap",
             "An overflowing clean bath"
           ],
           "correctIndex": 1,
@@ -730,7 +730,7 @@
           "options": [
             "As clean because it came from rain",
             "As grey water for the first week",
-            "As safe once the sun comes out",
+            "As safe once the mud has settled",
             "As contaminated with sewage and with chemicals"
           ],
           "correctIndex": 3,
@@ -766,7 +766,7 @@
           "options": [
             "Any cold caught at home over winter",
             "One from contact with human body substances",
-            "Only infections that a doctor diagnosed overseas",
+            "Only one that needs a hospital stay",
             "None, because only injuries are ever notifiable"
           ],
           "correctIndex": 1,
@@ -776,7 +776,7 @@
         {
           "questionText": "Which job feature is a high-risk construction work trigger for a SWMS in Australia?",
           "options": [
-            "Work done on a weekday",
+            "Work that runs past dark",
             "Work for a residential client",
             "Work under a fixed quote",
             "Work likely to disturb asbestos"
@@ -803,7 +803,7 @@
             "240 V at 60 Hz",
             "400 V at 60 Hz",
             "230 V at 50 Hz",
-            "24 V at 50 Hz"
+            "230 V at 60 Hz"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -814,7 +814,7 @@
           "options": [
             "Once, before first use, and never again",
             "First use, new model, face change, regularly",
-            "Only when it starts to feel loose on the face",
+            "Only when it starts to feel loose",
             "Every five years, booked by the wearer"
           ],
           "correctIndex": 1,
@@ -836,14 +836,14 @@
         {
           "questionText": "Why is the HVAC return in the work area switched off and sealed?",
           "options": [
-            "It draws too much power, 230 V",
+            "It would overload the power circuit there",
             "It makes the work area too cold",
             "It interferes with the moisture meter readings",
             "It would spread contamination through the ducts"
           ],
           "correctIndex": 3,
           "points": 1,
-          "explanation": "A return grille in the work area draws contaminated air through the ducted system and into the rest of the building. Seal it and switch it off before disturbance."
+          "explanation": "A return grille in the work area draws contaminated air through the ducted system and into the rest of the building. Switch it off at the controller and seal it before disturbance."
         },
         {
           "questionText": "Which material is usually cleaned, disinfected and kept?",
@@ -886,7 +886,7 @@
           "options": [
             "The stormwater grate on the street",
             "The garden bed beside the house",
-            "The street gutter late at night",
+            "The street gutter, if well diluted",
             "A liquid-waste contractor with a docket"
           ],
           "correctIndex": 3,

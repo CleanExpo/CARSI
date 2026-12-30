@@ -9,9 +9,9 @@ Job address: ______________________   Date: ____/____/______   Supervisor: _____
 - [ ] Plan of the area with a reading grid and the dry reference location.
 - [ ] Thermal suspects listed and each one confirmed or ruled out with a moisture meter.
 - [ ] Likely water paths noted: studs, bottom plates, weep holes, joists, subfloor.
-- [ ] Asbestos register checked or material identified before any opening (buildings before 2004).
+- [ ] Asbestos register checked or material identified by a competent person before any opening, sampling or lifting (buildings before 2004). Wiring confirmed dead by a licensed electrician.
 - [ ] Each opening: number, location, size (mm), source control used (HEPA at the cut, film barrier), borescope finding, photo, sealed.
-- [ ] Subfloor and roof void inspected where safe to enter: access, findings, photos.
+- [ ] Subfloor and roof void: camera from the hatch first. Before entry: power confirmed off, asbestos and structure checked, confined space decision made, nobody alone, trained standby person outside. The standby person does not go in to attempt a rescue.
 - [ ] Structural signs: soft timber, sagging, crushed bearers, fruiting bodies. Probe results.
 - [ ] Load-bearing member possibly compromised: work stopped on it, structural engineer engaged (name, date).
 - [ ] Extent summary: bays and areas confirmed affected, in m², for the scope.

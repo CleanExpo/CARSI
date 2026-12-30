@@ -8,8 +8,9 @@
 | Check | Done | Notes |
 | --- | --- | --- |
 | Site released to you by whoever controls it (fire service, police, owner) | [ ] | Who, when |
-| Structure: no work under sagging, water-loaded or fire-weakened ceilings or framing; engineer or builder called if needed | [ ] | |
-| Power: supply left to a licensed electrician; your gear through an RCD | [ ] | |
+| Gas smell: stay out, ring 000 (Australia) or 111 (New Zealand); gas work is for a licensed gasfitter | [ ] | |
+| Structure: nobody goes in until a competent person (builder or engineer) has checked it and said where it is safe to stand; nobody under sagging or water-loaded ceilings | [ ] | |
+| Power: a licensed electrician has isolated the supply and confirmed it, with any solar panels and battery, before anyone goes in; your gear through an RCD | [ ] | |
 | Hazardous materials checked before anything is disturbed (asbestos, lead paint, treated-timber ash) — see the AU/NZ hazardous-materials card | [ ] | Build year: |
 | Respirators fit-tested; fit check each time one goes on; P2 minimum for residue work (CARSI rule) | [ ] | |
 | Occupants and pets out of the work area | [ ] | |

@@ -122,7 +122,7 @@
 <line x1="258" y1="349" x2="282" y2="349" stroke="#0b6e4f" stroke-width="2" marker-end="url(#arrowG)"/>
 <line x1="518" y1="349" x2="542" y2="349" stroke="#0b6e4f" stroke-width="2" marker-end="url(#arrowG)"/>
 <rect x="24" y="410" width="752" height="62" rx="10" fill="url(#gBlue)" stroke="#1f5f8b" stroke-width="2"/>
-<text x="40" y="434" font-size="12" fill="#1f2933">24 m wall ÷ 0.6 m = 40 stud bays. Every second bay: 20 holes × 0.00049 m² = 0.0098 m², about a playing card.</text>
+<text x="40" y="434" font-size="12" fill="#1f2933">24 m wall ÷ 0.6 m = 40 stud bays. Every second bay: 20 holes × 0.00049 m² = 0.0098 m², about a mobile phone.</text>
 <text x="40" y="452" font-size="12" fill="#1f2933">Opening the wall to 1.2 m on one face would remove 24 × 1.2 = 28.8 m². The holes show which bays to open.</text>
 <text x="776" y="488" font-size="11" fill="#52606d" text-anchor="end">CARSI · Level 3 Mould Remediation · schematic, not to scale</text>
 </svg>

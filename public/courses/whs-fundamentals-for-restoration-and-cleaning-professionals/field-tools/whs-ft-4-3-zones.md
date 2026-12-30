@@ -10,7 +10,7 @@ Job address: ______________________   Date: ____/____/______   Technician: _____
 - [ ] Transition zone set up between dirty and clean, with sealed floor covering and waste bins.
 - [ ] Clean zone for donning, rest and clean storage.
 - [ ] One-way movement explained to every worker.
-- [ ] Doffing order posted in the transition zone.
+- [ ] Doffing order posted in the transition zone. All used PPE comes off there, respirator last, hands cleaned before and after.
 - [ ] Products: clean first, then disinfect for the label contact time; TGA listing checked where a claim is made.
 - [ ] Waste: segregated, labelled, licensed pathway, records kept.
 

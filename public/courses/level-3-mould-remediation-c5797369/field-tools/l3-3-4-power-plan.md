@@ -8,6 +8,7 @@ Job address: ______________________   Date: ____/____/______   Supervisor: _____
 
 - [ ] Equipment list with the current (A) from each rating plate, at 230 V.
 - [ ] Total current and the share on each phase (L1, L2, L3). Phases balanced within a few amps.
+- [ ] Wet or damaged switchboard: isolated and confirmed safe by a licensed electrician, solar and batteries included, before anyone enters. Name, time.
 - [ ] Licensed electrician engaged for the temporary board or generator connection. Name and licence number.
 - [ ] RCD protection on every circuit that feeds equipment. Board inspected and tested before use.
 - [ ] Every machine and lead tested and tagged and inside its test date.

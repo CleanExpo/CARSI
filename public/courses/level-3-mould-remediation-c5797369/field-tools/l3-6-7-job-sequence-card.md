@@ -6,8 +6,8 @@ Australian-produced, covering Australia and New Zealand. Metric units. Use on si
 
 Job address: ______________________   Date: ____/____/______   Supervisor: ______________________
 
-- [ ] Triage: triggers recorded. HVAC isolated. Asbestos register requested. Interface register started.
-- [ ] Investigate: grid readings, small holes under source control, cause recorded as observation.
+- [ ] Triage: power confirmed safe before entry. Triggers recorded. HVAC off at the controller. Asbestos register requested. Interface register started.
+- [ ] Investigate: asbestos register read first, grid readings, small holes under source control, cause recorded as observation.
 - [ ] Plan and price: work plan, SWMS, zones, scrubbers, power, waste, build-up price, options.
 - [ ] Hygienist briefed in writing. Pass criteria agreed before work.
 - [ ] Work: shift briefings, pressure logs, bag at the work face, variations approved in writing.

@@ -6,7 +6,8 @@ Australian-produced, with New Zealand differences. Metric units. Educational mat
 
 Job address: ______________________   Date: ____/____/______   Technician: ______________________
 
-- [ ] Year the paint was likely applied; assume lead if before 1970 or unknown.
+- [ ] Year the paint was likely applied; assume lead if before December 1997 or unknown, until a test says otherwise.
+- [ ] Ceiling and wall sheets checked for asbestos before any scraping or sanding.
 - [ ] Paint test result, if any (method, date, who tested).
 - [ ] Method: wet scraping, HEPA vacuum, containment; no dry sanding or high-heat stripping.
 - [ ] Is this lead-risk work? Notification and blood-lead monitoring arranged.

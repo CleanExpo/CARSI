@@ -29,7 +29,7 @@
             "The Occupational Health and Safety Act 2004 (Vic)",
             "The model WHS Act, as in other states",
             "The Health and Safety at Work Act 2015",
-            "No workplace safety act covers restoration work there"
+            "The insurer’s own safety rules for its contractors"
           ],
           "correctIndex": 0,
           "points": 1,
@@ -86,14 +86,14 @@
         {
           "questionText": "You arrive at a fire-damaged house and the owner is wiping soot off the benchtop with a wet cloth. What do you do first?",
           "options": [
-            "Help them finish wiping so the kitchen is ready",
-            "Stop it, explain why, and ask the build date",
+            "Go in and finish wiping with a dry cloth",
+            "Ask them to stop and come outside, explaining why",
             "Leave them to it, as it is their property",
             "Hand them a P2 mask and let them continue"
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "Wet-wiping dry soot smears it into the surface, and nobody should disturb residue before the hazardous-materials check. The build year starts that check."
+          "explanation": "Wet-wiping dry soot smears it into the surface, and nobody should disturb residue before the hazardous-materials check. Nobody stays inside until the site is made safe. Then ask the build year, which starts the check."
         }
       ]
     },
@@ -131,9 +131,9 @@
         {
           "questionText": "Why can an upstairs bedroom smell strongly of smoke while showing little soot?",
           "options": [
-            "Smoke odour only ever travels downward through the whole building",
-            "The smell comes from fresh paint, not from the fire",
-            "Soot always collects in the HVAC filter, never in rooms",
+            "Upstairs rooms are cooler, so soot cannot settle on surfaces",
+            "The smell is drifting up, so nothing upstairs is affected",
+            "Smoke gas is lighter, so it rises without any soot",
             "Porous materials absorbed the odour compounds carried in the smoke"
           ],
           "correctIndex": 3,
@@ -210,7 +210,7 @@
           "explanation": "In Australia, assume asbestos may be present in any building built or renovated before the national ban took effect on 31 December 2003; pre-1990 buildings are the most likely to contain it. In New Zealand, any building built or renovated before 2000 could contain asbestos (WorkSafe NZ)."
         },
         {
-          "questionText": "Fire has cracked 8.1 m² of fibre-cement eaves lining in a 1972 house in Toowoomba, Queensland. Who removes it?",
+          "questionText": "Fire has cracked 8.1 m² of fibre-cement eaves lining in a 1972 house in Dubbo, New South Wales. Who removes it?",
           "options": [
             "A Class A licensed asbestos removal business",
             "Anyone, because it is under 10 m²",
@@ -305,10 +305,10 @@
         {
           "questionText": "Why test a cleaning method on a small patch before cleaning a whole surface?",
           "options": [
-            "Because insurers pay a set fee for every test patch",
-            "To check whether the owner is happy with the colour",
+            "To show the insurer that every single room was visited",
+            "To work out how many staff the full clean needs",
             "To pick a method that will not damage the surface",
-            "Because test patches are only needed on glass and mirrors"
+            "To find the strongest product and start with that one"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -318,7 +318,7 @@
           "questionText": "Dry, powdery soot covers a ceiling. What do you use first?",
           "options": [
             "A wet cloth with detergent to lift the soot straight away",
-            "A pressure washer on low to rinse the whole ceiling clean",
+            "A degreaser on a damp pad, then a dry cloth after",
             "An ozone generator run overnight before any of the cleaning starts",
             "Dry methods first: HEPA vacuuming and then a dry chemical sponge"
           ],
@@ -411,7 +411,7 @@
           "questionText": "The owner wants to switch on smoke-filmed point-of-sale terminals to see if they work. What do you advise?",
           "options": [
             "Switch them on, then clean them only if they fail",
-            "Spray them with water to rinse them, then switch on",
+            "Wipe the screens and cases, then switch them on briefly",
             "Run them for an hour so heat dries the residue",
             "Do not power them; isolate, document and refer them on"
           ],
@@ -441,7 +441,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "Running a contaminated system re-contaminates rooms you have already cleaned. Assess outlets, filters, coil and ductwork and record any referral."
+          "explanation": "Running a contaminated system re-contaminates rooms you have already cleaned. Record what you can see at the outlets, and refer the filters, coil and ductwork to a contractor."
         },
         {
           "questionText": "A 72.9 m³ kitchen holds about 86 kg of air. Air drops from 17.0 to 10.5 g/kg. About how much water leaves the air?",
@@ -572,10 +572,10 @@
         {
           "questionText": "Why must the hazardous-materials check come before any cleaning on a fire job?",
           "options": [
-            "Cleaning chemicals do not work at all on any hazardous materials",
-            "The insurer requires the check, but for its billing purposes only",
+            "The check tells you which cleaning product will remove the soot",
+            "The insurer will not open a claim until it is finished",
             "Cleaning can disturb and spread asbestos, lead dust or toxic ash",
-            "It does not: cleaning can start straight away on first arrival"
+            "Soot must settle for a full day before anyone cleans it"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -597,7 +597,7 @@
           "questionText": "A 1995 house in Nelson, New Zealand, has fire-cracked cladding. Should you suspect asbestos?",
           "options": [
             "No: asbestos stopped being used everywhere in the year 1990",
-            "No: cladding products have never contained any asbestos at all",
+            "No: only cladding fitted before 1970 needs to be checked",
             "Only if the house is in Australia, not New Zealand",
             "Yes: in New Zealand, buildings before 2000 may contain it"
           ],
@@ -606,7 +606,7 @@
           "explanation": "WorkSafe NZ says any building built or renovated before 2000 could contain asbestos. In Australia the rule is any building built or renovated before the 31 December 2003 ban, with pre-1990 buildings the most likely."
         },
         {
-          "questionText": "Outside Victoria, who removes fire-damaged asbestos-containing material in Australia and New Zealand?",
+          "questionText": "Outside Victoria, who does this course say to hand fire-damaged asbestos-containing material to, in Australia and New Zealand?",
           "options": [
             "A Class B licensed asbestos removalist",
             "A Class A licensed asbestos removalist",

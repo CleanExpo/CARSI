@@ -26,9 +26,9 @@
         {
           "questionText": "A 6 m² job is in an aged care home. Is it Level 3?",
           "options": [
-            "No, because it is small",
+            "No, it is too small",
             "Only if the HVAC runs",
-            "Only if the insurer approves it first",
+            "Only if the insurer agrees",
             "Yes, because of the occupants"
           ],
           "correctIndex": 3,
@@ -57,7 +57,7 @@
           ],
           "correctIndex": 3,
           "points": 1,
-          "explanation": "A running system can carry spores to every room it serves. Switch it off and isolate it before scoping further."
+          "explanation": "A running system can carry spores to every room it serves. Have it switched off at the controller, with the building manager, before scoping further."
         },
         {
           "questionText": "Several businesses share a duty on one site. What must each one do?",
@@ -84,7 +84,7 @@
           "explanation": "Consulting and coordinating does not transfer a duty. Your company still owns the risks of its own work."
         },
         {
-          "questionText": "From what cost of construction work does a project need a principal contractor?",
+          "questionText": "Under the model WHS Regulations, from what cost of construction work does a project need a principal contractor?",
           "options": [
             "$50,000 or more",
             "$250,000 or more",
@@ -93,7 +93,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "Under the model WHS Regulations a construction project is construction work costing $250,000 or more. It has a principal contractor, who prepares a WHS management plan."
+          "explanation": "Under the model WHS Regulations a construction project is construction work costing $250,000 or more. It has a principal contractor, who prepares a WHS management plan. South Australia uses $450,000, and this rule is Australian, not New Zealand law."
         },
         {
           "questionText": "What does the remediation work plan set out that the SWMS does not?",
@@ -110,7 +110,7 @@
         {
           "questionText": "Scaffold work has its deck at 4.6 m. Is it high risk construction work?",
           "options": [
-            "No, scaffold work is always safe",
+            "No, guardrails make it fully exempt",
             "Yes, a fall exceeds 2 m",
             "Only above a 6 m height",
             "Only when powered plant is used"
@@ -134,7 +134,7 @@
         {
           "questionText": "A technician's fit test is 14 months old. Can they enter in that respirator?",
           "options": [
-            "Yes, it feels fine",
+            "Yes, if it seals",
             "No, retest them first",
             "Yes, with P2 filters",
             "Only for short entries"
@@ -146,14 +146,14 @@
         {
           "questionText": "A worker in a coverall becomes confused near shift end. What do you do?",
           "options": [
-            "Call 000, remove and cool them",
-            "Give them a short break",
-            "Finish the task with them, then rest",
-            "Send them home to rest"
+            "Call an ambulance and cool them",
+            "Give them a short rest break",
+            "Let them finish, then rest them",
+            "Send them home early to rest"
           ],
           "correctIndex": 0,
           "points": 1,
-          "explanation": "Confusion in the heat is a medical emergency. Call 000, get them out of the work area at once, cool them and give first aid."
+          "explanation": "Confusion in the heat is a medical emergency. Call 000 (111 in New Zealand), get them out of the work area at once, cool them and give first aid."
         },
         {
           "questionText": "With 45-minute work periods each hour, how much hands-on work is in a 10-hour shift?",
@@ -201,7 +201,7 @@
           "explanation": "A thermal camera shows temperature. A cool patch can be a draught or missing insulation, so confirm each suspect with a meter."
         },
         {
-          "questionText": "What goes in place before drilling a 25 mm inspection hole into a cavity?",
+          "questionText": "The asbestos and wiring checks are clear. What goes in place before drilling a 25 mm inspection hole into a cavity?",
           "options": [
             "Full containment and an airlock",
             "HEPA capture and a barrier",
@@ -210,7 +210,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "Opening up for inspection should use source control: a HEPA nozzle at the cut and a small film barrier. Full containment comes before full opening."
+          "explanation": "Asbestos and live wiring are checked first. Then opening up for inspection uses source control: a HEPA nozzle at the cut and a small film barrier. Full containment comes before full opening."
         },
         {
           "questionText": "A bearer under the wall may be rotten. Who decides what happens to it?",
@@ -261,7 +261,7 @@
           "explanation": "Write what you observed, against the NCC benchmark. Compliance and defect findings belong to building surveyors and certifiers, or tribunals."
         },
         {
-          "questionText": "Why log indoor and outdoor conditions over several days?",
+          "questionText": "Why log indoor and outdoor conditions for at least a week?",
           "options": [
             "To see the real pattern",
             "To fill the job file",
@@ -276,7 +276,7 @@
           "questionText": "Is the 10 m² asbestos threshold permission for a mould crew to remove asbestos?",
           "options": [
             "No, it is a licensing rule",
-            "Yes, for anything up to 10 m² of sheet",
+            "Yes, for under 10 m² only",
             "Yes, if it is wetted down",
             "Yes, if the crew wear P2"
           ],
@@ -288,7 +288,7 @@
           "questionText": "Asbestos-cement eaves of 11.7 m² must come out. Who removes them?",
           "options": [
             "A licensed asbestos removalist",
-            "Your own crew, working under containment",
+            "Your crew, inside containment",
             "The building owner first",
             "Any builder on site"
           ],
@@ -311,7 +311,7 @@
         {
           "questionText": "On a sewage job, why start drying only after soaked porous materials are out?",
           "options": [
-            "Dehumidifiers need the floor space clear",
+            "Dehumidifiers need space",
             "Drying takes longer",
             "Airflow spreads contamination",
             "Insurers require it"
@@ -324,7 +324,7 @@
           "questionText": "What does the Immunisation Handbook recommend for sewage workers?",
           "options": [
             "Hepatitis A and tetanus",
-            "Annual flu vaccination",
+            "A yearly flu vaccine",
             "Annual hepatitis B booster",
             "No vaccine is needed"
           ],
@@ -390,12 +390,12 @@
           "explanation": "181.4 × 6 = 1,088 m³/h. 1,088 ÷ 500 = 2.2, rounded up to 3."
         },
         {
-          "questionText": "Who arranges the isolation of a smoke detector in a zone?",
+          "questionText": "Who may isolate a smoke detector in a zone?",
           "options": [
-            "The insurer's assessor",
-            "Your own crew",
+            "The building's own manager",
+            "Your own lead technician",
             "The fire services contractor",
-            "The waste contractor"
+            "The building's waste contractor"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -416,10 +416,10 @@
         {
           "questionText": "Why is a start-of-shift reading not enough on a multi-zone job?",
           "options": [
-            "The reading is too hard to record",
-            "A zone can lose pressure and recover unseen",
-            "Managers dislike manual log entries",
-            "Manometers only work in the evening"
+            "The reading is hard to record",
+            "Pressure can fail and recover unseen",
+            "Managers dislike manual log entries daily",
+            "Manometers only read well at night"
           ],
           "correctIndex": 1,
           "points": 1,
@@ -467,7 +467,7 @@
             "It wastes the client's power",
             "It makes too much noise",
             "It spreads spores through ducts",
-            "It upsets the zone manometer readings"
+            "It upsets the manometer readings"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -526,7 +526,7 @@
           "options": [
             "They dry air faster",
             "It saves hire costs",
-            "It keeps the site quieter for neighbours",
+            "It reduces site noise",
             "Start-up current is higher"
           ],
           "correctIndex": 3,
@@ -627,7 +627,7 @@
           "explanation": "With no buffer, agree in writing what happens if results are late, for example the rooms stay closed, not the centre."
         },
         {
-          "questionText": "Who maintains and repairs common property in a strata scheme?",
+          "questionText": "Who maintains and repairs common property in an Australian strata scheme?",
           "options": [
             "Each lot's tenant",
             "The strata manager",
@@ -636,7 +636,7 @@
           ],
           "correctIndex": 3,
           "points": 1,
-          "explanation": "Strata laws, such as section 106 of the NSW Act, make the owners corporation responsible for common property."
+          "explanation": "Strata laws, such as section 106 of the NSW Act, make the owners corporation responsible for common property. Queensland and New Zealand call it the body corporate."
         },
         {
           "questionText": "Do you decide whether a waterproofing membrane is common property?",
@@ -680,7 +680,7 @@
             "A single lot issue",
             "A common property issue",
             "A tenant's own issue",
-            "A council's own issue"
+            "A café's own issue"
           ],
           "correctIndex": 1,
           "points": 1,
@@ -698,8 +698,8 @@
         {
           "questionText": "When should you bring an independent occupational hygienist into a Level 3 job?",
           "options": [
-            "Only if the client complains",
-            "Early, before work starts, with a written brief",
+            "Only after the client complains",
+            "Early, with a written brief",
             "After the containment comes down",
             "Only for jobs in hospitals"
           ],
@@ -711,9 +711,9 @@
           "questionText": "Who confirms the clearance on a job with an independent hygienist?",
           "options": [
             "The hygienist, after your own check",
-            "Your lead technician, on the last shift",
-            "The insurer's builder, by phone",
-            "The building manager, by eye"
+            "Your lead technician, by final inspection",
+            "The insurer's builder, by phone call",
+            "The building manager, by eye alone"
           ],
           "correctIndex": 0,
           "points": 1,
@@ -734,10 +734,10 @@
         {
           "questionText": "What is an air sample from a spore trap best used for?",
           "options": [
-            "A pass mark on its own",
-            "Proving nobody will get sick",
-            "Replacing a visual inspection of the area",
-            "A snapshot to compare with other samples"
+            "Being a pass mark by itself",
+            "Proving that nobody will get sick",
+            "Replacing a visual inspection on site",
+            "A snapshot compared with other samples"
           ],
           "correctIndex": 3,
           "points": 1,
@@ -761,7 +761,7 @@
             "2 times",
             "4 times",
             "8 times",
-            "960 times"
+            "3 times"
           ],
           "correctIndex": 1,
           "points": 1,
@@ -770,10 +770,10 @@
         {
           "questionText": "You open a wall and find growth running into the next tenancy. What do you do first?",
           "options": [
-            "Keep going and bill the insurer later",
-            "Make it safe and stop that part of the work",
+            "Keep going and bill it later",
+            "Make it safe and stop there",
             "Close the wall and leave it",
-            "Ask the crew to vote on it"
+            "Finish that wall, then report it"
           ],
           "correctIndex": 1,
           "points": 1,
@@ -782,14 +782,14 @@
         {
           "questionText": "What does 'make safe' mean while you wait for approval of a change?",
           "options": [
-            "Leave the cavity open so the approver can see it",
-            "Turn off the air scrubbers to save power",
-            "Seal the opening, keep negative air running and isolate the area",
+            "Leave the cavity open so it airs out",
+            "Turn the air scrubbers off to save power",
+            "Seal it, keep negative air on, isolate area",
             "Bag the tools and send the crew home"
           ],
           "correctIndex": 2,
           "points": 1,
-          "explanation": "Making safe means closing the opening with film, keeping the negative air running and isolating the area. An open, unprotected cavity is not safe."
+          "explanation": "Making safe means closing the opening with film, keeping the negative air running and isolating the area. An open, unprotected cavity is not safe. If you suspect asbestos, do not touch or cover it: leave, keep people out and get a competent person."
         },
         {
           "questionText": "A containment grows from 32.4 m³ to 89.1 m³ at 6 air changes per hour. How much air is needed now?",
@@ -806,10 +806,10 @@
         {
           "questionText": "In a final report, how should you present an opinion?",
           "options": [
-            "Clearly marked as an opinion, inside your competence",
-            "Mixed in with the readings",
+            "Marked as opinion, inside your competence",
+            "Mixed in with the meter readings",
             "As a finding, to sound confident",
-            "Only in an email, not the report"
+            "Only in an email, left out"
           ],
           "correctIndex": 0,
           "points": 1,
@@ -830,10 +830,10 @@
         {
           "questionText": "A plasterboard point reads 41% WME against a dry reference of 12% WME in the same wall. What does the report say?",
           "options": [
-            "The wall is dry",
-            "The reading is well above the dry reference for that wall",
-            "The meter is faulty",
-            "The wall must be demolished"
+            "The wall is dry and can be closed",
+            "The reading is well above the dry reference",
+            "The meter is faulty and needs a service",
+            "The wall must be demolished to the frame"
           ],
           "correctIndex": 1,
           "points": 1,
@@ -851,10 +851,10 @@
         {
           "questionText": "Why is a build-up estimate safer than a rate per square metre on a Level 3 job?",
           "options": [
-            "It is always cheaper",
-            "It prices each part of the work plan, so nothing is left out",
-            "Insurers ban square-metre rates",
-            "It needs no records"
+            "It always gives a cheaper price",
+            "It prices each planned work item",
+            "Insurers ban square-metre rates on claims",
+            "It needs no records from you"
           ],
           "correctIndex": 1,
           "points": 1,
@@ -876,9 +876,9 @@
           "questionText": "Which part of a Level 3 price is most often left out?",
           "options": [
             "Supervision and paperwork",
-            "Air scrubbers",
-            "Plasterboard removal",
-            "GST"
+            "Air scrubber hire",
+            "Plasterboard removal labour",
+            "GST on materials"
           ],
           "correctIndex": 0,
           "points": 1,
@@ -900,9 +900,9 @@
           "questionText": "Where does the drying goal for a material come from?",
           "options": [
             "A chart from the meter maker",
-            "A dry reference reading from the same material in an unaffected part of the same building",
-            "The insurer's guideline",
-            "The highest reading on day 1"
+            "A dry reference in that building",
+            "The insurer's written guideline for drying",
+            "The highest reading on day one"
           ],
           "correctIndex": 1,
           "points": 1,
@@ -912,9 +912,9 @@
           "questionText": "Why can humid outdoor air slow drying inside a negative-pressure zone?",
           "options": [
             "It makes the meter read wrong",
-            "It blocks the HEPA filters",
-            "It cools the dehumidifiers",
-            "Air pulled into the zone carries more water into the space you are drying"
+            "It blocks the scrubber's HEPA filters",
+            "It cools the dehumidifiers too much",
+            "It carries extra moisture into it"
           ],
           "correctIndex": 3,
           "points": 1,
@@ -935,10 +935,10 @@
         {
           "questionText": "Where should mould-affected material be bagged?",
           "options": [
-            "At the work face, inside the zone",
-            "In the corridor",
-            "At the bin",
-            "In the van"
+            "At the work face",
+            "In the outside corridor",
+            "Beside the waste bin",
+            "In the work van"
           ],
           "correctIndex": 0,
           "points": 1,
@@ -959,9 +959,9 @@
         {
           "questionText": "An owner asks whether the insurer will pay for their new carpet. What do you say?",
           "options": [
-            "Yes, it is always covered",
-            "No, carpet is never covered",
-            "Cover is the insurer's decision; please ask the insurer",
+            "Yes, that is always covered here",
+            "No, carpet is never covered here",
+            "Please ask your insurer about cover",
             "It depends on your strata levies"
           ],
           "correctIndex": 2,
@@ -969,12 +969,12 @@
           "explanation": "You explain the work, the controls and the timetable. Whether something is covered is the insurer's decision. Never promise cover."
         },
         {
-          "questionText": "In Australia, within how long must a subscribing insurer decide a claim under the General Insurance Code of Practice, unless exceptional circumstances apply?",
+          "questionText": "Under the Australian General Insurance Code of Practice, what is the longest a subscribing insurer may take to decide a claim after receiving it, unless exceptional circumstances apply?",
           "options": [
-            "10 business days of lodgement",
-            "30 days",
-            "4 months of receiving the claim",
-            "12 months"
+            "6 calendar weeks",
+            "30 calendar days",
+            "4 calendar months",
+            "12 calendar months"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -984,9 +984,9 @@
           "questionText": "When can an isolated air-conditioning system restart after a mould job?",
           "options": [
             "As soon as the mould is removed",
-            "When the tenants ask",
-            "After the specialist signs it off, the zones it serves pass and the building's person in charge agrees",
-            "After one day of running the scrubbers"
+            "When the tenants ask for cool air",
+            "After sign-off, a pass and client agreement",
+            "After one day of running air scrubbers"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -995,10 +995,10 @@
         {
           "questionText": "After a notifiable incident in Australia, what may you still do at the site before an inspector arrives?",
           "options": [
-            "Clear everything away so normal work can restart quickly",
-            "Help an injured person and make the site safe",
-            "Repair the equipment involved",
-            "Nothing at all"
+            "Clear everything away so work can restart",
+            "Help the injured and make it safe",
+            "Repair the equipment that caused the harm",
+            "Nothing at all until the inspector comes"
           ],
           "correctIndex": 1,
           "points": 1,
@@ -1007,10 +1007,10 @@
         {
           "questionText": "In New Zealand, when must WorkSafe be notified of a notifiable event?",
           "options": [
-            "Within 7 days",
-            "At the end of the job",
-            "As soon as possible after becoming aware of it",
-            "Only if a worker is off work for a week or more"
+            "Within 7 days of the event taking place",
+            "At the end of the job it affected",
+            "As soon as possible after learning of it",
+            "Only if a worker is off a week"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -1077,7 +1077,7 @@
           "questionText": "Which date does Queensland use for buildings in its asbestos rules?",
           "options": [
             "31 December 2003",
-            "1 January 1990",
+            "31 December 1979",
             "31 December 1989",
             "31 December 1999"
           ],
@@ -1112,10 +1112,10 @@
         {
           "questionText": "Why keep a spare air scrubber on site?",
           "options": [
-            "It turns a filter failure into a quick swap",
-            "It lets you ignore the plate rating",
-            "It replaces the need for a zone manometer on site",
-            "It allows fewer zones to be sealed"
+            "It makes a filter failure quick to fix",
+            "It lets you ignore the scrubber plate rating",
+            "It replaces the manometer inside a work zone",
+            "It lets you leave some zones less sealed"
           ],
           "correctIndex": 0,
           "points": 1,
@@ -1146,16 +1146,16 @@
           "explanation": "AS/NZS 3666 covers microbial control of air-handling and water systems. AS/NZS 3012 is construction site electrics."
         },
         {
-          "questionText": "Who may work on the refrigerant circuit of an air-conditioning unit?",
+          "questionText": "In Australia, who may work on the refrigerant circuit of an air-conditioning unit?",
           "options": [
-            "A technician with an ARC refrigerant handling licence",
-            "Any remediation technician trained in HVAC hygiene work",
-            "The building's facility manager",
-            "The insurer's nominated builder"
+            "A technician with an ARC refrigerant licence",
+            "A remediation technician with HVAC hygiene training",
+            "The building's facility manager with the manual",
+            "The insurer's nominated builder on the job"
           ],
           "correctIndex": 0,
           "points": 1,
-          "explanation": "Work that could release fluorocarbon refrigerant needs an ARC refrigerant handling licence. Cleaning coils, ducts or filters doesn't, but the refrigerant circuit is for a licensed technician."
+          "explanation": "Work that could release fluorocarbon refrigerant needs an ARC refrigerant handling licence. Cleaning coils, ducts or filters is also the air-conditioning contractor's work, not your crew's."
         },
         {
           "questionText": "Where must a generator run on a large job?",
@@ -1170,7 +1170,7 @@
           "explanation": "Engines produce carbon monoxide. Run generators outdoors with the exhaust away from any opening."
         },
         {
-          "questionText": "In a healthcare facility, who decides with the verification when an area is reoccupied?",
+          "questionText": "In a healthcare facility, who must be part of the facility's decision to reoccupy an area?",
           "options": [
             "Infection prevention lead",
             "The lead technician",
@@ -1179,10 +1179,10 @@
           ],
           "correctIndex": 0,
           "points": 1,
-          "explanation": "The facility's infection prevention and control lead decides reoccupation together with the independent verification."
+          "explanation": "The facility decides, with its infection prevention and control lead, once the independent verification is in writing."
         },
         {
-          "questionText": "In strata, who confirms common property boundaries?",
+          "questionText": "In an Australian strata scheme, who confirms common property boundaries?",
           "options": [
             "The strata manager, from the plan",
             "The remediator, from the site inspection",
@@ -1242,7 +1242,7 @@
           "explanation": "Make safe and record it, notify, then agree the change in writing before working on the new scope."
         },
         {
-          "questionText": "A claim is declined or not paid in full. How fast must relied-on expert reports be given?",
+          "questionText": "In Australia, a claim is declined or not paid in full and the customer asks for the expert reports relied on. How fast must they be given?",
           "options": [
             "30 business days",
             "5 calendar days",
@@ -1281,21 +1281,21 @@
           "questionText": "On a Level 3 job, a technician reports a tingle from an extension lead. What is the right first view?",
           "options": [
             "Ignore it if the RCD did not trip",
-            "Treat it as a possible electric shock and check whether it is notifiable",
-            "Swap the lead to another machine",
-            "Wait until the end of the shift"
+            "Treat it as a shock and check notification",
+            "Swap the lead onto another machine and continue",
+            "Wait until the end of the day's shift"
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "An electric shock is on the list of dangerous incidents. Tag the lead out, leave it in place and check whether the event is notifiable; if in doubt, ask the regulator."
+          "explanation": "An electric shock is on the list of dangerous incidents. Switch the power off at the board, have the technician seen by a doctor, tag the lead, leave it in place and check whether the event is notifiable; if in doubt, ask the regulator."
         },
         {
-          "questionText": "Which gate comes immediately before the containment comes down?",
+          "questionText": "On a job with an independent clearance, which gate comes immediately before the containment comes down?",
           "options": [
-            "The HVAC restart",
-            "Painting",
-            "A written pass from the independent clearance (where required)",
-            "The follow-up visit"
+            "Restarting the air-conditioning system",
+            "Painting the finished rooms",
+            "A written clearance pass",
+            "The follow-up site visit"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -1304,8 +1304,8 @@
         {
           "questionText": "Which waste stream on your job belongs to the licensed asbestos removalist?",
           "options": [
-            "Asbestos waste",
-            "Mould-affected plasterboard",
+            "Asbestos sheet waste",
+            "Mouldy plasterboard sheets",
             "Category 3 carpet",
             "Used cleaning solutions"
           ],

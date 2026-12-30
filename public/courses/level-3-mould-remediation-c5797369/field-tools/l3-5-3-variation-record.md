@@ -8,7 +8,7 @@ Job address: ______________________   Date: ____/____/______   Supervisor: _____
 
 - [ ] What was found, and where and when (date and 24-hour time). Photo numbers. Measurements in m and m².
 - [ ] Why it is outside the agreed scope.
-- [ ] Area made safe: opening sealed, negative air running, area isolated. Time.
+- [ ] Area made safe: opening sealed, negative air running, area isolated. Time. Suspected asbestos: not touched or covered, everyone out, competent person called.
 - [ ] Effect on area (m²), containment (m³), air scrubbers, waste, time, cost.
 - [ ] Options offered, including doing nothing, and the risk of each.
 - [ ] Notified: client, insurer or builder, other tenants, owner or owners corporation, hygienist.
