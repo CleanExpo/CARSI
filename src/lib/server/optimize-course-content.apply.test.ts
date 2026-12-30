@@ -193,3 +193,31 @@ describe('the save request from the review page', () => {
     ]);
   });
 });
+
+describe('copied standard text split from the name of the standard', () => {
+  const copied =
+    'The restorer shall set a drying goal. The restorer shall read moisture daily. '.repeat(3) +
+    'The restorer shall verify the goal before leaving.\n\nSecond paragraph.\n\nThird paragraph.';
+  const dto = (textContent: string) => ({
+    title: 'Aligned to ANSI/IICRC S500',
+    description: '',
+    priceAud: 0,
+    contentSha256: 'now',
+    modules: [{ id: 'm', title: 'Readings', textContent }],
+  });
+
+  it('is refused in the course before the model is called', async () => {
+    mocks.courseToAdminDto.mockReturnValue(dto(copied));
+    await expect(generateOptimizedCourseDraft('course-id')).rejects.toMatchObject({ status: 400 });
+    expect(mocks.complete).not.toHaveBeenCalled();
+    expect(mocks.update).not.toHaveBeenCalled();
+  });
+
+  it('is refused in the reply, and nothing is saved', async () => {
+    mocks.courseToAdminDto.mockReturnValue(dto('Read the meter and write it down.'));
+    mocks.complete.mockResolvedValue(copied);
+    await expect(generateOptimizedCourseDraft('course-id')).rejects.toMatchObject({ status: 502 });
+    expect(mocks.complete).toHaveBeenCalled();
+    expect(mocks.update).not.toHaveBeenCalled();
+  });
+});

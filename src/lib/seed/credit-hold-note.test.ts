@@ -3,8 +3,16 @@ import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
+import { offeredCecHours, resolveCourseCredit } from '@/lib/server/course-cec-hours';
+
 import { registerStillGivesCredit, type CecApprovalEntry } from './cec-approvals';
-import { CREDIT_HOLD_SLUGS, creditHoldImportRefusal, creditHoldReason } from './credit-hold';
+import {
+  CREDIT_HOLD_SLUGS,
+  creditHoldImportRefusal,
+  creditHoldReason,
+  isCreditHeld,
+  isUnapprovedRewrite,
+} from './credit-hold';
 
 interface Course {
   slug: string;
@@ -91,5 +99,60 @@ describe('when the register still gives credit', () => {
     expect(registerStillGivesCredit(null, now)).toBe(false);
     expect(creditHoldReason(slug, now, { slug, status: 'not_submitted' })).toBeNull();
     expect(creditHoldReason(slug, now, approved)).toMatch(/stays a draft/);
+  });
+});
+
+describe('credit for the rewritten text', () => {
+  const day = (iso: string) => ({ firstCompletedAt: new Date(iso), completedAt: new Date(iso) });
+  const before = '2026-12-29T13:59:59.999Z'; // 11:59 pm on 29/12/2026 in Brisbane
+  const after = '2026-12-29T14:00:00.000Z';
+
+  it.each(HELD)('%s earns and offers nothing once rewritten, and keeps earlier credit', (held) => {
+    for (const use of ['certificate', 'claim'] as const) {
+      const credit = (iso: string) =>
+        resolveCourseCredit({ slug: held, enrollment: day(iso), use, now }).earnedHours;
+      expect(credit(before)).toBe(1);
+      expect(credit(after)).toBeNull();
+      expect(credit('2027-03-01')).toBeNull();
+    }
+    expect(offeredCecHours(held, now)).toBeNull();
+    expect(offeredCecHours(` ${held.toUpperCase()} `, now)).toBeNull();
+  });
+
+  it('keeps the credit of an earlier completion when the course is finished again', () => {
+    const enrollment = { firstCompletedAt: new Date(before), completedAt: new Date('2027-01-10') };
+    expect(resolveCourseCredit({ slug, enrollment, use: 'claim', now }).earnedHours).toBe(1);
+  });
+
+  it('settling the credit later never credits the days in between', () => {
+    const settled = '2027-03-01T00:00:00+10:00';
+    const rewrites = {
+      [slug]: { rewrittenAt: '2026-12-30T00:00:00+10:00', creditResumesAt: settled },
+    };
+    const entries = [
+      {
+        slug,
+        status: 'approved' as const,
+        approvedHours: 1,
+        approvedAt: '2027-03-01',
+        expiresAt: '2030-03-01',
+        priorPeriods: [{ approvedHours: 1, approvedAt: '2024-01-18', expiresAt: '2027-01-18' }],
+      },
+    ] as unknown as Parameters<typeof resolveCourseCredit>[0]['entries'];
+    const credit = (iso: string, use: 'certificate' | 'claim') =>
+      resolveCourseCredit({ slug, enrollment: day(iso), use, now, entries, rewrites }).earnedHours;
+    for (const use of ['certificate', 'claim'] as const) {
+      expect(credit(before, use)).toBe(1);
+      expect(credit('2027-01-10', use)).toBeNull();
+      expect(credit('2027-02-28T13:59:59.999Z', use)).toBeNull();
+      expect(credit('2027-03-02', use)).toBe(1);
+    }
+    expect(isCreditHeld(slug, new Date('2027-02-01'), rewrites)).toBe(true);
+    expect(isCreditHeld(slug, new Date(settled), rewrites)).toBe(false);
+  });
+
+  it('treats an unreadable date as after the rewrite', () => {
+    expect(isUnapprovedRewrite(slug, new Date('nonsense'))).toBe(true);
+    expect(isUnapprovedRewrite('another-course', new Date('2027-01-01'))).toBe(false);
   });
 });

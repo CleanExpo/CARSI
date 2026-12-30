@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { getAllSeedSlugs } from '@/lib/lms-seed-catalog';
 import { getOrCreateLmsCourseFromWorkbookCatalog } from '@/lib/admin/admin-course-materialize';
 import { prisma } from '@/lib/prisma';
+import { isCreditHeld } from '@/lib/seed/credit-hold';
 import {
   courseWithCurriculum,
   getOrCreateCourseBySlug,
@@ -46,6 +47,20 @@ async function resolveCourseForAdminGrant(slug: string): Promise<CourseWithCurri
 }
 
 /**
+ * Courses rewritten after their approval are drafts, so staff may not enrol anyone new in one.
+ * Learners who already hold an enrolment keep it. Checked before anything is written.
+ */
+async function refuseHeldCourses(studentId: string, slugs: string[]): Promise<void> {
+  for (const slug of slugs.filter((s) => isCreditHeld(s))) {
+    const held = await prisma.lmsEnrollment.findFirst({
+      where: { studentId, course: { slug } },
+      select: { id: true },
+    });
+    if (!held) throw new Error('COURSE_ON_CREDIT_HOLD');
+  }
+}
+
+/**
  * Create an enrollment for a learner for a course in the LMS seed catalog (five pilot courses).
  * Materialises the course in the DB (8 modules + lessons) when missing.
  */
@@ -59,6 +74,7 @@ export async function adminGrantEnrollment(params: {
 
   const student = await prisma.lmsUser.findUnique({ where: { id: params.studentId } });
   if (!student) throw new Error('USER_NOT_FOUND');
+  await refuseHeldCourses(params.studentId, [courseSlug]);
 
   const course = await resolveCourseForAdminGrant(courseSlug);
 
@@ -93,6 +109,7 @@ export async function adminGrantEnrollments(params: {
     ...new Set(params.courseSlugs.map((s) => s.trim().toLowerCase()).filter(Boolean)),
   ];
   if (unique.length === 0) throw new Error('NO_COURSES');
+  await refuseHeldCourses(params.studentId, unique);
 
   let created = 0;
   let alreadyEnrolled = 0;

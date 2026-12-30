@@ -74,7 +74,7 @@ export const DRAFTS_DIR = 'assessment-drafts';
 
 /** True when a quiz file's `status` says it is a draft ("draft", "DRAFT — NOT SEEDED ...", ...). */
 export function isDraftStatus(status: string | undefined): boolean {
-  return typeof status === 'string' && /^\s*draft(?![\w-])/i.test(status);
+  return typeof status === 'string' && /^\s*draft(?![a-z])/i.test(status);
 }
 
 function draftRefusal(path: string, status: string | undefined): Error {
@@ -333,6 +333,24 @@ export async function seedQuizzesFile(
     seeded += 1;
   }
   return seeded;
+}
+
+/**
+ * The check every script that writes quizzes runs first, on ALL its files, before it touches the
+ * database: right shape, nothing broken, and not an unsigned draft. Anything under
+ * assessment-drafts/ is a draft whatever its status says.
+ */
+export function preflightQuizFiles(
+  paths: readonly string[],
+  opts: { allowDraft: boolean }
+): { path: string; file: QuizzesFile }[] {
+  return paths.map((path) => {
+    const file = loadQuizzesFile(path);
+    const isDraft = isDraftStatus(file.status) || path.split(/[\\/]/).includes(DRAFTS_DIR);
+    if (isDraft && !opts.allowDraft) throw draftRefusal(path, file.status);
+    validateQuizzesFile(file, path);
+    return { path, file };
+  });
 }
 
 export type RunDeps = {

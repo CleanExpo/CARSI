@@ -1,6 +1,7 @@
 import { APPROVED_FOR_IICRC_CECS, IICRC_DISCLAIMER } from '@/lib/iicrc/approved-wording';
 import { isCecApplicationCourse } from '@/lib/iicrc/cec-application-courses';
 import { isCecApprovedCourse } from '@/lib/seed/cec-approvals';
+import { isCreditHeld } from '@/lib/seed/credit-hold';
 import { cn } from '@/lib/utils';
 
 /**
@@ -13,8 +14,10 @@ import { cn } from '@/lib/utils';
  * browser. LearnCourseShell is a client component, so its page passes this in as `startNotice`.
  */
 export function IicrcDisclaimer({ slug, className }: { slug: string; className?: string }) {
-  const approved = isCecApprovedCourse(slug);
-  if (!approved && !isCecApplicationCourse(slug)) return null;
+  const listed = isCecApprovedCourse(slug);
+  // On hold: the text was rewritten after its approval, so the new text is not approved.
+  const approved = listed && !isCreditHeld(slug);
+  if (!listed && !isCecApplicationCourse(slug)) return null;
   return (
     <aside
       aria-label="IICRC disclaimer"

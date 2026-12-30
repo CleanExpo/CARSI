@@ -8,6 +8,7 @@ import {
   getApprovedCecHours,
   getCecApprovalEntries,
 } from '@/lib/seed/cec-approvals';
+import { COURSE_REWRITES, isUnapprovedRewrite } from '@/lib/seed/credit-hold';
 
 /** Course fields used to resolve IICRC CEC hours for certificates and credentials. */
 export type LmsCourseCecSource = {
@@ -103,12 +104,14 @@ export function resolveCourseCredit({
   use,
   now = new Date(),
   entries = getCecApprovalEntries(),
+  rewrites = COURSE_REWRITES,
 }: {
   slug: string | null | undefined;
   enrollment: CompletionDates | null;
   use: 'certificate' | 'claim';
   now?: Date;
   entries?: readonly CecApprovalEntry[];
+  rewrites?: typeof COURSE_REWRITES;
 }): CourseCredit {
   const completedOn = enrollment?.firstCompletedAt ?? enrollment?.completedAt ?? null;
   const latest = enrollment?.completedAt ?? null;
@@ -124,6 +127,8 @@ export function resolveCourseCredit({
 
   const key = slug?.trim().toLowerCase();
   if (!key || isCecExcludedSlug(key)) return credit;
+  // Rewritten after its approval: finishing the new text earns nothing. Earlier completions stand.
+  if (isUnapprovedRewrite(key, completedOn ?? now, rewrites)) return credit;
   const entry = entries.find((e) => e.slug.trim().toLowerCase() === key);
 
   if (!completedOn) {

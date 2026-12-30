@@ -14,7 +14,7 @@ import {
   CourseBuilderInputError,
   assertNoStandardText,
 } from '@/lib/course-kit/ai-course-builder-guard';
-import { scanManyForStandardExcerpts } from '@/lib/course-kit/standards-excerpt';
+import { scanRelatedForStandardExcerpts } from '@/lib/course-kit/standards-excerpt';
 import { prisma } from '@/lib/prisma';
 
 import { AnthropicAPIError, anthropicComplete, resolveAnthropicConfig } from './anthropic-client';
@@ -523,7 +523,7 @@ export async function generateOptimizedCourseDraft(
     { text: dto.title, where: 'title' },
     { text: dto.description, where: 'description' },
     ...dto.modules.map((m, i) => ({
-      text: htmlToPlain(m.textContent).slice(0, MAX_MODULE_SOURCE_CHARS),
+      text: `${m.title}\n${htmlToPlain(m.textContent).slice(0, MAX_MODULE_SOURCE_CHARS)}`,
       where: `module ${i + 1}`,
     })),
   ];
@@ -632,8 +632,15 @@ export async function generateOptimizedCourseDraft(
 
   const modules = parseOptimizedModules({ modules: written }, { expectedCount: MIN_MODULES });
 
-  const excerptHits = scanManyForStandardExcerpts(
-    modules.map((m, i) => ({ text: m.textContent, where: `optimised module ${i + 1}` }))
+  const excerptHits = scanRelatedForStandardExcerpts(
+    [
+      { text: dto.title, where: 'title' },
+      { text: dto.description, where: 'description' },
+      ...modules.map((m, i) => ({
+        text: `${m.title}\n${m.textContent}`,
+        where: `optimised module ${i + 1}`,
+      })),
+    ].filter((part) => Boolean(part.text))
   );
   if (excerptHits.length > 0) {
     throw new OptimizeCourseError(

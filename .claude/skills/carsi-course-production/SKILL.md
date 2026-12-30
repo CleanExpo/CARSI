@@ -16,6 +16,7 @@ You MUST create a todo for each of these and verify every one before a course is
 edit is saved.
 
 ### 1. Language — Australian English
+
 - `-ise`/`-isation` (organise, specialise, minimise, optimise, standardise), `-our` (colour, odour,
   behaviour, labour, vapour), `-re` (metre, litre, centre, fibre), doubled-l (labelling, modelling,
   travelling), **mould** (not mold), **licence** (noun)/**license** (verb), **practise** (verb)/
@@ -24,6 +25,7 @@ edit is saved.
   mold, fiber, center, defense, "license" as a noun.
 
 ### 2. Electrical & power — Australian
+
 - Mains = **230 V nominal, 50 Hz** single-phase (**400 V** three-phase). Standard outlet = **10 A
   GPO** (general power outlet), AS/NZS 3112 plug. Common circuits **10 A / 16 A / 20 A**.
 - **Safety switch / RCD**; portable electrical gear is **test-and-tagged** (AS/NZS 3760).
@@ -31,11 +33,13 @@ edit is saved.
 - BANNED: 110/115/120 V, US "15 A / 20 A circuit" framing, NEMA plugs, "amps @115V".
 
 ### 3. Units — metric first
+
 - Metres, millimetres, m², litres, kilograms, °C, kPa/Pa; airflow in **m³/h or L/s** (CFM only as an
   imported spec, with the metric equivalent). Convert imperial source data (e.g. IICRC S500 spacing
   in feet) to **metric primary**, imperial in parentheses.
 
 ### 4. Products & equipment — available in Australia, current
+
 - Reference brands/models **actually sold in Australia** through Australian distributors, in
   **240 V/50 Hz** configuration. **State the date** of the availability check (products change).
   An Australian distributor's or stockist's own product page is enough evidence for
@@ -45,6 +49,7 @@ edit is saved.
   brand sells in Australia, use its **Australian distributor + 240 V model + AU pricing**.
 
 ### 5. Standards & regulation — Australian
+
 - **AS/NZS** standards; **Safe Work Australia** + state WHS regulators; state **EPA**; **GHS/Safe
   Work Australia** SDS; Poisons Information **13 11 26**; Australian Consumer Law; TGA for any
   therapeutic/disinfection claims. IICRC standards (S500 etc.) ARE used in Australia — cite them, but
@@ -52,6 +57,7 @@ edit is saved.
 - AU terminology: GPO, RCD/safety switch, tag-and-test, SWMS, JSEA, site induction, White Card.
 
 ### 5a. New Zealand — every course covers AU + NZ (MUST, founder 2026-11-02, DECISIONS #35)
+
 - CARSI courses serve **Australia and New Zealand**. Wherever NZ law, regulators or thresholds
   differ, state the NZ position alongside the Australian one: the **Health and Safety at Work Act
   2015 (HSWA)** and its regulations, **WorkSafe New Zealand**, NZ Workplace Exposure Standards,
@@ -66,14 +72,17 @@ edit is saved.
   directly.
 
 ### 6. Market context — Australian
+
 - **AUD** pricing (note "inc GST" where relevant), Australian climate/seasons, Australian job types,
   Australian facilities (schools, childcare, aged care, strata), Australian examples and place names.
 
 ### 7. E-E-A-T — Australian authority
+
 - Cite Australian bodies and sources; anchor authority to the Australian industry and the founder
   (Phill McGurk). Honour the SEO/GEO/AEO initiative (see memory `carsi-seo-geo-aeo-initiative`).
 
 ### 8. IICRC CEC terminology — licence-critical (MUST)
+
 - CARSI is an **IICRC Approved CEC Provider** (the IICRC's own term, GP-704). It does NOT deliver
   IICRC courses or certification. Take the wording from `src/lib/iicrc/approved-wording.ts`;
   never retype it.
@@ -94,7 +103,7 @@ edit is saved.
   (WRT/ASD/AMRT/FSRT/CCT/TCST) and **never** "[discipline]-aligned". Set `iicrcDiscipline: null`;
   put the credential in `meta.designation` + `meta.designationProgram`. Dual value: a CARSI
   designation that **also earns IICRC CECs**.
-- FINE: *referencing* a student's own existing IICRC certification (recert reminders, member number,
+- FINE: _referencing_ a student's own existing IICRC certification (recert reminders, member number,
   CEC tracking), a third-person fact ("FSRT is an IICRC certification covering…"), and citing an
   IICRC S-standard **nominatively** ("ANSI/IICRC S500"). BANNED: using an IICRC discipline acronym or
   "[discipline]-aligned" to name/brand a CARSI course or its trainees.
@@ -102,8 +111,10 @@ edit is saved.
   `npm run check:iicrc-terminology`.
 
 ### 9. Other trades: suggest, never perform (MUST, founder 12/2026)
+
 Phill: "We can suggest these Professional Trades, we dont perform them." It covers every course, old
 and new. The lesson says what the technician sees, records and stops, and which trade to call.
+
 - **Electrical:** a licensed electrician isolates and confirms. Nobody steps onto a wet floor near
   power until that is done. Solar panels and batteries can stay live with the mains off, so the
   electrician's check covers them.
@@ -114,7 +125,9 @@ and new. The lesson says what the technician sees, records and stops, and which 
 - **Structure, pests, gas, asbestos removal:** recommend the licensed trade in writing.
 
 ### 10. Entry and disturbance safety (MUST)
+
 Every fault below was found in a real CARSI lesson in December 2026. Look for all of them.
+
 - **Flooded basements and underfloor areas:** never one person alone. Power confirmed off, a competent
   person checks the structure and decides whether it is a confined space, and a trained standby
   person stays outside. Use the approved sentence word for word: "The standby person does not go in
@@ -126,7 +139,31 @@ Every fault below was found in a real CARSI lesson in December 2026. Look for al
 - **Protective gear** comes off in a separate dirty area, never in the clean zone.
 - **Isolate and unplug** a machine before opening it or pulling a filter.
 
+### 10a. Safety rules, written once (MUST, 30/12/2026)
+
+These repeat across courses, and copies drifted apart. Use this wording in every lesson, card, diagram, quiz, script
+and staged draft. After changing one copy, search for the others. `src/lib/courses/course-safety-rules.test.ts` fails on
+wordings that were wrong before; add to it when a new one is found.
+
+- **Air conditioning:** if the unit, its controller or any switch, wiring or floor near them is wet, or you are not
+  sure, do not touch it. Keep clear and call a licensed electrician. Only if all are dry, switch it off at the
+  controller. That is not electrical isolation.
+- **A trip:** if an RCD, breaker or board trips, even once, leave it off and do not reset it. Keep clear of anything
+  wet. A licensed electrician finds the cause before the power goes back on.
+- **Load:** budget in rating plate amps. Volts times amps is VA (divide by 1,000 for kVA), never watts, unless the
+  plate gives watts or a power factor.
+- **Outlet and circuit are separate limits:** never more than 10 A through any 10 A outlet, plug, lead or power board,
+  whatever the circuit is rated. No more than 10 A on a circuit unless an electrician confirms a higher rating.
+- **Needles and syringes:** stop, do not touch, with or without gloves. Keep people away. A trained person uses tongs
+  and a sharps container. Pins and staples in furniture are a separate line.
+- **Before anything is cut, drilled, lifted, moved or removed:** asbestos assessed. Before high risk construction work
+  starts: its method statement ready.
+- **New Zealand, possible fall of 5 m or more:** WorkSafe told at least 24 hours before the work starts. Record the
+  kind of work, the time notified, the earliest start and any exclusion relied on.
+- **Mould and time:** 48 hours or more, or any growth, stops the job. Tell the household only what was seen.
+
 ### 11. Quiz rules (MUST)
+
 - Ask only what the lesson teaches. If the lesson does not settle it, replace the question.
 - One clearly right answer. Wrong options are mistakes a real technician could make, never silly.
 - The right answer is not usually the longest, and its position varies
@@ -140,11 +177,13 @@ Every fault below was found in a real CARSI lesson in December 2026. Look for al
   GitHub.
 
 ### 12. Hours
+
 - Work out learning time from a word count (founder's rate: 6,000 to 7,000 words an hour) and say it is
   an estimate. Record it in `meta.measuredLength` and update it when the text changes. The founder
   sets the hours; never stretch or trim a displayed number to fit a credit.
 
 ## Course quality bar (applies with the AU standard)
+
 - Real, substantive modules (not stubs); consistent structure; correct `iicrcDiscipline` (or neutral
   for general/knowledge courses); CEC hours only when the IICRC has approved the course in `data/seed/cec-approvals.json`
   (founder decides value).
@@ -155,6 +194,7 @@ Every fault below was found in a real CARSI lesson in December 2026. Look for al
   config, single voice) — a silent trailer is a defect.
 
 ## Minimum deliverable for every course (MUST, founder 19/11/2026)
+
 Phill: "This is the absolute minimum I am expecting for the CARSI Course Development system."
 A course that misses any item below is not ready to launch or to sell. Make a todo for each item
 on every course build or upgrade. The same list is in `docs/content/COURSE_STANDARD.md` §4.1.
@@ -176,8 +216,8 @@ on every course build or upgrade. The same list is in `docs/content/COURSE_STAND
    - **Read it:** The idea and the Takeaway.
    - **Do it:** the metric worked example and the field download.
    - **Recall it:** the Check yourself questions and the module check.
-   Listening (ElevenLabs narration) is optional. It costs money per character, so it needs the
-   founder's approval of a quoted cost first.
+     Listening (ElevenLabs narration) is optional. It costs money per character, so it needs the
+     founder's approval of a quoted cost first.
 6. **Guardrails.**
    - Never put IICRC standard text in an image prompt or any other AI prompt.
    - Use only images made on plans CARSI already pays for, with no new spend.
@@ -185,8 +225,10 @@ on every course build or upgrade. The same list is in `docs/content/COURSE_STAND
    - A wrong, generic or garbled image is a defect: remake it.
 
 ## Course diagrams — fit, clear, branded (MUST)
+
 Founder-approved 20/10/2026 on the Level 2 Mould Remediation diagrams; every course from now on.
 Diagrams are hand-written SVG in `public/courses/<slug>/diagrams/`, embedded in lessons as `<img>`.
+
 - **Nothing cut off.** Every element sits inside the viewBox (`0 0 800 H`, width 800). Grow `H`
   rather than crowd; never let a card, label or footer run past an edge.
 - **Nothing collides.** No text over other text, no line or arrow through a label, no label
@@ -207,10 +249,12 @@ Diagrams are hand-written SVG in `public/courses/<slug>/diagrams/`, embedded in 
 - Known limit: on a phone a diagram scales to about 43%, so 11px labels read small.
 
 ## Research pipeline — models find, sources prove (MUST, founder 20/11/2026)
+
 Course facts never come from an agent's training knowledge. Phill, 20/11/2026: use the models'
 strengths to discover and research, and stop defaulting to what the LLM remembers. Every
 substantive point (law, duty, number, limit, date, product, standard edition) runs this route
 **before** it is written into a lesson:
+
 1. **Write the claims down first**, one per line, in `claims.jsonl`
    (`{"id","claim","jurisdiction":"AU|NZ|AU+NZ"}`), in plain ASCII text (the runner refuses
    curly quotes, long dashes and other special characters). Write legal sections as
@@ -240,9 +284,11 @@ substantive point (law, duty, number, limit, date, product, standard edition) ru
 5. **Keep `results.jsonl` beside the ledger** as the research record for the course.
 
 ## Evidence layer — cite-or-cut (MUST for Course Standard v1 and designation courses)
+
 BACKLOG #21 / the Evidence Engine TEACH stage. **No graded source, no claim.** Full template:
 `references/evidence-layer-template.md`; validator-passing examples:
 `references/evidence-layer-template.example.jsonl`.
+
 - **Four parts per substantive point** (any number, threshold, safety step, duty, standard, product,
   price or outcome): the governing requirement (standard or law, nominative, **with edition**) ·
   why it works (mechanism, CARSI's own words) · what the evidence shows (graded) · a public
@@ -266,7 +312,9 @@ BACKLOG #21 / the Evidence Engine TEACH stage. **No graded source, no claim.** F
   Not CI-enforced yet — BACKLOG row 28 wires it.
 
 ## Verification (before publish / before saving an edit)
+
 Scan the content and reject on any hit:
+
 - US spellings (color/odor/meter/mold/fiber/center/license-noun).
 - `115V` / `15A circuit` / feet / sq ft / inches without a metric primary.
 - US-only products or US voltages presented as locally available.
@@ -278,9 +326,10 @@ Scan the content and reject on any hit:
 - For a v1 or designation course: an evidence ledger that fails `validate-ledger.mjs`, an open
   `GAP` on a substantive point, an unversioned standards citation, or a lesson source list that
   does not match its ledger.
-Fix all before the course goes live. Prod publish/unpublish remains founder-gated.
+  Fix all before the course goes live. Prod publish/unpublish remains founder-gated.
 
 ## Course build loop
+
 One course, one writer, one observable state. Every command takes the course slug (`<slug>`).
 
 1. Claim the lock before the first edit: `npm run course:lock -- claim <slug> --holder <name>`. The holder token is saved at `<git-dir>/course-lock-tokens/<slug>` (`<git-dir>` is the output of `git rev-parse --git-dir` in your worktree); never print it, paste it or commit it.
@@ -290,6 +339,7 @@ One course, one writer, one observable state. Every command takes the course slu
 5. See where the course is at any time: `npm run course:status -- <slug>`. States are PASS, FAIL, STALE, NOT RUN and UNKNOWN; only PASS counts.
 
 ## Release path
+
 Run these in order, one at a time, from the course worktree.
 
 1. Commit. Run one full doctor on the committed HEAD: `npm run course:doctor -- <slug>`.
@@ -302,12 +352,14 @@ Run these in order, one at a time, from the course worktree.
 A GitHub run counts only when its `headSha` equals HEAD and the branch tip on origin. Locks held on another machine's clone are not visible here.
 
 Resume commands, by what `course:status` shows:
+
 - `--gate` shows doctor STALE `head_sha`: run a full doctor on HEAD, then `--gate` again.
 - The gate refused, or CI is red: fix, commit, restart at step 1.
 - Pushed without a PR: run `pr-create` again.
 - Status shows `no CI run <N> min after PR`: `gh workflow run ci.yml --ref <branch>` once, then watch with `course:status`.
 
 ## Governance
+
 Prod DB is unreachable locally; course data changes go via the founder's authed admin session (guarded
 full-echo PATCH — preserve modules/price/publish/introVideoUrl). `main = prod` (DO deploy_on_push).
 

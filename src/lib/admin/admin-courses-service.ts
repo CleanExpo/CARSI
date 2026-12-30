@@ -11,6 +11,7 @@ import type { CurriculumModule } from '@/lib/server/ai-course-curriculum';
 import { isCecExcludedSlug } from '@/lib/seed/cec-professional-assignments';
 import { getCecApproval } from '@/lib/seed/cec-approvals';
 import { resolveLmsCourseCecHours } from '@/lib/server/course-cec-hours';
+import { isCreditHeld } from '@/lib/seed/credit-hold';
 import { formatLmsCourseDurationHoursLabel } from '@/lib/server/course-duration-hours';
 import {
   courseWithCurriculum,
@@ -597,8 +598,9 @@ export function courseToAdminDto(course: CourseWithCurriculum) {
     iicrcDiscipline: course.iicrcDiscipline,
     level: course.level,
     category: course.category,
-    resolvedCecHours: resolved != null ? String(resolved) : null,
+    resolvedCecHours: resolved != null && !isCreditHeld(course.slug) ? String(resolved) : null,
     cecMissing: !isCecExcludedSlug(course.slug) && resolved == null,
+    cecOnHold: isCreditHeld(course.slug),
     cecExcluded: isCecExcludedSlug(course.slug),
     resolvedDurationHours: resolvedDuration,
     durationMissing: resolvedDuration == null,
@@ -778,8 +780,9 @@ export async function adminListCourses(options: AdminListCoursesOptions = {}) {
       iicrcDiscipline: c.iicrcDiscipline,
       cecHours: c.cecHours != null ? String(c.cecHours) : null,
       durationHours: c.durationHours != null ? String(c.durationHours) : null,
-      resolvedCecHours: resolved != null ? String(resolved) : null,
+      resolvedCecHours: resolved != null && !isCreditHeld(c.slug) ? String(resolved) : null,
       cecMissing: !isCecExcludedSlug(c.slug) && resolved == null,
+      cecOnHold: isCreditHeld(c.slug),
       cecExcluded: isCecExcludedSlug(c.slug),
       resolvedDurationHours: resolvedDuration,
       durationMissing: resolvedDuration == null,

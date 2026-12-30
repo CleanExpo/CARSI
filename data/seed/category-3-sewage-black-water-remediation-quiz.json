@@ -843,7 +843,7 @@
           ],
           "correctIndex": 3,
           "points": 1,
-          "explanation": "A return grille in the work area draws contaminated air through the ducted system and into the rest of the building. Switch it off at the controller and seal it before disturbance."
+          "explanation": "A return grille in the work area draws contaminated air through the ducted system and into the rest of the building. Once the unit, controller, switches, wiring and floor are confirmed dry, switch it off at the controller and seal it before disturbance. If any is wet, or you are not sure, a licensed electrician isolates it."
         },
         {
           "questionText": "Which material is usually cleaned, disinfected and kept?",

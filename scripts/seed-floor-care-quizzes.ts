@@ -14,51 +14,21 @@
  */
 import 'dotenv/config';
 
-import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { prisma } from '../src/lib/prisma';
 import { writeQuizQuestions } from '../src/lib/lms/quiz-explanation-carry';
+import { preflightQuizFiles } from '../src/lib/lms/quiz-seed';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const QUIZZES_PATH = join(__dirname, '..', 'data', 'seed', 'floor-care-quizzes.json');
 
-type QuizQuestion = {
-  questionText: string;
-  options: string[];
-  correctIndex: number;
-  points?: number;
-  // Practitioner-authored "why" for a wrong answer (never generated from IICRC standard text).
-  explanation?: string | null;
-};
-
-type QuizDef = {
-  quizId: string;
-  lessonTitle: string;
-  title: string;
-  passPercentage: number;
-  attemptsAllowed: number;
-  questions: QuizQuestion[];
-};
-
-type QuizzesFile = {
-  version: number;
-  courseSlug: string;
-  quizzes: QuizDef[];
-};
-
-function isQuizzesFile(value: unknown): value is QuizzesFile {
-  if (typeof value !== 'object' || value === null) return false;
-  const v = value as Record<string, unknown>;
-  return typeof v.courseSlug === 'string' && Array.isArray(v.quizzes);
-}
-
 async function main() {
-  const parsed: unknown = JSON.parse(readFileSync(QUIZZES_PATH, 'utf8'));
-  if (!isQuizzesFile(parsed)) {
-    throw new Error('floor-care-quizzes.json is not in the expected shape');
-  }
+  // Refuses an unsigned draft, and a broken file, before anything is written.
+  const [{ file: parsed }] = preflightQuizFiles([QUIZZES_PATH], {
+    allowDraft: process.argv.includes('--allow-draft'),
+  });
 
   const course = await prisma.lmsCourse.findUnique({
     where: { slug: parsed.courseSlug },
@@ -73,16 +43,6 @@ async function main() {
 
   let seeded = 0;
   for (const quiz of parsed.quizzes) {
-    // Validate before writing.
-    quiz.questions.forEach((q) => {
-      if (!Array.isArray(q.options) || q.options.length < 2) {
-        throw new Error(`Quiz "${quiz.title}" has a question with fewer than 2 options.`);
-      }
-      if (q.correctIndex < 0 || q.correctIndex >= q.options.length) {
-        throw new Error(`Quiz "${quiz.title}" has a correctIndex out of range.`);
-      }
-    });
-
     await prisma.lmsQuiz.upsert({
       where: { id: quiz.quizId },
       create: {

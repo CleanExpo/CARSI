@@ -30,10 +30,10 @@
 <rect x="412" y="64" width="364" height="127" rx="10" fill="url(#gGreen)" stroke="#0b6e4f" stroke-width="2" filter="url(#sh)"/>
 <text x="428" y="88" font-size="14" font-weight="700" fill="#1f2933">After: split the load</text>
 <text x="428" y="110" font-size="16" font-weight="700" fill="#0b6e4f">A 6.9 A · B 4.4 A</text>
-<text x="428" y="131" font-size="12" fill="#1f2933">A: dehumidifier + two air movers (about 1590 W). B:</text>
-<text x="428" y="148" font-size="12" fill="#1f2933">two air movers + air filtration (about 1010 W).</text>
+<text x="428" y="131" font-size="12" fill="#1f2933">A: dehumidifier + two air movers (about 1590 VA). B:</text>
+<text x="428" y="148" font-size="12" fill="#1f2933">two air movers + air filtration (about 1010 VA).</text>
 <rect x="24" y="211" width="752" height="69" rx="10" fill="url(#gBlue)" stroke="#1f5f8b" stroke-width="2" filter="url(#sh)"/>
-<text x="40" y="235" font-size="14" font-weight="700" fill="#1f2933">One 10 A circuit ≈ 230 V × 10 A = 2300 W, in Australia and New Zealand</text>
+<text x="40" y="235" font-size="14" font-weight="700" fill="#1f2933">One 10 A circuit ≈ 230 V × 10 A = 2300 VA, in Australia and New Zealand</text>
 <text x="40" y="254" font-size="12" fill="#1f2933">Several GPOs often share one breaker. Current draws are illustrative: read each rating plate.</text>
 <rect x="24" y="300" width="364" height="140" rx="10" fill="url(#gCard)" stroke="#52606d" stroke-width="2" filter="url(#sh)"/>
 <text x="40" y="324" font-size="14" font-weight="700" fill="#1f2933">Australia</text>

@@ -26,6 +26,7 @@ import { IicrcDisclaimer } from '@/components/lms/IicrcDisclaimer';
 import { IICRC_DISCLAIMER } from '@/lib/iicrc/approved-wording';
 import { CEC_APPLICATION_SLUGS } from '@/lib/iicrc/cec-application-courses';
 import { getApprovedCecSlugs, isCecApprovedCourse } from '@/lib/seed/cec-approvals';
+import { isCreditHeld } from '@/lib/seed/credit-hold';
 
 const catalogue = (
   JSON.parse(readFileSync('data/seed/courses-catalog.json', 'utf8')) as {
@@ -102,7 +103,9 @@ describe('IICRC disclaimer', () => {
   it('says an applied course is not approved, and never says that of an approved one', () => {
     const notApproved = 'not currently approved for IICRC CECs';
     expect(disclaimer(CEC_APPLICATION_SLUGS[0])).toContain(notApproved);
-    expect(disclaimer(approved[0])).not.toContain(notApproved);
+    for (const slug of approved) {
+      expect(disclaimer(slug).includes(notApproved), slug).toBe(isCreditHeld(slug));
+    }
   });
 
   it('every screen that can enrol a learner renders it above its enrol button', () => {

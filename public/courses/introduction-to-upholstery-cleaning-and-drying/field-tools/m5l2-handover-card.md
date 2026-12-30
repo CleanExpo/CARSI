@@ -9,7 +9,8 @@
 - [ ] SDS says flammable? No fans or other ignition sources. Supervisor called
 - [ ] Nothing mixed. Unknown product? Stop
 - [ ] Vapour protection called for? Stop. P2 does not filter vapour
-- [ ] Gaps looked into before hands go in
+- [ ] Gaps looked into with a torch before hands go in
+- [ ] Needle or syringe seen? Stop. Do not touch it, even with gloves. Keep people away and call the supervisor
 - [ ] Lift planned, sliders and help ready
 
 Emergency: 000 (Australia), 111 (New Zealand)

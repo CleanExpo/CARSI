@@ -14,7 +14,7 @@
 ## If an ozone treatment is used (consistent with the CARSI Ozone and Hydroxyl Generators course)
 
 - Space **empty**: people and pets out and kept out; every entry signed and secured.
-- Ducts closed, air conditioning off. In a strata block, the units and halls beside it are empty too, or the treatment does not go ahead.
+- Ducts closed, air conditioning off. If the unit, its controller or any switch, wiring or floor near them is wet, or you are not sure, do not touch it: keep clear and call a licensed electrician. In a strata block, the units and halls beside it are empty too, or the treatment does not go ahead.
 - Started and stopped from outside. Nobody goes in to check on it.
 - Plants, rubber items, artwork and susceptible fabrics removed or protected.
 - Unit rating plate matches 230 V mains; run from an RCD-protected outlet.

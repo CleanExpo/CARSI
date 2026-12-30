@@ -31,7 +31,7 @@
 <text x="302" y="98" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">2. Building</text>
 <text x="302" y="120" font-size="12" fill="#52606d" text-anchor="start">Structure checked</text>
 <text x="302" y="136" font-size="12" fill="#52606d" text-anchor="start">Asbestos assessed</text>
-<text x="302" y="152" font-size="12" fill="#52606d" text-anchor="start">before any cutting</text>
+<text x="302" y="152" font-size="12" fill="#52606d" text-anchor="start">before cutting or lifting</text>
 <rect x="552" y="72" width="224" height="104" rx="10" fill="url(#gBlue)" stroke="#1f5f8b" stroke-width="2" filter="url(#sh)"/>
 <text x="566" y="98" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">3. Source</text>
 <text x="566" y="120" font-size="12" fill="#52606d" text-anchor="start">Valve closed</text>

@@ -8,7 +8,7 @@
 ## Set up in this order
 
 1. [ ] People and pets out of the area. Access closed. Then every worker puts full gear on before going into the affected room.
-2. [ ] Look first: is the air conditioner, its controller or the wall around them wet? If so, do not touch, keep clear and call a licensed electrician. If dry: off at the controller. Openings sealed. Unit not opened.
+2. [ ] Look first: is the air conditioner, its controller, any switch, wiring, wall or floor near them wet, or are you not sure? If so, do not touch, keep clear and call a licensed electrician. All dry: off at the controller. Openings sealed. Unit not opened.
 3. [ ] Sheeting floor to ceiling, edges taped.
 4. [ ] Dust control: light mist or H-class vacuum. No dry sweeping, household vacuum or compressed air.
 5. [ ] Bags and wipes inside the work zone. Double bag.

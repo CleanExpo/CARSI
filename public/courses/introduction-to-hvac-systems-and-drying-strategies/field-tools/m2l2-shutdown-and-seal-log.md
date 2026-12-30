@@ -6,7 +6,7 @@
 Job: ________  Date and time: ________  Completed by: ________
 
 ## 1. Check for water, then off
-- [ ] Controller, unit or floor around them wet? **Do not touch.** Keep everyone clear and call a licensed electrician. Stop here until they have isolated it
+- [ ] Controller, unit, switch, wiring or floor near them wet, or not sure? **Do not touch.** Keep everyone clear and call a licensed electrician. Stop here until they have isolated it
 - [ ] All dry: controller off at ____  - [ ] Timers cancelled  - [ ] App schedules removed
 
 ## 2. Tag

@@ -33,11 +33,11 @@
 <text x="312" y="126" font-size="12" fill="#52606d">Never mix products. P2 does not stop vapour</text>
 <rect x="24" y="148" width="250" height="52" rx="8" fill="url(#gRed)" stroke="#b42318" stroke-width="2" filter="url(#sh)"/>
 <text x="38" y="170" font-size="14" font-weight="700" fill="#1f2933">Sharps in gaps</text>
-<text x="38" y="188" font-size="12" fill="#52606d">Needles, pins, staples</text>
+<text x="38" y="188" font-size="12" fill="#52606d">Needles, or pins and staples</text>
 <path d="M278,174 L296,174" stroke="#0b6e4f" stroke-width="2" fill="none" marker-end="url(#arrowG)"/>
 <rect x="298" y="148" width="478" height="52" rx="8" fill="url(#gGreen)" stroke="#0b6e4f" stroke-width="2" filter="url(#sh)"/>
-<text x="312" y="170" font-size="13" font-weight="700" fill="#1f2933">Look first, use tongs or resistant gloves</text>
-<text x="312" y="188" font-size="12" fill="#52606d">Never push a hand in blindly</text>
+<text x="312" y="170" font-size="13" font-weight="700" fill="#1f2933">Needle or syringe: stop, do not touch, call</text>
+<text x="312" y="188" font-size="12" fill="#52606d">Trained person, tongs, sharps box. Pins and staples: look first, use tongs</text>
 <rect x="24" y="210" width="250" height="52" rx="8" fill="url(#gCard)" stroke="#9aa5b1" stroke-width="2" filter="url(#sh)"/>
 <text x="38" y="232" font-size="14" font-weight="700" fill="#1f2933">Heavy wet item</text>
 <text x="38" y="250" font-size="12" fill="#52606d">Back and shoulder strain</text>

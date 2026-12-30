@@ -32,7 +32,7 @@ Food, drinks and medicines exposed to fire, smoke or water: discard, including f
 
 ## HVAC check (look only; the contractor opens it)
 
-**First:** power isolated and confirmed by an electrician (Module 1). If the unit, the controller or the wall around it is wet or burnt, keep clear, do not touch it and leave it to the electrician. Only if it is dry and undamaged: set the controller to off and tag it "do not use".
+**First:** power isolated and confirmed by an electrician (Module 1). If the unit, its controller or any switch, wiring, wall or floor near them is wet or burnt, or you are not sure, keep clear, do not touch it and leave it to the electrician. Only if all are dry and undamaged: set the controller to off and tag it "do not use".
 
 | Check | Finding |
 | --- | --- |

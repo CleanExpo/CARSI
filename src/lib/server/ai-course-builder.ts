@@ -23,7 +23,7 @@ import {
   assertNoStandardText,
 } from '@/lib/course-kit/ai-course-builder-guard';
 import { draftReviewNotes } from '@/lib/course-kit/draft-review-notes';
-import { scanManyForStandardExcerpts } from '@/lib/course-kit/standards-excerpt';
+import { scanRelatedForStandardExcerpts } from '@/lib/course-kit/standards-excerpt';
 
 // A full course draft can be large; give the model room beyond the client's
 // default 15s timeout so long generations don't abort mid-stream.
@@ -121,6 +121,14 @@ export const SYSTEM_PROMPT = [
   '   Treat flood water from outside as contaminated. Protective gear comes off in a separate dirty',
   '   area. Isolate and unplug a machine before opening it.',
   '   No cutting, drilling, sanding or lifting of old materials until they are assessed for asbestos.',
+  '   High risk construction work starts only once its written method statement is ready.',
+  '   Air conditioning: if the unit, its controller or any switch, wiring or floor near them is wet, or',
+  '   nobody is sure, nobody touches it and a licensed electrician is called. Only if all are dry is it',
+  '   switched off at the controller. A safety switch or breaker that trips, even once, is left off and',
+  '   never reset: a licensed electrician finds the cause. Never plan more than 10 A through a 10 A',
+  '   outlet, plug, lead or power board, whatever the circuit is rated. Volts times amps is VA, not watts.',
+  '   A needle or syringe is never picked up by hand, with or without gloves: stop, keep people away, and',
+  '   a trained person uses tongs and a sharps container.',
   '   Keep everyone away from damaged chemical containers until a competent person has assessed them.',
   '9. Quizzes: ask only what the lesson teaches. One option is clearly right; the others are mistakes',
   '   a real technician could make, never silly. Keep all options about the same length, so the right',
@@ -216,6 +224,8 @@ export async function generateCourseDraft(input: AiCourseBuilderInput): Promise<
   }
 
   // 2. Post-generation excerpt scan — release-blocker if the output looks like standard text.
+  // The submission goes in too, so a standard named only in its title still counts.
+  const submission = [input.title, input.category, input.course_outline].filter(Boolean).join('\n');
   const scanEntries = draft.modules.flatMap((m, mi) => [
     { text: `${m.name}\n${m.description}`, where: `module ${mi + 1} name and description` },
     // One block per lesson, questions included, so an excerpt spread over the parts still adds up.
@@ -229,7 +239,10 @@ export async function generateCourseDraft(input: AiCourseBuilderInput): Promise<
       where: `module ${mi + 1} lesson ${li + 1}`,
     })),
   ]);
-  const hits = scanManyForStandardExcerpts(scanEntries);
+  const hits = scanRelatedForStandardExcerpts([
+    { text: submission, where: 'submission' },
+    ...scanEntries,
+  ]);
   if (hits.length > 0) {
     throw new AiCourseBuilderError(
       'Generated content was flagged as a possible reproduced standard excerpt and was blocked. ' +

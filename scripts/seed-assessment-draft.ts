@@ -12,7 +12,8 @@
  * working; use this one for any new course quiz batch instead of
  * copy-pasting another bespoke script.
  *
- * Extra fields in the JSON (e.g. `status`, `note`, `sourceGaps`,
+ * A file marked draft, or kept in assessment-drafts/, is refused unless `--allow-draft` is passed
+ * after sign-off. Other extra fields in the JSON (e.g. `note`, `sourceGaps`,
  * `sourceRef`, `lessonTitle`) are ignored, same as the bespoke scripts —
  * only `courseSlug`, `quizzes[].quizId/title/passPercentage/attemptsAllowed`,
  * and `questions[].questionText/options/correctIndex/points` are read.
@@ -22,7 +23,7 @@
  *
  * Usage (run AFTER `db:seed-courses` has created the target course(s)):
  *   DATABASE_URL="postgresql://..." npm run db:seed-assessment-draft -- --file=data/seed/floor-care-quizzes.json
- *   DATABASE_URL="postgresql://..." npm run db:seed-assessment-draft -- --dir=data/seed/assessment-drafts
+ *   DATABASE_URL="postgresql://..." npm run db:seed-assessment-draft -- --dir=data/seed/assessment-drafts --allow-draft
  *
  * `--file=<path>` seeds a single quizzes JSON file (relative to the repo root, or absolute).
  * `--dir=<path>` seeds every `*.quizzes.json` file directly inside that directory.
@@ -30,39 +31,12 @@
  */
 import 'dotenv/config';
 
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
 import { isAbsolute, join } from 'node:path';
 
 import { prisma } from '../src/lib/prisma';
 import { writeQuizQuestions } from '../src/lib/lms/quiz-explanation-carry';
-
-type QuizQuestion = {
-  questionText: string;
-  options: string[];
-  correctIndex: number;
-  points?: number;
-  // Practitioner-authored "why" for a wrong answer (never generated from IICRC standard text).
-  explanation?: string | null;
-};
-
-type QuizDef = {
-  quizId: string;
-  title: string;
-  passPercentage: number;
-  attemptsAllowed: number;
-  questions: QuizQuestion[];
-};
-
-type QuizzesFile = {
-  courseSlug: string;
-  quizzes: QuizDef[];
-};
-
-function isQuizzesFile(value: unknown): value is QuizzesFile {
-  if (typeof value !== 'object' || value === null) return false;
-  const v = value as Record<string, unknown>;
-  return typeof v.courseSlug === 'string' && Array.isArray(v.quizzes);
-}
+import { preflightQuizFiles, type QuizzesFile } from '../src/lib/lms/quiz-seed';
 
 function resolvePath(path: string): string {
   return isAbsolute(path) ? path : join(process.cwd(), path);
@@ -97,12 +71,7 @@ function resolveTargetFiles(): string[] {
   );
 }
 
-async function seedFile(path: string): Promise<number> {
-  const parsed: unknown = JSON.parse(readFileSync(path, 'utf8'));
-  if (!isQuizzesFile(parsed)) {
-    throw new Error(`"${path}" is not in the expected quizzes-file shape.`);
-  }
-
+async function findCourseId(path: string, parsed: QuizzesFile): Promise<string> {
   const course = await prisma.lmsCourse.findUnique({
     where: { slug: parsed.courseSlug },
     select: { id: true },
@@ -113,30 +82,23 @@ async function seedFile(path: string): Promise<number> {
         `"npm run db:seed-courses -- --slug=${parsed.courseSlug} --apply" first.`
     );
   }
+  return course.id;
+}
 
+async function seedFile(path: string, parsed: QuizzesFile, courseId: string): Promise<number> {
   let seeded = 0;
   for (const quiz of parsed.quizzes) {
-    // Validate before writing.
-    quiz.questions.forEach((q) => {
-      if (!Array.isArray(q.options) || q.options.length < 2) {
-        throw new Error(`Quiz "${quiz.title}" has a question with fewer than 2 options.`);
-      }
-      if (q.correctIndex < 0 || q.correctIndex >= q.options.length) {
-        throw new Error(`Quiz "${quiz.title}" has a correctIndex out of range.`);
-      }
-    });
-
     await prisma.lmsQuiz.upsert({
       where: { id: quiz.quizId },
       create: {
         id: quiz.quizId,
-        courseId: course.id,
+        courseId,
         title: quiz.title,
         passPercentage: quiz.passPercentage,
         attemptsAllowed: quiz.attemptsAllowed,
       },
       update: {
-        courseId: course.id,
+        courseId,
         title: quiz.title,
         passPercentage: quiz.passPercentage,
         attemptsAllowed: quiz.attemptsAllowed,
@@ -154,12 +116,19 @@ async function seedFile(path: string): Promise<number> {
 }
 
 async function main() {
-  const files = resolveTargetFiles();
-  let totalSeeded = 0;
-  for (const file of files) {
-    totalSeeded += await seedFile(file);
+  // Every file and every course is checked before the first write, so a refusal writes nothing.
+  const allowDraft = process.argv.includes('--allow-draft');
+  const checked = preflightQuizFiles(resolveTargetFiles(), { allowDraft });
+  const targets: { path: string; file: QuizzesFile; courseId: string }[] = [];
+  for (const { path, file } of checked) {
+    targets.push({ path, file, courseId: await findCourseId(path, file) });
   }
-  console.log(`Done. Seeded ${totalSeeded} quiz(zes) across ${files.length} file(s).`);
+
+  let totalSeeded = 0;
+  for (const { path, file, courseId } of targets) {
+    totalSeeded += await seedFile(path, file, courseId);
+  }
+  console.log(`Done. Seeded ${totalSeeded} quiz(zes) across ${targets.length} file(s).`);
 }
 
 main()

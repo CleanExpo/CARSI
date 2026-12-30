@@ -863,9 +863,11 @@ export function AdminCoursesList() {
                       ? 'n/a'
                       : c.cecMissing
                         ? 'Missing'
-                        : c.resolvedCecHours
-                          ? `${c.resolvedCecHours} h`
-                          : '—'}
+                        : c.cecOnHold
+                          ? 'On hold'
+                          : c.resolvedCecHours
+                            ? `${c.resolvedCecHours} h`
+                            : '—'}
                   </td>
                   <td className="px-3 py-3 text-white/50">{formatAdminDate(c.updatedAt)}</td>
                   <td className="px-3 py-3 text-right" onClick={(e) => e.stopPropagation()}>

@@ -22,6 +22,7 @@ export type AdminCourseListRow = {
   durationHours?: string | null;
   resolvedCecHours?: string | null;
   cecMissing?: boolean;
+  cecOnHold?: boolean;
   cecExcluded?: boolean;
   resolvedDurationHours?: string | null;
   durationMissing?: boolean;

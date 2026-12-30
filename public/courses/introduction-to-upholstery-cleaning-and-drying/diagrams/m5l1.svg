@@ -41,7 +41,7 @@
 <text x="38" y="252" font-size="12" fill="#52606d">Start drying and record weights</text>
 <text x="38" y="268" font-size="12" fill="#52606d">Warn the supervisor early if it is running late</text>
 <rect x="410" y="172" width="366" height="146" rx="10" fill="url(#gRed)" stroke="#b42318" stroke-width="2" filter="url(#sh)"/>
-<text x="424" y="198" font-size="14" font-weight="700" fill="#1f2933">After 48 hours, or any growth</text>
+<text x="424" y="198" font-size="14" font-weight="700" fill="#1f2933">From 48 hours, or any growth</text>
 <text x="424" y="220" font-size="12" fill="#52606d">Do not brush, vacuum, spray or move it</text>
 <text x="424" y="236" font-size="12" fill="#52606d">Fans off, people out, door closed</text>
 <text x="424" y="252" font-size="12" fill="#52606d">Record the hours and call the supervisor</text>

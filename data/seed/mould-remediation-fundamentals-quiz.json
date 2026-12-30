@@ -384,7 +384,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "2.0 + 4.5 = 6.5 A at 230 V, about 1,500 W, under the 10 A GPO rating, with the circuit on an RCD. Criterion 2 wants the amps per circuit shown."
+          "explanation": "2.0 + 4.5 = 6.5 A at 230 V, about 1,500 VA, under the 10 A GPO rating, with the circuit on an RCD. Criterion 2 wants the amps per circuit shown."
         },
         {
           "questionText": "Ben's log reads about 13.1 g/kg at the dehumidifier inlet and 9.9 g/kg at the outlet. What drop does he record?",
@@ -657,7 +657,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "1.8 + 4.5 = 6.3 A, about 1,450 W at 230 V, under the 10 A GPO. Check what else shares the circuit and use an RCD."
+          "explanation": "1.8 + 4.5 = 6.3 A, about 1,450 VA at 230 V, under the 10 A GPO. Check what else shares the circuit and use an RCD."
         },
         {
           "questionText": "A remediation is $1,950.00 excluding GST. What is the total including GST in AUD?",

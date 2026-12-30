@@ -420,16 +420,16 @@
           "explanation": "Carbon monoxide has no colour, smell or taste and can kill. Australian and New Zealand guidance says never to run them inside or in poorly ventilated areas."
         },
         {
-          "questionText": "About how much power can one 10 A circuit supply at 230 V?",
+          "questionText": "About how much can one 10 A circuit supply at 230 V, in volt-amps (VA)?",
           "options": [
-            "About 1150 W",
-            "About 23,000 W",
-            "About 2300 W",
-            "About 230 W"
+            "About 1150 VA",
+            "About 23,000 VA",
+            "About 2300 VA",
+            "About 230 VA"
           ],
           "correctIndex": 2,
           "points": 1,
-          "explanation": "230 V x 10 A = 2300 W in total, and several GPOs often share one circuit."
+          "explanation": "230 V x 10 A = 2300 VA in total, and several GPOs often share one circuit. It equals 2300 W only for a plain heater."
         },
         {
           "questionText": "A dehumidifier (4.5 A), four air movers (1.2 A each) and an air filtration device (2.0 A) share one 10 A circuit. What is the total and what do you do?",

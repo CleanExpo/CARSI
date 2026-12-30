@@ -6,7 +6,7 @@ Australian-produced, covering Australia and New Zealand. Metric units. Use on si
 
 Job address: ______________________   Date: ____/____/______   Supervisor: ______________________
 
-- [ ] Triage: power confirmed safe before entry. Triggers recorded. HVAC off at the controller. Asbestos register requested. Interface register started.
+- [ ] Triage: power confirmed safe before entry. Triggers recorded. HVAC checked for wet: all dry, off at the controller; wet or not sure, isolated by the licensed electrician. Asbestos register requested. Interface register started.
 - [ ] Investigate: asbestos register read first, grid readings, wall wiring confirmed dead by a licensed electrician before any hole is drilled, small holes under source control, cause recorded as observation.
 - [ ] Plan and price: work plan, SWMS, zones, scrubbers, power, waste, build-up price, options.
 - [ ] Hygienist briefed in writing. Pass criteria agreed before work.

@@ -15,7 +15,7 @@ Inside ______ g/kg. Outside ______ g/kg at ______ °C.
 
 ## 2. Power budget — 230 V, 10 A circuits
 
-One 10 A circuit ≈ 230 V × 10 A = **2300 W**. Several GPOs often share one breaker: ask the electrician which ones. Work to 10 A per circuit even if the breaker is marked higher. Do not open the switchboard.
+Budget in amps, from each rating plate. One 10 A circuit ≈ 230 V × 10 A = **2300 VA** (volt-amps). That equals 2300 W only for a plain heater. Never turn a motor's amps into watts. Several GPOs often share one breaker: ask the electrician which ones. No more than 10 A through any 10 A outlet, plug, lead or power board, and no more than 10 A on a circuit even if the breaker is marked higher. Do not open the switchboard.
 
 - [ ] A licensed electrician has confirmed these circuits are safe to use after the water
 - [ ] Each electric heater on its own circuit (2000 W ÷ 230 V = 8.7 A)
@@ -42,5 +42,5 @@ Any circuit above **8 A**: take a second look and split it (start-up surge headr
 
 **Both**
 - [ ] Every cord and plug checked visually each visit
-- [ ] Breaker or RCD trips? Do not keep resetting it. Unplug the machines and find out why. Trips again: call the electrician
+- [ ] Breaker or RCD trips, even once? Leave it off. Do not reset it. Keep clear of anything wet, and call a licensed electrician, who finds the cause before the power goes back on
 - [ ] Generator (if any) outside, away from openings — never indoors or in an internal garage

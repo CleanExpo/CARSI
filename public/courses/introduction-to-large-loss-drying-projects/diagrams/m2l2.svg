@@ -39,7 +39,7 @@
 <text x="518" y="164" font-size="12" fill="#52606d" text-anchor="start">Remove, clean, inspect</text>
 <text x="518" y="182" font-size="12" fill="#52606d" text-anchor="start">No air movers until clean</text>
 <text x="518" y="200" font-size="12" fill="#52606d" text-anchor="start">Air conditioning off, vents sealed</text>
-<text x="518" y="218" font-size="12" fill="#52606d" text-anchor="start">Asbestos check before cutting</text>
+<text x="518" y="218" font-size="12" fill="#52606d" text-anchor="start">Asbestos assessed first</text>
 <path d="M279,112 L279,282" stroke="#1f2933" stroke-width="4" fill="none" stroke-dasharray="8 5"/>
 <path d="M499,112 L499,282" stroke="#1f2933" stroke-width="4" fill="none" stroke-dasharray="8 5"/>
 <path d="M640,284 L640,300" stroke="#b54708" stroke-width="2" fill="none" marker-end="url(#arrowW)"/>

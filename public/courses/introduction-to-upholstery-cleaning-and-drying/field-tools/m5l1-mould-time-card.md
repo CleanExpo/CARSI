@@ -5,19 +5,25 @@
 **Worker at higher risk (asthma, allergies, lung disease, weak immune system, pregnant)? Tell your supervisor before you go in.**
 
 Got wet: day ______ time ______   Found: day ______ time ______
-Hours wet = ______   Over 48? Y / N   Visible growth? Y / N
+Hours wet = ______   48 or more? Y / N   Visible growth? Y / N
 
-## If over 48 hours or growth is seen
+## If 48 hours or more, or any growth is seen
 
 - [ ] Do not brush, vacuum, spray or move it
-- [ ] Switch, controller or floor wet? Do not touch. Keep clear and call a licensed electrician
-- [ ] All dry: fans off, air conditioning off at the controller
+- [ ] Unit, controller, switch, wiring or floor wet, or not sure? Do not touch. Keep clear and call a licensed electrician
+- [ ] All of them dry: fans off, air conditioning off at the controller
 - [ ] People out, door closed
 - [ ] Photo from a distance
 - [ ] Supervisor called at ______
 
 ## Script for the household
 
-"There is growth on this item. Please keep everyone out of this room while we get the right person to handle it."
+Say the line that matches what you saw. The steps above are the same for both.
+
+- **Growth seen:** "There is growth on this item. Please keep everyone out of this room while we get the right person to handle it."
+- **No growth seen, wet 48 hours or more:** "I cannot see growth on this item, but it has been wet long enough for mould to start. Please keep everyone out of this room while we get the right person to look at it."
+
+Then, either way:
+
 "Does anyone here have asthma, allergies or a health condition we should plan around? You do not need to give details."
 "I cannot say what type it is or how it affects health. Please talk to your doctor about symptoms."

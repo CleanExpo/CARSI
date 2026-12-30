@@ -24,7 +24,7 @@ function wordCount(course: Course, sources: boolean): number {
     .flatMap((m) => m.lessons)
     .filter((l) => l.contentType !== 'quiz')
     .map((l) => (sources ? (l.contentBody ?? '') : (l.contentBody ?? '').replace(SOURCES_LIST, '')))
-    .map((body) => htmlToText(body.replace(/<[^>]*>/g, ' ')))
+    .map((body) => htmlToText(body))
     .reduce((n, text) => n + text.split(/\s+/).filter(Boolean).length, 0);
 }
 

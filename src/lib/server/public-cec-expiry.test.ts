@@ -11,6 +11,7 @@ vi.mock('@/lib/prisma', () => ({
 import { getPublishedCourseListItemsFromDatabase } from './public-courses-list';
 import { formatCurrentCecHoursLabel, formatLmsCourseCecHoursLabel } from './course-cec-hours';
 import { getCecApprovalEntries, selectCurrentCecCourses } from '@/lib/seed/cec-approvals';
+import { isCreditHeld } from '@/lib/seed/credit-hold';
 
 /**
  * GP-653. The catalogue resolved CEC hours from the approvals registry without reading
@@ -50,9 +51,10 @@ function row(slug: string) {
   };
 }
 
-// Every approved registry slug, so the expired ones and the ones still in force are both present.
+// Every approved registry slug that can be published, so the expired ones and the ones still in force
+// are both present. A course on credit hold stays a draft (creditHoldReason), so it is never listed.
 const ROWS = getCecApprovalEntries()
-  .filter((e) => e.status === 'approved')
+  .filter((e) => e.status === 'approved' && !isCreditHeld(e.slug))
   .map((e) => row(e.slug));
 
 beforeEach(() => {

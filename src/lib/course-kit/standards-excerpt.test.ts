@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { scanManyForStandardExcerpts, scanTextForStandardExcerpt } from './standards-excerpt';
+import {
+  scanManyForStandardExcerpts,
+  scanRelatedForStandardExcerpts,
+  scanTextForStandardExcerpt,
+} from './standards-excerpt';
 
 const PAD =
   'Water damage restoration work follows a structured assessment, drying and verification ' +
@@ -56,7 +60,9 @@ describe('scanTextForStandardExcerpt', () => {
   });
 
   it('skips short blurbs entirely', () => {
-    expect(scanTextForStandardExcerpt('IICRC S500 12.3.4 12.3.5 10.6.2 shall shall shall')).toBeNull();
+    expect(
+      scanTextForStandardExcerpt('IICRC S500 12.3.4 12.3.5 10.6.2 shall shall shall')
+    ).toBeNull();
   });
 });
 
@@ -73,5 +79,44 @@ describe('scanManyForStandardExcerpts', () => {
     ]);
     expect(hits).toHaveLength(1);
     expect(hits[0].where).toBe('b');
+  });
+});
+
+describe('scanRelatedForStandardExcerpts', () => {
+  const FILL = 'Moisture is recorded at each point before the drying plan is agreed. '.repeat(3);
+  const title = { text: 'Aligned to AS-IICRC S500:2025', where: 'title' };
+
+  it('counts signs spread thinly over several parts', () => {
+    const parts = [1, 2, 3].map((n) => ({
+      text: `${FILL}The restorer shall record it. See 12.3.${n}.`,
+      where: `lesson ${n}`,
+    }));
+    expect(scanRelatedForStandardExcerpts([title, ...parts]).map((h) => h.where)).toEqual([
+      'lesson 1',
+      'lesson 2',
+      'lesson 3',
+    ]);
+    expect(scanRelatedForStandardExcerpts(parts)).toEqual([]);
+  });
+
+  it('lets a course that names a standard cite sections of an Act', () => {
+    const act = {
+      text: `${FILL}${FILL}Section 19 sets the primary duty, section 27 covers officers and section 28 covers workers.`,
+      where: 'lesson 1',
+    };
+    expect(scanRelatedForStandardExcerpts([title, act])).toEqual([]);
+  });
+
+  it('lets a long course cite a public guide a few times in each lesson', () => {
+    const cites = [1, 2, 3, 4].map((n) => ({
+      text: `${FILL}${FILL}See section 2.${n} of the guide, and section 3.${n}.`,
+      where: `lesson ${n}`,
+    }));
+    expect(scanRelatedForStandardExcerpts([title, ...cites])).toEqual([]);
+  });
+
+  it('still counts clause-style sections of the standard', () => {
+    const cited = { text: `${FILL}${FILL}Section 4.2, Section 4.3 and § 12.3 apply.`, where: 'x' };
+    expect(scanRelatedForStandardExcerpts([title, cited])).toHaveLength(1);
   });
 });

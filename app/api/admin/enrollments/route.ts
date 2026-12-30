@@ -63,6 +63,15 @@ export async function POST(request: NextRequest) {
     if (msg === 'NO_COURSES' || msg === 'INVALID_COURSE_SLUG') {
       return NextResponse.json({ detail: 'Invalid course selection' }, { status: 400 });
     }
+    if (msg === 'COURSE_ON_CREDIT_HOLD') {
+      return NextResponse.json(
+        {
+          detail:
+            'One of these courses is a draft on credit hold: its lessons were rewritten after its approval. Nobody can be enrolled in it yet. No one was enrolled.',
+        },
+        { status: 409 },
+      );
+    }
     if (msg === 'WORKBOOK_COURSE_NOT_FOUND' || msg === 'COURSE_NOT_FOUND') {
       return NextResponse.json({ detail: 'Course not found in catalog' }, { status: 400 });
     }

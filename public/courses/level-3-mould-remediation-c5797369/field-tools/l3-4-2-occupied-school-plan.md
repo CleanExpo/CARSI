@@ -8,7 +8,7 @@ Job address: ______________________   Date: ____/____/______   Supervisor: _____
 
 - [ ] Approved provider, nominated supervisor or principal, and the facilities contact named.
 - [ ] Plan agreed in writing: rooms closed, where children go, work hours, separation, communication.
-- [ ] Rooms with visible growth: written recommendation on day one to close them, move cots out and have the air-conditioning serving them switched off until the work has passed.
+- [ ] Rooms with visible growth: written recommendation on day one to close them, move cots out and have the air-conditioning serving them switched off until the work has passed (anything near the unit or its controller wet, or not sure: do not touch, keep clear, call a licensed electrician).
 - [ ] Service told in writing of anything it may need to notify to its regulator.
 - [ ] Dusty work timed for holidays, weekends, nights or closure days. Programme worked back from the return date.
 - [ ] If children are present: separate outside entry, solid barriers, negative pressure, no shared air-conditioning.

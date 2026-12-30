@@ -28,7 +28,7 @@ Job: ________  Date and time: ________  Completed by: ________
 
 ## 3. Stop and call
 
-- RCD will not reset, burning smell, hot plug: **electrician**
+- RCD or breaker trips (do not reset it), burning smell, hot plug: **keep clear, electrician**
 - Ceiling or wall has moved: **keep out, builder**
 - New water: **keep out until the electrician says the power is safe, and call the plumber**
 - Visible mould: **air movers off there, supervisor**

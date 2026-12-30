@@ -7,8 +7,8 @@ Australian-produced. Metric units. Use on site, then file it in the job record.
 Job address: ______________________   Date: ____/____/______   Supervisor: ______________________
 
 - [ ] System serving the affected area identified on the building plan: unit, supply, return, plenum, zones served.
-- [ ] Before touching the controller: is it, the unit or the floor near it wet? If so, keep clear and have a licensed electrician isolate the power.
-- [ ] If dry: system turned off at the controller with the building manager, tagged, time recorded. Power isolated by the contractor before the unit is opened.
+- [ ] Before touching the controller: is it, the unit or any switch, wiring or floor near them wet, or are you not sure? If so, keep clear and have a licensed electrician isolate the power.
+- [ ] All dry: system turned off at the controller with the building manager, tagged, time recorded. Power isolated by the contractor before the unit is opened.
 - [ ] Supply and return grilles in the work area sealed with film.
 - [ ] Condensate tray and drain opened by the air-conditioning contractor. Recorded: water, slime, growth, blockage. Photos.
 - [ ] Filters pulled only by the contractor, with the unit isolated. Recorded: loading, wetness, growth. Photos. Bagged as waste if removed.

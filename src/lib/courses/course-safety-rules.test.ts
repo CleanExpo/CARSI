@@ -1,0 +1,151 @@
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { describe, expect, it } from 'vitest';
+
+/**
+ * Safety rules that several courses repeat. Each is written once, in
+ * .claude/skills/carsi-course-production/SKILL.md ("Safety rules, written once"). This test finds
+ * a copy that has drifted, in a lesson, quiz, card, diagram or staged draft. It looks for wordings
+ * that were wrong before; it does not prove that a new wording is right.
+ */
+const COURSES = [
+  'asbestos-awareness-for-restoration-technicians',
+  'assessing-indoor-environment-conditions',
+  'category-3-sewage-black-water-remediation',
+  'commercial-floor-care-schools-childcare',
+  'fire-smoke-damage-restoration-fundamentals',
+  'introduction-to-biological-contaminants-and-treatments',
+  'introduction-to-developing-a-drying-protocol',
+  'introduction-to-drying-difficult-materials',
+  'introduction-to-exterior-envelope-drying-strategies',
+  'introduction-to-hvac-systems-and-drying-strategies',
+  'introduction-to-large-loss-drying-projects',
+  'introduction-to-upholstery-cleaning-and-drying',
+  'level-3-mould-remediation-c5797369',
+  'mould-remediation-fundamentals',
+  'ozone-and-hydroxyl-generators-what-the-evidence-says',
+  'structural-drying-fundamentals',
+  'timber-floor-assessment-restoration',
+  'trauma-crime-scene-decontamination-fundamentals',
+  'whs-fundamentals-for-restoration-and-cleaning-professionals',
+];
+
+type Unit = { where: string; text: string };
+
+const plain = (s: string) =>
+  s
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;|\u00a0/g, ' ')
+    .replace(/&times;/g, '×')
+    .replace(/&asymp;/g, '≈')
+    .replace(/\*\*/g, '')
+    .replace(/\s+/g, ' ');
+
+function files(dir: string): string[] {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? files(join(dir, e.name)) : [join(dir, e.name)]
+  );
+}
+
+function lessons(file: string, label: string): Unit[] {
+  if (!existsSync(file)) return [];
+  const { courses } = JSON.parse(readFileSync(file, 'utf8')) as {
+    courses: {
+      slug: string;
+      modules?: { lessons: { title: string; contentBody?: string | null }[] }[];
+    }[];
+  };
+  return courses
+    .filter((c) => COURSES.includes(c.slug))
+    .flatMap((c) => (c.modules ?? []).flatMap((m) => m.lessons.map((l) => ({ c, l }))))
+    .map(({ c, l }) => ({
+      where: `${label} ${c.slug}: ${l.title}`,
+      text: plain(l.contentBody ?? ''),
+    }));
+}
+
+const units: Unit[] = [
+  ...lessons('data/seed/courses-catalog.json', 'catalogue'),
+  ...COURSES.flatMap((slug) => [
+    ...lessons(`data/courses/${slug}/v1-draft/courses-catalog.json`, 'staged'),
+    ...[
+      ...files(`public/courses/${slug}`).filter((f) => /\.(md|svg)$/.test(f)),
+      ...files(`data/courses/${slug}`).filter((f) => /(quiz\w*\.json|ledger\.jsonl)$/.test(f)),
+      `data/seed/${slug}-quiz.json`,
+    ]
+      .filter((f) => existsSync(f))
+      .map((f) => ({ where: f, text: plain(readFileSync(f, 'utf8')) })),
+  ]),
+];
+
+/** `needs`, when given, must appear in every unit that `finds` matches. Without it, any match fails. */
+const RULES: { rule: string; finds: RegExp; needs?: RegExp }[] = [
+  {
+    rule: 'a tripped RCD or breaker is left off from the first trip',
+    finds:
+      /keep resetting|will not reset|trips again|if it trips,? ?:? unplug|resets a tripped board in a wet/i,
+  },
+  {
+    rule: 'volts times amps is VA, never watts',
+    finds:
+      /(230 V? ?[×x] ?[\d.]+( A)?|[\d.]+ ?[×x] ?230( V)?) ?[=≈] ?[\d,.]+ k?W\b|\d A ?[=≈(]+ ?(about )?[\d,]+ W\b|\d A,? at 230 V,? \(?about [\d,]+ W\b|\d A, about [\d,]+ W\b/,
+  },
+  {
+    rule: 'an air conditioner is touched only when everything near it is known to be dry',
+    finds: /(switch|turn)(ed)?\b[^.]{0,60}\boff at (the|its) controller|: off at the controller/i,
+    needs: /not sure|uncertain|are all dry|all dry|confirmed dry/i,
+  },
+  {
+    rule: 'asbestos is assessed before anything is disturbed, not only before a cut',
+    finds: /asbestos[^.]{0,40} before (the first cut|any cutting)/i,
+  },
+  {
+    rule: 'gloves alone are never the control for a needle',
+    finds: /needles?\b[^.]{0,60}\btongs or [\w -]*gloves|tongs or resistant gloves/i,
+  },
+  {
+    rule: 'New Zealand is told of a possible 5 m fall at least 24 hours ahead',
+    finds: /(fall(ing)?|risk)[^.]{0,30} 5 (m|metres) or more/i,
+    needs: /24 hours/i,
+  },
+  {
+    rule: 'a bigger circuit never raises the limit of a 10 A outlet',
+    finds: /10 A on any outlet or circuit unless/i,
+  },
+];
+
+describe('safety rules repeated across courses', () => {
+  it('reads every course', () => {
+    for (const slug of COURSES) expect(units.some((u) => u.where.includes(slug))).toBe(true);
+    expect(units.length).toBeGreaterThan(400);
+  });
+
+  it.each(RULES)('$rule', ({ finds, needs }) => {
+    const wrong = units.filter((u) => finds.test(u.text) && !needs?.test(u.text));
+    expect(wrong.map((u) => `${u.where} | ${finds.exec(u.text)?.[0]}`)).toEqual([]);
+  });
+
+  it.each([
+    'Breaker trips? Do not keep resetting it.',
+    '230 × 6.8 ≈ 1,564 W',
+    '6.3 A at 230 V (about 1,450 W)',
+    '6.5 A at 230 V, about 1,500 W, under the limit',
+    '6.3 A, about 1,450 W at 230 V',
+    'Nobody resets a tripped board in a wet building',
+    'The asbestos check comes before the first cut here as well.',
+    'Switch the air conditioning off at the controller.',
+    'Needles, pins and staples: use tongs or puncture-resistant gloves',
+    'Risk of falling 5 m or more? Notify WorkSafe before work starts.',
+    'Plan no more than 10 A on any outlet or circuit unless an electrician agrees',
+  ])('catches the old wording: %s', (text) => {
+    expect(RULES.some((r) => r.finds.test(text) && !r.needs?.test(text))).toBe(true);
+  });
+
+  it('works the three-phase example in the right unit', () => {
+    const level3 = units.find((u) => u.where.includes('3.4 Power for a large job'))?.text ?? '';
+    expect((230 * 50) / 1000).toBe(11.5);
+    expect(level3).toContain('230 V × 50 A = 11,500 VA. Divide by 1,000: 11.5 kVA');
+  });
+});

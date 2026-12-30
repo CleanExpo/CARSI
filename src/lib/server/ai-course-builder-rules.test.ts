@@ -71,6 +71,12 @@ describe('AI course builder rules', () => {
     'Never send one person in alone',
     'until they are assessed for asbestos',
     'ask only what the lesson teaches',
+    'High risk construction work starts only once its written method statement is ready',
+    'nobody touches it and a licensed electrician is called',
+    'never reset: a licensed electrician finds the cause',
+    'Never plan more than 10 A through a 10 A',
+    'Volts times amps is VA, not watts',
+    'never picked up by hand, with or without gloves',
     '[CHECK SOURCE]',
   ])('sends the model the rule: %s', async (rule) => {
     expect(await sentRules()).toContain(rule);
@@ -116,5 +122,49 @@ describe('AI course builder rules', () => {
       status: 422,
       detail: [expect.objectContaining({ where: expect.stringContaining(where) })],
     });
+  });
+
+  // The same filler with the standard's name taken out and put somewhere else.
+  const UNNAMED = PASTED.replace('ANSI/IICRC S500', 'the document');
+
+  it.each([
+    ['the module name', (d: Draft) => (d.modules[0].name = 'Notes on ANSI/IICRC S500')],
+    ['another lesson', (d: Draft) => (d.modules[0].lessons[1].content = 'See IICRC S500.')],
+  ])('blocks copied text when the standard is named only in %s', async (_, name) => {
+    const draft = JSON.parse(reply(0)) as Draft;
+    draft.modules[0].lessons[0].content = UNNAMED;
+    name(draft);
+    chat.mockResolvedValue(JSON.stringify(draft));
+    await expect(generateCourseDraft(input)).rejects.toMatchObject({
+      status: 422,
+      detail: [expect.objectContaining({ where: 'module 1 lesson 1' })],
+    });
+  });
+
+  it('stops copied text going to the model when only the title names the standard', async () => {
+    const split = { ...input, title: 'Notes on ANSI/IICRC S500', course_outline: UNNAMED };
+    await expect(generateCourseDraft(split)).rejects.toMatchObject({ status: 422 });
+    expect(chat).not.toHaveBeenCalled();
+  });
+
+  it('blocks copied text in the reply when only the submitted title names the standard', async () => {
+    const draft = JSON.parse(reply(0)) as Draft;
+    draft.modules[0].lessons[0].content = UNNAMED;
+    chat.mockResolvedValue(JSON.stringify(draft));
+    await expect(
+      generateCourseDraft({ ...input, title: 'Notes on ANSI/IICRC S500' })
+    ).rejects.toMatchObject({
+      status: 422,
+      detail: [expect.objectContaining({ where: 'module 1 lesson 1' })],
+    });
+  });
+
+  it('allows a standard that is only named', async () => {
+    const draft = JSON.parse(reply(0)) as Draft;
+    draft.modules[0].name = 'Aligned to ANSI/IICRC S500';
+    chat.mockResolvedValue(JSON.stringify(draft));
+    await expect(
+      generateCourseDraft({ ...input, title: 'Aligned to ANSI/IICRC S500' })
+    ).resolves.toMatchObject({ modules: [expect.anything()] });
   });
 });

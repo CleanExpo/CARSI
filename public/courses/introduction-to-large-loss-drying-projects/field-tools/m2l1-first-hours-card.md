@@ -8,7 +8,7 @@ Work down the list. Do not skip a line. One exception: if the water valve is in 
 | --- | --- | --- |
 | 1. Licensed electrician has isolated and confirmed, solar and batteries included | | |
 | 2. Competent person has checked structure; nobody under wet ceilings | | |
-| 3. Asbestos assessed before any cutting, drilling, lifting or sampling | | |
+| 3. Asbestos assessed before anything is cut, drilled, lifted, moved, removed or sampled. Waiting on a result: water may be extracted only if that disturbs none of the suspect material | | |
 | 4. Source stopped; plumber confirms | | |
 | 5. Water type decided. Outside floodwater and toilet overflow: contaminated. Protective gear on, separate tools, and no air movers until surfaces are removed or cleaned | | |
 | 6. Dry edge held, working from the dry side | | |

@@ -28,4 +28,4 @@ Plain heater with no amps shown: watts / 230 = amps. Never use that sum for a ma
 
 - [ ] RCD (safety switch) fitted and test button pressed
 - [ ] Leads clear of water and walkways
-- [ ] If it trips: unplug, call an electrician
+- [ ] If it trips, even once: leave it off, do not reset it, keep clear and call a licensed electrician

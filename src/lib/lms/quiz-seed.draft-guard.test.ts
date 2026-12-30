@@ -5,12 +5,18 @@
  * drafts such as the timber floor final check (status "draft", "SME review required before
  * seeding") without a word.
  */
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { describe, expect, it, vi } from 'vitest';
 
-import { QUIZ_FILES, isDraftStatus, runQuizSeed, type QuizSeedDb } from './quiz-seed';
+import {
+  QUIZ_FILES,
+  isDraftStatus,
+  preflightQuizFiles,
+  runQuizSeed,
+  type QuizSeedDb,
+} from './quiz-seed';
 
 const SEED_DIR = join(process.cwd(), 'data', 'seed');
 const TIMBER = 'timber-floor-assessment-restoration';
@@ -70,6 +76,8 @@ describe('isDraftStatus', () => {
     expect(isDraftStatus('draft')).toBe(true);
     expect(isDraftStatus('DRAFT — NOT SEEDED — SME/FOUNDER SIGN-OFF REQUIRED')).toBe(true);
     expect(isDraftStatus(' Draft v1')).toBe(true);
+    expect(isDraftStatus('draft-v1')).toBe(true);
+    expect(isDraftStatus('draft_review')).toBe(true);
   });
   it('does not treat approved, unset or other words as a draft', () => {
     expect(isDraftStatus(undefined)).toBe(false);
@@ -130,5 +138,43 @@ describe('quiz seeder refuses a catalogue draft without --allow-draft', () => {
     expect(await r.done).toBe(0);
     expect(r.error).not.toHaveBeenCalled();
     for (const id of TIMBER_QUIZ_IDS) expect(upsertedIds(r.db)).toContain(id);
+  });
+});
+
+describe('every script that writes a quiz file checks it first', () => {
+  const live = join(SEED_DIR, 'floor-care-quizzes.json');
+  const draft = join(SEED_DIR, TIMBER_FILE);
+
+  it('refuses the whole list when any file is an unsigned draft', () => {
+    expect(() => preflightQuizFiles([live, draft], { allowDraft: false })).toThrow(/--allow-draft/);
+    expect(preflightQuizFiles([live, draft], { allowDraft: true })).toHaveLength(2);
+    expect(preflightQuizFiles([live], { allowDraft: false })).toHaveLength(1);
+  });
+
+  it('treats anything kept in assessment-drafts/ as a draft', () => {
+    const names = readdirSync(join(SEED_DIR, 'assessment-drafts')).filter((n) =>
+      n.endsWith('.json')
+    );
+    expect(names.length).toBeGreaterThan(0);
+    for (const n of names) {
+      const path = join(SEED_DIR, 'assessment-drafts', n);
+      expect(() => preflightQuizFiles([path], { allowDraft: false }), n).toThrow(/draft/);
+    }
+  });
+
+  it('runs before the first use of the database in each script', () => {
+    const dir = join(process.cwd(), 'scripts');
+    const writers = readdirSync(dir)
+      .filter((f) => f.endsWith('.ts'))
+      .map((f) => [f, readFileSync(join(dir, f), 'utf8')] as const)
+      .filter(([, src]) => /writeQuizQuestions\(/.test(src));
+    expect(writers.length).toBeGreaterThanOrEqual(4);
+    for (const [name, src] of writers) {
+      const main = src.slice(src.indexOf('async function main()'));
+      const check = main.indexOf('preflightQuizFiles(');
+      const use = main.search(/prisma\.lms|findCourseId\(|seedFile\(/);
+      expect(check, name).toBeGreaterThan(-1);
+      expect(check, name).toBeLessThan(use);
+    }
   });
 });

@@ -52,7 +52,7 @@
           "explanation": "The damp follows running hours, so the unit or its drain is the lead. The mechanic confirms it."
         },
         {
-          "questionText": "You suspect a blocked condensate drain. The controller is dry and so is the floor. What do you do?",
+          "questionText": "You suspect a blocked condensate drain. The controller, the unit, the wiring and the floor are all dry. What do you do?",
           "options": [
             "Remove the cover, clear the drain",
             "Switch off, record, call the mechanic",

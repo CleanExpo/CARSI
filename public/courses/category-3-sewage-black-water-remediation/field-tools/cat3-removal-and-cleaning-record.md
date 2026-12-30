@@ -11,7 +11,7 @@
 ## Containment
 
 - [ ] Doors closed; doorway sealed with sheeting and a zip door
-- [ ] HVAC returns in the work area switched off and sealed
+- [ ] HVAC unit, controller, switch, wiring or floor wet, or not sure? Not touched; licensed electrician called. All dry: switched off at the controller, returns in the work area sealed
 - [ ] AFD (HEPA) ducted to outside, away from windows, people and air intakes
 - [ ] Doorway sheeting bows into the work area (negative pressure working)
 - [ ] AFD switched off and unplugged before it is opened or a filter is changed

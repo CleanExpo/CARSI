@@ -22,6 +22,7 @@ import {
   getCurrentCecApproval,
   withCurrentCecHoursOnly,
 } from '@/lib/seed/cec-approvals';
+import { isCreditHeld } from '@/lib/seed/credit-hold';
 import { completionCertificateDataFromEnrollment } from '@/lib/server/certificate-pdf';
 import { offeredCecHours, resolveCourseCredit } from '@/lib/server/course-cec-hours';
 import { getLearnerDashboardSummary } from '@/lib/server/learner-dashboard-data';
@@ -96,6 +97,9 @@ function dashboardRow(slug: string, completedAt: Date) {
 }
 
 describe('a course earns the credit that was approved on the day it was finished', () => {
+  // Courses on credit hold are tested in credit-hold-note.test.ts: their new text earns nothing.
+  const unheld = approvals.filter((e) => !isCreditHeld(e.slug));
+
   beforeEach(() => {
     vi.stubEnv('DATABASE_URL', 'postgresql://synthetic.invalid/test');
   });
@@ -106,7 +110,7 @@ describe('a course earns the credit that was approved on the day it was finished
   });
 
   it('every approved course keeps its hours up to the last moment, and prints none after', () => {
-    for (const e of approvals) {
+    for (const e of unheld) {
       const lapse = Date.parse(e.expiresAt!);
       const before = certificateText(e.slug, new Date(lapse - 1));
       const after = certificateText(e.slug, new Date(lapse));
@@ -116,7 +120,7 @@ describe('a course earns the credit that was approved on the day it was finished
   });
 
   it('the certificate, the dashboard total and the renewal claim agree on either side of a lapse', async () => {
-    for (const e of approvals) {
+    for (const e of unheld) {
       for (const offset of [-DAY, 0, DAY]) {
         const at = new Date(Date.parse(e.expiresAt!) + offset);
         const expected = offset < 0 ? e.approvedHours! : 0;

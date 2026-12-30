@@ -16,7 +16,7 @@ Job address: ______________________   Date: ____/____/______   Supervisor: _____
 - [ ] Start-up staggered for dehumidifiers.
 - [ ] Generator (if used) outdoors, exhaust away from any opening, never in a containment or a roller-door bay.
 - [ ] Daily check: tripped RCDs, hot plugs, damaged leads. Faulty gear tagged out.
-- [ ] Tripped board in a wet building: nobody attends alone or resets it. The electrician finds out why it tripped.
+- [ ] Tripped RCD, breaker or board: nobody attends alone or resets it, even once. The electrician finds out why it tripped.
 
 Notes:
 
