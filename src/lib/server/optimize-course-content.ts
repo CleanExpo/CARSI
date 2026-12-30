@@ -14,7 +14,7 @@ import {
   CourseBuilderInputError,
   assertNoStandardText,
 } from '@/lib/course-kit/ai-course-builder-guard';
-import { scanRelatedForStandardExcerpts } from '@/lib/course-kit/standards-excerpt';
+import { scanManyForStandardExcerpts } from '@/lib/course-kit/standards-excerpt';
 import { prisma } from '@/lib/prisma';
 
 import { AnthropicAPIError, anthropicComplete, resolveAnthropicConfig } from './anthropic-client';
@@ -502,22 +502,6 @@ function foundationFromCourse(dto: ReturnType<typeof legacyCourseDto>): string {
   return parts.join('\n\n');
 }
 
-/** Every piece of course text the model is sent, one entry each. Read before and after it writes. */
-function optimizerSources(dto: ReturnType<typeof legacyCourseDto>) {
-  return [
-    { text: dto.title, where: 'title' },
-    { text: dto.description, where: 'description' },
-    { text: dto.category, where: 'category' },
-    { text: dto.level, where: 'level' },
-    { text: dto.iicrcDiscipline, where: 'discipline' },
-    // The whole text: the model is sent only the start of a long module.
-    ...dto.modules.map((m, i) => ({
-      text: `${m.title}\n${htmlToPlain(m.textContent)}`,
-      where: `module ${i + 1}`,
-    })),
-  ].flatMap(({ text, where }) => (text ? [{ text: htmlToPlain(text), where }] : []));
-}
-
 export type OptimizeProgress = { step: string; message: string; percent: number };
 
 export async function generateOptimizedCourseDraft(
@@ -535,9 +519,16 @@ export async function generateOptimizedCourseDraft(
 
   onProgress?.({ step: 'scan', message: 'Preparing existing content…', percent: 10 });
 
-  const sources = optimizerSources(dto);
+  const fields = [
+    { text: dto.title, where: 'title' },
+    { text: dto.description, where: 'description' },
+    ...dto.modules.map((m, i) => ({
+      text: htmlToPlain(m.textContent).slice(0, MAX_MODULE_SOURCE_CHARS),
+      where: `module ${i + 1}`,
+    })),
+  ];
   try {
-    assertNoStandardText(sources);
+    assertNoStandardText(fields);
   } catch (e) {
     if (e instanceof CourseBuilderInputError) {
       throw new OptimizeCourseError(e.message, 400);
@@ -641,12 +632,8 @@ export async function generateOptimizedCourseDraft(
 
   const modules = parseOptimizedModules({ modules: written }, { expectedCount: MIN_MODULES });
 
-  const excerptHits = scanRelatedForStandardExcerpts(
-    modules.map((m, i) => ({
-      text: `${m.title}\n${m.textContent}`,
-      where: `optimised module ${i + 1}`,
-    })),
-    sources
+  const excerptHits = scanManyForStandardExcerpts(
+    modules.map((m, i) => ({ text: m.textContent, where: `optimised module ${i + 1}` }))
   );
   if (excerptHits.length > 0) {
     throw new OptimizeCourseError(

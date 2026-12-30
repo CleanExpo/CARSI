@@ -21,7 +21,7 @@ export const MARGOT_KNOWLEDGE_BASE = `
 IICRC (iicrc.org) is a non-profit, ANSI-accredited standards development and certification body for the inspection, cleaning, and restoration industries, founded in 1972. It certifies technicians and firms globally against its own standards.
 
 Key ANSI/IICRC standards:
-- S500 — Standard and Reference Guide for Professional Water Damage Restoration (edition CARSI cites: AS-IICRC S500:2025)
+- S500 — Standard and Reference Guide for Professional Water Damage Restoration (current edition: ANSI/IICRC S500:2021)
 - S520 — Standard for Professional Mold Remediation
 - S540 — Standard for Trauma and Crime Scene Cleanup
 Full current list: iicrc.org/iicrcstandards

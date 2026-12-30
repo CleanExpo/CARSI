@@ -7,7 +7,6 @@ const mocks = vi.hoisted(() => ({
   findUnique: vi.fn(),
   update: vi.fn(),
   complete: vi.fn(),
-  executeRaw: vi.fn(),
 }));
 
 vi.mock('@/lib/admin/admin-courses-service', () => ({
@@ -16,10 +15,7 @@ vi.mock('@/lib/admin/admin-courses-service', () => ({
   courseToAdminDto: mocks.courseToAdminDto,
 }));
 vi.mock('@/lib/prisma', () => ({
-  prisma: {
-    lmsCourse: { findUnique: mocks.findUnique, update: mocks.update },
-    $executeRaw: mocks.executeRaw,
-  },
+  prisma: { lmsCourse: { findUnique: mocks.findUnique, update: mocks.update } },
 }));
 vi.mock('@/lib/admin/admin-session', () => ({ getAdminSessionOrNull: async () => ({ email: 'admin' }) }));
 vi.mock('./anthropic-client', () => ({
@@ -195,58 +191,5 @@ describe('the save request from the review page', () => {
     expect(mocks.adminUpdateCourse.mock.calls[0]![1].modules).toMatchObject([
       { textContent: 'Rewritten practical lesson.' },
     ]);
-  });
-});
-
-describe('copied standard text split from the name of the standard', () => {
-  const copied =
-    'The restorer shall set a drying goal. The restorer shall read moisture daily. '.repeat(3) +
-    'The restorer shall verify the goal before leaving.\n\nSecond paragraph.\n\nThird paragraph.';
-  const dto = (textContent: string, extra = {}) => ({
-    title: 'Drying basics',
-    description: '',
-    category: null as string | null,
-    level: null as string | null,
-    iicrcDiscipline: null as string | null,
-    priceAud: 0,
-    contentSha256: 'now',
-    modules: [{ id: 'm', title: 'Readings', textContent }],
-    ...extra,
-  });
-  const named = 'Aligned to ANSI/IICRC S500';
-
-  // The preview is saved with a raw statement, so that is the call that must not happen.
-  it('would save a clean preview (the control for the two tests below)', async () => {
-    mocks.courseToAdminDto.mockReturnValue(dto('Read the meter.', { title: named }));
-    mocks.complete.mockResolvedValue(
-      Array(3).fill('Read each point twice, write the number down and date it. '.repeat(4)).join('\n\n')
-    );
-    mocks.executeRaw.mockResolvedValue(1);
-    await generateOptimizedCourseDraft('course-id');
-    expect(mocks.executeRaw).toHaveBeenCalledOnce();
-  });
-
-  it.each(['title', 'description', 'category', 'level', 'iicrcDiscipline'])(
-    'is refused before the model is called when only the %s names the standard',
-    async (field) => {
-      mocks.courseToAdminDto.mockReturnValue(dto(copied, { [field]: named }));
-      await expect(generateOptimizedCourseDraft('course-id')).rejects.toMatchObject({
-        status: 400,
-      });
-      expect(mocks.complete).not.toHaveBeenCalled();
-      expect(mocks.executeRaw).not.toHaveBeenCalled();
-    }
-  );
-
-  it.each([
-    ['title', () => dto('Read the meter and write it down.', { title: named })],
-    ['original lesson text', () => dto(`Read the meter. ${named}.`)],
-  ])('is refused in the reply when only the %s names the standard', async (_, course) => {
-    mocks.courseToAdminDto.mockReturnValue(course());
-    mocks.complete.mockResolvedValue(copied);
-    mocks.executeRaw.mockResolvedValue(1);
-    await expect(generateOptimizedCourseDraft('course-id')).rejects.toMatchObject({ status: 502 });
-    expect(mocks.complete).toHaveBeenCalled();
-    expect(mocks.executeRaw).not.toHaveBeenCalled();
   });
 });

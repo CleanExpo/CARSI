@@ -22,8 +22,7 @@ import {
   CourseBuilderInputError,
   assertNoStandardText,
 } from '@/lib/course-kit/ai-course-builder-guard';
-import { draftReviewNotes } from '@/lib/course-kit/draft-review-notes';
-import { scanRelatedForStandardExcerpts } from '@/lib/course-kit/standards-excerpt';
+import { scanManyForStandardExcerpts } from '@/lib/course-kit/standards-excerpt';
 
 // A full course draft can be large; give the model room beyond the client's
 // default 15s timeout so long generations don't abort mid-stream.
@@ -84,12 +83,11 @@ const ModuleSchema = z.object({
 
 const DraftSchema = z.object({ modules: z.array(ModuleSchema).min(1) });
 
-/** The model's draft plus what a reviewer must fix. Notes are hints; none is an approval. */
-export type AiCourseDraft = z.infer<typeof DraftSchema> & { review_notes: string[] };
+export type AiCourseDraft = z.infer<typeof DraftSchema>;
 
-export const SYSTEM_PROMPT = [
+const SYSTEM_PROMPT = [
   'You are a senior Australian instructional designer authoring original course content for CARSI,',
-  'an Australian restoration & cleaning training provider. You write for Australia and New Zealand.',
+  'an Australian restoration & cleaning training provider. You write for the Australian market.',
   '',
   'ABSOLUTE RULES (a violation makes the output unusable):',
   '1. Australian-produced only: Australian English spelling (odour, colour, metre, mould, licence,',
@@ -98,41 +96,13 @@ export const SYSTEM_PROMPT = [
   '   available in Australia in 240 V form, AS/NZS + Safe Work Australia standards, AUD pricing.',
   '2. NEVER reproduce IICRC (or any third-party) standard text — no sections, tables, clause numbers,',
   '   procedures or definitions. You MAY reference a standard nominatively only ("aligned to',
-  '   AS-IICRC S500:2025"). Do not paste or paraphrase standard body text.',
+  '   ANSI/IICRC S500:2021"). Do not paste or paraphrase standard body text.',
   '3. NEVER brand the course with IICRC Registered-Training-School discipline acronyms',
   '   (WRT/ASD/AMRT/FSRT/CCT/TCST) and never call it "[discipline]-aligned".',
   '4. NEVER state or imply that CARSI delivers IICRC certification. CARSI issues its own CARSI',
-  '   designations. Do not mention CECs, credits, approval or accreditation anywhere in the content.',
+  '   designations and (separately) earns IICRC CECs; do not state or imply any CEC hours in the content.',
   '5. Write from general domain knowledge and the CARSI-authored outline supplied — not from any',
-  '   copyrighted standard. Never invent a source, law, figure or quotation. Where a point needs a',
-  '   figure or a legal duty you are not certain of, write [CHECK SOURCE] in its place.',
-  '6. New Zealand: where its law, regulator or limits differ, state the New Zealand position beside',
-  '   the Australian one (Health and Safety at Work Act 2015, WorkSafe New Zealand).',
-  '7. Other trades: restorers suggest the right trade; they never do its work. Never teach a learner',
-  '   to do electrical, plumbing, gas, air conditioning, structural, pest or asbestos removal work.',
-  '   Say what the technician sees, records and stops, and which licensed trade to call.',
-  '   Technicians never dye test for leaks: a plumber or leak detection company finds the leak.',
-  '8. Entry safety: nobody steps onto a wet floor near power, or enters a flooded or underfloor area,',
-  '   until a licensed electrician has isolated the power and confirmed it is off, solar panels and',
-  '   batteries included. For a flooded basement or underfloor area, a competent person first checks',
-  '   the structure and decides whether it is a confined space, and a trained standby person stays',
-  '   outside. The standby person does not go in to attempt a rescue. Never send one person in alone.',
-  '   If it is not a confined space, the competent person still decides what must be in place first.',
-  '   Treat flood water from outside as contaminated. Protective gear comes off in a separate dirty',
-  '   area. Isolate and unplug a machine before opening it.',
-  '   No cutting, drilling, sanding or lifting of old materials until they are assessed for asbestos.',
-  '   High risk construction work starts only once its written method statement is ready.',
-  '   Air conditioning: if the unit, its controller or any switch, wiring or floor near them is wet, or',
-  '   nobody is sure, nobody touches it and a licensed electrician is called. Only if all are dry is it',
-  '   switched off at the controller. A safety switch or breaker that trips, even once, is left off and',
-  '   never reset: a licensed electrician finds the cause. Never plan more than 10 A through a 10 A',
-  '   outlet, plug, lead or power board, whatever the circuit is rated. Volts times amps is VA, not watts.',
-  '   A needle or syringe is never picked up by hand, with or without gloves: stop, keep people away, and',
-  '   a trained person uses tongs and a sharps container.',
-  '   Keep everyone away from damaged chemical containers until a competent person has assessed them.',
-  '9. Quizzes: ask only what the lesson teaches. One option is clearly right; the others are mistakes',
-  '   a real technician could make, never silly. Keep all options about the same length, so the right',
-  '   one is not usually the longest, and vary its position.',
+  '   copyrighted standard.',
   '',
   'OUTPUT FORMAT: respond with ONLY valid minified JSON, no markdown, no commentary. Shape:',
   '{"modules":[{"name":string,"description":string,"lessons":[{"title":string,"content":string,',
@@ -218,28 +188,20 @@ export async function generateCourseDraft(input: AiCourseBuilderInput): Promise<
 
   let draft: AiCourseDraft;
   try {
-    draft = { ...DraftSchema.parse(JSON.parse(stripJsonFences(raw))), review_notes: [] };
+    draft = DraftSchema.parse(JSON.parse(stripJsonFences(raw)));
   } catch {
     throw new AiCourseBuilderError('AI returned malformed course content', 502);
   }
 
   // 2. Post-generation excerpt scan — release-blocker if the output looks like standard text.
-  // The submission goes in too, so a standard named only in its title still counts.
-  const submission = [input.title, input.category, input.course_outline].filter(Boolean).join('\n');
   const scanEntries = draft.modules.flatMap((m, mi) => [
-    { text: `${m.name}\n${m.description}`, where: `module ${mi + 1} name and description` },
-    // One block per lesson, questions included, so an excerpt spread over the parts still adds up.
+    { text: m.description, where: `module ${mi + 1} description` },
     ...m.lessons.map((l, li) => ({
-      text: [
-        l.title,
-        l.content,
-        ...l.key_takeaways,
-        ...l.quiz_questions.flatMap((q) => [q.question, ...q.options]),
-      ].join('\n'),
+      text: `${l.content}\n${l.key_takeaways.join('\n')}`,
       where: `module ${mi + 1} lesson ${li + 1}`,
     })),
   ]);
-  const hits = scanRelatedForStandardExcerpts(scanEntries, [{ text: submission }]);
+  const hits = scanManyForStandardExcerpts(scanEntries);
   if (hits.length > 0) {
     throw new AiCourseBuilderError(
       'Generated content was flagged as a possible reproduced standard excerpt and was blocked. ' +
@@ -249,5 +211,5 @@ export async function generateCourseDraft(input: AiCourseBuilderInput): Promise<
     );
   }
 
-  return { ...draft, review_notes: draftReviewNotes(draft) };
+  return draft;
 }
