@@ -178,7 +178,7 @@
           "options": [
             "The number fifteen is too low",
             "No reference, instrument, location or time",
-            "It should be written in percent",
+            "It should be written as a percentage of water",
             "It should use the imperial scale"
           ],
           "correctIndex": 1,
@@ -201,7 +201,7 @@
           "questionText": "How are moisture meter readings made comparable?",
           "options": [
             "Same material, instrument, mode, reference",
-            "Same room, different meters, averaged",
+            "Same room, two different meters, result averaged",
             "Any material, any meter, today",
             "Different materials, same numeric scale"
           ],
@@ -213,7 +213,7 @@
           "questionText": "When is indoor CO2 a fair indicator of ventilation?",
           "options": [
             "When a gas heater is running",
-            "When the room is empty overnight",
+            "When the room has been empty all night long",
             "When no combustion sources are present",
             "When the windows are all open"
           ],
@@ -238,7 +238,7 @@
           "options": [
             "A specific germ has been found",
             "Mould is growing on the surface",
-            "The surface is unsafe to touch",
+            "The surface is unsafe to touch by hand",
             "Organic residue is on the surface"
           ],
           "correctIndex": 3,

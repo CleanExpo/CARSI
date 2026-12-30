@@ -19,7 +19,7 @@ import {
   ensureCatalogInstructor,
   type CourseWithCurriculum,
 } from '@/lib/server/course-catalog-sync';
-import { writeQuizQuestions } from '@/lib/lms/quiz-explanation-carry';
+import { writeOwnedQuiz, writeQuizQuestions } from '@/lib/lms/quiz-explanation-carry';
 import {
   CoursePublishBlockedError,
   courseContentSha256,
@@ -385,17 +385,15 @@ export async function writeModuleQuiz(
   const quizId = quiz.id ?? existingQuizId ?? randomUUID();
   // Defaults apply only to a new quiz. An existing quiz keeps any setting the save leaves out:
   // its title, pass mark and attempt limit are part of the lesson's content version.
-  await tx.lmsQuiz.upsert({
-    where: { id: quizId },
+  await writeOwnedQuiz(tx, {
+    id: quizId,
+    courseId,
     create: {
-      id: quizId,
-      courseId,
       title: quiz.title ?? `${moduleTitle} — Knowledge check`,
       passPercentage: quiz.passPercentage ?? 80,
       attemptsAllowed: quiz.attemptsAllowed ?? 3,
     },
     update: {
-      courseId,
       ...(quiz.title !== undefined ? { title: quiz.title } : {}),
       ...(quiz.passPercentage !== undefined ? { passPercentage: quiz.passPercentage } : {}),
       ...(quiz.attemptsAllowed !== undefined ? { attemptsAllowed: quiz.attemptsAllowed } : {}),
@@ -965,7 +963,9 @@ export async function adminCreateCourse(
           m.title,
           m.textContent,
           m.videoUrl,
-          m.quiz,
+          // A new course owns no quiz yet: an id sent with it belongs to the course it was copied
+          // from, so the copy gets its own.
+          m.quiz && { ...m.quiz, id: undefined },
           [],
           i === 0
         );

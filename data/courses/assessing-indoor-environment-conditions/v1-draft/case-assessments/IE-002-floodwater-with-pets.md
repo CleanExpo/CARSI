@@ -123,8 +123,10 @@ clean until the first two are cleared, and no one works near the eave lining unt
 - **New Zealand learners:** relocate the case to Gisborne. Health NZ: always assume floodwater is
   contaminated with farm run-off, animal and human sewage and chemicals (IEA-138); cleaning out
   buildings where animals have been may expose people to leptospirosis and salmonella (IEA-149);
-  turn the power off at the mains and get an electrician to check before turning it on (IEA-137), but
-  never touch a wet switchboard or stand in water to do it (CARSI working rule);
+  turn the power off at the mains and get an electrician to check before turning it on (IEA-137).
+  CARSI's working rule is stricter: a technician who has not been trained and authorised to do it does
+  not touch the switchboard, and nobody goes near one that is wet, damaged or reached through a wet
+  area. A licensed electrician does it;
   health concerns go to a doctor or Healthline 0800 611 116 (IEA-148); emergencies 111.
 
 ## 7. Instructor notes

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   approvedCecHoursFromRegistry,
+  currentCecApprovalForUrl,
   getApprovedCecHours,
   getApprovedCecSlugs,
   getCecApproval,
@@ -12,6 +13,7 @@ import {
   withCurrentCecHoursOnly,
   type CecApprovalEntry,
 } from './cec-approvals';
+import { CREDIT_HOLD_SLUGS } from './course-rewrites';
 
 const FIXTURE: CecApprovalEntry[] = [
   {
@@ -44,10 +46,7 @@ describe('approvedCecHoursFromRegistry (pure lookup)', () => {
 
   it('returns null for an approved entry without positive hours (defensive)', () => {
     expect(
-      approvedCecHoursFromRegistry(
-        [{ slug: 'x', status: 'approved', approvedHours: null }],
-        'x'
-      )
+      approvedCecHoursFromRegistry([{ slug: 'x', status: 'approved', approvedHours: null }], 'x')
     ).toBeNull();
     expect(
       approvedCecHoursFromRegistry([{ slug: 'x', status: 'approved', approvedHours: 0 }], 'x')
@@ -86,8 +85,20 @@ describe('shipped registry (data/seed/cec-approvals.json)', () => {
 describe('current (in-force) CEC approvals', () => {
   const NOW = new Date('2026-10-14T00:00:00Z');
   const entries: CecApprovalEntry[] = [
-    { slug: 'current-course', status: 'approved', approvedHours: 1, approvedAt: '2024-01-18', expiresAt: '2027-01-18' },
-    { slug: 'expired-course', status: 'approved', approvedHours: 1, approvedAt: '2023-01-01', expiresAt: '2026-01-01' },
+    {
+      slug: 'current-course',
+      status: 'approved',
+      approvedHours: 1,
+      approvedAt: '2024-01-18',
+      expiresAt: '2027-01-18',
+    },
+    {
+      slug: 'expired-course',
+      status: 'approved',
+      approvedHours: 1,
+      approvedAt: '2023-01-01',
+      expiresAt: '2026-01-01',
+    },
     { slug: 'undated-course', status: 'approved', approvedHours: 1, approvedAt: '2024-01-18' },
     { slug: 'bad-date-course', status: 'approved', approvedHours: 1, expiresAt: 'soon' },
     { slug: 'submitted-course', status: 'submitted', expiresAt: '2030-01-01' },
@@ -106,14 +117,24 @@ describe('current (in-force) CEC approvals', () => {
   });
 
   it('lapses at 00:00 UTC on the expiry date', () => {
-    expect(getCurrentCecApproval('current-course', new Date('2027-01-17T23:59:59Z'), entries)).not.toBeNull();
-    expect(getCurrentCecApproval('current-course', new Date('2027-01-18T00:00:00Z'), entries)).toBeNull();
+    expect(
+      getCurrentCecApproval('current-course', new Date('2027-01-17T23:59:59Z'), entries)
+    ).not.toBeNull();
+    expect(
+      getCurrentCecApproval('current-course', new Date('2027-01-18T00:00:00Z'), entries)
+    ).toBeNull();
   });
 
   it('withCurrentCecHoursOnly clears cec_hours for an expired or unknown approval', () => {
-    expect(withCurrentCecHoursOnly({ slug: 'current-course', cec_hours: '1' }, NOW, entries).cec_hours).toBe('1');
-    expect(withCurrentCecHoursOnly({ slug: 'expired-course', cec_hours: '1' }, NOW, entries).cec_hours).toBeNull();
-    expect(withCurrentCecHoursOnly({ slug: 'no-entry', cec_hours: '1' }, NOW, entries).cec_hours).toBeNull();
+    expect(
+      withCurrentCecHoursOnly({ slug: 'current-course', cec_hours: '1' }, NOW, entries).cec_hours
+    ).toBe('1');
+    expect(
+      withCurrentCecHoursOnly({ slug: 'expired-course', cec_hours: '1' }, NOW, entries).cec_hours
+    ).toBeNull();
+    expect(
+      withCurrentCecHoursOnly({ slug: 'no-entry', cec_hours: '1' }, NOW, entries).cec_hours
+    ).toBeNull();
   });
 
   it('selectCurrentCecCourses lists only published courses with an in-force approval', () => {
@@ -133,5 +154,34 @@ describe('current (in-force) CEC approvals', () => {
   it('the shipped registry has an expiry on every approved entry', () => {
     const undated = getCecApprovalEntries().filter((e) => e.status === 'approved' && !e.expiresAt);
     expect(undated).toEqual([]);
+  });
+});
+
+describe('currentCecApprovalForUrl (live claims audit)', () => {
+  const day = new Date('2026-12-31T00:00:00Z');
+  const page = (path: string) => `https://www.carsi.com.au${path}`;
+  const live = getApprovedCecSlugs().filter((slug) => getCurrentCecApproval(slug, day) !== null);
+
+  it('accepts the page of a course whose approval is in force', () => {
+    expect(live.length).toBeGreaterThan(0);
+    for (const slug of live) {
+      expect(currentCecApprovalForUrl(page(`/courses/${slug}`), day)?.slug).toBe(slug);
+      expect(currentCecApprovalForUrl(page(`/courses/${slug}/?a=1`), day)?.slug).toBe(slug);
+    }
+  });
+
+  it('refuses a course rewritten after its approval', () => {
+    for (const slug of CREDIT_HOLD_SLUGS) {
+      expect(currentCecApprovalForUrl(page(`/courses/${slug}`), day), slug).toBeNull();
+    }
+  });
+
+  it('refuses an approval that has lapsed, a longer slug, another section and a bad address', () => {
+    const slug = live[0]!;
+    expect(currentCecApprovalForUrl(page(`/courses/${slug}`), new Date('2040-01-01'))).toBeNull();
+    for (const path of [`/courses/${slug}-advanced`, `/courses/new-${slug}`, `/blog/${slug}`]) {
+      expect(currentCecApprovalForUrl(page(path), day), path).toBeNull();
+    }
+    expect(currentCecApprovalForUrl('not a url', day)).toBeNull();
   });
 });

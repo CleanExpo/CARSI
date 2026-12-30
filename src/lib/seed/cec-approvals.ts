@@ -193,6 +193,24 @@ export function getCurrentCecApproval(
 }
 
 /**
+ * The approval that lets the page at `url` state a credit figure today, or null. Only a course's own
+ * page counts, matched on the whole slug: a slug that is part of a longer one is another course.
+ */
+export function currentCecApprovalForUrl(
+  url: string,
+  now: Date = new Date()
+): CecApprovalEntry | null {
+  let path: string;
+  try {
+    path = decodeURIComponent(new URL(url).pathname);
+  } catch {
+    return null;
+  }
+  const slug = /^\/courses\/([^/]+)\/?$/.exec(path)?.[1];
+  return slug ? getCurrentCecApproval(slug, now) : null;
+}
+
+/**
  * Public selling surfaces (course page, CEC hub): only advertise CEC hours for an approval
  * that is in force today. Returns the course with the hours of the approval in force, and with
  * `cec_hours` cleared when there is none, so every downstream CEC line disappears together.

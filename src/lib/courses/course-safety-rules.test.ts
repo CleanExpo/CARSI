@@ -74,6 +74,29 @@ function lessons(file: string, label: string): Unit[] {
   return [...blurbs, ...bodies];
 }
 
+/**
+ * A quiz, flashcard set, assessment or script, one unit for each piece of text. A learner reads one
+ * question or one explanation at a time, so a condition in another question must not count. An
+ * evidence ledger is read one entry at a time.
+ */
+function pieces(file: string): Unit[] {
+  const raw = readFileSync(file, 'utf8');
+  if (!/\.jsonl?$/.test(file)) return [{ where: file, text: plain(raw) }];
+  const out: Unit[] = [];
+  const walk = (value: unknown, path: string): void => {
+    if (typeof value === 'string') out.push({ where: `${file} ${path}`, text: plain(value) });
+    else if (value && typeof value === 'object') {
+      for (const [key, child] of Object.entries(value)) walk(child, path ? `${path}.${key}` : key);
+    }
+  };
+  if (file.endsWith('.jsonl')) {
+    raw.split('\n').forEach((line, i) => {
+      if (line.trim()) out.push({ where: `${file} line ${i + 1}`, text: plain(line) });
+    });
+  } else walk(JSON.parse(raw), '');
+  return out;
+}
+
 /** Course files in data/seed name their course inside, and some file names do not match it. */
 const seedFiles = files('data/seed')
   .filter((f) => f.endsWith('.json') && !f.endsWith('courses-catalog.json'))
@@ -83,11 +106,18 @@ const seedFiles = files('data/seed')
   });
 const seedFilesFor = (slug: string) => seedFiles.filter((s) => s.slug === slug).map((s) => s.f);
 
+const SCRIPT_FILE =
+  /(watch-listen|voice|voiceover|video|narration|scripts?)[/-][^/]*\.(json|vtt|srt|txt|md|ts)$/i;
+
 const units: Unit[] = [
   ...lessons('data/seed/courses-catalog.json', 'catalogue'),
   ...files('docs/sign-off')
     .filter((f) => f.endsWith('.md'))
     .map((f) => ({ where: f, text: plain(readFileSync(f, 'utf8')) })),
+  // Voice, video and Watch & Listen scripts are read for every course, not only those listed.
+  ...[...files('data/courses'), ...files('src/lib/lms/watch-listen')]
+    .filter((f) => SCRIPT_FILE.test(f))
+    .flatMap(pieces),
   ...COURSES.flatMap((slug) => [
     ...lessons(`data/courses/${slug}/v1-draft/courses-catalog.json`, 'staged'),
     ...[
@@ -96,14 +126,21 @@ const units: Unit[] = [
       ...files(`data/courses/${slug}`).filter((f) =>
         /(quiz\w*\.json|ledger\.jsonl|assessment\.json|case-assessments\/.*\.md)$/.test(f)
       ),
-    ]
-      .filter((f) => existsSync(f))
-      .map((f) => ({ where: f, text: plain(readFileSync(f, 'utf8')) })),
+    ].flatMap(pieces),
   ]),
 ];
 
 /** `needs`, when given, must appear in every unit that `finds` matches. Without it, any match fails. */
 const RULES: { rule: string; finds: RegExp; needs?: RegExp }[] = [
+  {
+    rule: 'a shock never sends the reader to the switchboard without every condition',
+    // Each condition can come anywhere in the same piece of text, in any order. "Walk in quickly
+    // and…" is the wrong answer of an exercise, with its own correction beside it.
+    finds:
+      /(?<!walk in quickly and )(switch|turn)(ed|es)? (it |the power |power )?off (yourself )?at the (switch ?)?board|power off at the (switch ?)?board before|use the switches on the front of (the|a) (switch)?board/i,
+    needs:
+      /^(?=.*trained and authorised you)(?=.*person in charge)(?=.*dry and undamaged)(?=.*safety panel in place)(?=.*hands and footwear are dry)(?=.*without going through a wet area)(?=.*medical equipment)/i,
+  },
   {
     rule: 'a tripped RCD or breaker is left off from the first trip',
     finds:
@@ -148,12 +185,18 @@ const RULES: { rule: string; finds: RegExp; needs?: RegExp }[] = [
   },
 ];
 
+/** Lines already recorded as audio. Their text changes only together with a new recording. */
+const RECORDED = [
+  'data/courses/introduction-to-water-damage-restoration/watch-listen/script.json 7.listen.4',
+  'src/lib/lms/watch-listen/water-lessons.json 6.media.audio.transcript.4.text',
+];
+
 describe('safety rules repeated across courses', () => {
   it('reads every course', () => {
     for (const slug of COURSES) expect(units.some((u) => u.where.includes(slug))).toBe(true);
     expect(units.length).toBeGreaterThan(400);
     // A file that names one of these courses, under any folder or file name, must be read.
-    const read = new Set(units.map((u) => u.where));
+    const read = new Set(units.map((u) => u.where.replace(/(\.jsonl?) .*$/, '$1')));
     const missed = seedFiles.filter((s) => COURSES.includes(s.slug ?? '') && !read.has(s.f));
     expect(missed).toEqual([]);
     for (const f of [
@@ -166,8 +209,19 @@ describe('safety rules repeated across courses', () => {
     }
   });
 
+  it('reads each question, explanation and script on its own', () => {
+    const at = (path: string) => units.find((u) => u.where.endsWith(path));
+    const quiz = 'data/seed/level-3-mould-remediation-c5797369-quiz.json quizzes.6.questions.21';
+    expect(at(`${quiz}.explanation`)?.text).toContain('trained and authorised you');
+    expect(at(`${quiz}.questionText`)?.text).not.toContain('trained and authorised you');
+    expect(at('watch-listen/water-experiences.ts')).toBeDefined();
+    expect(units.some((u) => u.where.includes('watch-listen/script.json '))).toBe(true);
+  });
+
   it.each(RULES)('$rule', ({ finds, needs }) => {
-    const wrong = units.filter((u) => finds.test(u.text) && !needs?.test(u.text));
+    const wrong = units.filter(
+      (u) => finds.test(u.text) && !needs?.test(u.text) && !RECORDED.includes(u.where)
+    );
     expect(wrong.map((u) => `${u.where} | ${finds.exec(u.text)?.[0]}`)).toEqual([]);
   });
 
@@ -205,6 +259,8 @@ describe('safety rules repeated across courses', () => {
   });
 
   it.each([
+    'Switch the power off at the board, have the technician seen by a doctor, tag the lead',
+    'Electric shock: power off at the board before anyone touches the person',
     'Nothing is cut until the asbestos result is back.',
     'Asbestos is just as relevant: before you drill or cut any lining, check for a survey',
     'What is done before any ceiling lining is cut?',

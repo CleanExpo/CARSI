@@ -46,7 +46,9 @@ CATALOG = "data/seed/courses-catalog.json"
 APPROVALS = "data/seed/cec-approvals.json"
 # If main has changed what decides or writes the load, the approved preview no longer describes it.
 LOADER_FILES = ("scripts/import-course-safe.ts", "scripts/seed-all-quizzes.ts",
-                "src/lib/lms/quiz-seed.ts", "src/lib/lms/quiz-explanation-carry.ts")
+                "src/lib/lms/quiz-seed.ts", "src/lib/lms/quiz-explanation-carry.ts",
+                "src/lib/seed/credit-hold.ts", "src/lib/seed/course-rewrites.ts",
+                "src/lib/seed/cec-approvals.ts", "src/lib/seed/catalogue-ids.ts")
 SITE = "https://carsi.com.au"
 
 # Copies of three page rules. test_course_load.py fails if the page code stops matching them.

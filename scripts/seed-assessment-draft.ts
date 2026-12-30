@@ -23,7 +23,11 @@
  *
  * Usage (run AFTER `db:seed-courses` has created the target course(s)):
  *   DATABASE_URL="postgresql://..." npm run db:seed-assessment-draft -- --file=data/seed/floor-care-quizzes.json
- *   DATABASE_URL="postgresql://..." npm run db:seed-assessment-draft -- --dir=data/seed/assessment-drafts --allow-draft
+ *   DATABASE_URL="postgresql://..." npm run db:seed-assessment-draft -- --dir=<folder> --allow-draft
+ *
+ * A folder is written all together or not at all, and every quiz in it must be opened by a lesson of
+ * its course. Do not point --dir at data/seed/assessment-drafts/: most drafts there have no quiz
+ * lesson yet, so the whole folder is refused.
  *
  * `--file=<path>` seeds a single quizzes JSON file (relative to the repo root, or absolute).
  * `--dir=<path>` seeds every `*.quizzes.json` file directly inside that directory.

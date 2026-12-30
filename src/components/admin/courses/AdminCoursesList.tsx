@@ -928,6 +928,10 @@ export function AdminCoursesList() {
                   <span className="absolute bottom-2 left-2 z-20 rounded-md border border-amber-500/40 bg-amber-500/20 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-amber-100 uppercase">
                     CEC missing
                   </span>
+                ) : c.cecOnHold ? (
+                  <span className="absolute bottom-2 left-2 z-20 rounded-md border border-amber-500/40 bg-amber-500/20 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-amber-100 uppercase">
+                    Credit on hold
+                  </span>
                 ) : null}
                 <label
                   className="absolute top-2 right-2 z-20 flex cursor-pointer items-center gap-2 rounded-md border border-white/20 bg-black/55 px-2 py-1.5 text-[11px] font-medium text-white/90 backdrop-blur-sm hover:bg-black/70"

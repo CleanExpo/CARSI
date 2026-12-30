@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 import { getAdminSessionOrNull } from '@/lib/admin/admin-session';
-import { adminGrantEnrollment, adminGrantEnrollments } from '@/lib/admin/admin-enrollment-mutations';
+import { adminGrantEnrollments } from '@/lib/admin/admin-enrollment-mutations';
 import { isUniqueConstraintError } from '@/lib/server/db-errors';
 
 function prismaErrorCode(error: unknown): string | null {
@@ -18,9 +18,11 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ detail: 'Unauthorized' }, { status: 401 });
   }
 
-  const body = (await request.json().catch(() => ({}))) as {
-    studentId?: string;
-    courseSlug?: string;
+  // `null`, a number or a list is valid JSON too: treat anything but an object as an empty request.
+  const parsed: unknown = await request.json().catch(() => null);
+  const body = (parsed && typeof parsed === 'object' ? parsed : {}) as {
+    studentId?: unknown;
+    courseSlug?: unknown;
     courseSlugs?: unknown;
   };
 
@@ -40,19 +42,6 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    if (courseSlugs.length === 1) {
-      const result = await adminGrantEnrollment({ studentId, courseSlug: courseSlugs[0]! });
-      if (result.kind === 'already_enrolled') {
-        return NextResponse.json({ ok: true, alreadyEnrolled: 1, created: 0, enrollmentIds: [result.enrollmentId] });
-      }
-      return NextResponse.json({
-        ok: true,
-        alreadyEnrolled: 0,
-        created: 1,
-        enrollmentIds: [result.enrollmentId],
-      });
-    }
-
     const result = await adminGrantEnrollments({ studentId, courseSlugs });
     return NextResponse.json({ ok: true, ...result });
   } catch (e) {
@@ -82,7 +71,7 @@ export async function POST(request: NextRequest) {
       );
     }
     if (isUniqueConstraintError(e)) {
-      return NextResponse.json({ detail: 'Learner is already enrolled in one of these courses' }, { status: 409 });
+      return NextResponse.json({ detail: 'Learner was enrolled in one of these courses a moment ago. Nothing else was changed. Reload and try again.' }, { status: 409 });
     }
     return NextResponse.json({ detail: 'Failed to grant enrollment' }, { status: 500 });
   }

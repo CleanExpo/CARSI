@@ -52,6 +52,13 @@ describe('courses rewritten after their class approval', () => {
     expect(noted.sort()).toEqual(HELD);
   });
 
+  it('carry a note that names where the hold is kept, not the approvals register', () => {
+    for (const { slug: held, meta } of courses.filter((c) => HELD.includes(c.slug))) {
+      expect(meta?.creditHoldNote, held).toContain('COURSE_REWRITES');
+      expect(meta?.creditHoldNote, held).not.toMatch(/record the credit hold in cec-approvals/i);
+    }
+  });
+
   it('are drafts in the catalogue while the register still gives their old credit', () => {
     const refused = courses.map((c) => creditHoldImportRefusal(c)).filter(Boolean);
     expect(refused).toEqual([]);

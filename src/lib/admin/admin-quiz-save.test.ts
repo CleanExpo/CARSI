@@ -7,6 +7,8 @@ import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/lib/prisma', () => ({ prisma: {} }));
 
+import { QuizOwnerError } from '@/lib/lms/quiz-explanation-carry';
+
 import { syncModuleLessons, writeModuleQuiz } from './admin-courses-service';
 
 const WHY = 'A reading above the dry standard for that material means it is still wet.';
@@ -32,7 +34,7 @@ const saved = [
 function quizTx(rows: typeof saved) {
   const calls: string[] = [];
   const tx = {
-    lmsQuiz: { upsert: vi.fn(async () => ({})) },
+    lmsQuiz: { upsert: vi.fn(async () => ({ courseId: 'c1' })) },
     lmsQuizQuestion: {
       findMany: vi.fn(async () => {
         calls.push('read');
@@ -77,6 +79,15 @@ describe('admin quiz save', () => {
       questions: [{ ...sameQuestions[0], explanation: 'New why.' }, sameQuestions[1]],
     });
     expect(calls).toEqual(['read', 'update:q-1:New why.']);
+  });
+
+  it('refuses a quiz that belongs to another course before touching its questions', async () => {
+    const { tx, calls } = quizTx(saved);
+    tx.lmsQuiz.upsert.mockResolvedValue({ courseId: 'the-live-course' });
+    await expect(
+      writeModuleQuiz(tx as never, 'c1', 'Module', { id: 'quiz-1', questions: sameQuestions })
+    ).rejects.toBeInstanceOf(QuizOwnerError);
+    expect(calls).toEqual([]);
   });
 
   it('an unchanged save touches nothing and keeps every saved explanation', async () => {
@@ -338,7 +349,7 @@ describe('admin quiz save', () => {
       update: Record<string, unknown>;
       create: Record<string, unknown>;
     };
-    expect(call.update).toEqual({ courseId: 'c1' });
+    expect(call.update).toEqual({});
     expect(call.create).toMatchObject({
       title: 'Module — Knowledge check',
       passPercentage: 80,

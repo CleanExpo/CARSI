@@ -6,7 +6,7 @@ Australian-produced, covering Australia and New Zealand. Metric units. Use on si
 
 Job address: ______________________   Date: ____/____/______   Supervisor: ______________________
 
-- [ ] Electric shock: power off at the board before anyone touches the person, the lead or the machine. Cannot reach the board safely: keep clear and call 000 (111 in New Zealand).
+- [ ] Electric shock: do not touch the person, the lead or the machine while the power may still be on. Keep everyone clear. Call 000 (111 in New Zealand) if anyone is hurt, unwell or still in contact with it, or if you are not sure. Use the switches on the front of the board to switch the power off yourself only if your employer or business has trained and authorised you, the person in charge of the building has agreed, the board is dry and undamaged with its safety panel in place, your hands and footwear are dry, you can reach it without going through a wet area, and you know it does not feed medical equipment. If any of that is not true, or nobody is sure, keep clear and leave it to a licensed electrician or the emergency services.
 - [ ] People first: area made safe, first aid given, 000 or 111 called if needed. Times.
 - [ ] Work stopped. Equipment involved tagged out and left in place, with the power off. Anyone who had a shock seen by a doctor.
 - [ ] Notifiable? Checked against your regulator's current guidance. If unsure, call the regulator.

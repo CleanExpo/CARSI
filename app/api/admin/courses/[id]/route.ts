@@ -9,6 +9,7 @@ import {
   parseAdminCourseWriteBody,
   type AdminCourseWriteInput,
 } from '@/lib/admin/admin-courses-service';
+import { QuizOwnerError } from '@/lib/lms/quiz-explanation-carry';
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -80,6 +81,12 @@ export async function PATCH(request: NextRequest, ctx: Ctx) {
     if (msg === 'COURSE_CONTENT_CHANGED') {
       return NextResponse.json(
         { detail: 'Course content changed. Reload before saving.' },
+        { status: 409 }
+      );
+    }
+    if (e instanceof QuizOwnerError) {
+      return NextResponse.json(
+        { detail: 'One of these quizzes belongs to another course. Nothing was saved.' },
         { status: 409 }
       );
     }

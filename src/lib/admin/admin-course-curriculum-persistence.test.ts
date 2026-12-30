@@ -67,7 +67,7 @@ beforeEach(() => {
   mocks.moduleCreate.mockImplementation(async ({ data }) => native.modules.push({ ...data, lessons: [] }));
   mocks.lessonCreate.mockImplementation(async ({ data }) => native.modules.find((m) => m.id === data.moduleId)!.lessons.push(data));
   mocks.quizCreate.mockImplementation(async ({ data }) => native.quizzes.push({ ...data, timeLimitMinutes: null, questions: [] }));
-  mocks.quizUpsert.mockImplementation(async ({ create }) => native.quizzes.push({ ...create, questions: [] }));
+  mocks.quizUpsert.mockImplementation(async ({ create }) => { native.quizzes.push({ ...create, questions: [] }); return create; });
   mocks.questionCreate.mockImplementation(async ({ data }) => native.quizzes.find((q) => q.id === data.quizId)!.questions.push({ id: randomUUID(), ...data }));
   mocks.transaction.mockImplementation(async (run) => run({
     $executeRaw: vi.fn(),
@@ -288,6 +288,16 @@ describe('create-only structured native curriculum', () => {
     expect(mocks.quizPrune).toHaveBeenCalledTimes(1);
     expect(mocks.lessonCreate.mock.calls[0][0].data.contentBody).toBe('<p>Text</p>');
     expect(mocks.lessonCreate.mock.calls[0][0].data.isPreview).toBe(true);
+  });
+
+  it('gives a copied quiz its own id, so the course it came from keeps its quiz', async () => {
+    const body = parseAdminCourseWriteBody({ title: 'Copy', modules: [{ title: 'Module', quiz: { id: 'live-quiz',
+      questions: [{ questionText: 'Question', options: ['a', 'b'], correctIndex: 1 }] } }] })!;
+    expect(body.modules[0].quiz!.id).toBe('live-quiz');
+    await adminCreateCourse(body);
+    const { create } = mocks.quizUpsert.mock.calls[0][0];
+    expect(create.id).toMatch(/^[0-9a-f-]{36}$/);
+    expect(mocks.lessonCreate.mock.calls[0][0].data.contentBody).toBe(create.id);
   });
 
   it('retains legacy updates for unmarked courses', async () => {

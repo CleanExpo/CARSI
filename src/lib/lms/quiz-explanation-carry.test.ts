@@ -32,7 +32,7 @@ function fakeDb(prior: Row[]) {
   const ops: string[] = [];
   const created: Record<string, unknown>[] = [];
   const db = {
-    lmsQuiz: { upsert: vi.fn(async () => ({})) },
+    lmsQuiz: { upsert: vi.fn(async () => ({ courseId: 'course-1' })) },
     lmsQuizQuestion: {
       findMany: vi.fn(async () => {
         ops.push('read');

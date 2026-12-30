@@ -5,7 +5,7 @@
  * drafts such as the timber floor final check (status "draft", "SME review required before
  * seeding") without a word.
  */
-import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -33,8 +33,25 @@ function statusOf(name: string): string | undefined {
   return (JSON.parse(readFileSync(join(SEED_DIR, name), 'utf8')) as { status?: string }).status;
 }
 
+/** Stands for a lesson list that opens every quiz these tests write. */
+const OPENS_ALL = ['1', '2', '3'].concat(
+  [SEED_DIR, join(SEED_DIR, 'assessment-drafts')].flatMap((dir) =>
+    readdirSync(dir)
+      .filter((n) => /quiz.*\.json$/.test(n))
+      .flatMap((n) =>
+        (
+          JSON.parse(readFileSync(join(dir, n), 'utf8')) as { quizzes: { quizId: string }[] }
+        ).quizzes.map((q) => q.quizId)
+      )
+  )
+);
+
 function mockDb() {
-  return {
+  const db = {
+    $transaction: vi.fn(async (fn: (tx: unknown) => Promise<unknown>) => fn(db)) as ReturnType<
+      typeof vi.fn
+    >,
+    lmsLesson: { findMany: vi.fn(async () => OPENS_ALL.map((id) => ({ contentBody: id }))) },
     lmsCourse: {
       findUnique: vi.fn(async ({ where }: { where: { slug: string } }) => ({
         id: `course:${where.slug}`,
@@ -42,7 +59,9 @@ function mockDb() {
     },
     lmsQuiz: {
       findUnique: vi.fn(async () => null),
-      upsert: vi.fn(async () => ({})),
+      upsert: vi.fn(async ({ create }: { create: { courseId: string } }) => ({
+        courseId: create.courseId,
+      })),
     },
     lmsQuizQuestion: {
       findMany: vi.fn(async () => []),
@@ -51,6 +70,7 @@ function mockDb() {
       update: vi.fn(async () => ({})),
     },
   };
+  return db;
 }
 
 function run(argv: string[]) {
@@ -73,6 +93,12 @@ function upsertedIds(db: ReturnType<typeof mockDb>): string[] {
   );
 }
 
+/** Every call that reached the database, reads included. */
+const touched = ({ $transaction, ...models }: ReturnType<typeof mockDb>) =>
+  Object.values(models)
+    .flatMap((model) => Object.values(model))
+    .reduce((sum, fn) => sum + fn.mock.calls.length, $transaction.mock.calls.length);
+
 describe('isDraftStatus', () => {
   it('reads "draft" in any case at the start of the status as a draft', () => {
     expect(isDraftStatus('draft')).toBe(true);
@@ -80,11 +106,16 @@ describe('isDraftStatus', () => {
     expect(isDraftStatus(' Draft v1')).toBe(true);
     expect(isDraftStatus('draft-v1')).toBe(true);
     expect(isDraftStatus('draft_review')).toBe(true);
+    expect(isDraftStatus('draftReview')).toBe(true);
+    expect(isDraftStatus('DRAFTNOTAPPROVED')).toBe(true);
+    // A wrong guess only asks for the flag, so anything that starts with "draft" counts.
+    expect(isDraftStatus('drafted-and-approved')).toBe(true);
+    expect(isDraftStatus(null)).toBe(true);
+    expect(isDraftStatus(['approved'])).toBe(true);
   });
   it('does not treat approved, unset or other words as a draft', () => {
     expect(isDraftStatus(undefined)).toBe(false);
     expect(isDraftStatus('approved')).toBe(false);
-    expect(isDraftStatus('drafted-and-approved')).toBe(false);
     expect(isDraftStatus('')).toBe(false);
   });
 });
@@ -153,16 +184,33 @@ describe('every script that writes a quiz file checks it first', () => {
     expect(preflightQuizFiles([live], { allowDraft: false })).toHaveLength(1);
   });
 
-  it('treats anything kept in assessment-drafts/ as a draft', () => {
-    const names = readdirSync(join(SEED_DIR, 'assessment-drafts')).filter((n) =>
-      n.endsWith('.json')
-    );
-    expect(names.length).toBeGreaterThan(0);
-    for (const n of names) {
-      const path = join(SEED_DIR, 'assessment-drafts', n);
-      expect(() => preflightQuizFiles([path], { allowDraft: false }), n).toThrow(/draft/);
+  it.each([undefined, 'approved'])(
+    'treats a file kept in assessment-drafts/ as a draft when its status is %s',
+    async (status) => {
+      // The folder alone must be enough: this file does not call itself a draft.
+      const root = mkdtempSync(join(tmpdir(), 'quiz-drafts-'));
+      try {
+        const folder = join(root, 'assessment-drafts');
+        mkdirSync(folder);
+        const file = JSON.parse(readFileSync(live, 'utf8')) as object;
+        for (const [where, refused] of [
+          [folder, true],
+          [root, false],
+        ] as const) {
+          const path = join(where, 'a.quizzes.json');
+          writeFileSync(path, JSON.stringify({ ...file, status }));
+          const db = mockDb();
+          const run = seedQuizPaths(db as unknown as QuizSeedDb, [path], []);
+          if (refused) {
+            await expect(run).rejects.toThrow(/is marked draft .*--allow-draft/s);
+            expect(touched(db)).toBe(0);
+          } else await expect(run).resolves.toMatchObject({ quizzes: expect.any(Number) });
+        }
+      } finally {
+        rmSync(root, { recursive: true, force: true });
+      }
     }
-  });
+  );
 
   // Runs each real script against a recording database, not a reading of its source.
   const SCRIPTS: { script: string; args: string[]; draft: boolean }[] = [
@@ -176,10 +224,9 @@ describe('every script that writes a quiz file checks it first', () => {
   async function runScript(script: string, args: string[]) {
     const db = mockDb();
     const disconnect = vi.fn(async () => undefined);
-    const $transaction = vi.fn(async (fn: (tx: unknown) => Promise<unknown>) => fn(db));
     vi.resetModules();
     vi.doMock('@/lib/prisma', () => ({
-      prisma: { ...db, $transaction, $disconnect: disconnect },
+      prisma: { ...db, $disconnect: disconnect },
     }));
     const exit = vi.spyOn(process, 'exit').mockImplementation((() => undefined) as never);
     vi.spyOn(console, 'error').mockImplementation(() => undefined);
@@ -189,18 +236,13 @@ describe('every script that writes a quiz file checks it first', () => {
     try {
       await import(`../../../scripts/${script}.ts`);
       await vi.waitFor(() => expect(disconnect).toHaveBeenCalled());
-      return { db, $transaction, failed: exit.mock.calls.length > 0 };
+      return { db, failed: exit.mock.calls.length > 0 };
     } finally {
       process.argv = argv;
       vi.doUnmock('@/lib/prisma');
       vi.restoreAllMocks();
     }
   }
-
-  const touched = (db: ReturnType<typeof mockDb>) =>
-    Object.values(db)
-      .flatMap((model) => Object.values(model))
-      .reduce((sum, fn) => sum + fn.mock.calls.length, 0);
 
   it.each(SCRIPTS)('$script $args: a draft needs --allow-draft', async (entry) => {
     const plain = await runScript(entry.script, entry.args);
@@ -211,7 +253,7 @@ describe('every script that writes a quiz file checks it first', () => {
     const allowed = await runScript(entry.script, [...entry.args, '--allow-draft']);
     expect(allowed.failed).toBe(false);
     expect(allowed.db.lmsQuiz.upsert).toHaveBeenCalled();
-    expect(allowed.$transaction).toHaveBeenCalledOnce();
+    expect(allowed.db.$transaction).toHaveBeenCalledOnce();
   });
 
   it('refuses a whole folder of drafts without the flag', async () => {
@@ -262,6 +304,10 @@ describe('the one quiz writer checks everything before it writes', () => {
     ['the same option twice', { questions: [{ ...question, options: ['a', 'a '] }] }],
     ['a pass mark over 100', { passPercentage: 101 }],
     ['no attempts', { attemptsAllowed: 0 }],
+    ['a blank id', { quizId: '  ' }],
+    ['an empty question record', { questions: [question, null] }],
+    ['an explanation that is not text', { questions: [{ ...question, explanation: { a: 1 } }] }],
+    ['an explanation that is false', { questions: [{ ...question, explanation: false }] }],
   ])('writes nothing when the last file has %s', async (_, broken) => {
     const db = mockDb();
     const paths = [
@@ -269,6 +315,13 @@ describe('the one quiz writer checks everything before it writes', () => {
       write(dir, 'b.json', 'course-b', [quiz('2', broken)]),
     ];
     await expect(seed(db, paths)).rejects.toThrow();
+    expect(writes(db)).toBe(0);
+  });
+
+  it('refuses an empty quiz record by name, not with a crash', async () => {
+    const db = mockDb();
+    const path = write(dir, 'a.json', 'course-a', [quiz('1'), null]);
+    await expect(seed(db, [path])).rejects.toThrow(/is empty or is not a quiz record/);
     expect(writes(db)).toBe(0);
   });
 
