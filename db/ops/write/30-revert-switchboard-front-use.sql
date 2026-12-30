@@ -3,8 +3,9 @@
 -- passages, undo that file first.
 -- Keep these courses closed in the course editor while this runs: a form opened before the run and saved
 -- after it would put the other wording back.
--- Changes only lms_lessons.content_body (5 passages in 5 courses). No quiz, course hours, credits, enrolment,
--- attempt or learner progress row is touched.
+-- Changes only lms_lessons.content_body (5 passages in 5 courses) and the explanation of one quiz question. No
+-- course hours, credits, enrolment, attempt or learner progress row is touched. A learner part-way through that
+-- quiz may need to restart it, so run this at a quiet time.
 -- Each lesson is found by its course and by the passage itself. The passage must appear exactly once in the whole
 -- course and its replacement not at all. All-or-nothing: any other state stops the run and saves nothing.
 DO $do$
@@ -85,5 +86,19 @@ BEGIN
     done := done + 1;
   END LOOP;
 
-  RAISE NOTICE 'Switchboard front use undone: % passages changed.', done;
+  -- Only the explanation of one quiz question changes. Its question, options and right answer stay.
+  UPDATE lms_quiz_questions q
+    SET explanation = $t$Water and 230 V mains can kill. Nobody enters the water until the supply is off and a licensed electrician has confirmed it. Switch off at the board yourself only if you can reach it dry-footed and there is no chance water has got into it.$t$
+    FROM lms_quizzes z JOIN lms_courses c ON c.id = z.course_id
+    WHERE q.quiz_id = z.id AND z.id = '618e4230-aa48-4ed6-977b-2389f20971e2'::uuid
+      AND c.slug = 'water-damage-restoration-fundamentals'
+      AND q.question_text = $t$There is standing water near a live 230 V power board. What do you do first?$t$
+      AND q.correct_index = 2
+      AND q.explanation = $t$Water and 230 V mains can kill. Nobody enters the water until the supply is off and a licensed electrician has confirmed it. Use the switches on the front of a switchboard only if you are trained and authorised and meet every condition in the lesson. Otherwise, leave it to a licensed electrician.$t$;
+  GET DIAGNOSTICS changed = ROW_COUNT;
+  IF changed <> 1 THEN
+    RAISE EXCEPTION 'Stopped: the quiz question matched % rows, expected 1. Nothing was saved.', changed;
+  END IF;
+
+  RAISE NOTICE 'Switchboard front use undone: % passages and 1 quiz explanation changed.', done;
 END $do$;
