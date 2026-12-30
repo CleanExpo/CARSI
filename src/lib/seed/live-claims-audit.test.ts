@@ -26,7 +26,7 @@ describe('live claims audit', () => {
   });
 
   it('reads every claim on a page, not only the first', () => {
-    expect(cecClaimsIn('Earn 1 IICRC CEC today. Then 2 CEC hours more.')).toEqual(['1 IICRC CEC', '2 CEC hours']);
+    expect(cecClaimsIn('Earn 1 CEC hour today. Then 2 CEC hours more.')).toEqual(['1 CEC hour', '2 CEC hours']);
     expect(cecClaimsIn('The IICRC asks for 14 CEC hours every 4 years.')).toEqual([]);
     expect(courseOfPage(`${page('drying')}/`)).toBe('drying');
   });
