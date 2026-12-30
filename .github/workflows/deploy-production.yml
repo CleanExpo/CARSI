@@ -225,8 +225,18 @@ jobs:
               echo "::error::$msg"
               exit 1
             fi
-            # Asked again: the credit check takes time, and DigitalOcean builds whatever main holds.
+            # Asked again: the credit check takes time, and DigitalOcean builds whatever main holds. A
+            # rollback in the meantime changes which credit learners have, so what is live is asked too.
             refuse_if_main_moved
+            now_and_next='[.[0].active_deployment.id, .[0].in_progress_deployment.id, .[0].pending_deployment.id] | map(. // "none") | join(" ")'
+            before=$(jq -r "$now_and_next" <<<"$app")
+            after=$(doctl apps get "$DO_APP_ID" -o json | jq -r "$now_and_next") || after=unreadable
+            if [ "$before" != "$after" ]; then
+              msg="NOT DEPLOYED: another deployment started or went live while $SHA was being checked, or DigitalOcean could not be read. Nothing was sent to DigitalOcean. Run this release again."
+              echo "### $msg" >> "$GITHUB_STEP_SUMMARY"
+              echo "::error::$msg"
+              exit 1
+            fi
             dep=$(doctl apps create-deployment "$DO_APP_ID" --format ID --no-header)
             echo "deployment $dep created"
             deadline=$((SECONDS + 1800))

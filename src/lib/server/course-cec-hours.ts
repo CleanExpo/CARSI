@@ -8,6 +8,7 @@ import {
   cecWindowCovering,
   getApprovedCecHours,
   getCecApprovalEntries,
+  isCecApprovedCourse,
 } from '@/lib/seed/cec-approvals';
 
 // The founder's list as it was recorded on 27/08/2026, kept unchanged. See `isOriginalApproval`.
@@ -188,6 +189,14 @@ export function offeredCecHours(
   now: Date = new Date()
 ): number | null {
   return resolveCourseCredit({ slug, enrollment: null, use: 'claim', now }).offeredHours;
+}
+
+/**
+ * True when a course page may name the IICRC (GP-748): the course is approved on the register, or an
+ * approval of it still runs. A course on hold gives credit until its date, so its page must say so.
+ */
+export function mayNameTheIicrc(slug: string | null | undefined, now: Date = new Date()): boolean {
+  return isCecApprovedCourse(slug) || offeredCecHours(slug, now) !== null;
 }
 
 /**

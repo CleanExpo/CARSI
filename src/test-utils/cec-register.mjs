@@ -29,6 +29,17 @@ export const EVER_APPROVED = slugs(
   register.filter((entry) => entry.status === 'approved' || entry.priorPeriods?.length > 0)
 );
 
+/** Slugs approved now, or whose earlier approval still runs today (a course on hold), sorted. */
+export const APPROVED_OR_RUNNING = slugs(
+  register.filter(
+    (entry) =>
+      entry.status === 'approved' ||
+      (entry.priorPeriods ?? []).some(
+        (p) => Date.parse(p.approvedAt) <= Date.now() && Date.now() < Date.parse(p.expiresAt)
+      )
+  )
+);
+
 /** Every approval recorded for a course, earlier and current, with its dates. */
 export const registerPeriods = (slug) => {
   const entry = register.find((e) => e.slug === slug);

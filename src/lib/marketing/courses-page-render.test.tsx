@@ -224,8 +224,10 @@ const REVIEWED_SOURCE_SHA256: Record<string, string> = {
   // GP-880 re-pin: the duration shown and the structured-data duration come from
   // courseDurationLabel/courseDurationIso, so 12 courses show estimated minutes. No IICRC, CEC or
   // credential copy changed in this file.
+  // GP-912 re-pin: `cecApproved` comes from mayNameTheIicrc, so a course whose credit is on hold keeps
+  // its existing wording until its end date and loses it then. No sentence was added or edited.
   'app/(public)/courses/[slug]/page.tsx':
-    '7b455bdc6e57d8057ffae74a629f43cfe784149a97f7a40ca069d3a4867d7ff8',
+    'cd9ee92c138c57872c5b2720b23a4d0311c45cde52f63e3e610fa67ef4dada98',
   // Row 19 (NZ) re-pin: `locale: 'en_AU'` → `...OG_LOCALE_FIELDS` (en_AU + alternate en_NZ) and its
   // import. Metadata only; no IICRC, CEC, certification, accreditation or approval sentence changed.
   'app/(public)/pathways/[slug]/page.tsx':

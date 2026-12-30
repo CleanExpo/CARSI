@@ -38,6 +38,7 @@ import { readFileSync } from 'node:fs';
 import { cecHoursOn, slugKey } from '../src/lib/seed/cec-windows.mjs';
 import { blockBrowserRequest } from './check-live-buy-path.mjs';
 import { isEntryPoint } from './lib/is-entry-point.mjs';
+import { readInOneDay } from './lib/read-in-one-day.mjs';
 
 const SITE = (process.env.CARSI_SITE || 'https://carsi.com.au').replace(/\/$/, '');
 
@@ -114,20 +115,10 @@ export function currentCecSlugs(registry, now = new Date()) {
   return new Set(slugs.filter((s) => cecHoursOn(registry.approvals, s, now) !== null));
 }
 
-/**
- * Read the CEC list and the approvals in force at the moment it was read. An approval can end at
- * 00:00 UTC, so a list whose reading spans that midnight is read again: a page loaded yesterday
- * cannot be judged by today's approvals, nor the reverse.
- */
-export async function readCecListWithApprovals(read, registry, clock = () => new Date()) {
-  const day = (at) => at.toISOString().slice(0, 10);
-  for (let tries = 0; tries < 2; tries += 1) {
-    const started = clock();
-    const list = await read();
-    const ended = clock();
-    if (day(started) === day(ended)) return { ...list, approved: currentCecSlugs(registry, ended) };
-  }
-  throw new Error('the list could not be read within one UTC day');
+/** The CEC list, with the approvals in force at the moment it was read. */
+export async function readCecListWithApprovals(read, registry, clock) {
+  const { value, at } = await readInOneDay(read, clock);
+  return { ...value, approved: currentCecSlugs(registry, at) };
 }
 
 /** Rule 2 on what the CEC link opened. `error` means it could not be judged (exit 2). */
@@ -138,7 +129,8 @@ export function judgeCecList({ slugs, counter, activeTab, approved }) {
       `CEC LINK ${CEC_PATH} opened the "${activeTab || 'no'}" tab, not "IICRC CEC": the list shown is not the CEC classes`
     );
   }
-  for (const slug of slugs) {
+  const named = slugs.filter((slug) => slugKey(slug));
+  for (const slug of named) {
     if (!approved.has(slugKey(slug))) {
       faults.push(
         `NOT CEC-APPROVED /courses/${slug} is listed under ${CEC_PATH} but has no current approval in data/seed/cec-approvals.json`
@@ -147,6 +139,9 @@ export function judgeCecList({ slugs, counter, activeTab, approved }) {
   }
   let error = null;
   if (slugs.length === 0) error = `the CEC list at ${CEC_PATH} was empty`;
+  // A row we cannot name, or one listed twice, would stand in for a class that was never read.
+  else if (new Set(named.map(slugKey)).size !== slugs.length)
+    error = `${CEC_PATH} listed a class twice, or one without an address`;
   else if (!Number.isInteger(counter))
     error = `could not read the "N courses" counter on ${CEC_PATH}`;
   else if (counter !== slugs.length)

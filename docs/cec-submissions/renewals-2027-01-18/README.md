@@ -92,8 +92,9 @@ Their live pages returned "Course Not Found"; psychrometry has no summary or out
       `approvedHours`, `approvedAt`, `expiresAt`, `iicrcReference` and `evidence` into `priorPeriods` first,
       then set the new ones, with the new approval's own reference and evidence. Learners' past
       credit is read from those old dates.
-      Never add an approval older than the first one recorded: certificates from before it keep its
-      hours, and `check:cec` refuses the change.
+      Never add an approval older than one already recorded, in front of it or in a gap between two:
+      it would change what certificates say for people who finished then. `check:cec` refuses it, and
+      Phill decides.
 - [ ] To put credit on hold instead: copy the old window into `priorPeriods` and there bring only its
       `expiresAt` forward, to a date a few days ahead. On the entry itself set `status` to
       `not_submitted` and `approvedHours` to null, remove its dates and reference, and set the
@@ -101,6 +102,11 @@ Their live pages returned "Course Not Found"; psychrometry has no summary or out
       earlier date: an approval ends at 00:00 UTC (10:00 am in Brisbane), so that would take credit
       back from people who have already finished. Release a hold on its own: `check:cec` refuses a
       new approval of the same course, in the same change or a later one, until the hold is live.
+      A course on hold no longer counts as approved, so `npm run check:iicrc-scope` then lists every
+      mention of the IICRC in its description and lessons. Reword each one in the same change, and
+      run it again until it lists none. The course page itself keeps its credit notice until the end
+      date, then drops it with no further change. A stored copy of the page can show it to the first
+      visitor after that.
 
 ### What `check:cec` refuses, and when
 
@@ -110,12 +116,19 @@ date and compares the register with every one learners may have been served, not
 live: after a rollback the live site is an older build, without the holds and approvals released since.
 That includes a build started by hand from outside main, which the record of releases shows and main
 does not. If such a build gave learners an approval that main lacks, add that approval to the register.
+The pull request cannot see such a build once it is no longer live, so it may refuse an approval that
+fills a gap between two others or is already an earlier period: Phill decides then.
 If the two overlap for one course, no register can hold both and every release is refused: Phill
 decides what those learners keep.
 
 - A build that is still on its way counts as one learners may be served, never as proof of what they
-  have been given. A hold or an approval counts as given only once its build has been live.
+  have been given. A hold or an approval counts as given only once its build has been live. Until that
+  build has finished or failed, the release job refuses even going back to the date that is live now.
+  The pull request cannot see it, so do not merge while a release is still running.
 - An approval whose release failed excuses nothing. A corrected version of it is checked as a new one.
+- An earlier period that no release has ever given learners is refused, because people who finished then
+  were told they had no credit. A current approval may be recorded after its start date: the IICRC's
+  letter always comes later. Check that date against the letter.
 - An earlier period holds only `approvedHours`, `approvedAt`, `expiresAt`, `iicrcReference`,
   `evidence` and, if wanted, `note`. A whole entry pasted in is refused.
 
@@ -138,7 +151,11 @@ days ahead. Only a change that takes back or corrects an old approval needs the 
 needed after the list has been cut short, stop: Phill decides, from GitHub's list of releases.
 
 **If a correction failed to release and the live site has the earlier date.** Restore exactly the date
-that is live. That is always allowed, even with less than 24 hours to go or after it has passed.
+that is live. Once that release has failed this is always allowed, even with less than 24 hours to go or
+after the date has passed.
+
+**If another deployment goes live during the check.** The release job stops before sending anything and
+says so. Run the release again: it then compares with what is live by that time.
 
 **If the live site cannot be read.** The register is compared with everything main has held, and a
 warning says so. A fix that leaves the register alone passes unless an end date on it is under 24

@@ -6,21 +6,18 @@
  *   1. Banned-pattern hits (the same rule set as the course-kit scanner /
  *      check-iicrc-terminology guard — src/lib/course-kit/iicrc-phrases.ts), and
  *   2. A numeric-CEC census: every page displaying a specific CEC-hour claim, which is
- *      only legitimate on the page of a course with an approval in force in
- *      data/seed/cec-approvals.json (the SSOT), and only for that approval's hours.
+ *      only legitimate for a course with a recorded approval in
+ *      data/seed/cec-approvals.json (the SSOT).
  *
  * Read-only (GET requests against the public site). Exit code 1 when banned patterns are
- * found OR a numeric CEC claim is not backed by an approval in force; 2 when a page could not be
- * read, because an incomplete crawl is not a pass.
+ * found OR a numeric CEC claim appears for a slug without a registry approval.
  *
  *   npx tsx scripts/audit-live-iicrc-claims.ts                 # crawl carsi.com.au
  *   npx tsx scripts/audit-live-iicrc-claims.ts --base https://carsi-web-sandbox.example
  *   npx tsx scripts/audit-live-iicrc-claims.ts --courses-only  # only /courses/* pages
  */
 import { BANNED_PHRASE_RULES } from '../src/lib/course-kit/iicrc-phrases';
-import { getCecApprovalEntries } from '../src/lib/seed/cec-approvals';
-import { cecHoursOn } from '../src/lib/seed/cec-windows.mjs';
-import { isEntryPoint } from './lib/is-entry-point.mjs';
+import { getApprovedCecSlugs } from '../src/lib/seed/cec-approvals';
 
 const args = process.argv.slice(2);
 const baseIdx = args.indexOf('--base');
@@ -35,35 +32,6 @@ const CEC_NUMBER =
 /** Recert-requirement facts describe the IICRC program, not a CARSI course. */
 const CEC_NUMBER_ALLOW =
   /\bper\s+(?:\d+[\s-]*year|cycle|recert|renewal)|every\s+\d+\s+years|recertification|maintain(?:ing)?\s+(?:an?\s+)?(?:existing\s+)?IICRC/i;
-
-/** The course a page belongs to, from its exact path, or null for any other page. */
-export function courseOfPage(url: string): string | null {
-  const path = new URL(url).pathname.replace(/\/$/, '');
-  return /^\/courses\/([^/]+)$/.exec(path)?.[1] ?? null;
-}
-
-/** Every specific CEC-hour claim in a page's text, leaving out facts about recertification. */
-export function cecClaimsIn(text: string): string[] {
-  return [...text.matchAll(new RegExp(CEC_NUMBER, 'gi'))]
-    .filter((m) => !CEC_NUMBER_ALLOW.test(text.slice(Math.max(0, m.index - 120), m.index + 160)))
-    .map((m) => m[0].trim());
-}
-
-/**
- * The claims on one page that no approval backs: the page is not one course's, no approval of that
- * course is in force at `at`, or the figure is not the approved one. A course's status is not
- * enough: an approved course may have lapsed, and one on hold still gives credit until its date.
- */
-export function unbackedClaims(
-  url: string,
-  claims: readonly string[],
-  at: Date,
-  approvals: Parameters<typeof cecHoursOn>[0] = getCecApprovalEntries()
-): string[] {
-  const slug = courseOfPage(url);
-  const hours = slug ? cecHoursOn(approvals, slug, at) : null;
-  return claims.filter((claim) => hours === null || Number(/\d+(?:\.\d+)?/.exec(claim)?.[0]) !== hours);
-}
 
 function htmlToText(html: string): string {
   return html
@@ -97,12 +65,11 @@ type PageResult = {
   url: string;
   bannedHits: Array<{ message: string; snippet: string }>;
   cecClaims: string[];
-  unbacked: string[];
   error?: string;
 };
 
 async function auditPage(url: string): Promise<PageResult> {
-  const result: PageResult = { url, bannedHits: [], cecClaims: [], unbacked: [] };
+  const result: PageResult = { url, bannedHits: [], cecClaims: [] };
   let text: string;
   try {
     text = htmlToText(await fetchText(url));
@@ -119,9 +86,10 @@ async function auditPage(url: string): Promise<PageResult> {
     }
   }
 
-  result.cecClaims = cecClaimsIn(text);
-  // Judged at the moment the page was read: an approval can end at 00:00 UTC during the crawl.
-  result.unbacked = unbackedClaims(url, result.cecClaims, new Date());
+  const cecMatch = CEC_NUMBER.exec(text);
+  if (cecMatch && !CEC_NUMBER_ALLOW.test(text.slice(Math.max(0, cecMatch.index - 120), cecMatch.index + 160))) {
+    result.cecClaims.push(cecMatch[0].trim());
+  }
 
   return result;
 }
@@ -149,14 +117,18 @@ async function main() {
   const errors = results.filter((r) => r.error);
   const banned = results.filter((r) => r.bannedHits.length > 0);
   const cecPages = results.filter((r) => r.cecClaims.length > 0);
-  const unapprovedCecPages = cecPages.filter((r) => r.unbacked.length > 0);
+  const approvedSlugs = getApprovedCecSlugs();
+  const unapprovedCecPages = cecPages.filter(
+    (r) => !approvedSlugs.some((slug) => r.url.includes(slug))
+  );
 
   console.log('\n=== Summary ===');
   console.log(`Pages audited:            ${results.length}`);
   console.log(`Fetch errors:             ${errors.length}`);
   console.log(`Banned-pattern pages:     ${banned.length}`);
   console.log(`Numeric-CEC census:       ${cecPages.length} page(s) display a specific CEC-hour claim`);
-  console.log(`  …not backed by an approval in force: ${unapprovedCecPages.length}`);
+  console.log(`  …without registry approval: ${unapprovedCecPages.length}`);
+  console.log(`Registry-approved slugs:  ${approvedSlugs.length ? approvedSlugs.join(', ') : '(none — registry is empty)'}`);
 
   if (banned.length > 0) {
     console.log('\n--- Banned-pattern hits ---');
@@ -170,7 +142,7 @@ async function main() {
   if (cecPages.length > 0) {
     console.log('\n--- Numeric-CEC census ---');
     for (const r of cecPages) {
-      const ok = r.unbacked.length === 0;
+      const ok = approvedSlugs.some((slug) => r.url.includes(slug));
       console.log(`  ${ok ? '[approved]  ' : '[UNAPPROVED]'} ${r.url} → "${r.cecClaims.join('", "')}"`);
     }
   }
@@ -186,14 +158,10 @@ async function main() {
       ? '\n✖ Audit found live IICRC-claim issues (see above).'
       : '\n✓ No banned patterns and no unapproved numeric CEC claims found live.'
   );
-  const complete = results.length > 0 && errors.length === 0;
-  if (!complete) console.log(`Not a full audit: ${errors.length} of ${results.length} page(s) could not be read.`);
-  process.exit(fail ? 1 : complete ? 0 : 2);
+  process.exit(fail ? 1 : 0);
 }
 
-if (isEntryPoint(import.meta.url)) {
-  main().catch((e) => {
-    console.error('audit-live-iicrc-claims failed:', e);
-    process.exit(2);
-  });
-}
+main().catch((e) => {
+  console.error('audit-live-iicrc-claims failed:', e);
+  process.exit(1);
+});

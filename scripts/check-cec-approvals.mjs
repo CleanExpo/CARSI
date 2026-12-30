@@ -47,6 +47,10 @@ const VALID_STATUSES = ['approved', 'submitted', 'not_submitted'];
  */
 const PERIOD_FIELDS = ['approvedHours', 'approvedAt', 'expiresAt', 'iicrcReference', 'evidence', 'note'];
 
+/** A course length in hours. A number too big to be exact is a slip, and would allow any claim. */
+const isCourseLength = (value) =>
+  typeof value === 'number' && value > 0 && value <= Number.MAX_SAFE_INTEGER;
+
 const isRecord = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
 
 /**
@@ -181,7 +185,9 @@ export function validateCecApprovals(registry, catalog) {
           fail(`${label}: approvedHours ${hours} must be ≥ 1 for an approved course.`);
         }
         const eduHours = course?.durationHours;
-        if (typeof eduHours === 'number' && Number.isFinite(eduHours) && hours > eduHours) {
+        if (typeof eduHours === 'number' && !isCourseLength(eduHours)) {
+          fail(`${label}: the course's "durationHours" (${eduHours}) is not a length a course can have.`);
+        } else if (typeof eduHours === 'number' && hours > eduHours) {
           fail(
             `${label}: approvedHours ${hours} exceeds the course's educational hours (${eduHours}) — 1 CEC = 1 contact hour, so CECs can never exceed course hours.`
           );
@@ -293,30 +299,39 @@ const endNow = (current, slug, window) =>
  * - come forward, to a date at least 24 hours away. An approval ends at 00:00 UTC on its end date,
  *   so ending it "today" would take credit back from everyone who finished since that midnight.
  * An end later than one learners were served would give back credit they have been refused.
+ *
+ * `pending`: this register's build is still on its way. It may be live in a moment, so "what learners
+ * are given now" excuses nothing against it: wait until that build has finished.
  * Pure; returns one message per problem.
  */
-export function findChangedCecHistory(past, registry, now = new Date(), current = []) {
+export function findChangedCecHistory(past, registry, now = new Date(), current = [], pending = false) {
   const errors = [];
   const earliestEnd = now.getTime() + 24 * 60 * 60 * 1000;
   const next = bySlug(registry);
   for (const [slug, entry] of bySlug(past)) {
     const before = recordedWindows(entry);
     const windows = recordedWindows(next.get(slug));
-    // Certificates from before the first recorded approval keep its hours (`before-register` in
-    // resolveCourseCredit). An older approval added in front moves that boundary and changes them.
+    // A new approval joins at the end (an earlier period that joins there needs its own proof, see
+    // findUnprovenApprovals). One added in front of the first moves the boundary that
+    // certificates from before the register rely on (`before-register` in resolveCourseCredit); one
+    // added in a gap gives credit to people who finished then and were told they had none.
     // A course with nothing on record yet is being approved for the first time.
-    const first = Math.min(...before.map((w) => Date.parse(w.approvedAt)));
-    if (before.length > 0 && windows.some((w) => Date.parse(w.approvedAt) < first)) {
+    const newest = Math.max(...before.map((w) => Date.parse(w.approvedAt)));
+    const added = windows.filter(
+      (w) => !before.some((o) => sameApproval(o, w)) && !endNow(current, slug, w)
+    );
+    if (before.length > 0 && added.some((w) => Date.parse(w.approvedAt) < newest)) {
       errors.push(
-        `"${slug}": an approval older than the first one on record was added. Certificates ` +
-          'from before the first approval keep its hours, so this would change what they say. ' +
-          'Change resolveCourseCredit to protect them before recording it.'
+        `"${slug}": an approval older than one already on record was added. It would change what ` +
+          'certificates say for people who finished before or between the recorded approvals. ' +
+          'Phill decides what those learners get before anything like this is recorded.'
       );
     }
     for (const old of before) {
       const kept = windows.find((w) => sameApproval(w, old));
       const end = Date.parse(kept?.expiresAt);
-      const unchanged = [old.expiresAt, endNow(current, slug, old)].includes(kept?.expiresAt);
+      const given = pending ? old.expiresAt : endNow(current, slug, old);
+      const unchanged = [old.expiresAt, given].includes(kept?.expiresAt);
       if (kept && (unchanged || (end < Date.parse(old.expiresAt) && end >= earliestEnd))) continue;
       errors.push(
         `"${slug}": the approval of ${windowText(old)} is no longer on the register as recorded. ` +
@@ -406,13 +421,20 @@ export function findUnprovenApprovals(registry, catalog, known, untold = []) {
           `is the approval recorded for "${owner[0]}". If the IICRC approved both courses, record it ` +
             'as the current approval first and release that.'
         );
+      } else if (earlier && old.length > 0 && !untold.some((k) => recordedWindows(bySlug(k).get(slug)).some((o) => sameApproval(o, w)))) {
+        // People who finished then were told they had no credit. A current approval is different: the
+        // IICRC's letter always arrives after its start date, so one may be recorded late.
+        fail(
+          'is an earlier period that no release we can see has ever given learners. Phill decides what ' +
+            'people who finished then get before it is recorded.'
+        );
       }
       const reference = slugKey(w.iicrcReference);
       if (windows.some((o) => o !== w && slugKey(o.iicrcReference) === reference)) {
         fail('uses the reference of another approval of this course. A new approval has its own.');
       }
       const duration = courses.get(slug)?.durationHours;
-      if (typeof duration !== 'number' || !Number.isFinite(duration)) {
+      if (!isCourseLength(duration)) {
         fail('cannot be checked: the course has no numeric "durationHours" in courses-catalog.json.');
       } else if (w.approvedHours > duration) {
         fail(`has more hours than the course is long (${duration}).`);
@@ -424,7 +446,10 @@ export function findUnprovenApprovals(registry, catalog, known, untold = []) {
 
 /** The courses whose approvals differ between two registers, sorted. */
 export function changedApprovals(a, b) {
-  const text = (registry, slug) => recordedWindows(bySlug(registry).get(slug)).map(windowText).join('; ');
+  const text = (registry, slug) =>
+    recordedWindows(bySlug(registry).get(slug))
+      .map((w) => `${windowText(w)}, evidence ${JSON.stringify(w.evidence)}`)
+      .join('; ');
   const slugs = new Set([...bySlug(a).keys(), ...bySlug(b).keys()]);
   return [...slugs].filter((slug) => text(a, slug) !== text(b, slug)).sort();
 }
@@ -503,7 +528,20 @@ export async function checkCecHistory({
     );
   }
   const record = env.CEC_RELEASE_RECORD ? (readReleaseRecord(env.CEC_RELEASE_RECORD) ?? {}) : null;
-  const live = askLive ? await readLiveRegistry(root, path, get, record?.live) : null;
+  /** DigitalOcean's list, which also says what is live. Null when there is none we can read. */
+  let listed = null;
+  let noRecord = null;
+  if (askLive && record) {
+    try {
+      listed = releasesOnDigitalOcean(record);
+    } catch (err) {
+      noRecord = err;
+    }
+  }
+  // The list was read after `record.live`. When they differ, live changed in between: the list is right.
+  const live = askLive
+    ? await readLiveRegistry(root, path, get, listed?.active ?? record?.live)
+    : null;
   if (live) {
     notes.push(`Compared with the register live now (${live.ref}).`);
   } else if (askLive) {
@@ -513,39 +551,45 @@ export async function checkCecHistory({
   }
 
   /** The record of releases, or why there is none. Each release is given the register it ran. */
-  let releases = { rows: [], reaches: () => false };
-  let noRecord = null;
-  if (askLive) {
+  let releases = listed ?? { rows: [], reaches: () => false };
+  if (askLive && !record) {
     try {
-      releases = record
-        ? releasesOnDigitalOcean(record)
-        : await releasesOnGitHub({
-            since: lookBackFrom(Math.min(now.getTime(), ...versions.map((v) => v.at))),
-            get,
-            token: env.GH_TOKEN,
-            now: now.getTime(),
-            versionsOf: (commits) => registerVersions(root, path, commits),
-            versions,
-          });
+      releases = await releasesOnGitHub({
+        since: lookBackFrom(Math.min(now.getTime(), ...versions.map((v) => v.at))),
+        get,
+        token: env.GH_TOKEN,
+        now: now.getTime(),
+        versionsOf: (commits) => registerVersions(root, path, commits),
+        versions,
+      });
     } catch (err) {
       noRecord = err;
     }
   }
-  const wasServed = releases.rows.filter((row) => row.fate === 'live' || row.fate === 'maybe');
-  const versionOf = registerVersions(root, path, wasServed.map((row) => row.commit));
+  const wasServed = releases.rows.filter((row) => ['live', 'pending', 'maybe'].includes(row.fate));
+  let versionOf;
+  try {
+    versionOf = registerVersions(root, path, wasServed.map((row) => row.commit));
+  } catch {
+    const problem = 'git could not read the registers that were served, so past approvals are unchecked. Run this again.';
+    return { errors: [problem], notes, summary: '' };
+  }
   const contents = new Map();
-  const ran = wasServed.map((row) => {
+  const ran = [];
+  for (const row of wasServed) {
     const version = versionOf.get(row.commit);
     if (version && !contents.has(version)) {
       try {
         contents.set(version, { registry: registerAt(root, path, row.commit) });
       } catch {
-        contents.set(version, { registry: null }); // not a register, so it gave nobody credit
+        // git knows this version and could not read it, so what learners were given is unknown.
+        const problem = `the register served by ${row.commit.slice(0, 8)} could not be read, so past approvals are unchecked. Run this again.`;
+        return { errors: [problem], notes, summary: '' };
       }
     }
     // Nothing `held` means that the commit itself cannot be read.
-    return { ...row, held: version === null ? { registry: null } : contents.get(version) };
-  });
+    ran.push({ ...row, held: version === null ? { registry: null } : contents.get(version) });
+  }
   const registersOf = (rows) => rows.map((row) => row.held?.registry).filter(Boolean);
   // `given` is what learners have been given, live first. `served` adds what they may be given yet.
   const given = [
@@ -554,8 +598,9 @@ export async function checkCecHistory({
   ].filter(Boolean);
   const served = [...given, ...registersOf(ran)];
 
+  const pending = new Set(registersOf(ran.filter((row) => row.fate === 'pending')));
   const judge = (past) => [
-    ...findChangedCecHistory(past, registry, now, given),
+    ...findChangedCecHistory(past, registry, now, given, pending.has(past)),
     ...findHoldWithNewApproval(past, registry, given),
   ];
   const unique = (past) => [...new Set([...new Set(past)].flatMap(judge))];

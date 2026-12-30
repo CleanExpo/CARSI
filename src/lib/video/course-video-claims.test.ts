@@ -46,9 +46,9 @@ const NOT_LISTED: unknown[] = [
   '', ' ', null, undefined, 7, [youtube], { url: youtube },
 ];
 
-function row(introVideoUrl: unknown) {
+function row(introVideoUrl: unknown, slug = SLUG) {
   return {
-    id: 'c1', slug: SLUG, title: 'A course', shortDescription: 'Short.', description: 'Long.',
+    id: 'c1', slug, title: 'A course', shortDescription: 'Short.', description: 'Long.',
     priceAud: { toString: () => '29' }, isFree: false, iicrcDiscipline: null, thumbnailUrl: PICTURE,
     level: null, category: null, tags: [], status: 'published', cecHours: null, durationHours: null,
     updatedAt: new Date('2026-12-27T00:00:00Z'), instructor: null, meta: { introVideoUrl }, modules: [],
@@ -56,14 +56,14 @@ function row(introVideoUrl: unknown) {
   };
 }
 
-async function pageHtml() {
-  return renderToStaticMarkup(await CourseDetailPage({ params: Promise.resolve({ slug: SLUG }) }));
+async function pageHtml(slug = SLUG) {
+  return renderToStaticMarkup(await CourseDetailPage({ params: Promise.resolve({ slug }) }));
 }
 
 /** What the course page gives a visitor (the player) and a search engine (the data), separately. */
-async function coursePage(stored: unknown) {
-  findFirst.mockResolvedValue(row(stored));
-  const html = await pageHtml();
+async function coursePage(stored: unknown, slug = SLUG) {
+  findFirst.mockResolvedValue(row(stored, slug));
+  const html = await pageHtml(slug);
   const data = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)]
     .map((match) => JSON.parse(match[1]))
     .filter((schema) => schema['@type'] === 'VideoObject');
@@ -75,10 +75,10 @@ async function coursePage(stored: unknown) {
   };
 }
 
-async function courseApiVideo(stored: unknown) {
-  findFirst.mockResolvedValue(row(stored));
+async function courseApiVideo(stored: unknown, slug = SLUG) {
+  findFirst.mockResolvedValue(row(stored, slug));
   const response = await courseApi(new NextRequest('https://carsi.com.au/api'), {
-    params: Promise.resolve({ slug: SLUG }),
+    params: Promise.resolve({ slug }),
   });
   expect(response.status).toBe(200);
   return (await response.json()).intro_video_url;
@@ -100,12 +100,13 @@ const playerFor = (url: string) =>
   url.replace(/^https:\/\/www\.youtube\.com\/watch\?v=(.+)$/, 'https://www.youtube-nocookie.com/embed/$1?rel=0&modestbranding=1');
 
 describe('every cleared video shows', () => {
-  const urls = clear.flatMap((v) => v.urls);
+  // On the course it was reviewed for: one that shows a credit number may play on no other.
+  const videos = clear.flatMap((v) => v.urls.map((url) => ({ url, slug: v.slug })));
 
   it('in the player, and in the data for search engines', async () => {
-    expect(urls.length).toBeGreaterThan(0);
-    for (const url of urls) {
-      const { players, playerTags, dataUrls } = await coursePage(url);
+    expect(videos.length).toBeGreaterThan(0);
+    for (const { url, slug } of videos) {
+      const { players, playerTags, dataUrls } = await coursePage(url, slug);
       expect(players, url).toEqual([playerFor(url)]);
       expect(playerTags, url).toBe(1);
       expect(dataUrls, url).toEqual([url]);
@@ -113,7 +114,7 @@ describe('every cleared video shows', () => {
   });
 
   it('in the course API', async () => {
-    for (const url of urls) expect(await courseApiVideo(url)).toBe(url);
+    for (const { url, slug } of videos) expect(await courseApiVideo(url, slug)).toBe(url);
   });
 });
 

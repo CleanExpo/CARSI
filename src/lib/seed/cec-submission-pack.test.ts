@@ -97,7 +97,7 @@ describe('IICRC submission pack', () => {
 });
 
 it('refuses --out without a file name instead of printing the pack as if it had been saved', () => {
-  for (const after of [[], ['--other']]) {
+  for (const after of [[], ['--other'], ['one.md', '--out', 'two.md']]) {
     const run = spawnSync(
       process.execPath,
       ['--import', 'tsx', 'scripts/generate-cec-submission.ts', 'water-damage-essentials', '--out', ...after],
@@ -105,6 +105,6 @@ it('refuses --out without a file name instead of printing the pack as if it had 
     );
     expect(run.status).toBe(1);
     expect(run.stdout).toBe('');
-    expect(run.stderr).toContain('--out needs a file name');
+    expect(run.stderr).toMatch(/--out needs a file name|Usage/i);
   }
 });

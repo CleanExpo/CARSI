@@ -123,7 +123,7 @@ interface CourseSchemaProps {
    */
   credentialAwarded?: string;
   /**
-   * True only for a course approved in data/seed/cec-approvals.json (isCecApprovedCourse).
+   * True only for a course approved in data/seed/cec-approvals.json (mayNameTheIicrc).
    * Every other course's credential description names no IICRC (founder ruling, GP-748).
    * Absent means not approved: fail closed.
    */

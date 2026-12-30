@@ -97,6 +97,7 @@ const cases = [
   ['an hour figure too large to be exact fails', renewed([{ ...PRIOR, approvedHours: 2 ** 54 }]), courses(2), [/priorPeriods\[0\] must record "approvedHours" as a whole number/]],
   ['a catalogue figure above the approved one fails', approvedRegistry, courses(3), [/advertises cecHours 3 but the approval on the register is for 2/]],
   ['a course name with a space after it fails', { approvals: [{ ...approvedRegistry.approvals[0], slug: 'water-damage-restoration ' }] }, courses(2), [/must be in lower case, without spaces/]],
+  ['a course longer than can be counted fails', approvedRegistry, { courses: [{ ...courses(2).courses[0], durationHours: 2 ** 54 }] }, [/durationHours/]],
   ['a course listed twice in the catalogue fails', approvedRegistry, { courses: [...courses(2).courses, { ...courses(2).courses[0], durationHours: 1 }] }, [/lists the course "water-damage-restoration" twice/]],
   ['an empty catalogue row is explained', approvedRegistry, { courses: [null, ...courses(2).courses] }, [/courses\[0\] needs a "slug"/]],
   ['a register row that is a list is explained', { approvals: [[]] }, courses(0), [/entry must be an object/]],
@@ -168,7 +169,7 @@ expect(
     approvals: [{ slug: 'course-x', status, ...current, ...(priorPeriods ? { priorPeriods } : {}) }],
   });
   const pending = { approvedHours: null };
-  const OLDER = /an approval older than the first one on record was added/;
+  const OLDER = /an approval older than one already on record was added/;
   /** The window with this reference is reported as changed or gone. */
   const LOST = (reference) =>
     new RegExp(`the approval of .*reference "${reference}" is no longer on the register as recorded`);
@@ -187,11 +188,12 @@ expect(
     ['a kept window with its start changed', reg(first), reg(second, [{ ...first, approvedAt: '2024-02-18' }]), [LOST('R1')]],
     ['a second renewal typed over the first', reg(second, [first]), reg(third, [first]), [LOST('R2')]],
     ['an archived window dropped, the current one kept', reg(second, [first]), reg(second, []), [LOST('R1')]],
-    ['an archived window with only its hours changed', reg(second, [first]), reg(second, [{ ...first, approvedHours: 2 }]), [LOST('R1')]],
+    ['an archived window with only its hours changed', reg(second, [first]), reg(second, [{ ...first, approvedHours: 2 }]), [OLDER, LOST('R1')]],
     ['an archived window dropped at the next renewal', reg(second, [first]), reg(third, [second]), [LOST('R1')]],
     ['the middle of three windows dropped', reg(third, [first, second]), reg(third, [first]), [LOST('R2')]],
     ['an approval older than the first one added in front', reg(first), reg(first, [{ ...first, approvedAt: '2020-01-01', expiresAt: '2021-01-01' }]), [OLDER]],
     ['an approval older than an archived first one', reg(second, [first]), reg(second, [{ ...first, approvedAt: '2020-01-01', expiresAt: '2021-01-01' }, first]), [OLDER]],
+    ['an approval added in the gap between two', reg(second, [first]), reg(second, [first, { ...first, approvedAt: '2027-01-18', expiresAt: '2027-02-08', iicrcReference: 'R9' }]), [OLDER]],
     ['an expiry stretched instead of renewed', reg(first), reg({ ...first, expiresAt: '2030-01-18' }), [LOST('R1')]],
     ['a window cut back to a date already passed', reg(first), reg(pending, [{ ...first, expiresAt: '2026-06-01' }], 'not_submitted'), [LOST('R1')]],
     ['a status change that drops the window', reg(first), reg(pending, null, 'not_submitted'), [LOST('R1')]],
@@ -250,6 +252,7 @@ expect(
   const EVIDENCE = /must record its own "evidence"/;
   const REUSED = /uses the reference of another approval/;
   const NEVER = /is an earlier period of a course that has never been approved/;
+  const UNSEEN = /no release we can see has ever given learners/;
   const UNTIMED = /the course has no numeric "durationHours"/;
   const rows = [
     // [name, registers on main and live, next, catalogue, expected problems]
@@ -264,7 +267,11 @@ expect(
     ['an earlier period pasted onto a course still waiting', [waiting], reg({ approvedHours: null }, [proven], 'submitted'), long, [NEVER]],
     ['a first approval that starts before the original list', [waiting], reg({ ...second, approvedAt: '2026-08-26' }), long, [/starts before 2026-08-27/]],
     ['a first approval that starts with the original list', [waiting], reg({ ...second, approvedAt: '2026-08-27' }), long, []],
-    ['one approval split in two under one reference', [reg(first)], reg({ approvedHours: null }, [first, { ...proven, iicrcReference: ' r1 ' }], 'not_submitted'), long, [REUSED]],
+    ['one approval split in two under one reference', [reg(first)], reg({ approvedHours: null }, [first, { ...proven, iicrcReference: ' r1 ' }], 'not_submitted'), long, [UNSEEN, REUSED]],
+    ['an earlier period in the gap after the last approval', [reg(first)], reg(later, [first, proven]), long, [UNSEEN]],
+    ['the same while the course is on hold', [reg(first)], reg({ approvedHours: null }, [first, proven], 'not_submitted'), long, [UNSEEN]],
+    ['an earlier period that was served', [reg(first), reg(proven, [first])], reg(later, [first, proven]), long, []],
+    ['a current approval recorded after its start', [reg(first)], reg(second, [first]), long, []],
     ['two new approvals under one reference', [waiting], reg({ ...later, iicrcReference: 'R0' }, [proven]), long, [REUSED, REUSED]],
     ['a first approval of a course with no length', [waiting], reg(second), course(undefined), [UNTIMED]],
     ['a first approval of a course with its length as text', [waiting], reg(second), course('2'), [UNTIMED]],
@@ -562,6 +569,8 @@ globalThis.fetch = async (url, init = {}) => {
   ship('Y dropped after a rollback to before it', active, NOW, rolledBack(), [Y('2029-09-01')]);
   ship('a hold on Y that never ran and has passed, after that rollback', heldY('2027-01-02'), at('2027-01-05'), rolledBack(failedHold), [Y('2029-09-01')]);
   ship('a hold on Y that did run and has passed, after that rollback', heldY('2027-01-02'), at('2027-01-05'), rolledBack(servedHold), []);
+  // An undated release cannot say what learners were given last, so it gives back no credit.
+  ship('the first date of Y restored because an undated release held it', withY(early), NOW, { live: before, deployments: [FIRST, deployment(approvedY, 'SUPERSEDED', null), servedHold] }, [Y('2027-01-02')]);
   // No proof is a refusal, even for a register that matches live: Y's learners were given that credit.
   // Both versions of Y that main has held are named: the hold and the approval before it.
   const unproven = (why) =>
@@ -594,7 +603,7 @@ globalThis.fetch = async (url, init = {}) => {
   git(origin, 'reset', '--quiet', '--hard', before);
   both('Y dropped while a build from outside main has it live', active, { ...facts, live: offMain, runs: [] }, [Y('2029-09-01')]);
 
-  both('one approval continued under the same reference', { approvals: [{ slug: 'course-x', status: 'not_submitted', approvedHours: null, priorPeriods: [window, { ...window, approvedAt: '2027-01-18', expiresAt: '2027-02-08', evidence: 'x' }] }] }, facts, [/uses the reference of another approval/]);
+  both('one approval continued under the same reference', { approvals: [{ slug: 'course-x', status: 'not_submitted', approvedHours: null, priorPeriods: [window, { ...window, approvedAt: '2027-01-18', expiresAt: '2027-02-08', evidence: 'x' }] }] }, facts, [/no release we can see has ever given learners/, /uses the reference of another approval/]);
 
 
   // ---- What learners were really given (Codex review of 43270360).
@@ -621,6 +630,19 @@ globalThis.fetch = async (url, init = {}) => {
     ship(`an overdue hold that is ${phase}`, hold('2026-12-29'), NOW, { live: before, deployments: [FIRST, deployment(waitingHold, phase)] }, [LOST('2027-01-18')]);
   }
   ship('an overdue hold on its way, live unknown', hold('2026-12-29'), NOW, { live: '', deployments: [{ ...FIRST, createdAt: '2026-12-01T00:00:00Z' }, deployment(before, 'SUPERSEDED', '2026-12-20T05:00:00Z'), deployment(waitingHold, 'DEPLOYING')] }, [LOST('2027-01-18')]);
+  // Going back to the date that is live is no way around a hold that may be live in a moment.
+  for (const phase of ['PENDING_BUILD', 'BUILDING', 'PENDING_DEPLOY', 'DEPLOYING']) {
+    ship(`the first date restored while a hold is ${phase}`, active, NOW, { live: before, deployments: [FIRST, deployment(waitingHold, phase)] }, [LOST('2026-12-29')]);
+  }
+  ship('the first date restored once that hold failed', active, NOW, { live: before, deployments: [FIRST, deployment(waitingHold, 'ERROR')] }, []);
+  // Live moved between the two reads: the list, read second, says what is live.
+  ship('an overdue hold that went live between the two reads', hold('2026-12-29'), NOW, { live: before, deployments: [FIRST, deployment(waitingHold, 'ACTIVE')] }, []);
+  ship('an overdue hold rolled back between the two reads', hold('2026-12-29'), NOW, { live: waitingHold, deployments: [deployment(before, 'ACTIVE', '2026-12-01T00:00:00Z'), deployment(waitingHold, 'SUPERSEDED')] }, [LOST('2027-01-18')]);
+  // New evidence for an approval is named, so nobody reads "every approval is the same".
+  git(origin, 'reset', '--quiet', '--hard', before);
+  ship('an approval whose evidence was rewritten', { approvals: [{ ...active.approvals[0], evidence: 'another letter' }] }, NOW, { live: before, deployments: [FIRST, deployment(before, 'ACTIVE')] }, [], /1 course\(s\) differ from main .*allowed: course-x/);
+  // A register too long for git's usual one megabyte is still read.
+  ship('an approval dropped from a very long register', { approvals: [{ slug: 'course-x', status: 'submitted' }] }, NOW, { live: commit({ ...active, note: 'x'.repeat(2_000_000) }), deployments: [FIRST] }, [LOST('2027-01-18')]);
   git(origin, 'reset', '--quiet', '--hard', before);
   const yApproved = commit(withY(early));
   const yWaiting = commit(heldY('2027-01-02'));
@@ -669,8 +691,12 @@ globalThis.fetch = async (url, init = {}) => {
   const movedAt = clock;
   const correct = hold('2027-01-02');
   for (const createdAt of [0, 1766000000000, '2026-12-20', '2026-13-40T00:00:00Z']) {
-    ship(`a deployment dated ${createdAt}`, correct, NOW, { live: before, deployments: [{ ...FIRST, createdAt }, deployment(moved, 'ERROR')] }, [UNSHOWN('2026-12-29', 'could not be read')]);
+    ship(`a deployment dated ${createdAt}`, correct, NOW, { live: before, deployments: [{ ...FIRST, createdAt }, deployment(moved, 'ERROR')] }, []);
+    // It counts as the newest, so what it gave learners is protected whenever it ran.
+    ship(`a hold that was live, dated ${createdAt}`, correct, NOW, { live: before, deployments: [FIRST, deployment(moved, 'SUPERSEDED', createdAt)] }, [LOST('2026-12-29')]);
   }
+  // The other releases still prove what they gave, beside one that cannot be dated.
+  ship('Y missing after a build by hand gave it, beside an undated release', active, NOW, { live: before, deployments: [...afterByHand.deployments, deployment(before, 'SUPERSEDED', 0)] }, [Y('2029-09-01')]);
   const record = (changes) => ({ now: NOW, live: before, runs: [run(before, 'success'), run(moved, 'failure')], ...changes });
   const once = (name, changes, problems, says) => check(name, cli('pull_request', correct, record(changes)), problems, says);
   once('GitHub lists the failed hold', {}, []);
@@ -681,6 +707,9 @@ globalThis.fetch = async (url, init = {}) => {
   for (const [half, held, other] of [['first', '2026-12-21', '2026-12-28'], ['second', '2026-12-28', '2026-12-21']]) {
     once(`GitHub has more runs than it lists at once, the hold in the ${half} half`, { most: 1, runs: [run(moved, 'success', { at: `${held}T00:00:00Z` }), run(before, 'success', { at: `${other}T00:00:00Z` })] }, [LOST('2026-12-29')]);
   }
+  once('GitHub gives a run a title that is not text', { runs: [run(before, 'success'), run(moved, 'failure', { display_title: 7 })] }, []);
+  once('GitHub gives a run the date 30 February', { runs: [run(before, 'success'), run(moved, 'failure', { created_at: '2026-02-30T00:00:00Z' })] }, [UNSHOWN('2026-12-29', 'could not be read')]);
+  once('GitHub lists more runs than it counts', { total: 1 }, [UNSHOWN('2026-12-29', 'could not be read')]);
   once('GitHub gives a run no date', { runs: [run(moved, 'success', { created_at: null })] }, [UNSHOWN('2026-12-29', 'could not be read')]);
   once('the deploy job is on the second page of jobs', { jobPageSize: 1, runs: [run(moved, 'success', { jobs: [['Another job', 'success'], [DEPLOY, 'success']] })] }, [LOST('2026-12-29')]);
   // A run started by hand releases what main holds when it gets there, not when it was started.

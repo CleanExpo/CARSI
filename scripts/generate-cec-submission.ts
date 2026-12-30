@@ -189,7 +189,7 @@ function main() {
     args.splice(outFlag, 2);
   }
   const slug = args[0]?.trim();
-  if (!slug) {
+  if (!slug || args.length > 1) {
     console.error('Usage: npx tsx scripts/generate-cec-submission.ts <course-slug> [--out <file>]');
     process.exit(1);
   }

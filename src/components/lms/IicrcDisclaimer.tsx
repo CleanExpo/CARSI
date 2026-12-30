@@ -1,7 +1,6 @@
 import { APPROVED_FOR_IICRC_CECS, IICRC_DISCLAIMER } from '@/lib/iicrc/approved-wording';
 import { isCecApplicationCourse } from '@/lib/iicrc/cec-application-courses';
-import { isCecApprovedCourse } from '@/lib/seed/cec-approvals';
-import { offeredCecHours } from '@/lib/server/course-cec-hours';
+import { mayNameTheIicrc, offeredCecHours } from '@/lib/server/course-cec-hours';
 import { cn } from '@/lib/utils';
 
 /**
@@ -19,7 +18,7 @@ import { cn } from '@/lib/utils';
  */
 export function IicrcDisclaimer({ slug, className }: { slug: string; className?: string }) {
   const inForce = offeredCecHours(slug) !== null;
-  if (!inForce && !isCecApprovedCourse(slug) && !isCecApplicationCourse(slug)) return null;
+  if (!mayNameTheIicrc(slug) && !isCecApplicationCourse(slug)) return null;
   return (
     <aside
       aria-label="IICRC disclaimer"

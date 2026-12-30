@@ -11,7 +11,7 @@ vi.mock('../../../data/seed/cec-approvals.json', () => ({ default: h.register })
 
 import { CEC_APPLICATION_SLUGS } from '@/lib/iicrc/cec-application-courses';
 import { IICRC_DISCLAIMER } from '@/lib/iicrc/approved-wording';
-import { offeredCecHours } from '@/lib/server/course-cec-hours';
+import { mayNameTheIicrc, offeredCecHours } from '@/lib/server/course-cec-hours';
 
 import { IicrcDisclaimer } from './IicrcDisclaimer';
 
@@ -49,6 +49,8 @@ describe('the notice around the moment an approval ends', () => {
       if (html) expect(html).toContain(IICRC_DISCLAIMER);
       // The notice and the credit a learner would be given agree.
       expect(offeredCecHours(slug)).toBe(said === 'notice' ? 1 : null);
+      // So does the rest of the course page, which names the IICRC while credit is given.
+      expect(mayNameTheIicrc(slug)).toBe(said === 'notice' || entry.status === 'approved');
     }
   });
 });

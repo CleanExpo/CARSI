@@ -411,7 +411,7 @@ describe('deploy job when the gate refuses', () => {
     function watch(
       replies: Reply[],
       limitSeconds = 60,
-      { list = '[]', listExit = 0, creditCheck = 0, live = OLD, force = 'false', mainAfterCheck = HEAD } = {}
+      { list = '[]', listExit = 0, creditCheck = 0, live = OLD, force = 'false', mainAfterCheck = HEAD, appAfterCheck = null as string | null } = {}
     ) {
       const script = steps.find((s) => s.id === 'release')?.run ?? '';
       expect(script).toContain('SECONDS + 1800');
@@ -448,7 +448,9 @@ describe('deploy job when the gate refuses', () => {
             cat "${dir}/reply-$n"
             exit "$(cat "${dir}/exit-$n")" ;;
           "apps list-deployments "*) cat "${dir}/list"; exit ${listExit} ;;
-          "apps get "*) echo '[{"active_deployment":{"id":"dep-1","services":[{"source_commit_hash":"${live}"}]}}]' ;;
+          "apps get "*)
+            if ${appAfterCheck !== null} && grep -q 'credit check' '${order}'; then echo '${appAfterCheck?.startsWith('{') ? `[${appAfterCheck}]` : appAfterCheck}'
+            else echo '[{"active_deployment":{"id":"dep-1","services":[{"source_commit_hash":"${live}"}]}}]'; fi ;;
           "apps create-deployment "*) echo create >> '${order}'; echo dep-2 ;;
         esac`
       );
@@ -629,6 +631,21 @@ describe('deploy job when the gate refuses', () => {
         expect(run.order).toEqual(['credit check CI=true']);
         expect(run.calls).toBe('');
         expect(run.summary).toContain(`NOT DEPLOYED: main moved to ${OTHER}`);
+        expect(run.summary).not.toContain('LIVE:');
+      });
+
+      it.each([
+        ['went live', '{"active_deployment":{"id":"dep-0"}}'],
+        ['started', '{"active_deployment":{"id":"dep-1"},"in_progress_deployment":{"id":"dep-3"}}'],
+        ['is waiting', '{"active_deployment":{"id":"dep-1"},"pending_deployment":{"id":"dep-3"}}'],
+        ['cannot be ruled out: the reply is empty', ''],
+        ['cannot be ruled out: the reply is not JSON', 'Error: 500'],
+      ])('asks for no build when another deployment %s during the credit check', (_name, app) => {
+        const run = watch([status('ACTIVE', HEAD)], 60, { list: LIST, appAfterCheck: app });
+        expect(run.status).toBe(1);
+        expect(run.order).toEqual(['credit check CI=true']);
+        expect(run.calls).toBe('');
+        expect(run.summary).toContain('NOT DEPLOYED: another deployment started or went live');
         expect(run.summary).not.toContain('LIVE:');
       });
 

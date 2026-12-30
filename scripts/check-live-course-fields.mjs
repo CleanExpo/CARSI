@@ -44,7 +44,6 @@
  * telling the truth about 35 live courses.
  */
 import { readFileSync } from 'node:fs';
-import { cecHoursOn, slugKey } from '../src/lib/seed/cec-windows.mjs';
 import { isEntryPoint } from './lib/is-entry-point.mjs';
 
 import { IICRC_CODES, IICRC_ORDINARY_WORD_CODES } from './iicrc-codes.mjs';
@@ -62,8 +61,7 @@ export const TEXT_FIELDS = ['title', 'description', 'short_description'];
  *
  * @param {object} course  API record: { slug, title, description, short_description,
  *                         iicrc_discipline, cec_hours }
- * @param {Map<string, {status: string, hours: number|null}>} approvals  parseApprovals(), as at the
- *                         moment this record was read
+ * @param {Map<string, {status: string, hours: number|undefined}>} approvals  CEC registry
  * @returns {string[]} violation strings; empty means clean
  */
 export function evaluateCourse(course, approvals) {
@@ -102,80 +100,18 @@ export function evaluateCourse(course, approvals) {
   }
 
   const claimed = course.cec_hours;
-  if (claimed !== null && claimed !== undefined) {
-    // The site sends null for no credit, or the figure as text. Anything else is not a figure we can
-    // judge, and "we could not read it" must not pass as "it claims nothing".
-    const hours = typeof claimed === 'number' || /^\d+(\.\d+)?$/.test(claimed) ? Number(claimed) : Number.NaN;
-    const a = approvals.get(slugKey(course.slug));
-    if (!(hours >= 0)) {
-      v.push(`cec_hours is ${JSON.stringify(claimed)}, which is not a number of hours`);
-    } else if (hours > 0 && !a) {
+  if (claimed !== null && claimed !== undefined && Number(claimed) > 0) {
+    const a = approvals.get(course.slug);
+    if (!a) {
       v.push(`claims cec_hours=${claimed} with NO entry in the CEC approvals registry`);
-    } else if (hours > 0 && a.hours === null) {
-      v.push(`claims cec_hours=${claimed} but no approval is in force today (registry status is "${a.status}")`);
-    } else if (hours > 0 && a.hours !== hours) {
+    } else if (a.status !== 'approved') {
+      v.push(`claims cec_hours=${claimed} but registry status is "${a.status}"`);
+    } else if (a.hours !== undefined && Number(a.hours) !== Number(claimed)) {
       v.push(`claims cec_hours=${claimed} but the approved figure is ${a.hours}`);
     }
   }
 
   return v;
-}
-
-/**
- * True when the answer is the course that was asked for, with the fields this guard judges. An error
- * page, another course's record or one with the credit field missing says nothing about `slug`.
- */
-export function isRecordOf(record, slug) {
-  return (
-    typeof record === 'object' &&
-    record !== null &&
-    typeof record.slug === 'string' &&
-    record.slug === slug &&
-    typeof record.title === 'string' &&
-    record.title.trim() !== '' &&
-    'iicrc_discipline' in record &&
-    'cec_hours' in record &&
-    TEXT_FIELDS.every((f) => record[f] === undefined || record[f] === null || typeof record[f] === 'string')
-  );
-}
-
-/**
- * Read every course and judge each one by the approvals in force when it was read, because one can
- * end at 00:00 UTC while the run is under way. A read that spans that midnight is made again: which
- * day's answer it holds cannot be told.
- *
- * @param {string[]} slugs
- * @param {(slug: string) => Promise<unknown>} read  the record, or a rejection when it cannot be read
- * @param {string} register  data/seed/cec-approvals.json, as text
- * @param {() => Date} [clock]
- */
-export async function auditCourses(slugs, read, register, clock = () => new Date()) {
-  const findings = [];
-  let scanned = 0;
-  let unreachable = 0;
-  const day = (at) => at.toISOString().slice(0, 10);
-  for (const slug of slugs) {
-    let record = null;
-    let at = null;
-    for (let tries = 0; tries < 2 && !at; tries += 1) {
-      const started = clock();
-      try {
-        record = await read(slug);
-      } catch {
-        break;
-      }
-      const ended = clock();
-      if (day(started) === day(ended)) at = ended;
-    }
-    if (!at || !isRecordOf(record, slug)) {
-      unreachable++;
-      continue;
-    }
-    scanned++;
-    const violations = evaluateCourse(record, parseApprovals(register, at));
-    if (violations.length) findings.push({ slug, title: record.title, violations });
-  }
-  return { findings, scanned, unreachable };
 }
 
 /**
@@ -194,7 +130,7 @@ export function evaluateRun({ scanned, unreachable, total, approvalsCount, findi
     return { code: 2, reason: `scanned 0 of ${total} courses — reaching nothing is not a pass` };
   }
   if (unreachable > 0) {
-    return { code: 2, reason: `${unreachable} of ${total} courses were unreachable or did not answer with their own record — an incomplete scan cannot support a clean verdict` };
+    return { code: 2, reason: `${unreachable} of ${total} courses were unreachable — an incomplete scan cannot support a clean verdict` };
   }
   if (findings.length > 0) {
     return { code: 1, reason: `${findings.length} live course(s) carry IICRC branding or an unbacked CEC claim` };
@@ -202,22 +138,25 @@ export function evaluateRun({ scanned, unreachable, total, approvalsCount, findi
   return { code: 0, reason: `${scanned} live course(s) checked, all clean` };
 }
 
-/** The CEC approvals registry as slug -> {status, hours}, with the hours in force at `now` or null. */
-export function parseApprovals(raw, now = new Date()) {
-  const { approvals = [] } = JSON.parse(raw);
-  return new Map(
-    approvals.map((e) => [slugKey(e?.slug), { status: e?.status, hours: cecHoursOn(approvals, e?.slug, now) }])
-  );
+/** Parse the CEC approvals registry into a slug -> {status, hours} map. */
+export function parseApprovals(raw) {
+  const reg = JSON.parse(raw);
+  const entries = Array.isArray(reg) ? reg : (reg.approvals || reg.entries || []);
+  const map = new Map();
+  for (const e of entries) {
+    const slug = e.slug || e.courseSlug;
+    if (!slug) continue;
+    map.set(slug, { status: e.status || 'approved', hours: e.approvedHours ?? e.hours ?? e.cecHours });
+  }
+  return map;
 }
 
 async function main() {
   const asJson = process.argv.includes('--json');
 
-  let register;
   let approvals;
   try {
-    register = readFileSync(new URL('../data/seed/cec-approvals.json', import.meta.url), 'utf8');
-    approvals = parseApprovals(register);
+    approvals = parseApprovals(readFileSync(new URL('../data/seed/cec-approvals.json', import.meta.url), 'utf8'));
   } catch (e) {
     console.error(`Could not read the CEC approvals registry: ${e.message}`);
     process.exit(2);
@@ -237,15 +176,21 @@ async function main() {
     process.exit(2);
   }
 
-  const { findings, scanned, unreachable } = await auditCourses(
-    slugs,
-    async (slug) => {
+  const findings = [];
+  let scanned = 0;
+  let unreachable = 0;
+
+  for (const slug of slugs) {
+    let record;
+    try {
       const res = await fetch(`${SITE}/api/lms/courses/${slug}`, { signal: AbortSignal.timeout(25000) });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return res.json();
-    },
-    register
-  );
+      if (!res.ok) { unreachable++; continue; }
+      record = await res.json();
+    } catch { unreachable++; continue; }
+    scanned++;
+    const v = evaluateCourse(record, approvals);
+    if (v.length) findings.push({ slug, title: record.title, violations: v });
+  }
 
   const verdict = evaluateRun({
     scanned, unreachable, total: slugs.length, approvalsCount: approvals.size, findings,

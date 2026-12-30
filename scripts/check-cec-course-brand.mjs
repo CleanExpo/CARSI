@@ -38,6 +38,8 @@ import { readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+import { cecHoursOn } from '../src/lib/seed/cec-windows.mjs';
+
 /** Between the words of a brand phrase: any run of non-alphanumerics (space, -, _, /, ., etc). */
 const SEP = '[^\\p{L}\\p{N}]+';
 const FIXED_TERMS = [
@@ -211,11 +213,20 @@ function readJson(root, path) {
   return JSON.parse(readFileSync(join(root, path), 'utf8'));
 }
 
+/**
+ * Courses approved for CECs: every entry that says so, and every one whose earlier approval still
+ * runs. A course on hold gives credit until its date, so it stays free of the brand until then.
+ */
+export function cecCourses(approvals, now = new Date()) {
+  return approvals
+    .filter((e) => typeof e?.slug === 'string')
+    .filter((e) => e.status === 'approved' || cecHoursOn(approvals, e.slug, now) !== null)
+    .map((e) => e.slug);
+}
+
 /** The real repository inputs. A read failure throws: the caller turns it into a failure. */
 export function loadRepoInputs(root) {
-  const approvedSlugs = (readJson(root, 'data/seed/cec-approvals.json').approvals ?? [])
-    .filter((entry) => entry.status === 'approved' && typeof entry.slug === 'string')
-    .map((entry) => entry.slug);
+  const approvedSlugs = cecCourses(readJson(root, 'data/seed/cec-approvals.json').approvals ?? []);
   const productNames = [
     ...new Set(
       (readJson(root, 'data/seed/ccw-products.json').products ?? [])

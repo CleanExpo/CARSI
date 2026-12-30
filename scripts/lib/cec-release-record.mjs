@@ -18,30 +18,45 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
+import { isCalendarDate } from '../../src/lib/seed/cec-windows.mjs';
+
 const SHA = /^[a-f0-9]{40}$/;
 const DAY = 24 * 60 * 60 * 1000;
 const isSha = (value) => typeof value === 'string' && SHA.test(value);
 
 /**
  * DigitalOcean's phases. Only the first two show that a build served visitors. The next two ended
- * without ever serving one. Anything else, such as DEPLOYING or a phase we do not know, may be
- * serving someone by now: what it holds is protected, and it proves nothing.
+ * without ever serving one. The third set is on its way and may be live in a moment. A phase we do not
+ * know may have been live. What those two hold is protected, and it proves nothing.
  * We take DigitalOcean's word that SUPERSEDED means "was live, then replaced". Not confirmed: whether
  * a build replaced while still waiting can be given the same name.
  */
 const WAS_LIVE = new Set(['ACTIVE', 'SUPERSEDED']);
 const NEVER_LIVE = new Set(['ERROR', 'CANCELED']);
+const ON_ITS_WAY = new Set(['PENDING_BUILD', 'BUILDING', 'PENDING_DEPLOY', 'DEPLOYING']);
+const fateOf = (phase) => {
+  if (WAS_LIVE.has(phase)) return 'live';
+  if (NEVER_LIVE.has(phase)) return 'never';
+  return ON_ITS_WAY.has(phase) ? 'pending' : 'maybe';
+};
 
-/** A moment as both services write it. `Date.parse` alone reads 0 as the year 2000. */
+/** A moment as both services write it. `Date.parse` alone reads 0 as the year 2000, and 30 February. */
 const moment = (value) =>
-  typeof value === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/.test(value)
+  typeof value === 'string' &&
+  /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/.test(value) &&
+  isCalendarDate(value.slice(0, 10))
     ? Date.parse(value)
     : Number.NaN;
 
 export const gitIn =
   (root) =>
   (...args) =>
-    execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    execFileSync('git', args, {
+      cwd: root,
+      encoding: 'utf8',
+      maxBuffer: 256 * 1024 * 1024, // the default of 1 MB would make a long register unreadable
+      stdio: ['ignore', 'pipe', 'ignore'],
+    });
 
 /**
  * Every version of the register main has held, newest first, the commit checked out, and `base`: the register this change is
@@ -67,33 +82,37 @@ export function registersOnMain(root, path, inCi) {
     .filter(Boolean)
     .map((line) => {
       const [commit, at] = line.split(' ');
-      // A version that is not a register, or is gone, gave nobody credit the site could read. It is
-      // kept as null and named, because one bad commit must not stop every release after it.
-      let registry = null;
-      try {
-        registry = registerAt(root, path, commit);
-      } catch {
-        registry = null;
-      }
-      return { commit, at: Date.parse(at), registry };
+      // A version that is not a register gave nobody credit the site could read. It is kept as null
+      // and named, because one bad commit must not stop every release after it. One that git fails
+      // to read is different: nothing is known about it, so the whole comparison stops.
+      return { commit, at: Date.parse(at), registry: registerAt(root, path, commit) };
     });
   // When main's own register is broken, the change that mends it is measured against the newest one
   // that could be read.
-  let base;
-  try {
-    base = { ref: ref.slice(0, 8), registry: registerAt(root, path, ref) };
-  } catch (err) {
+  let base = { ref: ref.slice(0, 8), registry: registerAt(root, path, ref) };
+  if (!base.registry) {
     const last = versions.find((v) => v.commit !== head && v.registry);
-    if (!last) throw err;
+    if (!last) throw new Error('main has never held a register that can be read');
     base = { ref: last.commit.slice(0, 8), registry: last.registry };
   }
   return { head, base, versions };
 }
 
-/** The register in one commit, fetching the commit if this checkout does not hold it. */
+/**
+ * The register in one commit, fetching the commit if this checkout does not hold it. Null when the
+ * commit has no register or one that is not JSON: the site could give nobody credit from it. Throws
+ * when git cannot read it, because then nothing is known.
+ */
 export function registerAt(root, path, commit) {
   holdCommit(root, commit);
-  return JSON.parse(gitIn(root)('show', `${commit}:${path}`));
+  const git = gitIn(root);
+  if (git('ls-tree', commit, '--', path).trim() === '') return null;
+  const text = git('show', `${commit}:${path}`);
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
 }
 
 function holdCommit(root, commit) {
@@ -149,28 +168,43 @@ export function readReleaseRecord(file) {
 /**
  * One release: `commit`, when it started (`at`), and its `fate`:
  * - `live`: it served visitors;
- * - `maybe`: it may have, or may be about to. What it holds is protected, and it proves nothing;
+ * - `pending`: it is on its way. What it holds is protected, even from being set back to what is live
+ *   now, because it may be live in a moment;
+ * - `maybe`: it may have, and nobody can say. What it holds is protected, and it proves nothing;
  * - `unsettled`: GitHub cannot say. It is named in a note and the release job decides;
  * - `never`: it served nobody.
  *
- * @typedef {{ commit: string | null, at: number, fate: 'live' | 'maybe' | 'unsettled' | 'never' }} Release
- * @typedef {{ rows: Release[], reaches: (since: number) => boolean }} Releases  Rows are newest first.
+ * @typedef {{ commit: string | null, at: number, fate: 'live' | 'pending' | 'maybe' | 'unsettled' | 'never' }} Release
+ * @typedef {{ rows: Release[], reaches: (since: number) => boolean, active?: string | null }} Releases
+ *   Rows are newest first. `active` is the commit the list itself says is live.
  */
 
 const newestFirst = (rows) => rows.sort((a, b) => b.at - a.at);
 
-/** Every deployment on the list the release job saved. @returns {Releases} */
+/**
+ * Every deployment on the list the release job saved. Throwing the list away for one that cannot be
+ * dated would lose what the others prove, so it is kept as the newest and as `maybe`: what it holds is
+ * protected, but it cannot say what learners were given last. @returns {Releases}
+ */
 export function releasesOnDigitalOcean(record) {
   const list = Array.isArray(record?.deployments) ? record.deployments : [];
-  const rows = list.map((d) => ({
-    commit: isSha(d?.commit) ? d.commit : null,
-    at: moment(d?.createdAt),
-    fate: WAS_LIVE.has(d?.phase) ? 'live' : NEVER_LIVE.has(d?.phase) ? 'never' : 'maybe',
-  }));
-  if (rows.length === 0 || rows.some((d) => !Number.isFinite(d.at))) {
-    throw new Error("DigitalOcean's list of deployments could not be read");
-  }
-  return { rows: newestFirst(rows), reaches: (since) => rows.some((d) => d.at < since) };
+  const rows = list.map((d) => {
+    const at = moment(d?.createdAt);
+    const dated = Number.isFinite(at);
+    const fate = fateOf(d?.phase);
+    return {
+      commit: isSha(d?.commit) ? d.commit : null,
+      at: dated ? at : Number.MAX_SAFE_INTEGER,
+      fate: !dated && fate === 'live' ? 'maybe' : fate,
+    };
+  });
+  if (rows.length === 0) throw new Error("DigitalOcean's list of deployments could not be read");
+  const active = list.filter((d) => d?.phase === 'ACTIVE' && isSha(d.commit));
+  return {
+    rows: newestFirst(rows),
+    reaches: (since) => rows.some((d) => d.at < since),
+    active: active.length === 1 ? active[0].commit : null,
+  };
 }
 
 /**
@@ -203,6 +237,7 @@ export async function releasesOnGitHub({ since, now, get, token, versionsOf, ver
   /** Every item on every page, each once. A page sent twice, or a missing one, is not a full list. */
   const readAll = async (url, field, tooMany) => {
     const items = new Map();
+    let expected = null;
     // GitHub lists at most 1,000 items for one search.
     for (let page = 1; page <= 10; page += 1) {
       const body = await read(`${url}&per_page=100&page=${page}`);
@@ -211,11 +246,15 @@ export async function releasesOnGitHub({ since, now, get, token, versionsOf, ver
         throw new Error("GitHub's record of releases could not be read");
       }
       if (total > 1000 && tooMany) return tooMany();
+      // A run that starts while the pages are read changes the total, and may push one off a page.
+      expected ??= total;
+      if (total !== expected) throw new Error("GitHub's record of releases changed while it was read");
       for (const item of list) {
         if (!Number.isInteger(item?.id)) throw new Error("GitHub's record of releases could not be read");
         items.set(item.id, item);
       }
-      if (items.size >= total) return [...items.values()];
+      if (items.size > total) throw new Error("GitHub's record of releases could not be read");
+      if (items.size === total) return [...items.values()];
       if (list.length === 0) break;
     }
     throw new Error("GitHub's record of releases is incomplete");
@@ -236,7 +275,7 @@ export async function releasesOnGitHub({ since, now, get, token, versionsOf, ver
     .filter((run) => run.conclusion !== 'skipped')
     .map((run) => {
       // A run started by CI names the commit it released in its title; its own head is main's newest.
-      const named = / for ([a-f0-9]{40})$/.exec(run.display_title ?? '')?.[1];
+      const named = / for ([a-f0-9]{40})$/.exec(typeof run.display_title === 'string' ? run.display_title : '')?.[1];
       const at = moment(run.created_at);
       if (!Number.isFinite(at)) throw new Error("GitHub's record of releases could not be read");
       // A run started by hand releases whatever main holds when it gets there, which GitHub does not

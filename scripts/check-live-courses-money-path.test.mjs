@@ -199,6 +199,13 @@ check('a CEC tab listing a class that is not CEC-approved is a fault (GP-676 rul
   assert.match(r.faults[1], /NOT CEC-APPROVED .*lapsed/);
 });
 
+check('a CEC list that names a class twice, or not at all, is refused', () => {
+  for (const slugs of [['approved-a', 'Approved-A '], ['approved-a', null], ['approved-a', '  ']]) {
+    const r = judgeCecList({ slugs, counter: 2, activeTab: 'IICRC CEC', approved: currentCecSlugs(REGISTRY, NOW) });
+    assert.ok(r.error || r.faults.length > 0, JSON.stringify(slugs));
+  }
+});
+
 check('a clean CEC list has no faults', () => {
   const r = judgeCecList({
     slugs: ['approved-a', 'approved-b'],

@@ -23,7 +23,8 @@ import {
 import { OG_IMAGES, OG_IMAGE_URLS } from '@/lib/seo/og-image';
 import { getAggregateRating } from '@/lib/server/course-reviews';
 import { getCourseAudienceItems } from '@/lib/lms/course-audience';
-import { isCecApprovedCourse, withCurrentCecHoursOnly } from '@/lib/seed/cec-approvals';
+import { withCurrentCecHoursOnly } from '@/lib/seed/cec-approvals';
+import { mayNameTheIicrc } from '@/lib/server/course-cec-hours';
 import { getCourseLearningOutcomes } from '@/lib/courses/course-credential-copy';
 import { getPublishedCourseDetailBySlugFromDatabase } from '@/lib/server/public-courses-list';
 import { Metadata } from 'next';
@@ -244,7 +245,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
   const price = course.is_free || priceNum === 0 ? 'Free' : `$${priceNum.toFixed(0)}`;
   const designation = getDesignationForCourseSlug(course.slug);
   const thumbnailUrl = resolveAssetUrl(course.thumbnail_url);
-  const cecApproved = isCecApprovedCourse(course.slug);
+  const cecApproved = mayNameTheIicrc(course.slug);
   const learningOutcomes = getCourseLearningOutcomes(course, designation, cecApproved);
 
   // First preview lesson that actually carries a body. The server has already nulled
