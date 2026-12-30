@@ -129,12 +129,12 @@
           "explanation": "HSWA section 23 includes a serious infection that work significantly contributed to, including contact with human bodily substances. The PCBU notifies WorkSafe as soon as possible and keeps a record for at least five years."
         },
         {
-          "questionText": "A Christchurch house was built in 1994. What is the asbestos assumption before cutting linings?",
+          "questionText": "A Christchurch house was built in 1994. What is the asbestos assumption before linings are cut, drilled, lifted, moved or removed?",
           "options": [
             "No asbestos after 1990 in NZ",
             "Asbestos only in the roof sheets",
             "Assume asbestos until it is checked",
-            "Wet linings are safe to cut"
+            "Wet linings are safe to disturb"
           ],
           "correctIndex": 2,
           "points": 1,

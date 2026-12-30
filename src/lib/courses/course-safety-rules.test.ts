@@ -54,16 +54,24 @@ function lessons(file: string, label: string): Unit[] {
   const { courses } = JSON.parse(readFileSync(file, 'utf8')) as {
     courses: {
       slug: string;
+      title?: string | null;
+      description?: string | null;
+      shortDescription?: string | null;
       modules?: { lessons: { title: string; contentBody?: string | null }[] }[];
     }[];
   };
-  return courses
-    .filter((c) => COURSES.includes(c.slug))
+  const chosen = courses.filter((c) => COURSES.includes(c.slug));
+  const blurbs = chosen.map((c) => ({
+    where: `${label} ${c.slug}: description`,
+    text: plain([c.title, c.shortDescription, c.description].filter(Boolean).join(' ')),
+  }));
+  const bodies = chosen
     .flatMap((c) => (c.modules ?? []).flatMap((m) => m.lessons.map((l) => ({ c, l }))))
     .map(({ c, l }) => ({
       where: `${label} ${c.slug}: ${l.title}`,
       text: plain(l.contentBody ?? ''),
     }));
+  return [...blurbs, ...bodies];
 }
 
 /** Course files in data/seed name their course inside, and some file names do not match it. */
@@ -111,7 +119,7 @@ const RULES: { rule: string; finds: RegExp; needs?: RegExp }[] = [
   {
     rule: 'asbestos is assessed before anything is disturbed, not only before a cut',
     finds:
-      /asbestos[^.]{0,40} before (the first cut|any (new )?cutting)|stops cutting until sampled|before cutting any lining/i,
+      /asbestos[^.]{0,40} before (the first cut|any (new )?cut(ting)?(?! into)|cutting(?!,? [^.]{0,30}(lift|drill))|anyone cuts|(anything|it) is cut(?! or|,))\b|stops cutting until sampled|before cutting (any|a)( wall)? lining|before you cut: check for asbestos/i,
   },
   {
     rule: 'a standby person is outside whether or not it is a confined space',
@@ -155,7 +163,34 @@ describe('safety rules repeated across courses', () => {
     expect(wrong.map((u) => `${u.where} | ${finds.exec(u.text)?.[0]}`)).toEqual([]);
   });
 
+  it('every card that names a standby person says they never go in to attempt a rescue', () => {
+    const cards = units.filter((u) => u.where.includes('field-tools') && /standby/i.test(u.text));
+    expect(cards.length).toBeGreaterThan(15);
+    const wrong = cards.filter((u) => !u.text.includes('does not go in to attempt a rescue'));
+    expect(wrong.map((u) => u.where)).toEqual([]);
+  });
+
   it.each([
+    'fire-smoke-damage-restoration-fundamentals/field-tools/smoke-migration-survey-sheet.md',
+    'introduction-to-biological-contaminants-and-treatments/field-tools/m2l1-entry-and-survey-sheet.md',
+    'introduction-to-developing-a-drying-protocol/field-tools/m1l1-first-visit-map.md',
+    'introduction-to-drying-difficult-materials/field-tools/m3l2-unrolled-map.md',
+    'introduction-to-exterior-envelope-drying-strategies/field-tools/m2l2-roof-space-plan.md',
+    'introduction-to-exterior-envelope-drying-strategies/field-tools/m5l1-underfloor-sheet.md',
+    'introduction-to-hvac-systems-and-drying-strategies/field-tools/m1l1-system-map.md',
+    'introduction-to-hvac-systems-and-drying-strategies/field-tools/m2l1-duct-damage-signs.md',
+    'introduction-to-large-loss-drying-projects/field-tools/m2l1-first-hours-card.md',
+    'level-3-mould-remediation-c5797369/field-tools/l3-2-1-investigation-log.md',
+    'level-3-mould-remediation-c5797369/field-tools/l3-4-3-strata-job-pack.md',
+    'timber-floor-assessment-restoration/field-tools/tf-5-1-subfloor.md',
+    'whs-fundamentals-for-restoration-and-cleaning-professionals/field-tools/whs-ft-5-2-confined-entry.md',
+  ])('the entry card names the standby person: %s', (card) => {
+    expect(units.find((u) => u.where.endsWith(card))?.text).toMatch(/trained standby/i);
+  });
+
+  it.each([
+    'Criterion 1: asbestos check done before cutting',
+    'including the asbestos check before any cut; psychrometry',
     'Breaker trips? Do not keep resetting it.',
     '230 × 6.8 ≈ 1,564 W',
     '6.3 A at 230 V (about 1,450 W)',

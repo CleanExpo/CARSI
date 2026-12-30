@@ -40,6 +40,7 @@ export const QUIZ_FILES = [
   'ccw-2-day-workshop-quiz.json',
   'water-damage-restoration-fundamentals-quiz.json',
   'mould-remediation-fundamentals-quiz.json',
+  'level-3-mould-remediation-c5797369-quiz.json',
   'structural-drying-fundamentals-quiz.json',
   'category-3-sewage-black-water-remediation-quiz.json',
   'asbestos-awareness-for-restoration-technicians-quiz.json',
@@ -482,13 +483,16 @@ export async function runQuizSeed(argv: readonly string[], deps: RunDeps): Promi
   let ok = 0;
   let failed = 0;
   let db: QuizSeedDb | undefined;
+  const taken: { path: string; file: QuizzesFile }[] = [];
   for (const name of QUIZ_FILES) {
     const path = join(deps.seedDir, name);
     try {
       const file = loadQuizzesFile(path);
       if (!args.allowDraft && isDraftStatus(file.status)) throw draftRefusal(name, file.status);
+      validateQuizzesFile(file, name);
+      assertUniqueQuizIds([...taken, { path: name, file }]);
+      taken.push({ path: name, file });
       if (args.dryRun) {
-        validateQuizzesFile(file, name);
         describeQuizzesFile({ path, source: 'catalogue', file }).forEach((l) => deps.log(l));
         continue;
       }

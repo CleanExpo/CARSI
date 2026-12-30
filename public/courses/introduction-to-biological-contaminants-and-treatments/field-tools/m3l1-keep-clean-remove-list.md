@@ -8,7 +8,7 @@ Ask: What touched it? Can cleaning reach all of it? How long has it been wet, or
 | | | | | | |
 | | | | | | |
 
-## Before cutting a lining
+## Before a lining is cut, drilled, lifted, moved or removed
 
 - [ ] Asbestos result in hand
 - [ ] Power confirmed off to that wall

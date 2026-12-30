@@ -210,4 +210,18 @@ describe('runQuizSeed --all', () => {
     expect(r.db.lmsCourse.findUnique).toHaveBeenCalledTimes(QUIZ_FILES.length);
     expect(r.error).not.toHaveBeenCalled();
   });
+
+  it('skips a second file that uses a quiz id an earlier file already used', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'quiz-seed-'));
+    tmpDirs.push(dir);
+    const [first, second] = QUIZ_FILES;
+    const file = JSON.parse(
+      readFileSync(join(SEED_DIR, 'agi-essentials-small-business-quiz.json'), 'utf8')
+    );
+    for (const name of [first, second]) writeFileSync(join(dir, name), JSON.stringify(file));
+    const r = run(['--all', '--allow-draft'], mockDb(), dir);
+    expect(await r.done).toBe(0);
+    expect(r.db.lmsQuiz.upsert).toHaveBeenCalledTimes(file.quizzes.length);
+    expect(r.error.mock.calls.flat().join(' ')).toContain('is used twice');
+  });
 });

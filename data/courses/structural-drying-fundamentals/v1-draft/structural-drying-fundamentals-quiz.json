@@ -41,11 +41,11 @@
             "Cut it, because only pre-1990 buildings can contain asbestos",
             "Cut it wet, because wet asbestos is always safe",
             "Ask the owner whether they think it has asbestos",
-            "Treat it as suspect and arrange sampling before cutting"
+            "Treat it as suspect and arrange sampling before any work on it"
           ],
           "correctIndex": 3,
           "points": 1,
-          "explanation": "WorkSafe New Zealand advises that any building built or renovated before 2000 could contain asbestos, and you cannot tell by looking. In Australia the rule is wider than 1990: assume asbestos in any building built or renovated before the national ban on 31 December 2003. Have a competent person sample it before anyone cuts."
+          "explanation": "WorkSafe New Zealand advises that any building built or renovated before 2000 could contain asbestos, and you cannot tell by looking. In Australia the rule is wider than 1990: assume asbestos in any building built or renovated before the national ban on 31 December 2003. Have a competent person sample it before anything is cut, drilled, lifted, moved or removed."
         },
         {
           "questionText": "Which reading makes a valid dry standard for a wet hallway timber floor?",

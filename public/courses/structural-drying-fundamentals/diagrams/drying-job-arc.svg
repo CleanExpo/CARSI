@@ -67,7 +67,7 @@
 <line x1="519.3333333333333" y1="286" x2="542.3333333333333" y2="286" stroke="#0b6e4f" stroke-width="2" marker-end="url(#arrowG)"/>
 <text x="24" y="351" font-size="12" font-weight="700" fill="#b54708">Monitor and adjust repeat every visit until each material reaches its dry standard.</text>
 <rect x="24" y="377" width="752" height="120" rx="10" fill="url(#gWarn)" stroke="#b54708" stroke-width="2" filter="url(#sh)"/>
-<text x="40" y="401" font-size="14" font-weight="700" fill="#1f2933">Before you cut: check for asbestos</text>
+<text x="40" y="401" font-size="14" font-weight="700" fill="#1f2933">Before you cut, drill, lift, move or remove: check for asbestos</text>
 <text x="40" y="420" font-size="12" fill="#1f2933">Australia: assume asbestos in any building built or renovated before 31 December 2003, when the national ban</text>
 <text x="40" y="437" font-size="12" fill="#1f2933">took effect; pre-1990 buildings are the most likely to contain it. New Zealand: before 2000. You cannot tell</text>
 <text x="40" y="454" font-size="12" fill="#1f2933">by looking. A licence is needed above 10 m² of non-friable asbestos in both countries; the ACT allows no</text>

@@ -14,9 +14,12 @@
  * "shall" language, which authored course prose essentially never has.
  */
 
-/** Mentions an IICRC S-standard (S100/S220/S500/S520 …), in full or as code and edition ("S500:2025"). */
+/**
+ * Mentions an IICRC S-standard: the name in full, a code with an edition year in any punctuation
+ * ("S500:2025", "S500 (2025)"), or a bare code used as a standard ("the S500"), but not "room S500".
+ */
 const STANDARD_MENTION =
-  /\b(?:ANSI\s*\/\s*)?IICRC\s*\/?\s*(?:standard\s+)?S\s*-?\d{3}\b|\bANSI\/IICRC\b|\bS[1-9]\d{2}\s*[:–-]\s*(?:19|20)\d{2}\b/i;
+  /\bANSI\s*\/\s*IICRC\b|\bIICRC\b[^.\n]{0,24}?\bS\s?-?\d{3}\b|\bS\s?-?[1-9]\d{2}\s*[:,/(–-]?\s*\(?(?:19|20)\d{2}\b|\b(?:the|standard|under|per|with|to)\s+S-?[1-9]\d{2}\b|\bS-?[1-9]\d{2}\s+(?:standard|section|clause)\b/i;
 
 /** Deep clause numbers ("12.3.4") — measurement decimals ("2.5 m") have one dot, not two. */
 const CLAUSE_NUMBER = /\b\d{1,2}\.\d{1,2}\.\d{1,3}\b/g;
@@ -100,17 +103,15 @@ type Density = { cites: number; spread: number; shalls: number };
 
 /**
  * Signs of standard body text in one part. `cites` judges the part on its own. `spread` is what it
- * adds to the total over all parts: clause numbers, plus section citations unless the part also
- * names a law or a public guide that they could belong to.
+ * adds to the total over all parts: clause numbers, plus the section citations in every sentence
+ * that does not itself name a law or a public guide. A word like "code" nearby excuses nothing.
  */
 function densityOf(text: string): Density {
   const clauses = countMatches(text, CLAUSE_NUMBER);
-  const ownSections = OTHER_SOURCE.test(text)
-    ? text
-        .split(/(?<=[.!?])\s+(?=[A-Z])|\n/)
-        .filter((sentence) => STANDARD_MENTION.test(sentence))
-        .reduce((sum, sentence) => sum + countMatches(sentence, SECTION_CITE), 0)
-    : countMatches(text, SECTION_CITE);
+  const ownSections = text
+    .split(/(?<=[.!?])\s+(?=[A-Z§])|\n/)
+    .filter((sentence) => STANDARD_MENTION.test(sentence) || !OTHER_SOURCE.test(sentence))
+    .reduce((sum, sentence) => sum + countMatches(sentence, SECTION_CITE), 0);
   return {
     cites: clauses + Math.max(ownSections, countMatches(text, DOTTED_SECTION)),
     spread: clauses + ownSections,

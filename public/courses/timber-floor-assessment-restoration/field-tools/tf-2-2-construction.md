@@ -7,7 +7,7 @@ Fill this in before you set the drying plan.
 - [ ] Product: solid / engineered (wear layer mm) / parquet
 - [ ] Fixing: nailed / glued / floating; underlay type
 - [ ] Base: suspended timber subfloor / slab-on-ground
-- [ ] Before any cut-out: old coverings, sheet underlay and adhesive assessed for asbestos by
+- [ ] Before anything is cut, drilled, lifted, moved or removed: old coverings, sheet underlay and adhesive assessed for asbestos by
 - [ ] How confirmed: owner, documents, cut-out, subfloor inspection (entry cleared first, Lesson 5.1)
 - [ ] Slab readings, if slab-on-ground
 - [ ] Previous sanding visible at edges or vents

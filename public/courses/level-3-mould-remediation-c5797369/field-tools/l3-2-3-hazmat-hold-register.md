@@ -6,7 +6,7 @@ Australian-produced. Metric units. Use on site, then file it in the job record.
 
 Job address: ______________________   Date: ____/____/______   Supervisor: ______________________
 
-- [ ] Building date checked against your state's asbestos date (model laws: before 31 Dec 2003; Qld: buildings before 31 Dec 1989, other structures and plant before 31 Dec 2003; New Zealand: WorkSafe New Zealand says buildings from before 1 January 2000 are likely to contain it). Not sure: have it tested before any cutting.
+- [ ] Building date checked against your state's asbestos date (model laws: before 31 Dec 2003; Qld: buildings before 31 Dec 1989, other structures and plant before 31 Dec 2003; New Zealand: WorkSafe New Zealand says buildings from before 1 January 2000 are likely to contain it). Not sure: have it tested before anything is cut, drilled, lifted, moved or removed.
 - [ ] Asbestos register: copy obtained from the person who manages or controls the workplace, date read, materials listed in the work area. No register: a competent person inspects before work starts.
 - [ ] Suspect materials sampled by a competent person, not by the mould crew, and results received before any cutting, drilling, sanding or lifting.
 - [ ] Suspect material found during work: stop, do not touch, cover, tape or bag it, leave the area, keep everyone out and tell the supervisor. A competent person decides what happens next, including for anyone who may have dust on them.

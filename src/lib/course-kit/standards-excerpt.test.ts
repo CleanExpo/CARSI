@@ -153,4 +153,31 @@ describe('scanRelatedForStandardExcerpts', () => {
     const cited = { text: `${FILL}${FILL}Section 4.2, Section 4.3 and § 12.3 apply.`, where: 'x' };
     expect(scanRelatedForStandardExcerpts([title, cited])).toHaveLength(1);
   });
+
+  it.each([
+    'S500 (2025)',
+    'S500 2025',
+    'S500, 2025',
+    'S500/2025',
+    'S-500:2025',
+    'IICRC Std S500',
+    'the S500 standard',
+    'aligned to S520',
+  ])('knows the standard when it is written as %s', (name) => {
+    const body = `${FILL}${FILL}See 12.3.1, 12.3.2 and 12.3.3.`;
+    expect(scanTextForStandardExcerpt(`${name} ${body}`)).not.toBeNull();
+    expect(scanRelatedForStandardExcerpts([{ text: name }, { text: body }])).toHaveLength(1);
+  });
+
+  it.each(['the building code', 'this guide', 'WorkSafe'])(
+    'is not switched off by a mention of %s beside the copied sections',
+    (other) => {
+      const texts = [10, 11, 12].map(
+        (n) => `${FILL}Follow ${other}. Section ${n} [1${n}] sets this out.`
+      );
+      const parts = texts.map((text, i) => ({ text, where: `${i}` }));
+      expect(scanRelatedForStandardExcerpts([title, ...parts])).toHaveLength(3);
+      expect(scanRelatedForStandardExcerpts([title, { text: texts.join(' ') }])).toHaveLength(1);
+    }
+  );
 });

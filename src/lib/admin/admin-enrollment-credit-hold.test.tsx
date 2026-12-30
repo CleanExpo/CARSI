@@ -85,6 +85,13 @@ describe('a course rewritten after its approval', () => {
       await expect(
         adminGrantEnrollments({ studentId, courseSlugs: ['another-course', held] })
       ).rejects.toThrow('COURSE_ON_CREDIT_HOLD');
+      // A course they could be given is not granted before the refusal.
+      db.enrolment.mockResolvedValue(null);
+      await expect(
+        adminGrantEnrollments({ studentId, courseSlugs: ['another-course', held] })
+      ).rejects.toThrow('COURSE_ON_CREDIT_HOLD');
+      expect(db.create).not.toHaveBeenCalled();
+      db.enrolment.mockResolvedValue({ id: 'e1', status });
       // Access removed between the first check and the grant.
       db.enrolmentByCourse.mockResolvedValue({ id: 'e1', status: 'active' });
       await expect(adminGrantEnrollment({ studentId, courseSlug: held })).rejects.toThrow(

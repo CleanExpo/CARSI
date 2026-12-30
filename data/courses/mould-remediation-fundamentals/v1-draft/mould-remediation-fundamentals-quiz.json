@@ -48,7 +48,7 @@
           "explanation": "Under the model WHS laws, and under Victoria's OHS Act, the business carries the primary duty to keep workers and others safe. Workers have duties too, but the primary duty sits with the business."
         },
         {
-          "questionText": "Why did Priya book a licensed asbestos assessor before cutting anything in a 1974 house?",
+          "questionText": "Why did Priya book a licensed asbestos assessor before anything was disturbed in a 1974 house?",
           "options": [
             "A licensed assessor is needed on every job, whatever its age",
             "Homes of that age may contain asbestos",
@@ -57,7 +57,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "In Australia, homes built before 1990 may contain asbestos, and you cannot tell by looking. It must be identified before anything is cut, so Priya booked a licensed assessor to do that. Licence rules differ by state, territory and country, so check with your regulator before anyone disturbs or removes it."
+          "explanation": "In Australia, homes built before 1990 may contain asbestos, and you cannot tell by looking. It must be identified before anything is cut, drilled, lifted, moved or removed, so Priya booked a licensed assessor to do that. Licence rules differ by state, territory and country, so check with your regulator before anyone disturbs or removes it."
         },
         {
           "questionText": "Why does the plumber repair the shower before remediation starts?",

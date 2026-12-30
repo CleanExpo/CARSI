@@ -5,7 +5,7 @@
 
 Job: ________  Date: ________  Completed by: ________
 
-Work down in order. Always answer line 4 as well, before any cut or air mover.
+Work down in order. Always answer line 4 as well, before anything is disturbed or an air mover runs.
 
 | Question | If yes | Answer |
 | --- | --- | --- |
@@ -15,7 +15,7 @@ Work down in order. Always answer line 4 as well, before any cut or air mover.
 | 4. Is there visible mould or dirt? | No air movers. Clean first | |
 | None of these | Wait: dry in place and keep reading | |
 
-## Clearances before any cut
+## Clearances before anything is cut, drilled, lifted, moved or removed
 
 | Clearance | Who | Name and date |
 | --- | --- | --- |
