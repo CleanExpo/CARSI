@@ -238,6 +238,22 @@ describe('copied standard text split from the name of the standard', () => {
     }
   );
 
+  it.each(['a module', 'the description'])(
+    'is refused when copied text in %s sits between "less than" and "greater than" signs',
+    async (place) => {
+      const html = `<p>Keep humidity &lt; 40%. ${copied} Air above &gt; 20 C.</p>`;
+      mocks.courseToAdminDto.mockReturnValue(
+        place === 'a module'
+          ? dto(html, { title: named })
+          : dto('Read the meter.', { title: named, description: html })
+      );
+      await expect(generateOptimizedCourseDraft('course-id')).rejects.toMatchObject({
+        status: 400,
+      });
+      expect(mocks.complete).not.toHaveBeenCalled();
+    }
+  );
+
   it.each([
     ['title', () => dto('Read the meter and write it down.', { title: named })],
     ['original lesson text', () => dto(`Read the meter. ${named}.`)],

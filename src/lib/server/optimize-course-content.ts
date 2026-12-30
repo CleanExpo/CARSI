@@ -502,11 +502,15 @@ function foundationFromCourse(dto: ReturnType<typeof legacyCourseDto>): string {
   return parts.join('\n\n');
 }
 
-/** Every piece of course text the model is sent, one entry each. Read before and after it writes. */
+/**
+ * Every piece of course text the model is sent, one entry each. Read before and after it writes.
+ * Each is turned to plain text exactly as `foundationFromCourse` does it. A second pass would delete
+ * whatever sits between a "less than" and a "greater than" sign, so the check would not see it.
+ */
 function optimizerSources(dto: ReturnType<typeof legacyCourseDto>) {
   return [
     { text: dto.title, where: 'title' },
-    { text: dto.description, where: 'description' },
+    { text: htmlToPlain(dto.description ?? ''), where: 'description' },
     { text: dto.category, where: 'category' },
     { text: dto.level, where: 'level' },
     { text: dto.iicrcDiscipline, where: 'discipline' },
@@ -515,7 +519,7 @@ function optimizerSources(dto: ReturnType<typeof legacyCourseDto>) {
       text: `${m.title}\n${htmlToPlain(m.textContent)}`,
       where: `module ${i + 1}`,
     })),
-  ].flatMap(({ text, where }) => (text ? [{ text: htmlToPlain(text), where }] : []));
+  ].flatMap(({ text, where }) => (text ? [{ text, where }] : []));
 }
 
 export type OptimizeProgress = { step: string; message: string; percent: number };
