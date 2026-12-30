@@ -16,10 +16,10 @@ describe('learning time estimates (GP-880)', () => {
   });
 
   it('turns the word count into a range of minutes', () => {
-    expect(getLearningTimeEstimate(PRINCIPLES)).toEqual({ minMinutes: 45, maxMinutes: 57 });
+    expect(getLearningTimeEstimate(PRINCIPLES)).toEqual({ minMinutes: 47, maxMinutes: 59 });
     expect(getLearningTimeEstimate('introduction-to-structural-drying-concepts')).toEqual({
-      minMinutes: 53,
-      maxMinutes: 67,
+      minMinutes: 55,
+      maxMinutes: 70,
     });
   });
 
@@ -31,13 +31,13 @@ describe('learning time estimates (GP-880)', () => {
 
   it('shows minutes, never hours, and leaves other courses alone', () => {
     const estimate = getLearningTimeEstimate(PRINCIPLES);
-    expect(courseDurationLabel('0.5', estimate)).toBe('Est. 45 to 57 min');
-    expect(courseDurationIso({ duration_hours: null, duration_estimate: estimate })).toBe('PT57M');
+    expect(courseDurationLabel('0.5', estimate)).toBe('Est. 47 to 59 min');
+    expect(courseDurationIso({ duration_hours: null, duration_estimate: estimate })).toBe('PT59M');
     expect(courseDurationIso({ duration_hours: '2.5' })).toBe('PT2.5H');
     expect(courseDurationIso({ duration_hours: null })).toBeUndefined();
   });
 
-  it('filters by the longer time, so a 53 to 67 minute course is not "1h or less"', () => {
+  it('filters by the longer time, so a 55 to 70 minute course is not "1h or less"', () => {
     const at = (slug: string) =>
       ({ duration_estimate: getLearningTimeEstimate(slug) }) as Parameters<
         typeof matchesDuration
@@ -54,12 +54,12 @@ describe('learning time estimates (GP-880)', () => {
       const html = renderToStaticMarkup(
         <CourseTextThumbnail title="Course" variant={variant} durationEstimate={estimate} />
       );
-      expect(html, variant).toContain('Est. 45 to 57 min');
+      expect(html, variant).toContain('Est. 47 to 59 min');
     }
     const schema = renderToStaticMarkup(
-      <CourseSchema name="C" description="D" url="https://x.test" duration="PT57M" />
+      <CourseSchema name="C" description="D" url="https://x.test" duration="PT59M" />
     );
-    expect(schema).toContain('PT57M');
+    expect(schema).toContain('PT59M');
     expect(schema).not.toContain('PTPT');
   });
 });
