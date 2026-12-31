@@ -318,6 +318,11 @@
       "reason": "Starts its own Postgres database, which the doctor never opens."
     },
     {
+      "command": "bash scripts/ci-db-suite.sh test:ids-in-course",
+      "class": "needs-database",
+      "reason": "Needs a running Postgres database, which the doctor never opens."
+    },
+    {
       "command": "bash scripts/ci-db-suite.sh test:empty-curriculum-guard",
       "class": "needs-database",
       "reason": "Needs a running Postgres database, which the doctor never opens."
