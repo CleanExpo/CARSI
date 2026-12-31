@@ -22,20 +22,26 @@ export type SendEmailParams = {
   /** Extra SMTP headers (e.g. List-Unsubscribe / List-Unsubscribe-Post for RFC 8058). */
   headers?: Record<string, string>;
   /**
-   * Do not hand the email over after this. Checked at the last moment before it goes; a process
-   * that stands still after that check can still send late, and only the provider could prevent it.
+   * For a sender that must never repeat an email. "Sent" then needs a clear yes from the provider,
+   * and an email that may have gone comes back with `mayHaveBeenSent`. Without this nothing changes.
    */
-  notAfter?: Date;
+  mustNotRepeat?: {
+    /**
+     * Do not hand the email over after this. Checked at the last moment before it goes; a process
+     * that stands still after that check can still send late, and only the provider could stop it.
+     */
+    notAfter: Date;
+  };
 };
 
 export type SendEmailResult = {
   sent: boolean;
   messageId?: string;
-  reason?: 'not_configured' | 'send_failed' | 'provider_error' | 'dev_console' | 'too_late';
+  reason?: 'not_configured' | 'send_failed' | 'provider_error' | 'dev_console';
   /**
-   * Set when `sent` is false but the provider may still have taken the email: it timed out, the
-   * connection dropped, the provider answered with a server error, or its answer could not be read
-   * as a yes or a no. Sending again could repeat it.
+   * Only for `mustNotRepeat`. `sent` is false but the provider may still have taken the email: it
+   * timed out, the connection dropped, the provider answered with a server error, or its answer
+   * could not be read as a yes or a no. Sending again could repeat it.
    */
   mayHaveBeenSent?: boolean;
 };
@@ -65,6 +71,25 @@ export function isEmailConfigured(): boolean {
 
 function devConsoleEnabled(): boolean {
   return process.env.EMAIL_DEV_CONSOLE === 'true' || process.env.NODE_ENV === 'development';
+}
+
+function isEmailNetworkError(err: unknown): boolean {
+  const check = (e: unknown): boolean => {
+    if (!e || typeof e !== 'object') return false;
+    const code = (e as NodeJS.ErrnoException).code;
+    if (
+      code === 'ENOTFOUND' ||
+      code === 'ECONNREFUSED' ||
+      code === 'ENETUNREACH' ||
+      code === 'ETIMEDOUT' ||
+      code === 'EAI_AGAIN'
+    ) {
+      return true;
+    }
+    if ('cause' in e && (e as Error).cause) return check((e as Error).cause);
+    return false;
+  };
+  return check(err);
 }
 
 /** The request never reached the provider, so nothing can have been sent. */
@@ -178,9 +203,8 @@ export async function sendEmail(params: SendEmailParams): Promise<SendEmailResul
     });
   }
 
-  const requestBody = JSON.stringify(payload);
-  if (params.notAfter && Date.now() > params.notAfter.getTime()) {
-    return { sent: false, reason: 'too_late' };
+  if (params.mustNotRepeat) {
+    return sendOnce(params.subject, JSON.stringify(payload), apiKey, params.mustNotRepeat.notAfter);
   }
 
   try {
@@ -190,24 +214,21 @@ export async function sendEmail(params: SendEmailParams): Promise<SendEmailResul
         Authorization: `Bearer ${apiKey}`,
         'Content-Type': 'application/json',
       },
-      body: requestBody,
+      body: JSON.stringify(payload),
       signal: AbortSignal.timeout(15_000),
     });
 
     const bodyText = await res.text().catch(() => '');
-    let parsed: { success?: unknown; message_ids?: unknown; errors?: unknown } = {};
+    let parsed: { success?: boolean; message_ids?: string[]; errors?: string[] } = {};
     try {
-      parsed = (JSON.parse(bodyText) as typeof parsed | null) ?? {};
+      parsed = JSON.parse(bodyText) as typeof parsed;
     } catch {
       // non-JSON body
     }
 
     if (!res.ok || parsed.success === false) {
-      const errDetail = (Array.isArray(parsed.errors) && parsed.errors.join('; ')) || bodyText || `HTTP ${res.status}`;
+      const errDetail = parsed.errors?.join('; ') || bodyText || `HTTP ${res.status}`;
       console.error('[email] Mailtrap API error', res.status, errDetail);
-      if (res.status >= 500 || res.status === 408) {
-        return { sent: false, reason: 'provider_error', mayHaveBeenSent: true };
-      }
       if (devConsoleEnabled()) {
         logDevConsoleEmail(params);
         return { sent: true, reason: 'dev_console' };
@@ -215,18 +236,7 @@ export async function sendEmail(params: SendEmailParams): Promise<SendEmailResul
       return { sent: false, reason: 'provider_error' };
     }
 
-    const firstId = Array.isArray(parsed.message_ids) ? (parsed.message_ids[0] as unknown) : null;
-    const messageId = typeof firstId === 'string' ? firstId.trim() : '';
-    if (parsed.success !== true && !messageId) {
-      // A cut-off, empty or unexpected answer is not an acceptance.
-      console.error('[email] Mailtrap gave no clear answer', res.status);
-      return { sent: false, reason: 'provider_error', mayHaveBeenSent: true };
-    }
-    if (messageId.length > MAX_MESSAGE_ID) {
-      // Accepted, but the id would not fit where ids are kept.
-      console.warn('[email] sent, with an id too long to keep', params.subject);
-      return { sent: true };
-    }
+    const messageId = parsed.message_ids?.[0];
     if (messageId) {
       // WS6: do not write recipient email addresses (PII) to prod logs.
       console.info(
@@ -243,11 +253,7 @@ export async function sendEmail(params: SendEmailParams): Promise<SendEmailResul
     console.info('[email] sent', params.subject, '→', `${to.length} recipient(s)`);
     return { sent: true };
   } catch (err) {
-    if (!neverConnected(err)) {
-      console.error('[email] send ended without an answer:', err);
-      return { sent: false, reason: 'send_failed', mayHaveBeenSent: true };
-    }
-    if (devConsoleEnabled()) {
+    if (devConsoleEnabled() && isEmailNetworkError(err)) {
       console.warn(
         '[email] Mailtrap unreachable (check internet / DNS for send.api.mailtrap.io) — using dev console output'
       );
@@ -256,6 +262,64 @@ export async function sendEmail(params: SendEmailParams): Promise<SendEmailResul
     }
 
     console.error('[email] send failed:', err);
+    if (devConsoleEnabled()) {
+      logDevConsoleEmail(params);
+      return { sent: true, reason: 'dev_console' };
+    }
     return { sent: false, reason: 'send_failed' };
   }
+}
+
+/** Hand over an email that must not be repeated, and say only what the provider's answer proves. */
+async function sendOnce(
+  subject: string,
+  body: string,
+  apiKey: string,
+  notAfter: Date
+): Promise<SendEmailResult> {
+  const unclear = (reason: 'send_failed' | 'provider_error'): SendEmailResult => ({
+    sent: false,
+    reason,
+    mayHaveBeenSent: true,
+  });
+  if (Date.now() > notAfter.getTime()) return { sent: false, reason: 'send_failed' };
+
+  let status: number;
+  let answer: { success?: unknown; message_ids?: unknown } = {};
+  try {
+    const res = await fetch(MAILTRAP_SEND_URL, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+      body,
+      signal: AbortSignal.timeout(15_000),
+    });
+    status = res.status;
+    const text = await res.text().catch(() => '');
+    try {
+      answer = (JSON.parse(text) as typeof answer | null) ?? {};
+    } catch {
+      // Not JSON, or cut off: no clear answer.
+    }
+  } catch (err) {
+    console.error('[email] send ended without an answer:', err);
+    return neverConnected(err) ? { sent: false, reason: 'send_failed' } : unclear('send_failed');
+  }
+
+  if (status >= 500 || status === 408) {
+    console.error('[email] Mailtrap server error', status);
+    return unclear('provider_error');
+  }
+  if (status >= 400 || answer.success === false) {
+    console.error('[email] Mailtrap refused the email', status);
+    return { sent: false, reason: 'provider_error' };
+  }
+  const first = Array.isArray(answer.message_ids) ? (answer.message_ids[0] as unknown) : null;
+  const messageId = typeof first === 'string' ? first.trim() : '';
+  if (answer.success !== true && !messageId) {
+    console.error('[email] Mailtrap gave no clear answer', status);
+    return unclear('provider_error');
+  }
+  console.info('[email] sent once', subject, messageId && `id=${messageId}`);
+  // Accepted either way. An id too long to keep is left out.
+  return messageId && messageId.length <= MAX_MESSAGE_ID ? { sent: true, messageId } : { sent: true };
 }

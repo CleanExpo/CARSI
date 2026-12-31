@@ -1167,7 +1167,7 @@ model CcwRoadshowEmailLog {
   /// confirmed | waitlisted | promoted
   kind              String    @db.VarChar(16)
   recipientEmail    String    @map("recipient_email")
-  /// sent | failed | skipped | unconfirmed (no clear answer from the provider, may have gone)
+  /// sent | failed | skipped
   deliveryStatus    String    @map("delivery_status") @db.VarChar(16)
   /// SendEmailResult.reason — not_configured | send_failed | provider_error | dev_console
   failureReason     String?   @map("failure_reason") @db.Text

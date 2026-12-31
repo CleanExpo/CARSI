@@ -16,8 +16,7 @@ import type { SendEmailResult } from '@/lib/server/email';
 
 /**
  * Every reason the mailer itself can give, plus `unknown` for a failure it did
- * not explain and `unconfirmed` for one that may have been delivered. `too_late` is left out: it
- * is only given to a caller that sets a deadline, and no welcome email does.
+ * not explain.
  *
  * DERIVED from `SendEmailResult` on purpose. Re-typing the union by hand is how
  * `unknown` came to be missing from one copy of it: the value was returned at
@@ -26,10 +25,7 @@ import type { SendEmailResult } from '@/lib/server/email';
  * COMPILE, rather than silently degrading to generic copy in front of an
  * operator.
  */
-export type WelcomeEmailFailureReason =
-  | Exclude<NonNullable<SendEmailResult['reason']>, 'too_late'>
-  | 'unconfirmed'
-  | 'unknown';
+export type WelcomeEmailFailureReason = NonNullable<SendEmailResult['reason']> | 'unknown';
 
 export type WelcomeEmailDelivery = {
   /** True ONLY when the message was handed to the email provider. */
@@ -51,14 +47,11 @@ export type WelcomeEmailDelivery = {
 export function describeWelcomeEmailDelivery(result: SendEmailResult): WelcomeEmailDelivery {
   const reachedProvider = result.sent && result.reason !== 'dev_console';
   if (reachedProvider) return { delivered: true, reason: null };
-  // No clear answer from the provider: it may be in the member's inbox, but nobody can rely on it.
-  if (result.mayHaveBeenSent) return { delivered: false, reason: 'unconfirmed' };
   // `sent: false` with no reason is still a non-delivery. It gets its OWN label
   // rather than borrowing `send_failed`: that reason means something specific
   // (the request threw before the provider answered), and an operator reads the
   // label as a diagnosis.
-  return { delivered: false, reason: !result.reason || result.reason === 'too_late' ? 'unknown' : result.reason,
-  };
+  return { delivered: false, reason: result.reason ?? 'unknown' };
 }
 
 /**
@@ -66,16 +59,15 @@ export function describeWelcomeEmailDelivery(result: SendEmailResult): WelcomeEm
  *
  * `send_failed` and `provider_error` are NOT interchangeable and an operator
  * diagnosing a lockout acts on the difference: in `sendEmail`, `send_failed`
- * comes from the catch block — the request never reached the provider
- * (network, DNS) — while `provider_error` is the provider answering and
+ * comes from the catch block — the request threw before any provider response
+ * (network, DNS, timeout) — while `provider_error` is the provider answering and
  * refusing.
  */
 const FAILURE_DETAIL: Record<WelcomeEmailFailureReason, string> = {
   not_configured: 'no email provider is configured on this environment',
-  send_failed: 'the send failed before the provider answered (network)',
+  send_failed: 'the send failed before the provider answered (network or timeout)',
   provider_error: 'the email provider rejected it',
   dev_console: 'it was only written to the server console, not posted',
-  unconfirmed: 'the email provider did not confirm it, so it may or may not have arrived',
   unknown: 'the send did not complete and gave no reason',
 };
 

@@ -189,16 +189,10 @@ export function AdminMarketingEmailClient() {
         sent?: number;
         skippedOptOut?: number;
         failed?: number;
-        unclear?: string[];
       };
       if (!res.ok) {
         setError(data.detail || 'Send failed');
         return;
-      }
-      if (data.unclear?.length) {
-        setError(
-          `The mail provider did not confirm ${data.unclear.length}, so they may already have this email. Check the Mailtrap sending log before sending to them again: ${data.unclear.join(', ')}.`
-        );
       }
       setSuccess(
         `Sent ${data.sent ?? 0}. Skipped opted-out: ${data.skippedOptOut ?? 0}. Failed: ${data.failed ?? 0}.`

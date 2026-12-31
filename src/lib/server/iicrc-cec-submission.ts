@@ -29,6 +29,7 @@ import {
 } from '@/lib/server/iicrc-cec-email';
 import {
   claimSend,
+  DETAILS_CHANGED,
   type IicrcCecSubmissionStatus,
   mayHaveGone,
   recordOutcome,
@@ -256,13 +257,9 @@ async function prepareAndSend(
   ) =>
     (await recordUnsent(
       enrollment.id,
-      {
-        ...details,
-        status,
-        failureReason,
-        ...(initiatedByAdminEmail ? { initiatedByAdminEmail } : {}),
-      },
-      { ...details, studentId: enrollment.studentId, courseId: enrollment.courseId }
+      { status, failureReason, ...(initiatedByAdminEmail ? { initiatedByAdminEmail } : {}) },
+      details,
+      { studentId: enrollment.studentId, courseId: enrollment.courseId }
     ))!;
   const skip = async (reason: string) => {
     const { id, status } = await record('skipped', reason);
@@ -374,6 +371,10 @@ async function prepareAndSend(
     const textBody = buildIicrcCecSubmissionText(content);
     const htmlBody = buildIicrcCecSubmissionHtml(content);
     const prepared = reportedDetails(enrollment);
+    const stillTrue = async (tx: Prisma.TransactionClient) => {
+      const now = await loadEnrollmentForSubmission(enrollment.id, tx);
+      return now !== null && reportedDetails(now) === prepared;
+    };
     const claim = await claimSend(
       enrollment.id,
       {
@@ -391,22 +392,23 @@ async function prepareAndSend(
         deliveryStatus: 'pending',
         reported: details,
       },
-      async (tx) => {
-        const now = await loadEnrollmentForSubmission(enrollment.id, tx);
-        return now !== null && reportedDetails(now) === prepared;
-      }
+      stillTrue
     );
     if (claim.outcome === 'out_of_date') return 'out_of_date';
     if (claim.outcome === 'taken') return { status: claim.status, submissionId: submission.id };
 
-    return await sendClaimed(claim, content, {
+    return await sendClaimed(claim, content, stillTrue, {
       enrollment,
       submissionId: submission.id,
       communication,
       email: { to: recipient, subject, html: htmlBody, text: textBody },
     });
   } catch (e) {
-    const failureReason = (e instanceof Error ? e.message : String(e)).slice(0, 500);
+    // Staff see the reason, so only one of our own codes is kept. The error itself is in the log.
+    const failureReason =
+      e instanceof Error && e.message === 'CLOUDINARY_NOT_CONFIGURED'
+        ? e.message
+        : 'preparation_failed';
     console.error('[iicrc-cec] submission failed', enrollmentId, e);
     // Another send may have got through meanwhile: then this failure is not the learner's record.
     const { status, recorded } = await record('failed', failureReason);
@@ -416,10 +418,13 @@ async function prepareAndSend(
 }
 
 /** Send an email, and say how it ended. Anything but a clear yes or no is unclear. */
-async function send(message: SendEmailParams): Promise<SendOutcome> {
+async function send(
+  message: Omit<SendEmailParams, 'mustNotRepeat'>,
+  notAfter: Date
+): Promise<SendOutcome> {
   let result: SendEmailResult;
   try {
-    result = await sendEmail(message);
+    result = await sendEmail({ ...message, mustNotRepeat: { notAfter } });
   } catch (e) {
     console.error('[iicrc-cec] send ended without an answer', e);
     return { status: 'unconfirmed' };
@@ -431,10 +436,14 @@ async function send(message: SendEmailParams): Promise<SendOutcome> {
   return { status: 'failed', reason: result.reason ?? 'send_failed' };
 }
 
-/** The send has been claimed: hand it over and write down how it ended. Never throws. */
+/**
+ * The send has been claimed: hand it over and write down how it ended. Never throws. `out_of_date`
+ * means the learner's record changed first, so nothing went and the report must be made again.
+ */
 async function sendClaimed(
   claim: { attemptId: string; handedOverAt: Date },
   content: IicrcCecSubmissionEmailContent,
+  stillTrue: Parameters<typeof sendRefusal>[2],
   context: {
     enrollment: LoadedEnrollment;
     submissionId: string;
@@ -444,21 +453,24 @@ async function sendClaimed(
     >;
     email: { to: string; subject: string; html: string; text: string };
   }
-): Promise<ProcessResult> {
+): Promise<ProcessResult | 'out_of_date'> {
   const { enrollment, submissionId, communication, email } = context;
   const learner = enrollment.student.email;
   let outcome: SendOutcome;
   try {
     // This process may have stood still since the claim, and staff may have cleared another send.
-    const { refusal, notAfter } = await sendRefusal(enrollment.id, claim);
+    const { refusal, notAfter } = await sendRefusal(enrollment.id, claim, stillTrue);
     outcome = refusal
       ? { status: 'failed', reason: refusal }
-      : await send({ ...email, cc: learner, replyTo: learner, notAfter });
+      : await send({ ...email, cc: learner, replyTo: learner }, notAfter);
   } catch (e) {
     console.error('[iicrc-cec] could not check the send was still wanted', submissionId, e);
     outcome = { status: 'failed', reason: 'send_check_failed' };
   }
   const { status, counts } = await recordOutcome(enrollment.id, claim.attemptId, outcome);
+  if (outcome.status === 'failed' && outcome.reason === DETAILS_CHANGED && status === 'failed') {
+    return 'out_of_date';
+  }
   // The learner is told only about the send that the record rests on, so never twice.
   if (outcome.status === 'sent' && counts) {
     void sendReceipt(content, learner, enrollment.course.title, communication);
@@ -470,12 +482,12 @@ async function sendReceipt(
   content: IicrcCecSubmissionEmailContent,
   learner: string,
   courseTitle: string,
-  communication: Parameters<typeof sendClaimed>[2]['communication']
+  communication: Parameters<typeof sendClaimed>[3]['communication']
 ): Promise<void> {
   const subject = `CEC submitted to IICRC — ${courseTitle}`;
   const text = buildTechnicianCecReceiptText(content);
   const html = buildTechnicianCecReceiptHtml(content);
-  const outcome = await send({ to: learner, subject, html, text });
+  const outcome = await send({ to: learner, subject, html, text }, new Date(Date.now() + 30_000));
   await logQuietly({
     ...communication,
     kind: 'technician_receipt',
@@ -611,6 +623,7 @@ export function iicrcSubmissionFailureMessage(reason: string | null | undefined)
       return 'The IICRC member number on this learner profile has changed. Refresh the page and check it before sending.';
     case 'IICRC_MEMBER_NUMBER_TOO_LONG':
       return 'The IICRC member number on this learner profile is too long to be right. Correct it, then send again.';
+    case DETAILS_CHANGED:
     case 'too_late':
     case 'send_superseded':
     case 'send_check_failed':
@@ -624,8 +637,11 @@ export function iicrcSubmissionFailureMessage(reason: string | null | undefined)
       return 'An earlier email may already have reached the IICRC. Check it in the admin submissions list before sending again.';
     case 'submission_skipped':
       return 'IICRC submission was skipped. Ensure the course is complete and CEC-eligible.';
+    case 'preparation_failed':
+      return 'The certificate or email could not be prepared, so nothing was sent. Try again, and check the server logs if it keeps happening.';
     default:
-      return reason?.trim() || 'IICRC renewal email could not be sent.';
+      // An older record can hold a raw error here, which is not for this page.
+      return 'IICRC renewal email could not be sent. The server logs have the reason.';
   }
 }
 

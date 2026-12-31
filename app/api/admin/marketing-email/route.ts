@@ -92,7 +92,6 @@ export async function POST(request: NextRequest) {
         sent: result.sent,
         skippedOptOut: result.skippedOptOut,
         failed: result.failed,
-        unclear: result.unclear.length,
       })
     );
     return NextResponse.json({ ok: true, ...result });

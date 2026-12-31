@@ -80,18 +80,6 @@ describe('sendAndLogRoadshowEmail', () => {
     expect(data.sentAt).toBeNull();
   });
 
-  it('says so when the provider gave no clear answer, instead of calling it a failure', async () => {
-    sendMock.mockResolvedValue({ sent: false, reason: 'send_failed', mayHaveBeenSent: true });
-
-    const out = await sendAndLogRoadshowEmail(base);
-
-    expect(out).toMatchObject({ sent: false, mayHaveBeenSent: true });
-    expect(createMock.mock.calls[0][0].data).toMatchObject({
-      deliveryStatus: 'unconfirmed',
-      sentAt: null,
-    });
-  });
-
   // THE BUG: a missing MAILTRAP_API_KEY returned { sent:false } with no throw.
   it('catches not_configured and logs it as failed', async () => {
     sendMock.mockResolvedValue({ sent: false, reason: 'not_configured' });

@@ -128,6 +128,14 @@ describe.runIf(TARGET.runnable)('IICRC submission is sent once (real PostgreSQL)
         [ids.enrolment]
       )
     ).rows[0];
+  /** The member number the record states, beside the email it says stated it. */
+  const kept = async () =>
+    (
+      await db.query(
+        'SELECT iicrc_member_number AS number, email_text_body AS text FROM lms_iicrc_cec_submissions WHERE enrollment_id = $1',
+        [ids.enrolment]
+      )
+    ).rows[0];
   const log = async () =>
     (
       await db.query(
@@ -233,7 +241,7 @@ describe.runIf(TARGET.runnable)('IICRC submission is sent once (real PostgreSQL)
   it('a send that stops while its files are being made can be tried again', async () => {
     uploadPdf.mockRejectedValueOnce(new Error('upload failed'));
     expect((await auto()).status).toBe('failed');
-    expect(await row()).toMatchObject({ status: 'failed', failure_reason: 'upload failed' });
+    expect(await row()).toMatchObject({ status: 'failed', failure_reason: 'preparation_failed' });
     expect(toIicrc()).toBe(0);
     expect((await retry()).status).toBe('sent');
     expect(toIicrc()).toBe(1);
@@ -496,7 +504,7 @@ describe.runIf(TARGET.runnable)('IICRC submission is sent once (real PostgreSQL)
 
   it('the email is given a deadline well before staff can answer for it', async () => {
     await auto();
-    const [{ notAfter }] = sendEmail.mock.calls[0];
+    const { notAfter } = sendEmail.mock.calls[0][0].mustNotRepeat;
     expect(notAfter.getTime() - (await row()).handed_over_at.getTime()).toBeLessThan(60_000);
   });
 
@@ -521,7 +529,7 @@ describe.runIf(TARGET.runnable)('IICRC submission is sent once (real PostgreSQL)
     await unclear();
     await answer('not_sent');
     uploadPdf.mockRejectedValueOnce(new Error('upload failed'));
-    expect(await retry()).toMatchObject({ status: 'failed', failureReason: 'upload failed' });
+    expect(await retry()).toMatchObject({ status: 'failed', failureReason: 'preparation_failed' });
     expect((await retry()).status).toBe('sent');
     expect(toIicrc()).toBe(2);
   });
@@ -659,6 +667,44 @@ describe.runIf(TARGET.runnable)('IICRC submission is sent once (real PostgreSQL)
     expect(sendEmail).not.toHaveBeenCalled();
   });
 
+  const setNumber = (number: string) =>
+    db.query('UPDATE lms_users SET iicrc_member_number = $2 WHERE id = $1', [ids.learner, number]);
+
+  it('a new number is never kept beside the text of an earlier email', async () => {
+    sendEmail.mockResolvedValueOnce({ sent: false, reason: 'provider_error' });
+    expect((await auto()).status).toBe('failed');
+    expect((await kept()).text).toContain('12345');
+    await setNumber('999');
+    renderPdf.mockRejectedValueOnce(new Error('raw detail'));
+    expect(await retry()).toMatchObject({ status: 'failed', failureReason: 'preparation_failed' });
+    expect(await kept()).toEqual({ number: '999', text: null });
+    expect(await row()).toMatchObject({ attempt_id: null, handed_over_at: null });
+  });
+
+  it('"it went" about an older email is refused once a newer one is the one that went', async () => {
+    await unclear();
+    const first = (await shown()).delivery_attempt;
+    expect(await answer('not_sent')).toBe('recorded');
+    expect((await retry()).status).toBe('sent');
+    expect(await answer('sent', first)).toBe('conflict');
+    expect(await answer('sent')).toBe('recorded');
+  });
+
+  it('a number changed after the send was claimed is the one that goes', async () => {
+    pause.next = () => setNumber('999');
+    expect((await auto()).status).toBe('sent');
+    expect(toIicrc()).toBe(1);
+    expect(sendEmail.mock.calls[0][0].text).toContain('999');
+    expect(await log()).toEqual(['failed', 'sent']);
+  });
+
+  it('a refund after the send was claimed stops it', async () => {
+    pause.next = () =>
+      db.query("UPDATE lms_enrollments SET status = 'revoked' WHERE id = $1", [ids.enrolment]);
+    expect((await auto()).status).toBe('skipped');
+    expect(toIicrc()).toBe(0);
+  });
+
   describe('records left by the older sender', () => {
     const older = async (status: string, extra: Record<string, unknown> = {}) => {
       const data = {
@@ -706,28 +752,61 @@ describe.runIf(TARGET.runnable)('IICRC submission is sent once (real PostgreSQL)
     const olderServer = async (...statuses: string[]) => {
       for (const status of statuses) {
         await db.query(
-          "UPDATE lms_iicrc_cec_submissions SET status = $2, updated_at = date_trunc('milliseconds', clock_timestamp()) - interval '3 minutes' WHERE enrollment_id = $1",
+          `UPDATE lms_iicrc_cec_submissions SET status = $2, ${status === 'pending' ? 'email_text_body = NULL, ' : ''}updated_at = date_trunc('milliseconds', clock_timestamp()) - interval '3 minutes' WHERE enrollment_id = $1`,
           [ids.enrolment, status]
         );
       }
     };
 
-    it.each([[['pending', 'failed']], [['pending']]])(
-      'a new record that an older server then wrote %j on may have gone too',
-      async (statuses) => {
-        sendEmail.mockResolvedValueOnce({ sent: false, reason: 'provider_error' });
-        expect((await auto()).status).toBe('failed');
-        const before = (await shown()).delivery_attempt;
-        await olderServer(...statuses);
-        expect(await shown()).toMatchObject({ status: 'unconfirmed', needs_delivery_check: true });
-        expect((await retry()).status).toBe('unconfirmed');
-        expect(await answer('not_sent', before)).toBe('conflict');
-        expect(toIicrc()).toBe(1);
-        // The answer is about the older server's send. The first message keeps its own ending.
-        expect(await answer('sent')).toBe('recorded');
-        expect(await log()).toEqual(['failed']);
-      }
-    );
+    it('an older server cannot retry a report that failed or was tried before', async () => {
+      // Its own failure, one of ours, and one left half-way with its text written.
+      await older('failed');
+      await expect(olderServer('pending')).rejects.toThrow('must be checked first');
+      expect(await answer('not_sent')).toBe('recorded');
+      await expect(olderServer('pending')).rejects.toThrow('must be checked first');
+      await db.query('DELETE FROM lms_iicrc_cec_submissions WHERE enrollment_id = $1', [
+        ids.enrolment,
+      ]);
+      await older('pending', { email_text_body: 'half-way' });
+      await expect(olderServer('pending')).rejects.toThrow('must be checked first');
+      expect(toIicrc()).toBe(0);
+    });
+
+    it('a new record that an older server then sent for may have gone too', async () => {
+      vi.stubEnv('IICRC_CEC_AUTO_SUBMIT', 'false');
+      expect((await auto()).status).toBe('skipped');
+      await olderServer('pending');
+      await olderText();
+      await olderServer('failed');
+      expect(await shown()).toMatchObject({ status: 'unconfirmed', needs_delivery_check: true });
+      expect((await retry()).status).toBe('unconfirmed');
+      expect(await answer('sent')).toBe('recorded');
+      expect(toIicrc()).toBe(0);
+    });
+
+    it('an older server writing while ours takes the send is seen, so only it sends', async () => {
+      uploadPdf.mockImplementationOnce(async () => {
+        await db.query('BEGIN');
+        await olderServer('pending');
+        setTimeout(() => void db.query('COMMIT'), 500);
+        return { url: 'https://files.invalid/certificate.pdf' };
+      });
+      expect((await auto()).status).toBe('unconfirmed');
+      expect(toIicrc()).toBe(0);
+    });
+
+    it('a report the older code sent keeps no details from a later try', async () => {
+      await older('failed', { iicrc_member_number: '999', email_text_body: 'other email' });
+      await db.query(
+        `INSERT INTO lms_iicrc_cec_communications (id, submission_id, enrollment_id, student_id, course_id, direction, kind, from_email, to_emails, subject, text_body, delivery_status)
+         SELECT $2, id, enrollment_id, student_id, course_id, 'outbound', 'iicrc_submission', 'f', '[]', 's', 'IICRC member number: 12345', 'sent' FROM lms_iicrc_cec_submissions WHERE enrollment_id = $1`,
+        [ids.enrolment, randomUUID()]
+      );
+      expect(await answer('not_sent')).toBe('conflict');
+      expect((await auto()).status).toBe('sent');
+      expect(toIicrc()).toBe(0);
+      expect(await kept()).toEqual({ number: null, text: 'IICRC member number: 12345' });
+    });
 
     it.each(['pending', 'failed', 'sent', 'skipped'])(
       'an older server cannot write %s over an unclear email, so it cannot send it again',
@@ -754,8 +833,7 @@ describe.runIf(TARGET.runnable)('IICRC submission is sent once (real PostgreSQL)
       ['went', { sent: true, messageId: 'm1' }, 'sent'],
       ['is unclear', TIMED_OUT, 'unconfirmed'],
     ])('an older server still making its files stops once our email %s', async (_n, ours, status) => {
-      await older('failed');
-      await olderServer('pending');
+      await older('pending');
       expect(await answer('not_sent')).toBe('recorded');
       sendEmail.mockResolvedValueOnce(ours);
       expect((await retry()).status).toBe(status);
@@ -764,8 +842,7 @@ describe.runIf(TARGET.runnable)('IICRC submission is sent once (real PostgreSQL)
     });
 
     it('an older server that writes its text first stops ours instead', async () => {
-      await older('failed');
-      await olderServer('pending');
+      await older('pending');
       expect(await answer('not_sent')).toBe('recorded');
       await olderText();
       expect((await retry()).status).toBe('unconfirmed');
@@ -790,9 +867,10 @@ describe.runIf(TARGET.runnable)('IICRC submission is sent once (real PostgreSQL)
     });
 
     it('an answer given before the older server sent once more is refused', async () => {
-      await older('failed');
+      await older('pending');
       const seen = (await shown()).delivery_attempt;
-      await olderServer('pending', 'failed');
+      await olderText();
+      await olderServer('failed');
       expect(await answer('not_sent', seen)).toBe('conflict');
       expect((await retry()).status).toBe('unconfirmed');
       expect(toIicrc()).toBe(0);

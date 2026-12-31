@@ -24,7 +24,9 @@ describe('sendEmail says when an unsent email may have gone', () => {
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
-  const send = () => sendEmail({ to: 'a@example.invalid', subject: 's', html: 'h' });
+  const message = { to: 'a@example.invalid', subject: 's', html: 'h' };
+  const send = (notAfter = new Date(Date.now() + 5000)) =>
+    sendEmail({ ...message, mustNotRepeat: { notAfter } });
 
   it.each([
     ['no answer in time', new DOMException('timed out', 'TimeoutError')],
@@ -84,26 +86,29 @@ describe('sendEmail says when an unsent email may have gone', () => {
     }
   );
 
-  it('test mode never hides an email that may have gone', async () => {
+  it('test mode never hides an email that may have gone, or says one went', async () => {
     vi.stubEnv('NODE_ENV', 'development');
-    vi.spyOn(console, 'warn').mockImplementation(() => {});
     fetchMock.mockRejectedValueOnce(new DOMException('timed out', 'TimeoutError'));
     expect(await send()).toMatchObject({ sent: false, mayHaveBeenSent: true });
     fetchMock.mockResolvedValueOnce(new Response('bad gateway', { status: 502 }));
     expect(await send()).toMatchObject({ sent: false, mayHaveBeenSent: true });
     fetchMock.mockRejectedValueOnce(failure('ENOTFOUND'));
-    expect(await send()).toEqual({ sent: true, reason: 'dev_console' });
+    expect(await send()).toEqual({ sent: false, reason: 'send_failed' });
   });
 
   it('nothing goes after its deadline', async () => {
-    fetchMock.mockResolvedValue(new Response('{"success":true}'));
-    const late = { to: 'a@example.invalid', subject: 's', html: 'h' };
-    expect(await sendEmail({ ...late, notAfter: new Date(Date.now() - 1) })).toEqual({
-      sent: false,
-      reason: 'too_late',
-    });
+    expect(await send(new Date(Date.now() - 1))).toEqual({ sent: false, reason: 'send_failed' });
     expect(fetchMock).not.toHaveBeenCalled();
-    expect((await sendEmail({ ...late, notAfter: new Date(Date.now() + 5000) })).sent).toBe(true);
+  });
+
+  it('every other sender is answered as before', async () => {
+    const plain = () => sendEmail(message);
+    fetchMock.mockResolvedValueOnce(new Response('', { status: 200 }));
+    expect(await plain()).toEqual({ sent: true });
+    fetchMock.mockResolvedValueOnce(new Response('bad gateway', { status: 502 }));
+    expect(await plain()).toEqual({ sent: false, reason: 'provider_error' });
+    fetchMock.mockRejectedValueOnce(new DOMException('timed out', 'TimeoutError'));
+    expect(await plain()).toEqual({ sent: false, reason: 'send_failed' });
   });
 
   it('an id too long to keep does not lose that the email went', async () => {

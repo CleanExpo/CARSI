@@ -6,8 +6,10 @@ import { withLockedEnrollment } from '@/lib/server/enrollment-row-lock';
 import {
   deliveryView,
   isTracked,
+  NO_ATTEMPT,
   SEND_EVIDENCE,
   trackedNow,
+  UNTRACKED,
 } from '@/lib/server/iicrc-cec-delivery-state';
 import {
   addRenewalSubmissionNote,
@@ -103,9 +105,13 @@ function locked<T>(
   fn: (tx: Tx, row: SubmissionState | null) => Promise<T>
 ): Promise<T> {
   return prisma.$transaction((tx) =>
-    withLockedEnrollment(tx, { enrollmentId, require: 'revoke' }, async () =>
-      fn(tx, await settleProven(tx, await submissionState({ enrollmentId }, tx)))
-    )
+    withLockedEnrollment(tx, { enrollmentId, require: 'revoke' }, async () => {
+      // An older server does not take the enrolment lock, so hold the row itself as well.
+      await tx.$queryRaw`
+        SELECT id FROM lms_iicrc_cec_submissions
+        WHERE enrollment_id = ${enrollmentId}::uuid FOR UPDATE`;
+      return fn(tx, await settleProven(tx, await submissionState({ enrollmentId }, tx)));
+    })
   );
 }
 
@@ -116,9 +122,25 @@ async function moveWorkflow(tx: Tx, id: string, to: SubmissionState['status']): 
   await setRenewalStatus(id, to, { from: to === 'failed' ? [...from, 'sent'] : from }, tx);
 }
 
+/** An email written by older code did not keep these beside it. */
+const NOT_KEPT = { cecHours: null, iicrcDiscipline: null, iicrcMemberNumber: null };
+
+/** No email. A record that states new details never keeps the text or attempt of an earlier one. */
+const NO_EMAIL = {
+  emailSubject: null,
+  emailTextBody: null,
+  emailHtmlBody: null,
+  ccEmails: null,
+  attemptId: null,
+  handedOverAt: null,
+  sentAt: null,
+  providerMessageId: null,
+} satisfies SubmissionData;
+
 /**
  * Rest the submission on this email, which went. The submission may by now hold what a later
- * attempt reported, so everything is taken from what this email itself said.
+ * attempt reported, so everything is taken from what this email itself said. What is not known is
+ * left empty, never filled from another email.
  */
 async function settleSent(tx: Tx, id: string, attemptId: string): Promise<void> {
   const went = await tx.lmsIicrcCecCommunication.findUniqueOrThrow({ where: { id: attemptId } });
@@ -126,7 +148,7 @@ async function settleSent(tx: Tx, id: string, attemptId: string): Promise<void> 
   await tx.lmsIicrcCecSubmission.update({
     where: { id },
     data: {
-      ...((went.reported ?? {}) as Partial<ReportedDetails>),
+      ...((went.reported ?? NOT_KEPT) as Partial<ReportedDetails>),
       initiatedByAdminEmail: went.initiatedByAdminEmail,
       emailSubject: went.subject,
       emailTextBody: went.textBody,
@@ -151,23 +173,26 @@ async function settleSent(tx: Tx, id: string, attemptId: string): Promise<void> 
 export async function recordUnsent(
   enrollmentId: string,
   data: SubmissionData & { status: 'pending' | 'failed' | 'skipped' },
+  /** What this record now states, when it is being prepared afresh. */
+  details: ReportedDetails | null = null,
   /** For a first record. Without it, an enrolment with no record is left without one. */
-  create?: Omit<Prisma.LmsIicrcCecSubmissionUncheckedCreateInput, 'id' | 'enrollmentId'>
+  create?: { studentId: string; courseId: string }
 ): Promise<{ id: string; status: IicrcCecSubmissionStatus; recorded: boolean } | null> {
   return locked(enrollmentId, async (tx, row) => {
     if (row && mayHaveGone(row)) return { id: row.id, status: row.status, recorded: false };
     if (row) {
       await tx.lmsIicrcCecSubmission.update({
         where: { id: row.id },
-        data: { ...data, ...trackedNow() },
+        data: { ...(details && { ...details, ...NO_EMAIL }), ...data, ...trackedNow() },
       });
       await moveWorkflow(tx, row.id, data.status);
       return { id: row.id, status: data.status, recorded: true };
     }
-    if (!create) return null;
+    if (!create || !details) return null;
     const { id } = await tx.lmsIicrcCecSubmission.create({
       data: {
         ...create,
+        ...details,
         ...(data as object),
         id: randomUUID(),
         enrollmentId,
@@ -221,15 +246,25 @@ export async function claimSend(
 /** Staff can answer for an email only well after this, so an email this late might be a second one. */
 const HAND_OVER_WITHIN_MS = 30_000;
 
-/** Why a claimed send must not go now, or null when it may. It must be handed over by `notAfter`. */
+export const DETAILS_CHANGED = 'details_changed';
+
+/**
+ * Why a claimed send must not go now, or null when it may. It must be handed over by `notAfter`.
+ * The learner's record is read again here, so the report that goes is the one that was still true
+ * the moment before. A change after this cannot be caught: the email is already on its way.
+ */
 export async function sendRefusal(
   enrollmentId: string,
-  claim: { attemptId: string; handedOverAt: Date }
+  claim: { attemptId: string; handedOverAt: Date },
+  stillTrue: (tx: Tx) => Promise<boolean>
 ): Promise<{ refusal: string | null; notAfter: Date }> {
   const notAfter = new Date(claim.handedOverAt.getTime() + HAND_OVER_WITHIN_MS);
-  const row = await submissionState({ enrollmentId });
-  const mine = row?.attempt === claim.attemptId && row.status === 'unconfirmed';
-  return { refusal: !mine ? 'send_superseded' : new Date() > notAfter ? 'too_late' : null, notAfter };
+  const refusal = await locked(enrollmentId, async (tx, row) => {
+    if (row?.attempt !== claim.attemptId || row.status !== 'unconfirmed') return 'send_superseded';
+    if (new Date() > notAfter) return 'too_late';
+    return (await stillTrue(tx)) ? null : DETAILS_CHANGED;
+  });
+  return { refusal, notAfter };
 }
 
 export type SendOutcome =
@@ -335,9 +370,13 @@ export async function answerDelivery(params: {
   const found = await submissionState({ id: submissionId });
   if (!found) return 'not_found';
   return locked(found.enrollmentId, async (tx, row) => {
-    // The same answer again, for example after a dropped reply, or one already known to be true.
-    if (answer === 'sent' && row?.status === 'sent') return 'recorded';
-    if (!row || row.attempt !== attempt) return 'conflict';
+    if (!row) return 'conflict';
+    // The same answer again, for example after a dropped reply. It counts only for the email the
+    // record rests on: that one, or an older send with no message of its own that staff answered.
+    const restsOnIt =
+      row.attempt === attempt || (row.attempt === NO_ATTEMPT && attempt.startsWith(UNTRACKED));
+    if (answer === 'sent' && row.status === 'sent' && restsOnIt) return 'recorded';
+    if (row.attempt !== attempt) return 'conflict';
     if (!row.view.needs_delivery_check) return 'conflict';
     const result =
       answer === 'sent'

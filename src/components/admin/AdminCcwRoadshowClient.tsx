@@ -58,16 +58,6 @@ function EmailCell({ email }: { email: EmailStatus | null }) {
       </span>
     );
   }
-  if (email.lastStatus === 'unconfirmed') {
-    return (
-      <span
-        className="text-amber-300"
-        title="The mail provider gave no clear answer. Look for this email in the Mailtrap sending log before contacting them again."
-      >
-        ? may have been sent
-      </span>
-    );
-  }
   if (email.lastStatus === 'skipped') {
     return (
       <span className="text-white/50" title="Dev console — not sent to the provider">
@@ -129,14 +119,9 @@ export function AdminCcwRoadshowClient() {
     // The email can fail independently, which used to be invisible here.
     const payload = (await res.json().catch(() => ({}))) as {
       emailSent?: boolean;
-      emailUnconfirmed?: boolean;
       emailReason?: string;
     };
-    if (payload.emailUnconfirmed) {
-      setError(
-        `Promoted ${row.contactEmail}, but it is not clear whether the confirmation email went. Look for it in the Mailtrap sending log before contacting them.`
-      );
-    } else if (payload.emailSent === false) {
+    if (payload.emailSent === false) {
       setError(
         `Promoted ${row.contactEmail} — but the confirmation email did NOT send` +
           `${payload.emailReason ? ` (${payload.emailReason})` : ''}. Contact them manually.`

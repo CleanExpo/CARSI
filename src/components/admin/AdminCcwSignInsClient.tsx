@@ -91,12 +91,6 @@ function formatCompedDate(iso: string): string {
     : parsed.toLocaleDateString('en-AU', COMPED_DATE_FORMAT);
 }
 
-type OfferFailure = { email: string; reason: string };
-
-/** Who did not certainly get the offer pack, and why. */
-const offerFailureLines = (failures: OfferFailure[] = []) =>
-  failures.map((f) => `Not confirmed sent to ${f.email}: ${f.reason}`);
-
 export function AdminCcwSignInsClient() {
   const [eventSlug, setEventSlug] = useState(ccwRoadshowEvents[0]?.slug ?? '');
   const [roster, setRoster] = useState<Roster | null>(null);
@@ -314,12 +308,7 @@ export function AdminCcwSignInsClient() {
         detail?: string;
         provision?: { provisioned?: number; failed?: number };
         attendance?: { certified?: number };
-        offers?: {
-          sent?: number;
-          eligible?: number;
-          skippedAlreadySent?: number;
-          failures?: OfferFailure[];
-        };
+        offers?: { sent?: number; eligible?: number; skippedAlreadySent?: number };
       };
       if (!res.ok) {
         setError(p.detail || 'Provision batch failed');
@@ -331,7 +320,6 @@ export function AdminCcwSignInsClient() {
           `Provisioned: ${p.provision?.provisioned ?? 0} (failed ${p.provision?.failed ?? 0})`,
           `Certificates: ${p.attendance?.certified ?? 0}`,
           `Offer emails: ${p.offers?.sent ?? 0} sent / ${p.offers?.eligible ?? 0} eligible / ${p.offers?.skippedAlreadySent ?? 0} already sent`,
-          ...offerFailureLines(p.offers?.failures),
         ].join('\n')
       );
       await load();
@@ -363,7 +351,6 @@ export function AdminCcwSignInsClient() {
         sent?: number;
         eligible?: number;
         skippedAlreadySent?: number;
-        failures?: OfferFailure[];
       };
       if (!res.ok) {
         setError(p.detail || 'Offer pack send failed');
@@ -371,10 +358,7 @@ export function AdminCcwSignInsClient() {
       }
       setError('');
       window.alert(
-        [
-          `Offer pack: ${p.sent ?? 0} sent / ${p.eligible ?? 0} eligible / ${p.skippedAlreadySent ?? 0} already sent.`,
-          ...offerFailureLines(p.failures),
-        ].join('\n')
+        `Offer pack: ${p.sent ?? 0} sent / ${p.eligible ?? 0} eligible / ${p.skippedAlreadySent ?? 0} already sent.`
       );
       await load();
     } catch (e) {

@@ -163,8 +163,7 @@ What the app does with the event (`src/lib/server/renewal-reminder.ts`):
 | Amount or payment date missing, currency not AUD, or amount is zero | Nothing is sent. A warning is logged with the reason (`missing_amount`, `missing_renewal_date`, `non_aud_currency`, `zero_amount`). |
 | Subscription already set to cancel, or it is an organisation plan | Nothing is sent (`not_renewing`, `unsupported_plan`). |
 | Two deliveries for the same renewal arrive at the same time | Each tries to save the dedupe record first. Only the one whose save succeeds sends the email. A delivery that finds a pending record less than 5 minutes old sends nothing and returns 500, so Stripe tries again later. |
-| The email certainly fails, or Mailtrap is not configured | The saved record is removed, the webhook returns 500, the error goes to Sentry, and Stripe retries, so the retry can send. |
-| Mailtrap gives no clear answer (a timeout, a dropped connection, a server error, or a reply that cannot be read) | The email may have gone, so nothing sends it again. The record stays `renewal_reminder_sending` and a person checks it, as below. |
+| The email fails, or Mailtrap is not configured | The saved record is removed, the webhook returns 500, the error goes to Sentry, and Stripe retries, so the retry can send. |
 
 A record left `renewal_reminder_pending` (the server was killed after claiming, before it started the email) does not need a person: the next Stripe delivery for that renewal more than 5 minutes later takes it over and sends the email once (GP-595).
 
@@ -172,9 +171,9 @@ A record left `renewal_reminder_sending` is never sent again automatically, beca
 - If the email is there, set the record's `type` to `renewal_reminder`. Nothing more is sent.
 - If it is not there, delete the record and resend the `invoice.upcoming` event from the Stripe Dashboard. The resent event sends the email once.
 
-This happens when Mailtrap gave no clear answer, when the server is killed while sending, when the email went out but the record could not be marked sent (Sentry `confirm_renewal_reminder_claim`), or when a send failed and the record could not be removed (Sentry `release_renewal_reminder_claim`). The reminder is reported instead of silently missing. Two live deliveries never both send.
+This happens when the server is killed while sending, when the email went out but the record could not be marked sent (Sentry `confirm_renewal_reminder_claim`), or when a send failed and the record could not be removed (Sentry `release_renewal_reminder_claim`). Main has the same limit in these cases; the difference is that the reminder is reported instead of silently missing. Two live deliveries never both send.
 
-Known limit: if Stripe has stopped retrying the event (after about three days), a pending record is not picked up again; resend the event from the Stripe Dashboard.
+Known limits: if Mailtrap accepts an email but the reply times out, the app counts it as failed, removes the record and Stripe's retry sends it again (the same as main). If Stripe has stopped retrying the event (after about three days), a pending record is not picked up again; resend the event from the Stripe Dashboard.
 
 **Open items for the founder:**
 - **Teams owners have no self-serve cancel button.** The billing portal route only serves individual members. The Teams reminder tells owners to reply or email `support@carsi.com.au`, and someone must then set that subscription to cancel at period end in the Stripe Dashboard. Decide who handles those requests before Teams goes on sale, or add a Teams portal.

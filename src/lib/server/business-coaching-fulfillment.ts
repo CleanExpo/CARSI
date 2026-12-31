@@ -6,7 +6,6 @@ import {
     getBusinessCoachingPackage
 } from '@/lib/marketing/business-coaching';
 import { getAppOrigin } from '@/lib/server/app-url';
-import { captureServerError } from '@/lib/server/sentry';
 import {
     BUSINESS_COACHING_CHECKOUT_SOURCE,
     parseBusinessCoachingSessionFromMetadata,
@@ -104,14 +103,7 @@ export async function processBusinessCoachingCheckoutCompleted(
     });
     emailSent = sendResult.sent;
 
-    if (sendResult.mayHaveBeenSent) {
-      // A repeat could send it twice, so it is marked as handled and a person checks it.
-      void captureServerError(new Error('Coaching confirmation may not have been sent'), {
-        route: 'business-coaching-email',
-        tags: { sessionId: session.id },
-      });
-    }
-    if (sendResult.sent || sendResult.mayHaveBeenSent) {
+    if (sendResult.sent) {
       try {
         const stripe = getStripeClient();
         await stripe.checkout.sessions.update(session.id, {

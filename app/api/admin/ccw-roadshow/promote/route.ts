@@ -33,7 +33,6 @@ export async function POST(request: NextRequest) {
     // it — but their outcome IS reported back so the admin knows whether the
     // attendee was actually told. Previously this was swallowed entirely.
     let emailSent = false;
-    let emailUnconfirmed = false;
     let emailReason: string | undefined;
     let calendarSynced = false;
 
@@ -68,16 +67,14 @@ export async function POST(request: NextRequest) {
         });
         emailSent = outcome.sent;
         emailReason = outcome.reason;
-        emailUnconfirmed = outcome.mayHaveBeenSent === true;
       }
     } catch (sideEffectErr) {
       console.error('[ccw-roadshow-promote] post-promotion side effects failed (non-fatal):', sideEffectErr);
       emailReason = 'side_effects_threw';
     }
 
-    // emailSent=false means: promoted, but the attendee was NOT told, or may not have been when
-    // emailUnconfirmed is true.
-    return NextResponse.json({ ...result, emailSent, emailUnconfirmed, emailReason, calendarSynced });
+    // emailSent=false means: promoted, but the attendee was NOT told.
+    return NextResponse.json({ ...result, emailSent, emailReason, calendarSynced });
   } catch (error) {
     if (error instanceof Error && error.message === 'NOT_ENOUGH_CAPACITY') {
       return NextResponse.json({ detail: 'Not enough capacity to promote this party.' }, { status: 409 });

@@ -11,7 +11,10 @@ import type { DeliveryView } from '@/types/iicrc-renewal';
 export const SEND_IN_PROGRESS_MS = 2 * 60 * 1000;
 
 /** Names no send, so no answer about one can match it. */
-const NO_ATTEMPT = 'none';
+export const NO_ATTEMPT = 'none';
+
+/** Starts the name of a send the older code made, which has no message of its own. */
+export const UNTRACKED = 'untracked-';
 
 /** Every write of a submission's delivery state carries this, to show the row is tracked. */
 export const trackedNow = () => {
@@ -110,7 +113,7 @@ export function deliveryView(row: SendEvidence, now = Date.now()): DeliveryView 
     status,
     delivery_attempt: tracked
       ? (row.attemptId ?? NO_ATTEMPT)
-      : `untracked-${row.updatedAt.toISOString()}`,
+      : `${UNTRACKED}${row.updatedAt.toISOString()}`,
     needs_delivery_check: status === 'unconfirmed' && now >= checkAt,
     delivery_check_at: status === 'unconfirmed' && now < checkAt ? new Date(checkAt).toISOString() : null,
   };
