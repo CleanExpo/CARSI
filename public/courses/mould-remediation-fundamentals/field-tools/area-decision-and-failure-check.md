@@ -5,6 +5,8 @@
 
 **Before touching a wet wall or ceiling, meter readings included:** licensed electrician has isolated the power and confirmed it is dead ______
 
+**Before any pin reading, or opening, cutting, drilling or lifting anything:** asbestos check done ______ licensed electrician has isolated and confirmed dead ______
+
 **Before moving anything that may hide growth:** fit-tested P2 respirator, gloves and eye protection on ______
 
 ## Part A — one panel per area
@@ -18,8 +20,6 @@
 Cold-surface check: room ______ °C / ______ %RH → surface ______ °C → surface ______ %RH (over 70 %RH: look harder).
 
 Evidence mixed? Take the more cautious call and record why.
-
-**Before opening, cutting or drilling anything:** asbestos check done ______ licensed electrician has isolated and confirmed dead ______
 
 **Changed call** (new evidence found): area ______ new decision ______ photos ______ client written approval date ______
 

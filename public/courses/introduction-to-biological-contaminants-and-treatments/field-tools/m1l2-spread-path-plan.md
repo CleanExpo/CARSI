@@ -1,6 +1,6 @@
 # Spread and exit path plan
 
-Fill this in before the first bag moves.
+Entry checks come first (see the Entry checks and survey sheet). Fill this in before the first bag moves.
 
 ## Who is here?
 

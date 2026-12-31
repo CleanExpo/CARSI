@@ -8,10 +8,10 @@ Ask: What touched it? Can cleaning reach all of it? How long has it been wet, or
 | | | | | | |
 | | | | | | |
 
-## Before a lining is cut, drilled, lifted, moved or removed
+## Before a lining, carpet or floor covering is cut, drilled, lifted, moved or removed
 
-- [ ] Asbestos result in hand
-- [ ] Power confirmed off to that wall
+- [ ] Asbestos result in hand (underlay, old vinyl and glue included)
+- [ ] Power confirmed off to that area
 - [ ] Pipes and gas lines located
 - [ ] Wall is not carrying load or bracing the house. Unsure? Stop and call a builder.
 

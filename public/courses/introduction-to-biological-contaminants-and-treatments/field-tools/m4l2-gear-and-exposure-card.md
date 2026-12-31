@@ -8,7 +8,9 @@ P2 stops particles. It does not stop gases or vapours.
 
 ## Off, in the change zone, slowly (CARSI order)
 
-Bag each disposable item as it comes off.
+Gear still on: clean the tools, seal and wipe the bags.
+
+Then bag each disposable item as it comes off. A helper in fresh gloves seals the last bag.
 
 1. Wipe boots
 2. Coveralls down and inside out, with the outer gloves

@@ -11,6 +11,8 @@
 
 The standby person does not go in to attempt a rescue.
 
+- [ ] Gear on before anyone goes in: P2 respirator, goggles, waterproof gloves, coveralls and boots, cuts covered
+
 ## History
 
 - What happened, and when? ____________________  Hours wet: ____
@@ -21,7 +23,7 @@ The standby person does not go in to attempt a rescue.
 
 ## Survey: clean to dirty, high to low, outside to inside
 
-| Spot | See | Smell | Meter reading | Visible size (m) | Survey size: add 0.5 m on each open side (m) |
+| Spot | See | Smell | Meter reading (no pins before the asbestos result) | Visible size (m) | Survey size: add 0.5 m on each open side (m) |
 | --- | --- | --- | --- | --- | --- |
 | | | | | | |
 | | | | | | |

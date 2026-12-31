@@ -44,7 +44,7 @@
 <rect x="578" y="118" width="94" height="58" rx="8" fill="#ffffff" stroke="#0b6e4f" stroke-width="1.5" filter="url(#shS)"/>
 <text x="625" y="142" font-size="12" font-weight="700" fill="#1f2933" text-anchor="middle">Checks, waste,</text>
 <text x="625" y="160" font-size="12" fill="#52606d" text-anchor="middle">handover</text>
-<text x="58" y="202" font-size="12" fill="#52606d">In work order, from the first area to handover.</text>
+<text x="58" y="202" font-size="12" fill="#52606d">Clear the power, structure and hazmat holds before any zone is fixed in place.</text>
 <polygon points="46,304 58,295 692,295 680,304" fill="url(#gSlabTopW)" stroke="#52606d" stroke-width="1"/>
 <polygon points="680,310 692,301 692,431 680,440" fill="url(#gSlabSideW)" stroke="#52606d" stroke-width="1"/>
 <rect x="40" y="304" width="640" height="140" rx="8" fill="url(#gWarn)" stroke="#b54708" stroke-width="2" filter="url(#sh)"/>

@@ -39,7 +39,7 @@
           "explanation": "Supply water picks up whatever it crosses. The CARSI rule is to treat it as dirty water."
         },
         {
-          "questionText": "Silt covers a flooded floor and is still wet. When is the best time to remove it?",
+          "questionText": "Entry is cleared and your gear is on. Silt on a flooded floor is still wet. When is the best time to remove it?",
           "options": [
             "Later, once fans dry it",
             "Tomorrow, when it has set",
@@ -49,7 +49,7 @@
           "correctIndex": 3,
           "points": 1,
           "sourceRef": "How it reaches people and clean rooms",
-          "explanation": "Dried silt becomes airborne and is a health risk if breathed in. Move it wet."
+          "explanation": "Dried silt becomes airborne and is a health risk if breathed in. Once entry is cleared and gear is on, move it wet."
         },
         {
           "questionText": "Two exit paths are open. Which one do you choose for bags of sewage-wet carpet?",
@@ -140,12 +140,12 @@
             "Dry it outside in sunlight",
             "Disinfect it and dry it",
             "Leave it and add fans",
-            "Remove it and record it"
+            "Record it, then remove it"
           ],
           "correctIndex": 3,
           "points": 1,
           "sourceRef": "Keep, clean or remove",
-          "explanation": "It is absorbent, was soaked by contaminated water, and cannot be cleaned all the way through."
+          "explanation": "It is absorbent, was soaked by contaminated water, and cannot be cleaned all the way through. Clear power, asbestos and pipes before the lining comes off."
         },
         {
           "questionText": "The owner wants the wet carpet thrown out straight away after a flood. What comes first?",
@@ -158,10 +158,10 @@
           "correctIndex": 1,
           "points": 1,
           "sourceRef": "Keep, clean or remove",
-          "explanation": "Once it is in the skip nobody can inspect it. Record it, get agreement, and suggest the owner asks the insurer."
+          "explanation": "Once it is in the skip nobody can inspect it. Record it, get agreement, and suggest the owner asks the insurer. Before it is lifted, clear the power, and any asbestos in the underlay, old vinyl or glue."
         },
         {
-          "questionText": "Sewage has left a brown film on sound tiles. What is the first step?",
+          "questionText": "Your gear is on and the room is aired. Sewage has left a brown film on sound tiles. What is the first step?",
           "options": [
             "Pour disinfectant over the film",
             "Wash it off with detergent",
@@ -232,7 +232,7 @@
           "correctIndex": 3,
           "points": 1,
           "sourceRef": "Protective gear, clean hands and a bad moment",
-          "explanation": "The airway stays protected while the dirty outer layers come off."
+          "explanation": "Tools are cleaned and bags sealed first. The airway stays protected while the dirty outer layers come off."
         },
         {
           "questionText": "A worker is pricked by a used needle. What is right in the first minutes?",
@@ -344,7 +344,7 @@
           "explanation": "Health New Zealand lists this backup as a sign of a flooded septic tank. Call a plumber or drainlayer."
         },
         {
-          "questionText": "A technician with an uncovered cut is about to lift flood-wet carpet in Townsville. Why stop them?",
+          "questionText": "Power and asbestos are cleared. A technician with an uncovered cut is about to lift flood-wet carpet in Townsville. Why stop them?",
           "options": [
             "Wet carpet can shrink the cut",
             "Carpet dye can hide the cut",
@@ -367,7 +367,7 @@
           "correctIndex": 1,
           "points": 1,
           "sourceRef": "How it reaches people and clean rooms",
-          "explanation": "WorkSafe New Zealand says water blasters put harmful germs into the air. Push it along wet at low pressure."
+          "explanation": "WorkSafe New Zealand says water blasters put harmful germs into the air. Once the power is confirmed off and gear is on, push it along wet at low pressure."
         },
         {
           "questionText": "A stain in a Darwin unit measures 2.0 m by 1.5 m, open on all sides. Using the CARSI 0.5 m rule, what area do you survey?",

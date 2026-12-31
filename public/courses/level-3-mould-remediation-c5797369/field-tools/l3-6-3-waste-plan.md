@@ -8,11 +8,11 @@ Job address: ______________________   Date: ____/____/______   Supervisor: _____
 
 - [ ] Waste streams listed: building waste, Category 3, asbestos (removalist), liquids.
 - [ ] Facility for each stream confirmed, with what it accepts. Date and contact.
-- [ ] Packaging: bag at the work face, goose-neck seal, wipe, double-bag at exit.
+- [ ] Before carpet, underlay or linings are lifted or removed: asbestos result in hand, old vinyl and glue included. Packaging: bag at the work face, goose-neck seal, wipe, double-bag at exit.
 - [ ] Route walked and marked: avoids occupied rooms, food areas and air intakes.
 - [ ] Movement times agreed with the site. Covered trolley. Route cleaned after each movement.
 - [ ] Staging: lockable or covered, away from children, the public and air intakes.
-- [ ] Worker and equipment decontamination steps posted at the chamber.
+- [ ] Decontamination steps posted at the chamber: tools cleaned and bags sealed with protection on, then workers. Last bag sealed by a helper in fresh gloves.
 - [ ] Disposal dockets collected for every load.
 
 Notes:

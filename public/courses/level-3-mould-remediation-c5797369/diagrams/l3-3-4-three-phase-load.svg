@@ -83,6 +83,7 @@
 <rect x="602" y="406" width="14" height="12" fill="url(#gZC)" stroke="#b54708" stroke-width="1"/>
 <text x="622" y="416" font-size="12" fill="#52606d">air mover 1.2 A</text>
 <rect x="24" y="432" width="752" height="46" rx="10" fill="url(#gBlue)" stroke="#1f5f8b" stroke-width="2"/>
-<text x="40" y="460" font-size="12" font-weight="700" fill="#1f2933">91 + 36 + 24 = 151 A, about 50 A a phase, about 34.7 kVA. Stagger the dehumidifier start-up.</text>
+<text x="40" y="451" font-size="12" font-weight="700" fill="#1f2933">91 + 36 + 24 = 151 A, about 50 A a phase, about 34.7 kVA. Stagger the dehumidifier start-up.</text>
+<text x="40" y="469" font-size="12" fill="#1f2933">These machines only: add HEPA vacuums, lights, chamber fans and chargers to the total.</text>
 <text x="776" y="500" font-size="11" fill="#52606d" text-anchor="end">CARSI · Level 3 Mould Remediation · schematic, not to scale</text>
 </svg>

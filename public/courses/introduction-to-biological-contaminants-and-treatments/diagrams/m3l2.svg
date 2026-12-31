@@ -25,6 +25,7 @@
 <rect x="24" y="80" width="224" height="150" rx="10" fill="url(#gBlue)" stroke="#1f5f8b" stroke-width="2" filter="url(#sh)"/>
 <text x="36" y="105" font-size="14" font-weight="700" fill="#1f2933">1. Clean</text>
 <text x="36" y="126" font-size="12" fill="#52606d">Purpose: lift the dirt off</text>
+<text x="36" y="142" font-size="12" font-weight="700" fill="#b42318">Gear on, room aired first</text>
 <text x="36" y="142" font-size="12" fill="#52606d"></text>
 <text x="36" y="158" font-size="12" fill="#52606d">Detergent, high to low,</text>
 <text x="36" y="174" font-size="12" fill="#52606d">clean to dirty, then rinse</text>
@@ -39,6 +40,7 @@
 <rect x="552" y="80" width="224" height="150" rx="10" fill="url(#gGreen)" stroke="#0b6e4f" stroke-width="2" filter="url(#sh)"/>
 <text x="564" y="105" font-size="14" font-weight="700" fill="#1f2933">3. Dry</text>
 <text x="564" y="126" font-size="12" fill="#52606d">Purpose: remove moisture</text>
+<text x="564" y="142" font-size="12" font-weight="700" fill="#b42318">Circuits named by electrician</text>
 <text x="564" y="142" font-size="12" fill="#52606d"></text>
 <text x="564" y="158" font-size="12" fill="#52606d">Air movers and</text>
 <text x="564" y="174" font-size="12" fill="#52606d">dehumidifiers start now</text>

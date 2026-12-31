@@ -198,10 +198,10 @@
           ],
           "correctIndex": 0,
           "points": 1,
-          "explanation": "A thermal camera shows temperature. A cool patch can be a draught or missing insulation, so confirm each suspect with a meter."
+          "explanation": "A thermal camera shows temperature. A cool patch can be a draught or missing insulation, so confirm each suspect with a non-invasive meter once the power is confirmed off."
         },
         {
-          "questionText": "The asbestos and wiring checks are clear. What goes in place before drilling a 25 mm inspection hole into a cavity?",
+          "questionText": "Asbestos, wiring and pipes are cleared. What goes in place before drilling a 25 mm inspection hole into a cavity?",
           "options": [
             "Full containment and an airlock",
             "HEPA capture and a barrier",
@@ -210,7 +210,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "Asbestos and live wiring are checked first. Then, with a fit-tested P2 respirator, gloves and eye protection on, opening up for inspection uses source control: a HEPA nozzle at the cut and a small film barrier. Full containment comes before full opening."
+          "explanation": "Asbestos, live wiring and hidden pipes are cleared first. Then, with a fit-tested P2 respirator, gloves and eye protection on, opening up for inspection uses source control: a HEPA nozzle at the cut and a small film barrier. Full containment comes before full opening."
         },
         {
           "questionText": "A bearer under the wall may be rotten. Who decides what happens to it?",
@@ -318,7 +318,7 @@
           ],
           "correctIndex": 2,
           "points": 1,
-          "explanation": "Air movers blowing across contaminated material spread it. Remove soaked porous materials and clean first, then dry."
+          "explanation": "Air movers blowing across contaminated material spread it. Once entry is cleared, remove soaked porous materials and clean first, then dry."
         },
         {
           "questionText": "What does the Immunisation Handbook recommend for sewage workers?",
@@ -510,7 +510,7 @@
           "explanation": "Connecting temporary supply or a generator is electrical installation work and must be done by a licensed electrician."
         },
         {
-          "questionText": "14 × 6.5 A, 8 × 4.5 A and 20 × 1.2 A. What is the total current?",
+          "questionText": "14 × 6.5 A, 8 × 4.5 A and 20 × 1.2 A. What is the total for these machines?",
           "options": [
             "121 A",
             "187 A",
@@ -777,7 +777,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "Make the area safe and stop that part of the work. Then record it, tell the people who decide and get the change in writing before carrying on."
+          "explanation": "Make the area safe and stop that part of the work. Then record it, tell the people who decide and get the change in writing and re-check asbestos, cables and pipes before carrying on."
         },
         {
           "questionText": "What does 'make safe' mean while you wait for approval of a change?",
@@ -1071,7 +1071,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "A thermal camera shows temperature, not water. Confirm every suspect with a moisture meter."
+          "explanation": "A thermal camera shows temperature, not water. Once the power is confirmed off, confirm every suspect with a non-invasive moisture meter."
         },
         {
           "questionText": "Which date does Queensland use for buildings in its asbestos rules?",
@@ -1098,7 +1098,7 @@
           "explanation": "After licensed removal, an independent person inspects and issues a clearance certificate before the area is reoccupied."
         },
         {
-          "questionText": "What is the safe order on a sewage-affected mould job?",
+          "questionText": "Power, structure and asbestos are cleared on a sewage-affected mould job. What order comes next?",
           "options": [
             "Dry, clean, then remove",
             "Fog, dry, then remove",
@@ -1107,7 +1107,7 @@
           ],
           "correctIndex": 2,
           "points": 1,
-          "explanation": "Remove soaked porous materials, then clean and sanitise, then dry. Drying first spreads contamination."
+          "explanation": "Once entry is cleared, remove soaked porous materials, then clean and sanitise, then dry. Drying first spreads contamination."
         },
         {
           "questionText": "Why keep a spare air scrubber on site?",
@@ -1239,7 +1239,7 @@
           ],
           "correctIndex": 0,
           "points": 1,
-          "explanation": "Make safe and record it, notify, then agree the change in writing before working on the new scope."
+          "explanation": "Make safe and record it, notify, then agree the change in writing and re-check asbestos, cables and pipes before working on the new scope."
         },
         {
           "questionText": "In Australia, a claim is declined or not paid in full and the customer asks for the expert reports relied on. How fast must they be given?",
@@ -1275,7 +1275,7 @@
           ],
           "correctIndex": 0,
           "points": 1,
-          "explanation": "A bulk sample is a piece of the material itself, so the lab can see whether growth is inside it. Air and dust samples show what is in the air or has settled."
+          "explanation": "A bulk sample is a piece of the material itself, so the lab can see whether growth is inside it. The asbestos check comes first. Air and dust samples show what is in the air or has settled."
         },
         {
           "questionText": "On a Level 3 job, a technician reports a tingle from an extension lead. What is the right first view?",

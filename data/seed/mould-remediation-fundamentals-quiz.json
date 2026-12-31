@@ -69,7 +69,7 @@
           ],
           "correctIndex": 0,
           "points": 1,
-          "explanation": "SafeWork NSW: if the underlying water, moisture or ventilation problem is not fixed, the mould problem will return."
+          "explanation": "SafeWork NSW: if the underlying water, moisture or ventilation problem is not fixed, the mould problem will return. The asbestos result comes first, and containment goes up before a mouldy wall is opened."
         },
         {
           "questionText": "A 17.28 m³ containment has a scrubber delivering 400 m³/h. About how many air changes per hour is that?",
@@ -174,7 +174,7 @@
           ],
           "correctIndex": 3,
           "points": 1,
-          "explanation": "SafeWork NSW advises discarding porous materials that cannot readily be cleaned, have been wet for more than 48 hours or show visible growth."
+          "explanation": "SafeWork NSW advises discarding porous materials that cannot readily be cleaned, have been wet for more than 48 hours or show visible growth. Before it is touched: power confirmed off, asbestos result in hand, containment up."
         },
         {
           "questionText": "Why does running air movers across visible growth before containment cause callbacks?",
@@ -384,7 +384,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "2.0 + 4.5 = 6.5 A at 230 V, about 1,500 VA, under the 10 A GPO rating, with the circuit on an RCD. Criterion 2 wants the amps per circuit shown."
+          "explanation": "2.0 + 4.5 = 6.5 A at 230 V, about 1,500 VA, under the 10 A GPO rating, with the circuit on an RCD. Add the HEPA vacuum and anything else on that circuit. Criterion 2 wants the amps per circuit shown."
         },
         {
           "questionText": "Ben's log reads about 13.1 g/kg at the dehumidifier inlet and 9.9 g/kg at the outlet. What drop does he record?",
@@ -441,7 +441,7 @@
           ],
           "correctIndex": 2,
           "points": 1,
-          "explanation": "Verification comes before the containment comes down: the cause is fixed, the area is visibly clean, materials are at the dry reference and the air is normal for the house, meaning its temperature and moisture match the unaffected rooms. Payment and run-hours prove nothing about the result."
+          "explanation": "Verification comes before the containment comes down: the cause is fixed, the area is visibly clean, materials are at the dry reference and the air is normal for the house, meaning its temperature and moisture match the unaffected rooms. The written independent result is in hand too. Payment and run-hours prove nothing about the result."
         },
         {
           "questionText": "On a shared New Zealand site, what does HSWA expect of each business?",
@@ -537,7 +537,7 @@
           ],
           "correctIndex": 3,
           "points": 1,
-          "explanation": "SafeWork NSW advises discarding porous materials wet for more than 48 hours or with visible growth."
+          "explanation": "SafeWork NSW advises discarding porous materials wet for more than 48 hours or with visible growth. Before it is touched: power confirmed off, asbestos result in hand, containment up."
         },
         {
           "questionText": "Which is a common reason mould appears in a clean room after a job?",
@@ -657,7 +657,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "1.8 + 4.5 = 6.3 A, about 1,450 VA at 230 V, under the 10 A GPO. Check what else shares the circuit and use an RCD."
+          "explanation": "1.8 + 4.5 = 6.3 A, about 1,450 VA at 230 V, under the 10 A GPO. Add the HEPA vacuum and anything else on the circuit, and use an RCD."
         },
         {
           "questionText": "A remediation is $1,950.00 excluding GST. What is the total including GST in AUD?",

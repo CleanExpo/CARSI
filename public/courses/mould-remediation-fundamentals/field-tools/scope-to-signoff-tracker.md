@@ -10,7 +10,7 @@ Total visible growth: ______ m² Size band (WorkSafe Queensland): under 1 m² / 
 | Stage | Date | Decision made | Evidence held (item no.) | Level 2 lesson it applies |
 | --- | --- | --- | --- | --- |
 | First visit and scope (wet wall or ceiling: licensed electrician has isolated the power and confirmed it dead) | | | | 2.1 The inspection route and finding the water |
-| Moisture map from a dry reference | | | | 2.2 Moisture readings, dry references and the drying goal |
+| Moisture map from a dry reference (no pins until the asbestos result is in hand) | | | | 2.2 Moisture readings, dry references and the drying goal |
 | Scope and work plan | | | | 2.3 Writing the scope and work plan |
 | Asbestos result received before anything is cut, drilled, lifted or opened | | | | 1.3 Health risks and when to stop |
 | PPE: AS/NZS 1716 respirator, fit-test date, fit check | | | | 3.3 Respirators and PPE |

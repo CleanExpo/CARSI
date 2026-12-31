@@ -378,7 +378,7 @@
       "lessonTitle": "Module 1: Course Objectives & How This Training Works",
       "moduleTitle": "Module 1: Course Objectives & How This Training Works",
       "title": "Welcome — CARSI Mould Remediation Practitioner",
-      "script": "Welcome to the CARSI Mould Remediation Practitioner course. Mould is a familiar problem on Australian and New Zealand restoration jobs, and a professional result depends on working to a clear sequence rather than simply cleaning what you can see. Over the coming modules you'll learn to understand mould biology and its health considerations, assess a site as Condition 1, 2 or 3, set up containment and engineering controls, follow the correct remediation sequence, match PPE to the condition you're working in, and verify and document the outcome. This training leads to the CARSI Mould Remediation Practitioner designation. By the end you'll be ready to remediate mould methodically and prove the area is returned to a clean condition. Let's begin.",
+      "script": "Welcome to the CARSI Mould Remediation Practitioner course. Mould is a familiar problem on Australian and New Zealand restoration jobs, and a professional result depends on working to a clear sequence rather than simply cleaning what you can see. You complete Level 2 first. Then, over three modules of case studies, you'll apply it to whole jobs: planning from scope to sign-off, making the calls on site, and writing the job file. A fourth module holds the practical task and the final exam. This training leads to the CARSI Mould Remediation Practitioner designation. By the end you'll be ready to remediate mould methodically and prove the area is returned to a clean condition. Let's begin.",
       "format": "course-intro",
       "durationSeconds": 50,
       "avatarId": null,
@@ -386,7 +386,7 @@
       "locale": "en-AU",
       "captions": true,
       "visualDirection": "Presenter to camera, CARSI slate background; lower-third with course title on the opening line.",
-      "authorNote": "Biology/health M2; Condition 1/2/3 assessment M3; containment/engineering controls M4; remediation sequence M5; PPE by condition M6; verification + documentation M7 (verified-to-Condition-1 from sample). Approved-for-IICRC-CECs line + designation from short. No standards-content claims. en-AU."
+      "authorNote": "Case studies M1 to M3; practical task and final exam M4. Approved-for-IICRC-CECs line + designation from short. No standards-content claims. en-AU."
     },
     {
       "courseSlug": "structural-drying-fundamentals",

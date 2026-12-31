@@ -14,7 +14,7 @@ Job address: ______________________   Date: ____/____/______   Supervisor: _____
 - [ ] If children are present: separate outside entry, solid barriers, negative pressure, no shared air-conditioning.
 - [ ] Waste route children never use, at times they are not moving through.
 - [ ] Cleaning of rooms and play areas used by the waste route, including toys and soft furnishings if requested.
-- [ ] Childcare centre or school: asbestos register read before any work. No register for an older building: a competent person inspects first (Lesson 2.3).
+- [ ] Childcare centre or school: asbestos register read before any work. No register for an older building: a competent person inspects first (Lesson 2.3). Before a wall is opened: cables and pipes found and isolated by the right trade.
 - [ ] School: contractor requirements met. School or childcare: need for working with children checks confirmed before starting.
 - [ ] Families informed by the service, not by the crew.
 
