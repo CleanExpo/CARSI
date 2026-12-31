@@ -292,6 +292,9 @@ expect(
   ]) {
     expect(`decision: one with ${name} excuses nothing`, refused(changes));
   }
+  const newer = { ...decision, approvals: [{ ...first, expiresAt: '2027-01-12' }] };
+  const both = (...decisions) => decidedCourses(late, { decisions }, now).decided.has('course-x');
+  expect('decision: one replaced by a later one excuses nothing', !both(decision, newer) && both(newer, decision));
   expect('decision: a course can be taken off the register', !refused({ approvals: [] }, now, { approvals: [] }));
   const missing = reg(second, [first, between]);
   const { decided } = decidedCourses(missing, { decisions: [{ ...decision, approvals: [first, between, second] }] }, now);

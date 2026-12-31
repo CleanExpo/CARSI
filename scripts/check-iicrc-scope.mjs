@@ -169,7 +169,7 @@ const ASSESSMENT_LEARNER = new Set(['title', 'instructions', 'criteria']);
 const ASSESSMENT_INTERNAL = new Set(['id', 'isPublished', 'passThreshold']);
 /** data/seed JSON files that are registries, not course files. */
 const SEED_REGISTRIES = new Set([
-  'data/seed/courses-catalog.json', 'data/seed/cec-approvals.json', 'data/seed/cec-professional-assignments.json',
+  'data/seed/courses-catalog.json', 'data/seed/cec-approvals.json', 'data/seed/cec-approval-decisions.json', 'data/seed/cec-professional-assignments.json',
   'data/seed/designations.json', 'data/seed/source-registry.json', 'data/seed/ccw-products.json',
 ]);
 const PUBLIC_TEXT = /\.(md|svg|html?|txt|json|vtt|srt|csv|xml)$/i;

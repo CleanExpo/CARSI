@@ -133,6 +133,10 @@ pull request as the correction:
 - `approvals`: every approval the course is to hold afterwards, oldest first, each with `approvedHours`,
   `approvedAt`, `expiresAt` and `iicrcReference`.
 
+Add it at the end of the list: only a course's last decision counts. Changing the start, hours or
+reference of an approval on the original list also removes the credit it gives certificates from before
+it began, so say so when asking Phill. Changing only its end does not.
+
 It allows exactly that result, for 14 days, and the check prints a warning that names the course. Phill
 reads it before merging. An agent never writes one without Phill's own words.
 

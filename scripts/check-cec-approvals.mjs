@@ -281,7 +281,8 @@ const DECISION_DAYS = 14;
 
 /**
  * The courses whose approvals are exactly what a recorded decision says they must be. A decision lists
- * every approval the course is to hold, so it excuses that one result and nothing else.
+ * every approval the course is to hold, so it excuses that one result and nothing else. New ones go at
+ * the end of the list.
  */
 export function decidedCourses(registry, file, now = new Date()) {
   const errors = [];
@@ -291,6 +292,8 @@ export function decidedCourses(registry, file, now = new Date()) {
     return { decided, errors: ['cec-approval-decisions.json must hold a "decisions" list.'] };
   }
   const next = bySlug(registry);
+  /** The last decision for each course. An earlier one was replaced by it, so it excuses nothing. */
+  const latest = new Map();
   list.forEach((d, i) => {
     const text = (value) => typeof value === 'string' && value.trim() !== '';
     if (
@@ -304,15 +307,18 @@ export function decidedCourses(registry, file, now = new Date()) {
       );
       return;
     }
+    latest.set(slugKey(d.slug), d);
+  });
+  for (const [slug, d] of latest) {
     // Brisbane's day starts before the same day does in UTC.
     const age = now.getTime() - Date.parse(d.decidedOn);
-    if (age < -DAY || age > DECISION_DAYS * DAY) return;
-    const windows = recordedWindows(next.get(slugKey(d.slug)));
+    if (age < -DAY || age > DECISION_DAYS * DAY) continue;
+    const windows = recordedWindows(next.get(slug));
     const same = (w, o) => isRecord(o) && sameApproval(w, o) && w.expiresAt === o.expiresAt;
     if (windows.length === d.approvals.length && windows.every((w, n) => same(w, d.approvals[n]))) {
-      decided.add(slugKey(d.slug));
+      decided.add(slug);
     }
-  });
+  }
   return { decided, errors };
 }
 
