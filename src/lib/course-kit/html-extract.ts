@@ -195,7 +195,7 @@ function dropBetween(html: string, open: RegExp, close: (opened: string) => stri
 /** How many columns or rows a cell covers, kept small because the page author chooses it. */
 function span(tag: Tag, name: string): number {
   const value = Number(tag.attributes.find((a) => a.name === name)?.value);
-  return Number.isInteger(value) && value > 1 ? Math.min(value, 50) : 1;
+  return Number.isInteger(value) && value > 1 ? Math.min(value, 12) : 1;
 }
 
 /**
