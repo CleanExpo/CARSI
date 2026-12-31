@@ -1,3 +1,5 @@
+import { sessionEndsAt } from '@/lib/coaching-portal/session-time';
+
 /** Parse coach-written decisions from a completed session (stored as JSON string array). */
 export function parseSessionDecisions(decisionsJson: string | null | undefined): string[] {
   if (!decisionsJson?.trim()) return [];
@@ -48,11 +50,12 @@ export function buildSessionReceiptView(row: {
 }
 
 export function isPastSession(
-  row: { scheduledAt: string; status: string },
+  row: { scheduledAt: string; status: string; durationMinutes?: number },
   now: Date = new Date()
 ): boolean {
   if (row.status === 'completed') return true;
   // A cancelled session never happened, so it has no receipt.
   if (row.status === 'cancelled') return false;
-  return new Date(row.scheduledAt).getTime() < now.getTime();
+  // Still running counts as upcoming, so it is never shown as a past session mid-call.
+  return sessionEndsAt({ durationMinutes: 0, ...row }) < now.getTime();
 }

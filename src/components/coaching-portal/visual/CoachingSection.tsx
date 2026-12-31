@@ -6,7 +6,7 @@ export function CoachingSection({
   id,
   title,
   children,
-  className = '',
+  className = 'mt-4',
   testId,
 }: {
   id?: string;
