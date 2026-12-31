@@ -3,7 +3,7 @@
   "status": "draft",
   "courseSlug": "introduction-to-safety-procedures-for-water-damage-work",
   "disclaimer": "Educational assessment. This is a CARSI course and a CARSI credential, written as original Australian training.",
-  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026). Founder to review before wiring live.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026, with later safety corrections that go live only when their database files are run). Founder to review before wiring live.",
   "quizzes": [
     {
       "quizId": "8f05827b-f869-4ad4-94ab-ec2a55868311",
@@ -38,8 +38,8 @@
           "correctIndex": 1,
           "points": 1,
           "sourceRef": "M1 — Module 1: Assessing Hazards",
-          "sourceQuote": "Any subfloor space that has been flooded must be treated as a confined space. A competent person with calibrated gas detection equipment must test the air from outside before anyone enters. A good reading is not enough on its own: a licensed electrician must confirm in writing that the power is off and that any solar panels and batteries are safe, and entry also needs a written permit, trained people, a rescue plan and a standby person outside.",
-          "explanation": "Treat a flooded subfloor as a confined space. A competent person with calibrated gas detection equipment tests the air from outside before anyone enters. Low oxygen and toxic gas may give no warning. Air testing is not the only step: a licensed electrician must confirm in writing that the power is off and that any solar panels and batteries are safe, and confined space entry also needs a written permit, trained people, a rescue plan and a standby person outside."
+          "sourceQuote": "Any subfloor space that has been flooded must be treated as a confined space. A competent person with calibrated gas detection equipment must test the air from outside before anyone enters. A good reading is not enough on its own: a competent person must rule out asbestos, a licensed electrician must confirm in writing that the power is off and that any solar panels and batteries are safe, and entry also needs a written permit, trained people, a rescue plan and a standby person outside.",
+          "explanation": "Treat a flooded subfloor as a confined space. A competent person with calibrated gas detection equipment tests the air from outside before anyone enters. Low oxygen and toxic gas may give no warning. Air testing is not the only step: a competent person must rule out asbestos, a licensed electrician must confirm in writing that the power is off and that any solar panels and batteries are safe, and confined space entry also needs a written permit, trained people, a rescue plan and a standby person outside."
         },
         {
           "questionText": "A splash of Category 3 water hits your face while you are working. What does the lesson say to do first?",
@@ -98,7 +98,7 @@
           "explanation": "Truck-mounted extractors and industrial air movers both exceed 85 decibels, so hearing protection goes on from engine start, not when the noise seems loud enough to matter."
         },
         {
-          "questionText": "Before plugging in an air mover or dehumidifier, what do you do with the RCD?",
+          "questionText": "Before plugging in an air mover or dehumidifier, what do you do with your own portable RCD?",
           "options": [
             "Check it carries a current tag",
             "Inspect the lead for cracked insulation",
@@ -109,7 +109,7 @@
           "points": 1,
           "sourceRef": "M4 — Module 4: Equipment Safety",
           "sourceQuote": "Before you plug in a single air mover or dehumidifier, you press the test button on your own portable RCD and confirm it trips and resets correctly.",
-          "explanation": "Press the test button and confirm the RCD trips and resets correctly before any equipment is plugged in. If it does not trip, it does not go on the job."
+          "explanation": "Press the test button on your own portable RCD and confirm it trips and resets correctly before any equipment is plugged in. Never do this with a safety switch on a switchboard. If it does not trip, it does not go on the job."
         },
         {
           "questionText": "How do you position a truck-mounted extractor vehicle at a job?",

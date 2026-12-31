@@ -23,7 +23,7 @@ BEGIN
   CREATE TEMP TABLE lesson_wording ON COMMIT DROP AS
     SELECT * FROM (VALUES
       ('S7-1', 'introduction-to-safety-procedures-for-water-damage-work',
-       $t$The job you should now be able to recognise and plan for is a Category 3 sewage loss in a residential subfloor. This course does not qualify you to enter a confined space. Only trained people go in, under a written permit, after a licensed electrician has confirmed in writing that the power is off and that any solar panels and batteries are safe, and the air has been tested from outside, with a rescue plan and a standby person outside. A sewage loss in a subfloor is one of the highest-risk scenarios in the industry.$t$,
+       $t$The job you should now be able to recognise and plan for is a Category 3 sewage loss in a residential subfloor. This course does not qualify you to enter a confined space. Only trained people go in, under a written permit, after a competent person has ruled out asbestos, a licensed electrician has confirmed in writing that the power is off and that any solar panels and batteries are safe, and the air has been tested from outside by a competent person, with a rescue plan and a standby person outside. A sewage loss in a subfloor is one of the highest-risk scenarios in the industry.$t$,
        $t$The job you should now be able to handle is a Category 3 sewage loss in a residential subfloor. That is one of the highest-risk scenarios in the industry.$t$),
       ('S7-2', 'introduction-to-safety-procedures-for-water-damage-work',
        $t$have a competent person test the air from outside before anyone goes under the floor,$t$,

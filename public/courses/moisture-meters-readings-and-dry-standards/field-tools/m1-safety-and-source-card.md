@@ -5,9 +5,9 @@
 
 ## 1. Before the first reading: safety checklist
 
-- [ ] Power to the wet area confirmed safe by the site supervisor (an assessment alone is not enough; no confirmation, no readings): __________
+- [ ] Power to the wet area confirmed off by a licensed electrician, and any solar panels and batteries confirmed safe (a supervisor's word or an assessment alone is not enough; no confirmation, no readings): __________
 - [ ] Pins stay well away from GPOs, switches, light fittings and the vertical and horizontal lines where cables and pipes usually run.
-- [ ] Pinless scan first on walls; pins only where I have checked what is behind the surface.
+- [ ] Pinless scan first on walls; pins only once the asbestos, cable, pipe and power checks are clear.
 - [ ] Asbestos ruled out by a competent person before pins or drills go into any lining, floor covering or adhesive that could contain asbestos. Treat any building built or renovated before 31 December 2003 (New Zealand: 1 January 2000) as possibly containing asbestos. Until then, pinless only.
 - [ ] Subfloor or roof space: nobody enters until asbestos is ruled out, a licensed electrician confirms the power is off and any solar panels and batteries are safe, a competent person clears the entry and a standby person is outside. The standby person does not go in to attempt a rescue. A confined space also needs a permit, air testing from outside, trained people and a rescue plan.
 - [ ] Hands dry. Meter and charger never tested with wet hands.

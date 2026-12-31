@@ -171,15 +171,16 @@ expect(
   [seeded?.options, seeded?.explanation, seeded?.correctIndex],
   [question.to.options, newWhy, 1]
 );
-// File 33 later adds the solar and battery clause to this passage, so the seed quotes the lesson as 33 leaves it.
-const later = read('33-lesson-corrections-set-7b').match(
-  /\('S8-46', '([a-z0-9-]+)',\s*\$t\$([\s\S]*?)\$t\$,\s*\$t\$([\s\S]*?)\$t\$\)/
-);
 const passage = six.find((r) => r.ref === 'W1').to;
+expect('the question quotes the corrected lesson', passage, seeded?.sourceQuote);
 expect(
-  'the question quotes the corrected lesson',
-  [later?.[1], passage.split(later?.[2]).length - 1, passage.replace(later?.[2], () => later?.[3])],
-  [SAFETY, 1, seeded?.sourceQuote]
+  'no later file changes the passage the question quotes',
+  ['31-lesson-corrections-set-7a', '33-lesson-corrections-set-7b'].filter((name) =>
+    [...read(name).matchAll(/\('S\d-\d+', '[a-z0-9-]+',\s*\$t\$([\s\S]*?)\$t\$,/g)].some(
+      ([, from]) => passage.includes(from) || from.includes(passage)
+    )
+  ),
+  []
 );
 
 // The wording was approved as it stands. A later edit to both a file and its undo would pass every check above.
@@ -191,7 +192,7 @@ const approved = (sql) =>
 expect(
   'the approved wording is unchanged',
   [23, 25, 27].map((n) => approved(files[n])),
-  ['7a2f329ef186e9e5', '64d3d4b8876e3a15', '6848c534f8db026c']
+  ['0d125a123e53a53a', '64d3d4b8876e3a15', '460be077f284507e']
 );
 
 const slugs = [...new Set([...Object.keys(TARGETS), SAFETY])];

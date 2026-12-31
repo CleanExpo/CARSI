@@ -56,7 +56,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "Once power is confirmed safe, pinless mode scans without piercing anything you have not checked, and you move off the GPO and its service lines before confirming with pins. Pins first risks hitting a cable or pipe."
+          "explanation": "Once a licensed electrician has confirmed the power is off, pinless mode scans without piercing anything. Move off the GPO and its service lines, and use pins only once the asbestos, cable, pipe and power checks are clear. Pins first risks hitting a cable or pipe."
         },
         {
           "questionText": "On a contaminated job, which area do you test first so you do not spread contamination?",

@@ -3,7 +3,7 @@
   "status": "draft",
   "courseSlug": "introduction-to-advanced-drying-equipment-and-methods",
   "disclaimer": "Educational assessment. This is a CARSI course and a CARSI credential, written as original Australian training.",
-  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026). Founder to review before wiring live.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026, with later safety corrections that go live only when their database files are run). Founder to review before wiring live.",
   "quizzes": [
     {
       "quizId": "10fbeb1a-6208-47a5-b163-2e27a2854e65",
@@ -98,7 +98,7 @@
           "explanation": "You compare specific humidity readings inside and outside; how dry the air feels is not a reliable guide."
         },
         {
-          "questionText": "You are about to push a pin meter into a gypsum wall. What must you confirm first?",
+          "questionText": "The asbestos, cable, pipe and power checks are clear, and you are about to push a pin meter into a gypsum wall. What must you confirm about the meter?",
           "options": [
             "Wood setting stays selected always",
             "Probe tips are freshly polished",
@@ -122,7 +122,7 @@
           "correctIndex": 1,
           "points": 1,
           "sourceRef": "M4 \u2014 Module 4: Monitoring Equipment",
-          "sourceQuote": "Before you tell the owner the whole subfloor is saturated, you confirm with a pin meter through a grout joint or a small test hole, but only once the asbestos, cable, pipe and power checks are clear. The asbestos check must cover the floor, including any adhesive and backing.",
+          "sourceQuote": "Before you tell the owner the whole subfloor is saturated, you confirm with a pin meter through a grout joint or a small test hole, but only once a competent person has ruled out asbestos in the floor, including any adhesive and backing, and any hidden cables and pipes have been located. If the floor is wet, a licensed electrician must also have confirmed that the power there is off. If the building has solar panels or a battery, a licensed electrician must also have said it is safe, even if everything is dry.",
           "explanation": "Conductive materials can throw a non-invasive meter. Once the asbestos, cable, pipe and power checks are clear, a pin meter confirms whether the material is actually wet."
         },
         {

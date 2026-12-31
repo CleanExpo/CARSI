@@ -3,7 +3,7 @@
   "status": "draft",
   "courseSlug": "introduction-to-water-damage-restoration",
   "disclaimer": "Educational assessment. This is a CARSI course and a CARSI credential, written as original Australian training.",
-  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026). Founder to review before wiring live.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026, with later safety corrections that go live only when their database files are run). Founder to review before wiring live.",
   "quizzes": [
     {
       "quizId": "8a37395f-8688-419b-a124-aa13dcf057bd",
@@ -37,8 +37,8 @@
           "correctIndex": 0,
           "points": 1,
           "sourceRef": "M1 — Module 1: Health and Safety",
-          "sourceQuote": "Before I go in there, I need a licensed electrician to confirm the power is off and any solar panels and batteries are safe, the space assessed by a competent person, a SWMS and a trained standby person outside. If it is a confined space, I also need a written entry permit, the air tested from outside and a rescue plan.",
-          "explanation": "Before anyone goes in, a licensed electrician confirms the power is off and any solar panels and batteries are safe, the space is assessed, a safe work method statement is completed and a trained standby person is outside. A confined space also needs a written entry permit, air testing done from outside and a rescue plan."
+          "sourceQuote": "Before I go in there, I need a licensed electrician to confirm the power is off and any solar panels and batteries are safe, a competent person to rule out asbestos and assess the space, a SWMS and a trained standby person outside. If it is a confined space, I also need a written entry permit, the air tested from outside and a rescue plan.",
+          "explanation": "Before anyone goes in, a licensed electrician confirms the power is off and any solar panels and batteries are safe, a competent person rules out asbestos and assesses the space, a safe work method statement is completed and a trained standby person is outside. A confined space also needs a written entry permit, air testing done from outside and a rescue plan."
         },
         {
           "questionText": "What must you confirm before beginning extraction or drying?",

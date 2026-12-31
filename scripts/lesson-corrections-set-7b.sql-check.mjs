@@ -14,13 +14,13 @@ const undo = read('34-revert-lesson-corrections-set-7b');
 // Written out here, not read from the SQL, so a passage aimed at the wrong course cannot pass.
 const TARGETS = {
   'introduction-to-advanced-drying-equipment-and-methods': [1, 2, 3, 4, 5, 6, 7, 8, 9, 11],
-  'introduction-to-applied-structural-drying': [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24],
+  'introduction-to-applied-structural-drying': [13, 14, 15, 16, 17, 19, 20, 21, 22, 24],
   'introduction-to-basic-carpet-cleaning-and-drying': [28, 29, 30, 31],
   'introduction-to-odour-control-and-removal-techniques': [
     32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43,
   ],
   'introduction-to-safety-procedures-for-water-damage-work': [
-    44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57,
+    44, 45, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57,
   ],
   'introduction-to-structural-drying-concepts': [60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70],
   'introduction-to-using-personal-protective-equipment': [71, 72, 73, 74, 75, 76, 77, 78, 79],
@@ -78,7 +78,7 @@ expect(
     .sort()
 );
 expect(
-  '33 names the twelve quiz questions',
+  '33 names the fifteen quiz questions',
   asked.map((q) => q.ref),
   [
     'S8-Q12',
@@ -93,6 +93,9 @@ expect(
     'S8-Q101',
     'S8-Q128',
     'S8-Q141',
+    'S8-Q201',
+    'S8-Q202',
+    'S8-Q203',
   ]
 );
 expect(
@@ -162,7 +165,7 @@ expect(
     .update(JSON.stringify([rows, asked]))
     .digest('hex')
     .slice(0, 16),
-  '53b711caeabc3963'
+  'b7bf1502d54f5e99'
 );
 
 const uuid = (n) => `10000000-0000-4000-8000-${String(n).padStart(12, '0')}`;

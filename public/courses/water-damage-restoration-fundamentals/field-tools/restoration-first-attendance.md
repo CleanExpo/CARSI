@@ -5,7 +5,7 @@
 
 ## The first hour on site — in order
 
-1. **Make it safe.** Stop at the threshold. Look for electrical, structural, biological, slip and chemical hazards before entering. Keep people out of wet areas until the 230 V supply is off and a licensed electrician has confirmed it. Use the switches on the front of a switchboard only if you are trained and authorised, you can reach it dry-footed, water has had no chance of getting into it, no storm is close, and you meet every other condition in the lesson. Otherwise, leave it to a licensed electrician. Run your own gear through an RCD (safety switch) on tested-and-tagged leads.
+1. **Make it safe.** Stop at the threshold. Look for electrical, structural, biological, slip and chemical hazards before entering. Keep people out of wet areas until the 230 V supply is off and a licensed electrician has confirmed it. Use the switches on the front of a switchboard only if you are trained and authorised, you can reach it dry-footed, water has had no chance of getting into it, no storm is close, there has been no earthquake or structural damage, it does not feed medical equipment, and you meet every other condition in the lesson. Otherwise, leave it to a licensed electrician. Run your own gear through an RCD (safety switch) on tested-and-tagged leads.
 2. **Identify the water.** Source, category (1 clean / 2 grey / 3 black) and likely class. When unsure, treat as the worse category and reassess.
 3. **Size the loss.** Measure and record the affected floor area in **m²** (length × width per area, then add). Note wall wicking height in **mm**.
 4. **Record the air.** Thermo-hygrometer reading on arrival: **°C** and **%RH**. This is the baseline for every later drying decision.

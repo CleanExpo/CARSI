@@ -64,16 +64,29 @@ expect(
   rows.filter((r) => r.to.startsWith('If you can hear thunder or see lightning')).map((r) => r.ref),
   ['SB1', 'SB2', 'SB3', 'SB4']
 );
-const trip = rows.find((r) => r.ref === 'SB2').to;
+const board = rows.filter((r) => ['SB1', 'SB2', 'SB3', 'SB4'].includes(r.ref)).map((r) => r.to);
 expect(
-  'a tripped breaker is checked for water before anything is unplugged',
-  trip.indexOf('if water may be the cause') > 0 &&
-    trip.indexOf('if water may be the cause') < trip.indexOf('Unplug your machines')
+  'nobody resets a tripped breaker, and nobody unplugs anything after a trip',
+  board.map((t) => [
+    /Never reset a tripped circuit breaker on a switchboard\.|Never reset it yourself/.test(t),
+    /reset the breaker|Unplug your machines|Never reset [^.,]* if /.test(t),
+  ]),
+  [1, 2, 3, 4].map(() => [true, false])
+);
+expect(
+  'each passage says who can use the front of the board, and stops for an earthquake',
+  board.map((t) => [
+    t.includes('The same applies after an earthquake, or if the building has structural damage.'),
+    t.includes(
+      'your hands and footwear are dry, and you can reach the board without going through'
+    ),
+  ]),
+  [1, 2, 3, 4].map(() => [true, true])
 );
 expect(
   'the approved wording is unchanged',
   createHash('sha256').update(JSON.stringify(rows)).digest('hex').slice(0, 16),
-  'a4352d9e77475b43'
+  '0c38f0fd1b4388aa'
 );
 
 const explanation = (sql, word) => sql.match(new RegExp(`${word} \\$t\\$([\\s\\S]*?)\\$t\\$`))?.[1];
