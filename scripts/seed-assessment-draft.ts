@@ -35,7 +35,7 @@ import { isAbsolute, join } from 'node:path';
 
 import { prisma } from '../src/lib/prisma';
 import { writeQuizQuestions } from '../src/lib/lms/quiz-explanation-carry';
-import { requireOldCreditEnded } from './lib/old-credit-hold.mjs';
+import { requireIdsInCourse, requireOldCreditEnded } from './lib/old-credit-hold.mjs';
 
 type QuizQuestion = {
   questionText: string;
@@ -161,6 +161,13 @@ async function main() {
   // Every file is read first, so one held or unreadable file stops the run before any write.
   const files = resolveTargetFiles().map((path) => ({ path, parsed: readQuizzesFile(path) }));
   requireOldCreditEnded(files.map((f) => f.parsed.courseSlug));
+  await requireIdsInCourse(
+    prisma,
+    files.map((f) => ({
+      slug: f.parsed.courseSlug,
+      quizIds: f.parsed.quizzes.map((q) => q.quizId),
+    }))
+  );
   let totalSeeded = 0;
   for (const { path, parsed } of files) {
     totalSeeded += await seedFile(path, parsed);

@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 
 import { prisma } from '../src/lib/prisma';
 import { writeQuizQuestions } from '../src/lib/lms/quiz-explanation-carry';
-import { requireOldCreditEnded } from './lib/old-credit-hold.mjs';
+import { requireIdsInCourse, requireOldCreditEnded } from './lib/old-credit-hold.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const QUIZZES_PATH = join(__dirname, '..', 'data', 'seed', 'floor-care-quizzes.json');
@@ -62,6 +62,9 @@ async function main() {
   }
 
   requireOldCreditEnded([parsed.courseSlug]);
+  await requireIdsInCourse(prisma, [
+    { slug: parsed.courseSlug, quizIds: parsed.quizzes.map((q) => q.quizId) },
+  ]);
 
   const course = await prisma.lmsCourse.findUnique({
     where: { slug: parsed.courseSlug },

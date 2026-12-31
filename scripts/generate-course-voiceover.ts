@@ -49,7 +49,7 @@ import {
   type LessonAudioResource,
   type VoiceBriefsFile,
 } from '../src/lib/voice/course-voice-briefs-types';
-import { requireOldCreditEnded } from './lib/old-credit-hold.mjs';
+import { requireIdsInCourse, requireOldCreditEnded } from './lib/old-credit-hold.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CATALOG_PATH = join(__dirname, '..', 'data', 'seed', 'courses-catalog.json');
@@ -426,6 +426,13 @@ async function generate(timestamp: string): Promise<void> {
   }
   if (persist !== 'seed' && !process.env.DATABASE_URL?.trim()) {
     throw new Error(`--persist=${persist} requires DATABASE_URL.`);
+  }
+  if (persist !== 'seed') {
+    // Before any paid voice: the brief's course must be the one its lesson is in.
+    await requireIdsInCourse(
+      await getPrisma(),
+      queue.map((b) => ({ slug: b.courseSlug, lessonIds: [b.lessonId] }))
+    );
   }
   if (!(await confirmSpend(queue.length))) return;
 

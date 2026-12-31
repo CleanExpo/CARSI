@@ -236,7 +236,14 @@ class Plan(Case):
                 with self.subTest(end=end, step=step):
                     self.refused(step, "old-credit")
         self.assertEqual(self.calls(), [])
-        for approvals in (entry("2020-01-03"), entry("2999-01-03", "approved"), []):
+        for odd in ({}, "soon", [None], ["2020-01-03"]):
+            held = [{"slug": SLUG, "status": "not_submitted", "priorPeriods": odd}]
+            self.assertTrue(cl.old_credit_holds({"approvals": held}, SLUG), odd)
+        for start in ("2998-01-01", "", None, "2020-1-3"):  # an approval that has not started
+            future = [{**entry("2999-01-03", "approved")[0], "approvedAt": start}]
+            self.assertTrue(cl.old_credit_holds({"approvals": future}, SLUG), start)
+        started = [{**entry("2999-01-03", "approved")[0], "approvedAt": "2020-01-03"}]
+        for approvals in (entry("2020-01-03"), started, []):
             self.write([COURSE], approvals=approvals)
             self.assertEqual(self.run_step("plan"), 0, self.log)
 

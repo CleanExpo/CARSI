@@ -25,6 +25,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { prisma } from '../src/lib/prisma';
+import { requireIdsInCourse } from './lib/old-credit-hold.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_PATH = join(__dirname, '..', 'data', 'seed', 'ccw-truckmount-assessment.json');
@@ -90,6 +91,8 @@ async function main() {
         `"npm run db:seed-courses -- --slug=${courseSlug} --apply" first.`
     );
   }
+
+  await requireIdsInCourse(prisma, [{ slug: courseSlug, assessmentIds: [assessment.id] }]);
 
   await prisma.lmsPracticalAssessment.upsert({
     where: { id: assessment.id },

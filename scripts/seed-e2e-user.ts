@@ -34,7 +34,7 @@ import { prisma } from '../src/lib/prisma';
 import { hashPassword, setPasswordEndingSessions } from '../src/lib/server/lms-auth';
 import type { CoursesCatalogFile } from '../src/lib/seed/courses-catalog-types';
 import { isCoursesCatalogFile } from '../src/lib/seed/courses-catalog-types';
-import { requireOldCreditEnded } from './lib/old-credit-hold.mjs';
+import { requireIdsInCourse, requireOldCreditEnded } from './lib/old-credit-hold.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CATALOG_PATH = join(__dirname, '..', 'data', 'seed', 'courses-catalog.json');
@@ -108,8 +108,16 @@ async function main() {
     process.exit(1);
   }
 
-  // It writes a quiz and a lesson into that course.
+  // It writes a quiz and a lesson into that course, and moves the quiz out of any other.
   requireOldCreditEnded([course.slug]);
+  const owner = await prisma.lmsQuiz.findUnique({
+    where: { id: E2E_QUIZ.quizId },
+    select: { course: { select: { slug: true } } },
+  });
+  if (owner) requireOldCreditEnded([owner.course.slug]);
+  await requireIdsInCourse(prisma, [
+    { slug: course.slug, moduleIds: course.modules.slice(0, 1).map((m) => m.id) },
+  ]);
 
   const hashedPassword = await hashPassword(E2E_STUDENT.password);
 

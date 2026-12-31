@@ -201,11 +201,20 @@ def old_credit_holds(approvals, slug, now=None):
     version's credit until 00:00 UTC on the end date. The same rule as
     scripts/lib/old-credit-hold.mjs. A date that cannot be read counts as still in force."""
     entry = cec_entry(approvals, str(slug).strip().lower())
-    if not entry or entry.get("status") == "approved":
+    if not entry or entry.get("priorPeriods") is None:
         return False
     now = now or datetime.now(timezone.utc)
-    for period in entry.get("priorPeriods") or []:
-        text = str(period.get("expiresAt")).strip()
+    if entry.get("status") == "approved":  # a new approval lifts the hold only once it has started
+        started = str(entry.get("approvedAt")).strip()
+        try:
+            start = datetime.strptime(started, "%Y-%m-%d")
+            if start.strftime("%Y-%m-%d") == started and now >= start.replace(tzinfo=timezone.utc):
+                return False
+        except ValueError:
+            pass
+    periods = entry["priorPeriods"]
+    for period in periods if isinstance(periods, list) else [None]:
+        text = str(period.get("expiresAt") if isinstance(period, dict) else None).strip()
         try:
             end = datetime.strptime(text, "%Y-%m-%d")
             if end.strftime("%Y-%m-%d") != text:  # "2020-1-3"

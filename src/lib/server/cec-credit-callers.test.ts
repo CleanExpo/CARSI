@@ -72,6 +72,7 @@ const RULES: { what: string; pattern: RegExp; allowed: string[] }[] = [
       REGISTER,
       'src/lib/server/cec-pack-offer.ts', // sells a pack of current courses
       'src/lib/admin/course-publish-gate.ts', // may this course's text name the IICRC
+      'src/lib/seed/cec-remediation.ts', // catalogue hours still backed; no learner involved
       'app/(public)/courses/[slug]/enrol/page.tsx', // course sales page
     ],
   },

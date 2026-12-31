@@ -11,6 +11,9 @@
  * Python (`old_credit_holds`). A database on this computer is exempt: tests load every course into
  * an empty one. Not covered: a person editing a lesson in the admin, and a db/ops/write SQL file.
  * Each of those is a deliberate, reviewed change to named lessons, not a course load.
+ *
+ * A file's course name is not proof of where its rows live. A script that writes a quiz or lesson
+ * by id also calls requireIdsInCourse(), so an id that belongs to another course is refused.
  */
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -23,22 +26,35 @@ const norm = (slug) =>
     .trim()
     .toLowerCase();
 
+/** Text only: a date inside a list is not a date. */
+const text = (value) => (typeof value === 'string' ? value.trim() : '');
+
 /** A real day written YYYY-MM-DD. JavaScript would read 30 February as 2 March. */
-function isDate(text) {
-  const at = new Date(`${text}T00:00:00Z`);
-  return !Number.isNaN(at.getTime()) && at.toISOString().slice(0, 10) === text;
+function isDate(day) {
+  const at = new Date(`${day}T00:00:00Z`);
+  return !Number.isNaN(at.getTime()) && at.toISOString().slice(0, 10) === day;
 }
 
 /**
  * The end date of the old approval still in force for this course, or null when it may be loaded.
  * Credit ends at 00:00 UTC on `expiresAt`, the same moment as src/lib/seed/cec-approvals.ts.
- * A date that is missing, empty or cannot be read counts as still in force.
+ * A date that is missing, empty or cannot be read counts as still in force, and so does a
+ * `priorPeriods` that is not a list. A new approval lifts the hold only once it has started.
  */
 export function oldCreditEnds(approvals, slug, now = new Date()) {
   const entry = approvals.find((a) => norm(a?.slug) === norm(slug));
-  if (!entry || entry.status === 'approved') return null;
-  const open = (entry.priorPeriods ?? [])
-    .map((p) => String(p?.expiresAt ?? '').trim() || 'an unknown date')
+  if (!entry || entry.priorPeriods == null) return null;
+  const started = text(entry.approvedAt);
+  if (
+    entry.status === 'approved' &&
+    isDate(started) &&
+    now.getTime() >= Date.parse(`${started}T00:00:00Z`)
+  ) {
+    return null;
+  }
+  // Not a list: one period that cannot be read.
+  const open = (Array.isArray(entry.priorPeriods) ? entry.priorPeriods : [null])
+    .map((p) => text(p?.expiresAt) || 'an unknown date')
     .filter((end) => !(isDate(end) && now.getTime() >= Date.parse(`${end}T00:00:00Z`)));
   return open.sort().at(-1) ?? null;
 }
@@ -64,6 +80,40 @@ export function requireOldCreditEnded(
       held
         .map(([slug, end]) => `    ${slug}: load from 00:00 UTC (10 am Brisbane) on ${end}`)
         .join('\n')
+  );
+  process.exit(1);
+}
+
+/**
+ * Ends the process before anything is written if any of these ids already belongs to a different
+ * course in the database. `wanted` is a list of { slug, quizIds, lessonIds, moduleIds, assessmentIds }. Applies to
+ * a local database too: moving a row between courses is a wrong file wherever it happens.
+ */
+export async function requireIdsInCourse(db, wanted) {
+  const wrong = [];
+  const inCourse = { id: true, course: { select: { slug: true } } };
+  const find = (table, ids, select) =>
+    ids?.length ? table().findMany({ where: { id: { in: ids } }, select }) : [];
+  for (const { slug, ...ids } of wanted) {
+    const lessons = await find(() => db.lmsLesson, ids.lessonIds, {
+      id: true,
+      module: { select: { course: { select: { slug: true } } } },
+    });
+    const own = async (kind, table, list) =>
+      (await find(table, list, inCourse)).map((row) => [kind, row.id, row.course.slug]);
+    const found = [
+      ...lessons.map((l) => ['lesson', l.id, l.module.course.slug]),
+      ...(await own('quiz', () => db.lmsQuiz, ids.quizIds)),
+      ...(await own('module', () => db.lmsModule, ids.moduleIds)),
+      ...(await own('assessment', () => db.lmsPracticalAssessment, ids.assessmentIds)),
+    ];
+    for (const [kind, id, owner] of found) {
+      if (norm(owner) !== norm(slug)) wrong.push(`    ${kind} ${id}: in ${owner}, not ${slug}`);
+    }
+  }
+  if (!wrong.length) return;
+  console.error(
+    `refusing: these ids already belong to another course. NOTHING was written.\n${wrong.join('\n')}`
   );
   process.exit(1);
 }
