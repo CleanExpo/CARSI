@@ -59,7 +59,7 @@ export const WATER_DAMAGE_INTERACTIVE_PILOT: InteractiveExperience = {
               label: 'Keep everyone out until a licensed electrician confirms the supply is off',
               correct: true,
               feedback:
-                'Correct. Use the switches on the front of a switchboard only if you are trained and authorised and meet every condition in the lesson. Otherwise, leave it to a licensed electrician. Once the supply is confirmed safe, connect extraction gear through a tested-and-tagged lead and a portable RCD.',
+                'Correct. Use the switches on the front of a switchboard only if you are trained and authorised, you can reach it dry-footed, water has had no chance of getting into it, no storm is close, and you meet every other condition in the lesson. Otherwise, leave it to a licensed electrician. Once the supply is confirmed safe, connect extraction gear through a tested-and-tagged lead and a portable RCD.',
             },
             {
               id: 'rcd-only',
