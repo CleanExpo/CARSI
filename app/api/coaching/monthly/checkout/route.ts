@@ -4,11 +4,19 @@ import { carsiCoachingMonthlyPath } from '@/lib/marketing/carsi-coaching-monthly
 import { getAppOrigin, getCheckoutReturnUrl } from '@/lib/server/app-url';
 import { getSessionClaimsFromRequest } from '@/lib/server/auth-from-request';
 import { coachingCheckoutDecisionFor } from '@/lib/server/carsi-coaching-checkout-guard';
+import { coachingRateLimit } from '@/lib/server/carsi-coaching-input';
 import { createCarsiCoachingMonthlyCheckoutSession } from '@/lib/server/carsi-coaching-monthly-checkout';
 import { isCarsiCoachingMonthlyEnabled } from '@/lib/server/carsi-coaching-monthly-flag';
 
 const UNAVAILABLE =
   'Business Coaching checkout is not available yet. Email support@carsi.com.au and we will get you started.';
+
+const BLOCKED = {
+  already_subscribed:
+    'You already have a Business Coaching subscription. Open Billing in your coaching workspace to manage it.',
+  payment_due:
+    'You have a Business Coaching subscription with a payment outstanding. Update your card in Billing instead of subscribing again.',
+};
 
 export async function POST(request: NextRequest) {
   const claims = await getSessionClaimsFromRequest(request);
@@ -17,30 +25,25 @@ export async function POST(request: NextRequest) {
   }
 
   if (!process.env.STRIPE_SECRET_KEY?.trim()) {
-    return NextResponse.json(
-      { detail: 'Payments not configured. Set STRIPE_SECRET_KEY.' },
-      { status: 503 }
-    );
+    console.error('[coaching/monthly/checkout] STRIPE_SECRET_KEY is not set');
+    return NextResponse.json({ detail: UNAVAILABLE }, { status: 503 });
   }
 
   if (!isCarsiCoachingMonthlyEnabled()) {
     return NextResponse.json({ detail: UNAVAILABLE }, { status: 503 });
   }
 
+  const limited = await coachingRateLimit('checkout', claims.sub);
+  if (limited) return limited;
+
   const guard = await coachingCheckoutDecisionFor(claims.sub);
   if (!guard.allowed) {
-    return guard.block === 'already_subscribed'
+    return guard.block === 'indeterminate'
       ? NextResponse.json(
-          {
-            detail:
-              'You already have a Business Coaching subscription. Open Billing in your coaching workspace to manage it.',
-          },
-          { status: 409 }
-        )
-      : NextResponse.json(
           { detail: 'We could not check your coaching subscription. Please try again shortly.' },
           { status: 503 }
-        );
+        )
+      : NextResponse.json({ detail: BLOCKED[guard.block], code: guard.block }, { status: 409 });
   }
 
   const body = (await request.json().catch(() => ({}))) as {

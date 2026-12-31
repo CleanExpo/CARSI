@@ -4,7 +4,6 @@ import { createPortalSession } from '@/lib/api/stripe';
 import { carsiCoachingPortalPath } from '@/lib/marketing/carsi-coaching-program';
 import { getAppOrigin, getCheckoutReturnUrl } from '@/lib/server/app-url';
 import { getSessionClaimsFromRequest } from '@/lib/server/auth-from-request';
-import { decideCoachingPortalEntitlement } from '@/lib/server/carsi-coaching-entitlement';
 import { getCoachingPortalRowForUser } from '@/lib/server/carsi-coaching-subscription-store';
 
 export async function POST(request: NextRequest) {
@@ -14,21 +13,21 @@ export async function POST(request: NextRequest) {
   }
 
   if (!process.env.STRIPE_SECRET_KEY?.trim()) {
-    return NextResponse.json({ detail: 'Payments not configured.' }, { status: 503 });
-  }
-
-  const row = await getCoachingPortalRowForUser(claims.sub);
-  const entitlement = decideCoachingPortalEntitlement(
-    row ? { status: row.status, currentPeriodEnd: row.currentPeriodEnd } : null
-  );
-  if (!entitlement.entitled) {
     return NextResponse.json(
-      { detail: 'No active coaching subscription to manage.' },
-      { status: 403 }
+      { detail: 'Billing is not available right now. Email support@carsi.com.au.' },
+      { status: 503 }
     );
   }
 
-  const stripeCustomerId = row?.stripeCustomerId?.trim();
+  const row = await getCoachingPortalRowForUser(claims.sub);
+  if (!row) {
+    return NextResponse.json({ detail: 'No coaching subscription to manage.' }, { status: 403 });
+  }
+
+  // Deliberately not limited to members with access. Someone whose card failed has lost access,
+  // and this page is the only place they can fix the card. It only ever opens their own customer.
+
+  const stripeCustomerId = row.stripeCustomerId?.trim();
   if (!stripeCustomerId) {
     return NextResponse.json(
       { detail: 'Billing is not linked yet. Email support@carsi.com.au.' },
