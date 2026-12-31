@@ -324,8 +324,6 @@ jobs:
       # hour, iicrc.org). Fail-closed.
       - name: CEC approvals registry check
         run: npm run check:cec
-        env:
-          GH_TOKEN: ${{ github.token }}
 
       # Licence-critical: a video's words are pixels and sound, so no text guard can read them.
       # Every course video has a reviewed entry in data/video/course-video-claims.json, and one

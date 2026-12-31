@@ -85,6 +85,13 @@ test('a course on hold is checked until its approval ends', () => {
   assert.deepEqual(cecCourses(approvals, new Date('2027-01-07T00:00:00Z')), ['lapsed']);
 });
 
+test('a course on hold before its credit starts is already kept free of the brand', () => {
+  const period = { approvedHours: 1, approvedAt: '2027-02-01', expiresAt: '2027-03-01', iicrcReference: 'R' };
+  const approvals = [{ slug: 'ahead', status: 'not_submitted', priorPeriods: [period] }];
+  assert.deepEqual(cecCourses(approvals, new Date('2027-01-06T00:00:00Z')), ['ahead']);
+  assert.deepEqual(cecCourses(approvals, new Date('2027-03-01T00:00:00Z')), []);
+});
+
 test('the real tree has no CCW brand in any CEC-approved course', () => {
   assert.deepEqual(evaluate(real).findings, []);
 });

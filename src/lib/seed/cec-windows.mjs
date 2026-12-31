@@ -79,6 +79,17 @@ export function cecWindowCovering(entry, at) {
 }
 
 /**
+ * Whether an approval of this course still runs at `at` or is yet to start: the question for a rule
+ * that must hold before credit begins, not only while it runs.
+ *
+ * @param {Entry | null | undefined} entry
+ * @param {Date} at
+ */
+export function hasCreditToCome(entry, at) {
+  return cecCreditWindows(entry).some((w) => at.getTime() < w.to);
+}
+
+/**
  * The hours a course may claim at `at`, or null: the question every checker asks.
  *
  * @param {readonly (Entry & { slug: string })[]} approvals

@@ -38,7 +38,7 @@ import { readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-import { cecHoursOn } from '../src/lib/seed/cec-windows.mjs';
+import { hasCreditToCome } from '../src/lib/seed/cec-windows.mjs';
 
 /** Between the words of a brand phrase: any run of non-alphanumerics (space, -, _, /, ., etc). */
 const SEP = '[^\\p{L}\\p{N}]+';
@@ -214,13 +214,13 @@ function readJson(root, path) {
 }
 
 /**
- * Courses approved for CECs: every entry that says so, and every one whose earlier approval still
- * runs. A course on hold gives credit until its date, so it stays free of the brand until then.
+ * Courses approved for CECs: every entry that says so, and every one with an approval that still runs
+ * or is yet to start. A course on hold gives credit until its date, so it stays free of the brand until then.
  */
 export function cecCourses(approvals, now = new Date()) {
   return approvals
     .filter((e) => typeof e?.slug === 'string')
-    .filter((e) => e.status === 'approved' || cecHoursOn(approvals, e.slug, now) !== null)
+    .filter((e) => e.status === 'approved' || hasCreditToCome(e, now))
     .map((e) => e.slug);
 }
 

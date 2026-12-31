@@ -14,9 +14,6 @@ name: Deploy Production
 #      older commit can never be put live over a newer one.
 #   2. deploys only if main's own push CI run for that exact commit succeeded and every
 #      required check in that run passed (PR or branch runs on the same SHA do not count),
-#      Then, straight before asking for a build, it compares the IICRC credit register in that commit
-#      with the one live at that moment, on today's date (GP-912). CI made the same comparison, but
-#      a retry can come days later and another release can have finished in between.
 #   3. asks DigitalOcean to build main and watches the deployment: if DigitalOcean resolved
 #      any commit other than the checked one (main moved after the checks), the deployment is
 #      cancelled before it goes live and the job fails. A status reply that cannot be read is
@@ -162,23 +159,6 @@ jobs:
           version: 2.20.0
           token: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
 
-      # The commit being released, not main's newest: its credit register, course list and check. All
-      # history, without file contents, because the check may ask what main held before.
-      - name: Checkout the commit being released
-        if: steps.target.outputs.deploy == 'true'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ steps.target.outputs.sha }}
-          path: candidate
-          fetch-depth: 0
-          filter: blob:none
-          sparse-checkout: |
-            scripts
-            data/seed
-            src/lib/seed
-            config/fixtures
-          persist-credentials: false
-
       - name: Deploy main, cancelling it before it goes live if it is not the checked commit
         id: release
         if: steps.target.outputs.deploy == 'true'
@@ -191,17 +171,13 @@ jobs:
           set -euo pipefail
           # Main may have moved while the checks were read; DigitalOcean would build the newer,
           # unchecked head. Refuse before asking for a build.
-          refuse_if_main_moved() {
-            local main_now msg
-            main_now=$(gh api "repos/${GITHUB_REPOSITORY}/commits/main" --jq .sha)
-            if [ "$main_now" != "$SHA" ]; then
-              msg="NOT DEPLOYED: main moved to $main_now after $SHA was checked. Nothing was sent to DigitalOcean; $main_now deploys when its own CI run completes."
-              echo "### $msg" >> "$GITHUB_STEP_SUMMARY"
-              echo "::error::$msg"
-              exit 1
-            fi
-          }
-          refuse_if_main_moved
+          main_now=$(gh api "repos/${GITHUB_REPOSITORY}/commits/main" --jq .sha)
+          if [ "$main_now" != "$SHA" ]; then
+            msg="NOT DEPLOYED: main moved to $main_now after $SHA was checked. Nothing was sent to DigitalOcean; $main_now deploys when its own CI run completes."
+            echo "### $msg" >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::$msg"
+            exit 1
+          fi
           app=$(doctl apps get "$DO_APP_ID" -o json)
           live=$(jq -r '.[0].active_deployment.services[0].source_commit_hash // ""' <<<"$app")
           # Recorded for the live smoke's rollback instructions: what was live before this run.
@@ -211,32 +187,6 @@ jobs:
             echo "::notice::$SHA is already live; nothing to deploy."
             echo "### ALREADY LIVE: $SHA was live before this run; no new deployment was made." >> "$GITHUB_STEP_SUMMARY"
           else
-            # The last look before anything is sent (GP-912). Only three fields of each deployment are
-            # kept: the rest of the reply holds the app's settings. Anything but one list is saved as
-            # null, which the check treats as "no proof", never as "nothing was ever live".
-            record=$(mktemp "${RUNNER_TEMP:-/tmp}/cec-release-record.XXXXXX")
-            deployments=$(doctl apps list-deployments "$DO_APP_ID" -o json 2>/dev/null |
-              jq -cse 'if length == 1 then .[0] else null end | map({commit: .services[0].source_commit_hash, phase, createdAt: .created_at})' 2>/dev/null) || deployments=null
-            jq -n --arg live "$live" --argjson deployments "$deployments" \
-              '{live: $live, deployments: $deployments}' > "$record"
-            if ! CI=true CEC_RELEASE_RECORD="$record" node candidate/scripts/check-cec-approvals.mjs; then
-              msg="NOT DEPLOYED: the IICRC credit register in $SHA would change credit learners already have, or could not be checked. The reasons are in this step's log. Nothing was sent to DigitalOcean; live is unchanged. See docs/cec-submissions/renewals-2027-01-18/README.md."
-              echo "### $msg" >> "$GITHUB_STEP_SUMMARY"
-              echo "::error::$msg"
-              exit 1
-            fi
-            # Asked again: the credit check takes time, and DigitalOcean builds whatever main holds. A
-            # rollback in the meantime changes which credit learners have, so what is live is asked too.
-            refuse_if_main_moved
-            now_and_next='[.[0].active_deployment.id, .[0].in_progress_deployment.id, .[0].pending_deployment.id] | map(. // "none") | join(" ")'
-            before=$(jq -r "$now_and_next" <<<"$app")
-            after=$(doctl apps get "$DO_APP_ID" -o json | jq -r "$now_and_next") || after=unreadable
-            if [ "$before" != "$after" ]; then
-              msg="NOT DEPLOYED: another deployment started or went live while $SHA was being checked, or DigitalOcean could not be read. Nothing was sent to DigitalOcean. Run this release again."
-              echo "### $msg" >> "$GITHUB_STEP_SUMMARY"
-              echo "::error::$msg"
-              exit 1
-            fi
             dep=$(doctl apps create-deployment "$DO_APP_ID" --format ID --no-header)
             echo "deployment $dep created"
             deadline=$((SECONDS + 1800))

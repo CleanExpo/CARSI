@@ -7,7 +7,9 @@ import {
   cecCreditWindows,
   cecWindowCovering,
   getApprovedCecHours,
+  getCecApproval,
   getCecApprovalEntries,
+  hasCreditToCome,
   isCecApprovedCourse,
 } from '@/lib/seed/cec-approvals';
 
@@ -201,11 +203,13 @@ export function mayNameTheIicrc(slug: string | null | undefined, now: Date = new
 
 /**
  * True when a completion could carry CEC credit, so the course needs a passed assessment (GP-432):
- * it is approved on the register, or an earlier approval still runs while its renewal is pending.
+ * it is approved on the register, or an earlier approval still runs, or is yet to start, while its
+ * renewal is pending. A course published just before its credit starts must already have its quiz.
  * The completion rule and the publish check both ask this, so they cannot disagree (GP-827).
  */
 export function needsAssessmentForCec(slug: string): boolean {
-  return resolveLmsCourseCecHours({ slug }) !== null || offeredCecHours(slug) !== null;
+  if (isCecExcludedSlug(slug)) return false;
+  return resolveLmsCourseCecHours({ slug }) !== null || hasCreditToCome(getCecApproval(slug), new Date());
 }
 
 /** Formatted CEC label for listings and certificates (`"4"`, `"2.5"`, or null). */

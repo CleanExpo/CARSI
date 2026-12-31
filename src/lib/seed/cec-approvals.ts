@@ -14,7 +14,7 @@
 import { formatCecHoursForDisplay } from '@/lib/cec-display';
 
 import registryJson from '../../../data/seed/cec-approvals.json';
-import { cecCreditWindows, cecWindowCovering } from './cec-windows.mjs';
+import { cecCreditWindows, cecWindowCovering, hasCreditToCome } from './cec-windows.mjs';
 
 export const CEC_APPROVAL_STATUSES = ['approved', 'submitted', 'not_submitted'] as const;
 
@@ -117,7 +117,7 @@ export function isCecApprovedCourse(slug: string | null | undefined): boolean {
  * check it cannot disagree. What a learner earned is decided from them by `resolveCourseCredit`
  * (src/lib/server/course-cec-hours.ts) and nowhere else.
  */
-export { cecCreditWindows, cecWindowCovering };
+export { cecCreditWindows, cecWindowCovering, hasCreditToCome };
 export type { CecCreditWindow } from './cec-windows.mjs';
 
 /**

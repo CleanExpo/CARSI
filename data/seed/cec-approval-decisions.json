@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "note": "Phill's decisions about correcting an IICRC CEC approval already on record. npm run check:cec refuses such a correction unless a decision here lists exactly the approvals the course is to hold, oldest first. Each has slug, decidedBy, decidedOn, reason and approvals (approvedHours, approvedAt, expiresAt, iicrcReference). One can be used for 14 days. An agent never writes one without Phill's own words.",
+  "decisions": []
+}

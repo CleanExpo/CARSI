@@ -734,11 +734,13 @@ def page_names_iicrc(approvals, slug):
 
 def step_check(tries=21, wait=30):
     course = allowed_course()
-    approved = page_names_iicrc(read_json(APPROVALS), course["slug"])
+    approvals = read_json(APPROVALS)
     url = f"{SITE}/courses/{course['slug']}"
     bad = []
     for n in range(1, tries + 1):
         html = fetch(url)
+        # Asked again each time: an approval can end while this waits for the page.
+        approved = page_names_iicrc(approvals, course["slug"])
         bad = ["page did not open"] if html is None else page_problems(html, course, approved)
         if not bad:
             summary([f"**Live page checked:** {url} shows the right title, price, module and "

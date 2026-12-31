@@ -551,6 +551,20 @@ class PageCheck(unittest.TestCase):
             cl.step_check()
         self.assertGreaterEqual(sum(waits[2:]), 600)
 
+    def test_the_approval_dates_are_read_again_on_each_try(self):
+        os.environ.update(GITHUB_REF="refs/heads/main", SLUG=SLUG)
+        old = cl.fetch, cl.read_json, cl.time.sleep, cl.page_names_iicrc
+        self.addCleanup(lambda: (setattr(cl, "fetch", old[0]), setattr(cl, "read_json", old[1]),
+                                 setattr(cl.time, "sleep", old[2]), setattr(cl, "page_names_iicrc", old[3])))
+        cl.read_json = lambda rel: {"courses": [COURSE], "approvals": []}
+        cl.time.sleep = lambda wait: None
+        # The approval ends after the first try: a page still showing the credit is then wrong.
+        names, replies = [True, False, False], [None, page(sentence=cl.CEC_SENTENCE), page()]
+        cl.page_names_iicrc = lambda approvals, slug: names.pop(0)
+        cl.fetch = lambda url: replies.pop(0)
+        cl.step_check()
+        self.assertEqual((names, replies), ([], []))
+
     def test_rules_copied_from_the_page_still_match_it(self):
         def text(rel):
             return (REPO / rel).read_text(encoding="utf-8")
