@@ -247,6 +247,8 @@ describe('scanRelatedForStandardExcerpts', () => {
     expect(scanRelatedForStandardExcerpts([title, { text: sds }])).toEqual([]);
   });
 
+  // Ten times the text may take about ten times as long, never a hundred times. A limit in
+  // milliseconds failed on a busy machine, so the two sizes are compared instead.
   it.each([
     ['a list', '10.2, '],
     ['blank lines', '\n'],
@@ -255,10 +257,18 @@ describe('scanRelatedForStandardExcerpts', () => {
     ['wrapped commas', ',\n'],
     ['section words', 'Section '],
   ])('stays quick on very long text: %s', (_, piece) => {
-    const text = `IICRC S500 Section ${piece.repeat(Math.floor(240_000 / piece.length))}`;
-    const started = performance.now();
-    scanTextForStandardExcerpt(text);
-    scanRelatedForStandardExcerpts([{ text }]);
-    expect(performance.now() - started).toBeLessThan(1_000);
+    const time = (length: number) => {
+      const text = `IICRC S500 Section ${piece.repeat(Math.floor(length / piece.length))}`;
+      return Math.min(
+        ...[1, 2, 3].map(() => {
+          const started = performance.now();
+          scanTextForStandardExcerpt(text);
+          scanRelatedForStandardExcerpts([{ text }]);
+          return performance.now() - started;
+        })
+      );
+    };
+    time(6_000);
+    expect(time(240_000)).toBeLessThan(Math.max(time(24_000), 1) * 40);
   });
 });
