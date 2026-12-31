@@ -242,6 +242,9 @@ class Plan(Case):
         for start in ("2998-01-01", "", None, "2020-1-3"):  # an approval that has not started
             future = [{**entry("2999-01-03", "approved")[0], "approvedAt": start}]
             self.assertTrue(cl.old_credit_holds({"approvals": future}, SLUG), start)
+        twice = [{"slug": SLUG, "status": "not_submitted"}, *entry("2999-01-03")]
+        for order in (twice, twice[::-1]):  # listed twice: held whichever comes first
+            self.assertTrue(cl.old_credit_holds({"approvals": order}, SLUG))
         started = [{**entry("2999-01-03", "approved")[0], "approvedAt": "2020-01-03"}]
         for approvals in (entry("2020-01-03"), started, []):
             self.write([COURSE], approvals=approvals)

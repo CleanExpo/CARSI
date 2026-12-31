@@ -42,8 +42,16 @@ function isDate(day) {
  * `priorPeriods` that is not a list. A new approval lifts the hold only once it has started.
  */
 export function oldCreditEnds(approvals, slug, now = new Date()) {
-  const entry = approvals.find((a) => norm(a?.slug) === norm(slug));
-  if (!entry || entry.priorPeriods == null) return null;
+  // A course listed twice is held if either entry holds it, whichever comes first.
+  const ends = approvals
+    .filter((a) => norm(a?.slug) === norm(slug))
+    .map((entry) => entryEnds(entry, now))
+    .filter(Boolean);
+  return ends.sort().at(-1) ?? null;
+}
+
+function entryEnds(entry, now) {
+  if (entry.priorPeriods == null) return null;
   const started = text(entry.approvedAt);
   if (
     entry.status === 'approved' &&

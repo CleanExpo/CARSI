@@ -45,6 +45,15 @@ function run(script, args, at, databaseUrl = 'postgresql://u:x@old-credit-test.i
   return { code: r.status, out: `${r.stdout}${r.stderr}` };
 }
 
+/**
+ * The script went on to open its database, so the hold let it through. Without this, a script that
+ * stopped for some other reason would look the same as one the hold let through.
+ */
+const reachedDatabase = (r, host = 'old-credit-test.invalid') => {
+  assert.doesNotMatch(r.out, /still earns IICRC credit/);
+  assert.ok(r.out.includes(`Can't reach database server at ${host}`), r.out);
+};
+
 test('the four rewritten courses are held until 00:00 UTC on 3 January 2027, and not after', () => {
   for (const slug of HELD) {
     assert.equal(oldCreditEnds(approvals, slug, new Date('2027-01-02T23:59:59Z')), '2027-01-03', slug);
@@ -69,6 +78,13 @@ test('the last end date counts, and an unreadable date holds the course', () => 
   for (const missing of [undefined, null, '', '  ', ['2020-01-03']]) {
     assert.equal(oldCreditEnds(entry(missing), 'a', now), 'an unknown date', JSON.stringify(missing));
     assert.equal(oldCreditEnds(entry('2024-01-01', missing), 'a', now), 'an unknown date');
+  }
+});
+
+test('a course listed twice is held whichever entry comes first', () => {
+  const twice = [{ slug: 'a', status: 'not_submitted' }, { slug: 'a', status: 'not_submitted', priorPeriods: [{ expiresAt: '2027-01-03' }] }];
+  for (const order of [twice, [...twice].reverse()]) {
+    assert.equal(oldCreditEnds(order, 'a', new Date('2026-12-31T00:00:00Z')), '2027-01-03');
   }
 });
 
@@ -242,8 +258,7 @@ test('a quiz file for a held course is stopped, wherever it is, even beside one 
     const before = run('seed-assessment-draft.ts', [arg], '2027-01-02T23:59:59Z');
     assert.equal(before.code, 1, before.out);
     assert.match(before.out, /still earns IICRC credit[\s\S]*2027-01-03/);
-    const after = run('seed-assessment-draft.ts', [arg], '2027-01-03T00:00:00Z');
-    assert.doesNotMatch(after.out, /still earns IICRC credit/);
+    reachedDatabase(run('seed-assessment-draft.ts', [arg], '2027-01-03T00:00:00Z'));
   }
 });
 
@@ -282,13 +297,17 @@ for (const [script, args] of [
     const before = run(script, args, '2027-01-02T23:59:59Z');
     assert.equal(before.code, 1, before.out);
     assert.match(before.out, /still earns IICRC credit[\s\S]*2027-01-03/);
-    const after = run(script, args, '2027-01-03T00:00:00Z');
-    assert.doesNotMatch(after.out, /still earns IICRC credit/);
-    assert.match(after.out, /old-credit-test\.invalid|reach database|ENOTFOUND|EAI_AGAIN|P1001|not found|DatabaseNotReachable/i, after.out);
+    reachedDatabase(run(script, args, '2027-01-03T00:00:00Z'));
   });
 }
 
 test('a database on this computer is exempt, so tests can load every course', () => {
-  const r = run('import-course-safe.ts', [slug, '--apply'], '2027-01-01T00:00:00Z', 'postgresql://u:x@127.0.0.1:1/none');
-  assert.doesNotMatch(r.out, /still earns IICRC credit/);
+  const local = 'postgresql://u:x@127.0.0.1:1/none';
+  for (const [script, args] of [
+    ['import-course-safe.ts', [slug, '--apply']],
+    ['import-course-safe.ts', ['--all', '--apply']],
+    ['seed-all-quizzes.ts', ['--all']],
+  ]) {
+    reachedDatabase(run(script, args, '2027-01-01T00:00:00Z', local), '127.0.0.1:1');
+  }
 });

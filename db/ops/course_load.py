@@ -200,10 +200,16 @@ def old_credit_holds(approvals, slug, now=None):
     """True while a rewritten course's old approval is still in force: finishing it earns the old
     version's credit until 00:00 UTC on the end date. The same rule as
     scripts/lib/old-credit-hold.mjs. A date that cannot be read counts as still in force."""
-    entry = cec_entry(approvals, str(slug).strip().lower())
-    if not entry or entry.get("priorPeriods") is None:
-        return False
+    wanted = str(slug).strip().lower()
     now = now or datetime.now(timezone.utc)
+    # A course listed twice is held if either entry holds it, whichever comes first.
+    return any(entry_holds(entry, now) for entry in approvals.get("approvals") or []
+               if str(entry.get("slug", "")).strip().lower() == wanted)
+
+
+def entry_holds(entry, now):
+    if entry.get("priorPeriods") is None:
+        return False
     if entry.get("status") == "approved":  # a new approval lifts the hold only once it has started
         started = str(entry.get("approvedAt")).strip()
         try:
