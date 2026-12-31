@@ -156,13 +156,13 @@ BEGIN
     done := done + 1;
   END LOOP;
 
-  -- Options are stored as {"text": ...} objects, or plain strings on older rows. The full stored question must match.
+  -- Options are stored as {"text": ...} objects, or plain strings on older rows. Each keeps its own shape. The full stored question must match.
   FOR r IN SELECT * FROM (VALUES
       ('S7-Q5', 'introduction-to-applied-structural-drying', 'df77f4c3-a9e4-4dcd-8393-21d6bb68d8e3'::uuid, $t$Air movers have run against a plasterboard wall for two days with little change in readings. What opens the cavity to airflow?$t$, 0,
        ARRAY[$t$Cut base holes after safety checks$t$, $t$Add three more air movers outside$t$, $t$Turn the dehumidifier up to maximum$t$, $t$Run the air movers harder overnight$t$], $t$Pointing air at the face only dries the surface; the bottom plate can stay saturated until an airflow path is created. Before anyone cuts, the wall is checked for asbestos, cables and pipes.$t$,
        ARRAY[$t$Cut holes at the wall base$t$, $t$Add three more air movers outside$t$, $t$Turn the dehumidifier up to maximum$t$, $t$Run the air movers harder overnight$t$], $t$Pointing air at the face only dries the surface; the bottom plate can stay saturated until an airflow path is created.$t$),
       ('S7-Q14', 'introduction-to-advanced-drying-equipment-and-methods', '10fbeb1a-6208-47a5-b163-2e27a2854e65'::uuid, $t$You need to push a concentrated stream of air into a wall cavity through the gap at the base. Which air mover suits this?$t$, 2,
-       ARRAY[$t$Axial mover with broad flow$t$, $t$Air scrubber with HEPA filter$t$, $t$Centrifugal mover, focused stream$t$, $t$Heated blower with ducted outlet$t$], $t$Centrifugal movers give a focused, higher-pressure stream, while axial movers give broad coverage with less precision.$t$,
+       ARRAY[$t$Axial mover with broad flow$t$, $t$Air scrubber with HEPA filter$t$, $t$Centrifugal mover with focused stream$t$, $t$Heated blower with ducted outlet$t$], $t$Centrifugal movers give a focused, higher-pressure stream, while axial movers give broad coverage with less precision.$t$,
        ARRAY[$t$Centrifugal mover with broad flow$t$, $t$Air scrubber with HEPA filter$t$, $t$Axial mover with narrow beam$t$, $t$Heated blower with ducted outlet$t$], $t$Axial movers give a directed, high-velocity stream, while centrifugal movers give broad coverage with less precision.$t$),
       ('S7-Q19', 'introduction-to-water-damage-principles', 'c41b92f8-eb5b-46ee-a490-283e7f8edb4c'::uuid, $t$Which reading shows the absolute moisture content of air, regardless of temperature?$t$, 1,
        ARRAY[$t$Dry bulb temperature$t$, $t$Grams per kilogram$t$, $t$Relative humidity percentage$t$, $t$Moisture content percentage$t$], $t$Relative humidity depends on temperature, while grams per kilogram measures the actual moisture the air holds.$t$,
@@ -170,14 +170,16 @@ BEGIN
     ) AS v(ref, slug, quiz_id, question, correct, old_options, old_why, new_options, new_why)
   LOOP
     UPDATE lms_quiz_questions q
-      SET options = (SELECT jsonb_agg(jsonb_build_object('text', o.t) ORDER BY o.n)
-                     FROM unnest(r.new_options) WITH ORDINALITY AS o(t, n)),
+      SET options = (SELECT jsonb_agg(CASE WHEN jsonb_typeof(e.v) = 'object' THEN e.v || jsonb_build_object('text', o.t)
+                                      ELSE to_jsonb(o.t) END ORDER BY o.n)
+                     FROM jsonb_array_elements(CASE WHEN jsonb_typeof(q.options) = 'array' THEN q.options ELSE '[]'::jsonb END) WITH ORDINALITY AS e(v, n)
+                     JOIN unnest(r.new_options) WITH ORDINALITY AS o(t, n) ON o.n = e.n),
           explanation = r.new_why
       FROM lms_quizzes z JOIN lms_courses c ON c.id = z.course_id
       WHERE q.quiz_id = z.id AND z.id = r.quiz_id AND c.slug = r.slug
         AND q.question_text = r.question AND q.correct_index = r.correct AND q.explanation = r.old_why
         AND (SELECT array_agg(coalesce(e.v ->> 'text', e.v #>> '{}') ORDER BY e.n)
-             FROM jsonb_array_elements(q.options) WITH ORDINALITY AS e(v, n)) = r.old_options;
+             FROM jsonb_array_elements(CASE WHEN jsonb_typeof(q.options) = 'array' THEN q.options ELSE '[]'::jsonb END) WITH ORDINALITY AS e(v, n)) = r.old_options;
     GET DIAGNOSTICS changed = ROW_COUNT;
     IF changed <> 1 THEN
       RAISE EXCEPTION 'Stopped: % matched % quiz questions, expected 1. Nothing was saved.', r.ref, changed;

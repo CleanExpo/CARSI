@@ -58,8 +58,8 @@
         {
           "questionText": "Water has dropped into a subfloor void beneath particleboard decking. What is the most effective approach?",
           "options": [
-            "Stack more air movers above floor",
-            "Seal the void and leave it",
+            "Stack more air movers above the floor",
+            "Seal up the void and leave it",
             "Raise room temperature, ignore the void",
             "Once entry is cleared, dry the void"
           ],
@@ -142,10 +142,10 @@
         {
           "questionText": "Room RH is 68 per cent at 17 degrees Celsius although collection volume is reasonable. What is the likely fix?",
           "options": [
-            "Open the windows for fresh air",
+            "Open the windows for some fresh air",
             "Remove the dehumidifier from the room",
             "Warm the room with an electric heater",
-            "Switch off equipment overnight to cool"
+            "Switch off all equipment overnight to cool"
           ],
           "correctIndex": 2,
           "points": 1,

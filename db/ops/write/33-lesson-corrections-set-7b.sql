@@ -469,23 +469,23 @@ BEGIN
     done := done + 1;
   END LOOP;
 
-  -- Options are stored as {"text": ...} objects, or plain strings on older rows. The full stored question must match.
+  -- Options are stored as {"text": ...} objects, or plain strings on older rows. Each keeps its own shape. The full stored question must match.
   FOR r IN SELECT * FROM (VALUES
       ('S8-Q12', 'introduction-to-advanced-drying-equipment-and-methods', '10fbeb1a-6208-47a5-b163-2e27a2854e65'::uuid, 1,
        $t$A non-invasive meter lights up across an entire tiled bathroom floor. What should you do next?$t$, ARRAY[$t$Declare the whole subfloor saturated now$t$, $t$Confirm using a pin meter reading$t$, $t$Log the reading and move on$t$, $t$Order desiccant plant for the room$t$], $t$Conductive materials can throw a non-invasive meter, so a pin meter confirms whether the material is actually wet.$t$,
-       $t$A non-invasive meter lights up across an entire tiled bathroom floor. What should you do next?$t$, ARRAY[$t$Declare the whole subfloor saturated now$t$, $t$After safety checks, use a pin meter$t$, $t$Log the reading and move on$t$, $t$Order desiccant plant for the room$t$], $t$Conductive materials can throw a non-invasive meter, so a pin meter confirms whether the material is actually wet. Check for asbestos, cables, pipes and power before you make a test hole.$t$),
+       $t$A non-invasive meter lights up across an entire tiled bathroom floor. What should you do next?$t$, ARRAY[$t$Declare the whole subfloor fully saturated now$t$, $t$After safety checks, use a pin meter$t$, $t$Log the reading and then move on$t$, $t$Order desiccant plant for the room$t$], $t$Conductive materials can throw a non-invasive meter, so a pin meter confirms whether the material is actually wet. Check for asbestos, cables, pipes and power before you make a test hole.$t$),
       ('S8-Q25', 'introduction-to-applied-structural-drying', 'df77f4c3-a9e4-4dcd-8393-21d6bb68d8e3'::uuid, 3,
        $t$Water has dropped into a subfloor void beneath particleboard decking. What is the most effective approach?$t$, ARRAY[$t$Stack more air movers above floor$t$, $t$Seal the void and leave it$t$, $t$Raise room temperature, ignore the void$t$, $t$Get under and push dry air$t$], $t$The void must be treated directly; if access is impossible, document that for the assessor and adjust expectations.$t$,
-       $t$Water has dropped into a subfloor void beneath particleboard decking. What is the most effective approach?$t$, ARRAY[$t$Stack more air movers above floor$t$, $t$Seal the void and leave it$t$, $t$Raise room temperature, ignore the void$t$, $t$Once entry is cleared, dry the void$t$], $t$The void must be treated directly, but only once entry has been cleared. If entry is not cleared, or access is impossible, document that for the assessor and adjust expectations.$t$),
+       $t$Water has dropped into a subfloor void beneath particleboard decking. What is the most effective approach?$t$, ARRAY[$t$Stack more air movers above the floor$t$, $t$Seal up the void and leave it$t$, $t$Raise room temperature, ignore the void$t$, $t$Once entry is cleared, dry the void$t$], $t$The void must be treated directly, but only once entry has been cleared. If entry is not cleared, or access is impossible, document that for the assessor and adjust expectations.$t$),
       ('S8-Q26', 'introduction-to-applied-structural-drying', 'df77f4c3-a9e4-4dcd-8393-21d6bb68d8e3'::uuid, 3,
        $t$At what height should a flood cut be made in saturated plasterboard?$t$, ARRAY[$t$50 to 100 mm below waterline$t$, $t$Exactly level with the visible waterline$t$, $t$Always at standard skirting board height$t$, $t$300 to 400 mm above waterline$t$], $t$Cutting above the visible waterline removes all wet material, and cutting to stud centres makes reinstatement easier.$t$,
        $t$At what height should a flood cut be made in saturated plasterboard?$t$, ARRAY[$t$50 to 100 mm below waterline$t$, $t$Exactly level with the visible waterline$t$, $t$Always at standard skirting board height$t$, $t$300 to 400 mm above waterline$t$], $t$Cutting above the visible waterline removes all wet material, and cutting to stud centres makes reinstatement easier. Before anyone cuts, the asbestos, cable, pipe and power checks must be clear.$t$),
       ('S8-Q27', 'introduction-to-applied-structural-drying', 'df77f4c3-a9e4-4dcd-8393-21d6bb68d8e3'::uuid, 2,
        $t$Room RH is 68 per cent at 17 degrees Celsius although collection volume is reasonable. What is the likely fix?$t$, ARRAY[$t$Open the windows for fresh air$t$, $t$Remove the dehumidifier from the room$t$, $t$Warm the room using a heater$t$, $t$Switch off equipment overnight to cool$t$], $t$Warm air holds more moisture, so raising the temperature toward 24 to 26 degrees Celsius lets materials release moisture faster.$t$,
-       $t$Room RH is 68 per cent at 17 degrees Celsius although collection volume is reasonable. What is the likely fix?$t$, ARRAY[$t$Open the windows for fresh air$t$, $t$Remove the dehumidifier from the room$t$, $t$Warm the room with an electric heater$t$, $t$Switch off equipment overnight to cool$t$], $t$Warm air holds more moisture, so raising the temperature toward 24 to 26 degrees Celsius lets materials release moisture faster.$t$),
+       $t$Room RH is 68 per cent at 17 degrees Celsius although collection volume is reasonable. What is the likely fix?$t$, ARRAY[$t$Open the windows for some fresh air$t$, $t$Remove the dehumidifier from the room$t$, $t$Warm the room with an electric heater$t$, $t$Switch off all equipment overnight to cool$t$], $t$Warm air holds more moisture, so raising the temperature toward 24 to 26 degrees Celsius lets materials release moisture faster.$t$),
       ('S8-Q58', 'introduction-to-safety-procedures-for-water-damage-work', '8f05827b-f869-4ad4-94ab-ec2a55868311'::uuid, 3,
        $t$You find a domestic fan's lead sitting in a puddle at a GPO after a Category 2 loss. What is the correct move?$t$, ARRAY[$t$Immediately unplug the domestic fan$t$, $t$Wear rubber gloves, then unplug$t$, $t$Switch the RCD off, unplug$t$, $t$Stop, back off, confirm isolation$t$], $t$Do not assume the fan running or the RCD tripping means the circuit is safe. Confirm isolation first.$t$,
-       $t$You find a domestic fan's lead sitting in a puddle at a GPO after a Category 2 loss. What is the correct move?$t$, ARRAY[$t$Immediately unplug the domestic fan$t$, $t$Wear rubber gloves, then unplug$t$, $t$Switch the RCD off, unplug$t$, $t$Stop, back off, call an electrician$t$], $t$Do not assume the fan running or the RCD tripping means the circuit is safe. Keep everyone out until a licensed electrician has confirmed in writing that the power is off.$t$),
+       $t$You find a domestic fan's lead sitting in a puddle at a GPO after a Category 2 loss. What is the correct move?$t$, ARRAY[$t$Immediately unplug the domestic fan yourself$t$, $t$Wear rubber gloves, then unplug$t$, $t$Switch the RCD off, then unplug$t$, $t$Stop, back off, call an electrician$t$], $t$Do not assume the fan running or the RCD tripping means the circuit is safe. Keep everyone out until a licensed electrician has confirmed in writing that the power is off.$t$),
       ('S8-Q59', 'introduction-to-safety-procedures-for-water-damage-work', '8f05827b-f869-4ad4-94ab-ec2a55868311'::uuid, 0,
        $t$Your offsider feels dizzy in a flooded subfloor and his legs are going. What is the correct response?$t$, ARRAY[$t$Keep him talking, call emergency services$t$, $t$Climb down and carry him out$t$, $t$Wait ten minutes and watch him$t$, $t$Shout instructions, then resume extraction work$t$], $t$Going in without a tested atmosphere turns one casualty into two, so you stay out and call for help.$t$,
        $t$Your offsider feels dizzy in a flooded subfloor and his legs are going. What is the correct response?$t$, ARRAY[$t$Keep him talking, call emergency services$t$, $t$Climb down and carry him out$t$, $t$Wait ten minutes and watch him$t$, $t$Shout instructions, then resume extraction work$t$], $t$Going in after him can turn one casualty into two. Stay out, call for help and leave the rescue to emergency services or a trained rescue team.$t$),
@@ -511,14 +511,16 @@ BEGIN
   LOOP
     UPDATE lms_quiz_questions q
       SET question_text = r.new_question,
-          options = (SELECT jsonb_agg(jsonb_build_object('text', o.t) ORDER BY o.n)
-                     FROM unnest(r.new_options) WITH ORDINALITY AS o(t, n)),
+          options = (SELECT jsonb_agg(CASE WHEN jsonb_typeof(e.v) = 'object' THEN e.v || jsonb_build_object('text', o.t)
+                                      ELSE to_jsonb(o.t) END ORDER BY o.n)
+                     FROM jsonb_array_elements(CASE WHEN jsonb_typeof(q.options) = 'array' THEN q.options ELSE '[]'::jsonb END) WITH ORDINALITY AS e(v, n)
+                     JOIN unnest(r.new_options) WITH ORDINALITY AS o(t, n) ON o.n = e.n),
           explanation = r.new_why
       FROM lms_quizzes z JOIN lms_courses c ON c.id = z.course_id
       WHERE q.quiz_id = z.id AND z.id = r.quiz_id AND c.slug = r.slug
         AND q.question_text = r.question AND q.correct_index = r.correct AND q.explanation = r.old_why
         AND (SELECT array_agg(coalesce(e.v ->> 'text', e.v #>> '{}') ORDER BY e.n)
-             FROM jsonb_array_elements(q.options) WITH ORDINALITY AS e(v, n)) = r.old_options;
+             FROM jsonb_array_elements(CASE WHEN jsonb_typeof(q.options) = 'array' THEN q.options ELSE '[]'::jsonb END) WITH ORDINALITY AS e(v, n)) = r.old_options;
     GET DIAGNOSTICS changed = ROW_COUNT;
     IF changed <> 1 THEN
       RAISE EXCEPTION 'Stopped: % matched % quiz questions, expected 1. Nothing was saved.', r.ref, changed;

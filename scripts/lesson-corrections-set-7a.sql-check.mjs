@@ -125,7 +125,7 @@ expect(
     .update(JSON.stringify([rows, asked]))
     .digest('hex')
     .slice(0, 16),
-  '783b3890111604ad'
+  '53b41876e8bd984f'
 );
 
 const uuid = (n) => `10000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
@@ -221,8 +221,34 @@ for (const r of rows)
        WHERE strpos(content_body, $1) > 0 AND module_id = $3`,
       [r.from, to, uuid(100 + slugs.indexOf(r.slug))]
     );
+for (const mixed of [false, true]) {
+  await seed();
+  for (const [i, q] of asked.entries())
+    await db.query('UPDATE lms_quiz_questions SET options = $1 WHERE id = $2', [
+      JSON.stringify(q.from.options.map((text, k) => (mixed && k % 2 ? { text, id: k } : text))),
+      uuid(900 + i),
+    ]);
+  const start = await snapshot();
+  const shapes = async () =>
+    (await db.query('SELECT options FROM lms_quiz_questions ORDER BY id')).rows.map((q) =>
+      q.options.map((o) => typeof o)
+    );
+  const held = await shapes();
+  expect(
+    `31 and 32 keep ${mixed ? 'mixed' : 'plain'} options in their own shape`,
+    [await run(go), await shapes(), await run(undo), (await snapshot()) === start],
+    ['ran', held, 'ran', true]
+  );
+}
 for (const q of asked)
-  for (const set of ["explanation = 'edited'", 'correct_index = 3', "options = '[]'"])
+  for (const set of [
+    "explanation = 'edited'",
+    'correct_index = 3',
+    "options = '[]'",
+    "options = '{}'",
+    "options = 'null'",
+    'options = NULL',
+  ])
     await refuses(
       `31 stops when ${q.ref} has ${set}`,
       `UPDATE lms_quiz_questions SET ${set} WHERE question_text = $1`,
