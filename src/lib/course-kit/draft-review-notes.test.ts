@@ -90,14 +90,57 @@ describe('draftReviewNotes', () => {
     expect(draftReviewNotes(draft(most)).join('\n')).toContain('7 of 8');
   });
 
-  it.each(['S500-2021', 'S500\u20132021', 'S500 (2021)', 'ANSI/IICRC S500:2025'])(
-    'flags the wrong citation %s',
+  it.each([
+    'S500-2021',
+    'S500\u20132021',
+    'S500 (2021)',
+    'S500, 2021',
+    'S500 2015 edition',
+    'S500, fourth edition',
+    'S500 (5th edition)',
+    'the 2021 edition of S500',
+    'the 2021 S500',
+    'the fifth edition of ANSI/IICRC S500',
+    'S500 version 2021',
+    'S500:<b>2021</b>',
+    'S500&nbsp;:&nbsp;2021',
+  ])('flags the old edition in %s', (c) => {
+    expect(draftReviewNotes(draft(even, `NZ too. See ${c}.`)).join('\n')).toContain('old edition');
+  });
+
+  it.each(['ANSI/IICRC S500:2025', 'ANSI/IICRC S500'])('names the wrong prefix in %s', (c) => {
+    const notes = draftReviewNotes(draft(even, `NZ too. See ${c}.`)).join('\n');
+    expect(notes).toContain('wrong prefix');
+    expect(notes).not.toContain('old edition');
+  });
+
+  it.each(['S500:2025, updated from 2021', 'S500 guides a 500 mL sample', 'S500:2025 (2025)'])(
+    'does not mistake %s for an old edition',
     (c) => {
-      expect(draftReviewNotes(draft(even, `NZ too. See ${c}.`)).join('\n')).toContain(
-        'old edition'
-      );
+      expect(draftReviewNotes(draft(even, `NZ too. AS-IICRC ${c}.`))).toHaveLength(1);
     }
   );
+
+  it('never suggests that an approval makes banned wording acceptable', () => {
+    const notes = draftReviewNotes(draft(even, 'NZ too. An accredited course.')).join('\n');
+    expect(notes).toContain('never allowed, even on an approved course');
+    expect(notes).not.toMatch(/unless|if the approval/i);
+  });
+
+  it.each(['Pay by credit card.', 'The insurer issued a credit note.', 'Work is done on credit.'])(
+    'does not mistake everyday credit for a claim: %s',
+    (c) => expect(draftReviewNotes(draft(even, `NZ too. ${c}`))).toHaveLength(1)
+  );
+
+  it('names blank fields', () => {
+    const d = draft(even, '<p>&nbsp;</p>');
+    d.modules[0].name = ' ';
+    d.modules[0].lessons[0].title = '';
+    const notes = draftReviewNotes(d).join('\n');
+    expect(notes).toContain(
+      'Blank: module 1 name, module 1 lesson 1 title, module 1 lesson 1 text'
+    );
+  });
 
   it.each([
     'worth continuing education credit',
@@ -106,6 +149,13 @@ describe('draftReviewNotes', () => {
     'approved by the IICRC',
     'a course that earns one credit',
     'a course for certified staff',
+    'a way to receive two credits',
+    'a course that gives you 1 credit',
+    'recognised by the IICRC',
+    'endorsed, we are told, by the IICRC',
+    'worth 2 CEUs',
+    'good for CPD points',
+    'an acc<b>red</b>ited course',
   ])('flags the licence risk in "%s"', (claim) => {
     expect(draftReviewNotes(draft(even, `NZ too. This is ${claim}.`)).join('\n')).toContain(
       'licence'
@@ -114,8 +164,10 @@ describe('draftReviewNotes', () => {
 
   it('counts unsourced points, unusable questions and lessons with no quiz', () => {
     expect(
-      draftReviewNotes(draft(even, 'NZ: [CHECK SOURCE] and [check source].')).join('\n')
-    ).toContain('2 point(s)');
+      draftReviewNotes(
+        draft(even, 'NZ: [CHECK SOURCE] and [check  source] and [check&nbsp;<b>source</b>].')
+      ).join('\n')
+    ).toContain('3 point(s)');
     expect(draftReviewNotes(draft([q(['a', 'b'], 5)])).join('\n')).toContain('Rewrite it');
     expect(draftReviewNotes(draft([])).join('\n')).toContain('no quiz questions');
   });

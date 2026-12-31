@@ -4,7 +4,7 @@
  */
 
 import {
-  scanManyForStandardExcerpts,
+  scanRelatedForStandardExcerpts,
   scanTextForStandardExcerpt,
   type StandardExcerptHit,
 } from '@/lib/course-kit/standards-excerpt';
@@ -52,9 +52,15 @@ export function assessAiPayload(fields: AiTextField[]): AiEligibilityVerdict {
   const nonempty = fields.filter((f) => typeof f.text === 'string' && f.text.trim().length > 0);
   if (nonempty.length === 0) return { eligible: true };
 
-  const excerptHits = scanManyForStandardExcerpts(
-    nonempty.map((f) => ({ text: f.text, where: f.where }))
-  );
+  // The same scanner as the course tools. A standard named in one message counts for the others, but
+  // each message is judged on its own signs. Our own instructions name standards, so they are read
+  // alone and never make a person's message look like a copy.
+  const ours = nonempty.filter((f) => f.role === 'system');
+  const theirs = nonempty.filter((f) => f.role !== 'system');
+  const excerptHits = [
+    ...ours.flatMap((f) => scanTextForStandardExcerpt(f.text, f.where) ?? []),
+    ...scanRelatedForStandardExcerpts(theirs, { addUp: false }),
+  ];
   if (excerptHits.length > 0) return firstBlockedVerdict(excerptHits);
 
   for (const field of nonempty) {

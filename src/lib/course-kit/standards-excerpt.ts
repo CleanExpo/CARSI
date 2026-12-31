@@ -12,66 +12,14 @@
  * names an IICRC S-standard AND shows the cite-density signature of standard body text —
  * clustered clause numbering (e.g. "12.3.4", "Section 4.2") and/or repeated normative
  * "shall" language, which authored course prose essentially never has.
+ *
+ * There is one scanner. The course builder, the course optimiser, the check in front of every AI
+ * provider and the publish gate all call `scanRelatedForStandardExcerpts`; a single text is one
+ * part. Each part is read in every way it could be shown (`visible-text.ts`), and `ORIGINAL` is the
+ * first matcher, kept beside the newer rules so nothing it caught is lost.
  */
-
-/**
- * The IICRC's own standard numbers. Capital S, so section 210 of an Act ("s 210") is not one. Only the
- * restoration standards also count in lower case ("aligned to s500").
- */
-const CODE =
-  '(?:S[ -]?(?:100|210|220|300|410|500|520|530|540|550|590|600|700|710|760|800)|s-?(?:500|520|540|590|700|710))';
-
-/** A room or a machine that happens to share a number: "the S600 dehumidifier", "to S300 mode". */
-const NOT_A_THING =
-  '(?!\\d|\\s+(?:mode|dehumidifiers?|units?|machines?|models?|series|rooms?|fans?)\\b)';
-
-const STANDARD_NAMES = [
-  // In full, with any number.
-  /\bANSI\s*\/\s*IICRC\b|\bIICRC\b[^.]{0,24}?\bS[ -]?\d{3}\b/i,
-  // Any code joined to an edition year: "S500:2025", "S410-2020".
-  /\bS[ -]?[1-9]\d{2}\s?[:/–-]\s?(?:19|20)\d{2}\b/,
-  // A known code beside an edition year: "s500:2025", "S410 (2025)", "S100, 2021".
-  new RegExp(`\\b${CODE}\\s?[:,/(\\[–-]?\\s?[(\\[]?(?:19|20)\\d{2}\\b`),
-  // A code used as a standard: "the S100", "aligned to s520", "S300 section 4".
-  new RegExp(
-    `\\b(?:[Tt]he|[Ss]tandards?|[Uu]nder|[Pp]er|[Ww]ith|[Tt]o|[Ii]n|[Oo]f)\\s${CODE}\\b${NOT_A_THING}`
-  ),
-  new RegExp(`\\b${CODE}\\s(?:[Ss]tandard|[Ss]ection|[Cc]lause)\\b`),
-  // The restoration standards alone, unless the word before says it is a room or a machine.
-  /(?<!\b(?:room|model|unit|type|suite|locker|dehumidifier|no\.)\s)\bS[ -]?(?:500|520|540|590|700|710)\b/i,
-];
-
-const namesStandard = (text: string): boolean => {
-  const plain = text.replace(/\u00a0/g, ' ');
-  return STANDARD_NAMES.some((name) => name.test(plain));
-};
-
-/** Deep clause numbers ("12.3.4") — measurement decimals ("2.5 m") have one dot, not two. */
-const CLAUSE_NUMBER = /\b\d{1,2}\.\d{1,2}\.\d{1,3}\b/g;
-
-const CITE_NUMBER = String.raw`\d{1,2}(?:\.\d{1,2})*(?:\([a-z0-9]{1,3}\))*`;
-
-/** "Section 4.2", "Clause 4.2", "§ 12.3", with the rest of a list: "Sections 10.2, 10.3 and 10.4". */
-const SECTION_LIST = new RegExp(
-  String.raw`(?:\bSections?|\bSecs?\.|\bClauses?|§)\s*(${CITE_NUMBER}(?:\s?(?:[,;&]|\band\b|\bor\b)(?:\s?(?:and|or)\b)?\s?${CITE_NUMBER})*)`,
-  'gi'
-);
-
-/** How many sections are cited. `dotted` counts only "4.2": an Act is cited as "section 19". */
-function countSections(text: string, dotted = false): number {
-  let count = 0;
-  for (const [, list] of text.matchAll(SECTION_LIST)) {
-    count +=
-      list.match(dotted ? /\d+(?:\.\d+)+/g : /\d+(?:\.\d+)*(?:\([a-z0-9]{1,3}\))*/gi)?.length ?? 0;
-  }
-  return count;
-}
-
-/** Normative requirement language characteristic of standard body text. */
-const NORMATIVE_SHALL = /\bshall\b/gi;
-
-/** Minimum text length before the heuristic applies (short blurbs cannot be excerpts). */
-const MIN_LENGTH = 280;
+import { htmlToText } from './html-extract';
+import { visibleReadings } from './visible-text';
 
 export interface StandardExcerptHit {
   /** Caller-supplied locator (e.g. lesson id / module title). */
@@ -81,119 +29,346 @@ export interface StandardExcerptHit {
   sample: string;
 }
 
+/** One field, or one lesson, of a submission, a draft or a course. */
+export interface ExcerptPart {
+  text: string;
+  where?: string;
+  /** The title over the text. A code that would be too vague in a sentence names a standard here. */
+  title?: string;
+}
+
+/** Minimum text length before the heuristic applies (short blurbs cannot be excerpts). */
+const MIN_LENGTH = 280;
+/** This many of one sign is the signature of standard body text. */
+const DENSE = 3;
+
 function countMatches(text: string, re: RegExp): number {
   return text.match(re)?.length ?? 0;
 }
 
+// ---------------------------------------------------------------------------------------------
+// The original matcher. Do not loosen it: it is what the live site has always refused.
+// ---------------------------------------------------------------------------------------------
+
+const ORIGINAL = {
+  name: /\b(?:ANSI\s*\/\s*)?IICRC\s*\/?\s*S\s*-?\d{3}\b|\bANSI\/IICRC\b/i,
+  clause: /\b\d{1,2}\.\d{1,2}\.\d{1,3}\b/g,
+  section: /(?:\bSection|§)\s*\d{1,2}(?:\.\d{1,2})*/gi,
+  shall: /\bshall\b/gi,
+};
+
+function originalMatch(text: string): boolean {
+  if (text.length < MIN_LENGTH || !ORIGINAL.name.test(text)) return false;
+  return (
+    countMatches(text, ORIGINAL.clause) + countMatches(text, ORIGINAL.section) >= DENSE ||
+    countMatches(text, ORIGINAL.shall) >= DENSE
+  );
+}
+
+// ---------------------------------------------------------------------------------------------
+// The name of a standard.
+// ---------------------------------------------------------------------------------------------
+
 /**
- * Scan one extracted text block. Returns a hit when the block names an IICRC standard
- * and carries standard-body cite density; null otherwise.
+ * The IICRC's own standard numbers. Capital S, so section 210 of an Act ("s 210") is not one. Only the
+ * restoration standards also count in lower case ("aligned to s500").
+ */
+const CODE =
+  '(?:S[ .-]?(?:100|210|220|300|410|500|520|530|540|550|590|600|700|710|760|800)|s-?(?:500|520|540|590|700|710))';
+
+/** Either case for the first letter, in patterns where the case of the code itself matters. */
+const either = (list: string): string =>
+  list
+    .split(' | ')
+    .map((word) => word.replace(/^[a-z]/, (c) => `[${c.toUpperCase()}${c}]`))
+    .join('|');
+
+/** A machine or a room that happens to share a number: "the S600 dehumidifier", "to S300 mode". */
+const NOT_A_THING =
+  `(?!\\d|\\s(?:(?:${either('LGR | portable | commercial | industrial | refrigerant | desiccant | low grain | carpet | air | moisture | thermal')}) )?` +
+  `(?:${either('mode | dehumidifiers? | units? | machines? | models? | series | rooms? | suites? | fans? | movers? | airmovers? | blowers? | scrubbers? | extractors? | meters? | heaters? | dryers? | driers? | pumps? | vacuums? | generators? | cameras? | loggers? | sensors? | probes? | hoses? | wands? | batter(?:y|ies) | filters?')})\\b)`;
+
+const NOT_AFTER_A_THING = `(?<!\\b(?:${either('room | model | unit | type | suite | locker | dehumidifier | extractor | scrubber | air mover | meter | part no\\. | serial | item | no\\.')}) )`;
+
+/** A section of a law: "S 500 of the Corporations Act", "the Act, S 500". */
+const NOT_OF_AN_ACT =
+  '(?!\\d|(?: ?\\(\\w{1,4}\\))*,? (?:of|in|under) (?:the |that |this )?(?:[\\w&,()-]{1,24} ){0,8}?(?:Act|Regulations?|Rules)\\b)';
+const NOT_AFTER_AN_ACT =
+  '(?<!\\b(?:Act|Regulations?|Rules)(?: (?:19|20)\\d{2})?(?: \\([A-Za-z]{2,4}\\))?,? (?:and )?)';
+
+const BARE_CODE = `${NOT_AFTER_A_THING}${NOT_AFTER_AN_ACT}\\b${CODE}\\b${NOT_A_THING}${NOT_OF_AN_ACT}`;
+
+const STANDARD_NAMES = [
+  ORIGINAL.name,
+  // In full, with any number.
+  /\bANSI ?\/ ?IICRC\b|\bIICRC\b[^.]{0,24}?\bS ?-? ?\d{3}\b/i,
+  // Any code joined to an edition year: "S500:2025", "S410-2020".
+  /\bS[ .-]?[1-9]\d{2} ?[:/-] ?(?:19|20)\d{2}\b/,
+  // A known code beside an edition year: "s500:2025", "S410 (2025)", "S100, 2021".
+  new RegExp(`\\b${CODE} ?[:,/(-]? ?\\(?(?:19|20)\\d{2}\\b`),
+  // A code used as a standard: "the S100", "aligned to s520", "S300 section 4".
+  new RegExp(
+    `${NOT_AFTER_AN_ACT}\\b(?:[Tt]he|[Ss]tandards?|[Uu]nder|[Pp]er|[Ww]ith|[Tt]o|[Ii]n|[Oo]f|[Ff]rom|[Bb]y) ${CODE}\\b${NOT_A_THING}${NOT_OF_AN_ACT}`
+  ),
+  new RegExp(`\\b${CODE} (?:[Ss]tandard|[Ss]ection|[Cc]lause)\\b`),
+  // The restoration standards alone, unless the words around them say it is something else.
+  new RegExp(
+    `${NOT_AFTER_A_THING}${NOT_AFTER_AN_ACT}\\b[Ss][ .-]?(?:500|520|540|590|700|710)\\b${NOT_A_THING}${NOT_OF_AN_ACT}`
+  ),
+];
+
+/** In a title a known code is a name on its own: "S100 basics". */
+const NAME_IN_TITLE = new RegExp(BARE_CODE);
+/** A line that is only a code, with or without a label, is a heading: "S100", "Course title: S100". */
+const HEADING_CODE = new RegExp(`(?:^|\\n)(?:[\\w ./]{1,40}:)?\\W{0,4}${CODE}\\W{0,4}(?=\\n|$)`);
+
+/** The title lines in the prompts our own tools send: "Course title: S100 basics", "Module 2: S100". */
+const PROMPT_TITLE = new RegExp(
+  `(?:^|\\n)(?:[\\w ]{0,20}[Tt]itle|Course|Module \\d{1,2}(?: of \\d{1,2})?): ?${BARE_CODE}`
+);
+
+/** Markdown marks and brackets, which can sit between a word and its number. */
+function words(reading: string): string {
+  return (
+    reading
+      // A Markdown link keeps its words.
+      .replace(/\]\([^()\s]*\)/g, ' ')
+      .replace(/[*`~\\]+/g, '')
+      .replace(/[[\]{}_|#"“”]+/g, ' ')
+      // "12 . 3 . 4"
+      .replace(/(\d) \. ?(?=\d)/g, '$1.')
+      .replace(/ {2,}/g, ' ')
+      .replace(/ ?\n ?/g, '\n')
+  );
+}
+
+const oneLine = (text: string): string => text.replace(/\n/g, ' ');
+
+const namesStandard = (text: string): boolean => {
+  const line = oneLine(text);
+  return (
+    STANDARD_NAMES.some((name) => name.test(line)) ||
+    HEADING_CODE.test(text) ||
+    PROMPT_TITLE.test(text)
+  );
+};
+
+// ---------------------------------------------------------------------------------------------
+// The signs of copied text.
+// ---------------------------------------------------------------------------------------------
+
+const CITE_NUMBER = String.raw`\d{1,2}(?:\.\d{1,3})*(?: ?\([a-z0-9]{1,3}\))*`;
+const JOINER = String.raw` ?(?:[,;&/-]|\band\b|\bor\b|\bto\b)(?: ?(?:and|or)\b)? ?`;
+const SECTION_WORD = String.raw`(?:\bSections?|\bSecs?\.|\bClauses?|§{1,2})`;
+
+/** "Section 4.2", "Clause 4.2", "§ 12.3", with the rest of a list: "Sections 10.2, 10.3 and 10.4". */
+const SECTION_LIST = new RegExp(
+  `${SECTION_WORD} ?(${CITE_NUMBER}(?:${JOINER}${CITE_NUMBER})*)`,
+  'gi'
+);
+
+/** A list or a citation that wraps is one sentence. Any other new line starts a new one. */
+const WRAPPED = new RegExp(
+  `(?:([,;&(]|\\b(?:and|or|to)|${SECTION_WORD})\\n(?=(?:and |or )?\\(?\\d))|\\n(?=(?:,|and |or |& )[^\\n]{0,12}\\d)`,
+  'gi'
+);
+
+/** A law, or a document with force of its own, named at the front of a sentence covers its sections. */
+const LAW = String.raw`(?:Act|Regulations?|Codes? of Practice|legislation|contract|agreement|SDS|safety data sheets?)`;
+/** Any other source. The words are common, so the list must be tied to them directly. */
+const SOURCE = String.raw`(?:${LAW}|Code|guides?|guidelines?|guidance|handbook|manual)`;
+/** Words the standard uses about itself: "the standard", "the standard and reference guide". */
+const THE_STANDARD = /\b(?:standards?|reference guide|IICRC)\b/i;
+
+/** "... of the Act", "... in Safe Work Australia's guide". */
+const SOURCE_AFTER = new RegExp(
+  `^,? (?:of|in|from|under) ((?:[\\w'’&,()-]{1,24} ){0,10}?${SOURCE})\\b`,
+  'i'
+);
+/** "The Act, section 19", "WHS Regulations 2011 (Qld) section 34", "the guide's section 2". */
+const SOURCE_BEFORE = new RegExp(
+  `((?:[\\w'’&-]{1,24} ){0,6}\\b${SOURCE})(?:'s|’s)?(?: (?:19|20)\\d{2})?(?: \\([A-Za-z]{2,4}\\))?,? $`,
+  'i'
+);
+/** "Under the Work Health and Safety Act, section 19 sets the duty and section 27 covers officers". */
+const LAW_LEADS = new RegExp(
+  `^\\W*(?:Under|In|By|The)\\b ?((?:[\\w'’&-]{1,24} ){0,10}?${LAW})\\b(?: (?:19|20)\\d{2})?(?: \\([A-Za-z]{2,4}\\))?,`,
+  'i'
+);
+/** Nothing but a joiner between two lists: "section 2.1 of the guide, and section 3.1". */
+const JUST_A_JOINER = /^[\s,;]*(?:(?:and|or|then|also|see|plus)\s*){0,3}$/i;
+
+const isOtherSource = (found: RegExpMatchArray | null): boolean =>
+  found !== null && !THE_STANDARD.test(found[1]);
+
+interface Sections {
+  /** Every section cited. */
+  all: number;
+  /** Written like a clause of a standard ("4.2"). An Act is cited as "section 19". */
+  dotted: number;
+  /** Not attributed to a law or to another document. */
+  own: number;
+}
+
+function sectionsIn(sentence: string): Sections {
+  const lists = [...sentence.matchAll(SECTION_LIST)].map((m) => {
+    const end = m.index + m[0].length;
+    const after = sentence.slice(end, end + 320).match(SOURCE_AFTER);
+    return {
+      start: m.index,
+      end,
+      // "section 2.1 of the guide": where the attribution ends, so a joined list can follow it.
+      tail: isOtherSource(after) ? end + (after?.[0].length ?? 0) : end,
+      elsewhere:
+        isOtherSource(after) ||
+        isOtherSource(sentence.slice(Math.max(0, m.index - 240), m.index).match(SOURCE_BEFORE)),
+      all: countMatches(m[1], /\d+(?:\.\d+)*(?: ?\([a-z0-9]{1,3}\))*/gi),
+      dotted: countMatches(m[1], /\d+(?:\.\d+)+/g),
+    };
+  });
+  const lawLeads = isOtherSource(sentence.slice(0, 320).match(LAW_LEADS));
+  const named = namesStandard(sentence);
+  for (let i = 1; i < lists.length; i += 1) {
+    const gap = sentence.slice(lists[i - 1].tail, lists[i].start);
+    if (lists[i - 1].elsewhere && JUST_A_JOINER.test(gap)) lists[i].elsewhere = true;
+  }
+  const sum = (pick: (list: (typeof lists)[number]) => number) =>
+    lists.reduce((total, list) => total + pick(list), 0);
+  return {
+    all: sum((l) => l.all),
+    dotted: sum((l) => l.dotted),
+    // A sentence that names the standard as well needs a person's eye, so nothing in it is excused.
+    own: sum((l) => (!named && (l.elsewhere || (lawLeads && l.dotted === 0)) ? 0 : l.all)),
+  };
+}
+
+interface Density {
+  /** Judges the part on its own. */
+  cites: number;
+  /** What the part adds to the total over all parts. */
+  spread: number;
+  shalls: number;
+}
+
+/**
+ * Signs of standard body text in one reading of one part. A list of sections attributed to a law or
+ * to another document is not a sign, but one part full of clause-style numbers is, whoever they are
+ * said to belong to. A law named in the next sentence excuses nothing.
+ */
+function densityOf(text: string): Density {
+  const joined = text.replace(WRAPPED, '$1 ');
+  // Each number counts once: a deep number inside a section list is not a clause as well.
+  const clauses = countMatches(joined.replace(SECTION_LIST, ' ; '), ORIGINAL.clause);
+  let own = 0;
+  let dotted = 0;
+  for (const sentence of joined.split(/(?<=[.!?]) (?=[A-Z§(])|\n/)) {
+    const found = sectionsIn(sentence);
+    own += found.own;
+    dotted += found.dotted;
+  }
+  return {
+    cites: clauses + Math.max(own, dotted),
+    spread: clauses + own,
+    shalls: countMatches(text, ORIGINAL.shall),
+  };
+}
+
+interface ReadPart {
+  part: ExcerptPart;
+  /** The title and the text together, as typed. */
+  text: string;
+  named: boolean;
+  length: number;
+  density: Density;
+  original: boolean;
+}
+
+function readPart(part: ExcerptPart): ReadPart {
+  const text = [part.title, part.text].filter(Boolean).join('\n');
+  const readings = visibleReadings(text).map(words);
+  const titles = part.title ? visibleReadings(part.title).map((t) => oneLine(words(t))) : [];
+  const densities = readings.map(densityOf);
+  const highest = (sign: keyof Density) => Math.max(0, ...densities.map((d) => d[sign]));
+  return {
+    part,
+    text,
+    named: readings.some(namesStandard) || titles.some((t) => NAME_IN_TITLE.test(t)),
+    length: Math.max(0, ...readings.map((r) => r.length)),
+    density: { cites: highest('cites'), spread: highest('spread'), shalls: highest('shalls') },
+    original: [text, htmlToText(text), ...readings].some(originalMatch),
+  };
+}
+
+export interface ExcerptScanOptions {
+  /**
+   * Text the parts came from, such as the original course. It can supply the name of the standard. It
+   * is not scanned here, because it was checked before it was sent.
+   */
+  context?: ExcerptPart[];
+  /**
+   * False when the parts are separate messages or separate lessons of a finished course, which may
+   * each cite a section or two. Every part is then judged on its own signs.
+   */
+  addUp?: boolean;
+}
+
+/**
+ * Scan the parts of ONE submission, draft or course. A standard named in any part (a title, a module
+ * heading) counts for every part, so splitting the name from the copied text does not hide it.
+ * The signs are counted for each part, then over all parts together, so spreading the copied text
+ * out does not hide it either. Naming a standard on its own passes.
+ */
+export function scanRelatedForStandardExcerpts(
+  parts: ExcerptPart[],
+  { context = [], addUp = true }: ExcerptScanOptions = {}
+): StandardExcerptHit[] {
+  const read = parts.map(readPart);
+  const flagged = new Set(read.filter((r) => r.original));
+
+  const named = read.some((r) => r.named) || context.some((c) => readPart(c).named);
+  // The length the parts would have if they were joined, so joining or splitting changes nothing.
+  const length = read.reduce((sum, r) => sum + r.length, 0) + Math.max(0, read.length - 1);
+  if (named) {
+    const longEnough = (r: ReadPart) => (addUp ? length : r.length) >= MIN_LENGTH;
+    for (const r of read) {
+      if (longEnough(r) && (r.density.cites >= DENSE || r.density.shalls >= DENSE)) flagged.add(r);
+    }
+    if (addUp && flagged.size === 0 && length >= MIN_LENGTH) {
+      // Spread thin: no part is dense, so name every part that carries a sign that added up.
+      for (const sign of ['spread', 'shalls'] as const) {
+        if (read.reduce((sum, r) => sum + r.density[sign], 0) < DENSE) continue;
+        for (const r of read) if (r.density[sign] > 0) flagged.add(r);
+      }
+    }
+  }
+
+  return read
+    .filter((r) => flagged.has(r))
+    .map(({ part, text, density }) => ({
+      where: part.where,
+      reason:
+        `Possible verbatim IICRC standard excerpt (${density.cites} clause/section citations and ` +
+        `${density.shalls} normative "shall" clauses here, with an S-standard named). Standards are ` +
+        'copyright-protected — reference them nominatively, never reproduce their text ' +
+        '(CLAUDE.md § "IICRC standards IP + AI use").',
+      sample: text.slice(0, 200),
+    }));
+}
+
+/**
+ * Scan one text block. Returns a hit when the block names an IICRC standard and carries
+ * standard-body cite density; null otherwise.
  */
 export function scanTextForStandardExcerpt(
   text: string,
   where?: string
 ): StandardExcerptHit | null {
-  if (!text || text.length < MIN_LENGTH) return null;
-  if (!namesStandard(text)) return null;
-
-  const clauseNumbers = countMatches(text, CLAUSE_NUMBER);
-  const sectionCites = countSections(text);
-  const shallCount = countMatches(text, NORMATIVE_SHALL);
-
-  const citeCount = clauseNumbers + sectionCites;
-  const reasons: string[] = [];
-  if (citeCount >= 3) {
-    reasons.push(`${citeCount} clause/section citations`);
-  }
-  if (shallCount >= 3) {
-    reasons.push(`${shallCount} normative "shall" clauses`);
-  }
-  if (reasons.length === 0) return null;
-
-  return {
-    where,
-    reason:
-      `Possible verbatim IICRC standard excerpt (${reasons.join(' + ')} alongside an ` +
-      'S-standard mention). Standards are copyright-protected — reference them nominatively, ' +
-      'never reproduce their text (CLAUDE.md § "IICRC standards IP + AI use").',
-    sample: text.slice(0, 200),
-  };
+  return text ? (scanRelatedForStandardExcerpts([{ text, where }])[0] ?? null) : null;
 }
 
-/** Scan many labelled text blocks at once. */
+/** Scan many unrelated text blocks at once. */
 export function scanManyForStandardExcerpts(
   entries: Array<{ text: string; where?: string }>
 ): StandardExcerptHit[] {
-  const hits: StandardExcerptHit[] = [];
-  for (const e of entries) {
-    const hit = scanTextForStandardExcerpt(e.text, e.where);
-    if (hit) hits.push(hit);
-  }
-  return hits;
-}
-
-/** Something else whose sections a course may cite: a law, or a public guide. */
-const OTHER_SOURCE =
-  /\b(?:Act|Regulations?|Code|guide|guidelines?|guidance|handbook|legislation|WorkSafe|SafeWork|contract|agreement|SDS|safety data sheets?)\b/i;
-
-type Density = { cites: number; spread: number; shalls: number };
-
-/**
- * Signs of standard body text in one part. `cites` judges the part on its own. `spread` is what it
- * adds to the total over all parts: clause numbers, plus the section citations in every sentence
- * that does not itself name a law or a public guide. A law named in the next
- * sentence excuses nothing. A sentence that names both still needs a person's eye.
- */
-function densityOf(text: string): Density {
-  const clauses = countMatches(text, CLAUSE_NUMBER);
-  const ownSections = text
-    // A list that wraps onto the next line is one sentence. Any other new line starts a new one.
-    .replace(/([,;&]|\band|\bor)[ \t]*\r?\n[ \t]*(?=(?:and |or )?\d)/g, '$1 ')
-    .split(/(?<=[.!?])\s+(?=[A-Z§])|\n/)
-    .filter((sentence) => namesStandard(sentence) || !OTHER_SOURCE.test(sentence))
-    .reduce((sum, sentence) => sum + countSections(sentence), 0);
-  return {
-    cites: clauses + Math.max(ownSections, countSections(text, true)),
-    spread: clauses + ownSections,
-    shalls: countMatches(text, NORMATIVE_SHALL),
-  };
-}
-
-/**
- * Scan the parts of ONE submission or draft. A standard named in any part (a title, a module
- * heading) counts for every part, so splitting the name from the copied text does not hide it.
- * The signs are counted for each part, then over all parts together, so spreading the copied text
- * out does not hide it either. Naming a standard on its own passes.
- *
- * `context` is text the parts came from, such as the original course. It can supply the name of the
- * standard. It is not scanned here, because it was checked before it was sent.
- */
-export function scanRelatedForStandardExcerpts(
-  parts: Array<{ text: string; where?: string }>,
-  context: Array<{ text: string }> = []
-): StandardExcerptHit[] {
-  if (![...parts, ...context].some((p) => namesStandard(p.text))) return [];
-  const named = scanManyForStandardExcerpts(parts);
-  const scored = parts.map((p) => ({ ...p, ...densityOf(p.text) }));
-  const total = (key: 'spread' | 'shalls') => scored.reduce((sum, p) => sum + p[key], 0);
-  if (parts.reduce((sum, p) => sum + p.text.length, 0) < MIN_LENGTH) return named;
-
-  let flagged = scored.filter((p) => p.cites >= 3 || p.shalls >= 3);
-  if (flagged.length === 0 && (total('spread') >= 3 || total('shalls') >= 3)) {
-    // Spread thin: no single part is dense, so name every part that carries a sign.
-    flagged = scored.filter((p) => p.spread > 0 || p.shalls > 0);
-  }
-  return [
-    ...named,
-    ...flagged
-      .filter((p) => !named.some((hit) => hit.where === p.where))
-      .map((p) => ({
-        where: p.where,
-        reason:
-          `Possible verbatim IICRC standard excerpt (${p.cites} clause citations and ${p.shalls} ` +
-          'normative "shall" clauses here, in text that names an S-standard elsewhere). ' +
-          'Standards are copyright-protected: name them, never reproduce their text.',
-        sample: p.text.slice(0, 200),
-      })),
-  ];
+  return entries.flatMap((e) => scanTextForStandardExcerpt(e.text, e.where) ?? []);
 }

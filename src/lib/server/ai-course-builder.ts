@@ -66,7 +66,8 @@ export function parseAiCourseBuilderInput(raw: unknown): AiCourseBuilderInput {
 const QuizQuestionSchema = z.object({
   question: z.string(),
   options: z.array(z.string()).min(2),
-  correct_index: z.number().int().min(0),
+  // Any number is kept: a mark that points at no option gets a review note, not an error.
+  correct_index: z.number(),
 });
 
 const LessonSchema = z.object({
@@ -155,7 +156,7 @@ export async function generateCourseDraft(input: AiCourseBuilderInput): Promise<
   // 1. Pre-generation input guard — reject IICRC standard text before any model call.
   try {
     assertNoStandardText([
-      { text: input.title, where: 'title' },
+      { title: input.title, text: '', where: 'title' },
       { text: input.category, where: 'category' },
       { text: input.course_outline, where: 'course_outline' },
     ]);
@@ -225,13 +226,12 @@ export async function generateCourseDraft(input: AiCourseBuilderInput): Promise<
 
   // 2. Post-generation excerpt scan — release-blocker if the output looks like standard text.
   // The submission goes in too, so a standard named only in its title still counts.
-  const submission = [input.title, input.category, input.course_outline].filter(Boolean).join('\n');
   const scanEntries = draft.modules.flatMap((m, mi) => [
-    { text: `${m.name}\n${m.description}`, where: `module ${mi + 1} name and description` },
+    { title: m.name, text: m.description, where: `module ${mi + 1} name and description` },
     // One block per lesson, questions included, so an excerpt spread over the parts still adds up.
     ...m.lessons.map((l, li) => ({
+      title: l.title,
       text: [
-        l.title,
         l.content,
         ...l.key_takeaways,
         ...l.quiz_questions.flatMap((q) => [q.question, ...q.options]),
@@ -239,7 +239,9 @@ export async function generateCourseDraft(input: AiCourseBuilderInput): Promise<
       where: `module ${mi + 1} lesson ${li + 1}`,
     })),
   ]);
-  const hits = scanRelatedForStandardExcerpts(scanEntries, [{ text: submission }]);
+  const hits = scanRelatedForStandardExcerpts(scanEntries, {
+    context: [{ title: input.title, text: [input.category, input.course_outline].join('\n') }],
+  });
   if (hits.length > 0) {
     throw new AiCourseBuilderError(
       'Generated content was flagged as a possible reproduced standard excerpt and was blocked. ' +

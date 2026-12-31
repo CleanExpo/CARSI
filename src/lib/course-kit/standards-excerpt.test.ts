@@ -148,8 +148,10 @@ describe('scanRelatedForStandardExcerpts', () => {
 
   it('takes the name from the text the parts came from, without scanning that text', () => {
     const body = { text: `${FILL}${FILL}See 12.3.1, 12.3.2 and 12.3.3.`, where: 'x' };
-    expect(scanRelatedForStandardExcerpts([body], [title])).toHaveLength(1);
-    expect(scanRelatedForStandardExcerpts([{ text: FILL }], [title, body])).toEqual([]);
+    expect(scanRelatedForStandardExcerpts([body], { context: [title] })).toHaveLength(1);
+    expect(scanRelatedForStandardExcerpts([{ text: FILL }], { context: [title, body] })).toEqual(
+      []
+    );
   });
 
   it('lets a course that names a standard cite sections of an Act', () => {
@@ -242,6 +244,71 @@ describe('scanRelatedForStandardExcerpts', () => {
     expect(scanRelatedForStandardExcerpts([title, { text: whole }])).toHaveLength(1);
   });
 
+  it('names both parts when neither has a label', () => {
+    const dense = { text: `${FILL}${FILL}See 12.3.1, 12.3.2 and 12.3.3.` };
+    expect(scanRelatedForStandardExcerpts([title, dense, { ...dense }])).toHaveLength(2);
+  });
+
+  it('names only the parts that carry the sign that added up', () => {
+    const parts = [
+      ...spread((n) => `See 12.3.${n}.`, 3),
+      { text: `${FILL}It shall be so.`, where: 'one shall' },
+    ];
+    expect(scanRelatedForStandardExcerpts([title, ...parts]).map((h) => h.where)).toEqual([
+      'lesson 1',
+      'lesson 2',
+      'lesson 3',
+    ]);
+  });
+
+  it('gives the same answer either side of 280 characters', () => {
+    const signs = 'S500:2025. See 12.3.1, 12.3.2 and 12.3.3. ';
+    for (const length of [278, 279, 280, 281]) {
+      const text = signs + 'x'.repeat(length - signs.length);
+      const [a, b] = [text.slice(0, 100), text.slice(101)];
+      const whole = `${a}\n${b}`;
+      expect(whole).toHaveLength(length);
+      const joined = scanTextForStandardExcerpt(whole) !== null;
+      const split = scanRelatedForStandardExcerpts([{ text: a }, { text: b }]).length > 0;
+      expect([joined, split], `${length}`).toEqual([length >= 280, length >= 280]);
+    }
+  });
+
+  it('can judge separate messages one at a time', () => {
+    const parts = [title, ...spread((n) => `See 12.3.${n}.`, 3)];
+    expect(scanRelatedForStandardExcerpts(parts, { addUp: false })).toEqual([]);
+    const dense = { text: `${FILL}${FILL}See 12.3.1, 12.3.2 and 12.3.3.`, where: 'x' };
+    expect(scanRelatedForStandardExcerpts([title, dense], { addUp: false })).toHaveLength(1);
+  });
+
+  it('never loses what the original matcher caught', () => {
+    const pad = 'Plain words about drying a room and writing it down. '.repeat(6);
+    const names = [
+      'IICRC S500',
+      'IICRC\nS500',
+      'IICRC  S -500',
+      'IICRC/S500',
+      'IICRCS500',
+      'ANSI/IICRC',
+    ];
+    const signs = [
+      'Section 4, Section 5, Section 6.',
+      '§ 4.1 § 4.2 § 4.3',
+      '12.3.1 12.3.2 12.3.3',
+      'It shall. It shall. It shall.',
+      'Under the Act, Section 19, Section 27 and Section 28.',
+      'Section 12.3.1 and Section 12.3.2.',
+    ];
+    for (const name of names) {
+      for (const sign of signs) {
+        expect(
+          scanTextForStandardExcerpt(`${name}. ${pad}${sign}`),
+          `${name} / ${sign}`
+        ).not.toBeNull();
+      }
+    }
+  });
+
   it('lets a safety data sheet be read section by section', () => {
     const sds = `${FILL}${FILL}Read sections 2, 4, 8 and 11 of the safety data sheet.`;
     expect(scanRelatedForStandardExcerpts([title, { text: sds }])).toEqual([]);
@@ -256,6 +323,18 @@ describe('scanRelatedForStandardExcerpts', () => {
     ['spaces', ' '],
     ['wrapped commas', ',\n'],
     ['section words', 'Section '],
+    ['open tags', '<b '],
+    ['open comments', '<!--'],
+    ['open scripts', '<script'],
+    ['open drawings', ' d="'],
+    ['entities', '&amp;'],
+    ['less than signs', '<'],
+    ['brackets', ']('],
+    ['numbers with spaces', '1 . '],
+    ['words that lead to a source', 'the of '],
+    ['law names', 'Act 2001 (Cth), '],
+    ['codes', 'S500 '],
+    ['cited sections of an Act', 'section 19 of the '],
   ])('stays quick on very long text: %s', (_, piece) => {
     const time = (length: number) => {
       const text = `IICRC S500 Section ${piece.repeat(Math.floor(length / piece.length))}`;

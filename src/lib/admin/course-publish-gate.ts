@@ -41,7 +41,8 @@ import {
   lessonUrls,
 } from '../../../scripts/check-course-visuals.mjs';
 import { htmlToText } from '@/lib/course-kit/html-extract';
-import { scanCourseForBannedPhrases, scanCourseForStandardExcerpts } from '@/lib/course-kit/scaffold';
+import { scanCourseForBannedPhrases } from '@/lib/course-kit/scaffold';
+import { scanRelatedForStandardExcerpts } from '@/lib/course-kit/standards-excerpt';
 import type { KitCourse } from '@/lib/course-kit/types';
 import { isPublishedCourseStatus } from '@/lib/courses/course-status';
 import { extractQuizIdFromLesson } from '@/lib/lms/quiz-from-lesson';
@@ -382,7 +383,15 @@ function complianceBlockers(course: PublishGateCourse): PublishBlocker[] {
       message: `The IICRC wording check found ${phrases.length} problem${phrases.length === 1 ? '' : 's'} (${sample(phrases.map((h) => `${h.where ?? 'course'}: ${h.message}`))}). Reword them.`,
     });
   }
-  const excerpts = scanCourseForStandardExcerpts(kit);
+  // The whole course is read together, quizzes and titles included, so a standard named in the course
+  // title counts for the text of a lesson.
+  const excerpts = scanRelatedForStandardExcerpts(
+    texts.map((t) =>
+      /\.(?:title|name)$|^title$/.test(t.id)
+        ? { title: t.text, text: '', where: t.where }
+        : { text: t.text, where: t.where }
+    )
+  );
   if (excerpts.length > 0) {
     out.push({
       check: 'compliance',

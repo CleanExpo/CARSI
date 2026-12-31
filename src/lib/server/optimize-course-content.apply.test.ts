@@ -29,6 +29,8 @@ vi.mock('./anthropic-client', () => ({
 
 import { NextRequest } from 'next/server';
 
+import { AiProcessingBlockedError } from '@/lib/ai-governance/errors';
+
 import { POST } from '@/../app/api/admin/courses/[id]/optimize/apply/route';
 import { applyOptimizedCourseDraft, draftCourseOptimizationForReview, generateOptimizedCourseDraft } from './optimize-course-content';
 
@@ -237,6 +239,21 @@ describe('copied standard text split from the name of the standard', () => {
       expect(mocks.executeRaw).not.toHaveBeenCalled();
     }
   );
+
+  it('answers with a plain message, not a server error, when the provider check refuses', async () => {
+    mocks.courseToAdminDto.mockReturnValue(dto('Read the meter.', { title: named }));
+    mocks.complete.mockRejectedValue(
+      new AiProcessingBlockedError(
+        { eligible: false, code: 'iicrc_standard_excerpt', reason: 'x' },
+        'Use your own words.',
+        'course_optimizer'
+      )
+    );
+    await expect(generateOptimizedCourseDraft('course-id')).rejects.toMatchObject({
+      status: 400,
+      message: 'Use your own words.',
+    });
+  });
 
   const plainCourse = 'Read the meter and write the number down with the date. '.repeat(8);
   const hidden = 'Below &lt; 40%. Section 4.1, Section 4.2, Section 4.3. Above &gt; 20 C.';

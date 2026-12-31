@@ -89,8 +89,8 @@ describe('AI course builder rules', () => {
     expect(draft.review_notes.join('\n')).toContain('New Zealand is not mentioned');
   });
 
-  it('keeps the draft but names a question whose marked answer is not one of its options', async () => {
-    chat.mockResolvedValue(reply(5));
+  it.each([5, -1, 0.5])('keeps the draft but names a question marked %d', async (mark) => {
+    chat.mockResolvedValue(reply(mark));
     const draft = await generateCourseDraft(input);
     expect(draft.modules[0].lessons.map((l) => l.title)).toEqual(['Start', 'Finish']);
     const faults = draft.review_notes.filter((n) => n.includes('Rewrite it'));

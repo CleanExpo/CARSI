@@ -81,23 +81,59 @@ function* readTags(html: string): Generator<Tag> {
   }
 }
 
-/** Strip all tags, decode entities and collapse whitespace to a single line. */
-export function htmlToText(html: string | null | undefined): string {
-  if (!html) return '';
-  const source = html
-    // Drop script/style blocks entirely.
-    .replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ')
-    // A comment shows nothing, not even a space.
-    .replace(/<!--[\s\S]*?-->/g, '')
-    .replace(/<[!?][^<>]*>/g, ' ');
+/** Remove everything from `open` to `close`. Read once from left to right, so a missing end is not slow. */
+function dropBetween(html: string, open: RegExp, close: (opened: string) => string, put: string) {
+  // Only A to Z: changing other letters can change the length of the text.
+  const lower = html.replace(/[A-Z]+/g, (capitals) => capitals.toLowerCase());
+  let out = '';
+  let from = 0;
+  const missing = new Set<string>();
+  for (const m of lower.matchAll(open)) {
+    const end = close(m[0]);
+    if (m.index < from || missing.has(end)) continue;
+    const at = lower.indexOf(end, m.index + m[0].length);
+    if (at < 0) {
+      missing.add(end);
+      continue;
+    }
+    out += html.slice(from, m.index) + put;
+    from = at + end.length;
+  }
+  return out + html.slice(from);
+}
+
+/** The words a browser shows, with `gap` wherever a block of text ends. Entities are decoded once. */
+function shownText(html: string, gap: string): string {
+  let source = dropBetween(html, /<(?:script|style)/g, (opened) => `</${opened.slice(1)}>`, ' ');
+  // A comment shows nothing, not even a space.
+  source = dropBetween(source, /<!--/g, () => '-->', '').replace(/<[!?][^<>]*>/g, ' ');
   let text = '';
   let from = 0;
   for (const tag of readTags(source)) {
-    // Turn block boundaries into spaces so words don't glue together.
-    text += source.slice(from, tag.start) + (INLINE_TAGS.has(tag.name) ? '' : ' ');
+    // Turn block boundaries into a gap so words don't glue together.
+    text += source.slice(from, tag.start) + (INLINE_TAGS.has(tag.name) ? '' : gap);
     from = tag.end;
   }
-  return decodeEntities(text + source.slice(from)).replace(/\s+/g, ' ').trim();
+  return decodeEntities(text + source.slice(from));
+}
+
+/** Strip all tags, decode entities and collapse whitespace to a single line. */
+export function htmlToText(html: string | null | undefined): string {
+  if (!html) return '';
+  return shownText(html, ' ').replace(/\s+/g, ' ').trim();
+}
+
+/** Like `htmlToText`, but each block of text (a paragraph, a list item, a table cell) is a line. */
+export function htmlToLines(html: string): string {
+  let hasBlocks = false;
+  for (const tag of readTags(html)) {
+    if (!INLINE_TAGS.has(tag.name)) {
+      hasBlocks = true;
+      break;
+    }
+  }
+  // Inside blocks a browser shows a typed line break as a space.
+  return shownText(hasBlocks ? html.replace(/[\r\n]+/g, ' ') : html, '\n');
 }
 
 const LABELS = new Set(['alt', 'title', 'aria-label']);

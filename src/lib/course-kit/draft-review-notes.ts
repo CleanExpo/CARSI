@@ -4,6 +4,7 @@
  * Each check answers a fault the December 2026 quiz check or lesson corrections found in real CARSI
  * courses. They are hints for the reviewer, never a pass: an empty list is not an approval.
  */
+import { visibleText } from './visible-text';
 
 export interface ReviewableQuestion {
   question: string;
@@ -51,11 +52,47 @@ function rightAnswerIsLongest(q: ReviewableQuestion): boolean {
   return q.options.every((o, i) => i === q.correct_index || o.trim().length < right);
 }
 
+/**
+ * Credit, approval and certification claims. The builder is told to write none of these, so any
+ * mention is worth a look; only everyday uses of the same words are left out.
+ */
+const CREDIT_CLAIM = new RegExp(
+  [
+    String.raw`\b(?:CECs?|CEUs?)\b`,
+    String.raw`\bCPD (?:points?|hours?|credits?|units?)\b`,
+    String.raw`\bcontinuing (?:professional )?education\b`,
+    String.raw`\baccredit`,
+    String.raw`(?<!\b(?:tax|on|in|store|of) )\bcredits?\b(?! (?:cards?|notes?|accounts?|terms?|checks?|limits?|ratings?|history|union)\b)`,
+    String.raw`\bIICRC\b[^.\n]{0,60}\b(?:approv|certif|endors|recogni[sz]|sanction|authori[sz]|licen[sc])`,
+    String.raw`\b(?:approv|certif|endors|recogni[sz]|sanction|authori[sz]|licen[sc])[a-z]*\b[^.\n]{0,40}\bIICRC\b`,
+    String.raw`\bcertified\b(?! (?:electrician|plumber|gasfitter|builder|laborator))`,
+  ].join('|'),
+  'i'
+);
+
+const GAP = String.raw`[\s:,;/([-]{0,4}`;
+const EDITION_WORD = String.raw`(?:(?:edition|version|ed\.?|v\.?)${GAP})?`;
+const OLD_YEAR = String.raw`(?:19\d{2}|20(?!25)\d{2})\b`;
+const NUMBERED_EDITION = String.raw`(?:\d{1,2}(?:st|nd|rd|th)|first|second|third|fourth|fifth|sixth)${GAP}(?:edition|ed\b)`;
+const S500 = String.raw`\bS[ -]?500\b`;
+/** The water damage standard with a year that is not 2025, or an edition number, on either side. */
+const OLD_EDITION = new RegExp(
+  [
+    `${S500}${GAP}${EDITION_WORD}(?:of |from |dated )?${OLD_YEAR}`,
+    `${S500}${GAP}(?:the )?${NUMBERED_EDITION}`,
+    `(?:${OLD_YEAR}|\\b${NUMBERED_EDITION})(?: (?:edition|version))?(?: of)?(?: the)? (?:(?:ANSI|AS)[ /-]{1,3})?(?:IICRC )?S[ -]?500\\b`,
+  ].join('|'),
+  'i'
+);
+/** The Australian edition is AS-IICRC, not ANSI/IICRC. */
+const WRONG_PREFIX = /\bANSI ?[/-]? ?IICRC (?:Standard )?S[ -]?500\b/i;
+
 export function draftReviewNotes(draft: ReviewableDraft): string[] {
   const notes: string[] = [];
   const lessons = draft.modules.flatMap((m) => m.lessons);
   // A question with no usable answer has no right answer to measure, so it stays out of the patterns.
   const questions = lessons.flatMap((l) => l.quiz_questions).filter(hasUsableAnswer);
+  // Read as a reviewer sees it: no tags, tidy spaces.
   const text = draft.modules
     .flatMap((m) => [
       m.name,
@@ -67,7 +104,23 @@ export function draftReviewNotes(draft: ReviewableDraft): string[] {
         ...l.quiz_questions.flatMap((q) => [q.question, ...q.options]),
       ]),
     ])
+    .map(visibleText)
     .join('\n');
+
+  draft.modules.forEach((m, mi) => {
+    const blank = [
+      ...(m.name.trim() ? [] : [`module ${mi + 1} name`]),
+      ...(m.description.trim() ? [] : [`module ${mi + 1} description`]),
+      ...m.lessons.flatMap((l, li) => [
+        ...(l.title.trim() ? [] : [`module ${mi + 1} lesson ${li + 1} title`]),
+        ...(visibleText(l.content) ? [] : [`module ${mi + 1} lesson ${li + 1} text`]),
+        ...(l.key_takeaways.every((k) => k.trim())
+          ? []
+          : [`module ${mi + 1} lesson ${li + 1} key takeaway`]),
+      ]),
+    ];
+    if (blank.length > 0) notes.push(`Blank: ${blank.join(', ')}. Write it or remove it.`);
+  });
 
   for (const lesson of lessons) {
     if (lesson.quiz_questions.length === 0) {
@@ -79,19 +132,15 @@ export function draftReviewNotes(draft: ReviewableDraft): string[] {
       );
     }
   }
-  const gaps = (text.match(/\[\s*check source\s*\]/gi) ?? []).length;
+  const gaps = (text.match(/\[\s*check\s+source\s*\]/gi) ?? []).length;
   if (gaps > 0) {
     notes.push(
       `${gaps} point(s) are marked [CHECK SOURCE]. Find a source for each one or remove it.`
     );
   }
-  if (
-    /\bCECs?\b|continuing education|\baccredit|IICRC[\s-]+(?:approv|certif|endors)|(?:approved|endorsed|recognised) by (?:the )?IICRC|\b(?:earns?|worth|counts? (?:for|towards?))\b[^.\n]{0,40}\bcredits?\b|\bcertified\b(?!\s+(?:electrician|plumber|gasfitter|builder|laborator))/i.test(
-      text
-    )
-  ) {
+  if (CREDIT_CLAIM.test(text)) {
     notes.push(
-      'The draft mentions credits, accreditation, approval or IICRC certification. Remove it unless the approval is on file: a wrong claim can cost CARSI its licence.'
+      'The draft mentions credits, accreditation, approval or IICRC certification. Remove it. Some of this wording is never allowed, even on an approved course, and a wrong claim can cost CARSI its licence. Credit wording is only ever added later, from the approvals register and the approved wording.'
     );
   }
 
@@ -119,12 +168,13 @@ export function draftReviewNotes(draft: ReviewableDraft): string[] {
       );
     }
   }
-  if (
-    /\bS500[\s:(\u2010-\u2015-]*20(?!25)\d{2}\b/i.test(text) ||
-    /ANSI\/IICRC\s+S500/i.test(text)
-  ) {
+  if (OLD_EDITION.test(text)) {
     notes.push(
       'The draft cites an old edition of the water damage standard. Use AS-IICRC S500:2025.'
+    );
+  } else if (WRONG_PREFIX.test(text)) {
+    notes.push(
+      'The draft gives the water damage standard the wrong prefix. Write it as AS-IICRC S500:2025.'
     );
   }
   if (!/\b(New Zealand|NZ)\b/i.test(text)) {

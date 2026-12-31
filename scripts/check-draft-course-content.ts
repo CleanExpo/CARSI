@@ -43,7 +43,7 @@ function isDir(p: string): boolean {
 
 type Lesson = { id?: string; title?: string; contentBody?: string };
 type Module = { title?: string; lessons?: Lesson[] };
-type Course = { slug?: string; modules?: Module[] };
+type Course = { slug?: string; title?: string; modules?: Module[] };
 type Question = { questionText?: string; options?: string[]; explanation?: string };
 
 function questionsOf(json: unknown): Question[] {
@@ -80,15 +80,22 @@ export function scanDraftCourses(root = 'data/courses', seedDir = 'data/seed'): 
     return result;
   }
   const blocks: DraftTextBlock[] = [];
-  const addLessons = (path: string, list: Course[]) => {
+  const addTitle = (course: string, where: string, title?: string) => {
+    if (title) blocks.push({ where: `${where} (title)`, kind: 'title', text: '', title, course });
+  };
+  const addLessons = (slug: string, path: string, list: Course[]) => {
     for (const course of list) {
+      addTitle(slug, path, course.title);
       for (const mod of course.modules ?? []) {
+        addTitle(slug, `${path} › ${mod.title}`, mod.title);
         for (const lesson of mod.lessons ?? []) {
           result.lessons++;
           const raw = lesson.contentBody ?? '';
           blocks.push({
             where: `${path} › ${mod.title ?? '?'} › ${lesson.title ?? lesson.id ?? '?'}`,
             kind: 'lesson',
+            course: slug,
+            title: lesson.title,
             text: htmlToText(raw),
             raw,
           });
@@ -96,14 +103,17 @@ export function scanDraftCourses(root = 'data/courses', seedDir = 'data/seed'): 
       }
     }
   };
-  const addQuestions = (path: string, json: unknown) =>
+  const addQuestions = (slug: string, path: string, json: unknown) =>
     questionsOf(json).forEach((q, i) => {
       result.quizQuestions++;
-      const text = [q.questionText, ...(q.options ?? []), q.explanation]
-        .filter(Boolean)
-        .map((t) => htmlToText(String(t)))
-        .join(' ');
-      blocks.push({ where: `${path} › question ${i + 1}`, kind: 'quiz', text });
+      const typed = [q.questionText, ...(q.options ?? []), q.explanation].filter(Boolean).map(String);
+      blocks.push({
+        where: `${path} › question ${i + 1}`,
+        kind: 'quiz',
+        course: slug,
+        text: typed.map((t) => htmlToText(t)).join(' '),
+        raw: typed.join('\n'),
+      });
     });
 
   const seedPath = join(seedDir, 'courses-catalog.json');
@@ -116,10 +126,10 @@ export function scanDraftCourses(root = 'data/courses', seedDir = 'data/seed'): 
       const seeded = isDir(join(root, slug)) ? seedCourses.filter((c) => c.slug === slug) : [];
       if (seeded.length === 0) continue;
       result.courses++;
-      addLessons(`${seedPath} › ${slug}`, seeded);
+      addLessons(slug, `${seedPath} › ${slug}`, seeded);
       for (const kind of ['quiz', 'assessment']) {
         const path = join(seedDir, `${slug}-${kind}.json`);
-        if (existsSync(path)) addQuestions(path, JSON.parse(readFileSync(path, 'utf8')) as unknown);
+        if (existsSync(path)) addQuestions(slug, path, JSON.parse(readFileSync(path, 'utf8')) as unknown);
       }
       continue;
     }
@@ -144,10 +154,10 @@ export function scanDraftCourses(root = 'data/courses', seedDir = 'data/seed'): 
       if (ext !== '.json') continue;
       const json = JSON.parse(readFileSync(path, 'utf8')) as unknown;
       if (file === 'courses-catalog.json') {
-        addLessons(path, coursesOf(json));
+        addLessons(slug, path, coursesOf(json));
         continue;
       }
-      addQuestions(path, json);
+      addQuestions(slug, path, json);
     }
   }
   result.hits = scanDraftBlocks(blocks);

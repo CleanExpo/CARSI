@@ -12,7 +12,11 @@
  * "shall" language do not. This is fail-closed: a hit blocks generation, it does not warn.
  */
 
-import { scanRelatedForStandardExcerpts, type StandardExcerptHit } from './standards-excerpt';
+import {
+  scanRelatedForStandardExcerpts,
+  type ExcerptPart,
+  type StandardExcerptHit,
+} from './standards-excerpt';
 
 export class CourseBuilderInputError extends Error {
   readonly hits: StandardExcerptHit[];
@@ -22,22 +26,19 @@ export class CourseBuilderInputError extends Error {
       'Submission appears to contain IICRC standard text, which must never be entered into AI ' +
         'tooling (IICRC AI Use Policy). Describe the topic in your own words or paste a ' +
         'CARSI-authored outline instead — reference a standard nominatively (e.g. "aligned to ' +
-        'ANSI/IICRC S500"), never its sections, tables or procedures.'
+        'AS-IICRC S500:2025"), never its sections, tables or procedures.'
     );
     this.name = 'CourseBuilderInputError';
     this.hits = hits;
   }
 }
 
-export interface CourseBuilderTextField {
-  text: string;
-  where?: string;
-}
+export type CourseBuilderTextField = ExcerptPart;
 
 /** Excerpt hits across all submitted free-text fields (empty array = clean). */
 export function scanCourseBuilderInput(fields: CourseBuilderTextField[]): StandardExcerptHit[] {
   return scanRelatedForStandardExcerpts(
-    fields.filter((f) => typeof f.text === 'string' && f.text.length > 0)
+    fields.filter((f) => typeof f.text === 'string' && `${f.title ?? ''}${f.text}`.length > 0)
   );
 }
 

@@ -15,6 +15,7 @@ import {
   assertNoStandardText,
 } from '@/lib/course-kit/ai-course-builder-guard';
 import { scanRelatedForStandardExcerpts } from '@/lib/course-kit/standards-excerpt';
+import { AiProcessingBlockedError } from '@/lib/ai-governance/errors';
 import { prisma } from '@/lib/prisma';
 
 import { AnthropicAPIError, anthropicComplete, resolveAnthropicConfig } from './anthropic-client';
@@ -79,7 +80,7 @@ Rules you must follow:
 - Keep the course title, learning intent, discipline, and audience unchanged.
 - Keep existing module titles. Expand to the asked module count. The last module is always the recap.
 - Paying customers need usable training, not a wall of theory. Each module must include: a realistic job-site scenario, at least one short quotation of what a customer, assessor or tech would actually say, and a practical example of how to handle it. Do not invent named people, certifications, statistics or standards. Typical dialogue is fine if it is clearly an example.
-- Never paste IICRC standard sections, tables, or procedures. Nominative mention only (e.g. "aligned to ANSI/IICRC S500") if the source already does that.
+- Never paste IICRC standard sections, tables, or procedures. Nominative mention only (e.g. "aligned to AS-IICRC S500:2025") if the source already does that.
 - Never imply CARSI delivers certification or courses on behalf of the IICRC. If CEC is not in the source, do not add CEC hours.
 - Never brand the course with IICRC discipline acronyms (WRT, ASD, AMRT, FSRT, CCT, TCST).
 - Do not use em dashes or en dashes. Use a comma, a full stop, or a hyphen.
@@ -503,28 +504,41 @@ function foundationFromCourse(dto: ReturnType<typeof legacyCourseDto>): string {
 }
 
 /**
- * Every piece of course text the model is sent, one entry each. Read before and after it writes.
- * Each is turned to plain text exactly as `foundationFromCourse` does it. A second pass would delete
- * whatever sits between a "less than" and a "greater than" sign, so the check would not see it.
+ * Every piece of course text the model is sent, one entry each, exactly as it is stored. This is the
+ * only list: it is read before the model is called and again when the reply is checked. The scanner
+ * reads each entry as typed and as shown, so nothing is cleaned here.
  */
 function optimizerSources(dto: ReturnType<typeof legacyCourseDto>) {
   return [
-    { text: dto.title, where: 'title' },
-    { text: htmlToPlain(dto.description ?? ''), where: 'description' },
+    { title: dto.title, text: '', where: 'title' },
+    { text: dto.description, where: 'description' },
     { text: dto.category, where: 'category' },
     { text: dto.level, where: 'level' },
     { text: dto.iicrcDiscipline, where: 'discipline' },
     // The whole text: the model is sent only the start of a long module.
     ...dto.modules.map((m, i) => ({
-      text: `${m.title}\n${htmlToPlain(m.textContent)}`,
+      title: m.title,
+      text: m.textContent,
       where: `module ${i + 1}`,
     })),
-  ].flatMap(({ text, where }) => (text ? [{ text, where }] : []));
+  ].map((part) => ({ ...part, text: part.text ?? '' }));
 }
 
 export type OptimizeProgress = { step: string; message: string; percent: number };
 
 export async function generateOptimizedCourseDraft(
+  ...args: Parameters<typeof writeOptimizedCourseDraft>
+): Promise<OptimizedCourseDraft> {
+  try {
+    return await writeOptimizedCourseDraft(...args);
+  } catch (e) {
+    // The check in front of the provider reads the whole prompt, so it can refuse what each field passed.
+    if (e instanceof AiProcessingBlockedError) throw new OptimizeCourseError(e.userMessage, 400);
+    throw e;
+  }
+}
+
+async function writeOptimizedCourseDraft(
   courseId: string,
   onProgress?: (p: OptimizeProgress) => void,
   opts?: { onlyIfNoPendingDraft?: boolean }
@@ -542,9 +556,6 @@ export async function generateOptimizedCourseDraft(
   const sources = optimizerSources(dto);
   try {
     assertNoStandardText(sources);
-    // Titles and labels are sent as typed. Read them again without tags, which can split a citation.
-    // Two checks, not one longer list, so that no citation is counted twice.
-    assertNoStandardText(sources.map((s) => ({ ...s, text: htmlToPlain(s.text) })));
   } catch (e) {
     if (e instanceof CourseBuilderInputError) {
       throw new OptimizeCourseError(e.message, 400);
@@ -650,10 +661,11 @@ export async function generateOptimizedCourseDraft(
 
   const excerptHits = scanRelatedForStandardExcerpts(
     modules.map((m, i) => ({
-      text: `${m.title}\n${m.textContent}`,
+      title: m.title,
+      text: m.textContent,
       where: `optimised module ${i + 1}`,
     })),
-    sources
+    { context: sources }
   );
   if (excerptHits.length > 0) {
     throw new OptimizeCourseError(

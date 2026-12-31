@@ -2,7 +2,7 @@
  * GP-740 — every rule has a planted example that must fail, and a correct version that must pass.
  */
 import { describe, expect, it } from 'vitest';
-import { scanDraftBlock, type DraftTextBlock } from './draft-content-checks';
+import { scanDraftBlock, scanDraftBlocks, type DraftTextBlock } from './draft-content-checks';
 
 const SOURCED =
   '<h3>Sources for this lesson</h3><ul><li>https://www.safeworkaustralia.gov.au/</li></ul>';
@@ -165,5 +165,36 @@ describe('GP-740 single-substance dates', () => {
     expect(
       rules(lesson('Australia moves to Workplace Exposure Limits on 1 December 2026.'))
     ).toContain('wel-date-unqualified');
+  });
+});
+
+describe('scanDraftBlocks reads one course together', () => {
+  // Invented filler; no real standard is quoted.
+  const body = `${'Write the reading down beside the time. '.repeat(8)}See 12.3.1, 12.3.2 and 12.3.3.`;
+  const title = (course: string): DraftTextBlock => ({
+    where: `${course} title`,
+    kind: 'title',
+    text: '',
+    title: 'S100 basics',
+    course,
+  });
+  const block = (kind: DraftTextBlock['kind'], course: string): DraftTextBlock => ({
+    where: `${course} ${kind}`,
+    kind,
+    text: body,
+    course,
+  });
+  const found = (blocks: DraftTextBlock[]) =>
+    scanDraftBlocks(blocks)
+      .filter((h) => h.rule === 'standard-excerpt')
+      .map((h) => h.where);
+
+  it('finds copied text when only the title names the standard', () => {
+    expect(found([title('a'), block('lesson', 'a')])).toEqual(['a lesson']);
+    expect(found([title('a'), block('quiz', 'a')])).toEqual(['a quiz']);
+  });
+  it('keeps courses and research documents apart', () => {
+    expect(found([title('a'), block('lesson', 'b')])).toEqual([]);
+    expect(found([title('a'), block('doc', 'a')])).toEqual([]);
   });
 });
