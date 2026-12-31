@@ -91,7 +91,7 @@ const OLD_EDITION = new RegExp(
   'i'
 );
 /** The Australian edition is AS-IICRC, not ANSI/IICRC. */
-const WRONG_PREFIX = /\bANSI ?[/-]? ?IICRC (?:Standard )?S[ -]?500\b/i;
+const WRONG_PREFIX = /\bANSI ?[/-]? ?(?:IICRC )?(?:Standard )?S[ -]?500\b/i;
 
 export function draftReviewNotes(draft: ReviewableDraft): string[] {
   const notes: string[] = [];

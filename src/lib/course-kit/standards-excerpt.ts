@@ -89,7 +89,7 @@ const either = (list: string): string =>
  */
 const NOT_A_THING =
   `(?!\\d| (?:(?:${either('LGR | portable | commercial | industrial | refrigerant | desiccant | carpet | air | moisture | thermal')}) )?` +
-  `(?:${either('mode | dehumidifier | unit | machine | model | series | room | suite | fan | mover | airmover | blower | scrubber | extractor | meter | heater | dryer | drier | pump | vacuum | generator | camera | logger | sensor | probe | hose | wand | battery | filter')})\\b)`;
+  `(?:${either('mode | dehumidifier | unit | machine | model | room | suite | fan | mover | airmover | blower | scrubber | extractor | meter | heater | dryer | drier | pump | vacuum | generator | camera | logger | sensor | probe | hose | wand | battery | filter')})\\b(?! (?:sizing|size|readings?|placement|selection|set-?up|calculations?|requirements?|rules?|standards?|by)\\b))`;
 
 const NOT_AFTER_A_THING = `(?<!\\b(?:${either('rooms? | model | unit | type | grade | suite | locker | dehumidifier | extractor | scrubber | air mover | meter | part no\\. | serial | item | no\\. | dri-?eaz | phoenix | karcher')}) )`;
 
@@ -131,6 +131,12 @@ const PROMPT_TITLE = new RegExp(
   `(?:^|\\n)(?:[\\w ]{0,20}[Tt]itle|Course|Module \\d{1,2}(?: of \\d{1,2})?): ?${BARE_CODE}`
 );
 
+/**
+ * "12.3." at the end of a line and "1" on the next. Not "12.5." and then a new step ("2. Dry it") or a new
+ * sentence ("3 rooms were wet").
+ */
+const BROKEN_NUMBER = /(\d\.(?:\d{1,3}\.)?)\n(?=\d{1,3}\b(?!\. | (?!(?:and|or|to)\b)[a-z]))/g;
+
 /** Markdown marks and brackets, which can sit between a word and its number. */
 function words(reading: string): string {
   return (
@@ -138,12 +144,11 @@ function words(reading: string): string {
       // A Markdown link keeps its words.
       .replace(/\]\([^()\s]*\)/g, ' ')
       .replace(/[*`~\\]+/g, '')
-      .replace(/[[\]{}_|#"“”]+/g, ' ')
+      .replace(/[[\]{}_#"“”]+/g, ' ')
       // A word or a number that a PDF broke at the end of a line.
       .replace(/([a-z])-\n(?=[a-z])/g, '$1')
       .replace(/-\n(?=\d)/g, '-')
-      .replace(/(\d\.\d{1,3})\.\s(?=\d{1,3}\b)/g, '$1.')
-      .replace(/(\d\.)\n(?=\d{1,3}\b)/g, '$1')
+      .replace(BROKEN_NUMBER, '$1')
       // "12 . 3 . 4" and "12. 3. 4"
       .replace(/(\d) \. ?(?=\d)/g, '$1.')
       .replace(/\b(\d{1,2})\. (\d{1,2})\. (?=\d{1,3}\b)/g, '$1.$2.')
@@ -173,7 +178,7 @@ const JOINER = String.raw` ?(?:[,;&/-]|\band\b|\bor\b|\bto\b|\bthrough\b)(?: ?(?
  * The second group are everyday words ("30 sec", "paragraph 2"), so they count only before a number
  * written like a clause ("para 4.2").
  */
-const SECTION_WORD = String.raw`(?:\b(?:sub-?)?sections?|\bSecs?\.|\bClauses?|§{1,2}|\b(?:sec|cl|paras?|paragraphs?|chapters?|parts?)\b\.?(?=[\s(:]{0,3}\d{1,2}\.\d))`;
+const SECTION_WORD = String.raw`(?:\b(?:sub-?)?sections?|\bSecs?\.|\bClauses?|§{1,2}|\b(?:sec|cl|paras?|paragraphs?|chapters?)\b\.?(?=[\s(:]{0,3}\d{1,2}\.\d))`;
 
 /** "Section 4.2", "Clause 4.2", "§ 12.3", with the rest of a list: "Sections 10.2, 10.3 and 10.4". */
 const SECTION_LIST = new RegExp(
@@ -188,10 +193,28 @@ const CLAUSE = /\b\d{1,2}\.\d{1,2}\.\d{1,3}(?=[a-z]?\b)/g;
 const SHORT_DATE = /^(?:0?[1-9]|[12]\d|3[01])\.(?:0?[1-9]|1[0-2])\.([2-9]\d)$/;
 /** "version 1.2.3, 1.2.4 and 1.3.0", and a network address. */
 const VERSIONS =
-  /\b(?:versions?|firmware|release|v) ?\d+(?:\.\d+)+(?:(?:, | and |, and )\d+(?:\.\d+)+)*|\b(?=[\d.]{0,12}\d{3})\d{1,3}(?:\.\d{1,3}){3}\b/gi;
-/** The heading of a table column, with the numbers below it. */
-const COLUMN = /(?:^|\n)(?:Section|Clause)s?(?: no\.?| number)?(?=\n)/i;
-const COLUMN_NUMBER = /(?:^|\n)\d{1,2}\.\d{1,3}(?=\n|$)/g;
+  /(?<!\b(?:this|the|current|new|latest|old|\d{4}) )\b(?:versions?|firmware|release|v) ?\d+(?:\.\d+)+(?:(?:, | and |, and )\d+(?:\.\d+)+)*|\b(?=[\d.]{0,12}\d{3})\d{1,3}(?:\.\d{1,3}){3}\b/gi;
+/** The heading of a table column that lists sections. */
+const COLUMN = /^(?:section|clause)s?(?: ?\/ ?(?:section|clause)s?)?(?: no\.?| numbers?)?$/i;
+const COLUMN_NUMBER = /^\d{1,2}\.\d{1,3}[a-z]?(?: [A-Z].*)?$/;
+
+/** Numbers like "4.2" listed under a "Section" heading, whatever is in the other columns. */
+function columnNumbers(text: string): number {
+  let column = -1;
+  let count = 0;
+  for (const line of text.split('\n')) {
+    const cells = line.split('|').map((cell) => cell.trim());
+    const heading = cells.findIndex((cell) => COLUMN.test(cell));
+    if (heading >= 0) column = heading;
+    else if (
+      column >= cells.length ||
+      (column >= 0 && cells.length === 1 && !COLUMN_NUMBER.test(line))
+    )
+      column = -1;
+    else if (column >= 0 && COLUMN_NUMBER.test(cells[column])) count += 1;
+  }
+  return count;
+}
 
 /** Clause numbers, leaving out versions and a set of dates that share a year. */
 function countClauses(text: string): number {
@@ -214,6 +237,7 @@ const WRAPPED = new RegExp(
 const PUBLISHER = String.raw`(?:WorkSafe|SafeWork|Safe Work|MBIE|EPA|manufacturer)`;
 const LAW = String.raw`(?:Act|Regulations?|Codes? of Practice|legislation|contract|agreement|SDS|safety data sheets?|AS(?:\/NZS)? \d{4})`;
 const STRONG = new RegExp(`\\b(?:${LAW}|${PUBLISHER})\\b`, 'i');
+const NAMED_LAW = /\b(?:Act|Regulations?|Codes? of Practice|AS(?:\/NZS)? \d{4})$/i;
 /** Any other source. The words are common, so the list must be tied to them directly. */
 const SOURCE = String.raw`(?:${LAW}|Code|guides?|guidelines?|guidance|handbook|manual|form|checklist|policy|report|plan)`;
 /** Words the standard uses about itself: "the standard", "the standard and reference guide". */
@@ -237,8 +261,24 @@ const LAW_LEADS = new RegExp(
 /** Nothing but a joiner between two lists: "section 2.1 of the guide, and section 3.1". */
 const JUST_A_JOINER = /^[\s,;]*(?:(?:and|or|then|also|see|plus)\s*){0,3}$/i;
 
+const SOURCE_AT_END = new RegExp(`${SOURCE}$`, 'i');
+const NAME_WORD =
+  /^(?:[A-Z0-9(&].*|the|this|that|your|its|a|an|our|of|and|for|at|model|public|safe|work|health|safety)$/;
+
+/**
+ * "the Work Health and Safety Act" and "the job form" name a source. "line with the contract" and
+ * "full before signing the contract" only mention one: something else came between.
+ */
+function isName(phrase: string): boolean {
+  const before = phrase.replace(SOURCE_AT_END, '').trim().split(' ').filter(Boolean);
+  // One plain word may describe the source: "the hire agreement".
+  return before.every((word, i) => NAME_WORD.test(word) || i === before.length - 1);
+}
+
 const isOtherSource = (found: RegExpMatchArray | null): boolean =>
   found !== null && !THE_STANDARD.test(found[1]);
+const namesSource = (found: RegExpMatchArray | null): boolean =>
+  isOtherSource(found) && isName(found?.[1] ?? '');
 
 interface Sections {
   /** Judges the part on its own. */
@@ -252,7 +292,8 @@ function sectionsIn(sentence: string): Sections {
     const end = m.index + m[0].length;
     const after = sentence.slice(end, end + 320).match(SOURCE_AFTER);
     const before = sentence.slice(Math.max(0, m.index - 240), m.index).match(SOURCE_BEFORE);
-    const source = [after, before].find(isOtherSource)?.[1];
+    const followed = namesSource(after);
+    const led = isOtherSource(before);
     const between = [...m[1].matchAll(RANGE)].reduce(
       (sum, [, , from, to]) => sum + Math.min(50, Math.max(0, Number(to) - Number(from) - 1)),
       0
@@ -260,9 +301,11 @@ function sectionsIn(sentence: string): Sections {
     return {
       start: m.index,
       // "section 2.1 of the guide": where the attribution ends, so a joined list can follow it.
-      tail: isOtherSource(after) ? end + (after?.[0].length ?? 0) : end,
-      elsewhere: source !== undefined,
-      strong: source !== undefined && STRONG.test(source),
+      tail: followed ? end + (after?.[0].length ?? 0) : end,
+      elsewhere: followed || led,
+      // A contract or a form just before a list may be only a mention, so only a law is strong there.
+      strong:
+        (followed && STRONG.test(after?.[1] ?? '')) || (led && NAMED_LAW.test(before?.[1] ?? '')),
       all: between + countMatches(m[1], /\d+(?:\.\d+)*(?:[a-z]\b)?(?: ?\([a-z0-9]{1,3}\))*/gi),
       // Written like a clause of a standard ("4.2"). An Act is cited as "section 19".
       dotted: between + countMatches(m[1], /\d+(?:\.\d+)+/g),
@@ -270,7 +313,7 @@ function sectionsIn(sentence: string): Sections {
   });
   // A sentence that names the standard as well needs a person's eye, so nothing in it is excused.
   const named = namesStandard(sentence);
-  const lawLeads = isOtherSource(sentence.slice(0, 320).match(LAW_LEADS));
+  const lawLeads = namesSource(sentence.slice(0, 320).match(LAW_LEADS));
   let cites = 0;
   let own = 0;
   lists.forEach((list, i) => {
@@ -303,11 +346,10 @@ interface Density {
  * Signs of standard body text in one reading of one part. A list of sections attributed to a law or
  * to another document is not a sign. A law named in the next sentence excuses nothing.
  */
-function densityOf(text: string): Density {
+function densityOf(text: string, inColumns: number): Density {
   const joined = text.replace(WRAPPED, '$1 ');
   // Each number counts once: a deep number inside a section list is not a clause as well.
-  let clauses = countClauses(joined.replace(SECTION_LIST, ' ; '));
-  if (COLUMN.test(text)) clauses += countMatches(text, COLUMN_NUMBER);
+  const clauses = countClauses(joined.replace(SECTION_LIST, ' ; ')) + inColumns;
   let own = 0;
   let cites = 0;
   for (const sentence of joined.split(/(?<=[.!?]) (?=[A-Z§(])|\n/)) {
@@ -334,9 +376,10 @@ interface ReadPart {
 
 function readPart(part: ExcerptPart): ReadPart {
   const text = [part.title, part.text].filter(Boolean).join('\n');
-  const readings = visibleReadings(text).map(words);
+  const tables = visibleReadings(text).map(words);
+  const readings = tables.map((t) => t.replace(/ ?\| ?/g, ' '));
   const titles = part.title ? visibleReadings(part.title).map((t) => oneLine(words(t))) : [];
-  const densities = readings.map(densityOf);
+  const densities = readings.map((reading, i) => densityOf(reading, columnNumbers(tables[i])));
   const highest = (sign: keyof Density) => Math.max(0, ...densities.map((d) => d[sign]));
   return {
     part,

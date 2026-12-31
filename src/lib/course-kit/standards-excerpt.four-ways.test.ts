@@ -42,6 +42,12 @@ const NUMBERS = 'See 12.3.1, 12.3.2 and 12.3.3.';
 
 type Field = { title: string; body: string };
 
+/**
+ * The original matcher still refuses text that says "IICRC S500" and cites three sections of an Act in
+ * the same field, as the live site does today. So the cases about other sources use the short name.
+ */
+const SHORT = 'Aligned to S500:2025';
+
 const COPIED: Array<[string, Field]> = [
   // Numbers hidden by markup or special spaces.
   [
@@ -127,7 +133,7 @@ const COPIED: Array<[string, Field]> = [
   ],
   [
     'numbers broken by a PDF',
-    { title: NAMED, body: `${FILL}See 12.3.\n1 and 12.3.\n2 and 12.3.\n3 here.` },
+    { title: NAMED, body: `${FILL}See 12.3.\n1 and 12.3.\n2 and 12.3.\n3.` },
   ],
   [
     'words broken by a PDF',
@@ -172,6 +178,10 @@ const COPIED: Array<[string, Field]> = [
       'Complies with S500 under the Work Health and Safety Act',
       'S500 moisture meters and dry standards',
       'S500 dehumidifiers and drying',
+      'S500 dehumidifier sizing',
+      'S500 moisture meter readings explained',
+      'The S500 series, part 1',
+      'S500 room by room',
     ] as const
   ).map((title): [string, Field] => [`the title "${title}"`, { title, body: `${FILL}${NUMBERS}` }]),
   [
@@ -192,6 +202,53 @@ const COPIED: Array<[string, Field]> = [
     { title: NAMED, body: `${FILL}Use it as a guide and follow Sections 10, 11 and 12.` },
   ],
   [
+    'clause-style numbers of "this guide"',
+    { title: SHORT, body: `${FILL}Read sections 4.1, 4.2 and 4.3 of this guide.` },
+  ],
+  [
+    'a contract mentioned after the list',
+    {
+      title: SHORT,
+      body: `${FILL}Read Sections 10.2, 10.3 and 10.4 in full before signing the contract.`,
+    },
+  ],
+  [
+    'a contract mentioned after each citation',
+    {
+      title: SHORT,
+      body: `${FILL}Do Section 10.2 in line with the contract. Do Section 10.3 in line with the contract. Do Section 10.4 in line with the contract.`,
+    },
+  ],
+  [
+    'a report mentioned after plain numbers',
+    {
+      title: SHORT,
+      body: `${FILL}Follow Sections 10, 11 and 12 in completing the inspection report.`,
+    },
+  ],
+  [
+    'a contract mentioned before the list',
+    {
+      title: SHORT,
+      body: `${FILL}After signing the contract, Sections 10.2, 10.3 and 10.4 apply.`,
+    },
+  ],
+  [
+    'a Markdown table',
+    {
+      title: SHORT,
+      body: `${FILL}\n\n| Section | Rule |\n| --- | --- |\n| 4.1 | One |\n| 4.2 | Two |\n| 4.3 | Three |\n`,
+    },
+  ],
+  [
+    'columns with tabs',
+    { title: SHORT, body: `${FILL}\nClause / Section\tRule\n4.1\tOne\n4.2\tTwo\n4.3\tThree\n` },
+  ],
+  [
+    '"this version" before the numbers',
+    { title: SHORT, body: `${FILL}In this version 12.3.1, 12.3.2 and 12.3.3 are new.` },
+  ],
+  [
     'the standard called a guide',
     {
       title: NAMED,
@@ -199,12 +256,6 @@ const COPIED: Array<[string, Field]> = [
     },
   ],
 ];
-
-/**
- * The original matcher still refuses text that says "IICRC S500" and cites three sections of an Act in
- * the same field, as the live site does today. So the cases about other sources use the short name.
- */
-const SHORT = 'Aligned to S500:2025';
 
 const FINE: Array<[string, Field]> = [
   ['a standard that is only named', { title: NAMED, body: `${FILL}Keep a daily record.` }],
@@ -261,6 +312,31 @@ const FINE: Array<[string, Field]> = [
     },
   ],
   ['a job form', { title: SHORT, body: `${FILL}Fill in sections 1, 2 and 3 of the job form.` }],
+  [
+    'a table of readings',
+    {
+      title: SHORT,
+      body: `<p>${FILL}</p><table><tr><th>Section</th><th>MC %</th></tr><tr><td>A</td><td>12.5</td></tr><tr><td>B</td><td>13.1</td></tr><tr><td>C</td><td>11.8</td></tr></table>`,
+    },
+  ],
+  [
+    'numbered steps that end in a reading',
+    {
+      title: SHORT,
+      body: `${FILL}\n1. Dry the slab to 12.5.\n2. Dry the frame to 13.5.\n3. Dry the floor to 11.5.\n4. Record it.`,
+    },
+  ],
+  [
+    'readings at the end of a sentence',
+    {
+      title: SHORT,
+      body: `${FILL}It read 12.5. 3 rooms were wet. It read 13.5. 2 rooms were wet. It read 11.5. 4 rooms were wet.`,
+    },
+  ],
+  [
+    'parts of the course',
+    { title: SHORT, body: `${FILL}See Part 1.1, Part 1.2 and Part 1.3 of this course.` },
+  ],
   ['measurements', { title: NAMED, body: `${FILL}The rooms are 10.2, 10.3 and 10.4 m long.` }],
   ['no standard named', { title: 'Drying', body: `${FILL}${NUMBERS}` }],
 ];
@@ -462,6 +538,13 @@ describe('one course or one chat is not one paste', () => {
       ],
     ],
     [
+      'a law answer that names the standard itself',
+      [
+        ['assistant', `S500:2025 is a standard. ${ACT}`],
+        ['user', 'Thanks'],
+      ],
+    ],
+    [
       'a person quoting numbers after such a reply',
       [
         ['assistant', 'S500:2025 covers it.'],
@@ -482,6 +565,11 @@ describe('one course or one chat is not one paste', () => {
   it('separate messages to a course tool are not added together', () => {
     const cite = (n: number) => `${FILL}See Section 4.${n}.`;
     expect(provider([SHORT, cite(1), cite(2), cite(3)])).toBe(false);
+  });
+
+  it('a reply the live site refuses today is still refused', () => {
+    const copied = `${FILL}IICRC S500. ${NUMBERS}`;
+    expect(messages(['assistant', copied], ['user', 'Hello'])).toThrow(AiProcessingBlockedError);
   });
 
   it('our own instructions are read too', () => {

@@ -71,6 +71,7 @@ const NAMED_ENTITIES: Record<string, string> = {
   bull: '•',
   deg: '°',
   micro: 'µ',
+  rho: 'ρ',
   plusmn: '±',
   times: '×',
   divide: '÷',
@@ -191,16 +192,31 @@ function dropBetween(html: string, open: RegExp, close: (opened: string) => stri
   return out + html.slice(from);
 }
 
-/** The words a browser shows, with `gap` wherever a block of text ends. Entities are decoded once. */
-function shownText(html: string, gap: string): string {
+/**
+ * The words a browser shows, with `gap` wherever a block of text ends. Entities are decoded once.
+ * `cellGap`, when given, goes between the cells of a table row, and a row stays on one line.
+ */
+function shownText(html: string, gap: string, cellGap?: string): string {
   let source = dropBetween(html, /<(?:script|style)/g, (opened) => `</${opened.slice(1)}>`, ' ');
   // A comment shows nothing, not even a space.
   source = dropBetween(source, /<!--/g, () => '-->', '').replace(/<[!?][^<>]*>/g, ' ');
   let text = '';
   let from = 0;
+  let inCell = false;
+  const between = (tag: Tag): string => {
+    if (INLINE_TAGS.has(tag.name)) return '';
+    if (cellGap === undefined) return gap;
+    const isCell = tag.name === 'td' || tag.name === 'th';
+    if (isCell || tag.name === 'tr' || tag.name === 'table') {
+      const ends = source[tag.start + 1] === '/';
+      inCell = isCell && !ends;
+      return isCell ? (ends ? cellGap : ' ') : gap;
+    }
+    return inCell ? ' ' : gap;
+  };
   for (const tag of readTags(source)) {
     // Turn block boundaries into a gap so words don't glue together.
-    text += source.slice(from, tag.start) + (INLINE_TAGS.has(tag.name) ? '' : gap);
+    text += source.slice(from, tag.start) + between(tag);
     from = tag.end;
   }
   return decodeEntities(text + source.slice(from));
@@ -212,7 +228,7 @@ export function htmlToText(html: string | null | undefined): string {
   return shownText(html, ' ').replace(/\s+/g, ' ').trim();
 }
 
-/** Like `htmlToText`, but each block of text (a paragraph, a list item, a table cell) is a line. */
+/** Like `htmlToText`, but each block of text (a paragraph, a list item, a table row) is a line. */
 export function htmlToLines(html: string): string {
   let hasBlocks = false;
   for (const tag of readTags(html)) {
@@ -222,7 +238,7 @@ export function htmlToLines(html: string): string {
     }
   }
   // Inside blocks a browser shows a typed line break as a space.
-  return shownText(hasBlocks ? html.replace(/[\r\n]+/g, ' ') : html, '\n');
+  return shownText(hasBlocks ? html.replace(/[\r\n]+/g, ' ') : html, '\n', ' | ');
 }
 
 const LABELS = new Set(['alt', 'title', 'aria-label']);

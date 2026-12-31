@@ -32,6 +32,8 @@ export function tidyText(text: string): string {
       )
       .replace(/[\u2010-\u2015\u2212\u2043\ufe58\ufe63]/g, '-')
       .replace(/[\r\n\u0085\u2028\u2029\v\f]+/g, '\n')
+      // Columns pasted from a spreadsheet or a Word table.
+      .replace(/\t+/g, ' | ')
       .replace(/[^\S\n]+/g, ' ')
       .replace(/ ?\n[ \n]*/g, '\n')
       .trim()
