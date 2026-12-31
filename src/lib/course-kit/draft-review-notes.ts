@@ -94,7 +94,7 @@ const CREDIT_CLAIM = new RegExp(
  */
 const SAFETY_WORDING = new RegExp(
   [
-    String.raw`(?<!\bbecome an? )\b(?:licen[sc]ed|certified|authori[sz]ed|accredited|recogni[sz]ed)(?: \w+)? (?:electrician|plumber|gasfitter|builder|assessor|hygienist|removalist|laborator(?:y|ie)|contractor|trade|person|people|hazard|risk)s?\b(?! (?:course|training|with this)\b)`,
+    String.raw`\b(?:licen[sc]ed|certified|authori[sz]ed|accredited|recogni[sz]ed)(?: \w+)? (?:electrician|plumber|gasfitter|builder|assessor|hygienist|removalist|laborator(?:y|ie)|contractor|trade|person|people|hazard|risk)s?\b(?! (?:course|training|with this)\b)`,
     String.raw`\b(?:NATA|IANZ)[ -]accredited laborator(?:y|ies)\b(?! (?:course|training)\b)`,
     String.raw`\b(?:chemicals?|products?|disinfectants?|biocides?)\b[^.\n]{0,20}\bapproved by (?:the )?(?:APVMA|EPA)\b`,
   ].join('|'),

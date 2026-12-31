@@ -287,7 +287,6 @@ describe('draftReviewNotes', () => {
     'a NATA-accredited course',
     'accredited laboratory training',
     'a CARSI course that is approved by the EPA',
-    'how to become a certified asbestos removalist',
     'for a certified asbestos removalist course',
     'a course that is approved by WorkSafe New Zealand',
     'a certificate from CARSI',
