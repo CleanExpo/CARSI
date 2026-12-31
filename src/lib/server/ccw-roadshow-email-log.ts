@@ -25,7 +25,12 @@ export type RoadshowEmailOutcome = {
   /** SendEmailResult.reason — why it didn't send, or 'dev_console'. */
   reason?: string;
   providerMessageId?: string;
+  /** Not `sent`, but the attendee may have it: the provider gave no clear answer. */
+  mayHaveBeenSent?: boolean;
 };
+
+/** `unconfirmed`: the provider gave no clear answer, so the email may have gone. */
+type DeliveryStatus = 'sent' | 'failed' | 'skipped' | 'unconfirmed';
 
 export type SendAndLogInput = {
   registrationId: string;
@@ -43,16 +48,17 @@ export type SendAndLogInput = {
 };
 
 /** 'dev_console' means we deliberately didn't hit the provider — not a failure. */
-function classify(sent: boolean, reason?: string): 'sent' | 'failed' | 'skipped' {
+function classify(sent: boolean, reason?: string, mayHaveBeenSent?: boolean): DeliveryStatus {
   if (reason === 'dev_console') return 'skipped';
-  return sent ? 'sent' : 'failed';
+  if (sent) return 'sent';
+  return mayHaveBeenSent ? 'unconfirmed' : 'failed';
 }
 
 async function writeLog(input: {
   registrationId: string;
   kind: RoadshowEmailKind;
   recipientEmail: string;
-  deliveryStatus: 'sent' | 'failed' | 'skipped';
+  deliveryStatus: DeliveryStatus;
   failureReason?: string;
   providerMessageId?: string;
 }): Promise<void> {
@@ -92,23 +98,26 @@ export async function sendAndLogRoadshowEmail(
   let sent = false;
   let reason: string | undefined;
   let providerMessageId: string | undefined;
+  let mayHaveBeenSent: boolean | undefined;
 
   try {
     const result = await sendCcwRoadshowRegistrationEmail(emailParams);
     sent = result.sent;
     reason = result.reason;
     providerMessageId = result.messageId;
+    mayHaveBeenSent = result.mayHaveBeenSent;
   } catch (err) {
     // sendEmail() shouldn't throw, but a template/network fault could.
     sent = false;
     reason = err instanceof Error ? `threw: ${err.message}` : 'threw: unknown';
   }
 
-  const deliveryStatus = classify(sent, reason);
+  const deliveryStatus = classify(sent, reason, mayHaveBeenSent);
+  const unsure = deliveryStatus === 'unconfirmed';
 
-  if (deliveryStatus === 'failed') {
+  if (deliveryStatus === 'failed' || unsure) {
     // WS6: never log recipient addresses (PII) in prod.
-    console.error('[ccw-roadshow-email] SEND FAILED', {
+    console.error(`[ccw-roadshow-email] SEND ${unsure ? 'UNCONFIRMED' : 'FAILED'}`, {
       registrationId,
       kind: input.kind,
       reason,
@@ -120,11 +129,16 @@ export async function sendAndLogRoadshowEmail(
     kind: input.kind,
     recipientEmail: input.to,
     deliveryStatus,
-    failureReason: deliveryStatus === 'failed' ? reason : undefined,
+    failureReason: deliveryStatus === 'failed' || unsure ? reason : undefined,
     providerMessageId,
   });
 
-  return { sent: deliveryStatus !== 'failed', reason, providerMessageId };
+  return {
+    sent: deliveryStatus === 'sent' || deliveryStatus === 'skipped',
+    reason,
+    providerMessageId,
+    ...(unsure ? { mayHaveBeenSent: true } : {}),
+  };
 }
 
 export type RegistrationEmailStatus = {

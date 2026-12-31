@@ -468,6 +468,8 @@ model LmsIicrcCecCommunication {
   failureReason         String?   @map("failure_reason") @db.Text
   sentAt                DateTime? @map("sent_at") @db.Timestamptz(6)
   receivedAt            DateTime? @map("received_at") @db.Timestamptz(6)
+  /// What a report to the IICRC stated (hours, member number, addresses), as sent in this email.
+  reported              Json?
   createdAt             DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
 
   submission  LmsIicrcCecSubmission                @relation(fields: [submissionId], references: [id], onDelete: Cascade)
@@ -1165,7 +1167,7 @@ model CcwRoadshowEmailLog {
   /// confirmed | waitlisted | promoted
   kind              String    @db.VarChar(16)
   recipientEmail    String    @map("recipient_email")
-  /// sent | failed | skipped
+  /// sent | failed | skipped | unconfirmed (no clear answer from the provider, may have gone)
   deliveryStatus    String    @map("delivery_status") @db.VarChar(16)
   /// SendEmailResult.reason — not_configured | send_failed | provider_error | dev_console
   failureReason     String?   @map("failure_reason") @db.Text

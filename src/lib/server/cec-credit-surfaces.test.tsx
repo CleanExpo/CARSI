@@ -27,6 +27,7 @@ const h = vi.hoisted(() => ({
   register: { version: 1, approvals: [] as Record<string, unknown>[] },
   enrolment: {} as Record<string, unknown>,
   submission: null as Record<string, unknown> | null,
+  communication: null as Record<string, unknown> | null,
   certificates: [] as Record<string, unknown>[],
   emails: [] as { subject: string; text: string; html: string }[],
 }));
@@ -96,9 +97,12 @@ vi.mock('@/lib/prisma', () => {
           (h.submission = { ...h.submission, ...data }),
       },
       lmsIicrcCecCommunication: {
-        create: async () => ({ id: 'c' }),
-        update: async () => ({ id: 'c' }),
-        findUniqueOrThrow: async () => ({ createdAt: new Date(), deliveryStatus: 'pending' }),
+        create: async ({ data }: { data: Row }) =>
+          (h.communication = { createdAt: new Date(), ...data }),
+        update: async ({ data }: { data: Row }) =>
+          (h.communication = { ...h.communication, ...data }),
+        findUniqueOrThrow: async () => h.communication,
+        findFirst: async () => null,
         groupBy: async () => [],
       },
       $executeRaw: async () => 1,

@@ -101,6 +101,22 @@ export async function runCcwOfferPackBatch(
         socialLinks: CCW_OFFER_SOCIAL_LINKS,
         appOrigin: base,
       });
+      const markSent = () =>
+        prisma.ccwRoadshowSignIn.update({
+          where: { id: row.id },
+          data: { offerEmailSentAt: new Date() },
+        });
+      if (result.mayHaveBeenSent) {
+        // Marked, so running this again for the others does not repeat it, and still reported.
+        await markSent();
+        failures.push({
+          signInId: row.id,
+          email: row.email,
+          reason:
+            'the mail provider did not confirm it, so it may or may not have arrived. It will not be sent again. Check the Mailtrap sending log.',
+        });
+        continue;
+      }
       if (!result.sent) {
         failures.push({
           signInId: row.id,
@@ -109,10 +125,7 @@ export async function runCcwOfferPackBatch(
         });
         continue;
       }
-      await prisma.ccwRoadshowSignIn.update({
-        where: { id: row.id },
-        data: { offerEmailSentAt: new Date() },
-      });
+      await markSent();
       sent += 1;
     } catch (e) {
       failures.push({

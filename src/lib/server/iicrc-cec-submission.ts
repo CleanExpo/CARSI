@@ -34,6 +34,7 @@ import {
   recordOutcome,
   recordUnsent,
   type SendOutcome,
+  sendRefusal,
   submissionState,
 } from '@/lib/server/iicrc-cec-attempt';
 import { deliveryView, SEND_EVIDENCE, unsettled } from '@/lib/server/iicrc-cec-delivery-state';
@@ -46,7 +47,12 @@ export type ProcessIicrcCecSubmissionOptions = {
   initiatedByAdminEmail?: string | null;
   /** Admin-initiated send bypasses IICRC_CEC_AUTO_SUBMIT=false. */
   forceSend?: boolean;
+  /** The member number staff saw. The report goes only while it is still the one on file. */
+  expectedMemberNumber?: string;
 };
+
+/** The most a member number can be. A longer one is a mistake in the profile. */
+const MEMBER_NUMBER_MAX = 32;
 
 function emailFromAddress(): string {
   return process.env.EMAIL_FROM?.trim() || 'CARSI Learning <noreply@carsi.com.au>';
@@ -211,8 +217,10 @@ async function prepareAndSend(
     !enrollment.completedAt ||
     !credit?.completedDay
   ) {
-    if (existing?.status !== 'pending') return { status: 'skipped' };
-    // It was completed when this record was made, and no longer is.
+    if (!existing || existing.status === 'skipped') {
+      return { status: 'skipped', submissionId: existing?.id };
+    }
+    // It was completed when this record was made, and no longer is: there is nothing to try again.
     const left = await recordUnsent(enrollmentId, {
       status: 'skipped',
       failureReason: 'enrolment_not_completed',
@@ -222,12 +230,25 @@ async function prepareAndSend(
   const completedAt = enrollment.completedAt;
   const { earnedHours, completedDay, completedAgainDay } = credit;
 
+  const memberNumber = enrollment.student.iicrcMemberNumber?.trim() || null;
+  if (forceSend) {
+    // Checked every time the report is prepared, because the profile can change in between.
+    const refusal = memberNumberRefusal(memberNumber, options?.expectedMemberNumber);
+    if (refusal) {
+      if (existing?.status === 'pending') {
+        await recordUnsent(enrollmentId, { status: 'failed', failureReason: refusal.message });
+      }
+      throw refusal;
+    }
+  }
+  const numberTooLong = (memberNumber?.length ?? 0) > MEMBER_NUMBER_MAX;
+
   const details = {
     technicianEmail: enrollment.student.email,
     recipientEmail: getIicrcCecSubmissionEmail(),
     cecHours: earnedHours,
     iicrcDiscipline: enrollment.course.iicrcDiscipline,
-    iicrcMemberNumber: enrollment.student.iicrcMemberNumber,
+    iicrcMemberNumber: numberTooLong ? null : memberNumber,
   };
   const record = async (
     status: 'pending' | 'failed' | 'skipped',
@@ -275,6 +296,11 @@ async function prepareAndSend(
       });
     }
     return skipped;
+  }
+
+  if (numberTooLong) {
+    const { id, status } = await record('failed', 'IICRC_MEMBER_NUMBER_TOO_LONG');
+    return { status, submissionId: id };
   }
 
   const recipient = details.recipientEmail;
@@ -363,14 +389,7 @@ async function prepareAndSend(
         textBody,
         htmlBody,
         deliveryStatus: 'pending',
-        attachments: [
-          {
-            filename: `carsi-certificate-${enrollment.course.slug}.pdf`,
-            mimeType: 'application/pdf',
-            sizeBytes: pdf.length,
-            direction: 'outbound' as const,
-          },
-        ],
+        reported: details,
       },
       async (tx) => {
         const now = await loadEnrollmentForSubmission(enrollment.id, tx);
@@ -380,7 +399,7 @@ async function prepareAndSend(
     if (claim.outcome === 'out_of_date') return 'out_of_date';
     if (claim.outcome === 'taken') return { status: claim.status, submissionId: submission.id };
 
-    return await sendClaimed(claim.attemptId, content, {
+    return await sendClaimed(claim, content, {
       enrollment,
       submissionId: submission.id,
       communication,
@@ -414,7 +433,7 @@ async function send(message: SendEmailParams): Promise<SendOutcome> {
 
 /** The send has been claimed: hand it over and write down how it ended. Never throws. */
 async function sendClaimed(
-  attemptId: string,
+  claim: { attemptId: string; handedOverAt: Date },
   content: IicrcCecSubmissionEmailContent,
   context: {
     enrollment: LoadedEnrollment;
@@ -428,8 +447,18 @@ async function sendClaimed(
 ): Promise<ProcessResult> {
   const { enrollment, submissionId, communication, email } = context;
   const learner = enrollment.student.email;
-  const outcome = await send({ ...email, cc: learner, replyTo: learner });
-  const { status, counts } = await recordOutcome(enrollment.id, attemptId, outcome);
+  let outcome: SendOutcome;
+  try {
+    // This process may have stood still since the claim, and staff may have cleared another send.
+    const { refusal, notAfter } = await sendRefusal(enrollment.id, claim);
+    outcome = refusal
+      ? { status: 'failed', reason: refusal }
+      : await send({ ...email, cc: learner, replyTo: learner, notAfter });
+  } catch (e) {
+    console.error('[iicrc-cec] could not check the send was still wanted', submissionId, e);
+    outcome = { status: 'failed', reason: 'send_check_failed' };
+  }
+  const { status, counts } = await recordOutcome(enrollment.id, claim.attemptId, outcome);
   // The learner is told only about the send that the record rests on, so never twice.
   if (outcome.status === 'sent' && counts) {
     void sendReceipt(content, learner, enrollment.course.title, communication);
@@ -476,6 +505,24 @@ export class IicrcSendRefused extends Error {
     super(code);
     this.name = 'IicrcSendRefused';
   }
+}
+
+function memberNumberRefusal(onFile: string | null, expected?: string): IicrcSendRefused | null {
+  if (!onFile) {
+    return new IicrcSendRefused(
+      'IICRC_MEMBER_NUMBER_REQUIRED',
+      409,
+      iicrcSubmissionFailureMessage('IICRC_MEMBER_NUMBER_REQUIRED')
+    );
+  }
+  if (expected && expected !== onFile) {
+    return new IicrcSendRefused(
+      'IICRC_MEMBER_NUMBER_CHANGED',
+      409,
+      iicrcSubmissionFailureMessage('IICRC_MEMBER_NUMBER_CHANGED')
+    );
+  }
+  return null;
 }
 
 export async function retryIicrcCecSubmission(
@@ -558,6 +605,16 @@ export function iicrcSubmissionFailureMessage(reason: string | null | undefined)
       return 'This course is not eligible for IICRC CEC submission.';
     case 'auto_submit_disabled':
       return 'IICRC auto-submit is disabled and manual send did not complete.';
+    case 'IICRC_MEMBER_NUMBER_REQUIRED':
+      return 'Add an IICRC member number to this learner profile before sending CEC hours.';
+    case 'IICRC_MEMBER_NUMBER_CHANGED':
+      return 'The IICRC member number on this learner profile has changed. Refresh the page and check it before sending.';
+    case 'IICRC_MEMBER_NUMBER_TOO_LONG':
+      return 'The IICRC member number on this learner profile is too long to be right. Correct it, then send again.';
+    case 'too_late':
+    case 'send_superseded':
+    case 'send_check_failed':
+      return 'The email was stopped before it left, so nothing was sent. Try again.';
     case 'missing_learner_name':
       return 'This learner has no full name on file. A certificate cannot be issued until they add their name (Profile → Full name); then retry.';
     case 'CLOUDINARY_NOT_CONFIGURED':
@@ -613,22 +670,11 @@ export async function manualSendIicrcCecForEnrollment(params: {
     return describeResult({ status: 'unconfirmed', submissionId: existing.id });
   }
 
-  const onFile = enrollment.student.iicrcMemberNumber?.trim();
-  if (!onFile) {
-    throw new IicrcSendRefused(
-      'IICRC_MEMBER_NUMBER_REQUIRED',
-      409,
-      'Add an IICRC member number to this learner profile before sending CEC hours.'
-    );
-  }
-  const shown = params.iicrcMemberNumber?.trim();
-  if (shown && shown !== onFile) {
-    throw new IicrcSendRefused(
-      'IICRC_MEMBER_NUMBER_CHANGED',
-      409,
-      'The IICRC member number on this learner profile has changed. Refresh the page and check it before sending.'
-    );
-  }
+  // Checked here so a refusal leaves no record, and again each time the report is prepared.
+  const onFile = enrollment.student.iicrcMemberNumber?.trim() || null;
+  const expectedMemberNumber = params.iicrcMemberNumber?.trim() || onFile || undefined;
+  const refusal = memberNumberRefusal(onFile, expectedMemberNumber);
+  if (refusal) throw refusal;
 
   await ensureEnrollmentReadyForIicrcManual(enrollmentId);
 
@@ -652,6 +698,7 @@ export async function manualSendIicrcCecForEnrollment(params: {
     await processIicrcCecSubmissionForEnrollment(enrollmentId, {
       initiatedByAdminEmail: params.initiatedByAdminEmail,
       forceSend: true,
+      expectedMemberNumber,
     })
   );
 }
@@ -689,12 +736,12 @@ export async function listIicrcCecSubmissionsForAdmin(options?: {
     take: limit,
     include,
   });
-  // An email that still needs a decision stays on the list however old it is.
+  // A report that has not gone, or still needs a decision, stays on the list however old it is.
   const older =
     newest.length < limit
       ? []
       : await prisma.lmsIicrcCecSubmission.findMany({
-          where: { AND: [unsettled(), { id: { notIn: newest.map((r) => r.id) } }] },
+          where: { AND: [{ OR: [unsettled(), { status: { in: ['pending', 'failed'] } }] }, { id: { notIn: newest.map((r) => r.id) } }] },
           orderBy: { createdAt: 'desc' },
           include,
         });

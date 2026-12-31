@@ -63,7 +63,7 @@ describe('IICRC submissions list', () => {
     await screen.findByText(/may already have reached the IICRC/);
     expect(buttons()).toEqual(['It was sent', 'It was not sent, send it again']);
     fireEvent.click(screen.getByRole('button', { name: label }));
-    await waitFor(() => expect(posted).toEqual([{ submissionId: 'sub-1', delivery, attempt: 'attempt-1' }]));
+    await waitFor(() => expect(posted).toEqual([{ answerFor: 'sub-1', delivery, attempt: 'attempt-1' }]));
   });
 
   it('a send in progress says so and offers nothing', async () => {
@@ -123,6 +123,41 @@ describe('IICRC submissions list', () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
     render(<AdminIicrcCecSubmissionsClient />);
     await screen.findByText('Failed to load submissions');
+  });
+
+  it.each([
+    ['cut off', '{"submissions":[{"id"'],
+    ['missing its list', '{}'],
+  ])('a reply that is %s keeps the rows and says they may be old', async (_name, broken) => {
+    const replies = [JSON.stringify({ submissions: [row('failed')] }), broken];
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(replies.shift())));
+    render(<AdminIicrcCecSubmissionsClient />);
+    await screen.findByText('Test Learner');
+    fireEvent.click(screen.getByRole('button', { name: 'Refresh' }));
+    await screen.findByText(/may be out of date/);
+    expect(screen.queryByText('Test Learner')).not.toBeNull();
+    expect(screen.queryByText(/No CEC submissions yet/)).toBeNull();
+  });
+
+  it('a first list that cannot be read is not shown as an empty one', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('{"submiss')));
+    render(<AdminIicrcCecSubmissionsClient />);
+    await screen.findByText('Failed to load submissions');
+    expect(screen.queryByText(/No CEC submissions yet/)).toBeNull();
+  });
+
+  it('an answer from the server that cannot be read is not taken as done', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (_url: string, init?: RequestInit) =>
+        init?.method === 'POST'
+          ? new Response('{"ok":tr')
+          : new Response(JSON.stringify({ submissions: [row('failed')] }))
+      )
+    );
+    render(<AdminIicrcCecSubmissionsClient />);
+    fireEvent.click(await screen.findByRole('button', { name: 'Retry' }));
+    await screen.findByText(/No clear answer from the server/);
   });
 
   it('a failed send can be retried, with no answer claimed', async () => {

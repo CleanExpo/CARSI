@@ -57,6 +57,15 @@ describe('describeWelcomeEmailFailure — one wording for both admin surfaces', 
   });
 });
 
+describe('describeWelcomeEmailDelivery with no clear answer', () => {
+  it('says it may have arrived, not that it was refused', () => {
+    const result = { sent: false, reason: 'provider_error' as const, mayHaveBeenSent: true };
+    const { delivered, reason } = describeWelcomeEmailDelivery(result);
+    expect(delivered).toBe(false);
+    expect(describeWelcomeEmailFailure(reason)).toContain('may or may not have arrived');
+  });
+});
+
 describe('welcomeEmailRecovery — the warning must survive both branches', () => {
   it('always says reset, never re-grant', () => {
     // The instinct on a lockout is to grant again. On the CCW path that is

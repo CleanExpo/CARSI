@@ -1,49 +1,57 @@
 import { type NextRequest, NextResponse } from 'next/server';
 
 import { getAdminSessionOrNull } from '@/lib/admin/admin-session';
-import { getAppOrigin } from '@/lib/server/app-url';
 import { answerDelivery } from '@/lib/server/iicrc-cec-attempt';
-import { listIicrcCecSubmissionsForAdmin } from '@/lib/server/iicrc-cec-submission';
+import {
+  IicrcSendRefused,
+  listIicrcCecSubmissionsForAdmin,
+  type ManualIicrcSendResult,
+  manualSendIicrcCecForEnrollment,
+  retryIicrcCecSubmission,
+} from '@/lib/server/iicrc-cec-submission';
 import { listRenewalSubmissionsForStudent } from '@/lib/server/iicrc-renewal-communication';
+import { captureServerError } from '@/lib/server/sentry';
 import { isUuidParam } from '@/lib/server/uuid-param';
 
+/** Making the certificate, uploading it and sending the email can exceed the default limit. */
+export const maxDuration = 60;
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
 /** Most sends finish well inside this. A slower one carries on, and the page says so. */
 const WAIT_FOR_RESULT_MS = 10_000;
 
+const isAnswer = (value: string): value is 'sent' | 'not_sent' =>
+  value === 'sent' || value === 'not_sent';
+
 const refuse = (detail: string, status = 400) => NextResponse.json({ detail }, { status });
 
-/**
- * Run the send in its own request, because it can outlast this one, and pass on what it says. Only
- * a send that is still running after the wait is reported as in progress.
- */
-async function runSend(request: NextRequest, payload: Record<string, unknown>) {
-  const secret = process.env.CRON_SECRET?.trim();
-  if (!secret) {
-    return refuse(
-      'Background processing is not configured (CRON_SECRET). Set it on the server so IICRC sends can complete without timing out.',
-      503
-    );
-  }
+/** The one answer for every kind of send: `ok` only when the email went. */
+const answer = (result: ManualIicrcSendResult) =>
+  NextResponse.json({
+    ok: result.status === 'sent',
+    status: result.status,
+    submissionId: result.submissionId ?? null,
+    alreadySent: result.alreadySent === true,
+    failureReason: result.failureReason ?? null,
+    detail: result.detail ?? null,
+  });
 
-  const finished = fetch(`${getAppOrigin(request)}/api/admin/iicrc-cec-submissions/process`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${secret}`,
-    },
-    body: JSON.stringify(payload),
-  })
-    .then(async (res) => NextResponse.json(await res.json(), { status: res.status }))
-    .catch((e) => {
-      console.error('[admin/iicrc-cec-submissions] send request failed', e);
-      return refuse(
-        'The send could not be confirmed. Refresh the page and check its status before trying again.',
-        502
-      );
-    });
+function failed(e: unknown) {
+  if (e instanceof IicrcSendRefused) {
+    return NextResponse.json({ detail: e.detail, code: e.message }, { status: e.httpStatus });
+  }
+  console.error('[admin/iicrc-cec-submissions]', e);
+  void captureServerError(e, { route: '/api/admin/iicrc-cec-submissions' });
+  return refuse('That could not be completed. Refresh the page and check its status.', 500);
+}
+
+/**
+ * The send runs here, not in a second request that might never arrive, so "still running" is
+ * always true when it is said. It carries on after the reply.
+ */
+async function runSend(send: () => Promise<ManualIicrcSendResult>) {
+  const finished = send().then(answer).catch(failed);
 
   let timer: ReturnType<typeof setTimeout> | undefined;
   const stillRunning = new Promise<NextResponse>((resolve) => {
@@ -89,7 +97,7 @@ export async function GET(request: NextRequest) {
  * One request does one thing:
  *  - enrollmentId + studentId + iicrcMemberNumber: send this learner's report
  *  - submissionId: try a report again that did not go
- *  - submissionId + delivery + attempt: what staff found when they checked an unclear email.
+ *  - answerFor + delivery + attempt: what staff found when they checked an unclear email.
  *    `not_sent` also sends it again.
  */
 export async function POST(request: NextRequest) {
@@ -101,48 +109,62 @@ export async function POST(request: NextRequest) {
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
   if (!body || typeof body !== 'object') return refuse('Invalid JSON');
 
-  const fields = ['submissionId', 'delivery', 'attempt', 'enrollmentId', 'studentId'] as const;
+  // A page opened before this release may still send the older name.
+  body.iicrcMemberNumber ??= body.iicrc_member_number;
+  const fields = [
+    'submissionId',
+    'answerFor',
+    'delivery',
+    'attempt',
+    'enrollmentId',
+    'studentId',
+  ] as const;
   for (const name of [...fields, 'iicrcMemberNumber'] as const) {
     if (body[name] !== undefined && typeof body[name] !== 'string') {
       return refuse(`${name} must be text`);
     }
   }
   const read = (name: string) => ((body[name] as string | undefined) ?? '').trim();
-  const [submissionId, delivery, attempt, enrollmentId, studentId] = fields.map(read);
+  const [submissionId, answerFor, delivery, attempt, enrollmentId, studentId] = fields.map(read);
   const iicrcMemberNumber = read('iicrcMemberNumber');
   const initiatedByAdminEmail = session.email;
+  // Present but empty is still an answer, and a wrong one: it must not become a plain retry.
+  const answers = ['answerFor', 'delivery', 'attempt'].some((name) => body[name] !== undefined);
 
   if (enrollmentId || studentId || iicrcMemberNumber) {
-    if (submissionId || delivery || attempt) {
+    if (submissionId || answers) {
       return refuse('Send a report, or answer for an earlier one, not both in one request.');
     }
     if (!isUuidParam(enrollmentId) || !isUuidParam(studentId) || !iicrcMemberNumber) {
       return refuse('A valid enrollmentId, studentId and iicrcMemberNumber are required');
     }
-    return runSend(request, {
-      enrollmentId,
-      studentId,
-      iicrcMemberNumber,
-      initiatedByAdminEmail,
-    });
-  }
-
-  if (!isUuidParam(submissionId)) {
-    return refuse(
-      'A valid submissionId, or enrollmentId, studentId and iicrcMemberNumber, is required'
+    return runSend(() =>
+      manualSendIicrcCecForEnrollment({
+        enrollmentId,
+        studentId,
+        iicrcMemberNumber,
+        initiatedByAdminEmail,
+      })
     );
   }
 
-  if (delivery || attempt) {
-    if ((delivery !== 'sent' && delivery !== 'not_sent') || !attempt) {
-      return refuse('An answer needs delivery ("sent" or "not_sent") and the attempt it is about.');
+  if (answers) {
+    if (submissionId || !isUuidParam(answerFor) || !attempt || !isAnswer(delivery)) {
+      return refuse(
+        'An answer needs answerFor (the submission), delivery ("sent" or "not_sent") and the attempt it is about.'
+      );
     }
-    const result = await answerDelivery({
-      submissionId,
-      attempt,
-      answer: delivery,
-      adminEmail: session.email,
-    });
+    let result: Awaited<ReturnType<typeof answerDelivery>>;
+    try {
+      result = await answerDelivery({
+        submissionId: answerFor,
+        attempt,
+        answer: delivery,
+        adminEmail: session.email,
+      });
+    } catch (e) {
+      return failed(e);
+    }
     if (result === 'not_found') return refuse('Submission not found', 404);
     if (result === 'conflict') {
       return refuse(
@@ -151,7 +173,11 @@ export async function POST(request: NextRequest) {
       );
     }
     if (delivery === 'sent') return NextResponse.json({ ok: true, status: 'sent' });
+  } else if (!isUuidParam(submissionId)) {
+    return refuse(
+      'A valid submissionId, or enrollmentId, studentId and iicrcMemberNumber, is required'
+    );
   }
 
-  return runSend(request, { submissionId, initiatedByAdminEmail });
+  return runSend(() => retryIicrcCecSubmission(answerFor || submissionId, { initiatedByAdminEmail }));
 }

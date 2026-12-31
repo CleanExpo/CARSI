@@ -221,8 +221,18 @@ export async function PATCH(request: NextRequest) {
     replyBodyOverride: body.replyBody,
   });
   if (!result.ok) {
-    const status = result.reason === 'not_found' ? 404 : result.reason === 'not_pending' ? 409 : 502;
-    return NextResponse.json({ detail: `Send failed: ${result.reason}` }, { status });
+    const status = result.reason === 'not_found'
+        ? 404
+        : result.reason === 'not_pending' || result.reason === 'may_have_been_sent'
+          ? 409
+          : 502;
+    const detail =
+      result.reason === 'may_have_been_sent'
+        ? 'The mail provider did not confirm this reply, so it may already have been sent. Check the Mailtrap sending log before sending it again.'
+        : result.reason === 'not_pending'
+          ? 'This draft has already been dealt with. Refresh the page to see how it stands.'
+          : `Send failed: ${result.reason}`;
+    return NextResponse.json({ detail }, { status });
   }
   return NextResponse.json({ ok: true });
 }

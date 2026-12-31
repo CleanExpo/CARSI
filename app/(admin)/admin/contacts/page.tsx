@@ -52,9 +52,12 @@ type ContactRow = {
 
 const SLA_MS = 2 * 60 * 60 * 1000;
 
-/** A 422 says why the reply was refused (GP-706 wording check); show that, else the fallback. */
+/**
+ * A 422 says why the reply was refused (GP-706 wording check), and a 409 says it may already have
+ * gone: show those, because "try again" would be wrong. Otherwise the fallback.
+ */
 async function replyErrorMessage(res: Response, fallback: string): Promise<string> {
-  if (res.status !== 422) return fallback;
+  if (res.status !== 422 && res.status !== 409) return fallback;
   const body = (await res.json().catch(() => null)) as { detail?: unknown } | null;
   return typeof body?.detail === 'string' && body.detail ? body.detail : fallback;
 }

@@ -419,6 +419,22 @@ describe('invoice.upcoming renewal reminder', () => {
     err.mockRestore();
   });
 
+  it('an email that may have gone is not sent again by a retry, and is never acknowledged', async () => {
+    const err = vi.spyOn(console, 'error').mockImplementation(() => {});
+    h.sendEmail.mockResolvedValueOnce({
+      sent: false,
+      reason: 'provider_error',
+      mayHaveBeenSent: true,
+    });
+    await expect(handleSubscriptionEvent(upcomingEvent('sub_ind_1'))).rejects.toThrow(
+      /may have been sent/
+    );
+    await expect(handleSubscriptionEvent(upcomingEvent('sub_ind_1'))).rejects.toThrow();
+    expect(h.sendEmail).toHaveBeenCalledTimes(1);
+    expect(h.notifications.size).toBe(1);
+    err.mockRestore();
+  });
+
   it('email not configured is a failure, not a silent success', async () => {
     const err = vi.spyOn(console, 'error').mockImplementation(() => {});
     h.sendEmail.mockResolvedValueOnce({ sent: false, reason: 'not_configured' });

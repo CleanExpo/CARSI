@@ -12,6 +12,7 @@ import {
   DeliveryCheck,
   deliveryLabel,
   postSubmission,
+  submissionRequest,
 } from '@/components/admin/DeliveryCheck';
 import { useDeliveryRecheck } from '@/components/admin/useDeliveryRecheck';
 import { Button } from '@/components/ui/button';
@@ -75,30 +76,37 @@ function statusClass(status: string): string {
 export function AdminIicrcCecSubmissionsClient() {
   const [rows, setRows] = useState<SubmissionRow[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  /** What the last action came to. Loading the list again, which happens by itself, keeps it. */
+  const [notice, setNotice] = useState<string | null>(null);
   const [retryingId, setRetryingId] = useState<string | null>(null);
 
   const latest = useRef(0);
 
-  /** Replies can arrive out of order: only the newest one is shown. */
+  /**
+   * Replies can arrive out of order: only the newest one is shown. One that cannot be read leaves
+   * the rows as they were, because an empty list would say there is nothing to do.
+   */
   const load = useCallback(async () => {
     const mine = ++latest.current;
-    let data: { submissions?: SubmissionRow[]; detail?: unknown } = {};
+    let data: { submissions?: SubmissionRow[]; detail?: unknown } | null = null;
     let ok = false;
     try {
       const res = await fetch('/api/admin/iicrc-cec-submissions', { credentials: 'include' });
       ok = res.ok;
-      data = await res.json().catch(() => ({}));
+      data = await res.json().catch(() => null);
     } catch {
       // Told below, like any other failure to load.
     }
     if (mine !== latest.current) return;
-    if (!ok) {
-      setError(typeof data.detail === 'string' ? data.detail : 'Failed to load submissions');
+    if (!ok || !Array.isArray(data?.submissions)) {
+      setError(typeof data?.detail === 'string' ? data.detail : 'Failed to load submissions');
       return;
     }
     setError(null);
-    setRows(Array.isArray(data.submissions) ? data.submissions : []);
+    setLoaded(true);
+    setRows(data.submissions);
   }, []);
 
   useEffect(() => {
@@ -119,10 +127,10 @@ export function AdminIicrcCecSubmissionsClient() {
 
   async function act(submissionId: string, answer?: DeliveryAnswer) {
     setRetryingId(submissionId);
+    setNotice(null);
     try {
-      const message = await postSubmission({ submissionId, ...answer });
+      setNotice(await postSubmission(submissionRequest(submissionId, answer)));
       await load();
-      if (message) setError(message);
     } finally {
       setRetryingId(null);
     }
@@ -156,7 +164,10 @@ export function AdminIicrcCecSubmissionsClient() {
           type="button"
           variant="outline"
           className="border-white/15 text-white/80"
-          onClick={() => void load()}
+          onClick={() => {
+            setNotice(null);
+            void load();
+          }}
           disabled={loading}
         >
           <RefreshCw className={cn('mr-2 h-4 w-4', loading && 'animate-spin')} />
@@ -164,18 +175,24 @@ export function AdminIicrcCecSubmissionsClient() {
         </Button>
       </div>
 
-      {error ? (
-        <p className="mb-4 rounded-md border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-200">
-          {error}
-        </p>
-      ) : null}
+      {[notice, error && loaded ? `${error}. The list below may be out of date.` : error].map(
+        (text, i) =>
+          text ? (
+            <p
+              key={i}
+              className="mb-4 rounded-md border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-200"
+            >
+              {text}
+            </p>
+          ) : null
+      )}
 
       {loading ? (
         <div className="flex items-center gap-2 text-sm text-white/50">
           <Loader2 className="h-4 w-4 animate-spin" />
           Loading submissions…
         </div>
-      ) : rows.length === 0 ? (
+      ) : !loaded ? null : rows.length === 0 ? (
         <p className={cn(adminGlassCard, 'px-5 py-8 text-sm text-white/45')}>
           No CEC submissions yet. They appear when a learner completes a course with CEC hours or an
           IICRC discipline.

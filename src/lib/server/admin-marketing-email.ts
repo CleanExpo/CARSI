@@ -50,6 +50,8 @@ export type MarketingSendResult = {
   skippedOptOut: number;
   failed: number;
   errors: string[];
+  /** The provider gave no clear answer: these may have the email already. Check before repeating. */
+  unclear: string[];
 };
 
 export async function sendAdminMarketingEmails(input: {
@@ -97,6 +99,7 @@ export async function sendAdminMarketingEmails(input: {
   let skippedOptOut = 0;
   let failed = 0;
   const errors: string[] = [];
+  const unclear: string[] = [];
 
   for (const user of users) {
     if (user.emailOptOut) {
@@ -125,11 +128,12 @@ export async function sendAdminMarketingEmails(input: {
       },
     });
     if (result.sent) sent += 1;
+    else if (result.mayHaveBeenSent) unclear.push(user.email);
     else {
       failed += 1;
       errors.push(user.email);
     }
   }
 
-  return { sent, skippedOptOut, failed, errors };
+  return { sent, skippedOptOut, failed, errors, unclear };
 }

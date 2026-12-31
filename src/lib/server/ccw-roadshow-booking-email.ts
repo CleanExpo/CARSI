@@ -2,6 +2,7 @@ import type Stripe from 'stripe';
 
 import { getStripeClient } from '@/lib/api/stripe';
 import { getAppOrigin } from '@/lib/server/app-url';
+import { captureServerError } from '@/lib/server/sentry';
 import {
   formatAudFromCents,
   getCcwRoadshowEvent,
@@ -94,8 +95,15 @@ export async function processCcwRoadshowBookingConfirmation(
 
   // Mark the session so a page refresh doesn't resend. Any successful send —
   // including dev-console / not-configured fallbacks — counts as handled; only a
-  // genuine send failure (sent === false) is left unflagged so it can retry.
-  if (result.sent) {
+  // send that certainly failed is left unflagged so it can retry. One the provider never clearly
+  // answered is flagged too, and reported so a person can check it: a retry could repeat it.
+  if (result.mayHaveBeenSent) {
+    void captureServerError(new Error('Roadshow booking confirmation may not have been sent'), {
+      route: 'ccw-roadshow-booking-email',
+      tags: { sessionId },
+    });
+  }
+  if (result.sent || result.mayHaveBeenSent) {
     try {
       const stripe = getStripeClient();
       await stripe.checkout.sessions.update(sessionId, {
@@ -111,6 +119,7 @@ export async function processCcwRoadshowBookingConfirmation(
 
   return {
     sent: result.sent,
+    ...(result.mayHaveBeenSent ? { skipped: 'delivery_unconfirmed' as const } : {}),
     reason: result.reason,
     messageId: result.messageId,
   };

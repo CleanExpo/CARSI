@@ -38,7 +38,8 @@ export interface DispatchDraftInput {
 /**
  * Send a persisted draft and record the outcome. Returns `{ ok:false, reason }`
  * without mutating the row when the draft is missing, already handled, or the
- * email fails — so callers (including the SLA cron) can safely retry.
+ * email fails — so callers (including the SLA cron) can safely retry. A reply that
+ * may have gone is left pending but taken off automatic sending.
  */
 export async function dispatchContactReplyDraft(input: DispatchDraftInput): Promise<DispatchResult> {
   const draft = await prisma.contactReplyDraft.findUnique({ where: { id: input.draftId } });
@@ -54,6 +55,14 @@ export async function dispatchContactReplyDraft(input: DispatchDraftInput): Prom
     replyBody,
     ticketRef,
   });
+  if (result.mayHaveBeenSent) {
+    // The person may have this reply. Leave it for staff, so the scheduled run cannot repeat it.
+    await prisma.contactReplyDraft.update({
+      where: { id: draft.id },
+      data: { autoSendEligible: false },
+    });
+    return { ok: false, reason: 'may_have_been_sent' };
+  }
   if (!result.sent) return { ok: false, reason: result.reason ?? 'send_failed' };
 
   await prisma.contactReplyDraft.update({

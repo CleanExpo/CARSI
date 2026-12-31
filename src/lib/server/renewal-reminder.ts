@@ -25,7 +25,9 @@
  *    over by another delivery. A record that reached SENDING is never taken over and
  *    never sent again, so a slow or failed "mark sent" write can not lead to a second
  *    email. The decision to send is the compare-and-set, not the clock.
- *    A failed send removes its own record and throws so Stripe's retry can send. A
+ *    A send that certainly failed removes its own record and throws so Stripe's retry can
+ *    send. One the provider never clearly answered keeps its SENDING record, because the
+ *    email may have gone, and throws. A
  *    delivery that finds a young pending claim, or any SENDING record, throws (route
  *    5xx, Stripe retries) and never acknowledges, so a reminder whose outcome is
  *    unknown stays visible (Sentry `renewal_reminder_send_unconfirmed`) instead of
@@ -536,7 +538,12 @@ export async function sendUpcomingRenewalReminder(params: {
     console.error('[renewal-reminder] email not sent', {
       subscriptionId,
       reason: result.reason,
+      mayHaveBeenSent: result.mayHaveBeenSent === true,
     });
+    if (result.mayHaveBeenSent) {
+      // Sending again could reach the member twice. A person checks the mail log (runbook Step C2).
+      throw new Error('renewal reminder email may have been sent; not sending it again');
+    }
     await releaseClaim(subscriptionId, dedupeKey, claimedAt);
     throw new Error(`renewal reminder email not sent (${result.reason ?? 'unknown'})`);
   }

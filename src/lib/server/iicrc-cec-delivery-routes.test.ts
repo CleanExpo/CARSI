@@ -24,24 +24,22 @@ vi.mock('@/lib/server/iicrc-cec-submission', async () => ({
   listIicrcCecSubmissionsForAdmin: vi.fn(),
   manualSendIicrcCecForEnrollment: h.manual,
 }));
+vi.mock('@/lib/server/sentry', () => ({ captureServerError: vi.fn() }));
 vi.mock('@/lib/server/iicrc-renewal-communication', () => ({
   listRenewalSubmissionsForStudent: vi.fn(),
 }));
 
 const admin = await import('../../../app/api/admin/iicrc-cec-submissions/route');
-const worker = await import('../../../app/api/admin/iicrc-cec-submissions/process/route');
 const { IicrcSendRefused } = await import('./iicrc-cec-submission');
 
 const SUB = '11111111-1111-4111-8111-111111111111';
 const ENROLMENT = '22222222-2222-4222-8222-222222222222';
 const LEARNER = '33333333-3333-4333-8333-333333333333';
 const manual = { enrollmentId: ENROLMENT, studentId: LEARNER, iicrcMemberNumber: '12345' };
-const key = { authorization: 'Bearer test-only' };
 
-const request = (body: unknown, headers: Record<string, string> = {}) =>
+const request = (body: unknown) =>
   new NextRequest('http://localhost/api/admin/iicrc-cec-submissions', {
     method: 'POST',
-    headers,
     body: typeof body === 'string' ? body : JSON.stringify(body),
   });
 const post = async (body: unknown) => {
@@ -50,29 +48,24 @@ const post = async (body: unknown) => {
 };
 
 describe('staff requests about IICRC reports', () => {
-  // The admin route calls the sending route over the network; here it is called directly.
-  const network = vi.fn();
+  const nothingSent = () => {
+    expect(h.retry).not.toHaveBeenCalled();
+    expect(h.manual).not.toHaveBeenCalled();
+  };
   beforeEach(() => {
     h.session = { email: 'staff@example.invalid' };
     h.answer.mockReset().mockResolvedValue('recorded');
     h.retry.mockReset().mockResolvedValue({ status: 'sent', submissionId: SUB });
     h.manual.mockReset().mockResolvedValue({ status: 'sent', submissionId: SUB });
     vi.spyOn(console, 'error').mockImplementation(() => {});
-    vi.stubEnv('CRON_SECRET', 'test-only');
-    vi.stubGlobal(
-      'fetch',
-      network.mockReset().mockImplementation((_url, init) => worker.POST(request(init.body, init.headers)))
-    );
   });
   afterEach(() => {
     vi.useRealTimers();
     vi.restoreAllMocks();
-    vi.unstubAllEnvs();
-    vi.unstubAllGlobals();
   });
 
   it('"it was sent" is recorded with the attempt and the person, and sends nothing', async () => {
-    expect(await post({ submissionId: SUB, delivery: 'sent', attempt: 'a1' })).toMatchObject({
+    expect(await post({ answerFor: SUB, delivery: 'sent', attempt: 'a1' })).toMatchObject({
       http: 200,
       status: 'sent',
     });
@@ -82,7 +75,7 @@ describe('staff requests about IICRC reports', () => {
       answer: 'sent',
       adminEmail: 'staff@example.invalid',
     });
-    expect(network).not.toHaveBeenCalled();
+    nothingSent();
   });
 
   it('"it was not sent" is recorded first, then sent again as an ordinary retry', async () => {
@@ -90,7 +83,7 @@ describe('staff requests about IICRC reports', () => {
       expect(h.answer).toHaveBeenCalledTimes(1);
       return { status: 'sent' };
     });
-    expect(await post({ submissionId: SUB, delivery: 'not_sent', attempt: 'a1' })).toMatchObject({
+    expect(await post({ answerFor: SUB, delivery: 'not_sent', attempt: 'a1' })).toMatchObject({
       http: 200,
       ok: true,
     });
@@ -102,15 +95,22 @@ describe('staff requests about IICRC reports', () => {
     ['not_found', 404],
   ])('an answer that is %s is refused, and sends nothing', async (result, http) => {
     h.answer.mockResolvedValue(result);
-    expect((await post({ submissionId: SUB, delivery: 'not_sent', attempt: 'a1' })).http).toBe(http);
-    expect(network).not.toHaveBeenCalled();
+    expect((await post({ answerFor: SUB, delivery: 'not_sent', attempt: 'a1' })).http).toBe(http);
+    nothingSent();
   });
 
   it.each([
-    ['an answer that does not name the email', { submissionId: SUB, delivery: 'sent' }],
-    ['an unknown answer', { submissionId: SUB, delivery: 'maybe', attempt: 'a1' }],
-    ['an attempt with no answer', { submissionId: SUB, attempt: 'a1' }],
-    ['an answer and a send together', { ...manual, submissionId: SUB, delivery: 'sent', attempt: 'a' }],
+    ['an answer that does not name the email', { answerFor: SUB, delivery: 'sent' }],
+    ['an unknown answer', { answerFor: SUB, delivery: 'maybe', attempt: 'a1' }],
+    ['an attempt with no answer', { answerFor: SUB, attempt: 'a1' }],
+    ['an answer that is empty', { answerFor: SUB, delivery: '', attempt: '' }],
+    ['an empty answer with a send', { ...manual, delivery: '' }],
+    // What an older server would take for a retry.
+    [
+      'an answer named as a retry',
+      { submissionId: SUB, delivery: 'sent', attempt: 'a1' },
+    ],
+    ['an answer and a send together', { ...manual, answerFor: SUB, delivery: 'sent', attempt: 'a' }],
     ['a retry and a send together', { ...manual, submissionId: SUB }],
     ['a member number with a retry', { submissionId: SUB, iicrcMemberNumber: '1' }],
     ['no learner', { ...manual, studentId: undefined }],
@@ -123,7 +123,7 @@ describe('staff requests about IICRC reports', () => {
   ])('%s is refused, and changes nothing', async (_name, body) => {
     expect((await post(body)).http).toBe(400);
     expect(h.answer).not.toHaveBeenCalled();
-    expect(network).not.toHaveBeenCalled();
+    nothingSent();
   });
 
   it.each(['unconfirmed', 'failed', 'skipped'])('a send that ends %s is not ok', async (status) => {
@@ -146,25 +146,40 @@ describe('staff requests about IICRC reports', () => {
     expect(JSON.stringify(got)).not.toContain('secret');
   });
 
-  it('a send request that is lost is not reported as in progress', async () => {
-    network.mockRejectedValue(new Error('connection refused'));
-    expect((await post(manual)).http).toBe(502);
+  it('an answer that cannot be saved says so in words, and sends nothing', async () => {
+    h.answer.mockRejectedValue(new Error('relation "secret" does not exist'));
+    const got = await post({ answerFor: SUB, delivery: 'not_sent', attempt: 'a1' });
+    expect(got).toMatchObject({ http: 500, detail: expect.stringContaining('Refresh the page') });
+    expect(JSON.stringify(got)).not.toContain('secret');
+    nothingSent();
   });
 
-  it('only a send still running after the wait is reported as in progress', async () => {
+  it('a page from before this release can still send', async () => {
+    const { iicrcMemberNumber, ...rest } = manual;
+    expect((await post({ ...rest, iicrc_member_number: iicrcMemberNumber })).ok).toBe(true);
+    expect(h.manual).toHaveBeenCalledWith(expect.objectContaining({ iicrcMemberNumber }));
+  });
+
+  it('only a send that has started and is still running is reported as in progress', async () => {
     vi.useFakeTimers();
-    network.mockReturnValue(new Promise(() => {}));
+    let finish = (_: unknown) => {};
+    h.manual.mockReturnValue(new Promise((r) => (finish = r)));
     const reply = post(manual);
-    await vi.advanceTimersByTimeAsync(10_000);
+    await vi.advanceTimersByTimeAsync(9_000);
+    expect(h.manual).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(1_000);
     expect(await reply).toMatchObject({ http: 202, status: 'processing' });
+    // Its ending is still handled after the reply.
+    finish(Promise.reject(new Error('late')));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(console.error).toHaveBeenCalled();
   });
 
   it('nobody else can send or answer', async () => {
     h.session = null;
-    expect((await post({ submissionId: SUB, delivery: 'sent', attempt: 'a1' })).http).toBe(401);
-    expect((await worker.POST(request({ submissionId: SUB }))).status).toBe(401);
-    expect((await worker.POST(request('null', key))).status).toBe(400);
+    expect((await post({ answerFor: SUB, delivery: 'sent', attempt: 'a1' })).http).toBe(401);
+    expect((await post(manual)).http).toBe(401);
     expect(h.answer).not.toHaveBeenCalled();
-    expect(h.retry).not.toHaveBeenCalled();
+    nothingSent();
   });
 });

@@ -10,7 +10,7 @@ import {
   type MemberNudge,
 } from '@/lib/coaching-portal/accountability';
 import { coachingPortalPath } from '@/lib/coaching-portal/coaching-portal-paths';
-import { sendEmail } from '@/lib/server/email';
+import { sendEmail, type SendEmailResult } from '@/lib/server/email';
 import { buildCarsiEmailHtml, type RenderedEmail } from '@/lib/server/email-templates';
 import type {
   AccountabilityMailer,
@@ -93,6 +93,9 @@ export function renderCoachAlertEmail(params: {
   return { subject: COPY.coachSubject, html, text: `${lines.join('\n')}\n\n${href}` };
 }
 
+/** One that may have arrived counts, so the next run does not send the same message again. */
+const mayHaveReached = (res: SendEmailResult): boolean => res.sent || res.mayHaveBeenSent === true;
+
 export function createAccountabilityMailer(deps: {
   appOrigin: string;
   coachRecipients: string[];
@@ -110,7 +113,7 @@ export function createAccountabilityMailer(deps: {
         html: email.html,
         text: email.text,
       });
-      return res.sent;
+      return mayHaveReached(res);
     },
     async sendCoachAlerts(member: AccountabilityMemberRecord, alerts: CoachAlert[]) {
       if (deps.coachRecipients.length === 0) return false;
@@ -125,7 +128,7 @@ export function createAccountabilityMailer(deps: {
         html: email.html,
         text: email.text,
       });
-      return res.sent;
+      return mayHaveReached(res);
     },
   };
 }

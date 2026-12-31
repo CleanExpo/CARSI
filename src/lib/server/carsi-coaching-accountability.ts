@@ -338,6 +338,7 @@ export type ScheduledCoachAlert = {
   blockedCount?: number;
 };
 
+/** Each answers true when the email went or may have gone, so it is not sent again. */
 export type AccountabilityMailer = {
   sendMemberNudges(member: AccountabilityMemberRecord, nudges: MemberNudge[]): Promise<boolean>;
   sendCoachAlerts(member: AccountabilityMemberRecord, alerts: CoachAlert[]): Promise<boolean>;

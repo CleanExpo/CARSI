@@ -13,6 +13,7 @@ import {
   addRenewalSubmissionNote,
   type LogCommunicationParams,
   logRenewalCommunication,
+  type ReportedDetails,
   setRenewalStatus,
 } from '@/lib/server/iicrc-renewal-communication';
 import type { DeliveryView } from '@/types/iicrc-renewal';
@@ -75,13 +76,35 @@ export async function submissionState(
 export const mayHaveGone = (row: Pick<SubmissionState, 'status'>): boolean =>
   row.status === 'sent' || row.status === 'unconfirmed';
 
+/**
+ * A report known to have gone settles the submission for good, whatever became of any other
+ * attempt. It is looked for before every decision, so a later failure, a "not sent" answer or a
+ * new send can never reopen it.
+ */
+async function settleProven(tx: Tx, row: SubmissionState | null): Promise<SubmissionState | null> {
+  if (!row || row.status === 'sent') return row;
+  const went = await tx.lmsIicrcCecCommunication.findFirst({
+    where: {
+      submissionId: row.id,
+      kind: 'iicrc_submission',
+      direction: 'outbound',
+      deliveryStatus: { in: ['sent', 'delivered'] },
+    },
+    orderBy: { createdAt: 'asc' },
+    select: { id: true },
+  });
+  if (!went) return row;
+  await settleSent(tx, row.id, went.id);
+  return submissionState({ id: row.id }, tx);
+}
+
 function locked<T>(
   enrollmentId: string,
   fn: (tx: Tx, row: SubmissionState | null) => Promise<T>
 ): Promise<T> {
   return prisma.$transaction((tx) =>
     withLockedEnrollment(tx, { enrollmentId, require: 'revoke' }, async () =>
-      fn(tx, await submissionState({ enrollmentId }, tx))
+      fn(tx, await settleProven(tx, await submissionState({ enrollmentId }, tx)))
     )
   );
 }
@@ -91,6 +114,34 @@ async function moveWorkflow(tx: Tx, id: string, to: SubmissionState['status']): 
   const from = ['pending', 'failed', 'skipped'];
   // "Sent" cannot stand once the email is known not to have gone.
   await setRenewalStatus(id, to, { from: to === 'failed' ? [...from, 'sent'] : from }, tx);
+}
+
+/**
+ * Rest the submission on this email, which went. The submission may by now hold what a later
+ * attempt reported, so everything is taken from what this email itself said.
+ */
+async function settleSent(tx: Tx, id: string, attemptId: string): Promise<void> {
+  const went = await tx.lmsIicrcCecCommunication.findUniqueOrThrow({ where: { id: attemptId } });
+  const sentAt = went.sentAt ?? went.createdAt;
+  await tx.lmsIicrcCecSubmission.update({
+    where: { id },
+    data: {
+      ...((went.reported ?? {}) as Partial<ReportedDetails>),
+      initiatedByAdminEmail: went.initiatedByAdminEmail,
+      emailSubject: went.subject,
+      emailTextBody: went.textBody,
+      emailHtmlBody: went.htmlBody,
+      ccEmails: went.ccEmails,
+      status: 'sent',
+      failureReason: null,
+      sentAt,
+      providerMessageId: went.providerMessageId,
+      attemptId,
+      handedOverAt: sentAt,
+      ...trackedNow(),
+    },
+  });
+  await moveWorkflow(tx, id, 'sent');
 }
 
 /**
@@ -167,6 +218,20 @@ export async function claimSend(
   });
 }
 
+/** Staff can answer for an email only well after this, so an email this late might be a second one. */
+const HAND_OVER_WITHIN_MS = 30_000;
+
+/** Why a claimed send must not go now, or null when it may. It must be handed over by `notAfter`. */
+export async function sendRefusal(
+  enrollmentId: string,
+  claim: { attemptId: string; handedOverAt: Date }
+): Promise<{ refusal: string | null; notAfter: Date }> {
+  const notAfter = new Date(claim.handedOverAt.getTime() + HAND_OVER_WITHIN_MS);
+  const row = await submissionState({ enrollmentId });
+  const mine = row?.attempt === claim.attemptId && row.status === 'unconfirmed';
+  return { refusal: !mine ? 'send_superseded' : new Date() > notAfter ? 'too_late' : null, notAfter };
+}
+
 export type SendOutcome =
   | { status: 'sent'; messageId: string | null }
   | { status: 'failed'; reason: string }
@@ -175,8 +240,8 @@ export type SendOutcome =
 /**
  * Write down how one attempt ended, and return how the submission now stands. A refusal or silence
  * about an older attempt goes on that attempt's own message only. "It went" counts whichever
- * attempt it is about, unless the submission is already sent or a newer email may have gone.
- * `counts` says whether this attempt is the one the submission rests on.
+ * attempt it is about, even while a newer email is still unclear, unless another is already known
+ * to have gone. `counts` says whether this attempt is the one the submission rests on.
  *
  * If the database will not take it, the row stays `unconfirmed`, so a person checks the email and
  * it is never sent again by itself.
@@ -191,52 +256,52 @@ export async function recordOutcome(
       return await locked(enrollmentId, async (tx, row) => {
         if (!row) throw new Error('SUBMISSION_NOT_FOUND');
         const latest = row.attempt === attemptId;
-        const waiting = latest && row.status === 'unconfirmed';
-        const settles = waiting || (outcome.status === 'sent' && !mayHaveGone(row));
-        // Staff have already answered for this email. Only "it went" can add to that.
-        if (!settles && latest && outcome.status !== 'sent') {
-          return { status: row.status, counts: true };
-        }
-        const failureReason =
-          outcome.status === 'failed'
-            ? outcome.reason
-            : outcome.status === 'unconfirmed'
-              ? 'delivery_unconfirmed'
-              : null;
         const message = await tx.lmsIicrcCecCommunication.findUniqueOrThrow({
           where: { id: attemptId },
           select: { createdAt: true, deliveryStatus: true },
         });
-        const providerMessageId = outcome.status === 'sent' ? outcome.messageId : null;
-        const handedOverAt = latest ? row.handedOverAt : message.createdAt;
-        const sentAt = outcome.status === 'sent' ? handedOverAt : null;
-        // An older message that staff have settled keeps their answer, unless it is now known to have gone.
-        if (outcome.status !== 'unconfirmed' || message.deliveryStatus === 'pending') {
-          await tx.lmsIicrcCecCommunication.update({
-            where: { id: attemptId },
-            data: {
-              deliveryStatus: outcome.status === 'unconfirmed' ? 'pending' : outcome.status,
-              failureReason,
-              providerMessageId,
-              sentAt,
-            },
+        const note = (data: Prisma.LmsIicrcCecCommunicationUpdateInput) =>
+          tx.lmsIicrcCecCommunication.update({ where: { id: attemptId }, data });
+
+        if (outcome.status === 'sent') {
+          await note({
+            deliveryStatus: 'sent',
+            failureReason: null,
+            providerMessageId: outcome.messageId,
+            sentAt: (latest && row.handedOverAt) || message.createdAt,
+          });
+          const counts = latest || row.status !== 'sent';
+          if (counts) await settleSent(tx, row.id, attemptId);
+          return { status: 'sent', counts };
+        }
+
+        // Staff have already answered for this email. Only "it went" can add to that.
+        if (latest && row.status !== 'unconfirmed') return { status: row.status, counts: true };
+        const failed = outcome.status === 'failed';
+        const failureReason = failed ? outcome.reason : 'delivery_unconfirmed';
+        // A message that staff said did not go can still learn why. One known to have gone keeps that.
+        const wentAlready = ['sent', 'delivered'].includes(message.deliveryStatus);
+        if (message.deliveryStatus === 'pending' || (failed && !wentAlready)) {
+          await note({
+            deliveryStatus: failed ? 'failed' : 'pending',
+            failureReason,
+            providerMessageId: null,
+            sentAt: null,
           });
         }
-        if (!settles) return { status: row.status, counts: latest };
-        if (outcome.status !== 'unconfirmed') {
+        if (!latest) return { status: row.status, counts: false };
+        if (failed) {
           await tx.lmsIicrcCecSubmission.update({
             where: { id: row.id },
             data: {
-              status: outcome.status,
+              status: 'failed',
               failureReason,
-              sentAt,
-              providerMessageId,
-              attemptId,
-              handedOverAt,
+              sentAt: null,
+              providerMessageId: null,
               ...trackedNow(),
             },
           });
-          await moveWorkflow(tx, row.id, outcome.status);
+          await moveWorkflow(tx, row.id, 'failed');
         }
         return { status: outcome.status, counts: true };
       });
@@ -270,15 +335,20 @@ export async function answerDelivery(params: {
   const found = await submissionState({ id: submissionId });
   if (!found) return 'not_found';
   return locked(found.enrollmentId, async (tx, row) => {
+    // The same answer again, for example after a dropped reply, or one already known to be true.
+    if (answer === 'sent' && row?.status === 'sent') return 'recorded';
     if (!row || row.attempt !== attempt) return 'conflict';
-    // The same answer again, for example after a dropped reply.
-    if (answer === 'sent' && row.status === 'sent') return 'recorded';
     if (!row.view.needs_delivery_check) return 'conflict';
     const result =
       answer === 'sent'
         ? // Handed over is when it went. For an older row that time is not known, so none is given.
           { status: 'sent', sentAt: row.tracked ? row.handedOverAt : row.sentAt, failureReason: null }
-        : { status: 'failed', sentAt: null, failureReason: 'staff_confirmed_not_sent' };
+        : {
+            status: 'failed',
+            sentAt: null,
+            failureReason: 'staff_confirmed_not_sent',
+            providerMessageId: null,
+          };
     await tx.lmsIicrcCecSubmission.update({
       where: { id: row.id },
       data: {
@@ -296,6 +366,7 @@ export async function answerDelivery(params: {
           deliveryStatus: result.status,
           sentAt: result.sentAt,
           failureReason: result.failureReason,
+          ...(answer === 'not_sent' ? { providerMessageId: null } : {}),
         },
       });
     }

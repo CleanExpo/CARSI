@@ -56,7 +56,10 @@ export async function POST(request: NextRequest) {
     ticketRef,
   });
   if (!result.sent) {
-    return NextResponse.json({ detail: `Send failed: ${result.reason}` }, { status: 502 });
+    const detail = result.mayHaveBeenSent
+      ? 'The mail provider did not confirm this reply, so it may already have been sent. Check the Mailtrap sending log before sending it again.'
+      : `Send failed: ${result.reason}`;
+    return NextResponse.json({ detail }, { status: result.mayHaveBeenSent ? 409 : 502 });
   }
 
   const now = new Date();

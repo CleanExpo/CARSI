@@ -35,6 +35,15 @@ function serializeEmailList(emails: string | string[] | undefined | null): strin
   return JSON.stringify(list.filter(Boolean));
 }
 
+/** What a report to the IICRC stated about the learner, kept with the email that stated it. */
+export type ReportedDetails = {
+  technicianEmail: string;
+  recipientEmail: string;
+  cecHours: number | null;
+  iicrcDiscipline: string | null;
+  iicrcMemberNumber: string | null;
+};
+
 export type LogCommunicationParams = {
   submissionId: string;
   enrollmentId: string;
@@ -54,6 +63,7 @@ export type LogCommunicationParams = {
   failureReason?: string | null;
   sentAt?: Date | null;
   receivedAt?: Date | null;
+  reported?: ReportedDetails;
   attachments?: {
     filename: string;
     mimeType: string;
@@ -88,6 +98,7 @@ export async function logRenewalCommunication(
       failureReason: params.failureReason ?? null,
       sentAt: params.sentAt ?? null,
       receivedAt: params.receivedAt ?? null,
+      reported: params.reported,
       attachments: params.attachments?.length
         ? {
             create: params.attachments.map((a) => ({

@@ -86,16 +86,16 @@ function nextLesson(enrollment: AdminCourseProgressForUser): string | null {
   return open ? `${open.title} · ${open.lessonTitle}` : null;
 }
 
-/** What staff can do about the IICRC report: nothing (sent), check the earlier email, or send it. */
-function renewalSendState(enrollment: AdminCourseProgressForUser): 'sent' | 'check' | 'ready' {
+/**
+ * What staff can do about the IICRC report: nothing (it was sent), nothing (`decided`: the IICRC's
+ * decision settles it, though no email is known to have gone), check the earlier email, or send it.
+ */
+function renewalSendState(
+  enrollment: AdminCourseProgressForUser
+): 'sent' | 'decided' | 'check' | 'ready' {
   if (enrollment.renewalDeliveryStatus === 'unconfirmed') return 'check';
-  if (
-    enrollment.renewalDeliveryStatus === 'sent' ||
-    // The IICRC's decision settles it, however the report reached them.
-    ['approved', 'completed'].includes(enrollment.renewalStatus ?? '')
-  ) {
-    return 'sent';
-  }
+  if (enrollment.renewalDeliveryStatus === 'sent') return 'sent';
+  if (['approved', 'completed'].includes(enrollment.renewalStatus ?? '')) return 'decided';
   return 'ready';
 }
 
@@ -753,6 +753,11 @@ export function AdminUserDetailClient({
             'IICRC CEC submission was skipped — verify course CEC eligibility, MAILTRAP_API_KEY, and completion status.'
         );
       }
+      if (!payload.status && !payload.alreadySent) {
+        setActionError(
+          'No clear answer from the server. Refresh the page and check the status before trying again.'
+        );
+      }
       if (payload.status === 'unconfirmed') {
         setActionError(
           payload.detail ?? 'The email may have reached the IICRC. Check it before sending again.'
@@ -1327,6 +1332,11 @@ export function AdminUserDetailClient({
                       <p className="truncate text-xs text-white/80">{e.courseTitle}</p>
                       {packState === 'sent' ? (
                         <StatusBadge label="Sent" tone="success" />
+                      ) : packState === 'decided' ? (
+                        <StatusBadge
+                          label={renewalStatusLabel(e.renewalStatus as RenewalStatus)}
+                          tone="muted"
+                        />
                       ) : packState === 'check' ? (
                         <Link
                           href={`/admin/iicrc-cec/${e.renewalSubmissionId}`}
