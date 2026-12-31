@@ -305,6 +305,8 @@ describe('the one quiz writer checks everything before it writes', () => {
     ['a pass mark over 100', { passPercentage: 101 }],
     ['no attempts', { attemptsAllowed: 0 }],
     ['a blank id', { quizId: '  ' }],
+    ['an id with a space after it', { quizId: '2 ' }],
+    ['an id that is not text', { quizId: 2 }],
     ['an empty question record', { questions: [question, null] }],
     ['an explanation that is not text', { questions: [{ ...question, explanation: { a: 1 } }] }],
     ['an explanation that is false', { questions: [{ ...question, explanation: false }] }],
@@ -314,8 +316,9 @@ describe('the one quiz writer checks everything before it writes', () => {
       write(dir, 'a.json', 'course-a', [quiz('1')]),
       write(dir, 'b.json', 'course-b', [quiz('2', broken)]),
     ];
-    await expect(seed(db, paths)).rejects.toThrow();
+    await expect(seed(db, paths)).rejects.toThrow(/Quiz|quiz/);
     expect(writes(db)).toBe(0);
+    expect(db.lmsCourse.findUnique).not.toHaveBeenCalled();
   });
 
   it('refuses an empty quiz record by name, not with a crash', async () => {

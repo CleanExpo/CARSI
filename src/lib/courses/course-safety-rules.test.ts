@@ -107,7 +107,7 @@ const seedFiles = files('data/seed')
 const seedFilesFor = (slug: string) => seedFiles.filter((s) => s.slug === slug).map((s) => s.f);
 
 const SCRIPT_FILE =
-  /(watch-listen|voice|voiceover|video|narration|scripts?)[/-][^/]*\.(json|vtt|srt|txt|md|ts)$/i;
+  /((watch-listen|voice|voiceover|video|narration|scripts?)[/-][^/]*\.(json|srt|txt|md|ts)|[.-]script\.json|voiced[^/]*\.json|\.vtt)$/i;
 
 const units: Unit[] = [
   ...lessons('data/seed/courses-catalog.json', 'catalogue'),
@@ -115,7 +115,8 @@ const units: Unit[] = [
     .filter((f) => f.endsWith('.md'))
     .map((f) => ({ where: f, text: plain(readFileSync(f, 'utf8')) })),
   // Voice, video and Watch & Listen scripts are read for every course, not only those listed.
-  ...[...files('data/courses'), ...files('src/lib/lms/watch-listen')]
+  ...['data/courses', 'public/courses', 'src/lib/lms/watch-listen', 'data/seed', 'data/video']
+    .flatMap(files)
     .filter((f) => SCRIPT_FILE.test(f))
     .flatMap(pieces),
   ...COURSES.flatMap((slug) => [
@@ -130,16 +131,18 @@ const units: Unit[] = [
   ]),
 ];
 
-/** `needs`, when given, must appear in every unit that `finds` matches. Without it, any match fails. */
-const RULES: { rule: string; finds: RegExp; needs?: RegExp }[] = [
+/**
+ * `learnersOnly` leaves out the evidence ledgers, which quote what a regulator says and are never shown
+ * to a learner. `needs`, when given, must appear in every unit that `finds` matches. Without it, any match fails. */
+const RULES: { rule: string; finds: RegExp; needs?: RegExp; learnersOnly?: boolean }[] = [
   {
     rule: 'a shock never sends the reader to the switchboard without every condition',
-    // Each condition can come anywhere in the same piece of text, in any order. "Walk in quickly
-    // and…" is the wrong answer of an exercise, with its own correction beside it.
+    // Each condition can come anywhere in the same piece of text, in any order.
     finds:
-      /(?<!walk in quickly and )(switch|turn)(ed|es)? (it |the power |power )?off (yourself )?at the (switch ?)?board|power off at the (switch ?)?board before|use the switches on the front of (the|a) (switch)?board/i,
+      /\b(switch|turn|shut|isolate)\w* (it |((the|your) )?(power|supply|mains|electricity|circuit|main switch) )?(off )?((the|your) (power|supply|electricity) )?(yourself )?(at|on) the (main )?(switch ?)?(board|mains)\b|power off at the (switch ?)?board before|use the switches on the front of (the|a) (switch)?board|\b(pull|drag|move) (him|her|them|the person|the victim)\b[^.]{0,30}\b(lead|cable|wire|power)/i,
     needs:
-      /^(?=.*trained and authorised you)(?=.*person in charge)(?=.*dry and undamaged)(?=.*safety panel in place)(?=.*hands and footwear are dry)(?=.*without going through a wet area)(?=.*medical equipment)/i,
+      /^(?=.*trained and authorised you)(?=.*person in charge)(?=.*dry and undamaged)(?=.*safety panel in place)(?=.*hands and footwear are dry)(?=.*without going through a wet area)(?=.*medical equipment)|off at the mains.{0,400}(do not touch|no technician touches) the switchboard/i,
+    learnersOnly: true,
   },
   {
     rule: 'a tripped RCD or breaker is left off from the first trip',
@@ -185,11 +188,30 @@ const RULES: { rule: string; finds: RegExp; needs?: RegExp }[] = [
   },
 ];
 
-/** Lines already recorded as audio. Their text changes only together with a new recording. */
-const RECORDED = [
-  'data/courses/introduction-to-water-damage-restoration/watch-listen/script.json 7.listen.4',
-  'src/lib/lms/watch-listen/water-lessons.json 6.media.audio.transcript.4.text',
+/**
+ * Exact words that a rule finds but that are right where they stand. Each entry excuses one phrase
+ * in one place from one rule: change the words, or break another rule there, and the test fails.
+ */
+const ALLOWED: { where: string; found: string }[] = [
+  // Recorded audio: "check for asbestos before you cut or pull out anything old".
+  {
+    where:
+      'data/courses/introduction-to-water-damage-restoration/watch-listen/script.json 7.listen.4',
+    found: 'asbestos before you cut or pull out anything old',
+  },
+  {
+    where: 'src/lib/lms/watch-listen/water-lessons.json 6.media.audio.transcript.4.text',
+    found: 'asbestos before you cut or pull out anything old',
+  },
+  // The wrong answer of an exercise, with its correction beside it.
+  {
+    where: 'src/lib/lms/watch-listen/water-experiences.ts',
+    found: "label: 'Walk in quickly and turn the power off at the board',",
+  },
 ];
+
+const withoutAllowed = (u: Unit): string =>
+  ALLOWED.filter((a) => a.where === u.where).reduce((t, a) => t.replace(a.found, ' '), u.text);
 
 describe('safety rules repeated across courses', () => {
   it('reads every course', () => {
@@ -215,13 +237,28 @@ describe('safety rules repeated across courses', () => {
     expect(at(`${quiz}.explanation`)?.text).toContain('trained and authorised you');
     expect(at(`${quiz}.questionText`)?.text).not.toContain('trained and authorised you');
     expect(at('watch-listen/water-experiences.ts')).toBeDefined();
-    expect(units.some((u) => u.where.includes('watch-listen/script.json '))).toBe(true);
+    for (const kind of [
+      'watch-listen/script.json ',
+      '.vtt',
+      '.script.json ',
+      'voiced-trailers.json ',
+    ]) {
+      expect(
+        units.some((u) => u.where.includes(kind)),
+        kind
+      ).toBe(true);
+    }
+    // An excused phrase that is no longer there must be taken off the list.
+    for (const { where, found } of ALLOWED) {
+      expect(units.find((u) => u.where === where)?.text, where).toContain(found);
+    }
   });
 
-  it.each(RULES)('$rule', ({ finds, needs }) => {
-    const wrong = units.filter(
-      (u) => finds.test(u.text) && !needs?.test(u.text) && !RECORDED.includes(u.where)
-    );
+  it.each(RULES)('$rule', ({ finds, needs, learnersOnly }) => {
+    const wrong = units
+      .filter((u) => !(learnersOnly && u.where.includes('evidence-ledger.jsonl')))
+      .map((u) => ({ where: u.where, text: withoutAllowed(u) }))
+      .filter((u) => finds.test(u.text) && !needs?.test(u.text));
     expect(wrong.map((u) => `${u.where} | ${finds.exec(u.text)?.[0]}`)).toEqual([]);
   });
 
@@ -261,6 +298,11 @@ describe('safety rules repeated across courses', () => {
   it.each([
     'Switch the power off at the board, have the technician seen by a doctor, tag the lead',
     'Electric shock: power off at the board before anyone touches the person',
+    'Turn the power off at the mains.',
+    'Turn off the power at the board',
+    'Switch the supply off at the board',
+    'Isolate the circuit at the switchboard',
+    'Pull the person away from the lead',
     'Nothing is cut until the asbestos result is back.',
     'Asbestos is just as relevant: before you drill or cut any lining, check for a survey',
     'What is done before any ceiling lining is cut?',

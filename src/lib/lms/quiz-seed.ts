@@ -141,8 +141,11 @@ type StoredQuiz = {
 
 export type QuizSeedDb = QuizQuestionWriter &
   OwnedQuizWriter & {
-    /** The writes for one run all happen, or none do. */
-    $transaction<T>(
+    /**
+     * Present on the real client: the writes for one run all happen, or none do. A caller that is
+     * already inside its own transaction may pass a client without it.
+     */
+    $transaction?<T>(
       fn: (tx: QuizSeedDb) => Promise<T>,
       options?: { maxWait?: number; timeout?: number }
     ): Promise<T>;
@@ -366,6 +369,18 @@ export function describeQuizzesFile(resolved: ResolvedQuizFile): string[] {
   return lines;
 }
 
+/** `opened`: what the quiz lessons of the file's course hold, which is the id of the quiz each opens. */
+function refuseUnopened(file: QuizzesFile, opened: readonly (string | null | undefined)[]): void {
+  const ids = new Set(opened.map((id) => id?.trim().toLowerCase()));
+  const quiz = file.quizzes.find((q) => !ids.has(q.quizId.toLowerCase()));
+  if (!quiz) return;
+  throw new Error(
+    `No lesson in "${file.courseSlug}" opens quiz ${quiz.quizId} ("${quiz.title}"). Learners ` +
+      'would have to pass a quiz they cannot open, so the course could never be completed. ' +
+      'The course needs a quiz lesson for it first.'
+  );
+}
+
 const storedQuizSelect = {
   courseId: true,
   title: true,
@@ -393,15 +408,11 @@ async function resolveTarget(db: QuizSeedDb, file: QuizzesFile): Promise<string>
     where: { contentType: 'quiz', module: { courseId: course.id } },
     select: { contentBody: true },
   });
-  const opened = new Set(lessons.map((l) => l.contentBody?.trim().toLowerCase()));
+  refuseUnopened(
+    file,
+    lessons.map((l) => l.contentBody)
+  );
   for (const quiz of file.quizzes) {
-    if (!opened.has(quiz.quizId.toLowerCase())) {
-      throw new Error(
-        `No lesson in "${file.courseSlug}" opens quiz ${quiz.quizId} ("${quiz.title}"). Learners ` +
-          'would have to pass a quiz they cannot open, so the course could never be completed. ' +
-          'Load the course with its quiz lesson first.'
-      );
-    }
     const existing = await db.lmsQuiz.findUnique({
       where: { id: quiz.quizId },
       select: storedQuizSelect,
@@ -424,6 +435,30 @@ export class QuizSaveUnknownError extends Error {
         `(${cause instanceof Error ? cause.message : String(cause)})`
     );
     this.name = 'QuizSaveUnknownError';
+  }
+}
+
+/**
+ * The database check for a quiz no lesson opens comes too late when the course is loaded first and
+ * its quiz second. So the preview of one course looks in the catalogue it will be loaded from.
+ */
+function refuseUnopenedInCatalogue(seedDir: string, files: readonly { file: QuizzesFile }[]): void {
+  const path = join(seedDir, 'courses-catalog.json');
+  if (!existsSync(path)) return;
+  const { courses } = JSON.parse(readFileSync(path, 'utf8')) as {
+    courses: {
+      slug: string;
+      modules?: { lessons: { contentType: string; contentBody?: string | null }[] }[];
+    }[];
+  };
+  for (const { file } of files) {
+    const course = courses.find((c) => c.slug === file.courseSlug);
+    if (!course) continue;
+    const opened = (course.modules ?? [])
+      .flatMap((m) => m.lessons)
+      .filter((l) => l.contentType === 'quiz')
+      .map((l) => l.contentBody);
+    refuseUnopened(file, opened);
   }
 }
 
@@ -498,6 +533,7 @@ async function writeQuizFiles(
     writesDone = true;
     return seeded;
   };
+  if (!db.$transaction) return write(db);
   try {
     return await db.$transaction(write, { maxWait: 10_000, timeout: 120_000 });
   } catch (e) {
@@ -576,6 +612,7 @@ export async function runQuizSeed(argv: readonly string[], deps: RunDeps): Promi
     try {
       resolved = resolveQuizFilesForSlug(args.slug, deps.seedDir, args);
       validateBatch(resolved);
+      refuseUnopenedInCatalogue(deps.seedDir, resolved);
     } catch (e) {
       deps.error(`✗ ${e instanceof Error ? e.message : String(e)} Nothing was written.`);
       return 1;
@@ -599,6 +636,7 @@ export async function runQuizSeed(argv: readonly string[], deps: RunDeps): Promi
   // --all: original fault-tolerant behaviour — a bad file is logged and skipped, exit 0.
   let ok = 0;
   let failed = 0;
+  let unconfirmed = 0;
   let db: QuizSeedDb | undefined;
   const taken: { path: string; file: QuizzesFile }[] = [];
   for (const name of QUIZ_FILES) {
@@ -621,18 +659,22 @@ export async function runQuizSeed(argv: readonly string[], deps: RunDeps): Promi
       ok += seeded;
       deps.log(`✓ ${name}: seeded ${seeded} quiz(zes).`);
     } catch (e) {
-      failed += 1;
       const why = e instanceof Error ? e.message : String(e);
       if (e instanceof QuizSaveUnknownError) {
         if (file) taken.push({ path: name, file });
+        unconfirmed += 1;
         deps.error(`✗ ${name}: NOT CONFIRMED — ${why}`);
-      } else deps.error(`✗ ${name}: SKIPPED — ${why}`);
+      } else {
+        failed += 1;
+        deps.error(`✗ ${name}: SKIPPED — ${why}`);
+      }
     }
   }
   deps.log(
     args.dryRun
       ? `Dry run: nothing written (${QUIZ_FILES.length - failed} file(s) valid, ${failed} invalid).`
-      : `Quiz seed complete: ${ok} quiz(zes) seeded, ${failed} file(s) skipped.`
+      : `Quiz seed complete: ${ok} quiz(zes) seeded, ${failed} file(s) skipped` +
+          (unconfirmed > 0 ? `, ${unconfirmed} file(s) NOT CONFIRMED (see above).` : '.')
   );
   return 0;
 }

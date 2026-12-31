@@ -376,6 +376,25 @@ describe('what the run says about the database', () => {
     expect(said(r)).toContain('is used twice');
   });
 
+  it('the preview refuses a quiz no catalogue lesson opens, before the course is loaded', async () => {
+    const r = run(['--slug=carpet-cleaning-fundamentals', '--dry-run', '--allow-draft']);
+    expect(await r.done).toBe(1);
+    expect(said(r)).toContain('No lesson in "carpet-cleaning-fundamentals" opens quiz');
+    expect(r.getDb).not.toHaveBeenCalled();
+  });
+
+  it('--all counts a file with a lost answer as not confirmed, never as skipped', async () => {
+    const db = mockDb();
+    db.$transaction.mockImplementation(async (fn: (tx: unknown) => Promise<unknown>) => {
+      await fn(db);
+      throw new Error('Connection terminated');
+    });
+    const r = run(['--all', '--allow-draft'], db);
+    expect(await r.done).toBe(0);
+    expect(said(r)).toContain('0 file(s) skipped');
+    expect(said(r)).toContain(`${QUIZ_FILES.length} file(s) NOT CONFIRMED`);
+  });
+
   it('every quiz on the list is opened by a lesson of its course in the catalogue', () => {
     const { courses } = JSON.parse(
       readFileSync(join(SEED_DIR, 'courses-catalog.json'), 'utf8')
@@ -393,7 +412,7 @@ describe('what the run says about the database', () => {
         .map((l) => l.contentBody);
       return file.quizzes.some((q) => !opened.includes(q.quizId)) ? [name] : [];
     });
-    // Carpet cleaning is an unsigned draft with no quiz lesson yet, so the loader refuses it.
+    // Carpet cleaning has no quiz lesson yet, so the loader and its preview refuse the file.
     expect(unopened).toEqual(['carpet-cleaning-fundamentals-quiz.json']);
   });
 });

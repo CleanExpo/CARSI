@@ -1,10 +1,10 @@
 import { randomUUID } from 'node:crypto';
 
 import type { Prisma } from '@/generated/prisma/client';
-import { resolveCourseWorkflowStatus } from '@/lib/admin/admin-courses-service';
 import { getAllSeedSlugs } from '@/lib/lms-seed-catalog';
 import { getOrCreateLmsCourseFromWorkbookCatalog } from '@/lib/admin/admin-course-materialize';
 import { prisma } from '@/lib/prisma';
+import { isPublishedCourseStatus } from '@/lib/courses/course-status';
 import { creditHoldReason, isCreditHeld } from '@/lib/seed/credit-hold';
 import {
   courseWithCurriculum,
@@ -60,11 +60,9 @@ async function isClosedToStaff(db: GrantDb, slug: string): Promise<boolean> {
   if (creditHoldReason(slug) !== null) return true;
   const course = await db.lmsCourse.findUnique({
     where: { slug },
-    select: { status: true, isPublished: true },
+    select: { status: true },
   });
-  return (
-    !course || resolveCourseWorkflowStatus(course.status, course.isPublished) !== 'published'
-  );
+  return !course || !isPublishedCourseStatus(course.status);
 }
 
 /**

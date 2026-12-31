@@ -731,7 +731,7 @@ const STATUS_WRITER_ALLOW = new Map<string, StatusWriterHow>([
   [`${join('src', 'lib', 'server', 'enrollment-service.ts')}#reactivateStaffEnrollment`, 'guarded'],
   // GP-759 (#1258): a team-seat refund revokes the seats it sold, filtered on their status.
   [`${join('src', 'lib', 'server', 'seat-state.ts')}#revokeSeatBlocksForRefund`, 'guarded'],
-  [`${join('src', 'lib', 'admin', 'admin-enrollment-mutations.ts')}#adminGrantEnrollment`, 'new-row'],
+  [`${join('src', 'lib', 'admin', 'admin-enrollment-mutations.ts')}#grantResolvedCourse`, 'new-row'],
 ]);
 
 const FUNCTION_DECL = /(?:export\s+)?(?:async\s+)?function\s+([A-Za-z0-9_$]+)\s*[<(]/g;

@@ -215,7 +215,7 @@
             "When a gas heater is running",
             "When the room has been empty all night long",
             "When no combustion sources are present",
-            "When the windows are all open"
+            "When the windows and doors are all open"
           ],
           "correctIndex": 2,
           "points": 1,
@@ -237,7 +237,7 @@
           "questionText": "A swab gives a high ATP reading. What does that show?",
           "options": [
             "A specific germ has been found",
-            "Mould is growing on the surface",
+            "Mould is growing on the surface now",
             "The surface is unsafe to touch by hand",
             "Organic residue is on the surface"
           ],

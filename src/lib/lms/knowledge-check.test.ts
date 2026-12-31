@@ -123,6 +123,7 @@ describe('applyKnowledgeCheck', () => {
   function db(over: Partial<CourseSnapshot> = {}) {
     const s = snap(over);
     const calls: string[] = [];
+    const added: { id: string; contentBody: string }[] = [];
     const d = {
       $queryRaw: vi.fn(async () => {
         calls.push('lock');
@@ -136,13 +137,19 @@ describe('applyKnowledgeCheck', () => {
       },
       lmsLesson: {
         count: vi.fn(async () => (s.lessonIdTaken ? 1 : 0)),
-        findMany: vi.fn(async () => s.lessons),
-        create: vi.fn(async () => calls.push('lesson')),
+        findMany: vi.fn(async () => [...s.lessons, ...added]),
+        create: vi.fn(async ({ data }: { data: { id: string; contentBody: string } }) => {
+          added.push(data);
+          calls.push('lesson');
+        }),
       },
       lmsQuiz: {
         count: vi.fn(async ({ where }: { where: { id?: string } }) => ('id' in where ? (s.quizIdTaken ? 1 : 0) : s.courseQuizCount)),
         findUnique: vi.fn(async () => null),
-        upsert: vi.fn(async () => calls.push('quiz')),
+        upsert: vi.fn(async ({ create }: { create: { courseId: string } }) => {
+          calls.push('quiz');
+          return { courseId: create.courseId };
+        }),
       },
       lmsQuizQuestion: {
         findMany: vi.fn(async () => []),
@@ -154,13 +161,15 @@ describe('applyKnowledgeCheck', () => {
     return { d: d as unknown as KnowledgeCheckWriteDb, calls };
   }
 
-  it('locks the course, then writes quiz, questions, module and lesson', async () => {
+  it('locks the course, then writes the module, the lesson and the quiz it opens', async () => {
     const { d, calls } = db();
     await applyKnowledgeCheck(d, T, FILE);
     expect(calls.slice(0, 3)).toEqual(['lock', 'lock', 'lock']);
     expect(calls).toEqual(expect.arrayContaining(['quiz', 'module', 'lesson']));
     expect(calls.filter((c) => c === 'question')).toHaveLength(FILE.quizzes[0]!.questions.length);
-    expect(calls.indexOf('module')).toBeGreaterThan(calls.indexOf('quiz'));
+    expect(calls.indexOf('lesson')).toBeGreaterThan(calls.indexOf('module'));
+    // The quiz writer refuses a quiz that no lesson opens, so the lesson must be there first.
+    expect(calls.indexOf('quiz')).toBeGreaterThan(calls.indexOf('lesson'));
   });
 
   it('writes nothing when the re-read under the lock no longer matches', async () => {

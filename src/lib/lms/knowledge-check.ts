@@ -480,8 +480,8 @@ export type KnowledgeCheckWriteDb = KnowledgeCheckReadDb &
   };
 
 /**
- * Inside the caller's transaction: lock the course row, re-read, re-plan, then write the quiz,
- * the module and the lesson. Throws KnowledgeCheckRefusal (and so rolls the transaction back)
+ * Inside the caller's transaction: lock the course row, re-read, re-plan, then write the module,
+ * the lesson and the quiz it opens. Throws KnowledgeCheckRefusal (and so rolls the transaction back)
  * when the course no longer matches.
  */
 export async function applyKnowledgeCheck(
@@ -498,8 +498,9 @@ export async function applyKnowledgeCheck(
   await tx.$queryRaw`SELECT l.id FROM lms_lessons l JOIN lms_modules m ON m.id = l.module_id WHERE m.course_id = ${target.courseId}::uuid ORDER BY l.id FOR UPDATE OF l`;
   const result = planKnowledgeCheck(target, file, await readCourseSnapshot(tx, target));
   if (!result.ok) throw new KnowledgeCheckRefusal(target.slug, result.reasons);
-  await seedQuizzesFile(tx, file, knowledgeCheckFileName(target.slug));
+  // The lesson first: the quiz writer refuses a quiz that no lesson of the course opens.
   await tx.lmsModule.create({ data: result.plan.module });
   await tx.lmsLesson.create({ data: result.plan.lesson });
+  await seedQuizzesFile(tx, file, knowledgeCheckFileName(target.slug));
   return result.plan;
 }
