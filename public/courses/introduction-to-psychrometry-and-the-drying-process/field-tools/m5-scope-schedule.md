@@ -18,7 +18,7 @@
 | | | |
 | Total | | |
 
-- [ ] Plate amps on each outlet add to under 10 A, with a margin.
+- [ ] Plate amps on each circuit add to under 10 A, with a margin. Outlets on the same circuit still add up.
 - [ ] Leads tested and tagged; safety switch (RCD) in use and tested.
 
 ## 3. Release

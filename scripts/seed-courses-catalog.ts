@@ -34,6 +34,7 @@ import {
   isCoursesCatalogFile,
 } from '../src/lib/seed/courses-catalog-types';
 import { getApprovedCecHours } from '../src/lib/seed/cec-approvals';
+import { requireOldCreditEnded } from './lib/old-credit-hold.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CATALOG_PATH = join(__dirname, '..', 'data', 'seed', 'courses-catalog.json');
@@ -292,6 +293,8 @@ async function main() {
   const courses = onlySlug
     ? data.courses.filter((c) => c.slug.trim().toLowerCase() === onlySlug)
     : data.courses;
+
+  requireOldCreditEnded(courses.map((c) => c.slug));
 
   if (courses.length === 0) {
     if (onlySlug) {

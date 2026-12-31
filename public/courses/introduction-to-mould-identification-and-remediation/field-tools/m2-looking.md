@@ -6,7 +6,7 @@
 ## 1. Steps
 
 - [ ] Sewage or floodwater, or possible asbestos? Stop and get advice first.
-- [ ] Wet area? Stay out until a licensed electrician has confirmed the power is off, solar and batteries included. Wet ceiling? Clear everyone out from under it, close off the room, keep ladders away and stay out until a builder has made it safe.
+- [ ] Wet area? Stay out until a licensed electrician has confirmed the power is off, solar and batteries included. Wet ceiling? Clear everyone out from under it, close off the room, keep ladders away and stay out until a competent person has checked it for asbestos and a builder has then made it safe.
 - [ ] Protective equipment on, and occupants out of the room, before going close to significant growth.
 - [ ] Photograph each patch before touching it.
 - [ ] Measure length and width in metres.

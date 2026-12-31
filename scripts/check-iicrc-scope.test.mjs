@@ -306,6 +306,30 @@ test('a course that names a standard may not declare "None named." in meta.stand
   assert.deepEqual(findingsFor((f) => { cat(f).meta = { standardsReferenced: 'None named.' }; }), []);
 });
 
+test('a standard number is caught with any hyphen or dash, encoded or not, in a source quote', () => {
+  for (const form of ['S-500', 'S--500', 'S\u2010500', 'S\u2011500', 'S\u2013500', 'S\u2014500', 'S\u2212500', 'S \u2013 500',
+    'S&#8209;500', 'S&#x2011;500', 'S&ndash;500', 'S&amp;ndash;500', 'S&hyphen;500', 'S%E2%80%93500', 'S%2D500', 'S\\u2013500']) {
+    assert.ok(scopeHits(form).includes('IICRC standard number'), form);
+    const found = findingsFor((f) => { f[`data/seed/${NO}-quiz.json`].quizzes[0].questions[0].sourceQuote = `as ${form} says`; });
+    assert.ok(found.some((x) => x.includes('sourceQuote')), `${form}: ${found.join('\n')}`);
+  }
+  for (const fine of ['Class 500', 'AS-500', 'rooms - 500 mm']) assert.deepEqual(scopeHits(fine), [], fine);
+});
+
+test('blank text is not counted as scanned: a course of blanks exits 2', () => {
+  const blank = { ...course(NO), title: ' ', description: '<p>&nbsp;</p><br/>', shortDescription: '\u200b', tags: [''], level: '', category: '', meta: {}, modules: [] };
+  const root = fixture((f) => {
+    for (const path of Object.keys(f)) if (path !== 'data/seed/cec-approvals.json') f[path] = undefined;
+    f['data/seed/courses-catalog.json'] = { version: 1, courses: [course(OK), blank] };
+  });
+  try {
+    const run = spawnSync(process.execPath, [GUARD, `--root=${root}`], { encoding: 'utf8' });
+    assert.equal(run.status, 2, run.stdout + run.stderr);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test('a scan that inspects nothing is not a pass: the CLI exits 2 and says 0', () => {
   const root = fixture((f) => {
     for (const path of Object.keys(f)) if (path !== 'data/seed/cec-approvals.json') f[path] = undefined;

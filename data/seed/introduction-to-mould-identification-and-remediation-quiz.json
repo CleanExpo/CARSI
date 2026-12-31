@@ -402,7 +402,7 @@
           "questionText": "If it is unclear whether the work is finished, who should judge?",
           "options": [
             "The technician who did it",
-            "The tenant, by checking for any smell",
+            "The tenant, by smell alone",
             "A suitably qualified competent person",
             "A neighbour with a ladder"
           ],
@@ -621,7 +621,7 @@
           "questionText": "In the Cairns review, the affected lining totals 4.2 m2. What does WorkSafe Queensland say for a job that size?",
           "options": [
             "Paint over it soon",
-            "Wait and see if it spreads",
+            "Wait until it spreads",
             "Dry brush the area",
             "Get professional advice first"
           ],

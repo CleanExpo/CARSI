@@ -5,7 +5,7 @@
 
 ## 1. Placement
 
-- [ ] Wet area? Stay out until a licensed electrician has confirmed the power is off, solar and batteries included. Wet ceiling? Clear everyone out from under it, close off the room, keep ladders away and stay out until a builder has made it safe.
+- [ ] Wet area? Stay out until a licensed electrician has confirmed the power is off, solar and batteries included. Wet ceiling? Clear everyone out from under it, close off the room, keep ladders away and stay out until a competent person has checked it for asbestos and a builder has then made it safe.
 - [ ] Opening anything up? Do section 2 first. On every job, plug equipment only into outlets the electrician has tested and restored.
 - [ ] Air movers aim along wet walls and floors; the air has somewhere to go (the dehumidifier).
 - [ ] No air mover over visible mould, or over a surface wet by contaminated water that has not been cleaned.

@@ -16,7 +16,7 @@
 - [ ] Mist or use an H-class vacuum to keep dust down while cutting.
 - [ ] Wrap and seal removed material in plastic as it comes off.
 - [ ] Ring the local council about disposal and record the answer.
-- [ ] Clean tools after use and bag used protective equipment.
+- [ ] Clean the tools with your protective equipment still on. Then take it off at the edge of the work area, respirator last, and bag the disposable items.
 
 ## 2. Record line
 

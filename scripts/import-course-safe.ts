@@ -49,6 +49,7 @@ import { Prisma } from '../src/generated/prisma/client';
 import { prisma } from '../src/lib/prisma';
 import { catalogueIdConflicts } from '../src/lib/seed/catalogue-ids';
 import { getApprovedCecHours } from '../src/lib/seed/cec-approvals';
+import { requireOldCreditEnded } from './lib/old-credit-hold.mjs';
 
 const CATALOG = 'data/seed/courses-catalog.json';
 
@@ -710,6 +711,9 @@ async function main() {
   const apply = has('apply');
   const allowProgressLoss = has('allow-progress-loss');
   const allowEmptyCurriculum = has('allow-empty-curriculum');
+
+  // Before any plan or write: a rewritten course waits until its old version's credit has ended.
+  if (apply) requireOldCreditEnded(all ? catalog.courses.map((c) => c.slug) : [slug as string]);
 
   if (all) {
     await importAll(catalog.courses, instructors, apply, allowProgressLoss, allowEmptyCurriculum);

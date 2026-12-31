@@ -86,9 +86,16 @@ describe('shipped registry (data/seed/cec-approvals.json)', () => {
       expect(getApprovedCecHours(slug), slug).toBeNull();
       // The 2024 approval of the old version stays on record until 03/01/2027, then no credit.
       expect(getCecApproval(slug)?.priorPeriods, slug).toEqual([
-        expect.objectContaining({ approvedAt: '2024-01-18', expiresAt: '2027-01-03' }),
+        expect.objectContaining({
+          approvedHours: 1,
+          approvedAt: '2024-01-18',
+          expiresAt: '2027-01-03',
+        }),
       ]);
-      expect(getCurrentCecApproval(slug, new Date('2027-01-02T23:59:59Z')), slug).not.toBeNull();
+      expect(
+        getCurrentCecApproval(slug, new Date('2027-01-02T23:59:59Z'))?.approvedHours,
+        slug
+      ).toBe(1);
       expect(getCurrentCecApproval(slug, new Date('2027-01-03T00:00:00Z')), slug).toBeNull();
     }
   });

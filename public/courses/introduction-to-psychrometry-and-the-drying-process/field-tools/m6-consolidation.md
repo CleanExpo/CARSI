@@ -6,7 +6,7 @@
 1. Measure: dry-bulb °C and RH, each room and outside.
 2. Convert: g/kg and dew point.
 3. Compare: room g/kg vs outside and target; dew point vs coldest surface.
-4. Check: airflow, dehumidifier output, power load (add the plate amps; keep under 10 A per outlet with a margin).
+4. Check: airflow, dehumidifier output, power load (add the plate amps; keep under 10 A per circuit with a margin).
 5. Record: air, material readings, change since last visit.
 
 Mistakes this routine prevents:
