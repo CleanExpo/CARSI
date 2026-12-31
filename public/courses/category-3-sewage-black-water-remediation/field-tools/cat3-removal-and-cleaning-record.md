@@ -7,6 +7,7 @@
 
 - [ ] Licensed electrician has confirmed the power is off in the wet rooms and in any wall to be cut. Name: ____________ Time: ____
 - [ ] Old linings and floor coverings checked for asbestos before lifting, cutting, drilling, sanding or sampling. Result: ____________
+- [ ] Pipes in any wall to be cut found and isolated by the right trade. Wall may be holding something up: stopped, builder called
 
 ## Containment
 

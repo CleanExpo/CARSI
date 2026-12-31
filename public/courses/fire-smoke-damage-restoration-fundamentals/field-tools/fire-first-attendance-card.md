@@ -27,7 +27,7 @@
 | 1 | | | | |
 | 2 | | | | |
 
-Use the amps on the rating plate. Do not work amps out from watts for anything with a motor: motors draw more than that, and more again at start-up. Never load a 10 A circuit past 10 A. Use a second circuit only once an electrician has confirmed it is safe after the fire.
+Use the amps on the rating plate. Do not work amps out from watts for anything with a motor: motors draw more than that, and more again at start-up. Never load a 10 A circuit past 10 A. Use any circuit, the first included, only once an electrician has confirmed it is safe after the fire.
 
 ## Step 3 — size the loss, room by room
 

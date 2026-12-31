@@ -14,6 +14,8 @@
 | Protein | cooking fires, burnt food | thin yellowish film, very strong odour |
 | Fuel-oil | oil heater or equipment fault | oily, dark, travels through ducts |
 
+Read the SDS for every product, in either country. One product at a time. Never mix products. Occupants out until the area is aired.
+
 ## Step 2 — test-patch log (about 100 mm × 100 mm, hidden spot, least aggressive first)
 
 | Date / time | Room | Surface | Residue type | Method tried | Result | Photo before / after |
@@ -27,13 +29,11 @@
 - **Protein:** protein-film cleaner; plan for heavy odour work.
 - **Fuel-oil:** solvent-based degreaser; fresh air, no flame, spark or hot surface, respirator filter per the SDS (P2 does not stop vapour). HVAC and ducts: refer to a contractor.
 
-Read the SDS for every product, in either country. One product at a time. Never mix products. Occupants out until the area is aired.
-
 ## Step 4 — sequence
 
 1. Hazardous-materials check cleared for the area.
-2. Source removal (loose charred, melted, saturated materials out; contents photographed and inventoried first). Framing: builder or engineer. Cables, pipes, fixed appliances: licensed trade.
-3. Air filtration running. Switch off and unplug before opening a machine or changing a filter. No air movers where there is loose soot or ash.
+2. Area contained and air filtration running. Switch off and unplug before opening a machine or changing a filter. No air movers where there is loose soot or ash.
+3. Source removal (loose charred, melted, saturated materials out; contents photographed and inventoried first). Framing: builder or engineer. Cables, pipes, fixed appliances: licensed trade.
 4. Top-down: ceiling → walls → fixtures → floor.
 5. Least affected rooms first.
 6. Wet structure: dry to a measured dry goal. Mould present: contain, filter and dehumidify; no air movers across it until it is cleaned and cleared.

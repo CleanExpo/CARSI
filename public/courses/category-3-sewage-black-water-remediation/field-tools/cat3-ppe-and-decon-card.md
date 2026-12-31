@@ -22,6 +22,7 @@ DIRTY (work area) → TRANSITION (sheeting, bags, wash station) → CLEAN (rest 
 
 ## Removal order in the transition zone
 
+- [ ] Before step 1, all protection still on: tools cleaned or bagged, waste bags sealed
 - [ ] 1. Knock gross soil off boots and outer gloves
 - [ ] 2. Outer gloves off, into the bag
 - [ ] 3. Coverall off, rolled inside out
@@ -29,7 +30,7 @@ DIRTY (work area) → TRANSITION (sheeting, bags, wash station) → CLEAN (rest 
 - [ ] 5. Goggles, then respirator, by the straps
 - [ ] 6. Inner gloves off last
 - [ ] 7. Wash hands and face with soap and water
-- [ ] 8. PPE bag sealed, out the controlled route
+- [ ] 8. PPE bag sealed by a buddy in fresh gloves, out the controlled route (alone: fresh gloves, seal it, wash again)
 
 Strip-out waste is bagged where it comes out, inside the work area, then goes in a second clean bag here.
 

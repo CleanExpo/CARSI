@@ -5,9 +5,9 @@
 
 ## Odour control — in this order
 
-1. [ ] Source removed (charred and saturated materials out)
+1. [ ] Make-safe done, power confirmed off and hazard check clear, then source removed (charred and saturated materials out)
 2. [ ] Every surface you can reach safely cleaned; HVAC cleaned by a contractor
-3. [ ] Porous surfaces that cannot be fully cleaned sealed (product, area, date)
+3. [ ] Label and SDS read, fresh air moving, then porous surfaces that cannot be fully cleaned sealed (product, area, date)
 4. [ ] Remaining odour treated with a method matched to the space, with people and pets out
 5. [ ] Result verified and recorded before cavities close or occupants return
 

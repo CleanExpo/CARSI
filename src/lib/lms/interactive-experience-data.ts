@@ -431,7 +431,7 @@ export const FIRE_SMOKE_INTERACTIVE_PILOT: InteractiveExperience = {
         'Confirm emergency services / council release where required',
         'Identify fire-damaged asbestos and isolate debris fields',
         'Engage licensed assessor and Class A removal for friable material',
-        'Plan indoor smoke scope with safe access routes',
+        'Confirm power is off and the structure is safe, then plan the indoor smoke scope',
         'Document controls and handover in the job file',
       ],
       correctOrder: [0, 1, 2, 3, 4],

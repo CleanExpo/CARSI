@@ -25,10 +25,11 @@
 <text x="40" y="88" font-size="14" font-weight="700" fill="#1f2933">Day 1</text>
 <text x="40" y="107" font-size="12" fill="#1f2933">Make safe. Asbestos</text>
 <text x="40" y="124" font-size="12" fill="#1f2933">sampling (1978</text>
-<text x="40" y="141" font-size="12" fill="#1f2933">house). References.</text>
-<text x="40" y="158" font-size="12" fill="#1f2933">Closed drying with</text>
-<text x="40" y="175" font-size="12" fill="#1f2933">desiccant and</text>
-<text x="40" y="192" font-size="12" fill="#1f2933">electric heat.</text>
+<text x="40" y="141" font-size="12" fill="#1f2933">house). References,</text>
+<text x="40" y="158" font-size="12" fill="#1f2933">no pins until clear.</text>
+<text x="40" y="175" font-size="12" fill="#1f2933">Closed drying with</text>
+<text x="40" y="192" font-size="12" fill="#1f2933">desiccant and</text>
+<text x="40" y="209" font-size="12" fill="#1f2933">electric heat.</text>
 <rect x="218" y="64" width="170" height="154" rx="10" fill="url(#gWarn)" stroke="#b54708" stroke-width="2" filter="url(#sh)"/>
 <text x="234" y="88" font-size="14" font-weight="700" fill="#1f2933">Days 2 to 4</text>
 <text x="234" y="107" font-size="12" fill="#1f2933">Monitor. Lounge</text>

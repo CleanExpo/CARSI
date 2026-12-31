@@ -312,7 +312,7 @@
           ],
           "correctIndex": 3,
           "points": 1,
-          "explanation": "Blood and body fluids travel below and beyond the surface stain, so the crew inspects and cuts past the visible edge."
+          "explanation": "Blood and body fluids travel below and beyond the surface stain, so, once the sharps and asbestos checks are clear, the crew inspects and cuts past the visible edge."
         },
         {
           "questionText": "Which material is usually removed rather than cleaned in place?",
@@ -549,7 +549,7 @@
           "explanation": "In New Zealand, call or text 1737 any time to talk with a trained counsellor. 13 11 14 is Lifeline in Australia; 0800 764 766 is the NZ Poisons Centre."
         },
         {
-          "questionText": "At the handover walk-through a faint odour remains near the skirting. What do you do?",
+          "questionText": "At the handover walk-through a faint odour remains near the skirting. The asbestos check is clear and an electrician has confirmed the cables there are dead. What do you do?",
           "options": [
             "Find and deal with the source, walk the area again and record what was done",
             "Mask it with a fragrance product and hand over",
@@ -558,7 +558,7 @@
           ],
           "correctIndex": 0,
           "points": 1,
-          "explanation": "A lingering odour suggests a source remains, such as fluid under the skirting. Verification is not complete until the source is found and dealt with, and the file records it."
+          "explanation": "A lingering odour suggests a source remains, such as fluid under the skirting. Nothing comes off the wall until those two checks are clear. Verification is not complete until the source is found and dealt with, and the file records it."
         }
       ]
     },

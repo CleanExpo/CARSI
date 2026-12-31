@@ -17,7 +17,7 @@
 
 **Restorer's rule, both countries:** a later build date never proves a building is asbestos-free, and you cannot tell asbestos by looking. On suspect fire-damaged material: **stop, do not disturb or sample, keep people out, hand over** to a licensed assessor and Class A removalist (in Victoria, a Class B holder only where a competent person has found the material still non-friable). Clean that area only after clearance.
 
-**Before any lead, silica or ash work below:** asbestos check finished and the area cleared. Do not scrape, sand, cut, drill or sample before then. If a wall, slab or hob may be holding something up, a builder or engineer decides before it is cut.
+**Before any lead, silica or ash work below:** asbestos check finished and the area cleared. Do not scrape, sand, cut, drill or sample before then. If a wall, slab or hob may be holding something up, a builder or engineer decides before it is cut. Any cables and pipes in it are found and isolated by the right trade first.
 
 ## Lead paint
 

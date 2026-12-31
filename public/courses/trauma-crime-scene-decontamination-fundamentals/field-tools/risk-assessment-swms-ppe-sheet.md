@@ -5,6 +5,8 @@
 
 ## 1. Hazard walk
 
+**Asbestos before you cut, lift, scrape, sand or sample (check vinyl, underlay and adhesive under carpet too):** in Australia, assume asbestos may be present in any building built or renovated before 31 December 2003, when the national ban took effect; buildings built or renovated before 1990 are the most likely to contain it. In New Zealand, any building built or renovated before 2000 could contain asbestos (WorkSafe NZ).
+
 | Hazard | Found? | Where | Control (highest practicable rung) |
 | --- | --- | --- | --- |
 | Blood and body fluids (including under coverings, in furniture, behind skirting) | | | |
@@ -48,7 +50,7 @@ AU: eliminate, otherwise minimise, so far as is reasonably practicable (model WH
 
 **On (clean zone):** hand hygiene → coveralls → boot covers → respirator + fit check → eye protection → hood → inner gloves → outer gloves.
 
-**Off (transition zone, affected-room door closed):** outer gloves → coverall (hood back, then roll outwards) → boot covers → inner gloves → hand hygiene → eye protection (by the strap) → respirator (lower strap first, do not touch the front) → hand hygiene.
+**Off (transition zone, affected-room door closed):** protection still on, wipe tools, seal and wipe waste bags → outer gloves → coverall (hood back, then roll outwards) → boot covers → inner gloves → hand hygiene → eye protection (by the strap) → respirator (lower strap first, do not touch the front) → hand hygiene. A buddy in fresh gloves seals the used-PPE bag.
 
 ## 5. Crew briefing sign-on
 
@@ -57,5 +59,3 @@ AU: eliminate, otherwise minimise, so far as is reasonably practicable (model WH
 | | | |
 
 **Stop and escalate** when a hazard cannot be controlled: supervisor, licensed electrician, licensed asbestos assessor, **000** (AU) or **111** (NZ).
-
-**Asbestos before you cut, lift, scrape, sand or sample (check vinyl, underlay and adhesive under carpet too):** in Australia, assume asbestos may be present in any building built or renovated before 31 December 2003, when the national ban took effect; buildings built or renovated before 1990 are the most likely to contain it. In New Zealand, any building built or renovated before 2000 could contain asbestos (WorkSafe NZ).

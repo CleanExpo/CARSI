@@ -34,6 +34,8 @@ Cut-out = visible stain plus the margin your procedure sets on each side. Check 
 
 ## 3. Clean, then disinfect
 
+- [ ] Before any product is opened or mixed: label and SDS read, PPE on, fresh air moving
+
 | Surface | Area (m²) | Detergent | Disinfectant | AU: ARTG no. / NZ: label and SDS held | Dilution (mL per L) | Water (L) | Concentrate (mL) | Label contact time (min) | Contact time achieved (min) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | | | | | | | | | | |

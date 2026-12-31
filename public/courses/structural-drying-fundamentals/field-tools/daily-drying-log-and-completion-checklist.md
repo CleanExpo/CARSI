@@ -15,7 +15,7 @@
 ## Stall diagnosis — change one thing
 
 - Air g/kg not falling → dehumidification short or outside air entering: check depression, seal the zone, add dehumidification. **Not** more air movers.
-- Air dry, material static → bound or covered water: add heat, focus airflow, or open it up (asbestos check first).
+- Air dry, material static → bound or covered water: add heat, focus airflow, or, once the asbestos check is clear and cables and pipes are found and isolated, open it up.
 - Surface below dew point → condensation: lower g/kg or warm the surface.
 
 ## If someone is hurt: get emergency help first

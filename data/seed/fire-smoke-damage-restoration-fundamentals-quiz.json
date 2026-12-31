@@ -69,7 +69,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "2.5 + 4.3 = 6.8 A, so a 10 A circuit has 3.2 A left. A 3.9 A dehumidifier would overload it, so it goes on a second circuit once an electrician confirms it is safe."
+          "explanation": "2.5 + 4.3 = 6.8 A, so a 10 A circuit has 3.2 A left. A 3.9 A dehumidifier would overload it, so it goes on a second circuit. After a fire, an electrician confirms every circuit is safe before anyone uses it."
         },
         {
           "questionText": "A kitchen is 3.6 m by 3.0 m with a 2.4 m ceiling. What are its floor area and air volume?",
@@ -258,7 +258,7 @@
           "explanation": "WorkSafe NZ and Health New Zealand say to presume lead-based paint in buildings from the 1980s or earlier. Lead paint cannot be identified by its appearance."
         },
         {
-          "questionText": "How should ash from a burnt CCA-treated pergola be handled?",
+          "questionText": "The asbestos check has cleared the area, and you have gloves, coveralls and a P2 mask on. How should ash from a burnt CCA-treated pergola be handled?",
           "options": [
             "Sweep it up dry into the garden organics bin",
             "Hose it off the concrete slab with high-pressure water",
@@ -267,7 +267,7 @@
           ],
           "correctIndex": 3,
           "points": 1,
-          "explanation": "Treat CCA ash as containing copper, chromium and arsenic (up to 10 % by weight). Keep it wet, shovel it, bag it, and never bury it or put it in a garden or organics bin."
+          "explanation": "The asbestos check and your protection come first. Treat CCA ash as containing copper, chromium and arsenic (up to 10 % by weight). Keep it wet, shovel it, bag it, and never bury it or put it in a garden or organics bin."
         },
         {
           "questionText": "On a Victorian bushfire site, fire-affected fibro cannot be reached to be inspected. How does WorkSafe Victoria say it is treated?",
@@ -315,7 +315,7 @@
           "explanation": "Starting with the least aggressive method on a hidden patch protects paint, finishes and fabrics, and the dated record protects you later."
         },
         {
-          "questionText": "Dry, powdery soot covers a ceiling. What do you use first?",
+          "questionText": "The hazardous-materials check has cleared a room where dry, powdery soot covers the ceiling. What do you use first?",
           "options": [
             "A wet cloth with detergent to lift the soot straight away",
             "A degreaser on a damp pad, then a dry cloth after",
@@ -348,7 +348,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "Source removal disturbs materials, so it comes after the asbestos, lead and ash checks (Module 3) have cleared that area."
+          "explanation": "Make-safe is finished and the power confirmed off before anyone works inside. Source removal then disturbs materials, so it comes after the asbestos, lead and ash checks (Module 3) have cleared that area."
         },
         {
           "questionText": "A 4.0 m by 3.4 m room has a 2.4 m ceiling, a 2.1 m² window and a 1.7 m² door. What is the wall area to clean?",
@@ -654,7 +654,7 @@
           "explanation": "Protein residue is near-invisible but discolours paint and varnish, and its odour is out of proportion to what you see."
         },
         {
-          "questionText": "Which cleaning approach suits dry, powdery soot?",
+          "questionText": "The hazardous-materials check has cleared the area. Which cleaning approach suits dry, powdery soot?",
           "options": [
             "A wet wipe first, so that the soot does not become airborne",
             "A solvent degreaser first, to cut through the film on the ceiling",
