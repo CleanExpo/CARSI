@@ -43,10 +43,10 @@ const MIN_QUESTIONS_FOR_TWO_POSITIONS = 8;
 
 /** True when the question is written, its marked answer is on the list and no option is blank or repeated. */
 export function hasUsableAnswer(q: ReviewableQuestion): boolean {
-  // Only the first letter is evened out: 5 mW and 5 MW are different answers.
+  // Capitals count beside a figure: 5 mW and 5 MW are different answers.
   const shown = (field: string) => {
     const text = visibleText(field).replace(/\n/g, ' ');
-    return text.slice(0, 1).toLowerCase() + text.slice(1);
+    return /\d/.test(text) ? text : text.toLowerCase();
   };
   const seen = q.options.map(shown);
   return (
@@ -74,20 +74,31 @@ const CREDIT_CLAIM = new RegExp(
     String.raw`\b(?:CECs?|CEUs?)\b`,
     String.raw`\bCPD (?:points?|hours?|credits?|units?)\b`,
     String.raw`\bcontinuing (?:professional )?education\b`,
-    String.raw`(?<!\b(?:NATA|IANZ)[ -])\baccredit(?!\w* (?:\w+ )?laborator)`,
+    String.raw`\baccredit`,
     String.raw`(?<!\b(?:tax|on|in|store|of) )\bcredits?\b(?! (?:cards?|notes?|accounts?|terms?|checks?|limits?|ratings?|history|union)\b)`,
-    String.raw`\bIICRC\b[^.\n]{0,60}\b(?:approv|certif|endors|sanction|authori[sz])`,
-    String.raw`\bIICRC[ -]recogni[sz]`,
-    String.raw`\bIICRC[ -]licen[sc]ed\b|\blicen[sc]ed by the IICRC\b`,
-    String.raw`\b(?:approv|certif|endors|recogni[sz]ed by|sanction|authori[sz])[a-z]*\b[^.\n]{0,40}\bIICRC\b`,
-    String.raw`\bcertified\b(?! (?:\w+ )?(?:electrician|plumber|gasfitter|builder|laborator|assessor|hygienist|removalist))`,
+    String.raw`\bIICRC\b[^.\n]{0,60}\b(?:approv|certif|endors|recogni[sz]|sanction|authori[sz]|licen[sc])`,
+    String.raw`\b(?:approv|certif|endors|recogni[sz]|sanction|authori[sz]|licen[sc])[a-z]*\b[^.\n]{0,40}\bIICRC\b`,
+    String.raw`\bcertified\b`,
     String.raw`\b(?:NZQA|ASQA)\b|\bnationally recogni[sz]ed\b|\bunit standards?\b|\bmicro-?credentials?\b`,
-    String.raw`\b(?:course|training|program(?:me)?|module|CARSI)\b[^.\n]{0,40}\b(?:approved|endorsed|recogni[sz]ed|sanctioned) by\b(?! (?:the )?(?:APVMA|EPA)\b)`,
+    String.raw`\b(?:course|training|program(?:me)?|module|CARSI)\b[^.\n]{0,40}\b(?:approved|endorsed|recogni[sz]ed|sanctioned) by\b`,
     String.raw`\bcertificat\w+ (?:from|by|with|through) CARSI\b`,
     String.raw`\b(?:counts?|goes) towards?\b[^.\n]{0,40}\b(?:renewal|recertification|certification)\b`,
     String.raw`\bI\.? ?I\.? ?C\.? ?R\.? ?C\.? (?:approv|certif|endors)`,
   ].join('|'),
   'i'
+);
+
+/**
+ * Safety wording that uses the same words, such as "a licensed electrician". It is taken out before
+ * the claims are looked for, so a reviewer is never told to doubt it.
+ */
+const SAFETY_WORDING = new RegExp(
+  [
+    String.raw`(?<!\bbecome an? )\b(?:licen[sc]ed|certified|authori[sz]ed|accredited|recogni[sz]ed)(?: \w+)? (?:electrician|plumber|gasfitter|builder|assessor|hygienist|removalist|laborator(?:y|ie)|contractor|trade|person|people|hazard|risk)s?\b(?! (?:course|training|with this)\b)`,
+    String.raw`\b(?:NATA|IANZ)[ -]accredited laborator(?:y|ies)\b(?! (?:course|training)\b)`,
+    String.raw`\b(?:chemicals?|products?|disinfectants?|biocides?)\b[^.\n]{0,20}\bapproved by (?:the )?(?:APVMA|EPA)\b`,
+  ].join('|'),
+  'gi'
 );
 
 const GAP = String.raw`[\s:,;/([-]{0,4}`;
@@ -161,7 +172,7 @@ export function draftReviewNotes(draft: ReviewableDraft): string[] {
       `${gaps} point(s) are marked [CHECK SOURCE]. Find a source for each one or remove it.`
     );
   }
-  const claim = text.match(CREDIT_CLAIM)?.[0];
+  const claim = text.replace(SAFETY_WORDING, '…').match(CREDIT_CLAIM)?.[0];
   if (claim) {
     notes.push(
       `The draft says "${claim}", which may be a claim about credits, approval or certification. If it is about the course or CARSI, remove it, and look for others. Some of this wording is never allowed, even on an approved course, and a wrong claim can cost CARSI its licence. Credit wording is only ever added later, from the approvals register and the approved wording.`

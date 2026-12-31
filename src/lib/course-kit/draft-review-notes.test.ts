@@ -173,6 +173,8 @@ describe('draftReviewNotes', () => {
   it.each([
     'Follow AS-IICRC S500:2025 and have a licensed electrician isolate the power.',
     'Work to AS-IICRC S500:2025 and list the recognised hazards.',
+    'Follow AS-IICRC S500:2025 and use a certified electrician.',
+    'Under AS-IICRC S500:2025 only an authorised person enters.',
     'Send it to a NATA-accredited laboratory.',
     'Send it to an accredited testing laboratory.',
     'Call a certified asbestos removalist.',
@@ -278,6 +280,15 @@ describe('draftReviewNotes', () => {
     'an NZQA course',
     'a nationally recognised course',
     'a micro-credential',
+    'a course the IICRC has recognised',
+    'from a recognised IICRC provider',
+    'from an IICRC licensee',
+    'licensed by IICRC',
+    'a NATA-accredited course',
+    'accredited laboratory training',
+    'a CARSI course that is approved by the EPA',
+    'how to become a certified asbestos removalist',
+    'for a certified asbestos removalist course',
     'a course that is approved by WorkSafe New Zealand',
     'a certificate from CARSI',
     'a course that counts towards your renewal',
@@ -331,6 +342,7 @@ describe('hasUsableAnswer', () => {
   it('refuses a marked answer that is not on the list, and repeated options', () => {
     expect(hasUsableAnswer(q(['a', 'b'], 2))).toBe(false);
     expect(hasUsableAnswer(q(['Same', 'same '], 0))).toBe(false);
+    expect(hasUsableAnswer(q(['TURN IT OFF', 'Turn it off'], 0))).toBe(false);
     expect(hasUsableAnswer(q(['Call the electrician', 'Call  the\nelectrician'], 0))).toBe(false);
     expect(hasUsableAnswer(q(['a', ''], 0))).toBe(false);
     expect(hasUsableAnswer(q(['a', '&nbsp;'], 0))).toBe(false);
