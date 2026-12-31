@@ -23,92 +23,6 @@ const NAMED_ENTITIES: Record<string, string> = {
   lsquo: '‘',
   rdquo: '”',
   ldquo: '“',
-  sbquo: '‚',
-  bdquo: '„',
-  laquo: '«',
-  raquo: '»',
-  sect: '§',
-  para: '¶',
-  shy: '\u00ad',
-  ensp: '\u2002',
-  emsp: '\u2003',
-  emsp13: '\u2004',
-  emsp14: '\u2005',
-  numsp: '\u2007',
-  puncsp: '\u2008',
-  thinsp: '\u2009',
-  hairsp: '\u200a',
-  zwnj: '\u200c',
-  zwj: '\u200d',
-  lrm: '\u200e',
-  rlm: '\u200f',
-  NoBreak: '\u2060',
-  hyphen: '\u2010',
-  dash: '\u2010',
-  horbar: '\u2015',
-  minus: '−',
-  plus: '+',
-  Tab: '\t',
-  NewLine: '\n',
-  period: '.',
-  comma: ',',
-  colon: ':',
-  semi: ';',
-  num: '#',
-  sol: '/',
-  bsol: '\\',
-  lowbar: '_',
-  ast: '*',
-  lpar: '(',
-  rpar: ')',
-  lsqb: '[',
-  lbrack: '[',
-  rsqb: ']',
-  rbrack: ']',
-  excl: '!',
-  quest: '?',
-  middot: '·',
-  bull: '•',
-  deg: '°',
-  micro: 'µ',
-  rho: 'ρ',
-  plusmn: '±',
-  times: '×',
-  divide: '÷',
-  frac12: '½',
-  frac14: '¼',
-  frac34: '¾',
-  sup1: '¹',
-  sup2: '²',
-  sup3: '³',
-  sub2: '₂',
-  le: '≤',
-  ge: '≥',
-  ne: '≠',
-  asymp: '≈',
-  larr: '←',
-  rarr: '→',
-  harr: '↔',
-  copy: '©',
-  reg: '®',
-  trade: '™',
-  euro: '€',
-  pound: '£',
-  cent: '¢',
-  eacute: 'é',
-  egrave: 'è',
-  agrave: 'à',
-  aacute: 'á',
-  ouml: 'ö',
-  uuml: 'ü',
-  auml: 'ä',
-  ntilde: 'ñ',
-  ccedil: 'ç',
-  amacr: 'ā',
-  emacr: 'ē',
-  imacr: 'ī',
-  omacr: 'ō',
-  umacr: 'ū',
 };
 
 /** The character with this number, or the replacement character a browser shows when there is none. */
@@ -117,16 +31,12 @@ function character(code: number): string {
   return real ? String.fromCodePoint(code) : '\uFFFD';
 }
 
-/** Decode the HTML entities that appear in CARSI lessons or in text pasted from a web page or an editor. */
+/** Decode the small set of HTML entities that appear in CARSI lesson bodies. */
 export function decodeEntities(input: string): string {
   return input
     .replace(/&#(\d+);/g, (_, dec: string) => character(Number(dec)))
     .replace(/&#x([0-9a-fA-F]+);/g, (_, hex: string) => character(parseInt(hex, 16)))
-    // A browser also reads these few without their semicolon.
-    .replace(/&(nbsp|sect|shy)(?![a-zA-Z=;])/g, '&$1;')
-    .replace(/&([a-zA-Z]+[0-9]{0,2});/g, (whole, name: string) =>
-      Object.hasOwn(NAMED_ENTITIES, name) ? NAMED_ENTITIES[name] : whole
-    );
+    .replace(/&([a-zA-Z]+);/g, (whole, name: string) => NAMED_ENTITIES[name] ?? whole);
 }
 
 /**
@@ -171,108 +81,23 @@ function* readTags(html: string): Generator<Tag> {
   }
 }
 
-/** Remove everything from `open` to `close`. Read once from left to right, so a missing end is not slow. */
-function dropBetween(html: string, open: RegExp, close: (opened: string) => string, put: string) {
-  // Only A to Z: changing other letters can change the length of the text.
-  const lower = html.replace(/[A-Z]+/g, (capitals) => capitals.toLowerCase());
-  let out = '';
-  let from = 0;
-  const missing = new Set<string>();
-  for (const m of lower.matchAll(open)) {
-    const end = close(m[0]);
-    if (m.index < from || missing.has(end)) continue;
-    const at = lower.indexOf(end, m.index + m[0].length);
-    if (at < 0) {
-      missing.add(end);
-      continue;
-    }
-    out += html.slice(from, m.index) + put;
-    from = at + end.length;
-  }
-  return out + html.slice(from);
-}
-
-/** How many columns or rows a cell covers, kept small because the page author chooses it. */
-function span(tag: Tag, name: string): number {
-  const value = Number(tag.attributes.find((a) => a.name === name)?.value);
-  return Number.isInteger(value) && value > 1 ? Math.min(value, 12) : 1;
-}
-
-/**
- * The words a browser shows, with `gap` wherever a block of text ends. Entities are decoded once.
- * `cellGap`, when given, goes between the cells of a table row, and a row stays on one line.
- * `headings` puts a heading inside a cell on a line of its own.
- */
-function shownText(html: string, gap: string, cellGap?: string, headings = false): string {
-  let source = dropBetween(html, /<(?:script|style)/g, (opened) => `</${opened.slice(1)}>`, ' ');
-  // A comment shows nothing, not even a space.
-  source = dropBetween(source, /<!--/g, () => '-->', '').replace(/<[!?][^<>]*>/g, ' ');
-  let text = '';
-  let from = 0;
-  let inCell = false;
-  // A cell that spans rows or columns keeps its place, so later cells stay in their own column.
-  let column = 0;
-  let width = 1;
-  let covered: number[] = [];
-  const openCell = (tag: Tag): string => {
-    let skipped = '';
-    for (; covered[column] > 0; column += 1) {
-      covered[column] -= 1;
-      skipped += cellGap;
-    }
-    width = span(tag, 'colspan');
-    const rows = span(tag, 'rowspan');
-    for (let i = 0; i < width; i += 1) covered[column + i] = rows - 1;
-    column += width;
-    return skipped;
-  };
-  const between = (tag: Tag): string => {
-    if (INLINE_TAGS.has(tag.name)) return '';
-    if (cellGap === undefined) return gap;
-    const isCell = tag.name === 'td' || tag.name === 'th';
-    if (isCell || tag.name === 'tr' || tag.name === 'table') {
-      const ends = source[tag.start + 1] === '/';
-      // `</td>` may be left out, so a new cell ends the one before it.
-      const closing = isCell && (ends || inCell) ? cellGap.repeat(width) : '';
-      inCell = isCell && !ends;
-      if (inCell) return `${closing} ${openCell(tag)}`;
-      if (tag.name === 'table') covered = [];
-      if (tag.name === 'tr' && !ends) {
-        covered = covered.map((rows, i) => (i >= column && rows > 0 ? rows - 1 : rows));
-        column = 0;
-      }
-      return isCell ? closing : gap;
-    }
-    return inCell && !(headings && /^h[1-6]$/.test(tag.name)) ? ' ' : gap;
-  };
-  for (const tag of readTags(source)) {
-    // Turn block boundaries into a gap so words don't glue together.
-    text += source.slice(from, tag.start) + between(tag);
-    from = tag.end;
-  }
-  return decodeEntities(text + source.slice(from));
-}
-
 /** Strip all tags, decode entities and collapse whitespace to a single line. */
 export function htmlToText(html: string | null | undefined): string {
   if (!html) return '';
-  return shownText(html, ' ').replace(/\s+/g, ' ').trim();
-}
-
-/**
- * Like `htmlToText`, but each block of text (a paragraph, a list item, a table row) is a line. With
- * `headings` on, a heading inside a table cell is a line of its own too.
- */
-export function htmlToLines(html: string, headings = false): string {
-  let hasBlocks = false;
-  for (const tag of readTags(html)) {
-    if (!INLINE_TAGS.has(tag.name)) {
-      hasBlocks = true;
-      break;
-    }
+  const source = html
+    // Drop script/style blocks entirely.
+    .replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ')
+    // A comment shows nothing, not even a space.
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<[!?][^<>]*>/g, ' ');
+  let text = '';
+  let from = 0;
+  for (const tag of readTags(source)) {
+    // Turn block boundaries into spaces so words don't glue together.
+    text += source.slice(from, tag.start) + (INLINE_TAGS.has(tag.name) ? '' : ' ');
+    from = tag.end;
   }
-  // Inside blocks a browser shows a typed line break as a space.
-  return shownText(hasBlocks ? html.replace(/[\r\n]+/g, ' ') : html, '\n', ' | ', headings);
+  return decodeEntities(text + source.slice(from)).replace(/\s+/g, ' ').trim();
 }
 
 const LABELS = new Set(['alt', 'title', 'aria-label']);

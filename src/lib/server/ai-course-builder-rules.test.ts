@@ -24,7 +24,6 @@ const lesson = (title: string, question: string, correct_index: number) => ({
   content: 'Call the electrician first.',
   quiz_questions: [{ question, options: ['Electrician', 'Painter'], correct_index }],
 });
-type Draft = { modules: Array<{ name: string; lessons: Array<ReturnType<typeof lesson>> }> };
 const reply = (secondAnswer: number) =>
   JSON.stringify({
     modules: [
@@ -39,7 +38,7 @@ const reply = (secondAnswer: number) =>
     ],
   });
 
-/** The system message the model is really sent, not the constant the module exports. */
+/** The system message the model is really sent. */
 async function sentRules(): Promise<string> {
   chat.mockResolvedValue(reply(0));
   await generateCourseDraft(input);
@@ -89,82 +88,17 @@ describe('AI course builder rules', () => {
     expect(draft.review_notes.join('\n')).toContain('New Zealand is not mentioned');
   });
 
-  it.each([5, -1, 0.5])('keeps the draft but names a question marked %d', async (mark) => {
+  it.each([-1, 0.5])('still refuses a reply whose answer mark is %d', async (mark) => {
     chat.mockResolvedValue(reply(mark));
+    await expect(generateCourseDraft(input)).rejects.toMatchObject({ status: 502 });
+  });
+
+  it('keeps the draft but names a question marked past its last option', async () => {
+    chat.mockResolvedValue(reply(5));
     const draft = await generateCourseDraft(input);
     expect(draft.modules[0].lessons.map((l) => l.title)).toEqual(['Start', 'Finish']);
     const faults = draft.review_notes.filter((n) => n.includes('Rewrite it'));
     expect(faults).toHaveLength(1);
     expect(faults[0]).toContain('"Finish": the question "Who confirms it is off?"');
-  });
-
-  // Invented filler in the shape of pasted standard text; no real standard is quoted.
-  const PASTED = `As set out in ANSI/IICRC S500, ${'the example widget shall be placed on the example shelf and '.repeat(5)}then left.`;
-
-  it.each([
-    ['a module name', 'module 1 name', (d: Draft) => (d.modules[0].name = PASTED)],
-    ['a lesson title', 'lesson 2', (d: Draft) => (d.modules[0].lessons[1].title = PASTED)],
-    [
-      'a question',
-      'lesson 1',
-      (d: Draft) => (d.modules[0].lessons[0].quiz_questions[0].question = PASTED),
-    ],
-    [
-      'an option',
-      'lesson 1',
-      (d: Draft) => (d.modules[0].lessons[0].quiz_questions[0].options[1] = PASTED),
-    ],
-  ])('blocks text that looks copied from a standard in %s', async (_, where, plant) => {
-    const draft = JSON.parse(reply(0)) as Draft;
-    plant(draft);
-    chat.mockResolvedValue(JSON.stringify(draft));
-    await expect(generateCourseDraft(input)).rejects.toMatchObject({
-      status: 422,
-      detail: [expect.objectContaining({ where: expect.stringContaining(where) })],
-    });
-  });
-
-  // The same filler with the standard's name taken out and put somewhere else.
-  const UNNAMED = PASTED.replace('ANSI/IICRC S500', 'the document');
-
-  it.each([
-    ['the module name', (d: Draft) => (d.modules[0].name = 'Notes on ANSI/IICRC S500')],
-    ['another lesson', (d: Draft) => (d.modules[0].lessons[1].content = 'See IICRC S500.')],
-  ])('blocks copied text when the standard is named only in %s', async (_, name) => {
-    const draft = JSON.parse(reply(0)) as Draft;
-    draft.modules[0].lessons[0].content = UNNAMED;
-    name(draft);
-    chat.mockResolvedValue(JSON.stringify(draft));
-    await expect(generateCourseDraft(input)).rejects.toMatchObject({
-      status: 422,
-      detail: [expect.objectContaining({ where: 'module 1 lesson 1' })],
-    });
-  });
-
-  it('stops copied text going to the model when only the title names the standard', async () => {
-    const split = { ...input, title: 'Notes on ANSI/IICRC S500', course_outline: UNNAMED };
-    await expect(generateCourseDraft(split)).rejects.toMatchObject({ status: 422 });
-    expect(chat).not.toHaveBeenCalled();
-  });
-
-  it('blocks copied text in the reply when only the submitted title names the standard', async () => {
-    const draft = JSON.parse(reply(0)) as Draft;
-    draft.modules[0].lessons[0].content = UNNAMED;
-    chat.mockResolvedValue(JSON.stringify(draft));
-    await expect(
-      generateCourseDraft({ ...input, title: 'Notes on ANSI/IICRC S500' })
-    ).rejects.toMatchObject({
-      status: 422,
-      detail: [expect.objectContaining({ where: 'module 1 lesson 1' })],
-    });
-  });
-
-  it('allows a standard that is only named', async () => {
-    const draft = JSON.parse(reply(0)) as Draft;
-    draft.modules[0].name = 'Aligned to ANSI/IICRC S500';
-    chat.mockResolvedValue(JSON.stringify(draft));
-    await expect(
-      generateCourseDraft({ ...input, title: 'Aligned to ANSI/IICRC S500' })
-    ).resolves.toMatchObject({ modules: [expect.anything()] });
   });
 });

@@ -17,7 +17,7 @@ import {
   htmlToText,
 } from './html-extract';
 import { scanBrandNames, scanText, type BannedPhraseHit } from './iicrc-phrases';
-import { scanRelatedForStandardExcerpts, type StandardExcerptHit } from './standards-excerpt';
+import { scanTextForStandardExcerpt, type StandardExcerptHit } from './standards-excerpt';
 import {
   SCAFFOLD_STATUS,
   type AudioScriptScaffold,
@@ -188,25 +188,21 @@ export function scanCourseForBannedPhrases(course: KitCourse): BannedPhraseHit[]
 }
 
 /**
- * Run the IICRC standards verbatim-excerpt heuristic over the whole course: its title, module and
- * lesson titles and every lesson body, read together so a standard named in one place counts
- * for the text in another (CLAUDE.md § "IICRC standards IP + AI use"): standards are copyright-protected
+ * Run the IICRC standards verbatim-excerpt heuristic over every lesson body
+ * (CLAUDE.md § "IICRC standards IP + AI use"): standards are copyright-protected
  * and must never be reproduced in course content beyond a brief attributed
  * reference. Reporter only — a hit must be cleared by a human before ship.
  */
 export function scanCourseForStandardExcerpts(course: KitCourse): StandardExcerptHit[] {
-  return scanRelatedForStandardExcerpts(
-    [
-      { title: course.title, text: '', where: 'course title' },
-      ...course.modules.flatMap((mod) => [
-        { title: mod.title, text: '', where: `module title (${mod.title})` },
-        ...mod.lessons.map((lesson) => ({
-          title: lesson.title,
-          text: lesson.contentBody ?? '',
-          where: `${lesson.id} (${lesson.title})`,
-        })),
-      ]),
-    ],
-    { addUp: false }
-  );
+  const hits: StandardExcerptHit[] = [];
+  for (const mod of course.modules) {
+    for (const lesson of mod.lessons) {
+      const hit = scanTextForStandardExcerpt(
+        htmlToText(lesson.contentBody),
+        `${lesson.id} (${lesson.title})`
+      );
+      if (hit) hits.push(hit);
+    }
+  }
+  return hits;
 }

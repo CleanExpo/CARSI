@@ -3,8 +3,7 @@
  *
  * Licence-critical (CLAUDE.md § "IICRC standards IP + AI use"): IICRC standard text
  * must never be entered into any AI tool. This guard scans every free-text field of a
- * course-builder submission together (a standard named in the title counts for the outline) with
- * the shared standards-excerpt heuristic and REJECTS the
+ * course-builder submission with the shared standards-excerpt heuristic and REJECTS the
  * request BEFORE any model call when a field looks like pasted IICRC standard body text.
  *
  * Nominative references ("aligned to AS-IICRC S500:2025") carry no cite-density and
@@ -12,11 +11,7 @@
  * "shall" language do not. This is fail-closed: a hit blocks generation, it does not warn.
  */
 
-import {
-  scanRelatedForStandardExcerpts,
-  type ExcerptPart,
-  type StandardExcerptHit,
-} from './standards-excerpt';
+import { scanManyForStandardExcerpts, type StandardExcerptHit } from './standards-excerpt';
 
 export class CourseBuilderInputError extends Error {
   readonly hits: StandardExcerptHit[];
@@ -33,12 +28,15 @@ export class CourseBuilderInputError extends Error {
   }
 }
 
-export type CourseBuilderTextField = ExcerptPart;
+export interface CourseBuilderTextField {
+  text: string;
+  where?: string;
+}
 
 /** Excerpt hits across all submitted free-text fields (empty array = clean). */
 export function scanCourseBuilderInput(fields: CourseBuilderTextField[]): StandardExcerptHit[] {
-  return scanRelatedForStandardExcerpts(
-    fields.filter((f) => typeof f.text === 'string' && `${f.title ?? ''}${f.text}`.length > 0)
+  return scanManyForStandardExcerpts(
+    fields.filter((f) => typeof f.text === 'string' && f.text.length > 0)
   );
 }
 

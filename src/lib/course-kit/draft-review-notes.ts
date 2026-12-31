@@ -5,7 +5,7 @@
  * courses. They are hints for the reviewer, never a pass: an empty list is not an approval.
  */
 import { IICRC_CODES, ORDINARY_WORD_CODES } from '../iicrc-codes';
-import { visibleText } from './visible-text';
+import { matchableText, visibleText } from './visible-text';
 
 /** A code that is also an everyday abbreviation counts only beside the IICRC's name. */
 const DISCIPLINE_CODE = new RegExp(
@@ -47,6 +47,7 @@ export function hasUsableAnswer(q: ReviewableQuestion): boolean {
   const seen = q.options.map(shown);
   return (
     shown(q.question) !== '' &&
+    q.options.length >= 2 &&
     Number.isInteger(q.correct_index) &&
     q.correct_index >= 0 &&
     q.correct_index < q.options.length &&
@@ -74,6 +75,8 @@ const CREDIT_CLAIM = new RegExp(
     String.raw`\bIICRC\b[^.\n]{0,60}\b(?:approv|certif|endors|recogni[sz]|sanction|authori[sz]|licen[sc])`,
     String.raw`\b(?:approv|certif|endors|recogni[sz]|sanction|authori[sz]|licen[sc])[a-z]*\b[^.\n]{0,40}\bIICRC\b`,
     String.raw`\bcertified\b(?! (?:\w+ )?(?:electrician|plumber|gasfitter|builder|laborator|assessor|hygienist))`,
+    String.raw`\b(?:NZQA|ASQA)\b|\bnationally recogni[sz]ed\b|\bunit standards?\b|\bmicro-?credentials?\b`,
+    String.raw`\b(?:course|training|program(?:me)?|module|CARSI)\b[^.\n]{0,40}\b(?:approved|endorsed|recogni[sz]ed|sanctioned) by\b`,
     String.raw`\bcertificat\w+ (?:from|by|with|through) CARSI\b`,
     String.raw`\b(?:counts?|goes) towards?\b[^.\n]{0,40}\b(?:renewal|recertification|certification)\b`,
     String.raw`\bI\.? ?I\.? ?C\.? ?R\.? ?C\.? (?:approv|certif|endors)`,
@@ -93,7 +96,7 @@ const OLD_EDITION = new RegExp(
     `${S500}${GAP}${EDITION_WORD}(?:of |from |dated |(?:published|released|issued) in )?${OLD_YEAR}`,
     `${S500}${GAP}(?:the )?${NUMBERED_EDITION}`,
     `\\bS[ -]?500:(?:1\\d|2[0-46-9])\\b`,
-    `(?:\\bthe ${OLD_YEAR}|${OLD_YEAR} (?:edition|version)|\\b${NUMBERED_EDITION})(?: of)?(?: the)? (?:(?:ANSI|AS)[ /-]{1,3})?(?:IICRC )?S[ -]?500\\b`,
+    `(?:\\b${OLD_YEAR}(?: (?:edition|version))?|\\b${NUMBERED_EDITION})(?: of)?(?: the)? (?:(?:ANSI|AS)[ /-]{1,3})?(?:IICRC )?S[ -]?500\\b`,
   ].join('|'),
   'i'
 );
@@ -117,7 +120,7 @@ export function draftReviewNotes(draft: ReviewableDraft): string[] {
         ...l.quiz_questions.flatMap((q) => [q.question, ...q.options]),
       ]),
     ])
-    .map((field) => visibleText(field).replace(/\n/g, ' '))
+    .map(matchableText)
     .join('\n');
 
   draft.modules.forEach((m, mi) => {

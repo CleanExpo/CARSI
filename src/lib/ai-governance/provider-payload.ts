@@ -22,7 +22,6 @@ export function openRouterMessagesToFields(messages: OpenRouterMessage[]): AiTex
   return messages.map((m, i) => ({
     text: typeof m.content === 'string' ? m.content : '',
     where: `message[${i}]:${m.role}`,
-    role: m.role,
   }));
 }
 
@@ -66,8 +65,8 @@ export function assertEligibleAnthropicPayload(opts: {
 }): void {
   assertAiPayloadEligible(
     [
-      { text: opts.system, where: 'system', role: 'system' },
-      { text: opts.user, where: 'user', role: 'user' },
+      { text: opts.system, where: 'system' },
+      { text: opts.user, where: 'user' },
     ],
     { workflow: opts.workflow, userMessage: WORKFLOW_USER_MESSAGE[opts.workflow] }
   );

@@ -106,6 +106,10 @@ describe('draftReviewNotes', () => {
     'S500:21',
     'S500:<b>2021</b>',
     'S500&nbsp;:&nbsp;2021',
+    'S500&#X3A;2021',
+    'S500:2021<sup>1</sup>',
+    '2021 ANSI/IICRC S500',
+    'IICRC 2021 S500',
   ])('flags the old edition in %s', (c) => {
     expect(draftReviewNotes(draft(even, `NZ too. See ${c}.`)).join('\n')).toContain('old edition');
   });
@@ -191,6 +195,10 @@ describe('draftReviewNotes', () => {
     'good for CPD points',
     'IICRC\napproved',
     'I.I.C.R.C. approved',
+    'an NZQA course',
+    'a nationally recognised course',
+    'a micro-credential',
+    'a course that is approved by WorkSafe New Zealand',
     'a certificate from CARSI',
     'a course that counts towards your renewal',
     'an acc<b>red</b>ited course',
@@ -225,6 +233,14 @@ describe('draftReviewNotes', () => {
 });
 
 describe('hasUsableAnswer', () => {
+  it('tells a square metre from a metre', () => {
+    for (const area of ['10 m²', '10 m<sup>2</sup>', '10 m&sup2;']) {
+      expect(hasUsableAnswer(q(['10 m', area], 0))).toBe(true);
+    }
+  });
+  it('refuses a question with one option', () => {
+    expect(hasUsableAnswer(q(['a'], 0))).toBe(false);
+  });
   it('accepts a marked answer that is on the list', () => {
     expect(hasUsableAnswer(q(['a', 'b'], 1))).toBe(true);
   });

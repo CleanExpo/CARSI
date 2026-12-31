@@ -18,11 +18,7 @@
  *   https://www.safeworkaustralia.gov.au/media-centre/news/reduced-workplace-exposure-limit-benzene-take-effect-1-june-2027
  */
 import { htmlToText, splitSentences } from './html-extract';
-import {
-  scanRelatedForStandardExcerpts,
-  scanTextForStandardExcerpt,
-  type StandardExcerptHit,
-} from './standards-excerpt';
+import { scanTextForStandardExcerpt } from './standards-excerpt';
 
 export type DraftContentRule =
   | 'wel-date-unqualified'
@@ -46,11 +42,7 @@ export interface DraftTextBlock {
   where: string;
   text: string;
   /** Lesson-level blocks are checked for sources; quiz items are not (they test, not teach). */
-  kind: 'lesson' | 'quiz' | 'doc' | 'title';
-  /** The course it belongs to. Blocks of one course are read together for copied standard text. */
-  course?: string;
-  /** The title over the text. A `title` block has only this. */
-  title?: string;
+  kind: 'lesson' | 'quiz' | 'doc';
   /** Raw HTML/markdown, used to find links and a sources list. */
   raw?: string;
 }
@@ -202,10 +194,6 @@ function hasSource(block: DraftTextBlock): boolean {
   return LINK.test(raw) || SOURCES_HEADING.test(htmlToText(raw));
 }
 
-function excerptHit(excerpt: StandardExcerptHit, where: string): DraftContentHit {
-  return { rule: 'standard-excerpt', where, message: excerpt.reason, sample: excerpt.sample };
-}
-
 /** Check one block. */
 export function scanDraftBlock(block: DraftTextBlock): DraftContentHit[] {
   const hits: DraftContentHit[] = [];
@@ -223,35 +211,19 @@ export function scanDraftBlock(block: DraftTextBlock): DraftContentHit[] {
     }
   }
 
-  const excerpt = scanTextForStandardExcerpt(block.raw ?? block.text, block.where);
+  const excerpt = scanTextForStandardExcerpt(block.text, block.where);
   if (excerpt) {
-    hits.push(excerptHit(excerpt, block.where));
+    hits.push({
+      rule: 'standard-excerpt',
+      where: block.where,
+      message: excerpt.reason,
+      sample: excerpt.sample,
+    });
   }
   return hits;
 }
 
-/**
- * Scan many blocks. The lessons, titles and quiz questions of one course are also read together, so
- * a standard named in a title counts for the text of a lesson. Research documents are not: each
- * paragraph stands alone.
- */
+/** Scan many blocks. */
 export function scanDraftBlocks(blocks: DraftTextBlock[]): DraftContentHit[] {
-  const hits = blocks.flatMap(scanDraftBlock);
-  const already = new Set(hits.filter((h) => h.rule === 'standard-excerpt').map((h) => h.where));
-  const courses = new Map<string, DraftTextBlock[]>();
-  for (const block of blocks) {
-    if (!block.course || block.kind === 'doc') continue;
-    courses.set(block.course, [...(courses.get(block.course) ?? []), block]);
-  }
-  for (const course of courses.values()) {
-    const related = scanRelatedForStandardExcerpts(
-      course.map((b) => ({ title: b.title, text: b.raw ?? b.text, where: b.where })),
-      { addUp: false }
-    );
-    for (const hit of related) {
-      const where = hit.where ?? '';
-      if (!already.has(where)) hits.push(excerptHit(hit, where));
-    }
-  }
-  return hits;
+  return blocks.flatMap(scanDraftBlock);
 }

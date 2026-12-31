@@ -1,66 +1,70 @@
-/**
- * What a person can read in a field, however it was typed.
- *
- * A field reaches the checks as plain text, HTML, Markdown or a mix, and nothing says which. So a
- * check reads it every way it could be shown, and judges each reading on its own. Adding the
- * readings together would count the same citation twice.
- */
-import { decodeEntities, extractAttributes, htmlToLines } from './html-extract';
+/** What a person can read in a field of an AI draft, whether it was written as plain text or HTML. */
+import { defaultTreeAdapter, parseFragment, type DefaultTreeAdapterTypes } from 'parse5';
 
-/** How many times a field may have been encoded: `&amp;nbsp;` takes two passes to become a space. */
-const MAX_PASSES = 4;
+/** Elements that sit inside a line. Every other element starts and ends a line of its own. */
+const INLINE = new Set(
+  'a abbr b bdi bdo cite code data dfn em font i ins kbd mark q s samp small span strong sub sup time u var wbr'.split(
+    ' '
+  )
+);
+/** Elements whose contents are not shown. */
+const NOT_SHOWN = new Set(['head', 'noscript', 'script', 'style', 'template', 'title']);
 
-/** Attributes that hold drawing data, addresses or styling. Their numbers are not words. */
-const NOT_WORDS =
-  /\s(?:d|points|viewbox|transform|gradienttransform|style|href|src|srcset|class|id|values|keytimes|keysplines|stroke-dasharray)\s?=\s?(?:"[^"]*"|'[^']*')/gi;
+const RAISED: Record<string, string> = Object.fromEntries(
+  [...'⁰¹²³⁴⁵⁶⁷⁸⁹'].map((raised, figure) => [String(figure), raised])
+);
 
-/**
- * One way of writing each character, with tidy spaces. Line breaks stay, one at a time, because a
- * new line can start a new sentence.
- */
-export function tidyText(text: string): string {
+function read(html: string): string {
+  let shown = '';
+  // A list of what is still to be read, not a function that calls itself: a field can be nested deeply.
+  const left: Array<{ node: DefaultTreeAdapterTypes.Node; raised: boolean } | '\n'> = [
+    { node: parseFragment(html), raised: false },
+  ];
+  for (let next = left.pop(); next; next = left.pop()) {
+    if (next === '\n') {
+      shown += next;
+      continue;
+    }
+    const { node, raised } = next;
+    if (defaultTreeAdapter.isTextNode(node)) {
+      // A raised figure stays raised, so 10 m<sup>2</sup> is not read as 10 m2.
+      shown += raised ? node.value.replace(/\d/g, (figure) => RAISED[figure]) : node.value;
+      continue;
+    }
+    if (!('childNodes' in node)) continue;
+    const name = 'tagName' in node ? node.tagName : '';
+    if (NOT_SHOWN.has(name)) continue;
+    const ownLine = name !== '' && !INLINE.has(name);
+    if (ownLine) {
+      shown += '\n';
+      left.push('\n');
+    }
+    for (const child of [...node.childNodes].reverse()) {
+      left.push({ node: child, raised: raised || name === 'sup' });
+    }
+  }
+  return shown;
+}
+
+/** The field as it is shown: tags gone, entities decoded, hidden characters and spare spaces gone. */
+export function visibleText(raw: string): string {
+  return read(raw)
+    .normalize('NFC')
+    .replace(/\p{Default_Ignorable_Code_Point}/gu, '')
+    .replace(/[^\S\n]+/g, ' ')
+    .replace(/ ?\n\s*/g, '\n')
+    .trim();
+}
+
+/** The same text with one way of writing each letter, space and dash, for matching words. */
+export function matchableText(raw: string): string {
   return (
-    text
-      // Accents typed apart, full-width letters and ligatures. A raised or lowered figure is a
-      // footnote mark, so it is kept apart from the number before it.
-      .replace(/[\u00b2\u00b3\u00b9\u2070-\u209f]/g, ' ')
+    visibleText(raw)
+      // A raised figure is a footnote mark or a unit, never part of the number before it.
+      .replace(/[\u00b2\u00b3\u00b9\u2070-\u207f]/g, ' ')
       .normalize('NFKC')
-      // Characters that take no room on the page.
-      .replace(
-        /[\u00ad\u034f\u061c\u115f\u1160\u17b4\u17b5\u180b-\u180e\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufe00-\ufe0f\ufeff]/g,
-        ''
-      )
-      .replace(/[\u2010-\u2015\u2212\u2043\ufe58\ufe63]/g, '-')
-      .replace(/[\r\n\u0085\u2028\u2029\v\f]+/g, '\n')
-      // Columns pasted from a spreadsheet or a Word table.
-      .replace(/\t+/g, ' | ')
-      .replace(/[^\S\n]+/g, ' ')
-      .replace(/ ?\n[ \n]*/g, '\n')
+      .replace(/[\u2010-\u2015\u2212\ufe58\ufe63]/g, '-')
+      .replace(/\s+/g, ' ')
       .trim()
   );
-}
-
-/**
- * Every different way the field could be shown, tidied. Empty for a blank field. With `headings` on, a
- * heading inside a table cell is on a line of its own.
- */
-export function visibleReadings(raw: string, headings = false): string[] {
-  const readings = new Set([tidyText(decodeEntities(raw.replace(NOT_WORDS, ' ')))]);
-  let current = raw;
-  for (let pass = 0; pass < MAX_PASSES; pass += 1) {
-    if (!/[<&]/.test(current)) break;
-    // Descriptions of pictures and hover labels are read out or shown too.
-    const { labels } = extractAttributes(current);
-    const next = [htmlToLines(current, headings), ...labels].join('\n');
-    if (next === current) break;
-    readings.add(tidyText(next));
-    current = next;
-  }
-  readings.delete('');
-  return [...readings];
-}
-
-/** The field as it is normally shown: tags gone, entities decoded, spaces tidy. */
-export function visibleText(raw: string): string {
-  return tidyText(htmlToLines(raw));
 }

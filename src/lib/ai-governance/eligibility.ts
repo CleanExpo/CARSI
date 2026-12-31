@@ -4,8 +4,7 @@
  */
 
 import {
-  matchesOriginalOnly,
-  scanRelatedForStandardExcerpts,
+  scanManyForStandardExcerpts,
   scanTextForStandardExcerpt,
   type StandardExcerptHit,
 } from '@/lib/course-kit/standards-excerpt';
@@ -33,15 +32,17 @@ function firstBlockedVerdict(hits: StandardExcerptHit[]): Extract<AiEligibilityV
 function assessSubscriptionPaste(text: string, where?: string): AiEligibilityVerdict | null {
   if (text.length < MIN_SUBSCRIPTION_PASTE_LEN) return null;
   if (!STANDARDS_STORE_MARKERS.test(text)) return null;
-  // A copied passage was refused before this. A long paste from the standards store is refused too.
-  if (/\b(?:ANSI\s*\/\s*)?IICRC\s*\/?\s*S\s*-?\d{3}\b/i.test(text)) {
-    return {
-      eligible: false,
-      code: 'standards_subscription_paste',
-      reason:
-        'Long text references the IICRC standards subscription channel alongside S-standard mentions.',
-      where,
-    };
+  if (!scanTextForStandardExcerpt(text)) {
+    // Large paste referencing the standards store without cite-density still blocked.
+    if (/\b(?:ANSI\s*\/\s*)?IICRC\s*\/?\s*S\s*-?\d{3}\b/i.test(text)) {
+      return {
+        eligible: false,
+        code: 'standards_subscription_paste',
+        reason:
+          'Long text references the IICRC standards subscription channel alongside S-standard mentions.',
+        where,
+      };
+    }
   }
   return null;
 }
@@ -51,21 +52,9 @@ export function assessAiPayload(fields: AiTextField[]): AiEligibilityVerdict {
   const nonempty = fields.filter((f) => typeof f.text === 'string' && f.text.trim().length > 0);
   if (nonempty.length === 0) return { eligible: true };
 
-  // The same scanner as the course tools. A standard named in one of a person's messages counts for
-  // their others, but each message is judged on its own signs. Our own instructions and the
-  // assistant's earlier replies name standards all the time, so they are read alone and never make a
-  // person's message look like a copy. A chat sends every earlier reply again, and nobody pasted
-  // those, so they get only the original check: a wider one would lock the whole chat.
-  const ours = nonempty.filter((f) => f.role === 'system');
-  const replies = nonempty.filter((f) => f.role === 'assistant');
-  const theirs = nonempty.filter((f) => f.role !== 'system' && f.role !== 'assistant');
-  const excerptHits = [
-    ...ours.flatMap((f) => scanTextForStandardExcerpt(f.text, f.where) ?? []),
-    ...replies.flatMap((f) =>
-      matchesOriginalOnly(f.text) ? (scanTextForStandardExcerpt(f.text, f.where) ?? []) : []
-    ),
-    ...scanRelatedForStandardExcerpts(theirs, { addUp: false }),
-  ];
+  const excerptHits = scanManyForStandardExcerpts(
+    nonempty.map((f) => ({ text: f.text, where: f.where }))
+  );
   if (excerptHits.length > 0) return firstBlockedVerdict(excerptHits);
 
   for (const field of nonempty) {

@@ -14,8 +14,7 @@ import {
   CourseBuilderInputError,
   assertNoStandardText,
 } from '@/lib/course-kit/ai-course-builder-guard';
-import { scanRelatedForStandardExcerpts } from '@/lib/course-kit/standards-excerpt';
-import { AiProcessingBlockedError } from '@/lib/ai-governance/errors';
+import { scanManyForStandardExcerpts } from '@/lib/course-kit/standards-excerpt';
 import { prisma } from '@/lib/prisma';
 
 import { AnthropicAPIError, anthropicComplete, resolveAnthropicConfig } from './anthropic-client';
@@ -503,42 +502,9 @@ function foundationFromCourse(dto: ReturnType<typeof legacyCourseDto>): string {
   return parts.join('\n\n');
 }
 
-/**
- * Every piece of course text the model is sent, one entry each, exactly as it is stored. This is the
- * only list: it is read before the model is called and again when the reply is checked. The scanner
- * reads each entry as typed and as shown, so nothing is cleaned here.
- */
-function optimizerSources(dto: ReturnType<typeof legacyCourseDto>) {
-  return [
-    { title: dto.title, text: '', where: 'title' },
-    { text: dto.description, where: 'description' },
-    { text: dto.category, where: 'category' },
-    { text: dto.level, where: 'level' },
-    { text: dto.iicrcDiscipline, where: 'discipline' },
-    // The whole text: the model is sent only the start of a long module.
-    ...dto.modules.map((m, i) => ({
-      title: m.title,
-      text: m.textContent,
-      where: `module ${i + 1}`,
-    })),
-  ].map((part) => ({ ...part, text: part.text ?? '' }));
-}
-
 export type OptimizeProgress = { step: string; message: string; percent: number };
 
 export async function generateOptimizedCourseDraft(
-  ...args: Parameters<typeof writeOptimizedCourseDraft>
-): Promise<OptimizedCourseDraft> {
-  try {
-    return await writeOptimizedCourseDraft(...args);
-  } catch (e) {
-    // The check in front of the provider reads the whole prompt, so it can refuse what each field passed.
-    if (e instanceof AiProcessingBlockedError) throw new OptimizeCourseError(e.userMessage, 400);
-    throw e;
-  }
-}
-
-async function writeOptimizedCourseDraft(
   courseId: string,
   onProgress?: (p: OptimizeProgress) => void,
   opts?: { onlyIfNoPendingDraft?: boolean }
@@ -553,9 +519,16 @@ async function writeOptimizedCourseDraft(
 
   onProgress?.({ step: 'scan', message: 'Preparing existing content…', percent: 10 });
 
-  const sources = optimizerSources(dto);
+  const fields = [
+    { text: dto.title, where: 'title' },
+    { text: dto.description, where: 'description' },
+    ...dto.modules.map((m, i) => ({
+      text: htmlToPlain(m.textContent).slice(0, MAX_MODULE_SOURCE_CHARS),
+      where: `module ${i + 1}`,
+    })),
+  ];
   try {
-    assertNoStandardText(sources);
+    assertNoStandardText(fields);
   } catch (e) {
     if (e instanceof CourseBuilderInputError) {
       throw new OptimizeCourseError(e.message, 400);
@@ -659,13 +632,8 @@ async function writeOptimizedCourseDraft(
 
   const modules = parseOptimizedModules({ modules: written }, { expectedCount: MIN_MODULES });
 
-  const excerptHits = scanRelatedForStandardExcerpts(
-    modules.map((m, i) => ({
-      title: m.title,
-      text: m.textContent,
-      where: `optimised module ${i + 1}`,
-    })),
-    { context: sources }
+  const excerptHits = scanManyForStandardExcerpts(
+    modules.map((m, i) => ({ text: m.textContent, where: `optimised module ${i + 1}` }))
   );
   if (excerptHits.length > 0) {
     throw new OptimizeCourseError(

@@ -27,8 +27,6 @@ export type AiTextField = {
   /** Locator for logs/tests (e.g. user_message, system, course_outline). */
   where?: string;
   sourceClass?: AiContentSourceClass;
-  /** 'system' marks CARSI's own instructions to the model. */
-  role?: 'system' | 'user' | 'assistant';
 };
 
 export type AiEligibilityVerdict =

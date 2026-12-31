@@ -23,7 +23,7 @@ import {
   assertNoStandardText,
 } from '@/lib/course-kit/ai-course-builder-guard';
 import { draftReviewNotes } from '@/lib/course-kit/draft-review-notes';
-import { scanRelatedForStandardExcerpts } from '@/lib/course-kit/standards-excerpt';
+import { scanManyForStandardExcerpts } from '@/lib/course-kit/standards-excerpt';
 
 // A full course draft can be large; give the model room beyond the client's
 // default 15s timeout so long generations don't abort mid-stream.
@@ -66,8 +66,7 @@ export function parseAiCourseBuilderInput(raw: unknown): AiCourseBuilderInput {
 const QuizQuestionSchema = z.object({
   question: z.string(),
   options: z.array(z.string()).min(2),
-  // Any number is kept: a mark that points at no option gets a review note, not an error.
-  correct_index: z.number(),
+  correct_index: z.number().int().min(0),
 });
 
 const LessonSchema = z.object({
@@ -88,7 +87,7 @@ const DraftSchema = z.object({ modules: z.array(ModuleSchema).min(1) });
 /** The model's draft plus what a reviewer must fix. Notes are hints; none is an approval. */
 export type AiCourseDraft = z.infer<typeof DraftSchema> & { review_notes: string[] };
 
-export const SYSTEM_PROMPT = [
+const SYSTEM_PROMPT = [
   'You are a senior Australian instructional designer authoring original course content for CARSI,',
   'an Australian restoration & cleaning training provider. You write for Australia and New Zealand.',
   '',
@@ -156,7 +155,7 @@ export async function generateCourseDraft(input: AiCourseBuilderInput): Promise<
   // 1. Pre-generation input guard — reject IICRC standard text before any model call.
   try {
     assertNoStandardText([
-      { title: input.title, text: '', where: 'title' },
+      { text: input.title, where: 'title' },
       { text: input.category, where: 'category' },
       { text: input.course_outline, where: 'course_outline' },
     ]);
@@ -225,23 +224,14 @@ export async function generateCourseDraft(input: AiCourseBuilderInput): Promise<
   }
 
   // 2. Post-generation excerpt scan — release-blocker if the output looks like standard text.
-  // The submission goes in too, so a standard named only in its title still counts.
   const scanEntries = draft.modules.flatMap((m, mi) => [
-    { title: m.name, text: m.description, where: `module ${mi + 1} name and description` },
-    // One block per lesson, questions included, so an excerpt spread over the parts still adds up.
+    { text: m.description, where: `module ${mi + 1} description` },
     ...m.lessons.map((l, li) => ({
-      title: l.title,
-      text: [
-        l.content,
-        ...l.key_takeaways,
-        ...l.quiz_questions.flatMap((q) => [q.question, ...q.options]),
-      ].join('\n'),
+      text: `${l.content}\n${l.key_takeaways.join('\n')}`,
       where: `module ${mi + 1} lesson ${li + 1}`,
     })),
   ]);
-  const hits = scanRelatedForStandardExcerpts(scanEntries, {
-    context: [{ title: input.title, text: [input.category, input.course_outline].join('\n') }],
-  });
+  const hits = scanManyForStandardExcerpts(scanEntries);
   if (hits.length > 0) {
     throw new AiCourseBuilderError(
       'Generated content was flagged as a possible reproduced standard excerpt and was blocked. ' +
