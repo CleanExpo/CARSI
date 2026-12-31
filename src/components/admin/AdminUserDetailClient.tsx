@@ -87,15 +87,15 @@ function nextLesson(enrollment: AdminCourseProgressForUser): string | null {
 }
 
 /**
- * What staff can do about the IICRC report: nothing (it was sent), nothing (`decided`: the IICRC's
- * decision settles it, though no email is known to have gone), check the earlier email, or send it.
+ * What staff can do about the IICRC report: nothing (it was sent), nothing (`decided`: staff
+ * marked it sent by hand, or the IICRC has decided, though no email from here is known to have gone), check the earlier email, or send it.
  */
 function renewalSendState(
   enrollment: AdminCourseProgressForUser
 ): 'sent' | 'decided' | 'check' | 'ready' {
   if (enrollment.renewalDeliveryStatus === 'unconfirmed') return 'check';
   if (enrollment.renewalDeliveryStatus === 'sent') return 'sent';
-  if (['approved', 'completed'].includes(enrollment.renewalStatus ?? '')) return 'decided';
+  if (['sent', 'approved', 'completed'].includes(enrollment.renewalStatus ?? '')) return 'decided';
   return 'ready';
 }
 

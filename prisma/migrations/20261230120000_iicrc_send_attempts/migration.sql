@@ -5,6 +5,8 @@
 -- To undo the guard, for example so an older release can retry failed reports after a rollback:
 --   DROP TRIGGER "keep_iicrc_send_settled" ON "lms_iicrc_cec_submissions";
 --   DROP FUNCTION "keep_iicrc_send_settled"();
+--   DROP TRIGGER "keep_iicrc_send_marker" ON "lms_iicrc_cec_submissions";
+--   DROP FUNCTION "keep_iicrc_send_marker"();
 -- Leave the columns: they hold which reports may already have gone.
 ALTER TABLE "lms_iicrc_cec_submissions"
   ADD COLUMN IF NOT EXISTS "attempt_id" UUID,
@@ -12,6 +14,22 @@ ALTER TABLE "lms_iicrc_cec_submissions"
   ADD COLUMN IF NOT EXISTS "tracked_at" TIMESTAMPTZ(6);
 
 ALTER TABLE "lms_iicrc_cec_communications" ADD COLUMN IF NOT EXISTS "reported" JSONB;
+
+-- Older code dates each write but leaves tracked_at as it was. Clear it then, so its write is never
+-- taken for ours, even in the same millisecond. Triggers run in name order, so this one goes first.
+CREATE OR REPLACE FUNCTION "keep_iicrc_send_marker"() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  NEW."tracked_at" := NULL;
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS "keep_iicrc_send_marker" ON "lms_iicrc_cec_submissions";
+CREATE TRIGGER "keep_iicrc_send_marker"
+  BEFORE UPDATE OF "updated_at" ON "lms_iicrc_cec_submissions"
+  FOR EACH ROW
+  WHEN (NEW."tracked_at" IS NOT DISTINCT FROM OLD."tracked_at")
+  EXECUTE FUNCTION "keep_iicrc_send_marker"();
 
 -- Older code does not know "unconfirmed", never writes tracked_at, and can be part-way through a send
 -- while a release is going out or after one is rolled back. To send, it first marks the row "pending"

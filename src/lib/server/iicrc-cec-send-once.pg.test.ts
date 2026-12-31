@@ -446,7 +446,7 @@ describe.runIf(TARGET.runnable)('IICRC submission is sent once (real PostgreSQL)
     finish[0]({ sent: true, messageId: 'm1' });
     await first;
     await db.query(
-      "UPDATE lms_iicrc_cec_submissions SET status = 'failed', updated_at = tracked_at WHERE enrollment_id = $1",
+      "UPDATE lms_iicrc_cec_submissions SET status = 'failed', updated_at = tracked_at + interval '1 millisecond', tracked_at = tracked_at + interval '1 millisecond' WHERE enrollment_id = $1",
       [ids.enrolment]
     );
     expect((await retry()).status).toBe('sent');
@@ -757,6 +757,19 @@ describe.runIf(TARGET.runnable)('IICRC submission is sent once (real PostgreSQL)
         );
       }
     };
+
+    it('an older write in the same millisecond as ours is still known as theirs', async () => {
+      await unclear();
+      await db.query(
+        'UPDATE lms_iicrc_cec_submissions SET updated_at = updated_at WHERE enrollment_id = $1',
+        [ids.enrolment]
+      );
+      const { rows } = await db.query(
+        'SELECT tracked_at FROM lms_iicrc_cec_submissions WHERE enrollment_id = $1',
+        [ids.enrolment]
+      );
+      expect(rows[0].tracked_at).toBeNull();
+    });
 
     it('an older server cannot retry a report that failed or was tried before', async () => {
       // Its own failure, one of ours, and one left half-way with its text written.

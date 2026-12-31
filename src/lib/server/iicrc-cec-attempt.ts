@@ -9,6 +9,7 @@ import {
   NO_ATTEMPT,
   SEND_EVIDENCE,
   trackedNow,
+  DETAILS_CHANGED,
   UNTRACKED,
 } from '@/lib/server/iicrc-cec-delivery-state';
 import {
@@ -245,8 +246,6 @@ export async function claimSend(
 
 /** Staff can answer for an email only well after this, so an email this late might be a second one. */
 const HAND_OVER_WITHIN_MS = 30_000;
-
-export const DETAILS_CHANGED = 'details_changed';
 
 /**
  * Why a claimed send must not go now, or null when it may. It must be handed over by `notAfter`.

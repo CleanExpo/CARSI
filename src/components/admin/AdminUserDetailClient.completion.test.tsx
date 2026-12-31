@@ -130,4 +130,17 @@ describe('AdminUserDetailClient completion display (GP-769)', () => {
       .at(-1)!.parentElement!;
     expect(pack.textContent).toBe(`Synthetic Course${label}`);
   });
+
+  it.each(['skipped', 'failed'])(
+    'a report staff marked "Sent" by hand is not offered again when its email %s',
+    (delivery) => {
+      render('completed', {
+        renewalSubmissionId: 's1',
+        renewalStatus: 'sent',
+        renewalDeliveryStatus: delivery,
+      });
+      expect(container.textContent).not.toContain('CEC course ready');
+      expect(container.textContent).not.toMatch(/Send CEC|Send IICRC/);
+    }
+  );
 });

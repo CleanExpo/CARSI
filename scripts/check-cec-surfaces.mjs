@@ -129,7 +129,6 @@ const ACCESSOR_ALLOWLIST = [
   // marketing surfaces — the admin "N CEC" badge itself derives from the resolved value.
   'src/lib/admin/admin-courses-service.ts',            // courseToAdminDto — raw beside resolvedCecHours
   'src/components/admin/courses/CourseEditorForm.tsx', // editor prefill of the raw stored value
-  'app/api/admin/iicrc-cec-submissions/route.ts',      // admin submission override input
 ];
 
 function inScope(f) {

@@ -16,9 +16,18 @@ export const NO_ATTEMPT = 'none';
 /** Starts the name of a send the older code made, which has no message of its own. */
 export const UNTRACKED = 'untracked-';
 
-/** Every write of a submission's delivery state carries this, to show the row is tracked. */
+/** A send was stopped because the learner's details changed after it was claimed. */
+export const DETAILS_CHANGED = 'details_changed';
+
+let lastTracked = 0;
+
+/**
+ * Every write of a submission's delivery state carries this, to show the row is tracked. No two are
+ * the same, because the database takes a write that leaves the mark as it was for the older code's.
+ */
 export const trackedNow = () => {
-  const now = new Date();
+  lastTracked = Math.max(Date.now(), lastTracked + 1);
+  const now = new Date(lastTracked);
   return { updatedAt: now, trackedAt: now };
 };
 

@@ -4,6 +4,7 @@ import type { Prisma } from '@/generated/prisma/client';
 import { prisma } from '@/lib/prisma';
 import { resolveCourseCredit } from '@/lib/server/course-cec-hours';
 import { deliveryView, SEND_EVIDENCE } from '@/lib/server/iicrc-cec-delivery-state';
+import { shownFailure } from '@/lib/server/iicrc-cec-failure-message';
 import type {
   CommunicationDirection,
   CommunicationKind,
@@ -168,7 +169,7 @@ function mapCommunication(row: {
     html_body: row.htmlBody,
     delivery_status: row.deliveryStatus as DeliveryStatus,
     provider_message_id: row.providerMessageId,
-    failure_reason: row.failureReason,
+    failure_reason: shownFailure(row.failureReason),
     sent_at: row.sentAt?.toISOString() ?? null,
     received_at: row.receivedAt?.toISOString() ?? null,
     created_at: row.createdAt.toISOString(),
@@ -247,7 +248,7 @@ export async function getRenewalSubmissionDetail(
     email_html_body: row.emailHtmlBody,
     cc_emails: parseEmailList(row.ccEmails),
     sent_at: row.sentAt?.toISOString() ?? null,
-    failure_reason: row.failureReason,
+    failure_reason: shownFailure(row.failureReason),
     provider_message_id: row.providerMessageId,
     created_at: row.createdAt.toISOString(),
     updated_at: row.updatedAt.toISOString(),
@@ -303,7 +304,7 @@ export async function listRenewalSubmissionsForStudent(
     email_html_body: row.emailHtmlBody,
     cc_emails: parseEmailList(row.ccEmails),
     sent_at: row.sentAt?.toISOString() ?? null,
-    failure_reason: row.failureReason,
+    failure_reason: shownFailure(row.failureReason),
     provider_message_id: row.providerMessageId,
     created_at: row.createdAt.toISOString(),
     updated_at: row.updatedAt.toISOString(),
