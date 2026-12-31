@@ -4,7 +4,7 @@ CARSI · Timber Floor Assessment and Restoration · Lesson 2.2
 
 Fill this in before you set the drying plan.
 
-- [ ] Before anything is cut, drilled, lifted, moved or removed: old coverings, sheet underlay and adhesive assessed for asbestos by
+- [ ] Before anything is cut, drilled, lifted, moved or removed: power confirmed off; cables and pipes found and isolated; old coverings, sheet underlay and adhesive cleared of asbestos by
 - [ ] Product: solid / engineered (wear layer mm) / parquet
 - [ ] Fixing: nailed / glued / floating; underlay type
 - [ ] Base: suspended timber subfloor / slab-on-ground

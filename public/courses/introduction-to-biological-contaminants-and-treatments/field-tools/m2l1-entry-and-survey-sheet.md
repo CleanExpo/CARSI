@@ -23,7 +23,7 @@ The standby person does not go in to attempt a rescue.
 
 ## Survey: clean to dirty, high to low, outside to inside
 
-| Spot | See | Smell | Meter reading (no pins before the asbestos result) | Visible size (m) | Survey size: add 0.5 m on each open side (m) |
+| Spot | See | Smell | Meter reading (no pins until cleared of asbestos) | Visible size (m) | Survey size: add 0.5 m on each open side (m) |
 | --- | --- | --- | --- | --- | --- |
 | | | | | | |
 | | | | | | |

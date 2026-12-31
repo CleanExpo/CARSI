@@ -23,7 +23,7 @@ One sheet for the whole building envelope.
 |---|---|---|
 | 1. Source stopped by the right trade | | |
 | 2. Layers opened, cleaned, accounted for | | |
-| 3. Every framing point at agreed target ____ %, dry reference ____ %, read again after any machines have been off | | |
+| 3. Every framing point at agreed target ____ %, dry reference ____ %, read again after the machines have been off for the time in the drying plan | | |
 | 4. Concrete passed the agreed test | | |
 | 5. Weather skin restored by the builder | | |
 

@@ -21,10 +21,10 @@ Use it when a point falls by less than 0.5 in 24 hours **and** is still above th
 - [ ] 2. Machines: on all night? Unplug, then check filter, hose, tank
 - [ ] 3. Room: closed, warm enough
 - [ ] 4. Air: in ____ g/kg, out ____ g/kg. Is the outlet clearly lower?
-- [ ] 5. Building: hidden wet material, or new water (keep out until an electrician says it is safe, then plumber)
+- [ ] 5. Building: hidden wet material, or new water (call the plumber; keep out until an electrician says it is safe)
 
 g/kg = 621.97 × e ÷ (1013 − e), where e is vapour pressure in hPa
 
 Cause found: ________  **One** thing changed: ________
 
-New opening needed: asbestos [ ]  electrical [ ]  change approved [ ]
+New opening needed: asbestos [ ]  electrical [ ]  pipes [ ]  bracing [ ]  change approved [ ]

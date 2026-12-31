@@ -69,7 +69,7 @@
           ],
           "correctIndex": 0,
           "points": 1,
-          "explanation": "SafeWork NSW: if the underlying water, moisture or ventilation problem is not fixed, the mould problem will return. The asbestos result comes first, and containment goes up before a mouldy wall is opened."
+          "explanation": "SafeWork NSW: if the underlying water, moisture or ventilation problem is not fixed, the mould problem will return. The wall is cleared of asbestos first, and containment goes up before a mouldy wall is opened."
         },
         {
           "questionText": "A 17.28 m³ containment has a scrubber delivering 400 m³/h. About how many air changes per hour is that?",
@@ -174,7 +174,7 @@
           ],
           "correctIndex": 3,
           "points": 1,
-          "explanation": "SafeWork NSW advises discarding porous materials that cannot readily be cleaned, have been wet for more than 48 hours or show visible growth. Before it is touched: power confirmed off, asbestos result in hand, containment up."
+          "explanation": "SafeWork NSW advises discarding porous materials that cannot readily be cleaned, have been wet for more than 48 hours or show visible growth. Before it is touched: power confirmed off, material cleared of asbestos, containment up."
         },
         {
           "questionText": "Why does running air movers across visible growth before containment cause callbacks?",
@@ -537,7 +537,7 @@
           ],
           "correctIndex": 3,
           "points": 1,
-          "explanation": "SafeWork NSW advises discarding porous materials wet for more than 48 hours or with visible growth. Before it is touched: power confirmed off, asbestos result in hand, containment up."
+          "explanation": "SafeWork NSW advises discarding porous materials wet for more than 48 hours or with visible growth. Before it is touched: power confirmed off, material cleared of asbestos, containment up."
         },
         {
           "questionText": "Which is a common reason mould appears in a clean room after a job?",

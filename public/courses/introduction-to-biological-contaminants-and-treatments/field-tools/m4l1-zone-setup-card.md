@@ -10,7 +10,7 @@
 1. [ ] People and pets out of the area. Access closed. Then every worker puts full gear on before going into the affected room.
 2. [ ] Look first: is the air conditioner, its controller, any switch, wiring, wall or floor near them wet, or are you not sure? If so, do not touch, keep clear and call a licensed electrician. All dry: off at the controller. Openings sealed. Unit not opened.
 3. [ ] Sheeting floor to ceiling, edges taped.
-4. [ ] Power to the wall confirmed off by a licensed electrician, asbestos result in hand, pipes found. Then dust control: light mist or H-class vacuum. No dry sweeping, household vacuum or compressed air.
+4. [ ] Power to the wall confirmed off by a licensed electrician, material cleared of asbestos, pipes found. Then dust control: light mist or H-class vacuum. No dry sweeping, household vacuum or compressed air.
 5. [ ] Bags and wipes inside the work zone. Double bag.
 6. [ ] Place to clean the tools.
 7. [ ] Gear check: every worker still in full gear before removal starts.

@@ -6,7 +6,7 @@ Australian-produced, with New Zealand differences. Metric units. Educational mat
 
 Job address: ______________________   Date: ____/____/______   Technician: ______________________
 
-- [ ] Before anything is cut, drilled, lifted or removed: asbestos result in hand; hidden cables and pipes found and isolated by the right trade.
+- [ ] Before anything is cut, drilled, lifted or removed: material cleared of asbestos; hidden cables and pipes found and isolated by the right trade.
 - [ ] Material to be cut, drilled or removed, and whether it is engineered stone or another CSS.
 - [ ] Engineered stone: regulator notified before work (date), or Victoria (not required).
 - [ ] Risk assessment done before work starts (Australia and New Zealand): is the processing high risk?

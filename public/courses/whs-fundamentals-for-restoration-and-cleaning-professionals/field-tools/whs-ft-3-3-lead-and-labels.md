@@ -9,7 +9,7 @@ Job address: ______________________   Date: ____/____/______   Technician: _____
 - [ ] Year the paint was likely applied; assume lead if before December 1997 or unknown, until a test says otherwise.
 - [ ] Wet or stained ceiling: a licensed electrician has made the lighting circuits safe before anyone works near it.
 - [ ] Ceiling and wall sheets checked for asbestos by a competent person: result, date.
-- [ ] Paint tested for lead (method, date, who tested). No scraping or sanding until the asbestos and lead results are both back.
+- [ ] Paint tested for lead (method, date, who tested). No scraping or sanding until the lead result is back and the sheets are cleared of asbestos.
 - [ ] Method, by a painter who can do lead paint work: containment, at least P2 respirator, wet scraping, HEPA vacuum, decontaminate before leaving; no dry sanding or high-heat stripping.
 - [ ] Is this lead-risk work? Notification and blood-lead monitoring arranged.
 - [ ] Chemicals on site listed in the register, each with a current SDS.

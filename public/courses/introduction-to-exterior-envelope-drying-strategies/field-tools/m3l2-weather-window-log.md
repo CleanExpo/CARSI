@@ -2,7 +2,7 @@
 
 CARSI · Introduction to Exterior Envelope Drying Strategies · Lesson 3.2
 
-Wall isolated by the electrician and asbestos assessed before it is opened. Read from the ground.
+Wall isolated by the electrician and cleared of asbestos before it is opened. Read from the ground.
 
 Same points, same meter settings, about the same time each day.
 

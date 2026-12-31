@@ -22,6 +22,7 @@ This is a site check, not a measurement.
 
 - [ ] Doors and drawers open. Kickers out only after asbestos is assessed and the electrician has cleared the cables behind
 - [ ] Every pocket has a way in and a way out for air
+- [ ] Old building: paint checked for lead before fine detail is cleaned
 - [ ] No air mover over visible mould or an unclean surface
 - [ ] Corner temperature compared with the room dew point
 

@@ -5,7 +5,7 @@
 
 ## 1. Hazard walk
 
-**Asbestos before you cut, lift, scrape, sand or sample (check vinyl, underlay and adhesive under carpet too):** in Australia, assume asbestos may be present in any building built or renovated before 31 December 2003, when the national ban took effect; buildings built or renovated before 1990 are the most likely to contain it. In New Zealand, any building built or renovated before 2000 could contain asbestos (WorkSafe NZ).
+**Asbestos: do not cut, lift, scrape or sand until a competent person has assessed the material and it is cleared (check vinyl, underlay and adhesive under carpet too). Do not sample it yourself.** In Australia, assume asbestos may be present in any building built or renovated before 31 December 2003, when the national ban took effect; buildings built or renovated before 1990 are the most likely to contain it. In New Zealand, any building built or renovated before 2000 could contain asbestos (WorkSafe NZ).
 
 | Hazard | Found? | Where | Control (highest practicable rung) |
 | --- | --- | --- | --- |

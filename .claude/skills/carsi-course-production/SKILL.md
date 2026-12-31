@@ -158,6 +158,13 @@ wordings that were wrong before; add to it when a new one is found.
   and a sharps container. Pins and staples in furniture are a separate line.
 - **Before anything is cut, drilled, lifted, moved or removed:** asbestos assessed. Before high risk construction work
   starts: its method statement ready.
+- **Stops come before the step, in this order:** (1) stay out, and keep others out, until an electrician confirms the
+  power is off and it is safe to enter; (2) ceiling, floor and structure checked; (3) the material cleared of asbestos
+  and, where it matters, lead, not just "results back"; (4) hidden cables and pipes found and isolated by the right
+  trade; (5) dirty water and mould contained, protection on; (6) only then use meter pins, lift, cut, drill or remove.
+  Use the parts a passage needs. Judge every lesson, question, card and diagram alone, because a learner may see only
+  that one.
+- **Gear comes off last:** clean tools and seal bags with protection on, then take the gear off.
 - **New Zealand, possible fall of 5 m or more:** WorkSafe told at least 24 hours before the work starts. Record the
   kind of work, the time notified, the earliest start and any exclusion relied on.
 - **Mould and time:** 48 hours or more, or any growth, stops the job. Tell the household only what was seen.

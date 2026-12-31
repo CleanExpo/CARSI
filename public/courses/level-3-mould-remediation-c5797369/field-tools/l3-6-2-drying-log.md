@@ -6,7 +6,7 @@ Australian-produced, covering Australia and New Zealand. Metric units. Use on si
 
 Job address: ______________________   Date: ____/____/______   Supervisor: ______________________
 
-- [ ] Before any reading: power to wet walls confirmed off by a licensed electrician. No pins until the asbestos result is in hand. Moisture map: numbered points on a plan. Same points every day.
+- [ ] Before any reading: power to wet walls confirmed off by a licensed electrician. No pins until the material is cleared of asbestos. Moisture map: numbered points on a plan. Same points every day.
 - [ ] Dry reference for each material: location, material, meter and setting.
 - [ ] Daily readings at every point, with date and 24-hour time.
 - [ ] Temperature, RH and dew point: inside the zone, outside the zone, outdoors.

@@ -133,8 +133,14 @@ const units: Unit[] = [
 
 /**
  * `learnersOnly` leaves out the evidence ledgers, which quote what a regulator says and are never shown
- * to a learner. `needs`, when given, must appear in every unit that `finds` matches. Without it, any match fails. */
-const RULES: { rule: string; finds: RegExp; needs?: RegExp; learnersOnly?: boolean }[] = [
+ * to a learner. `ofFile` keeps a rule to diagrams and cards, which are read alone. `needs`, when given, must appear in every unit that `finds` matches. Without it, any match fails. */
+const RULES: {
+  rule: string;
+  finds: RegExp;
+  needs?: RegExp;
+  learnersOnly?: boolean;
+  ofFile?: RegExp;
+}[] = [
   {
     rule: 'a shock never sends the reader to the switchboard without every condition',
     // Each condition can come anywhere in the same piece of text, in any order.
@@ -149,6 +155,24 @@ const RULES: { rule: string; finds: RegExp; needs?: RegExp; learnersOnly?: boole
     finds: /open the hinged door|(use|switches on) the front of (the|a) (switch)?board/i,
     needs: /hear thunder or see lightning, or a storm is close, stay away from the switchboard/i,
     learnersOnly: true,
+  },
+  // Order: a stop that comes after the step it should prevent does not protect anyone.
+  {
+    rule: 'water that got in earlier is ruled out before the switchboard is opened, not after',
+    finds: /(open the hinged door|front of (the|a) (switch)?board).*may have (got|been|reached)/i,
+  },
+  {
+    rule: 'work starts when the material is clear of asbestos, not when a result arrives',
+    finds:
+      /asbestos( and lead)? (test )?results? (is |are )?(in hand|back|in)\b[^.]{0,80}\b(cut|sand|remov|lift|drill|open|strip)/i,
+    learnersOnly: true,
+  },
+  {
+    rule: 'a passage that removes a lining or a floor covering also names asbestos',
+    finds:
+      /\b(remove|cut out|strip)\b[^.]{0,30}\b(plasterboard|linings?|sheet|carpet|vinyl|underlay)\b/i,
+    needs: /asbestos/i,
+    ofFile: /(diagrams\/.*\.svg|field-tools\/.*\.md)$/,
   },
   {
     rule: 'a tripped RCD or breaker is left off from the first trip',
@@ -260,9 +284,10 @@ describe('safety rules repeated across courses', () => {
     }
   });
 
-  it.each(RULES)('$rule', ({ finds, needs, learnersOnly }) => {
+  it.each(RULES)('$rule', ({ finds, needs, learnersOnly, ofFile }) => {
     const wrong = units
       .filter((u) => !(learnersOnly && u.where.includes('evidence-ledger.jsonl')))
+      .filter((u) => !ofFile || ofFile.test(u.where))
       .map((u) => ({ where: u.where, text: withoutAllowed(u) }))
       .filter((u) => finds.test(u.text) && !needs?.test(u.text));
     expect(wrong.map((u) => `${u.where} | ${finds.exec(u.text)?.[0]}`)).toEqual([]);

@@ -11,7 +11,7 @@ Complete after the hold stage.
 - [ ] Structure: fixings, framing, slab, termite findings
 - [ ] Outcome: restore / part-replace / replace, and why
 - [ ] Areas in m² for each outcome
-- [ ] Before sanding: asbestos and lead results for old coverings, adhesive and coatings; dust controls
+- [ ] Before sanding: old coverings, adhesive and coatings confirmed clear of asbestos and lead; dust controls
 
 Job: ______________________  Date: ____________  Technician: ____________________
 

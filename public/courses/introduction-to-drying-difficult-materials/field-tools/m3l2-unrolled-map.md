@@ -13,7 +13,7 @@ Sketch the shape flat on the back. Number every point.
 - Rows: height ÷ 0.6, round up, add 1 = ____
 - Grid points ____ + trouble spots ____ + dry references ____ = ____
 
-- [ ] Asbestos assessed before anything is pierced, meter pins included
+- [ ] Surface cleared of asbestos, and hidden cables and pipes found, before anything is pierced, meter pins included
 
 Meter: ________  Setting: ________  Depth: ____ mm
 

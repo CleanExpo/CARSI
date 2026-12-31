@@ -85,8 +85,9 @@ Derived (IEA-144): indoors **19.1 g/kg** (dew point 24.3 °C); outdoors **19.7 g
 order of work. **Recommendations:** licensed electrician before any power; licensed asbestos
 assessor or competent person for the eave lining before work near it; builder or structural
 engineer for the deck and stairs; vet for the dog today; people stay out of the flooded areas and
-keep children and animals away until cleaned (IEA-140); then, with the
-asbestos result for wall linings and floor coverings in hand, a restoration contractor removes
+keep children and animals away until cleaned (IEA-140); then, once
+wall linings and floor coverings are cleared of asbestos (a licensed removalist takes out any that
+is found), a restoration contractor removes
 contaminated materials and dries the building. No water blasters on silt (IEA-141).
 
 ## 4. Plausible competing causes

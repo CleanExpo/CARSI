@@ -84,7 +84,7 @@ a licensed asbestos assessor or competent person; if confirmed non-friable, 14.4
 10 m², so a class B (or class A) removalist does it in Queensland (IEA-187, IEA-188); (2) no dry
 grinding or dry sanding restarts until controls are in place; (3) the PCBU engages an occupational
 hygienist for worker exposure monitoring (IEA-204; the AIOH is the Australian peak body, IEA-094);
-(4) nobody moves the dust or works in the ceiling void until the asbestos result is in hand and any
+(4) nobody moves the dust or works in the ceiling void until the asbestos results are known and any
 asbestos is removed and cleared, then seal the void and isolate the shared return before work
 resumes; (5) only then is the pharmacy cleaned with methods that do not re-suspend dust, and its staff are told to see a doctor about
 symptoms.
