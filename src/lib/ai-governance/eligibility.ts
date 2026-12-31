@@ -33,17 +33,15 @@ function firstBlockedVerdict(hits: StandardExcerptHit[]): Extract<AiEligibilityV
 function assessSubscriptionPaste(text: string, where?: string): AiEligibilityVerdict | null {
   if (text.length < MIN_SUBSCRIPTION_PASTE_LEN) return null;
   if (!STANDARDS_STORE_MARKERS.test(text)) return null;
-  if (!scanTextForStandardExcerpt(text)) {
-    // Large paste referencing the standards store without cite-density still blocked.
-    if (/\b(?:ANSI\s*\/\s*)?IICRC\s*\/?\s*S\s*-?\d{3}\b/i.test(text)) {
-      return {
-        eligible: false,
-        code: 'standards_subscription_paste',
-        reason:
-          'Long text references the IICRC standards subscription channel alongside S-standard mentions.',
-        where,
-      };
-    }
+  // A copied passage was refused before this. A long paste from the standards store is refused too.
+  if (/\b(?:ANSI\s*\/\s*)?IICRC\s*\/?\s*S\s*-?\d{3}\b/i.test(text)) {
+    return {
+      eligible: false,
+      code: 'standards_subscription_paste',
+      reason:
+        'Long text references the IICRC standards subscription channel alongside S-standard mentions.',
+      where,
+    };
   }
   return null;
 }

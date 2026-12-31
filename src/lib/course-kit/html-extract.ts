@@ -192,6 +192,12 @@ function dropBetween(html: string, open: RegExp, close: (opened: string) => stri
   return out + html.slice(from);
 }
 
+/** How many columns or rows a cell covers, kept small because the page author chooses it. */
+function span(tag: Tag, name: string): number {
+  const value = Number(tag.attributes.find((a) => a.name === name)?.value);
+  return Number.isInteger(value) && value > 1 ? Math.min(value, 50) : 1;
+}
+
 /**
  * The words a browser shows, with `gap` wherever a block of text ends. Entities are decoded once.
  * `cellGap`, when given, goes between the cells of a table row, and a row stays on one line.
@@ -204,6 +210,22 @@ function shownText(html: string, gap: string, cellGap?: string, headings = false
   let text = '';
   let from = 0;
   let inCell = false;
+  // A cell that spans rows or columns keeps its place, so later cells stay in their own column.
+  let column = 0;
+  let width = 1;
+  let covered: number[] = [];
+  const openCell = (tag: Tag): string => {
+    let skipped = '';
+    for (; covered[column] > 0; column += 1) {
+      covered[column] -= 1;
+      skipped += cellGap;
+    }
+    width = span(tag, 'colspan');
+    const rows = span(tag, 'rowspan');
+    for (let i = 0; i < width; i += 1) covered[column + i] = rows - 1;
+    column += width;
+    return skipped;
+  };
   const between = (tag: Tag): string => {
     if (INLINE_TAGS.has(tag.name)) return '';
     if (cellGap === undefined) return gap;
@@ -211,9 +233,15 @@ function shownText(html: string, gap: string, cellGap?: string, headings = false
     if (isCell || tag.name === 'tr' || tag.name === 'table') {
       const ends = source[tag.start + 1] === '/';
       // `</td>` may be left out, so a new cell ends the one before it.
-      const endsCell = isCell && (ends || inCell);
+      const closing = isCell && (ends || inCell) ? cellGap.repeat(width) : '';
       inCell = isCell && !ends;
-      return endsCell ? cellGap : isCell ? ' ' : gap;
+      if (inCell) return `${closing} ${openCell(tag)}`;
+      if (tag.name === 'table') covered = [];
+      if (tag.name === 'tr' && !ends) {
+        covered = covered.map((rows, i) => (i >= column && rows > 0 ? rows - 1 : rows));
+        column = 0;
+      }
+      return isCell ? closing : gap;
     }
     return inCell && !(headings && /^h[1-6]$/.test(tag.name)) ? ' ' : gap;
   };

@@ -4,10 +4,14 @@
  * Each check answers a fault the December 2026 quiz check or lesson corrections found in real CARSI
  * courses. They are hints for the reviewer, never a pass: an empty list is not an approval.
  */
-import { IICRC_CODE_ALT } from '../iicrc-codes';
+import { IICRC_CODES, ORDINARY_WORD_CODES } from '../iicrc-codes';
 import { visibleText } from './visible-text';
 
-const DISCIPLINE_CODE = new RegExp(`\\b(?:${IICRC_CODE_ALT})\\b`);
+/** A code that is also an everyday abbreviation counts only beside the IICRC's name. */
+const DISCIPLINE_CODE = new RegExp(
+  `\\b(?:${IICRC_CODES.filter((c) => !ORDINARY_WORD_CODES.has(c)).join('|')})\\b|` +
+    `\\bIICRC\\b[^.]{0,40}\\b(?:${[...ORDINARY_WORD_CODES].join('|')})\\b`
+);
 
 export interface ReviewableQuestion {
   question: string;
@@ -52,8 +56,8 @@ export function hasUsableAnswer(q: ReviewableQuestion): boolean {
 }
 
 function rightAnswerIsLongest(q: ReviewableQuestion): boolean {
-  const right = q.options[q.correct_index]?.trim().length ?? 0;
-  return q.options.every((o, i) => i === q.correct_index || o.trim().length < right);
+  const right = visibleText(q.options[q.correct_index] ?? '').length;
+  return q.options.every((o, i) => i === q.correct_index || visibleText(o).length < right);
 }
 
 /**

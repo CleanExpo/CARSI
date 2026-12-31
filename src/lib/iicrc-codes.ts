@@ -5,13 +5,16 @@
  */
 import data from '../../data/iicrc-codes.json';
 
-type Entry = { code: string };
+type Entry = { code: string; ordinaryWord?: string };
 
-export const IICRC_CODES: readonly string[] = [
-  ...data.certifications,
-  ...data.designations,
-  ...data.former,
-].map((e: Entry) => e.code);
+const ENTRIES: Entry[] = [...data.certifications, ...data.designations, ...data.former];
+
+export const IICRC_CODES: readonly string[] = ENTRIES.map((e) => e.code);
+
+/** Codes that are also an everyday word or abbreviation, such as RFI, request for information. */
+export const ORDINARY_WORD_CODES: ReadonlySet<string> = new Set(
+  ENTRIES.filter((e) => e.ordinaryWord).map((e) => e.code)
+);
 
 /** Regex alternation of every code (use inside \b(?:...)\b). */
 export const IICRC_CODE_ALT = IICRC_CODES.join('|');

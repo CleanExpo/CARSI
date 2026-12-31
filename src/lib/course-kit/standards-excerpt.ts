@@ -239,7 +239,9 @@ function columnNumbers(text: string): number {
 function countClauses(text: string): number {
   const found = text.replace(VERSIONS, ' ; ').match(CLAUSE) ?? [];
   const years = found.flatMap((n) => SHORT_DATE.exec(n)?.[1] ?? []);
-  const dates = years.filter((y) => years.indexOf(y) !== years.lastIndexOf(y)).length;
+  const times = new Map<string, number>();
+  for (const year of years) times.set(year, (times.get(year) ?? 0) + 1);
+  const dates = years.filter((year) => (times.get(year) ?? 0) > 1).length;
   return found.length - dates;
 }
 

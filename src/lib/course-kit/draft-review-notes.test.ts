@@ -142,6 +142,24 @@ describe('draftReviewNotes', () => {
     );
   });
 
+  it('leaves an everyday abbreviation alone unless it is beside the IICRC name', () => {
+    const notes = (c: string) => draftReviewNotes(draft(even, `NZ too. ${c}`)).join('\n');
+    expect(notes('Send a request for information (RFI) to the insurer.')).not.toContain(
+      'discipline code'
+    );
+    expect(notes('The IICRC also has its own RFI.')).toContain('discipline code');
+  });
+
+  it('measures an option as it is shown, not by its hidden spaces', () => {
+    const padded = even.map((q) => ({
+      ...q,
+      options: q.options.map((o, i) =>
+        i === q.correct_index ? 'The longest answer of them all' : `${o}${' '.repeat(40)}x`
+      ),
+    }));
+    expect(draftReviewNotes(draft(padded, 'NZ too.')).join('\n')).toMatch(/longest/i);
+  });
+
   it('does not mistake an asbestos assessor for a credit claim', () => {
     expect(
       draftReviewNotes(draft(even, 'NZ too. Call a certified asbestos assessor.'))

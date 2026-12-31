@@ -306,6 +306,20 @@ const COPIED: Array<[string, Field]> = [
     },
   ],
   [
+    'a table whose first cell spans the rows',
+    {
+      title: SHORT,
+      body: `<p>${FILL}</p><table><tr><th>Topic</th><th>Section</th></tr><tr><td rowspan="3">Drying</td><td>4.1</td></tr><tr><td>4.2</td></tr><tr><td>4.3</td></tr></table>`,
+    },
+  ],
+  [
+    'a table whose heading spans columns',
+    {
+      title: SHORT,
+      body: `<p>${FILL}</p><table><tr><th colspan="2">Topic</th><th>Section</th></tr><tr><td>A</td><td>B</td><td>4.1</td></tr><tr><td>A</td><td>B</td><td>4.2</td></tr><tr><td>A</td><td>B</td><td>4.3</td></tr></table>`,
+    },
+  ],
+  [
     'the standard called a guide',
     {
       title: NAMED,
@@ -643,6 +657,11 @@ describe('one course or one chat is not one paste', () => {
   it('separate messages to a course tool are not added together', () => {
     const cite = (n: number) => `${FILL}See Section 4.${n}.`;
     expect(provider([SHORT, cite(1), cite(2), cite(3)])).toBe(false);
+  });
+
+  it('a long paste from the standards store is refused in a reply, tags or not', () => {
+    const paste = `${FILL}${FILL}From the IICRC S500 standards subscription. Section <b>4.1</b>, Section <b>4.2</b>, Section <b>4.3</b>.`;
+    expect(messages(['assistant', paste], ['user', 'Hello'])).toThrow(AiProcessingBlockedError);
   });
 
   it('a reply the live site refuses today is still refused', () => {
