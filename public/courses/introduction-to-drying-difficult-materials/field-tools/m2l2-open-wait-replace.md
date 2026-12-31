@@ -25,3 +25,5 @@ Work down in order. Always answer line 4 as well, before anything is disturbed o
 | Bracing or load | Builder or engineer | |
 
 Strip height: damage line ____ mm + 300 mm = ____ mm. Next sheet joint above: ____ mm. Builder's choice: ____ mm.
+
+Readings above the chosen height: dry [ ]  wet [ ] (wet: raise the height)

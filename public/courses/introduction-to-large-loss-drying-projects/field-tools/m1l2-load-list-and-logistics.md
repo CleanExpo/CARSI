@@ -4,6 +4,8 @@
 
 **Do not enter wet areas until a licensed electrician has isolated and confirmed the supply, solar and batteries included.**
 
+**Then a competent person checks the structure and ceilings.** Name: ____________
+
 Electrician: ____________  Confirmed at: ______  Date: ____/____/______
 
 ## Load list for the electrician

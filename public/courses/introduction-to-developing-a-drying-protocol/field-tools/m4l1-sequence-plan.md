@@ -17,7 +17,8 @@ Job: ________  Date and time: ________  Completed by: ________
 
 - Before anyone enters: look for structural damage from a dry, safe spot
 - Before 1: no wet entry
-- Before 2: no cutting, lifting or drilling
+- Before 2: no cutting, drilling, lifting, moving or removing
+- Each area to be opened also needs: cables isolated (electrician) [ ]  pipes located (plumber or gasfitter) [ ]  bracing confirmed (builder) [ ]
 - Before 3: no air movers
 - Before 4: no relining
 

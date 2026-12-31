@@ -4,6 +4,8 @@
 
 Before you test: power safe [ ]  water clean [ ]  no visible mould [ ]  dry fabric vacuumed on low suction [ ]
 
+Before any product is opened: label and SDS read [ ]  gloves and eye protection on [ ]  fresh air in [ ]  product already on the fabric known [ ] (not known: stop)
+
 Product: ____________  Label rate: ______ mL per L  Mixed: ______ mL in ______ L
 
 | Colour and hidden spot | Water, 5 min | Solution, 5 min | Patch when dry |

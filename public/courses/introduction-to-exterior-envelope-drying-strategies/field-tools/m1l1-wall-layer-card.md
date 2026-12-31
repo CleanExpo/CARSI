@@ -2,7 +2,7 @@
 
 CARSI · Introduction to Exterior Envelope Drying Strategies · Lesson 1.1
 
-One card for each different wall. Before anyone touches it: licensed electrician isolates (solar and batteries included); materials assessed for asbestos if the building is older than 31/12/2003 (Australia) or 2000 (New Zealand).
+One card for each different wall. Before anyone touches it: licensed electrician isolates (solar and batteries included); materials assessed for asbestos if the building is older than 31/12/2003 (Australia) or 2000 (New Zealand); old paint checked for lead.
 
 | Layer, outside to inside | What it is | Stops water? | Stops vapour? | Wet? |
 |---|---|---|---|---|

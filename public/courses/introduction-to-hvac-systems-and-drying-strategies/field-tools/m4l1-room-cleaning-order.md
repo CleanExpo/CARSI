@@ -11,7 +11,7 @@ Job: ________  Date and time: ________  Completed by: ________
 - [ ] 2. System off, tagged and sealed. Contaminated grille? Write it on the seal
 - [ ] 3. Soaked items that cannot be cleaned removed (asbestos assessed first)
 - [ ] 4. Surfaces washed with detergent and water
-- [ ] 5. Disinfected to the product label
+- [ ] 5. Detergent rinsed off and picked up. SDS read, fresh air in, building system still off. Then disinfected to the product label
 - [ ] 6. Drying started, on clean surfaces only
 - [ ] 7. Outside of the seals wiped. **Seals stay on**
 

@@ -196,7 +196,7 @@
       "attemptsAllowed": 3,
       "questions": [
         {
-          "questionText": "What should you do with blocked weep holes in brick veneer?",
+          "questionText": "The wall is isolated, asbestos is assessed and the water was clean. What should you do with blocked weep holes in brick veneer?",
           "options": [
             "Drill each one out wider",
             "Seal them until it dries",
@@ -458,7 +458,7 @@
           "correctIndex": 2,
           "points": 1,
           "sourceRef": "Dry the space under a raised floor",
-          "explanation": "A ground sheet goes over drained, cleaned ground. Mud under plastic stays wet and contaminated."
+          "explanation": "Nobody goes under until the space is cleared for entry. A ground sheet then goes over drained, cleaned ground. Mud under plastic stays wet and contaminated."
         },
         {
           "questionText": "Framing is dry, the slab test has passed and the cladding is back. The gutter repair is not confirmed. How do you close the job?",

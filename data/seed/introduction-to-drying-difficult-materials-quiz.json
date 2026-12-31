@@ -110,7 +110,7 @@
           "correctIndex": 0,
           "points": 1,
           "sourceRef": "Open it, wait or recommend replacement",
-          "explanation": "These are absorbent items soaked by contaminated water. If they cannot be cleaned they are disposed of, not dried in place."
+          "explanation": "These are absorbent items soaked by contaminated water. If they cannot be cleaned they are disposed of, not dried in place. Removal waits until asbestos, power, pipes and bracing are cleared."
         },
         {
           "questionText": "A lining must come off, and nobody knows whether it is bracing. What do you do?",
@@ -184,7 +184,7 @@
           "correctIndex": 3,
           "points": 1,
           "sourceRef": "Map an awkward shape so nothing is skipped",
-          "explanation": "A competent person checks the structure and decides whether it is a confined space before anyone enters."
+          "explanation": "A competent person checks the structure and decides whether it is a confined space before anyone enters. Power is isolated first. In a confined space the air is also tested and a permit issued."
         }
       ]
     },
@@ -328,7 +328,7 @@
           "correctIndex": 3,
           "points": 1,
           "sourceRef": "Dense materials: a dry face can hide a wet core",
-          "explanation": "Two open faces put the furthest point in the middle: 200 ÷ 2 = 100 mm."
+          "explanation": "Two open faces put the furthest point in the middle: 200 ÷ 2 = 100 mm. Tiles come off only after asbestos, power and pipes are cleared."
         },
         {
           "questionText": "The client wants to paint a brick wall because it looks pale and dry after a week. What evidence would settle it?",
@@ -341,7 +341,7 @@
           "correctIndex": 1,
           "points": 1,
           "sourceRef": "Dense materials: a dry face can hide a wet core",
-          "explanation": "The face dries first. Only a reading at depth shows what the core is doing."
+          "explanation": "The face dries first. Only a reading at depth shows what the core is doing. Asbestos, hidden services and silica dust are dealt with before any hole is drilled."
         },
         {
           "questionText": "A slab may contain hydronic heating pipes, and nobody on site can locate them. What happens to your drilling plan?",
@@ -406,10 +406,10 @@
           "correctIndex": 1,
           "points": 1,
           "sourceRef": "Open it, wait or recommend replacement",
-          "explanation": "BRANZ allows a strip to 300 mm above the damaged zone: 600 + 300 = 900 mm."
+          "explanation": "BRANZ allows a strip to 300 mm above the damaged zone: 600 + 300 = 900 mm. Read above that height first, in case the board is wet higher up."
         },
         {
-          "questionText": "Carved skirting in an old hall is wet and full of dirt. What do you do before aiming an air mover along it?",
+          "questionText": "Carved skirting in an old hall is wet and full of dirt. The paint has been checked and has no lead. What do you do before aiming an air mover along it?",
           "options": [
             "Double the fan speed",
             "Tape over the carving",
@@ -445,7 +445,7 @@
           "correctIndex": 3,
           "points": 1,
           "sourceRef": "Sort and handle delicate contents first",
-          "explanation": "The letters are red and contaminated. Keep them apart and tell the conservator what the water was."
+          "explanation": "The letters are red and contaminated. Put protective gear on first. Keep them apart and tell the conservator what the water was."
         },
         {
           "questionText": "A wet chair weighs 7.20 kg. Two days later it weighs 6.85 kg, and an identical dry chair weighs 6.60 kg. About how much water is left to lose?",

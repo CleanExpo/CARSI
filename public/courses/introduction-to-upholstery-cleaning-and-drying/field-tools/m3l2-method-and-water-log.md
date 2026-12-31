@@ -4,6 +4,7 @@
 
 | Question | If yes | If no |
 | --- | --- | --- |
+| Power safe, water clean, no mould, SDS read, fresh air in, product already on the fabric known, machine on an RCD? | Next line | Stop. Supervisor |
 | Does the label allow water? | Next line | Dry vacuum only. Refer to a specialist |
 | Did every colour pass both tests? | Next line | Stop. Supervisor |
 | Wool, silk, viscose or unknown? | Supervisor chooses method. No bleach, no scrubbing, no soap on wool | Next line |

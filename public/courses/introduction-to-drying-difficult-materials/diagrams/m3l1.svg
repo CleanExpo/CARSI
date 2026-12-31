@@ -46,8 +46,9 @@
 <text x="422" y="160" font-size="12" fill="#52606d">or window seat.</text>
 <rect x="408" y="228" width="176" height="84" rx="10" fill="url(#gGreen)" stroke="#0b6e4f" stroke-width="2" filter="url(#sh)"/>
 <text x="422" y="254" font-size="14" font-weight="700" fill="#1f2933">Two openings</text>
-<text x="422" y="276" font-size="12" fill="#52606d">One way in, one way</text>
-<text x="422" y="292" font-size="12" fill="#52606d">out. Kickers off.</text>
+<text x="422" y="273" font-size="12" fill="#52606d">One way in, one out.</text>
+<text x="422" y="288" font-size="12" fill="#52606d">Kickers: asbestos and</text>
+<text x="422" y="303" font-size="12" fill="#52606d">power cleared first.</text>
 <path d="M496,184 L496,226" stroke="#0b6e4f" stroke-width="2" fill="none" marker-end="url(#arrowG)"/>
 <rect x="600" y="96" width="176" height="84" rx="10" fill="url(#gWarn)" stroke="#b54708" stroke-width="2" filter="url(#sh)"/>
 <text x="614" y="122" font-size="14" font-weight="700" fill="#1f2933">Fine detail</text>

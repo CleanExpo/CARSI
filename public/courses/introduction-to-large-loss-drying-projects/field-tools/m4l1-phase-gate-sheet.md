@@ -7,7 +7,7 @@
 | Gate | Must be true | Signed | Date |
 | --- | --- | --- | --- |
 | 1. Before wet entry | Licensed electrician has isolated and confirmed, solar and batteries included. Competent person has cleared the structure | | |
-| 2. Before anything is cut, drilled, lifted, moved or removed | Asbestos assessed for everything the work will disturb. Method statement ready for any high risk construction work (Australia: safe work method statement. New Zealand: written safe method) | | |
+| 2. Before anything is cut, drilled, lifted, moved or removed | Asbestos assessed for everything the work will disturb. Cables there isolated by the electrician. Pipes located. Bracing and load confirmed by a builder or engineer. Method statement ready for any high risk construction work (Australia: safe work method statement. New Zealand: written safe method) | | |
 | 3. Before strip-out | Gate 2 signed. Source stopped. Lines and routes in place | | |
 | 4. Before drying air | Surfaces cleaned and inspected. No visible mould | | |
 | 5. Before release | Every point meets the goal after the 24-hour rest check | | |

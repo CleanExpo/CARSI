@@ -39,8 +39,8 @@
 <text x="566" y="156" font-size="12" fill="#52606d">Tensioned cables</text>
 <rect x="552" y="218" width="224" height="98" rx="10" fill="url(#gRed)" stroke="#912018" stroke-width="2" filter="url(#sh)"/>
 <text x="566" y="244" font-size="14" font-weight="700" fill="#1f2933">4. Silica dust</text>
-<text x="566" y="266" font-size="12" fill="#52606d">Capture hood on the drill</text>
-<text x="566" y="282" font-size="12" fill="#52606d">AU: M or H-class. NZ: H-class</text>
+<text x="566" y="266" font-size="12" fill="#52606d">Written risk assessment first</text>
+<text x="566" y="282" font-size="12" fill="#52606d">Drill hood: AU M or H, NZ H-class</text>
 <text x="566" y="298" font-size="12" fill="#52606d">Fit-tested respirator as well</text>
 <rect x="288" y="218" width="224" height="98" rx="10" fill="url(#gGreen)" stroke="#0b6e4f" stroke-width="2" filter="url(#sh)"/>
 <text x="302" y="244" font-size="14" font-weight="700" fill="#1f2933">5. Drill to depth</text>

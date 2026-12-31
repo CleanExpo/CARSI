@@ -42,8 +42,8 @@
 <rect x="560" y="66" width="216" height="104" rx="10" fill="url(#gGreen)" stroke="#0b6e4f" stroke-width="2" filter="url(#sh)"/>
 <text x="574" y="91" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">Release needs five lines</text>
 <text x="574" y="112" font-size="12" font-weight="400" fill="#52606d" text-anchor="start">1 Source   2 Layers</text>
-<text x="574" y="128" font-size="12" font-weight="400" fill="#52606d" text-anchor="start">3 Framing   4 Concrete</text>
-<text x="574" y="144" font-size="12" font-weight="400" fill="#52606d" text-anchor="start">5 Weather skin</text>
-<text x="24" y="334" font-size="12" font-weight="700" fill="#1f2933" text-anchor="start">Fix the ground outside first. Then give the concrete time, and test below the surface.</text>
+<text x="574" y="128" font-size="12" font-weight="400" fill="#52606d" text-anchor="start">3 Framing, read again</text>
+<text x="574" y="144" font-size="12" font-weight="400" fill="#52606d" text-anchor="start">4 Concrete   5 Weather skin</text>
+<text x="24" y="334" font-size="12" font-weight="700" fill="#1f2933" text-anchor="start">Locate buried services, then fix the ground outside. Give the concrete time, and test below the surface.</text>
 <text x="776" y="360" font-size="11" fill="#52606d" text-anchor="end">CARSI · Introduction to Exterior Envelope Drying Strategies · schematic, not to scale</text>
 </svg>

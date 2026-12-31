@@ -2,7 +2,7 @@
 
 *Introduction to Large Loss Drying Projects, field tool. Australia and New Zealand, metric units.*
 
-Work down the list. Do not skip a line. One exception: if the water valve is in a dry, safe place, the building manager closes it at once.
+Work down the list. Do not skip a line. One exception: if the water valve is in a dry, safe place, the building manager closes it at once. Until step 5 is signed, treat all water as contaminated: protective gear on before entry.
 
 | Step | Time done | Name |
 | --- | --- | --- |

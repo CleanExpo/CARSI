@@ -113,7 +113,7 @@
           "explanation": "Off at the controller stops the system. It does not make it electrically safe."
         },
         {
-          "questionText": "In what order do you deal with the vents of a mouldy work area?",
+          "questionText": "The ceiling is sound, old coatings have been assessed for asbestos and your respirator is on. In what order do you deal with the vents of a mouldy work area?",
           "options": [
             "Seal return, then supply, then fan off",
             "Seal supply, then fan off, then return",
@@ -213,13 +213,13 @@
           "options": [
             "Starting the air movers early",
             "Removing the vent seals carefully",
-            "Washing with detergent and water",
+            "Detergent wash, then clean rinse",
             "Blasting with a pressure washer"
           ],
           "correctIndex": 2,
           "points": 1,
           "sourceRef": "Clean the room and leave the system shut",
-          "explanation": "Surfaces are washed first, then disinfected. High-pressure hoses spread contaminants into the air."
+          "explanation": "Surfaces are washed and rinsed first, so products do not mix. Then they are disinfected, with fresh air coming in. High-pressure hoses spread contaminants into the air."
         },
         {
           "questionText": "What should you ask an air conditioning mechanic in New Zealand for?",
@@ -409,7 +409,7 @@
           "explanation": "It passes the four questions, and gentle warmth is a drying reason. BRANZ gives about 20 °C as a useful level."
         },
         {
-          "questionText": "Vapour pressure in a closed room reads 15.0, 12.8 and then 14.9 hPa. A new gap shows in the plastic over a ceiling vent. What is your first move?",
+          "questionText": "Vapour pressure in a closed room reads 15.0, 12.8 and then 14.9 hPa. A new gap shows in the plastic over a ceiling vent. The ceiling is sound and no mould shows. What is your first move?",
           "options": [
             "Add two more machines straight away",
             "Move the sensor under the vent",

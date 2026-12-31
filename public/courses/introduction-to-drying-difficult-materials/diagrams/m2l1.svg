@@ -36,8 +36,8 @@
 <text x="300" y="298" font-size="12" fill="#52606d" text-anchor="middle">Joist</text>
 <rect x="400" y="76" width="376" height="72" rx="10" fill="url(#gBlue)" stroke="#1f5f8b" stroke-width="2" filter="url(#sh)"/>
 <text x="414" y="102" font-size="14" font-weight="700" fill="#1f2933">Blocks water</text>
-<text x="414" y="124" font-size="12" fill="#52606d">Vinyl closes the top face. Do not lift it until</text>
-<text x="414" y="140" font-size="12" fill="#52606d">asbestos is cleared.</text>
+<text x="414" y="124" font-size="12" fill="#52606d">Vinyl closes the top face. No lifting and no meter</text>
+<text x="414" y="140" font-size="12" fill="#52606d">pins until asbestos is cleared.</text>
 <rect x="400" y="164" width="376" height="72" rx="10" fill="url(#gWarn)" stroke="#b54708" stroke-width="2" filter="url(#sh)"/>
 <text x="414" y="190" font-size="14" font-weight="700" fill="#1f2933">Holds water</text>
 <text x="414" y="212" font-size="12" fill="#52606d">The board swells at the joints. Lay a straight</text>

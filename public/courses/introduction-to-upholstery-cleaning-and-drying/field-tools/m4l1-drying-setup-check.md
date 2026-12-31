@@ -24,7 +24,7 @@
 | | |
 | TOTAL on this 10 A outlet | |
 
-Plain heater with no amps shown: watts / 230 = amps. Never use that sum for a machine with a motor. It draws more, and more again at start-up. Total must stay under 10 A.
+Plain heater with no amps shown: watts / 230 = amps. Never use that sum for a machine with a motor. It draws more, and more again at start-up. Total must stay under 10 A. Two outlets can share one circuit: ask the electrician before you use a second one.
 
 - [ ] RCD (safety switch) fitted and test button pressed
 - [ ] Leads clear of water and walkways

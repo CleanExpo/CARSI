@@ -28,6 +28,8 @@ Actions: **Remove. Open. Dry in place. Refer.**
 | Strip: wet height + 300 mm | | | |
 | Nearest joint | | | |
 
+Readings above the chosen line: dry [ ]  wet [ ] (wet: raise the line)
+
 Chosen by: ________  Reason: ________
 
 ## Work for other trades

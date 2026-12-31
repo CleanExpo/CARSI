@@ -24,7 +24,7 @@ Product used: ______________________
 Marks that remain: ______________________
 - [ ] Four dryness checks passed
 - [ ] Product smell cleared
-- [ ] Wet recliner or lift chair: do not use until a licensed electrician clears it
+- [ ] Wet recliner or lift chair: still plugged in? Do not touch it. Do not use until a licensed electrician clears it
 Ready to use from: ____________
 
 Do not write: sterile, mould free, allergy safe.

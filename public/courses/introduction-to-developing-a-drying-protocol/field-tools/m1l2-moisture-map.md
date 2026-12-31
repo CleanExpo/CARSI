@@ -7,7 +7,8 @@ Job: ________  Date and time: ________  Completed by: ________
 
 Meter: ________  Setting: ________  Material: ________
 
-- [ ] Suspect linings and floors assessed for asbestos before any pins go in
+- [ ] Wet area made safe by an electrician
+- [ ] Before any pins go in: suspect linings and floors assessed for asbestos, hidden cables and pipes found
 - [ ] Surface wiped dry before using a pinless meter
 
 ## 1. Reference (same material, same building, away from the water)

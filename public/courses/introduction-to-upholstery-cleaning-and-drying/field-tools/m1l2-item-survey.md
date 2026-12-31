@@ -6,6 +6,7 @@ Item: ____________  Room: ____________  Date (DD/MM/YYYY): ____________
 
 **Before you touch it**
 
+- [ ] Room power cleared by an electrician, water clean, no visible mould. If not, do not press or handle the item
 - [ ] Look for a power lead or motor. If any part got wet: DO NOT USE. Still plugged in? Do not touch the plug, the lead or the item. Licensed electrician called. Tell them about any backup battery
 
 | Layer | What I can see or feel | Wet? Y / N / unsure |

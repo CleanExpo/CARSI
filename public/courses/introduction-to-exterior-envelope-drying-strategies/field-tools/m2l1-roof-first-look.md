@@ -6,6 +6,7 @@ Stay on the ground. No ladder, no roof, no roof space.
 
 - [ ] Wet rooms and roof wiring isolated by a licensed electrician, solar and batteries included
 - [ ] Sagging ceiling: room roped off from the doorway
+- [ ] Storm passed. No fallen lines, loose sheets overhead or broken sheet on the path
 - [ ] Photos of each roof side from the ground
 - [ ] Seen: broken tiles / loose sheet / rust / full gutter / roof to wall junction / parapet
 - Measure only in a room the electrician has cleared and with no sagging ceiling

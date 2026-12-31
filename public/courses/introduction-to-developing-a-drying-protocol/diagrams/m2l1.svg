@@ -30,7 +30,8 @@
 <text x="54" y="246" font-size="12" font-weight="700" fill="#b54708">Strip option: 550 mm, 3.52 m²</text>
 <text x="54" y="181" font-size="12" font-weight="700" fill="#0b6e4f">Joint option: 1200 mm, 7.68 m²</text>
 <text x="54" y="96" font-size="12" fill="#52606d">Wall: 2.4 m high, 6.4 m long</text>
-<text x="54" y="114" font-size="12" fill="#52606d">Builder checks the bracing first</text>
+<text x="54" y="114" font-size="12" fill="#52606d">Asbestos, power, pipes, bracing cleared first</text>
+<text x="54" y="132" font-size="12" fill="#52606d">Read above the line first, too</text>
 <text x="40" y="332" font-size="12" fill="#52606d">Floor</text>
 <rect x="430" y="70" width="346" height="240" rx="10" fill="url(#gBlue)" stroke="#1f5f8b" stroke-width="2" filter="url(#sh)" />
 <text x="444" y="96" font-size="14" font-weight="700" fill="#1f2933">One scope line, five answers</text>

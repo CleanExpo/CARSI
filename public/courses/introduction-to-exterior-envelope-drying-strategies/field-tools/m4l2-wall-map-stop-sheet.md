@@ -4,6 +4,12 @@ CARSI · Introduction to Exterior Envelope Drying Strategies · Lesson 4.2
 
 - [ ] Before you touch the wall: isolated by a licensed electrician, solar and batteries included
 
+**Look first. Stop and refer if any box is ticked**
+- [ ] Possible asbestos sheet or backing: do not cut, drill, lift, sample or water blast. Asbestos assessor
+- [ ] Metal-faced panel with unknown core, or foam behind a coating: do not cut, drill, lift, sample or heat. Fire engineer or building surveyor (New Zealand: fire engineer or council)
+- [ ] Soft or moving framing, loose panel: builder or structural engineer
+- [ ] Two or more leaky-home signs: weathertightness assessment
+
 Non-invasive readings on the inside lining. Scale numbers are not moisture content.
 
 Dry reference: ____ · Raised at or above: ____
@@ -15,12 +21,6 @@ Dry reference: ____ · Raised at or above: ____
 | 300 mm | | | | |
 
 Raised ____ of 12. Shape: [ ] widens down from an opening [ ] band along the base [ ] scattered
-
-**Stop and refer if any box is ticked**
-- [ ] Possible asbestos sheet or backing: do not cut, drill, lift, sample or water blast. Asbestos assessor
-- [ ] Metal-faced panel with unknown core, or foam behind a coating: do not cut, drill, lift, sample or heat. Fire engineer or building surveyor (New Zealand: fire engineer or council)
-- [ ] Soft or moving framing, loose panel: builder or structural engineer
-- [ ] Two or more leaky-home signs: weathertightness assessment
 
 Told in writing (name, date): ____________________
 

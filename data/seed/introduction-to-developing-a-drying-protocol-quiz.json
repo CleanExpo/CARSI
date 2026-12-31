@@ -74,7 +74,7 @@
       "attemptsAllowed": 3,
       "questions": [
         {
-          "questionText": "Which scope line can another person price and check?",
+          "questionText": "The floor has been assessed for asbestos and released. Which scope line can another person price and check?",
           "options": [
             "Bedroom 2, wet carpet, lift wherever it is needed",
             "Bedroom 2, wet carpet, 11 m², lift, two technicians",
@@ -87,7 +87,7 @@
           "explanation": "It states where, what material, how much, what action and who. Each of the others leaves out at least one."
         },
         {
-          "questionText": "A wall is wet to 200 mm over a length of 5.0 m. The builder chooses the strip that ends 300 mm above the wet zone. How much board comes off?",
+          "questionText": "The highest wet reading on a wall is 200 mm, over a length of 5.0 m. The builder chooses the strip that ends 300 mm above the wet zone. How much board comes off?",
           "options": [
             "2.5 m² of plasterboard",
             "1.0 m² of plasterboard",
@@ -206,7 +206,7 @@
           "correctIndex": 3,
           "points": 1,
           "sourceRef": "Put the work in order",
-          "explanation": "Extraction disturbs nothing suspect. Lifting, cutting and drilling are held until the assessor releases them."
+          "explanation": "Extraction disturbs nothing suspect. Lifting, cutting and drilling are held until asbestos, cables, pipes and bracing are all cleared."
         },
         {
           "questionText": "The walls are open and the floor still has silt on it. The air movers have arrived early. What comes next?",
@@ -341,7 +341,7 @@
           "correctIndex": 3,
           "points": 1,
           "sourceRef": "Make it safe, then map the loss",
-          "explanation": "A competent person checks the structure and decides whether it is a confined space. A trained standby person stays outside."
+          "explanation": "A competent person checks the structure and decides whether it is a confined space. If it is, the air is tested and an entry permit issued first. A trained standby person stays outside."
         },
         {
           "questionText": "The surface of a wall is beaded with water. You only have a pinless meter with you. What do you do?",
@@ -393,7 +393,7 @@
           "correctIndex": 1,
           "points": 1,
           "sourceRef": "Set the drying goal and control changes",
-          "explanation": "Record the change and get it approved before the extra work starts."
+          "explanation": "Record the change and get it approved before the extra work starts. The new area also needs its own asbestos and electrical release."
         },
         {
           "questionText": "It is 8 °C inside an empty house in Queenstown and the heating is off. Which first choice suits a closed-up drying plan?",
@@ -435,7 +435,7 @@
           "explanation": "Air movers do not run over visible mould. Turn it off in that area, then call the supervisor."
         },
         {
-          "questionText": "The electrician finishes at 9 am. The builder and assessor take 2 hours and send a sample away. The result takes 24 hours. When can the old lining be cut, if the result is clear?",
+          "questionText": "The electrician finishes at 9 am. The builder and assessor take 2 hours and send a sample away. The result takes 24 hours. The cables, pipes and bracing in that wall are already cleared. When can the old lining be cut, if the result is clear?",
           "options": [
             "11 am the next day",
             "9 am the next day",
@@ -445,7 +445,7 @@
           "correctIndex": 0,
           "points": 1,
           "sourceRef": "Put the work in order",
-          "explanation": "9 am + 2 h = 11 am, and + 24 h = 11 am the next day. Cutting waits for the release."
+          "explanation": "9 am + 2 h = 11 am, and + 24 h = 11 am the next day. Cutting waits for every release, not just the asbestos one."
         },
         {
           "questionText": "A point is stuck at 20% with a goal of 15%. The meter, machines, room and air all check out. Where do you look next?",

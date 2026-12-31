@@ -100,7 +100,7 @@
           "explanation": "Outside floodwater is assumed to be contaminated. Remove and clean before any drying air."
         },
         {
-          "questionText": "Where is used protective gear taken off?",
+          "questionText": "Tools are wiped and waste is bagged and sealed. Where is used protective gear then taken off?",
           "options": [
             "In the transition area's dirty section",
             "On the clean side, beside exits",
@@ -196,7 +196,7 @@
       "attemptsAllowed": 3,
       "questions": [
         {
-          "questionText": "What must be true before anything is cut, drilled, lifted, moved or removed in a 1970s wing?",
+          "questionText": "Cables are isolated, pipes are located and bracing is confirmed. What else must be true before anything is cut, drilled, lifted, moved or removed in a 1970s wing?",
           "options": [
             "Tenants have been rehoused",
             "Builders have been booked",

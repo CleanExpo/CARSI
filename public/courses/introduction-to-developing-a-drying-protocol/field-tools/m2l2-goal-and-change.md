@@ -24,7 +24,7 @@ If the reference average itself, before the margin, is above B, stop and ask the
 | --- | --- | --- |
 | | | |
 
-## 3. Changes (approve before the extra work starts)
+## 3. Changes (approved, with asbestos and power cleared for the new area, before the extra work starts)
 
 | Date | What was found | Extra quantity | Effect on time and cost | Approved by |
 | --- | --- | --- | --- | --- |

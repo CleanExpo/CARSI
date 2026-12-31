@@ -32,9 +32,9 @@
 <text x="38" y="182" font-size="12" fill="#52606d" text-anchor="start">Clean equipment enters here</text>
 <text x="38" y="200" font-size="12" fill="#52606d" text-anchor="start">No dirty boots or tools</text>
 <text x="298" y="140" font-size="15" font-weight="700" fill="#1f2933" text-anchor="start">Transition area</text>
-<text x="298" y="164" font-size="12" fill="#52606d" text-anchor="start">Dirty section: gear off</text>
-<text x="298" y="182" font-size="12" fill="#52606d" text-anchor="start">Tools wiped</text>
-<text x="298" y="200" font-size="12" fill="#52606d" text-anchor="start">Waste bagged</text>
+<text x="298" y="164" font-size="12" fill="#52606d" text-anchor="start">First, with gear on: tools</text>
+<text x="298" y="182" font-size="12" fill="#52606d" text-anchor="start">wiped, waste bagged, sealed</text>
+<text x="298" y="200" font-size="12" fill="#52606d" text-anchor="start">Then dirty section: gear off</text>
 <text x="518" y="140" font-size="15" font-weight="700" fill="#1f2933" text-anchor="start">Dirty area</text>
 <text x="518" y="164" font-size="12" fill="#52606d" text-anchor="start">Remove, clean, inspect</text>
 <text x="518" y="182" font-size="12" fill="#52606d" text-anchor="start">No air movers until clean</text>

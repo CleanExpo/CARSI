@@ -11,6 +11,7 @@ Job: ________  Date and time: ________  Completed by: ________
 - [ ] Electrician's clearance on file for any wet part
 - [ ] Mechanic's record has no gaps
 - [ ] Rest check passed before linings closed: machines off 24 hours, every point read again
+- [ ] Occupants out. Gloves and the respirator in the plan stay on until every seal is bagged and the bag is sealed
 - [ ] Seals on: ____  Seals in the bag: ____  **Match?** ____
 
 ## While the mechanic runs it

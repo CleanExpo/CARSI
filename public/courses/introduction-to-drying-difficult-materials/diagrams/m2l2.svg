@@ -41,7 +41,8 @@
 <rect x="24" y="226" width="368" height="92" rx="10" fill="url(#gRed)" stroke="#912018" stroke-width="2" filter="url(#sh)"/>
 <text x="38" y="252" font-size="14" font-weight="700" fill="#1f2933">Yes to 1 or 2: replace</text>
 <text x="38" y="274" font-size="12" fill="#52606d">Recommend removal in writing.</text>
-<text x="38" y="290" font-size="12" fill="#52606d">A licensed trade does the rebuild.</text>
+<text x="38" y="290" font-size="12" fill="#52606d">Clear asbestos, power, pipes and bracing first.</text>
+<text x="38" y="306" font-size="12" fill="#52606d">A licensed trade does the rebuild.</text>
 <rect x="408" y="226" width="176" height="92" rx="10" fill="url(#gWarn)" stroke="#b54708" stroke-width="2" filter="url(#sh)"/>
 <text x="422" y="252" font-size="14" font-weight="700" fill="#1f2933">Yes to 3: open</text>
 <text x="422" y="274" font-size="12" fill="#52606d">Clear asbestos, power,</text>

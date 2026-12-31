@@ -5,7 +5,7 @@
 
 Job: ________  Date: ________  Completed by: ________
 
-List the layers from the room side outward. Do not cut, lift or drill to find out until asbestos is cleared.
+List the layers from the room side outward. Do not cut, lift, drill or push in meter pins until asbestos is cleared. Pinless readings only until then.
 
 | Layer | Thickness (mm) | Holds, blocks or joins? | How do you know? | Reading |
 | --- | --- | --- | --- | --- |

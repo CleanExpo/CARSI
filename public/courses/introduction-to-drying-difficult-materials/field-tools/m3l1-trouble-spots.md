@@ -20,7 +20,7 @@ Job: ________  Date: ________  Completed by: ________
 
 This is a site check, not a measurement.
 
-- [ ] Doors and drawers open, kickers out (asbestos assessed first)
+- [ ] Doors and drawers open. Kickers out only after asbestos is assessed and the electrician has cleared the cables behind
 - [ ] Every pocket has a way in and a way out for air
 - [ ] No air mover over visible mould or an unclean surface
 - [ ] Corner temperature compared with the room dew point

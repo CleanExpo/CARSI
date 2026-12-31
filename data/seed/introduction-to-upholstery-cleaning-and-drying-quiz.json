@@ -74,7 +74,7 @@
       "attemptsAllowed": 3,
       "questions": [
         {
-          "questionText": "A wet red throw is folded over the arm of a cream sofa. What is the first step?",
+          "questionText": "The room is electrically safe and the water was clean. A wet red throw is folded over the arm of a cream sofa. What is the first step?",
           "options": [
             "Wring it over the sofa",
             "Leave it there to dry",
@@ -396,7 +396,7 @@
           "explanation": "Sewage in a cushion or base cannot be seen or verified as gone. Payment does not change the source of the water."
         },
         {
-          "questionText": "You have tested a six-colour fabric with water only, and nothing moved. What is still missing?",
+          "questionText": "You have tested a six-colour fabric with water only, and nothing moved. You have read the SDS, let in fresh air and asked what is already on the fabric. What is still missing?",
           "options": [
             "A burn test on threads",
             "The test with mixed solution",

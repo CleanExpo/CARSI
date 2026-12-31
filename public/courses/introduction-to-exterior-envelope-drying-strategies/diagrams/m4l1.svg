@@ -39,7 +39,7 @@
 <text x="314" y="156" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">In the cavity, the air picks up 2.1 g/kg</text>
 <text x="314" y="176" font-size="12" font-weight="400" fill="#52606d" text-anchor="start">21.6 kg of air an hour removes about 45 g of water an hour</text>
 <rect x="300" y="200" width="476" height="58" rx="8" fill="url(#gCard)" stroke="#9aa5b1" stroke-width="2"/>
-<text x="314" y="224" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">Way in, bottom boards off (builder)</text>
+<text x="314" y="224" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">Way in: builder opens, after power and asbestos checks</text>
 <text x="314" y="244" font-size="12" font-weight="400" fill="#52606d" text-anchor="start">15 °C at 55% = 5.8 g of water per kg of air</text>
 <rect x="300" y="268" width="476" height="50" rx="8" fill="url(#gWarn)" stroke="#b54708" stroke-width="2"/>
 <text x="314" y="289" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">Drain and clean the base first</text>

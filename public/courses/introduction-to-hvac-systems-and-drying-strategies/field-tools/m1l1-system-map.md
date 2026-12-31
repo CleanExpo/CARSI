@@ -8,6 +8,7 @@ Job: ________  Date and time: ________  Completed by: ________
 ## Before you walk in
 
 - [ ] Licensed electrician has isolated the supply, solar and batteries included
+- [ ] Wet or sagging ceiling: keep out from under it until a competent person has checked it
 - [ ] No roof space or underfloor entry until a competent person has checked the structure and decided whether it is a confined space. Every entry, confined space or not: a trained standby person stays outside. The standby person does not go in to attempt a rescue. If it is a confined space: air tested and entry permit issued first
 
 ## Trace the loop (from the rooms only)

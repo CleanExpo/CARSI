@@ -7,7 +7,7 @@ Builder removes and refits boards. Electrician isolates first. Asbestos assessed
 Wall: [ ] weatherboard with cavity [ ] brick veneer [ ] solid masonry (no cavity)
 
 - [ ] Outside flood water: treated as contaminated and cleaned before air is moved
-- [ ] Weep holes cleared by hand, not drilled
+- [ ] After the checks above: weep holes cleared by hand with gloves on, not drilled
 - [ ] Drain point at the base is open
 - Way in: ____________ Way out: ____________ Drain: ____________
 

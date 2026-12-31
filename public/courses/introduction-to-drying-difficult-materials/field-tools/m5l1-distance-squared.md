@@ -20,6 +20,6 @@ Real gains can be smaller. For new slabs drying from both sides, the CCAA guide 
 
 ## Words for the client
 
-"The surface dries quickly, but water in the middle has to find its way out. More fans will not change that. Uncovering another face might, if there is one we can reach. I will show you the readings every day."
+"The surface dries quickly, but water in the middle has to find its way out. More fans will not change that. Uncovering another face might, if there is one we can reach and it is cleared as safe to open. I will show you the readings every day."
 
 Name the change you recommend: ________

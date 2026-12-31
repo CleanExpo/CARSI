@@ -34,13 +34,14 @@
 <text x="302" y="152" font-size="12" fill="#52606d" text-anchor="start">before it is disturbed</text>
 <rect x="552" y="72" width="224" height="104" rx="10" fill="url(#gBlue)" stroke="#1f5f8b" stroke-width="2" filter="url(#sh)"/>
 <text x="566" y="98" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">3. Source</text>
-<text x="566" y="120" font-size="12" fill="#52606d" text-anchor="start">Valve closed</text>
-<text x="566" y="136" font-size="12" fill="#52606d" text-anchor="start">Plumber confirms</text>
-<text x="566" y="152" font-size="12" fill="#52606d" text-anchor="start">Time written down</text>
+<text x="566" y="120" font-size="12" fill="#52606d" text-anchor="start">Valve closed (at once, if it is</text>
+<text x="566" y="136" font-size="12" fill="#52606d" text-anchor="start">in a dry, safe place)</text>
+<text x="566" y="152" font-size="12" fill="#52606d" text-anchor="start">Plumber confirms, time noted</text>
 <rect x="552" y="214" width="224" height="104" rx="10" fill="url(#gBlue)" stroke="#1f5f8b" stroke-width="2" filter="url(#sh)"/>
 <text x="566" y="240" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">4. Water type</text>
 <text x="566" y="262" font-size="12" fill="#52606d" text-anchor="start">Floodwater and sewage:</text>
 <text x="566" y="278" font-size="12" fill="#52606d" text-anchor="start">treat as contaminated</text>
+<text x="566" y="294" font-size="12" fill="#52606d" text-anchor="start">Not known: gear on before entry</text>
 <rect x="288" y="214" width="224" height="104" rx="10" fill="url(#gGreen)" stroke="#0b6e4f" stroke-width="2" filter="url(#sh)"/>
 <text x="302" y="240" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">5. Dry edge</text>
 <text x="302" y="262" font-size="12" fill="#52606d" text-anchor="start">Barriers beside dry rooms</text>

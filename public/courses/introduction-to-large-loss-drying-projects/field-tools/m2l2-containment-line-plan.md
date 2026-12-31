@@ -5,7 +5,7 @@
 **Zone:** ______  **Supervisor:** ____________  **Date:** ____/____/______
 
 - [ ] Dirty, transition and clean areas drawn on the floor plan and posted at each entry with a phone number.
-- [ ] Protective gear comes off in a separate dirty section of the transition area.
+- [ ] Transition area, in this order: tools wiped, waste bagged and sealed, then protective gear off in its separate dirty section.
 - [ ] Waste route and clean equipment route are separate.
 - [ ] Air conditioning controller, unit, switch, wiring or floor near them wet, or not sure? Do not touch. Keep clear and call a licensed electrician.
 - [ ] All dry: air conditioning off at the controller. Vents sealed. Unit not opened.

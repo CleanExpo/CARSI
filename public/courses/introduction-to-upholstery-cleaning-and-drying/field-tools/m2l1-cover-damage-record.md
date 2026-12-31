@@ -18,6 +18,7 @@ Change % = (dry size - this size) / dry size x 100 = ______ %
 
 ## First actions
 
+- [ ] Before touching: power cleared by an electrician, water clean, no visible mould. If not, stop and call the supervisor
 - [ ] Coloured items lifted off and laid flat on clean plastic
 - [ ] White towels between coloured parts that touch
 - [ ] Wet areas blotted, not rubbed

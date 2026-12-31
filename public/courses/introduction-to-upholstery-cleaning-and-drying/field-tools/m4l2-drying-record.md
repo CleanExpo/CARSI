@@ -13,7 +13,7 @@ Got wet at: ____________  Drying started: ____________  48 hours is reached at: 
 
 Limit (CARSI rule) = twin x 0.02 = ______ kg
 
-No twin? Use a moisture meter: same meter, setting and position. Wet part ______  Dry part ______ (comparison only)
+No twin? Use a moisture meter (no pins in an item with a motor, heater or lead): same meter, setting and position. Wet part ______  Dry part ______ (comparison only)
 
 ## Dry when all four agree
 
