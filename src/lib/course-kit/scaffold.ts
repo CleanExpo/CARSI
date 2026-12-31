@@ -195,15 +195,18 @@ export function scanCourseForBannedPhrases(course: KitCourse): BannedPhraseHit[]
  * reference. Reporter only — a hit must be cleared by a human before ship.
  */
 export function scanCourseForStandardExcerpts(course: KitCourse): StandardExcerptHit[] {
-  return scanRelatedForStandardExcerpts([
-    { title: course.title, text: '', where: 'course title' },
-    ...course.modules.flatMap((mod) => [
-      { title: mod.title, text: '', where: `module title (${mod.title})` },
-      ...mod.lessons.map((lesson) => ({
-        title: lesson.title,
-        text: lesson.contentBody ?? '',
-        where: `${lesson.id} (${lesson.title})`,
-      })),
-    ]),
-  ]);
+  return scanRelatedForStandardExcerpts(
+    [
+      { title: course.title, text: '', where: 'course title' },
+      ...course.modules.flatMap((mod) => [
+        { title: mod.title, text: '', where: `module title (${mod.title})` },
+        ...mod.lessons.map((lesson) => ({
+          title: lesson.title,
+          text: lesson.contentBody ?? '',
+          where: `${lesson.id} (${lesson.title})`,
+        })),
+      ]),
+    ],
+    { addUp: false }
+  );
 }

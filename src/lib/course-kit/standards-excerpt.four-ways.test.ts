@@ -109,6 +109,46 @@ const COPIED: Array<[string, Field]> = [
       body: `${FILL}It <b>shall</b> be so. It sh<i>all</i> be so. It&nbsp;shall&nbsp;be so.`,
     },
   ],
+  [
+    'section signs from a web page',
+    { title: NAMED, body: `${FILL}&sect;4.1 Do this. &sect;4.2 Do that. &sect;4.3 Stop.` },
+  ],
+  [
+    'wide and thin spaces',
+    { title: NAMED, body: `${FILL}Section&ensp;4.1, Section&emsp;4.2, Section&thinsp;4.3.` },
+  ],
+  [
+    'a space with no semicolon',
+    { title: NAMED, body: `${FILL}Section&nbsp4.1, Section&nbsp4.2, Section&nbsp4.3.` },
+  ],
+  [
+    'soft hyphens',
+    { title: NAMED, body: `${FILL}It sh&shy;all be so. It sh&shy;all be so. It sh&shy;all be so.` },
+  ],
+  [
+    'numbers broken by a PDF',
+    { title: NAMED, body: `${FILL}See 12.3.\n1 and 12.3.\n2 and 12.3.\n3 here.` },
+  ],
+  [
+    'words broken by a PDF',
+    { title: NAMED, body: `${FILL}Sec-\ntion 4.1, Sec-\ntion 4.2, Sec-\ntion 4.3.` },
+  ],
+  ['spaces after the dots', { title: NAMED, body: `${FILL}See 12. 3. 1, 12. 3. 2 and 12. 3. 3.` }],
+  ['"Sec" and "para"', { title: NAMED, body: `${FILL}See Sec 4.1, para 4.2 and subsection 4.3.` }],
+  ['a colon after "Sections"', { title: NAMED, body: `${FILL}Sections: 4.1, 4.2, 4.3.` }],
+  [
+    'numbers in brackets',
+    { title: NAMED, body: `${FILL}Section (4.1), Section No. 4.2 and clause (4.3).` },
+  ],
+  ['a range', { title: NAMED, body: `${FILL}Sections 4.1 through 4.4 apply.` }],
+  ['letters after the numbers', { title: NAMED, body: `${FILL}See 12.3.1a, 12.3.2b and 12.3.3c.` }],
+  [
+    'a column of numbers',
+    {
+      title: NAMED,
+      body: `<p>${FILL}</p><table><tr><th>Section</th><th>Topic</th></tr><tr><td>4.1</td><td>One</td></tr><tr><td>4.2</td><td>Two</td></tr><tr><td>4.3</td><td>Three</td></tr></table>`,
+    },
+  ],
   // The name written another way, or somewhere else.
   ...(
     [
@@ -126,6 +166,12 @@ const COPIED: Array<[string, Field]> = [
       'S100 basics',
       'S410: an introduction',
       '_S500_',
+      'Drying to S500 in line with the WHS Act',
+      'WHS Regulations and S500',
+      'Under the WHS Act, S500 is the benchmark',
+      'Complies with S500 under the Work Health and Safety Act',
+      'S500 moisture meters and dry standards',
+      'S500 dehumidifiers and drying',
     ] as const
   ).map((title): [string, Field] => [`the title "${title}"`, { title, body: `${FILL}${NUMBERS}` }]),
   [
@@ -187,6 +233,34 @@ const FINE: Array<[string, Field]> = [
     { title: SHORT, body: `${FILL}Read sections 2, 4, 8 and 11 of the safety data sheet.` },
   ],
   ['two deep numbers', { title: SHORT, body: `${FILL}See Section 12.3.1 and Section 12.3.2.` }],
+  ['dates', { title: SHORT, body: `${FILL}Read on 12.11.26, 13.11.26 and 14.11.26.` }],
+  [
+    'software versions',
+    { title: SHORT, body: `${FILL}The logger runs version 1.2.3, 1.2.4 or 1.3.0.` },
+  ],
+  [
+    'a New Zealand Act',
+    {
+      title: SHORT,
+      body: `${FILL}Health and Safety at Work Act 2015 (NZ): section 36 (business), section 44 (officers) and section 45 (workers).`,
+    },
+  ],
+  [
+    'a code of practice',
+    { title: SHORT, body: `${FILL}See sections 4.1, 4.2 and 4.3 of the model Code of Practice.` },
+  ],
+  [
+    'a named public guide',
+    { title: SHORT, body: `${FILL}See sections 4.1, 4.2 and 4.3 of the WorkSafe Victoria guide.` },
+  ],
+  [
+    'a wiring rule',
+    {
+      title: SHORT,
+      body: `${FILL}See clause 2.1 of AS/NZS 3760, clause 2.2 of AS/NZS 3012 and clause 2.3 of AS/NZS 3745.`,
+    },
+  ],
+  ['a job form', { title: SHORT, body: `${FILL}Fill in sections 1, 2 and 3 of the job form.` }],
   ['measurements', { title: NAMED, body: `${FILL}The rooms are 10.2, 10.3 and 10.4 m long.` }],
   ['no standard named', { title: 'Drying', body: `${FILL}${NUMBERS}` }],
 ];
@@ -296,11 +370,9 @@ function provider(messages: string[]): boolean {
   }
 }
 
-function gate(c: {
-  title: string;
-  lesson: { title: string; contentBody: string };
-  quiz?: string;
-}): boolean {
+type OneLesson = { title: string; contentBody: string };
+
+function gate(c: { title: string; lesson: OneLesson | OneLesson[]; quiz?: string }): boolean {
   const stored = {
     slug: 'example-course',
     title: c.title,
@@ -313,16 +385,14 @@ function gate(c: {
       {
         title: 'Module',
         orderIndex: 0,
-        lessons: [
-          {
-            id: 'l',
-            contentType: 'text',
-            orderIndex: 0,
-            isPreview: false,
-            resources: null,
-            ...c.lesson,
-          },
-        ],
+        lessons: [c.lesson].flat().map((lesson, i) => ({
+          id: `l${i}`,
+          contentType: 'text',
+          orderIndex: i,
+          isPreview: false,
+          resources: null,
+          ...lesson,
+        })),
       },
     ],
     quizzes: c.quiz
@@ -360,5 +430,62 @@ describe.each(Object.entries(WAYS))('%s', (_way, check) => {
   });
   it.each(FINE)('allows %s', async (_, field) => {
     expect(await check(field)).toBe(false);
+  });
+});
+
+describe('one course or one chat is not one paste', () => {
+  const lesson = (title: string, contentBody: string) => ({ title, contentBody });
+  it('the publish gate judges each lesson on its own', () => {
+    const cite = (n: number) => lesson(`Lesson ${n}`, `${FILL}See Section 4.${n}.`);
+    expect(gate({ title: SHORT, lesson: [cite(1), cite(2), cite(3)] })).toBe(false);
+    expect(gate({ title: SHORT, lesson: [cite(1), lesson('Two', `${FILL}${NUMBERS}`)] })).toBe(
+      true
+    );
+  });
+
+  const messages =
+    (...turns: Array<['system' | 'user' | 'assistant', string]>) =>
+    () =>
+      assertEligibleOpenRouterPayload(
+        turns.map(([role, content]) => ({ role, content })),
+        'margot_public_chat'
+      );
+  const ACT = `${FILL}The WHS Act 2011 sets duties. Section 19 covers the business. Section 27 covers officers. Section 28 covers workers.`;
+
+  it.each([
+    [
+      'a law answer after a reply that names the standard',
+      [
+        ['assistant', 'S500:2025 covers it.'],
+        ['assistant', ACT],
+        ['user', 'Thanks'],
+      ],
+    ],
+    [
+      'a person quoting numbers after such a reply',
+      [
+        ['assistant', 'S500:2025 covers it.'],
+        ['user', `${FILL}${NUMBERS}`],
+      ],
+    ],
+    [
+      'two messages with two signs each',
+      [
+        ['user', `${FILL}S500:2025. See 12.3.1 and 12.3.2.`],
+        ['assistant', 'Yes.'],
+      ],
+    ],
+  ] as Array<[string, Array<['user' | 'assistant', string]>]>)('Margot answers %s', (_, turns) => {
+    expect(messages(['system', 'We cite AS-IICRC S500:2025.'], ...turns)).not.toThrow();
+  });
+
+  it('separate messages to a course tool are not added together', () => {
+    const cite = (n: number) => `${FILL}See Section 4.${n}.`;
+    expect(provider([SHORT, cite(1), cite(2), cite(3)])).toBe(false);
+  });
+
+  it('our own instructions are read too', () => {
+    const copied = `${FILL}S500:2025. ${NUMBERS}`;
+    expect(messages(['system', copied], ['user', 'Hello'])).toThrow(AiProcessingBlockedError);
   });
 });

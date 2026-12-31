@@ -36,9 +36,10 @@ const MIN_QUESTIONS_FOR_TWO_POSITIONS = 8;
 
 /** True when the question is written, its marked answer is on the list and no option is blank or repeated. */
 export function hasUsableAnswer(q: ReviewableQuestion): boolean {
-  const seen = q.options.map((o) => o.trim().replace(/\s+/g, ' ').toLowerCase());
+  const shown = (field: string) => visibleText(field).replace(/\n/g, ' ').toLowerCase();
+  const seen = q.options.map(shown);
   return (
-    q.question.trim() !== '' &&
+    shown(q.question) !== '' &&
     Number.isInteger(q.correct_index) &&
     q.correct_index >= 0 &&
     q.correct_index < q.options.length &&
@@ -65,22 +66,27 @@ const CREDIT_CLAIM = new RegExp(
     String.raw`(?<!\b(?:tax|on|in|store|of) )\bcredits?\b(?! (?:cards?|notes?|accounts?|terms?|checks?|limits?|ratings?|history|union)\b)`,
     String.raw`\bIICRC\b[^.\n]{0,60}\b(?:approv|certif|endors|recogni[sz]|sanction|authori[sz]|licen[sc])`,
     String.raw`\b(?:approv|certif|endors|recogni[sz]|sanction|authori[sz]|licen[sc])[a-z]*\b[^.\n]{0,40}\bIICRC\b`,
-    String.raw`\bcertified\b(?! (?:electrician|plumber|gasfitter|builder|laborator))`,
+    String.raw`\bcertified\b(?! (?:\w+ )?(?:electrician|plumber|gasfitter|builder|laborator|assessor|hygienist))`,
+    String.raw`\bcertificat\w+ (?:from|by|with|through) CARSI\b`,
+    String.raw`\b(?:counts?|goes) towards?\b[^.\n]{0,40}\b(?:renewal|recertification|certification)\b`,
+    String.raw`\bI\.? ?I\.? ?C\.? ?R\.? ?C\.? (?:approv|certif|endors)`,
   ].join('|'),
   'i'
 );
 
 const GAP = String.raw`[\s:,;/([-]{0,4}`;
 const EDITION_WORD = String.raw`(?:(?:edition|version|ed\.?|v\.?)${GAP})?`;
-const OLD_YEAR = String.raw`(?:19\d{2}|20(?!25)\d{2})\b`;
+/** Not a measurement: "S500 2000 mm". */
+const OLD_YEAR = String.raw`(?:19\d{2}|20(?!25)\d{2})\b(?! ?(?:mm|cm|m|ml|l|kg|g|w|v|va|hours?)\b)`;
 const NUMBERED_EDITION = String.raw`(?:\d{1,2}(?:st|nd|rd|th)|first|second|third|fourth|fifth|sixth)${GAP}(?:edition|ed\b)`;
 const S500 = String.raw`\bS[ -]?500\b`;
 /** The water damage standard with a year that is not 2025, or an edition number, on either side. */
 const OLD_EDITION = new RegExp(
   [
-    `${S500}${GAP}${EDITION_WORD}(?:of |from |dated )?${OLD_YEAR}`,
+    `${S500}${GAP}${EDITION_WORD}(?:of |from |dated |(?:published|released|issued) in )?${OLD_YEAR}`,
     `${S500}${GAP}(?:the )?${NUMBERED_EDITION}`,
-    `(?:${OLD_YEAR}|\\b${NUMBERED_EDITION})(?: (?:edition|version))?(?: of)?(?: the)? (?:(?:ANSI|AS)[ /-]{1,3})?(?:IICRC )?S[ -]?500\\b`,
+    `\\bS[ -]?500:(?:1\\d|2[0-46-9])\\b`,
+    `(?:\\bthe ${OLD_YEAR}|${OLD_YEAR} (?:edition|version)|\\b${NUMBERED_EDITION})(?: of)?(?: the)? (?:(?:ANSI|AS)[ /-]{1,3})?(?:IICRC )?S[ -]?500\\b`,
   ].join('|'),
   'i'
 );
@@ -104,17 +110,17 @@ export function draftReviewNotes(draft: ReviewableDraft): string[] {
         ...l.quiz_questions.flatMap((q) => [q.question, ...q.options]),
       ]),
     ])
-    .map(visibleText)
+    .map((field) => visibleText(field).replace(/\n/g, ' '))
     .join('\n');
 
   draft.modules.forEach((m, mi) => {
     const blank = [
-      ...(m.name.trim() ? [] : [`module ${mi + 1} name`]),
-      ...(m.description.trim() ? [] : [`module ${mi + 1} description`]),
+      ...(visibleText(m.name) ? [] : [`module ${mi + 1} name`]),
+      ...(visibleText(m.description) ? [] : [`module ${mi + 1} description`]),
       ...m.lessons.flatMap((l, li) => [
-        ...(l.title.trim() ? [] : [`module ${mi + 1} lesson ${li + 1} title`]),
+        ...(visibleText(l.title) ? [] : [`module ${mi + 1} lesson ${li + 1} title`]),
         ...(visibleText(l.content) ? [] : [`module ${mi + 1} lesson ${li + 1} text`]),
-        ...(l.key_takeaways.every((k) => k.trim())
+        ...(l.key_takeaways.every((k) => visibleText(k))
           ? []
           : [`module ${mi + 1} lesson ${li + 1} key takeaway`]),
       ]),
@@ -128,11 +134,11 @@ export function draftReviewNotes(draft: ReviewableDraft): string[] {
     }
     for (const q of lesson.quiz_questions.filter((x) => !hasUsableAnswer(x))) {
       notes.push(
-        `"${lesson.title}": the question "${q.question.trim() || '(blank)'}" is blank, has a missing right answer, or has a blank or repeated option. Rewrite it.`
+        `"${lesson.title}": the question "${visibleText(q.question) || '(blank)'}" is blank, has a missing right answer, or has a blank or repeated option. Rewrite it.`
       );
     }
   }
-  const gaps = (text.match(/\[\s*check\s+source\s*\]/gi) ?? []).length;
+  const gaps = (text.match(/[[(]\s*check\s+source\b[^\])\n]{0,120}[\])]/gi) ?? []).length;
   if (gaps > 0) {
     notes.push(
       `${gaps} point(s) are marked [CHECK SOURCE]. Find a source for each one or remove it.`
@@ -141,6 +147,12 @@ export function draftReviewNotes(draft: ReviewableDraft): string[] {
   if (CREDIT_CLAIM.test(text)) {
     notes.push(
       'The draft mentions credits, accreditation, approval or IICRC certification. Remove it. Some of this wording is never allowed, even on an approved course, and a wrong claim can cost CARSI its licence. Credit wording is only ever added later, from the approvals register and the approved wording.'
+    );
+  }
+
+  if (/\b(?:WRT|ASD|AMRT|FSRT|CCT|TCST)\b/.test(text)) {
+    notes.push(
+      'The draft uses an IICRC discipline code (such as WRT). A CARSI course is never named or described with one. Remove it.'
     );
   }
 

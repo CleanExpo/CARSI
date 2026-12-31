@@ -23,6 +23,91 @@ const NAMED_ENTITIES: Record<string, string> = {
   lsquo: '‘',
   rdquo: '”',
   ldquo: '“',
+  sbquo: '‚',
+  bdquo: '„',
+  laquo: '«',
+  raquo: '»',
+  sect: '§',
+  para: '¶',
+  shy: '\u00ad',
+  ensp: '\u2002',
+  emsp: '\u2003',
+  emsp13: '\u2004',
+  emsp14: '\u2005',
+  numsp: '\u2007',
+  puncsp: '\u2008',
+  thinsp: '\u2009',
+  hairsp: '\u200a',
+  zwnj: '\u200c',
+  zwj: '\u200d',
+  lrm: '\u200e',
+  rlm: '\u200f',
+  NoBreak: '\u2060',
+  hyphen: '\u2010',
+  dash: '\u2010',
+  horbar: '\u2015',
+  minus: '−',
+  plus: '+',
+  Tab: '\t',
+  NewLine: '\n',
+  period: '.',
+  comma: ',',
+  colon: ':',
+  semi: ';',
+  num: '#',
+  sol: '/',
+  bsol: '\\',
+  lowbar: '_',
+  ast: '*',
+  lpar: '(',
+  rpar: ')',
+  lsqb: '[',
+  lbrack: '[',
+  rsqb: ']',
+  rbrack: ']',
+  excl: '!',
+  quest: '?',
+  middot: '·',
+  bull: '•',
+  deg: '°',
+  micro: 'µ',
+  plusmn: '±',
+  times: '×',
+  divide: '÷',
+  frac12: '½',
+  frac14: '¼',
+  frac34: '¾',
+  sup1: '¹',
+  sup2: '²',
+  sup3: '³',
+  sub2: '₂',
+  le: '≤',
+  ge: '≥',
+  ne: '≠',
+  asymp: '≈',
+  larr: '←',
+  rarr: '→',
+  harr: '↔',
+  copy: '©',
+  reg: '®',
+  trade: '™',
+  euro: '€',
+  pound: '£',
+  cent: '¢',
+  eacute: 'é',
+  egrave: 'è',
+  agrave: 'à',
+  aacute: 'á',
+  ouml: 'ö',
+  uuml: 'ü',
+  auml: 'ä',
+  ntilde: 'ñ',
+  ccedil: 'ç',
+  amacr: 'ā',
+  emacr: 'ē',
+  imacr: 'ī',
+  omacr: 'ō',
+  umacr: 'ū',
 };
 
 /** The character with this number, or the replacement character a browser shows when there is none. */
@@ -31,12 +116,16 @@ function character(code: number): string {
   return real ? String.fromCodePoint(code) : '\uFFFD';
 }
 
-/** Decode the small set of HTML entities that appear in CARSI lesson bodies. */
+/** Decode the HTML entities that appear in CARSI lessons or in text pasted from a web page or an editor. */
 export function decodeEntities(input: string): string {
   return input
     .replace(/&#(\d+);/g, (_, dec: string) => character(Number(dec)))
     .replace(/&#x([0-9a-fA-F]+);/g, (_, hex: string) => character(parseInt(hex, 16)))
-    .replace(/&([a-zA-Z]+);/g, (whole, name: string) => NAMED_ENTITIES[name] ?? whole);
+    // A browser also reads these few without their semicolon.
+    .replace(/&(nbsp|sect|shy)(?![a-zA-Z=;])/g, '&$1;')
+    .replace(/&([a-zA-Z]+[0-9]{0,2});/g, (whole, name: string) =>
+      Object.hasOwn(NAMED_ENTITIES, name) ? NAMED_ENTITIES[name] : whole
+    );
 }
 
 /**

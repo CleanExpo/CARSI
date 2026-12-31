@@ -102,6 +102,8 @@ describe('draftReviewNotes', () => {
     'the 2021 S500',
     'the fifth edition of ANSI/IICRC S500',
     'S500 version 2021',
+    'S500, published in 2021',
+    'S500:21',
     'S500:<b>2021</b>',
     'S500&nbsp;:&nbsp;2021',
   ])('flags the old edition in %s', (c) => {
@@ -114,12 +116,14 @@ describe('draftReviewNotes', () => {
     expect(notes).not.toContain('old edition');
   });
 
-  it.each(['S500:2025, updated from 2021', 'S500 guides a 500 mL sample', 'S500:2025 (2025)'])(
-    'does not mistake %s for an old edition',
-    (c) => {
-      expect(draftReviewNotes(draft(even, `NZ too. AS-IICRC ${c}.`))).toHaveLength(1);
-    }
-  );
+  it.each([
+    'S500:2025, updated from 2021',
+    'S500 guides a 500 mL sample',
+    'S500:2025 (2025)',
+    'S500 2000 mm away',
+  ])('does not mistake %s for an old edition', (c) => {
+    expect(draftReviewNotes(draft(even, `NZ too. AS-IICRC ${c}.`))).toHaveLength(1);
+  });
 
   it('never suggests that an approval makes banned wording acceptable', () => {
     const notes = draftReviewNotes(draft(even, 'NZ too. An accredited course.')).join('\n');
@@ -131,6 +135,18 @@ describe('draftReviewNotes', () => {
     'does not mistake everyday credit for a claim: %s',
     (c) => expect(draftReviewNotes(draft(even, `NZ too. ${c}`))).toHaveLength(1)
   );
+
+  it('names a discipline code', () => {
+    expect(draftReviewNotes(draft(even, 'NZ too. WRT aligned.')).join('\n')).toContain(
+      'discipline code'
+    );
+  });
+
+  it('does not mistake an asbestos assessor for a credit claim', () => {
+    expect(
+      draftReviewNotes(draft(even, 'NZ too. Call a certified asbestos assessor.'))
+    ).toHaveLength(1);
+  });
 
   it('names blank fields', () => {
     const d = draft(even, '<p>&nbsp;</p>');
@@ -155,6 +171,10 @@ describe('draftReviewNotes', () => {
     'endorsed, we are told, by the IICRC',
     'worth 2 CEUs',
     'good for CPD points',
+    'IICRC\napproved',
+    'I.I.C.R.C. approved',
+    'a certificate from CARSI',
+    'a course that counts towards your renewal',
     'an acc<b>red</b>ited course',
   ])('flags the licence risk in "%s"', (claim) => {
     expect(draftReviewNotes(draft(even, `NZ too. This is ${claim}.`)).join('\n')).toContain(
@@ -165,9 +185,12 @@ describe('draftReviewNotes', () => {
   it('counts unsourced points, unusable questions and lessons with no quiz', () => {
     expect(
       draftReviewNotes(
-        draft(even, 'NZ: [CHECK SOURCE] and [check  source] and [check&nbsp;<b>source</b>].')
+        draft(
+          even,
+          'NZ: [CHECK SOURCE] and [check  source] and [check&nbsp;<b>source</b>] and (CHECK SOURCE: figure).'
+        )
       ).join('\n')
-    ).toContain('3 point(s)');
+    ).toContain('4 point(s)');
     expect(draftReviewNotes(draft([q(['a', 'b'], 5)])).join('\n')).toContain('Rewrite it');
     expect(draftReviewNotes(draft([])).join('\n')).toContain('no quiz questions');
   });
@@ -192,6 +215,9 @@ describe('hasUsableAnswer', () => {
     expect(hasUsableAnswer(q(['Same', 'same '], 0))).toBe(false);
     expect(hasUsableAnswer(q(['Call the electrician', 'Call  the\nelectrician'], 0))).toBe(false);
     expect(hasUsableAnswer(q(['a', ''], 0))).toBe(false);
+    expect(hasUsableAnswer(q(['a', '&nbsp;'], 0))).toBe(false);
+    expect(hasUsableAnswer(q(['a', '<b>a</b>'], 0))).toBe(false);
+    expect(hasUsableAnswer({ ...q(['a', 'b'], 0), question: '<p></p>' })).toBe(false);
     expect(hasUsableAnswer(q(['a', 'b'], -1))).toBe(false);
     expect(hasUsableAnswer(q(['a', 'b'], 0.5))).toBe(false);
     expect(hasUsableAnswer({ ...q(['a', 'b'], 0), question: ' ' })).toBe(false);

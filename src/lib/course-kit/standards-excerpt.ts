@@ -83,18 +83,22 @@ const either = (list: string): string =>
     .map((word) => word.replace(/^[a-z]/, (c) => `[${c.toUpperCase()}${c}]`))
     .join('|');
 
-/** A machine or a room that happens to share a number: "the S600 dehumidifier", "to S300 mode". */
+/**
+ * One machine or one room that happens to share a number: "the S600 dehumidifier", "to S300 mode". Only
+ * the singular: "S500 dehumidifiers and drying" is about the standard.
+ */
 const NOT_A_THING =
-  `(?!\\d|\\s(?:(?:${either('LGR | portable | commercial | industrial | refrigerant | desiccant | low grain | carpet | air | moisture | thermal')}) )?` +
-  `(?:${either('mode | dehumidifiers? | units? | machines? | models? | series | rooms? | suites? | fans? | movers? | airmovers? | blowers? | scrubbers? | extractors? | meters? | heaters? | dryers? | driers? | pumps? | vacuums? | generators? | cameras? | loggers? | sensors? | probes? | hoses? | wands? | batter(?:y|ies) | filters?')})\\b)`;
+  `(?!\\d| (?:(?:${either('LGR | portable | commercial | industrial | refrigerant | desiccant | carpet | air | moisture | thermal')}) )?` +
+  `(?:${either('mode | dehumidifier | unit | machine | model | series | room | suite | fan | mover | airmover | blower | scrubber | extractor | meter | heater | dryer | drier | pump | vacuum | generator | camera | logger | sensor | probe | hose | wand | battery | filter')})\\b)`;
 
-const NOT_AFTER_A_THING = `(?<!\\b(?:${either('room | model | unit | type | suite | locker | dehumidifier | extractor | scrubber | air mover | meter | part no\\. | serial | item | no\\.')}) )`;
+const NOT_AFTER_A_THING = `(?<!\\b(?:${either('rooms? | model | unit | type | grade | suite | locker | dehumidifier | extractor | scrubber | air mover | meter | part no\\. | serial | item | no\\. | dri-?eaz | phoenix | karcher')}) )`;
 
-/** A section of a law: "S 500 of the Corporations Act", "the Act, S 500". */
+/** A section of a named law: "S 500 of the Corporations Act 2001". */
 const NOT_OF_AN_ACT =
-  '(?!\\d|(?: ?\\(\\w{1,4}\\))*,? (?:of|in|under) (?:the |that |this )?(?:[\\w&,()-]{1,24} ){0,8}?(?:Act|Regulations?|Rules)\\b)';
-const NOT_AFTER_AN_ACT =
-  '(?<!\\b(?:Act|Regulations?|Rules)(?: (?:19|20)\\d{2})?(?: \\([A-Za-z]{2,4}\\))?,? (?:and )?)';
+  '(?!\\d|(?: ?\\(\\w{1,4}\\))* of (?:the |that |this )?(?:(?:[A-Z][\\w&,()-]{0,24}|and|of|the) ){0,8}?(?:Act|Regulations?|Rules)\\b)';
+/** "the Act 2001 (Cth), s500". A capital S after a comma is a new thing: "Under the WHS Act, S500 is ...". */
+const LAW_NAME = '\\b(?:Act|Regulations?|Rules)(?: (?:19|20)\\d{2})?(?: \\([A-Za-z]{2,4}\\))?';
+const NOT_AFTER_AN_ACT = `(?<!${LAW_NAME} )(?<!${LAW_NAME}, (?=s))`;
 
 const BARE_CODE = `${NOT_AFTER_A_THING}${NOT_AFTER_AN_ACT}\\b${CODE}\\b${NOT_A_THING}${NOT_OF_AN_ACT}`;
 
@@ -135,8 +139,14 @@ function words(reading: string): string {
       .replace(/\]\([^()\s]*\)/g, ' ')
       .replace(/[*`~\\]+/g, '')
       .replace(/[[\]{}_|#"“”]+/g, ' ')
-      // "12 . 3 . 4"
+      // A word or a number that a PDF broke at the end of a line.
+      .replace(/([a-z])-\n(?=[a-z])/g, '$1')
+      .replace(/-\n(?=\d)/g, '-')
+      .replace(/(\d\.\d{1,3})\.\s(?=\d{1,3}\b)/g, '$1.')
+      .replace(/(\d\.)\n(?=\d{1,3}\b)/g, '$1')
+      // "12 . 3 . 4" and "12. 3. 4"
       .replace(/(\d) \. ?(?=\d)/g, '$1.')
+      .replace(/\b(\d{1,2})\. (\d{1,2})\. (?=\d{1,3}\b)/g, '$1.$2.')
       .replace(/ {2,}/g, ' ')
       .replace(/ ?\n ?/g, '\n')
   );
@@ -157,15 +167,39 @@ const namesStandard = (text: string): boolean => {
 // The signs of copied text.
 // ---------------------------------------------------------------------------------------------
 
-const CITE_NUMBER = String.raw`\d{1,2}(?:\.\d{1,3})*(?: ?\([a-z0-9]{1,3}\))*`;
-const JOINER = String.raw` ?(?:[,;&/-]|\band\b|\bor\b|\bto\b)(?: ?(?:and|or)\b)? ?`;
-const SECTION_WORD = String.raw`(?:\bSections?|\bSecs?\.|\bClauses?|§{1,2})`;
+const CITE_NUMBER = String.raw`\d{1,2}(?:\.\d{1,3}){0,5}(?:[a-z]\b)?(?: ?\([a-z0-9]{1,3}\))*`;
+const JOINER = String.raw` ?(?:[,;&/-]|\band\b|\bor\b|\bto\b|\bthrough\b)(?: ?(?:and|or)\b)? ?`;
+/**
+ * The second group are everyday words ("30 sec", "paragraph 2"), so they count only before a number
+ * written like a clause ("para 4.2").
+ */
+const SECTION_WORD = String.raw`(?:\b(?:sub-?)?sections?|\bSecs?\.|\bClauses?|§{1,2}|\b(?:sec|cl|paras?|paragraphs?|chapters?|parts?)\b\.?(?=[\s(:]{0,3}\d{1,2}\.\d))`;
 
 /** "Section 4.2", "Clause 4.2", "§ 12.3", with the rest of a list: "Sections 10.2, 10.3 and 10.4". */
 const SECTION_LIST = new RegExp(
-  `${SECTION_WORD} ?(${CITE_NUMBER}(?:${JOINER}${CITE_NUMBER})*)`,
+  `${SECTION_WORD}(?: nos?\\b\\.?| numbers?\\b)?[ (:]{0,3}(${CITE_NUMBER}(?:${JOINER}${CITE_NUMBER})*)`,
   'gi'
 );
+/** "4.1 to 4.4": the sections in between are cited too. */
+const RANGE = /\b(\d{1,2}(?:\.\d{1,3}){0,3})\.(\d{1,2}) ?(?:-|to|through) ?\1\.(\d{1,2})\b/g;
+/** Clause numbers, with or without a letter: "12.3.1a". */
+const CLAUSE = /\b\d{1,2}\.\d{1,2}\.\d{1,3}(?=[a-z]?\b)/g;
+/** "12.11.26" */
+const SHORT_DATE = /^(?:0?[1-9]|[12]\d|3[01])\.(?:0?[1-9]|1[0-2])\.([2-9]\d)$/;
+/** "version 1.2.3, 1.2.4 and 1.3.0", and a network address. */
+const VERSIONS =
+  /\b(?:versions?|firmware|release|v) ?\d+(?:\.\d+)+(?:(?:, | and |, and )\d+(?:\.\d+)+)*|\b(?=[\d.]{0,12}\d{3})\d{1,3}(?:\.\d{1,3}){3}\b/gi;
+/** The heading of a table column, with the numbers below it. */
+const COLUMN = /(?:^|\n)(?:Section|Clause)s?(?: no\.?| number)?(?=\n)/i;
+const COLUMN_NUMBER = /(?:^|\n)\d{1,2}\.\d{1,3}(?=\n|$)/g;
+
+/** Clause numbers, leaving out versions and a set of dates that share a year. */
+function countClauses(text: string): number {
+  const found = text.replace(VERSIONS, ' ; ').match(CLAUSE) ?? [];
+  const years = found.flatMap((n) => SHORT_DATE.exec(n)?.[1] ?? []);
+  const dates = years.filter((y) => years.indexOf(y) !== years.lastIndexOf(y)).length;
+  return found.length - dates;
+}
 
 /** A list or a citation that wraps is one sentence. Any other new line starts a new one. */
 const WRAPPED = new RegExp(
@@ -173,10 +207,15 @@ const WRAPPED = new RegExp(
   'gi'
 );
 
-/** A law, or a document with force of its own, named at the front of a sentence covers its sections. */
-const LAW = String.raw`(?:Act|Regulations?|Codes? of Practice|legislation|contract|agreement|SDS|safety data sheets?)`;
+/**
+ * A law, a document with force of its own, or a guide with its publisher's name on it. Its sections
+ * are never counted when they are tied to it.
+ */
+const PUBLISHER = String.raw`(?:WorkSafe|SafeWork|Safe Work|MBIE|EPA|manufacturer)`;
+const LAW = String.raw`(?:Act|Regulations?|Codes? of Practice|legislation|contract|agreement|SDS|safety data sheets?|AS(?:\/NZS)? \d{4})`;
+const STRONG = new RegExp(`\\b(?:${LAW}|${PUBLISHER})\\b`, 'i');
 /** Any other source. The words are common, so the list must be tied to them directly. */
-const SOURCE = String.raw`(?:${LAW}|Code|guides?|guidelines?|guidance|handbook|manual)`;
+const SOURCE = String.raw`(?:${LAW}|Code|guides?|guidelines?|guidance|handbook|manual|form|checklist|policy|report|plan)`;
 /** Words the standard uses about itself: "the standard", "the standard and reference guide". */
 const THE_STANDARD = /\b(?:standards?|reference guide|IICRC)\b/i;
 
@@ -187,12 +226,12 @@ const SOURCE_AFTER = new RegExp(
 );
 /** "The Act, section 19", "WHS Regulations 2011 (Qld) section 34", "the guide's section 2". */
 const SOURCE_BEFORE = new RegExp(
-  `((?:[\\w'’&-]{1,24} ){0,6}\\b${SOURCE})(?:'s|’s)?(?: (?:19|20)\\d{2})?(?: \\([A-Za-z]{2,4}\\))?,? $`,
+  `((?:[\\w'’&-]{1,24} ){0,6}\\b${SOURCE})(?:'s|’s)?(?: (?:19|20)\\d{2})?(?: \\([A-Za-z]{2,4}\\))?[,:]? $`,
   'i'
 );
 /** "Under the Work Health and Safety Act, section 19 sets the duty and section 27 covers officers". */
 const LAW_LEADS = new RegExp(
-  `^\\W*(?:Under|In|By|The)\\b ?((?:[\\w'’&-]{1,24} ){0,10}?${LAW})\\b(?: (?:19|20)\\d{2})?(?: \\([A-Za-z]{2,4}\\))?,`,
+  `^\\W*(?:(?:Under|In|By|The)\\b )?((?:[\\w'’&-]{1,24} ){0,10}?${LAW})\\b(?: (?:19|20)\\d{2})?(?: \\([A-Za-z]{2,4}\\))?[,:]`,
   'i'
 );
 /** Nothing but a joiner between two lists: "section 2.1 of the guide, and section 3.1". */
@@ -202,10 +241,8 @@ const isOtherSource = (found: RegExpMatchArray | null): boolean =>
   found !== null && !THE_STANDARD.test(found[1]);
 
 interface Sections {
-  /** Every section cited. */
-  all: number;
-  /** Written like a clause of a standard ("4.2"). An Act is cited as "section 19". */
-  dotted: number;
+  /** Judges the part on its own. */
+  cites: number;
   /** Not attributed to a law or to another document. */
   own: number;
 }
@@ -214,32 +251,44 @@ function sectionsIn(sentence: string): Sections {
   const lists = [...sentence.matchAll(SECTION_LIST)].map((m) => {
     const end = m.index + m[0].length;
     const after = sentence.slice(end, end + 320).match(SOURCE_AFTER);
+    const before = sentence.slice(Math.max(0, m.index - 240), m.index).match(SOURCE_BEFORE);
+    const source = [after, before].find(isOtherSource)?.[1];
+    const between = [...m[1].matchAll(RANGE)].reduce(
+      (sum, [, , from, to]) => sum + Math.min(50, Math.max(0, Number(to) - Number(from) - 1)),
+      0
+    );
     return {
       start: m.index,
-      end,
       // "section 2.1 of the guide": where the attribution ends, so a joined list can follow it.
       tail: isOtherSource(after) ? end + (after?.[0].length ?? 0) : end,
-      elsewhere:
-        isOtherSource(after) ||
-        isOtherSource(sentence.slice(Math.max(0, m.index - 240), m.index).match(SOURCE_BEFORE)),
-      all: countMatches(m[1], /\d+(?:\.\d+)*(?: ?\([a-z0-9]{1,3}\))*/gi),
-      dotted: countMatches(m[1], /\d+(?:\.\d+)+/g),
+      elsewhere: source !== undefined,
+      strong: source !== undefined && STRONG.test(source),
+      all: between + countMatches(m[1], /\d+(?:\.\d+)*(?:[a-z]\b)?(?: ?\([a-z0-9]{1,3}\))*/gi),
+      // Written like a clause of a standard ("4.2"). An Act is cited as "section 19".
+      dotted: between + countMatches(m[1], /\d+(?:\.\d+)+/g),
     };
   });
-  const lawLeads = isOtherSource(sentence.slice(0, 320).match(LAW_LEADS));
+  // A sentence that names the standard as well needs a person's eye, so nothing in it is excused.
   const named = namesStandard(sentence);
-  for (let i = 1; i < lists.length; i += 1) {
-    const gap = sentence.slice(lists[i - 1].tail, lists[i].start);
-    if (lists[i - 1].elsewhere && JUST_A_JOINER.test(gap)) lists[i].elsewhere = true;
-  }
-  const sum = (pick: (list: (typeof lists)[number]) => number) =>
-    lists.reduce((total, list) => total + pick(list), 0);
-  return {
-    all: sum((l) => l.all),
-    dotted: sum((l) => l.dotted),
-    // A sentence that names the standard as well needs a person's eye, so nothing in it is excused.
-    own: sum((l) => (!named && (l.elsewhere || (lawLeads && l.dotted === 0)) ? 0 : l.all)),
-  };
+  const lawLeads = isOtherSource(sentence.slice(0, 320).match(LAW_LEADS));
+  let cites = 0;
+  let own = 0;
+  lists.forEach((list, i) => {
+    const previous = lists[i - 1];
+    if (previous?.elsewhere && JUST_A_JOINER.test(sentence.slice(previous.tail, list.start))) {
+      list.elsewhere = true;
+      list.strong = previous.strong;
+    }
+    if (named || !(list.elsewhere || (lawLeads && list.dotted === 0))) {
+      cites += list.all;
+      own += list.all;
+    } else if (!list.strong) {
+      // "of the guide" could be the standard's own word for itself, so clause-style numbers still
+      // count towards this part, though not towards the total.
+      cites += list.dotted;
+    }
+  });
+  return { cites, own };
 }
 
 interface Density {
@@ -252,22 +301,22 @@ interface Density {
 
 /**
  * Signs of standard body text in one reading of one part. A list of sections attributed to a law or
- * to another document is not a sign, but one part full of clause-style numbers is, whoever they are
- * said to belong to. A law named in the next sentence excuses nothing.
+ * to another document is not a sign. A law named in the next sentence excuses nothing.
  */
 function densityOf(text: string): Density {
   const joined = text.replace(WRAPPED, '$1 ');
   // Each number counts once: a deep number inside a section list is not a clause as well.
-  const clauses = countMatches(joined.replace(SECTION_LIST, ' ; '), ORIGINAL.clause);
+  let clauses = countClauses(joined.replace(SECTION_LIST, ' ; '));
+  if (COLUMN.test(text)) clauses += countMatches(text, COLUMN_NUMBER);
   let own = 0;
-  let dotted = 0;
+  let cites = 0;
   for (const sentence of joined.split(/(?<=[.!?]) (?=[A-Z§(])|\n/)) {
     const found = sectionsIn(sentence);
     own += found.own;
-    dotted += found.dotted;
+    cites += found.cites;
   }
   return {
-    cites: clauses + Math.max(own, dotted),
+    cites: clauses + cites,
     spread: clauses + own,
     shalls: countMatches(text, ORIGINAL.shall),
   };
@@ -306,7 +355,7 @@ export interface ExcerptScanOptions {
    */
   context?: ExcerptPart[];
   /**
-   * False when the parts are separate messages or separate lessons of a finished course, which may
+   * False when the parts are separate messages, or the lessons and quizzes of a whole course, which may
    * each cite a section or two. Every part is then judged on its own signs.
    */
   addUp?: boolean;
@@ -353,6 +402,11 @@ export function scanRelatedForStandardExcerpts(
         '(CLAUDE.md § "IICRC standards IP + AI use").',
       sample: text.slice(0, 200),
     }));
+}
+
+/** The original matcher alone, for text that a model wrote in a chat and nobody pasted. */
+export function matchesOriginalOnly(text: string): boolean {
+  return originalMatch(text);
 }
 
 /**

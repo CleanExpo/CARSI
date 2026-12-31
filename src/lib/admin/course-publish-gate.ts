@@ -363,6 +363,28 @@ function visualsBlockers(course: PublishGateCourse, root: string): PublishBlocke
   return out;
 }
 
+/**
+ * The course as the copied-standard-text scan reads it: a lesson or a quiz is one part, with every
+ * string in it. A standard named in the course title counts for the text of a lesson, but each part
+ * is judged on its own, because lessons of a finished course may each cite a section or two.
+ */
+function excerptParts(texts: LearnerText[]): Array<{ title: string; text: string; where: string }> {
+  const parts = new Map<string, { titles: string[]; text: string[]; where: string }>();
+  for (const t of texts) {
+    const key = t.id.match(/^(?:modules\[\d+\](?:\.lessons\[\d+\])?|quizzes\[\d+\])/)?.[0] ?? t.id;
+    // The address of a lesson, a quiz or a picture is not its text.
+    if (/\.id$/.test(t.id)) continue;
+    const part = parts.get(key) ?? { titles: [], text: [], where: t.where };
+    (/(?:^|\])\.?title$/.test(t.id) ? part.titles : part.text).push(t.text);
+    parts.set(key, part);
+  }
+  return [...parts.values()].map((p) => ({
+    title: p.titles.join('\n'),
+    text: p.text.join('\n'),
+    where: p.where,
+  }));
+}
+
 function complianceBlockers(course: PublishGateCourse): PublishBlocker[] {
   const texts = learnerTexts(course);
   const kit: KitCourse = {
@@ -383,15 +405,7 @@ function complianceBlockers(course: PublishGateCourse): PublishBlocker[] {
       message: `The IICRC wording check found ${phrases.length} problem${phrases.length === 1 ? '' : 's'} (${sample(phrases.map((h) => `${h.where ?? 'course'}: ${h.message}`))}). Reword them.`,
     });
   }
-  // The whole course is read together, quizzes and titles included, so a standard named in the course
-  // title counts for the text of a lesson.
-  const excerpts = scanRelatedForStandardExcerpts(
-    texts.map((t) =>
-      /\.(?:title|name)$|^title$/.test(t.id)
-        ? { title: t.text, text: '', where: t.where }
-        : { text: t.text, where: t.where }
-    )
-  );
+  const excerpts = scanRelatedForStandardExcerpts(excerptParts(texts), { addUp: false });
   if (excerpts.length > 0) {
     out.push({
       check: 'compliance',

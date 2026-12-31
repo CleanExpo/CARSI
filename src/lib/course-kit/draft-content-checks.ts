@@ -245,7 +245,8 @@ export function scanDraftBlocks(blocks: DraftTextBlock[]): DraftContentHit[] {
   }
   for (const course of courses.values()) {
     const related = scanRelatedForStandardExcerpts(
-      course.map((b) => ({ title: b.title, text: b.raw ?? b.text, where: b.where }))
+      course.map((b) => ({ title: b.title, text: b.raw ?? b.text, where: b.where })),
+      { addUp: false }
     );
     for (const hit of related) {
       const where = hit.where ?? '';
