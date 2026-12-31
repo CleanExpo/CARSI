@@ -4,7 +4,10 @@
  * Each check answers a fault the December 2026 quiz check or lesson corrections found in real CARSI
  * courses. They are hints for the reviewer, never a pass: an empty list is not an approval.
  */
+import { IICRC_CODE_ALT } from '../iicrc-codes';
 import { visibleText } from './visible-text';
+
+const DISCIPLINE_CODE = new RegExp(`\\b(?:${IICRC_CODE_ALT})\\b`);
 
 export interface ReviewableQuestion {
   question: string;
@@ -150,7 +153,7 @@ export function draftReviewNotes(draft: ReviewableDraft): string[] {
     );
   }
 
-  if (/\b(?:WRT|ASD|AMRT|FSRT|CCT|TCST)\b/.test(text)) {
+  if (DISCIPLINE_CODE.test(text)) {
     notes.push(
       'The draft uses an IICRC discipline code (such as WRT). A CARSI course is never named or described with one. Remove it.'
     );
