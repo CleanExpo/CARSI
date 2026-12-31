@@ -24,14 +24,14 @@
 </defs>
 <rect x="24.0" y="76" width="176" height="106" rx="10" fill="url(#gRed)" stroke="#b42318" stroke-width="2" filter="url(#sh)"/>
 <text x="38.0" y="102" font-size="14" font-weight="700" fill="#1f2933">Carbon monoxide</text>
-<text x="38.0" y="124" font-size="12" fill="#52606d">Monitor alarms: stop</text>
-<text x="38.0" y="140" font-size="12" fill="#52606d">Fresh air for everyone</text>
-<text x="38.0" y="156" font-size="12" fill="#52606d">Licensed gasfitter</text>
-<text x="38.0" y="172" font-size="12" fill="#52606d">checks the heater</text>
+<text x="38.0" y="124" font-size="12" fill="#52606d">Alarm: everyone outside</text>
+<text x="38.0" y="140" font-size="12" fill="#52606d">Unwell: call 000 or 111</text>
+<text x="38.0" y="156" font-size="12" fill="#52606d">Do not go back in</text>
+<text x="38.0" y="172" font-size="12" fill="#52606d">Gasfitter checks heater</text>
 <rect x="216.0" y="76" width="176" height="106" rx="10" fill="url(#gRed)" stroke="#b42318" stroke-width="2" filter="url(#sh)"/>
 <text x="230.0" y="102" font-size="14" font-weight="700" fill="#1f2933">Suspected asbestos</text>
-<text x="230.0" y="124" font-size="12" fill="#52606d">Do not disturb it</text>
-<text x="230.0" y="140" font-size="12" fill="#52606d">No sanding, no fans</text>
+<text x="230.0" y="124" font-size="12" fill="#52606d">Do not disturb; no fans</text>
+<text x="230.0" y="140" font-size="12" fill="#52606d">Keep everyone away</text>
 <text x="230.0" y="156" font-size="12" fill="#52606d">Licensed assessor or</text>
 <text x="230.0" y="172" font-size="12" fill="#52606d">competent person</text>
 <rect x="408.0" y="76" width="176" height="106" rx="10" fill="url(#gWarn)" stroke="#b54708" stroke-width="2" filter="url(#sh)"/>

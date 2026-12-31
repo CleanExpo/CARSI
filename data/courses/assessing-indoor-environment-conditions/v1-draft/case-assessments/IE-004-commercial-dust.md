@@ -37,6 +37,9 @@ happen to stop it?* On the walk-round from the public side of the hoarding you s
 
 Readings (illustrative):
 
+Another contractor's visit logged these before yours. When you arrived, you asked for the cutting,
+grinding and sanding to stop at once. Never let dusty work run on to get a reading.
+
 | Reading | Value | Instrument / mode | Location, time |
 | --- | --- | --- | --- |
 | Particle count (indicator), 0.5 µm channel | 410 000 per litre while the grinder runs; 95 000 when it stops | Optical particle counter, same channel throughout | Pharmacy, 6 m from hoarding, 10:05 and 10:20 |
@@ -73,15 +76,17 @@ Readings (illustrative):
 5. **Why did nobody stop it?** The site had no person checking hazardous materials before cutting.
    That is the fixable cause: the PCBU's planning and supervision.
 
-**Stop and refer, in this order:** (1) stop the fibre-cement cutting, keep people away (including from the dusty part of the pharmacy), do
+**Stop and refer, in this order:** (1) stop the fibre-cement cutting, dry
+grinding and dry sanding at once, keep people away (including from the dusty part of the pharmacy), do
 not sweep or vacuum the dust, and ask the property manager to switch off the shared air
 conditioning at its control; refer to
 a licensed asbestos assessor or competent person; if confirmed non-friable, 14.4 m² is more than
-10 m², so a class B (or class A) removalist does it in Queensland (IEA-187, IEA-188); (2) stop dry
-grinding and dry sanding until controls are in place; (3) the PCBU engages an occupational
+10 m², so a class B (or class A) removalist does it in Queensland (IEA-187, IEA-188); (2) no dry
+grinding or dry sanding restarts until controls are in place; (3) the PCBU engages an occupational
 hygienist for worker exposure monitoring (IEA-204; the AIOH is the Australian peak body, IEA-094);
-(4) seal the ceiling void and isolate the shared return before work resumes; (5) the pharmacy is
-cleaned with methods that do not re-suspend dust, and its staff are told to see a doctor about
+(4) nobody moves the dust or works in the ceiling void until the asbestos result is in hand and any
+asbestos is removed and cleared, then seal the void and isolate the shared return before work
+resumes; (5) only then is the pharmacy cleaned with methods that do not re-suspend dust, and its staff are told to see a doctor about
 symptoms.
 
 ## 4. Date-scoped occupational limits on this site (workplace only)
@@ -127,8 +132,8 @@ to delay controls (IEA-185), and no limit is the dividing line between healthy a
 ## 7. Student debrief
 
 - You stopped at suspect asbestos before anything else, and you did not take a sample yourself.
-- You used the particle counter to find a **pathway**, comparing with outdoors and an unaffected
-  tenancy at the same times, never with a workplace limit.
+- You used the logged particle counts to find a **pathway**, comparing with outdoors and an
+  unaffected tenancy at the same times, never with a workplace limit.
 - You answered the PCBU's date questions correctly: in Queensland in 2027, softwood dust and
   Portland cement stay on the WES and DPM on the interim 0.1 mg/m³ TWA until 1 December 2029.
 - You told the pharmacy manager that 0.05 mg/m³ is a workers' limit and not a clearance level for
@@ -163,7 +168,7 @@ addresses.
 | --- | --- | --- | --- |
 | IE-004-IMG-1 | Still, 16:9 | Regional Queensland shopping strip, a construction hoarding inside one tenancy that stops at the suspended ceiling grid, with an open gap above it into the ceiling void; fine dust haze visible in a beam of light. | Hoarding that stops at the ceiling grid, leaving a gap into the ceiling void |
 | IE-004-IMG-2 | Still, 4:3 | Pharmacy-style retail shelving (no products or brands legible) with a thin grey dust film on the shelves nearest the side wall. | Retail shelves with a grey dust film near the shared wall |
-| IE-004-VID-1 | 15 s loop, muted | A technician on the public side of the hoarding holds a particle counter; a grinder's sound-free motion is seen beyond; the technician lowers the instrument and raises a hand to stop work. | Technician stopping work after a reading during dry grinding |
+| IE-004-VID-1 | 15 s loop, muted | A technician on the public side of the hoarding holds a particle counter; a grinder's sound-free motion is seen beyond; the technician raises a hand to stop work, and lifts the instrument only once the grinder is still. | Technician stopping dry grinding before taking a reading |
 | IE-004-DGM-1 | Diagram (hand-built SVG) | Source–pathway–receptor section: refit tenancy (saw, grinder, sander) → open ceiling void and shared return → pharmacy shelves; side table "Queensland 2027: softwood and Portland cement on WES to 1/12/2029; DPM 0.1 mg/m³ TWA to 1/12/2029 — workplace only". | Section showing dust moving from the refit through the ceiling void to the pharmacy |
 
 ## 10. CPCSUS4002 reference mapping (not recognition)

@@ -4,7 +4,7 @@ CARSI · Timber Floor Assessment and Restoration · Lesson 2.1
 
 Use this to estimate movement before you set a drying time.
 
-- [ ] Species, and how it was identified (owner, invoice, sample, offcut)
+- [ ] Species, and how it was identified (owner, invoice, old offcut; a new sample only with power off and asbestos cleared)
 - [ ] Board cover width in mm and grain (backsawn or quartersawn, if known)
 - [ ] Unit movement (Business Queensland unit shrinkage) for that species
 - [ ] In-service MC (reference boards) and current wet MC

@@ -79,10 +79,10 @@ not blame.
    window is the cheapest way to reduce indoor moisture (IEA-116, IEA-117).
 
 **Root causes to act on:** (a) missing ceiling insulation at the eave; (b) overnight moisture load
-with no ventilation. **Recommendations tied to findings:** builder or insulation installer reinstates
-the insulation (IEA-118); occupants dry clothes outside or in a vented space and ventilate the room
-(a lockable window restrictor lets a window stay slightly open); clean the small affected area as
-enHealth describes and control the source so it does not recur (IEA-110); re-read the corner surface
+with no ventilation. **Recommendations tied to findings:** first, power isolated and the ceiling
+and roof space assessed for asbestos; then a builder or insulation installer reinstates the insulation (IEA-118); occupants dry clothes outside or in a vented space and ventilate the room
+(a lockable window restrictor lets a window stay slightly open); once
+the ceiling is cleared of asbestos, clean the small affected area as enHealth describes and control the source so it does not recur (IEA-110); re-read the corner surface
 and the room after 2 weeks at the same time of day. If the gutter overflow recurs in rain, a roof
 plumber checks it.
 

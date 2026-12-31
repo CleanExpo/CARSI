@@ -23,6 +23,9 @@ From the public side of the hoarding you see:
 
 ## Readings (illustrative)
 
+Another contractor's visit logged these before yours. When you arrived, you asked for the cutting,
+grinding and sanding to stop at once. Never let dusty work run on to get a reading.
+
 | Reading | Value | Where, when |
 | --- | --- | --- |
 | Particle counter, 0.5 µm channel | 410 000 per litre while the grinder runs; 95 000 when it stops | Pharmacy, 6 m from hoarding, 10:05 and 10:20 |

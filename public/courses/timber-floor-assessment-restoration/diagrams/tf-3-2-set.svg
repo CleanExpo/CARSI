@@ -45,8 +45,8 @@
 <text x="566.0" y="307" font-size="12" fill="#52606d">Price the defect</text>
 <rect x="288.0" y="218" width="224.0" height="98" rx="10" fill="url(#gGreen)" stroke="#0b6e4f" stroke-width="2" filter="url(#sh)"/>
 <text x="302.0" y="244" font-size="14" font-weight="700" fill="#1f2933">Result B: flat</text>
-<text x="302.0" y="266" font-size="12" fill="#52606d">Ready to sand</text>
-<text x="302.0" y="282" font-size="12" fill="#52606d">and coat</text>
+<text x="302.0" y="266" font-size="12" fill="#52606d">Dry enough to sand, once</text>
+<text x="302.0" y="282" font-size="12" fill="#52606d">asbestos and lead cleared</text>
 <text x="302.0" y="298" font-size="12" fill="#52606d">Record final shape</text>
 <rect x="24.0" y="218" width="224.0" height="98" rx="10" fill="url(#gWarn)" stroke="#b54708" stroke-width="2" filter="url(#sh)"/>
 <text x="38.0" y="244" font-size="14" font-weight="700" fill="#1f2933">Result C: still moving</text>

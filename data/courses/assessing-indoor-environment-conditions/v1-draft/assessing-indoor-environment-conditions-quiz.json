@@ -195,7 +195,7 @@
           ],
           "correctIndex": 2,
           "points": 1,
-          "explanation": "Thermal cameras show surface temperature, not moisture. Cool can mean wet, draughty or uninsulated, so confirm with a moisture meter before reporting."
+          "explanation": "Thermal cameras show surface temperature, not moisture. Cool can mean wet, draughty or uninsulated. Once an electrician has confirmed the power is off, confirm with a non-invasive moisture meter before reporting."
         },
         {
           "questionText": "How are moisture meter readings made comparable?",
@@ -276,7 +276,7 @@
           ],
           "correctIndex": 2,
           "points": 1,
-          "explanation": "Sample only to answer a written question a sample can actually answer, such as hidden growth or a before-and-after comparison of a defined area."
+          "explanation": "Sample only to answer a written question a sample can actually answer, such as hidden growth or a before-and-after comparison of a defined area. Nothing is opened or sampled until asbestos is assessed and the power is isolated."
         },
         {
           "questionText": "A pump runs at 15 L/min for 5 minutes. What volume was sampled?",
@@ -1029,7 +1029,7 @@
           "explanation": "Negative-pressure and spillage testing is gas service work, guided for gasfitters by Energy Safe Victoria. Creating a possible CO exposure to test a hypothesis is never part of an assessment."
         },
         {
-          "questionText": "IE-003. Until the gasfitter attends, what interim advice do you pass on from Energy Safe Victoria?",
+          "questionText": "IE-003. You advise leaving the heater off until a gasfitter has tested it. What interim advice do you also pass on from Energy Safe Victoria?",
           "options": [
             "Run every fan to clear the air",
             "Seal the vents to keep warmth in",
@@ -1170,7 +1170,7 @@
           "explanation": "0.05 mg/m³ 8-hour TWA is the Australian workplace exposure standard for workers' breathing zones (Safe Work Australia). It is not a customer, household or clearance level."
         },
         {
-          "questionText": "IE-004. Particle counts in the pharmacy rise when the grinder runs while outdoor counts stay steady, and the shared ceiling void above the hoarding is unsealed. Which pathway fits best?",
+          "questionText": "IE-004. You have had the dusty work stopped. Earlier counts in the pharmacy rose when the grinder ran while outdoor counts stayed steady, and the shared ceiling void above the hoarding is unsealed. Which pathway fits best?",
           "options": [
             "From the street, through the doors",
             "Through the open shared ceiling void",
