@@ -98,75 +98,104 @@ export function BusinessCoachingAddOnsSection({ checkoutEnabled }: { checkoutEna
           {addOns.length > 0 ? ' Optional extras and their prices are below.' : null}
         </p>
 
-        <div className="mt-10 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[640px] text-left text-sm">
-              <thead>
-                <tr className="border-b border-slate-200 bg-slate-50/80 text-xs font-semibold tracking-wide text-slate-500 uppercase">
-                  <th className="px-4 py-3 sm:px-6">Add-on</th>
-                  <th className="px-4 py-3">Price</th>
-                  <th className="hidden px-4 py-3 md:table-cell">What it is</th>
-                  <th className="px-4 py-3 text-right sm:px-6">Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr className="border-b border-slate-100 bg-[#eef5fb]/50">
-                  <td className="px-4 py-4 font-semibold text-slate-950 sm:px-6">
-                    {carsiCoachingProductName}
-                    <span className="ml-2 rounded bg-[#146fc2] px-1.5 py-0.5 text-[10px] font-bold text-white uppercase">
-                      Included
-                    </span>
-                  </td>
-                  <td className="px-4 py-4 font-semibold text-[#146fc2] tabular-nums">
-                    {carsiCoachingMonthlyPriceLabel}
-                  </td>
-                  <td className="hidden px-4 py-4 text-slate-600 md:table-cell">
-                    Full program + portal + monthly session
-                  </td>
-                  <td className="px-4 py-4 text-right sm:px-6">
-                    <div className="inline-block min-w-[140px]">
-                      <BusinessCoachingMonthlySubscribe checkoutEnabled={checkoutEnabled} />
-                    </div>
-                  </td>
-                </tr>
-                {addOns.map((addOn) => (
-                  <tr key={addOn.id} className="border-b border-slate-100 last:border-0">
-                    <td className="px-4 py-4 font-medium text-slate-950 sm:px-6">
-                      <span className="flex flex-wrap items-center gap-2">
-                        <Plus className="h-3.5 w-3.5 text-slate-400" aria-hidden />
-                        {addOn.title}
+        {addOns.length === 0 ? (
+          <div className="mt-10 max-w-md rounded-2xl border border-slate-200/80 bg-white p-8 shadow-sm">
+            <p className="text-sm font-semibold text-slate-950">{carsiCoachingProductName}</p>
+            <p className="mt-2 text-3xl font-bold tracking-tight text-[#146fc2]">
+              {carsiCoachingMonthlyPriceLabel}
+            </p>
+            <ul className="mt-5 space-y-2 text-sm text-slate-600">
+              {[
+                'At least one live session with Phill each month',
+                'Your own plan and monthly actions',
+                'Full access to the coaching portal',
+              ].map((line) => (
+                <li key={line} className="flex gap-2">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden />
+                  {line}
+                </li>
+              ))}
+            </ul>
+            <BusinessCoachingMonthlySubscribe
+              checkoutEnabled={checkoutEnabled}
+              placement="pricing"
+              className="mt-6"
+            />
+          </div>
+        ) : (
+          <div className="mt-10 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[640px] text-left text-sm">
+                <thead>
+                  <tr className="border-b border-slate-200 bg-slate-50/80 text-xs font-semibold tracking-wide text-slate-500 uppercase">
+                    <th className="px-4 py-3 sm:px-6">Option</th>
+                    <th className="px-4 py-3">Price</th>
+                    <th className="hidden px-4 py-3 md:table-cell">What it is</th>
+                    <th className="px-4 py-3 text-right sm:px-6">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-b border-slate-100 bg-[#eef5fb]/50">
+                    <td className="px-4 py-4 font-semibold text-slate-950 sm:px-6">
+                      {carsiCoachingProductName}
+                      <span className="ml-2 rounded bg-[#146fc2] px-1.5 py-0.5 text-[10px] font-bold text-white uppercase">
+                        Included
                       </span>
-                      <p className="mt-1 text-xs text-slate-500 md:hidden">{addOn.description}</p>
                     </td>
-                    <td className="px-4 py-4 whitespace-nowrap">
-                      <span className="font-semibold text-slate-900 tabular-nums">
-                        {addOn.priceLabel}
-                      </span>
-                      <div className="mt-1">
-                        <BillingBadge billing={addOn.billing} />
-                      </div>
+                    <td className="px-4 py-4 font-semibold text-[#146fc2] tabular-nums">
+                      {carsiCoachingMonthlyPriceLabel}
                     </td>
                     <td className="hidden px-4 py-4 text-slate-600 md:table-cell">
-                      {addOn.description}
+                      Full program + portal + monthly session
                     </td>
                     <td className="px-4 py-4 text-right sm:px-6">
-                      {addOn.href ? (
-                        <a
-                          href={addOn.href}
-                          className="inline-flex items-center gap-1 text-sm font-semibold text-[#146fc2] hover:underline"
-                        >
-                          {addOn.cta ?? 'View'}
-                        </a>
-                      ) : (
-                        <span className="text-sm text-slate-500">{addOn.cta ?? 'Enquire'}</span>
-                      )}
+                      <div className="inline-block min-w-[140px]">
+                        <BusinessCoachingMonthlySubscribe
+                          checkoutEnabled={checkoutEnabled}
+                          placement="pricing"
+                        />
+                      </div>
                     </td>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                  {addOns.map((addOn) => (
+                    <tr key={addOn.id} className="border-b border-slate-100 last:border-0">
+                      <td className="px-4 py-4 font-medium text-slate-950 sm:px-6">
+                        <span className="flex flex-wrap items-center gap-2">
+                          <Plus className="h-3.5 w-3.5 text-slate-400" aria-hidden />
+                          {addOn.title}
+                        </span>
+                        <p className="mt-1 text-xs text-slate-500 md:hidden">{addOn.description}</p>
+                      </td>
+                      <td className="px-4 py-4 whitespace-nowrap">
+                        <span className="font-semibold text-slate-900 tabular-nums">
+                          {addOn.priceLabel}
+                        </span>
+                        <div className="mt-1">
+                          <BillingBadge billing={addOn.billing} />
+                        </div>
+                      </td>
+                      <td className="hidden px-4 py-4 text-slate-600 md:table-cell">
+                        {addOn.description}
+                      </td>
+                      <td className="px-4 py-4 text-right sm:px-6">
+                        {addOn.href ? (
+                          <a
+                            href={addOn.href}
+                            className="inline-flex items-center gap-1 text-sm font-semibold text-[#146fc2] hover:underline"
+                          >
+                            {addOn.cta ?? 'View'}
+                          </a>
+                        ) : (
+                          <span className="text-sm text-slate-500">{addOn.cta ?? 'Enquire'}</span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );
@@ -191,14 +220,14 @@ export function BusinessCoachingPortalSection() {
             </p>
             <Link
               href={carsiCoachingPortalPath}
-              className="mt-6 inline-flex rounded-full bg-[#146fc2] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#125da8]"
+              className="mt-6 inline-flex rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-[#146fc2] shadow-sm transition hover:border-[#2490ed]/40"
             >
-              Open coaching portal
+              Already a member? Open the portal
             </Link>
           </div>
 
           <div className="rounded-2xl border border-slate-200/80 bg-[#fafbfc] p-6 shadow-sm md:p-8">
-            <h3 className="text-sm font-semibold text-slate-950">Planned for the portal</h3>
+            <h3 className="text-sm font-semibold text-slate-950">Inside the portal</h3>
             <ul className="mt-4 space-y-4">
               {publicCoachingOffer().portalFeatures.map((f) => (
                 <li

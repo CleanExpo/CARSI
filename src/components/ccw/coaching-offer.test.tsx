@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
 import { CcwBusinessCoachingClient } from '@/components/ccw/CcwBusinessCoachingClient';
+import { buildMonthlyServiceSchema } from '@/lib/schema/service';
 import {
   carsiCoachingAddOns,
   carsiCoachingAddOnsComingSoon,
@@ -27,6 +28,14 @@ describe('GP-734 public coaching offer', () => {
     expect(offer.addOns.some((a) => a.includedInBase)).toBe(false);
   });
 
+  it('publishes a price to search engines only while people can subscribe', () => {
+    const input = { name: 'n', description: 'd', url: 'https://x.test', priceCents: 49_500 };
+    expect(buildMonthlyServiceSchema({ ...input, available: true })).toMatchObject({
+      offers: { price: '495.00', priceCurrency: 'AUD' },
+    });
+    expect(buildMonthlyServiceSchema({ ...input, available: false })).not.toHaveProperty('offers');
+  });
+
   it('the rendered /ccw-training page shows no coming-soon add-ons today', () => {
     expect(carsiCoachingAddOnsComingSoon).toBe(true);
     const html = renderToStaticMarkup(<CcwBusinessCoachingClient checkoutEnabled={false} />);
@@ -37,5 +46,8 @@ describe('GP-734 public coaching offer', () => {
     }
     expect(html).not.toContain('Are add-ons included');
     expect(html).toContain('One clear price');
+    // The portal is live, and a page about coaching should not end by selling the catalogue.
+    expect(html).not.toContain('Planned for the portal');
+    expect(html).not.toContain('Browse the catalogue');
   });
 });

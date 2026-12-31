@@ -19,7 +19,7 @@ export type CoachingInclusion = {
   items: { title: string; detail: string }[];
 };
 
-/** Everything included in the $495/month subscription. */
+/** Everything included in the monthly subscription. */
 export const carsiCoachingMonthlyInclusions: CoachingInclusion[] = [
   {
     category: 'Strategy & plan',
@@ -102,12 +102,12 @@ export const carsiCoachingMonthlyInclusions: CoachingInclusion[] = [
       {
         title: 'Business Coaching Portal',
         detail:
-          'Live subscriber workspace at /dashboard/coaching — plan, monthly actions, session receipts, marketing pack, and Ask my coach (when enabled for your chapter).',
+          'Live subscriber workspace at /dashboard/coaching — plan, monthly actions, session notes and decisions, and a marketing pack built from your business profile.',
       },
       {
         title: 'Email onboarding & session scheduling',
         detail:
-          'After Stripe checkout you receive confirmation; Phill’s team books your first monthly session and unlocks your portal track.',
+          'Your portal opens straight after checkout. Complete your profile and assessment there, and Phill’s team books your first monthly session.',
       },
     ],
   },
@@ -211,9 +211,9 @@ export const carsiCoachingPortalFeatures: PortalFeature[] = [
       'Checklist of this month’s steps (marketing, ops, training) with done / in progress / blocked — set with Phill, executed by you between sessions.',
   },
   {
-    title: 'Progress & streaks',
+    title: 'Progress at a glance',
     detail:
-      'See completion rate on monthly actions and linked CARSI modules so nothing slips for eight months unnoticed.',
+      'See how many of this month’s actions are done and how far you are through each assigned CARSI course, so nothing slips unnoticed.',
   },
   {
     title: 'Session hub',
@@ -223,7 +223,7 @@ export const carsiCoachingPortalFeatures: PortalFeature[] = [
   {
     title: 'Resource library',
     detail:
-      'AI prompt packs, quoting templates, GBP checklists, and links to assigned CARSI courses — scoped to your plan.',
+      'A Google Business Profile checklist, the CARSI courses matched to your assessment, and seminar replays for your chapter as they are published.',
   },
   {
     title: 'Add-ons & upgrades',

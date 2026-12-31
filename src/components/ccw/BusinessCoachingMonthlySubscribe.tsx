@@ -1,10 +1,13 @@
 'use client';
 
 import { Loader2 } from 'lucide-react';
+import Link from 'next/link';
 import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
+import { COACHING_CTA_EVENT } from '@/lib/analytics/carsi-events';
 import { apiClient, ApiClientError } from '@/lib/api/client';
+import { coachingPortalPath } from '@/lib/coaching-portal/coaching-portal-paths';
 import {
   carsiCoachingMonthlyPath,
   carsiCoachingMonthlyPriceLabel,
@@ -16,16 +19,22 @@ type CheckoutResponse = { url?: string; checkout_url?: string };
 export function BusinessCoachingMonthlySubscribe({
   checkoutEnabled,
   className,
+  placement = 'page',
 }: {
   checkoutEnabled: boolean;
   className?: string;
+  /** Which button on the page was used, for the coaching click report. */
+  placement?: string;
 }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  /** They already pay for coaching, so the way forward is Billing, not another checkout. */
+  const [hasSubscription, setHasSubscription] = useState(false);
 
   async function startCheckout() {
     setLoading(true);
     setError(null);
+    setHasSubscription(false);
     try {
       const data = await apiClient.post<CheckoutResponse>('/api/coaching/monthly/checkout', {
         cancel_url: `${window.location.origin}${carsiCoachingMonthlyPath}?checkout=cancelled`,
@@ -38,9 +47,10 @@ export function BusinessCoachingMonthlySubscribe({
       setError('Checkout is not available yet. Email support@carsi.com.au.');
     } catch (err) {
       if (err instanceof ApiClientError && err.status === 401) {
-        window.location.href = registerPathWithNext(carsiCoachingMonthlyPath);
+        window.location.href = registerPathWithNext(`${carsiCoachingMonthlyPath}?checkout=resume`);
         return;
       }
+      setHasSubscription(err instanceof ApiClientError && err.status === 409);
       const msg =
         err instanceof ApiClientError && err.message
           ? err.message
@@ -76,6 +86,8 @@ export function BusinessCoachingMonthlySubscribe({
         variant="gradient"
         className="w-full rounded-xl text-base font-semibold shadow-lg"
         disabled={loading}
+        data-carsi-event={COACHING_CTA_EVENT}
+        data-carsi-context={`coaching:checkout:${placement}`}
         onClick={() => void startCheckout()}
       >
         {loading ? (
@@ -87,7 +99,16 @@ export function BusinessCoachingMonthlySubscribe({
           `Start coaching — ${carsiCoachingMonthlyPriceLabel}`
         )}
       </Button>
-      {error ? <p className="mt-3 text-center text-sm text-red-600">{error}</p> : null}
+      {error ? (
+        <p role="alert" className="mt-3 text-center text-sm text-red-600">
+          {error}{' '}
+          {hasSubscription ? (
+            <Link href={coachingPortalPath('/billing')} className="font-semibold underline">
+              Open Billing
+            </Link>
+          ) : null}
+        </p>
+      ) : null}
       <p className="mt-3 text-center text-xs text-slate-500">
         Secure subscription via Stripe. GST included. Cancel anytime from billing.
       </p>
