@@ -77,6 +77,23 @@ async function runAndStopAtFirstProbe(ownTmp, stop) {
   return { planted, ...how };
 }
 
+/**
+ * A program the stopped run had started can still be writing here for a moment after it is killed,
+ * and a folder that gains a file while it is being emptied cannot be removed (ENOTEMPTY). rmSync's
+ * own maxRetries does not help with that on Node 22, so try again here.
+ */
+async function removeOwnTmp(dir) {
+  for (let tries = 1; ; tries++) {
+    try {
+      rmSync(dir, { recursive: true, force: true });
+      return;
+    } catch (e) {
+      if (e.code !== 'ENOTEMPTY' || tries === 50) throw e;
+      await sleep(200);
+    }
+  }
+}
+
 function withOwnTmp(fn) {
   return async () => {
     const ownTmp = mkdtempSync(join(tmpdir(), 'guard-enum-stopped-'));
@@ -85,7 +102,7 @@ function withOwnTmp(fn) {
       await fn(ownTmp, before);
     } finally {
       assert.ok(basename(ownTmp).startsWith('guard-enum-stopped-'));
-      rmSync(ownTmp, { recursive: true, force: true });
+      await removeOwnTmp(ownTmp);
     }
   };
 }
