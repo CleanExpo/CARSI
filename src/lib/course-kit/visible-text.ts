@@ -7,8 +7,19 @@ const INLINE = new Set(
     ' '
   )
 );
+/** Other elements a course field may hold. */
+const BLOCK =
+  'address article aside audio blockquote body br button caption col colgroup dd details div dl dt fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 header hr html iframe img input label legend li link main meta nav ol option p picture pre section select source summary svg table tbody td textarea tfoot th thead tr ul video'.split(
+    ' '
+  );
 /** Elements whose contents are not shown. */
 const NOT_SHOWN = new Set(['head', 'noscript', 'script', 'style', 'template', 'title']);
+
+/** A "less than" sign that starts no known tag is a sign: "RH<x" is shown whole. */
+const PLAIN_SIGN = new RegExp(
+  `<(?!!--|/?(?:${[...INLINE, ...BLOCK, ...NOT_SHOWN].join('|')})(?:[\\s/>]|$))`,
+  'gi'
+);
 
 const RAISED: Record<string, string> = Object.fromEntries(
   [...'⁰¹²³⁴⁵⁶⁷⁸⁹'].map((raised, figure) => [String(figure), raised])
@@ -18,7 +29,7 @@ function read(html: string): string {
   let shown = '';
   // A list of what is still to be read, not a function that calls itself: a field can be nested deeply.
   const left: Array<{ node: DefaultTreeAdapterTypes.Node; raised: boolean } | '\n'> = [
-    { node: parseFragment(html), raised: false },
+    { node: parseFragment(html.replace(PLAIN_SIGN, '&lt;')), raised: false },
   ];
   for (let next = left.pop(); next; next = left.pop()) {
     if (next === '\n') {

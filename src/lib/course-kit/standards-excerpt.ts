@@ -15,7 +15,8 @@
  */
 
 /** Mentions an IICRC S-standard (S100/S220/S300/S500/S520/S540/S590 …). */
-const STANDARD_MENTION = /\b(?:ANSI\s*\/\s*)?IICRC\s*\/?\s*S\s*-?\d{3}\b|\bANSI\/IICRC\b/i;
+const STANDARD_MENTION =
+  /\b(?:ANSI\s*\/\s*)?IICRC\s*\/?\s*S\s*-?\d{3}\b|\bANSI\/IICRC\b|\bAS\s?[-/]\s?IICRC\b/i;
 
 /** Deep clause numbers ("12.3.4") — measurement decimals ("2.5 m") have one dot, not two. */
 const CLAUSE_NUMBER = /\b\d{1,2}\.\d{1,2}\.\d{1,3}\b/g;

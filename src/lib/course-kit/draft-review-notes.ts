@@ -43,7 +43,11 @@ const MIN_QUESTIONS_FOR_TWO_POSITIONS = 8;
 
 /** True when the question is written, its marked answer is on the list and no option is blank or repeated. */
 export function hasUsableAnswer(q: ReviewableQuestion): boolean {
-  const shown = (field: string) => visibleText(field).replace(/\n/g, ' ').toLowerCase();
+  // Only the first letter is evened out: 5 mW and 5 MW are different answers.
+  const shown = (field: string) => {
+    const text = visibleText(field).replace(/\n/g, ' ');
+    return text.slice(0, 1).toLowerCase() + text.slice(1);
+  };
   const seen = q.options.map(shown);
   return (
     shown(q.question) !== '' &&
@@ -70,13 +74,15 @@ const CREDIT_CLAIM = new RegExp(
     String.raw`\b(?:CECs?|CEUs?)\b`,
     String.raw`\bCPD (?:points?|hours?|credits?|units?)\b`,
     String.raw`\bcontinuing (?:professional )?education\b`,
-    String.raw`\baccredit`,
+    String.raw`(?<!\b(?:NATA|IANZ)[ -])\baccredit(?!\w* (?:\w+ )?laborator)`,
     String.raw`(?<!\b(?:tax|on|in|store|of) )\bcredits?\b(?! (?:cards?|notes?|accounts?|terms?|checks?|limits?|ratings?|history|union)\b)`,
-    String.raw`\bIICRC\b[^.\n]{0,60}\b(?:approv|certif|endors|recogni[sz]|sanction|authori[sz]|licen[sc])`,
-    String.raw`\b(?:approv|certif|endors|recogni[sz]|sanction|authori[sz]|licen[sc])[a-z]*\b[^.\n]{0,40}\bIICRC\b`,
-    String.raw`\bcertified\b(?! (?:\w+ )?(?:electrician|plumber|gasfitter|builder|laborator|assessor|hygienist))`,
+    String.raw`\bIICRC\b[^.\n]{0,60}\b(?:approv|certif|endors|sanction|authori[sz])`,
+    String.raw`\bIICRC[ -]recogni[sz]`,
+    String.raw`\bIICRC[ -]licen[sc]ed\b|\blicen[sc]ed by the IICRC\b`,
+    String.raw`\b(?:approv|certif|endors|recogni[sz]ed by|sanction|authori[sz])[a-z]*\b[^.\n]{0,40}\bIICRC\b`,
+    String.raw`\bcertified\b(?! (?:\w+ )?(?:electrician|plumber|gasfitter|builder|laborator|assessor|hygienist|removalist))`,
     String.raw`\b(?:NZQA|ASQA)\b|\bnationally recogni[sz]ed\b|\bunit standards?\b|\bmicro-?credentials?\b`,
-    String.raw`\b(?:course|training|program(?:me)?|module|CARSI)\b[^.\n]{0,40}\b(?:approved|endorsed|recogni[sz]ed|sanctioned) by\b`,
+    String.raw`\b(?:course|training|program(?:me)?|module|CARSI)\b[^.\n]{0,40}\b(?:approved|endorsed|recogni[sz]ed|sanctioned) by\b(?! (?:the )?(?:APVMA|EPA)\b)`,
     String.raw`\bcertificat\w+ (?:from|by|with|through) CARSI\b`,
     String.raw`\b(?:counts?|goes) towards?\b[^.\n]{0,40}\b(?:renewal|recertification|certification)\b`,
     String.raw`\bI\.? ?I\.? ?C\.? ?R\.? ?C\.? (?:approv|certif|endors)`,
@@ -87,7 +93,7 @@ const CREDIT_CLAIM = new RegExp(
 const GAP = String.raw`[\s:,;/([-]{0,4}`;
 const EDITION_WORD = String.raw`(?:(?:edition|version|ed\.?|v\.?)${GAP})?`;
 /** Not a measurement: "S500 2000 mm". */
-const OLD_YEAR = String.raw`(?:19\d{2}|20(?!25)\d{2})\b(?! ?(?:mm|cm|m|ml|l|kg|g|w|v|va|hours?)\b)`;
+const OLD_YEAR = String.raw`(?:19\d{2}|20(?!25)\d{2})\b(?! ?(?:mm|cm|m|ml|l|kg|g|w|v|va|hours?|lit(?:re|er)s?|met(?:re|er)s?|watts?|volts?)\b)`;
 const NUMBERED_EDITION = String.raw`(?:\d{1,2}(?:st|nd|rd|th)|first|second|third|fourth|fifth|sixth)${GAP}(?:edition|ed\b)`;
 const S500 = String.raw`\bS[ -]?500\b`;
 /** The water damage standard with a year that is not 2025, or an edition number, on either side. */
@@ -139,24 +145,26 @@ export function draftReviewNotes(draft: ReviewableDraft): string[] {
   });
 
   for (const lesson of lessons) {
+    const title = visibleText(lesson.title) || '(untitled)';
     if (lesson.quiz_questions.length === 0) {
-      notes.push(`"${lesson.title}" has no quiz questions.`);
+      notes.push(`"${title}" has no quiz questions.`);
     }
     for (const q of lesson.quiz_questions.filter((x) => !hasUsableAnswer(x))) {
       notes.push(
-        `"${lesson.title}": the question "${visibleText(q.question) || '(blank)'}" is blank, has a missing right answer, or has a blank or repeated option. Rewrite it.`
+        `"${title}": the question "${visibleText(q.question) || '(blank)'}" is blank, has a missing right answer, or has a blank or repeated option. Rewrite it.`
       );
     }
   }
-  const gaps = (text.match(/[[(]\s*check\s+source\b[^\])\n]{0,120}[\])]/gi) ?? []).length;
+  const gaps = (text.match(/[[(]\s*check\s+source\b/gi) ?? []).length;
   if (gaps > 0) {
     notes.push(
       `${gaps} point(s) are marked [CHECK SOURCE]. Find a source for each one or remove it.`
     );
   }
-  if (CREDIT_CLAIM.test(text)) {
+  const claim = text.match(CREDIT_CLAIM)?.[0];
+  if (claim) {
     notes.push(
-      'The draft mentions credits, accreditation, approval or IICRC certification. Remove it. Some of this wording is never allowed, even on an approved course, and a wrong claim can cost CARSI its licence. Credit wording is only ever added later, from the approvals register and the approved wording.'
+      `The draft says "${claim}", which may be a claim about credits, approval or certification. If it is about the course or CARSI, remove it, and look for others. Some of this wording is never allowed, even on an approved course, and a wrong claim can cost CARSI its licence. Credit wording is only ever added later, from the approvals register and the approved wording.`
     );
   }
 
@@ -192,7 +200,7 @@ export function draftReviewNotes(draft: ReviewableDraft): string[] {
   }
   if (OLD_EDITION.test(text)) {
     notes.push(
-      'The draft cites an old edition of the water damage standard. Use AS-IICRC S500:2025.'
+      'The draft may cite an old edition of the water damage standard. If so, use AS-IICRC S500:2025.'
     );
   } else if (WRONG_PREFIX.test(text)) {
     notes.push(

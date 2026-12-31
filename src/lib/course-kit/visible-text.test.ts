@@ -10,6 +10,8 @@ describe('visibleText', () => {
     ['<p>&nbsp;</p>', ''],
     ['one\u200b\u00ad', 'one'],
     ['Below 5 < 6 &AMP; 7', 'Below 5 < 6 & 7'],
+    ['RH<x and RH<y', 'RH<x and RH<y'],
+    ['<style>p{}</style><noscript>no</noscript>e\u0301', '\u00e9'],
     ['10 m&#XB2;', '10 m²'],
     ['10 m<sup>2</sup>', '10 m²'],
     ['<table><tr><td>One</td><td>Two</td></tr></table>', 'One\nTwo'],

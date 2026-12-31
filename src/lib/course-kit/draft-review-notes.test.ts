@@ -170,6 +170,86 @@ describe('draftReviewNotes', () => {
     ).toHaveLength(1);
   });
 
+  it.each([
+    'Follow AS-IICRC S500:2025 and have a licensed electrician isolate the power.',
+    'Work to AS-IICRC S500:2025 and list the recognised hazards.',
+    'Send it to a NATA-accredited laboratory.',
+    'Send it to an accredited testing laboratory.',
+    'Call a certified asbestos removalist.',
+    'This module covers chemicals approved by the APVMA.',
+    'S500 took 2000 litres.',
+    'S500 2000 litres.',
+  ])('leaves ordinary safety wording alone: %s', (c) => {
+    expect(draftReviewNotes(draft(even, `NZ too. ${c}`))).toHaveLength(1);
+  });
+
+  it('quotes the words it doubts', () => {
+    expect(draftReviewNotes(draft(even, 'NZ too. Worth 2 CEUs.')).join('\n')).toContain('"CEUs"');
+  });
+
+  it.each([
+    ['the module description', (d: ReturnType<typeof draft>) => (d.modules[0].description = 'CEU')],
+    [
+      'a key takeaway',
+      (d: ReturnType<typeof draft>) =>
+        ((d.modules[0].lessons[0].key_takeaways as string[]) = ['CEU']),
+    ],
+    [
+      'a question',
+      (d: ReturnType<typeof draft>) =>
+        (d.modules[0].lessons[0].quiz_questions[0].question = 'CEU?'),
+    ],
+    [
+      'an option',
+      (d: ReturnType<typeof draft>) =>
+        (d.modules[0].lessons[0].quiz_questions[0].options[3] = 'CEU'),
+    ],
+  ])('reads %s', (_, plant) => {
+    const d = draft(structuredClone(even));
+    plant(d);
+    expect(draftReviewNotes(d).join('\n')).toContain('"CEU"');
+  });
+
+  it('names a blank description and takeaway, and an untitled lesson with no quiz', () => {
+    const d = draft([]);
+    d.modules[0].description = '';
+    d.modules[0].lessons[0].title = '';
+    (d.modules[0].lessons[0].key_takeaways as string[]) = [' '];
+    const notes = draftReviewNotes(d).join('\n');
+    expect(notes).toContain('module 1 description');
+    expect(notes).toContain('module 1 lesson 1 key takeaway');
+    expect(notes).toContain('"(untitled)" has no quiz questions');
+  });
+
+  it('only calls two positions a pattern from eight questions with more than two options', () => {
+    const only = (n: number, options: string[]) =>
+      draftReviewNotes(draft(Array.from({ length: n }, (_, i) => q(options, i % 2)))).join('\n');
+    expect(only(8, ['aa', 'bb', 'cc'])).toContain('only ever sits in 2');
+    expect(only(6, ['aa', 'bb', 'cc'])).not.toContain('only ever sits');
+    expect(only(8, ['aa', 'bb'])).not.toContain('only ever sits');
+  });
+
+  it('allows the longest answer to be right in two of five questions, not three', () => {
+    const some = (n: number) =>
+      draftReviewNotes(
+        draft(
+          Array.from({ length: 5 }, (_, i) =>
+            q(
+              ['aa', 'bb', 'cc'].map((o, k) => (i < n && k === i % 3 ? `${o} long` : o)),
+              i % 3
+            )
+          )
+        )
+      ).join('\n');
+    expect(some(2)).not.toContain('longest option');
+    expect(some(3)).toContain('longest option in 3 of 5');
+  });
+
+  it('counts a marker however long its explanation is', () => {
+    const c = `NZ too. [CHECK SOURCE] and [CHECK SOURCE: ${'which figure applies here '.repeat(8)}]`;
+    expect(draftReviewNotes(draft(even, c)).join('\n')).toContain('2 point(s)');
+  });
+
   it('names blank fields', () => {
     const d = draft(even, '<p>&nbsp;</p>');
     d.modules[0].name = ' ';
@@ -237,6 +317,10 @@ describe('hasUsableAnswer', () => {
     for (const area of ['10 m²', '10 m<sup>2</sup>', '10 m&sup2;']) {
       expect(hasUsableAnswer(q(['10 m', area], 0))).toBe(true);
     }
+  });
+  it('tells options apart that hold signs or units', () => {
+    expect(hasUsableAnswer(q(['RH<x', 'RH<y', 'RH<z'], 0))).toBe(true);
+    expect(hasUsableAnswer(q(['5 mW', '5 MW'], 0))).toBe(true);
   });
   it('refuses a question with one option', () => {
     expect(hasUsableAnswer(q(['a'], 0))).toBe(false);

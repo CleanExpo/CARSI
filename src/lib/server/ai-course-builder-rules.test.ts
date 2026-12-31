@@ -64,6 +64,7 @@ describe('AI course builder rules', () => {
   it.each([
     'New Zealand',
     'never do its work',
+    'asbestos removal work',
     'licensed electrician',
     'isolated the power and confirmed it is off',
     'The standby person does not go in to attempt a rescue',
@@ -101,4 +102,17 @@ describe('AI course builder rules', () => {
     expect(faults).toHaveLength(1);
     expect(faults[0]).toContain('"Finish": the question "Who confirms it is off?"');
   });
+
+  // Invented filler in the shape of pasted standard text; no real standard is quoted.
+  it.each(['ANSI/IICRC S500', 'AS-IICRC Standard S500:2025'])(
+    'blocks a reply that looks copied from %s',
+    async (name) => {
+      const draft = JSON.parse(reply(0)) as {
+        modules: Array<{ lessons: Array<{ content: string }> }>;
+      };
+      draft.modules[0].lessons[0].content = `As set out in ${name}, ${'the example widget shall be placed on the example shelf and '.repeat(5)}then left.`;
+      chat.mockResolvedValue(JSON.stringify(draft));
+      await expect(generateCourseDraft(input)).rejects.toMatchObject({ status: 422 });
+    }
+  );
 });
