@@ -297,7 +297,7 @@ function isName(phrase: string): boolean {
 
 /** "duties under the Act" is the Act. "To meet the Act" is a sentence about something else. */
 const afterPreposition = (phrase: string): string =>
-  phrase.replace(/^.*\b(?:under|in|by|from|see) /i, '');
+  phrase.replace(/^.*\b(?:under|in|by|from|see|of|with|to) /i, '');
 
 const isOtherSource = (found: RegExpMatchArray | null): boolean =>
   found !== null && !THE_STANDARD.test(found[1]);
@@ -410,7 +410,7 @@ function readPart(part: ExcerptPart): ReadPart {
     part,
     text,
     named:
-      [...readings, ...visibleReadings(text, false).map(words)].some(namesStandard) ||
+      [...readings, ...visibleReadings(text, true).map(words)].some(namesStandard) ||
       titles.some((t) => NAME_IN_TITLE.test(t)),
     length: Math.max(0, ...readings.map((r) => r.length)),
     density: { cites: highest('cites'), spread: highest('spread'), shalls: highest('shalls') },

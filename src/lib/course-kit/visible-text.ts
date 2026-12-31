@@ -41,17 +41,17 @@ export function tidyText(text: string): string {
 }
 
 /**
- * Every different way the field could be shown, tidied. Empty for a blank field. With `rows` off, a
+ * Every different way the field could be shown, tidied. Empty for a blank field. With `headings` on, a
  * heading inside a table cell is on a line of its own.
  */
-export function visibleReadings(raw: string, rows = true): string[] {
+export function visibleReadings(raw: string, headings = false): string[] {
   const readings = new Set([tidyText(decodeEntities(raw.replace(NOT_WORDS, ' ')))]);
   let current = raw;
   for (let pass = 0; pass < MAX_PASSES; pass += 1) {
     if (!/[<&]/.test(current)) break;
     // Descriptions of pictures and hover labels are read out or shown too.
     const { labels } = extractAttributes(current);
-    const next = [htmlToLines(current, rows), ...labels].join('\n');
+    const next = [htmlToLines(current, headings), ...labels].join('\n');
     if (next === current) break;
     readings.add(tidyText(next));
     current = next;

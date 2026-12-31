@@ -370,6 +370,20 @@ const FINE: Array<[string, Field]> = [
   ],
   ['a job form', { title: SHORT, body: `${FILL}Fill in sections 1, 2 and 3 of the job form.` }],
   [
+    'a model number in an equipment table',
+    {
+      title: 'Equipment log',
+      body: `<p>${FILL}</p><table><tr><th>Model</th><th>Serviced</th></tr><tr><td>S600</td><td>12.11.24, 12.11.25 and 12.11.26</td></tr></table>`,
+    },
+  ],
+  [
+    'the requirements of a law named first',
+    {
+      title: SHORT,
+      body: `${FILL}Check the requirements of the WHS Regulations, clauses 3.1, 3.2 and 3.3.`,
+    },
+  ],
+  [
     'dotted sections of a law named first',
     {
       title: SHORT,

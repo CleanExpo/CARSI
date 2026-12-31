@@ -195,8 +195,9 @@ function dropBetween(html: string, open: RegExp, close: (opened: string) => stri
 /**
  * The words a browser shows, with `gap` wherever a block of text ends. Entities are decoded once.
  * `cellGap`, when given, goes between the cells of a table row, and a row stays on one line.
+ * `headings` puts a heading inside a cell on a line of its own.
  */
-function shownText(html: string, gap: string, cellGap?: string): string {
+function shownText(html: string, gap: string, cellGap?: string, headings = false): string {
   let source = dropBetween(html, /<(?:script|style)/g, (opened) => `</${opened.slice(1)}>`, ' ');
   // A comment shows nothing, not even a space.
   source = dropBetween(source, /<!--/g, () => '-->', '').replace(/<[!?][^<>]*>/g, ' ');
@@ -214,7 +215,7 @@ function shownText(html: string, gap: string, cellGap?: string): string {
       inCell = isCell && !ends;
       return endsCell ? cellGap : isCell ? ' ' : gap;
     }
-    return inCell ? ' ' : gap;
+    return inCell && !(headings && /^h[1-6]$/.test(tag.name)) ? ' ' : gap;
   };
   for (const tag of readTags(source)) {
     // Turn block boundaries into a gap so words don't glue together.
@@ -232,9 +233,9 @@ export function htmlToText(html: string | null | undefined): string {
 
 /**
  * Like `htmlToText`, but each block of text (a paragraph, a list item, a table row) is a line. With
- * `rows` off, every block inside a table is a line of its own too.
+ * `headings` on, a heading inside a table cell is a line of its own too.
  */
-export function htmlToLines(html: string, rows = true): string {
+export function htmlToLines(html: string, headings = false): string {
   let hasBlocks = false;
   for (const tag of readTags(html)) {
     if (!INLINE_TAGS.has(tag.name)) {
@@ -243,7 +244,7 @@ export function htmlToLines(html: string, rows = true): string {
     }
   }
   // Inside blocks a browser shows a typed line break as a space.
-  return shownText(hasBlocks ? html.replace(/[\r\n]+/g, ' ') : html, '\n', rows ? ' | ' : undefined);
+  return shownText(hasBlocks ? html.replace(/[\r\n]+/g, ' ') : html, '\n', ' | ', headings);
 }
 
 const LABELS = new Set(['alt', 'title', 'aria-label']);
