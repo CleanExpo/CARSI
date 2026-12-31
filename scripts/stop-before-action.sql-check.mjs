@@ -63,7 +63,6 @@ const stopAt = (text) => {
 };
 // Passages where the words above are not an instruction to do the work. Each needs a reason.
 const ALLOWED = {
-  'S5-4q': 'S8-23 in file 33 replaces it with the full list of checks',
   'S8-9': 'lists the asbestos, cable and pipe checks itself, after the power stop',
   'S8-135': 'follows the full explanation in S8-134',
   'S8-139': 'bare joists and bearers, after entry has been cleared',
@@ -71,7 +70,6 @@ const ALLOWED = {
 // Passages that list only some of the checks, because the rest are covered another way.
 const SPLIT = {
   'S8-9': 'the power stop is the first sentence of the same passage',
-  'S5-4q': 'S8-23 in file 33 replaces it with the full list',
 };
 const lateStop = (text) => {
   // "Before anyone lifts the carpet, find out whether ..." names the action to say it must wait.

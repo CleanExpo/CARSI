@@ -103,5 +103,16 @@ BEGIN
     RAISE EXCEPTION 'Stopped: the quiz question matched % rows, expected 1. Nothing was saved.', changed;
   END IF;
 
+  -- A second copy that already holds this wording would leave the undo unable to tell the two apart.
+  SELECT count(*) INTO changed
+    FROM lms_quiz_questions q JOIN lms_quizzes z ON z.id = q.quiz_id JOIN lms_courses c ON c.id = z.course_id
+    WHERE z.id = '618e4230-aa48-4ed6-977b-2389f20971e2'::uuid AND c.slug = 'water-damage-restoration-fundamentals'
+      AND q.question_text = $t$There is standing water near a live 230 V power board. What do you do first?$t$ AND q.correct_index = 2 AND q.explanation = $t$Water and 230 V mains can kill. Nobody enters the water until the supply is off and a licensed electrician has confirmed it. Switch off at the board yourself only if you can reach it dry-footed and there is no chance water has got into it.$t$
+      AND (SELECT array_agg(coalesce(e.v ->> 'text', e.v #>> '{}') ORDER BY e.n)
+             FROM jsonb_array_elements(CASE WHEN jsonb_typeof(q.options) = 'array' THEN q.options ELSE '[]'::jsonb END) WITH ORDINALITY AS e(v, n)) = ARRAY[$t$Reach in and unplug the leads quickly before the water spreads$t$, $t$Start extracting the water immediately, keeping well clear of the board$t$, $t$Keep everyone out until an electrician confirms the power is off$t$, $t$Throw a dry towel over the board and carry on working$t$];
+  IF changed <> 1 THEN
+    RAISE EXCEPTION 'Stopped: the quiz question now has % copies with the same wording, expected 1. Nothing was saved.', changed;
+  END IF;
+
   RAISE NOTICE 'Switchboard front use undone: % passages and 1 quiz explanation changed.', done;
 END $do$;

@@ -212,6 +212,27 @@ for (const set of [
     ['stopped', true]
   );
 }
+// An old and a corrected copy side by side would leave the undo stuck, so neither file may start.
+for (const [n, first, sql, why] of [
+  [29, null, go, quiz.to],
+  [30, go, undo, quiz.from],
+]) {
+  await seed();
+  if (first) await run(first);
+  await db.query('INSERT INTO lms_quiz_questions VALUES ($1, $2, $3, 2, $4, $5)', [
+    uuid(990),
+    quiz.id,
+    quiz.text,
+    why,
+    JSON.stringify(seeded.options),
+  ]);
+  const start = await snapshot();
+  expect(
+    `${n} stops when an old and a corrected copy of the question both exist`,
+    [await run(sql), (await snapshot()) === start],
+    ['stopped', true]
+  );
+}
 await seed();
 await db.query('DELETE FROM lms_courses WHERE slug = $1', [rows[0].slug]);
 expect('29 stops when a course is missing', await run(go), 'stopped');

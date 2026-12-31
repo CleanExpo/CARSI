@@ -258,6 +258,27 @@ for (const q of asked)
       `UPDATE lms_quiz_questions SET ${set} WHERE question_text = $1`,
       [q.text]
     );
+// An old and a corrected copy side by side would leave the undo stuck, so 31 must not start, and nor must 32.
+for (const q of asked) {
+  const copy = (side) => [
+    uuid(990),
+    q.quiz,
+    q.text,
+    JSON.stringify(q[side].options.map((text) => ({ text }))),
+    q.correct,
+    q[side].why,
+  ];
+  const add = 'INSERT INTO lms_quiz_questions VALUES ($1, $2, $3, $4, $5, $6)';
+  await refuses(`31 stops when ${q.ref} already has a corrected copy`, add, copy('to'));
+  await seed('to');
+  await db.query(add, copy('from'));
+  const start = await snapshot();
+  expect(
+    `32 stops when ${q.ref} also has an old copy`,
+    [await run(undo), (await snapshot()) === start],
+    ['stopped', true]
+  );
+}
 await refuses('31 stops when a course is missing', 'DELETE FROM lms_courses WHERE slug = $1', [
   slugs[0],
 ]);
