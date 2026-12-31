@@ -264,6 +264,27 @@ export function LearnCourseShell({
     supportedCheckpoint && checkpoint.state.response?.passedAttempt?.versionVerified
       ? checkpoint.state.response.passedAttempt
       : null;
+  // A saved pass that the usual result panel cannot show, because the quiz may have changed since it
+  // was earned. The server still accepts it for this lesson, so the learner always gets a working way
+  // to continue. It does not wait for checkpointReady: an edit also puts the saved draft in conflict.
+  const passForLesson =
+    checkpoint.state.response?.content.lesson.id === activeLessonId &&
+    checkpoint.state.response?.passedAttempt?.passed
+      ? checkpoint.state.response.passedAttempt
+      : null;
+  const passThisSession =
+    quizResult?.passed && quizResult.userId === user?.id && quizResult.lessonId === activeLessonId
+      ? quizResult
+      : null;
+  const inConflict = checkpoint.state.status === 'conflict';
+  const earlierPassScore = !supportedCheckpoint
+    ? null
+    : passForLesson && (inConflict || !passForLesson.versionVerified)
+      ? passForLesson.scorePercent
+      : passThisSession && inConflict
+        ? passThisSession.score_percent
+        : null;
+  const hasEarlierPass = earlierPassScore !== null;
   const learnerScope = `${user?.id ?? ''}:${activeLessonId ?? ''}:${checkpoint.state.response?.contentVersion ?? 'legacy'}`;
   const currentScope = useRef(learnerScope);
   useLayoutEffect(() => {
@@ -577,6 +598,8 @@ export function LearnCourseShell({
   async function canNavigate() {
     if (submissionLock.current || completionLock.current || resetLock.current) return false;
     const scope = learnerScope;
+    // A saved pass makes the quiz draft worthless, so it never holds the learner here.
+    if (hasEarlierPass) return true;
     const success = !supportedCheckpoint || Boolean(await checkpoint.controller?.flush());
     return success && currentScope.current === scope;
   }
@@ -648,7 +671,11 @@ export function LearnCourseShell({
   const nextLesson =
     activeIndex >= 0 && activeIndex < flatLessons.length - 1 ? flatLessons[activeIndex + 1] : null;
 
-  async function toggleComplete(completed: boolean) {
+  /**
+   * `onSavedPass`: the learner has already passed this quiz, so its draft is spent. It is not saved
+   * first, and a content version that changes meanwhile does not stop them. The server still decides.
+   */
+  async function toggleComplete(completed: boolean, { onSavedPass = false } = {}) {
     if (
       !activeLessonId ||
       !user ||
@@ -659,9 +686,12 @@ export function LearnCourseShell({
       return;
     completionLock.current = true;
     const scope = learnerScope;
+    const identity = `${user.id}:${activeLessonId}:`;
+    const isCurrent = () =>
+      onSavedPass ? currentScope.current.startsWith(identity) : currentScope.current === scope;
     if (
-      (supportedCheckpoint && !(await checkpoint.controller?.flush())) ||
-      currentScope.current !== scope
+      (supportedCheckpoint && !onSavedPass && !(await checkpoint.controller?.flush())) ||
+      !isCurrent()
     ) {
       completionLock.current = false;
       return;
@@ -699,7 +729,7 @@ export function LearnCourseShell({
           completed,
         }
       );
-      if (currentScope.current !== scope) return;
+      if (!isCurrent()) return;
       let nextShare: ProgressShareDraft | null = null;
       let nextShareKey: string | null = null;
       let certificateEnrollmentId: string | null = null;
@@ -786,7 +816,7 @@ export function LearnCourseShell({
         }
       }
     } catch (e) {
-      if (currentScope.current !== scope) return;
+      if (!isCurrent()) return;
       setCompleteError(
         e instanceof CheckpointRequestError || e instanceof ApiClientError
           ? e.message
@@ -794,6 +824,8 @@ export function LearnCourseShell({
       );
       // A lost acknowledgement must not replay completion. Refresh read-only state instead.
       void loadCurriculum();
+      // If the server no longer accepts the saved pass, stop saying that it counts.
+      if (onSavedPass) void checkpoint.controller?.load(true);
     } finally {
       completionLock.current = false;
       setSavingComplete(false);
@@ -1054,7 +1086,7 @@ export function LearnCourseShell({
         </div>
       ) : null}
 
-      {supportedCheckpoint ? (
+      {supportedCheckpoint && !hasEarlierPass ? (
         <div
           className="flex flex-wrap items-center gap-3 border-y border-slate-200 py-3 text-sm text-slate-800"
           data-testid="checkpoint-controls"
@@ -1243,8 +1275,40 @@ export function LearnCourseShell({
                 </div>
               ) : null}
 
+              {hasEarlierPass ? (
+                <div className="lesson-footer-nav">
+                  <section
+                    aria-labelledby="earlier-pass-title"
+                    data-testid="earlier-pass"
+                    className="mb-6 rounded-xl border border-emerald-200 bg-white px-5 py-6 text-sm text-slate-700"
+                  >
+                    <h2 id="earlier-pass-title" className="text-base font-semibold text-slate-900">
+                      You have already passed this quiz
+                    </h2>
+                    <p role="status" className="mt-2">
+                      You scored {earlierPassScore}%. The quiz may have changed since then, but your
+                      pass still counts. You do not need to sit it again.
+                    </p>
+                    <Button
+                      type="button"
+                      className="mt-4"
+                      onClick={() => void toggleComplete(true, { onSavedPass: true })}
+                      disabled={savingComplete}
+                    >
+                      {savingComplete ? 'Saving…' : 'Continue'}
+                    </Button>
+                    {completeError ? (
+                      <p role="alert" className="mt-2 text-red-600">
+                        {completeError}
+                      </p>
+                    ) : null}
+                  </section>
+                </div>
+              ) : null}
+
               {(supportedCheckpoint ? checkpoint.state.status === 'loading' : loadingLesson) &&
-              !lessonDetail ? (
+              !lessonDetail &&
+              !hasEarlierPass ? (
                 <div className="flex items-center gap-2 text-slate-500">
                   <Loader2 className="h-5 w-5 animate-spin" />
                   Loading lesson…
@@ -1253,181 +1317,175 @@ export function LearnCourseShell({
                 <p className="text-red-600">{lessonError}</p>
               ) : lessonDetail ? (
                 <>
-                  <article
-                    className={
-                      isOnboardingProgram
-                        ? 'min-w-0'
-                        : 'overflow-hidden rounded-[1.25rem] border border-sky-200/20 bg-white p-5 shadow-[0_24px_52px_-26px_rgba(14,116,184,0.38)] sm:p-8'
-                    }
-                  >
-                    {loadingQuiz ? (
-                      <div className="mb-6 flex items-center gap-2 text-slate-500">
-                        <Loader2 className="h-5 w-5 animate-spin" />
-                        Loading assessment…
-                      </div>
-                    ) : null}
-                    {quizData ? (
-                      <>
-                        {checkpoint.state.response?.passedAttempt &&
-                        !checkpoint.state.response.passedAttempt.versionVerified ? (
-                          <p role="status" className="mb-4 text-sm text-slate-700">
-                            Historical assessment pass (
-                            {checkpoint.state.response.passedAttempt.scorePercent}%). Not verified
-                            against this lesson version.
-                          </p>
-                        ) : null}
-                        {unknownQuizResult && !currentPass ? (
-                          <div role="alert" className="mb-4 text-sm text-amber-800">
-                            Assessment result unknown. An attempt may have been consumed.{' '}
-                            <Button
-                              variant="outline"
-                              onClick={() => {
-                                void checkpoint.controller?.revalidate();
-                              }}
-                            >
-                              Check saved result
-                            </Button>
-                          </div>
-                        ) : null}
-                        {!displayedQuizResult ? (
-                          <QuizPlayer
-                            key={`${learnerScope}:${checkpoint.state.hydration}`}
-                            quiz={quizData}
-                            initialDraft={
-                              checkpoint.state.draft
-                                ? {
-                                    answers: checkpoint.state.draft.answers,
-                                    activeIndex: checkpoint.state.draft.position.value,
-                                  }
-                                : undefined
-                            }
-                            onDraftChange={(draft) =>
-                              checkpoint.controller?.update({
-                                answers: draft.answers,
-                                position: { kind: 'quiz', value: draft.activeIndex },
-                              })
-                            }
-                            disabled={
-                              submittingQuiz ||
-                              unknownQuizResult ||
-                              savingComplete ||
-                              resettingDraft ||
-                              (supportedCheckpoint && !checkpointReady)
-                            }
-                            variant={isOnboardingProgram ? 'enterprise' : 'default'}
-                            // Return the promise, do NOT `void` it. `void submitQuiz(a)` discards
-                            // the promise, so QuizPlayer's `await onSubmit(...)` resolved instantly
-                            // and its in-flight double-submit guard protected a near-zero window —
-                            // which is the whole point of the guard, since a quiz allows 3 attempts
-                            // and one double-click on a slow connection spends two of them.
-                            onSubmit={(a) => submitQuiz(a)}
-                          />
-                        ) : null}
-                        {displayedQuizResult ? (
-                          isOnboardingProgram ? (
-                            // WS1 fix 5 (GP-544): every completion action clears Margot; see LessonFooterNav.
-                            <div className="lesson-footer-nav mt-6 pb-24">
-                              <EnterpriseQuizResult
-                                passed={displayedQuizResult.passed}
-                                scorePercent={displayedQuizResult.score_percent}
-                                passPercentage={quizData.pass_percentage}
-                                onContinue={handleQuizContinue}
-                                loading={savingComplete}
-                                feedback={displayedQuizResult.feedback}
-                              />
-                              {completeError ? (
-                                <p role="alert" className="mt-2 text-sm text-red-600">
-                                  {completeError}
-                                </p>
-                              ) : null}
+                  {!hasEarlierPass ? (
+                    <article
+                      className={
+                        isOnboardingProgram
+                          ? 'min-w-0'
+                          : 'overflow-hidden rounded-[1.25rem] border border-sky-200/20 bg-white p-5 shadow-[0_24px_52px_-26px_rgba(14,116,184,0.38)] sm:p-8'
+                      }
+                    >
+                      {loadingQuiz ? (
+                        <div className="mb-6 flex items-center gap-2 text-slate-500">
+                          <Loader2 className="h-5 w-5 animate-spin" />
+                          Loading assessment…
+                        </div>
+                      ) : null}
+                      {quizData ? (
+                        <>
+                          {unknownQuizResult && !currentPass ? (
+                            <div role="alert" className="mb-4 text-sm text-amber-800">
+                              Assessment result unknown. An attempt may have been consumed.{' '}
+                              <Button
+                                variant="outline"
+                                onClick={() => {
+                                  void checkpoint.controller?.revalidate();
+                                }}
+                              >
+                                Check saved result
+                              </Button>
                             </div>
-                          ) : (
-                            // WS1 fix 5 (GP-544): every completion action clears Margot; see LessonFooterNav.
-                            <div className="lesson-footer-nav mt-6 space-y-3 pb-24">
-                              <LearnerQuizResult
-                                passed={displayedQuizResult.passed}
-                                scorePercent={displayedQuizResult.score_percent}
-                                passPercentage={
-                                  displayedQuizResult.pass_percentage ?? quizData.pass_percentage
-                                }
-                                correctCount={displayedQuizResult.correct_count}
-                                questionCount={
-                                  displayedQuizResult.question_count ?? quizData.questions.length
-                                }
-                                attemptsRemaining={displayedQuizResult.attempts_remaining}
-                                feedback={displayedQuizResult.feedback}
-                                saving={savingComplete}
-                                onContinue={handleQuizContinue}
-                                onReview={
-                                  prevLesson ? () => selectLesson(prevLesson.id) : undefined
-                                }
-                              />
-                              {completeError ? (
-                                <p role="alert" className="text-sm text-red-600">
-                                  {completeError}
-                                </p>
-                              ) : null}
-                            </div>
-                          )
-                        ) : null}
-                      </>
-                    ) : (
-                      <LessonPlayer
-                        key={`${learnerScope}:${checkpoint.state.hydration}`}
-                        initialPosition={checkpoint.state.draft?.position}
-                        onPositionChange={(position) => {
-                          if (checkpoint.state.draft)
-                            checkpoint.controller?.update({
-                              position,
-                              answers: checkpoint.state.draft.answers,
-                            });
-                        }}
-                        lesson={lessonDetail.lesson}
-                        enrolled={Boolean(lessonDetail.enrollment_id)}
-                        resources={lessonDetail.resources}
-                        variant={isOnboardingProgram ? 'enterprise' : 'default'}
-                        moduleTitle={activeModule?.title}
-                        completed={currentMeta?.completed}
-                        lessonNumber={lessonPosition?.current}
-                        totalLessons={lessonPosition?.total}
-                        moduleLessonNumber={moduleLessonPosition?.current}
-                        moduleLessonTotal={moduleLessonPosition?.total}
-                        courseProgressPercent={isOnboardingProgram ? onboardingProgressPct : null}
-                        learnerUserId={user?.id}
-                        initialInteractiveProgress={
-                          'interactive_progress' in lessonDetail
-                            ? lessonDetail.interactive_progress
-                            : undefined
-                        }
-                        onInteractivePilotComplete={handleInteractivePilotComplete}
-                        footer={
-                          isOnboardingProgram ? (
-                            <EnterpriseLessonFooter
-                              noteText={noteText}
-                              onNoteChange={setNoteText}
-                              noteEditorRef={noteEditorRef}
-                              onFormat={applyFormat}
-                              onSaveNote={() => void saveLessonNote()}
-                              onDeleteNote={() => void deleteLessonNote()}
-                              loadingNote={loadingNote}
-                              savingNote={savingNote}
-                              deletingNote={deletingNote}
-                              noteStatus={noteStatus}
-                              onPrevious={() => prevLesson && selectLesson(prevLesson.id)}
-                              onNext={() => nextLesson && selectLesson(nextLesson.id)}
-                              hasPrevious={Boolean(prevLesson)}
-                              hasNext={Boolean(nextLesson)}
-                              onShare={openLessonSharePrompt}
-                              showShare={Boolean(currentMeta?.completed)}
-                              onComplete={() => void toggleComplete(true)}
-                              savingComplete={savingComplete}
-                              completed={Boolean(currentMeta?.completed)}
+                          ) : null}
+                          {!displayedQuizResult ? (
+                            <QuizPlayer
+                              key={`${learnerScope}:${checkpoint.state.hydration}`}
+                              quiz={quizData}
+                              initialDraft={
+                                checkpoint.state.draft
+                                  ? {
+                                      answers: checkpoint.state.draft.answers,
+                                      activeIndex: checkpoint.state.draft.position.value,
+                                    }
+                                  : undefined
+                              }
+                              onDraftChange={(draft) =>
+                                checkpoint.controller?.update({
+                                  answers: draft.answers,
+                                  position: { kind: 'quiz', value: draft.activeIndex },
+                                })
+                              }
+                              disabled={
+                                submittingQuiz ||
+                                unknownQuizResult ||
+                                savingComplete ||
+                                resettingDraft ||
+                                (supportedCheckpoint && !checkpointReady)
+                              }
+                              variant={isOnboardingProgram ? 'enterprise' : 'default'}
+                              // Return the promise, do NOT `void` it. `void submitQuiz(a)` discards
+                              // the promise, so QuizPlayer's `await onSubmit(...)` resolved instantly
+                              // and its in-flight double-submit guard protected a near-zero window —
+                              // which is the whole point of the guard, since a quiz allows 3 attempts
+                              // and one double-click on a slow connection spends two of them.
+                              onSubmit={(a) => submitQuiz(a)}
                             />
-                          ) : null
-                        }
-                      />
-                    )}
-                  </article>
+                          ) : null}
+                          {displayedQuizResult ? (
+                            isOnboardingProgram ? (
+                              // WS1 fix 5 (GP-544): every completion action clears Margot; see LessonFooterNav.
+                              <div className="lesson-footer-nav mt-6 pb-24">
+                                <EnterpriseQuizResult
+                                  passed={displayedQuizResult.passed}
+                                  scorePercent={displayedQuizResult.score_percent}
+                                  passPercentage={quizData.pass_percentage}
+                                  onContinue={handleQuizContinue}
+                                  loading={savingComplete}
+                                  feedback={displayedQuizResult.feedback}
+                                />
+                                {completeError ? (
+                                  <p role="alert" className="mt-2 text-sm text-red-600">
+                                    {completeError}
+                                  </p>
+                                ) : null}
+                              </div>
+                            ) : (
+                              // WS1 fix 5 (GP-544): every completion action clears Margot; see LessonFooterNav.
+                              <div className="lesson-footer-nav mt-6 space-y-3 pb-24">
+                                <LearnerQuizResult
+                                  passed={displayedQuizResult.passed}
+                                  scorePercent={displayedQuizResult.score_percent}
+                                  passPercentage={
+                                    displayedQuizResult.pass_percentage ?? quizData.pass_percentage
+                                  }
+                                  correctCount={displayedQuizResult.correct_count}
+                                  questionCount={
+                                    displayedQuizResult.question_count ?? quizData.questions.length
+                                  }
+                                  attemptsRemaining={displayedQuizResult.attempts_remaining}
+                                  feedback={displayedQuizResult.feedback}
+                                  saving={savingComplete}
+                                  onContinue={handleQuizContinue}
+                                  onReview={
+                                    prevLesson ? () => selectLesson(prevLesson.id) : undefined
+                                  }
+                                />
+                                {completeError ? (
+                                  <p role="alert" className="text-sm text-red-600">
+                                    {completeError}
+                                  </p>
+                                ) : null}
+                              </div>
+                            )
+                          ) : null}
+                        </>
+                      ) : (
+                        <LessonPlayer
+                          key={`${learnerScope}:${checkpoint.state.hydration}`}
+                          initialPosition={checkpoint.state.draft?.position}
+                          onPositionChange={(position) => {
+                            if (checkpoint.state.draft)
+                              checkpoint.controller?.update({
+                                position,
+                                answers: checkpoint.state.draft.answers,
+                              });
+                          }}
+                          lesson={lessonDetail.lesson}
+                          enrolled={Boolean(lessonDetail.enrollment_id)}
+                          resources={lessonDetail.resources}
+                          variant={isOnboardingProgram ? 'enterprise' : 'default'}
+                          moduleTitle={activeModule?.title}
+                          completed={currentMeta?.completed}
+                          lessonNumber={lessonPosition?.current}
+                          totalLessons={lessonPosition?.total}
+                          moduleLessonNumber={moduleLessonPosition?.current}
+                          moduleLessonTotal={moduleLessonPosition?.total}
+                          courseProgressPercent={isOnboardingProgram ? onboardingProgressPct : null}
+                          learnerUserId={user?.id}
+                          initialInteractiveProgress={
+                            'interactive_progress' in lessonDetail
+                              ? lessonDetail.interactive_progress
+                              : undefined
+                          }
+                          onInteractivePilotComplete={handleInteractivePilotComplete}
+                          footer={
+                            isOnboardingProgram ? (
+                              <EnterpriseLessonFooter
+                                noteText={noteText}
+                                onNoteChange={setNoteText}
+                                noteEditorRef={noteEditorRef}
+                                onFormat={applyFormat}
+                                onSaveNote={() => void saveLessonNote()}
+                                onDeleteNote={() => void deleteLessonNote()}
+                                loadingNote={loadingNote}
+                                savingNote={savingNote}
+                                deletingNote={deletingNote}
+                                noteStatus={noteStatus}
+                                onPrevious={() => prevLesson && selectLesson(prevLesson.id)}
+                                onNext={() => nextLesson && selectLesson(nextLesson.id)}
+                                hasPrevious={Boolean(prevLesson)}
+                                hasNext={Boolean(nextLesson)}
+                                onShare={openLessonSharePrompt}
+                                showShare={Boolean(currentMeta?.completed)}
+                                onComplete={() => void toggleComplete(true)}
+                                savingComplete={savingComplete}
+                                completed={Boolean(currentMeta?.completed)}
+                              />
+                            ) : null
+                          }
+                        />
+                      )}
+                    </article>
+                  ) : null}
                   {!isOnboardingProgram && !quizData ? (
                     <>
                       <LessonFooterNav
