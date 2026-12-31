@@ -341,7 +341,8 @@ export async function recordOutcome(
       });
     } catch (e) {
       console.error('[iicrc-cec] could not record the outcome', attemptId, attempt, e);
-      if (attempt === 3) return { status: 'unconfirmed', counts: true };
+      // Whether the record rests on this email is not known, so the learner is not told about it.
+      if (attempt === 3) return { status: 'unconfirmed', counts: false };
       await new Promise((resolve) => setTimeout(resolve, 200 * attempt));
     }
   }
