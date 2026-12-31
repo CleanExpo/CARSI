@@ -261,5 +261,5 @@ BEGIN
     done := done + 1;
   END LOOP;
 
-  RAISE NOTICE 'Lesson corrections, set 5: % passages changed.', done;
+  RAISE NOTICE 'Lesson corrections, set 5 undone: % passages changed.', done;
 END $do$;

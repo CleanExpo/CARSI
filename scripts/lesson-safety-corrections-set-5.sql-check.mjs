@@ -171,9 +171,15 @@ expect(
   [seeded?.options, seeded?.explanation, seeded?.correctIndex],
   [question.to.options, newWhy, 1]
 );
+// File 33 later adds the solar and battery clause to this passage, so the seed quotes the lesson as 33 leaves it.
+const later = read('33-lesson-corrections-set-7b').match(
+  /\('S8-46', '([a-z0-9-]+)',\s*\$t\$([\s\S]*?)\$t\$,\s*\$t\$([\s\S]*?)\$t\$\)/
+);
+const passage = six.find((r) => r.ref === 'W1').to;
 expect(
   'the question quotes the corrected lesson',
-  six.some((r) => r.to === seeded?.sourceQuote)
+  [later?.[1], passage.split(later?.[2]).length - 1, passage.replace(later?.[2], () => later?.[3])],
+  [SAFETY, 1, seeded?.sourceQuote]
 );
 
 // The wording was approved as it stands. A later edit to both a file and its undo would pass every check above.
@@ -185,7 +191,7 @@ const approved = (sql) =>
 expect(
   'the approved wording is unchanged',
   [23, 25, 27].map((n) => approved(files[n])),
-  ['690617cd2a169a75', '64d3d4b8876e3a15', '8164c98b618c8858']
+  ['690617cd2a169a75', '64d3d4b8876e3a15', '28d393f452d1f9b8']
 );
 
 const slugs = [...new Set([...Object.keys(TARGETS), SAFETY])];
@@ -308,7 +314,38 @@ for (const [name, list] of [
       r.slug,
     ]);
   }
-for (const set of ["explanation = 'edited'", 'correct_index = 2', "options = '[]'"])
+for (const mixed of [false, true]) {
+  await seed(db);
+  const stored = question.from.options.map((text, i) => (mixed && i % 2 ? { text, id: i } : text));
+  await db.query('UPDATE lms_quiz_questions SET options = $1 WHERE question_text = $2', [
+    JSON.stringify(stored),
+    oldQ,
+  ]);
+  const start = await snapshot(db);
+  const ran = await run(db, files[27]);
+  const { rows: held } = await db.query(
+    'SELECT options FROM lms_quiz_questions WHERE question_text = $1',
+    [newQ]
+  );
+  expect(
+    `27 and 28 keep ${mixed ? 'mixed' : 'plain'} options in their own shape`,
+    [
+      ran,
+      held[0]?.options.map((o) => typeof o),
+      await run(db, files[28]),
+      (await snapshot(db)) === start,
+    ],
+    ['ran', stored.map((o) => typeof o), 'ran', true]
+  );
+}
+for (const set of [
+  "explanation = 'edited'",
+  'correct_index = 2',
+  "options = '[]'",
+  "options = '{}'",
+  "options = 'null'",
+  'options = NULL',
+])
   await refuses(
     `27 stops when the question has ${set}`,
     files[27],

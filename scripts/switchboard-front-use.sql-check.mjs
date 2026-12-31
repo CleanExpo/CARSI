@@ -60,9 +60,20 @@ expect(
   rows.every((r) => /safety panel/.test(r.to) && /licensed electrician/.test(r.to))
 );
 expect(
+  'every lesson that lets someone use the board stops them first when lightning is close',
+  rows.filter((r) => r.to.startsWith('If you can hear thunder or see lightning')).map((r) => r.ref),
+  ['SB1', 'SB2', 'SB3', 'SB4']
+);
+const trip = rows.find((r) => r.ref === 'SB2').to;
+expect(
+  'a tripped breaker is checked for water before anything is unplugged',
+  trip.indexOf('if water may be the cause') > 0 &&
+    trip.indexOf('if water may be the cause') < trip.indexOf('Unplug your machines')
+);
+expect(
   'the approved wording is unchanged',
   createHash('sha256').update(JSON.stringify(rows)).digest('hex').slice(0, 16),
-  'f63c730d24a9fceb'
+  '628da474231f79a2'
 );
 
 const explanation = (sql, word) => sql.match(new RegExp(`${word} \\$t\\$([\\s\\S]*?)\\$t\\$`))?.[1];

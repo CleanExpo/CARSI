@@ -16,5 +16,5 @@ BEGIN
   IF changed <> 1 THEN
     RAISE EXCEPTION 'Stopped: 7f short description matched % rows, expected 1. Nothing was saved.', changed;
   END IF;
-  RAISE NOTICE 'Applied Structural Drying short description corrected.';
+  RAISE NOTICE 'Applied Structural Drying short description: earlier wording restored.';
 END $do$;

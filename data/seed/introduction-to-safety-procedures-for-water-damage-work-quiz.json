@@ -128,9 +128,9 @@
         {
           "questionText": "You find a domestic fan's lead sitting in a puddle at a GPO after a Category 2 loss. What is the correct move?",
           "options": [
-            "Immediately unplug the domestic fan",
+            "Immediately unplug the domestic fan yourself",
             "Wear rubber gloves, then unplug",
-            "Switch the RCD off, unplug",
+            "Switch the RCD off, then unplug",
             "Stop, back off, call an electrician"
           ],
           "correctIndex": 3,

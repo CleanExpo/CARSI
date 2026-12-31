@@ -46,7 +46,7 @@
           "options": [
             "Axial mover with broad flow",
             "Air scrubber with HEPA filter",
-            "Centrifugal mover, focused stream",
+            "Centrifugal mover with focused stream",
             "Heated blower with ducted outlet"
           ],
           "correctIndex": 2,
@@ -114,9 +114,9 @@
         {
           "questionText": "A non-invasive meter lights up across an entire tiled bathroom floor. What should you do next?",
           "options": [
-            "Declare the whole subfloor saturated now",
+            "Declare the whole subfloor fully saturated now",
             "After safety checks, use a pin meter",
-            "Log the reading and move on",
+            "Log the reading and then move on",
             "Order desiccant plant for the room"
           ],
           "correctIndex": 1,

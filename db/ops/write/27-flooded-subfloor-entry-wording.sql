@@ -43,11 +43,13 @@ BEGIN
     UPDATE lms_lessons SET content_body = replace(content_body, r.old_text, r.new_text) WHERE id = target;
   END LOOP;
 
-  -- Options are stored as {"text": ...} objects, or plain strings on older rows.
+  -- Options are stored as {"text": ...} objects, or plain strings on older rows. Each keeps its own shape.
   UPDATE lms_quiz_questions q
     SET question_text = $t$A flooded subfloor needs its air checked. Who does that, and when?$t$,
-        options = (SELECT jsonb_agg(jsonb_build_object('text', o.t) ORDER BY o.n)
-                   FROM unnest(ARRAY[$t$First technician in, wearing a mask$t$, $t$A competent person, before anyone enters$t$, $t$Any crew member, before pumping starts$t$, $t$The electrician, after power is restored$t$]) WITH ORDINALITY AS o(t, n)),
+        options = (SELECT jsonb_agg(CASE WHEN jsonb_typeof(e.v) = 'object' THEN e.v || jsonb_build_object('text', o.t)
+                                    ELSE to_jsonb(o.t) END ORDER BY o.n)
+                   FROM jsonb_array_elements(CASE WHEN jsonb_typeof(q.options) = 'array' THEN q.options ELSE '[]'::jsonb END) WITH ORDINALITY AS e(v, n)
+                   JOIN unnest(ARRAY[$t$First technician in, wearing a mask$t$, $t$A competent person, before anyone enters$t$, $t$Any crew member, before pumping starts$t$, $t$The electrician, after power is restored$t$]) WITH ORDINALITY AS o(t, n) ON o.n = e.n),
         explanation = $t$Treat a flooded subfloor as a confined space. A competent person with calibrated gas detection equipment tests the air from outside before anyone enters. Low oxygen and toxic gas may give no warning. Air testing is not the only step: a licensed electrician must confirm the power is off, and confined space entry also needs a written permit, trained people, a rescue plan and a standby person outside.$t$
     FROM lms_quizzes z JOIN lms_courses c ON c.id = z.course_id
     WHERE q.quiz_id = z.id AND z.id = '8f05827b-f869-4ad4-94ab-ec2a55868311'::uuid AND c.slug = course
@@ -55,7 +57,7 @@ BEGIN
       AND q.correct_index = 1
       AND q.explanation = $t$A flooded subfloor is a confined space until a competent person with calibrated gas detection has tested the atmosphere. Oxygen depletion and toxic gas cannot be seen or smelled in time.$t$
       AND (SELECT array_agg(coalesce(e.v ->> 'text', e.v #>> '{}') ORDER BY e.n)
-           FROM jsonb_array_elements(q.options) WITH ORDINALITY AS e(v, n))
+           FROM jsonb_array_elements(CASE WHEN jsonb_typeof(q.options) = 'array' THEN q.options ELSE '[]'::jsonb END) WITH ORDINALITY AS e(v, n))
         = ARRAY[$t$Pump out all the standing water$t$, $t$A competent person tests the air$t$, $t$Run air movers through the void$t$, $t$Probe the bearers for structural damage$t$];
   GET DIAGNOSTICS changed = ROW_COUNT;
   IF changed <> 1 THEN
