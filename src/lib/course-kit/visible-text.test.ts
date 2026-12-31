@@ -35,8 +35,12 @@ describe('what a picture says and how it is drawn', () => {
     const picture = '<img src="a.svg" alt="Section&nbsp;4.1, Section&nbsp;4.2, Section&nbsp;4.3">';
     expect(scanTextForStandardExcerpt(`<p>S500:2025 ${fill}</p>${picture}`)).not.toBeNull();
   });
+  it('adds the description to the words around the picture', () => {
+    const mixed = 'Section <b>4.1</b>. <img src="a.svg" alt="Section 4.2, Section 4.3">';
+    expect(scanTextForStandardExcerpt(`<p>S500:2025 ${fill}${mixed}</p>`)).not.toBeNull();
+  });
   it('does not read drawing data as clause numbers', () => {
-    const drawing = '<svg><path d="M12.3.1 12.3.2 12.3.3"/></svg>';
+    const drawing = '<svg><path d="M12.3.1 12.3.2 12.3.3 12.3.4"/></svg>';
     expect(scanTextForStandardExcerpt(`<p>S500:2025 ${fill}</p>${drawing}`)).toBeNull();
   });
 });
