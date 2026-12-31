@@ -141,7 +141,13 @@ const RULES: { rule: string; finds: RegExp; needs?: RegExp; learnersOnly?: boole
     finds:
       /\b(switch|turn|shut|isolate|cut|kill|flick)(ed|es|s|ing|ting|ching|d)?\b(?! [^.]{0,40}\b(outlet|breaker at)\b)[^.:;,]{0,40}\b(at|on) the (main |meter )?(switch ?)?(board|mains|box)\b(?! is not proof)|power off at the (switch ?)?board before|use the switches on the front of (the|a) (switch)?board|\b(pull|drag|move) (him|her|them|the person|the victim)\b[^.]{0,30}\b(lead|cable|wire|power)/i,
     needs:
-      /^(?=.*trained and authorised you)(?=.*person in charge)(?=.*dry and undamaged)(?=.*safety panel in place)(?=.*hands and footwear are dry)(?=.*without going through a wet area)(?=.*medical equipment)|off at the mains.{0,400}(do not touch|no technician touches) the switchboard/i,
+      /^(?=.*trained and authorised you)(?=.*person in charge)(?=.*dry and undamaged)(?=.*safety panel in place)(?=.*hands and footwear are dry)(?=.*without going through a wet area)(?=.*medical equipment)(?=.*hear thunder or see lightning)|off at the mains.{0,400}(do not touch|no technician touches) the switchboard/i,
+    learnersOnly: true,
+  },
+  {
+    rule: 'nobody opens or uses a switchboard while a storm is close',
+    finds: /open the hinged door|(use|switches on) the front of (the|a) (switch)?board/i,
+    needs: /hear thunder or see lightning, or a storm is close, stay away from the switchboard/i,
     learnersOnly: true,
   },
   {
@@ -322,6 +328,7 @@ describe('safety rules repeated across courses', () => {
     'Criterion 1: asbestos check done before cutting',
     'including the asbestos check before any cut; psychrometry',
     'Breaker trips? Do not keep resetting it.',
+    'You may open the hinged door of a switchboard and read the labels if the board is dry.',
     '230 × 6.8 ≈ 1,564 W',
     '6.3 A at 230 V (about 1,450 W)',
     '6.5 A at 230 V, about 1,500 W, under the limit',
