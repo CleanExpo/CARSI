@@ -162,6 +162,13 @@ const RULES: {
     finds: /(open the hinged door|front of (the|a) (switch)?board).*may have (got|been|reached)/i,
   },
   {
+    rule: 'a board that water ever reached waits for a licensed electrician, even if it looks dry',
+    finds: /open the hinged door|(use|switches on) the front of (the|a) (switch)?board/i,
+    needs:
+      /or may have at any time, stay away from it even if it looks dry now.*o to the switchboard only if no storm is close.*(open the hinged door|the front of)/i,
+    learnersOnly: true,
+  },
+  {
     rule: 'work starts when the material is clear of asbestos, not when a result arrives',
     finds:
       /asbestos( and lead)? (test )?results? (is |are )?(in hand|back|in)\b[^.]{0,80}\b(cut|sand|remov|lift|drill|open|strip)/i,

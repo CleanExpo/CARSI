@@ -164,6 +164,8 @@ wordings that were wrong before; add to it when a new one is found.
   trade; (5) dirty water and mould contained, protection on; (6) only then use meter pins, lift, cut, drill or remove.
   Use the parts a passage needs. Judge every lesson, question, card and diagram alone, because a learner may see only
   that one.
+- **Switchboard:** use the founder's approved wording, stops first (storm, then a board that water has ever reached, then
+  "Go to the switchboard only if..."). Copy it from the Category 3 lesson. Don't write a new version.
 - **Gear comes off last:** clean tools and seal bags with protection on, then take the gear off.
 - **New Zealand, possible fall of 5 m or more:** WorkSafe told at least 24 hours before the work starts. Record the
   kind of work, the time notified, the earliest start and any exclusion relied on.

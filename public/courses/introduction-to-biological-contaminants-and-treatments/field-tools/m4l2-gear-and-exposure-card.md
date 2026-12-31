@@ -10,7 +10,7 @@ P2 stops particles. It does not stop gases or vapours.
 
 Gear still on: clean the tools, seal and wipe the bags.
 
-Then bag each disposable item as it comes off. A helper in fresh gloves seals the last bag.
+Then bag each disposable item as it comes off. A helper wearing a respirator and fresh gloves seals the last bag.
 
 1. Wipe boots
 2. Coveralls down and inside out, with the outer gloves

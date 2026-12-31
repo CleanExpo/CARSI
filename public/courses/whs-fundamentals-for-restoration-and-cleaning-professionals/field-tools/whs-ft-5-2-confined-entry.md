@@ -14,6 +14,6 @@ Job address: ______________________   Date: ____/____/______   Technician: _____
 - [ ] Trained entrants and trained standby person named, communication method agreed. The standby person does not go in to attempt a rescue.
 - [ ] Rescue plan and equipment in place before entry.
 - [ ] No petrol engines near the space.
-- [ ] Biohazard or mould: moisture source fixed by the right trade, linings checked for asbestos, area contained, PPE and waste plan set.
+- [ ] Biohazard or mould: moisture source fixed by the right trade, linings cleared of asbestos, area contained, PPE and waste plan set.
 
 Notes:
