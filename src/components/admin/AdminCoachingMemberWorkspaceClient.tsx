@@ -231,7 +231,7 @@ export function AdminCoachingMemberWorkspaceClient() {
     setError('');
     try {
       let ok = false;
-      let data: { detail?: string; workspace?: Workspace } = {};
+      let data: { detail?: string; workspace?: Workspace; emailed?: boolean } = {};
       try {
         const res = await fetch('/api/admin/coaching/member-workspace', {
           method: 'POST',
@@ -251,7 +251,10 @@ export function AdminCoachingMemberWorkspaceClient() {
         return false;
       }
       if (data.workspace) showWorkspace(forUser, startedGeneration, data.workspace);
-      setNotice('Saved.');
+      setNotice(data.emailed ? 'Saved. The member has been emailed.' : 'Saved.');
+      if (data.emailed === false) {
+        setError('Saved, but the email to the member did not go out. Please let them know.');
+      }
       return true;
     } finally {
       setBusyGeneration((current) => (current === startedGeneration ? null : current));

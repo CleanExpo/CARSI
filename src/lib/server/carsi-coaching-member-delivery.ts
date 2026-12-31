@@ -8,10 +8,15 @@ import { getCoachingChapter } from '@/lib/coaching-portal/coaching-chapters';
 import { parseSessionDecisions } from '@/lib/coaching-portal/session-receipt';
 import { prisma } from '@/lib/prisma';
 import { decideCoachingPortalEntitlement } from '@/lib/server/carsi-coaching-entitlement';
+import {
+  emailMemberAboutSession,
+  type SessionEmailKind,
+} from '@/lib/server/carsi-coaching-session-emails';
 import { isCoachingMember } from '@/lib/server/carsi-coaching-learning-path';
 import { isUuidParam } from '@/lib/server/uuid-param';
 
-export type DeliveryResult = { ok: true } | { ok: false; detail: string };
+/** `emailed` is set when the change is one the member is told about by email. */
+export type DeliveryResult = { ok: true; emailed?: boolean } | { ok: false; detail: string };
 
 const NOT_A_MEMBER: DeliveryResult = { ok: false, detail: 'Not a coaching member.' };
 const MIN_MINUTES = 15;
@@ -105,14 +110,15 @@ export async function bookCoachingSession(
   if (duplicate) return fail('This member already has a session at that time.');
 
   const chapter = profile?.chapterSlug ? getCoachingChapter(profile.chapterSlug) : null;
-  await prisma.carsiCoachingSession.create({
+  const session = await prisma.carsiCoachingSession.create({
     data: {
       userId,
       ...parsed.booking,
       coachName: chapter?.coachDisplayName ?? DEFAULT_COACHING_COACH.displayName,
     },
+    select: { id: true },
   });
-  return { ok: true };
+  return { ok: true, emailed: await emailMemberAboutSession(userId, session.id, 'booked') };
 }
 
 /**
@@ -123,7 +129,8 @@ export async function bookCoachingSession(
 async function updateScheduled(
   userId: string,
   sessionId: unknown,
-  data: Parameters<typeof prisma.carsiCoachingSession.updateMany>[0]['data']
+  data: Parameters<typeof prisma.carsiCoachingSession.updateMany>[0]['data'],
+  kind: SessionEmailKind
 ): Promise<DeliveryResult> {
   const id = text(sessionId);
   if (!isUuidParam(id)) return fail('Session not found.');
@@ -131,7 +138,8 @@ async function updateScheduled(
     where: { id, userId, status: 'scheduled' },
     data,
   });
-  return count === 1 ? { ok: true } : fail('Only a scheduled session can be changed.');
+  if (count !== 1) return fail('Only a scheduled session can be changed.');
+  return { ok: true, emailed: await emailMemberAboutSession(userId, id, kind) };
 }
 
 export async function rescheduleCoachingSession(
@@ -141,14 +149,14 @@ export async function rescheduleCoachingSession(
 ): Promise<DeliveryResult> {
   const parsed = parseSessionBooking(input);
   if (!parsed.ok) return parsed;
-  return updateScheduled(userId, sessionId, parsed.booking);
+  return updateScheduled(userId, sessionId, parsed.booking, 'changed');
 }
 
 export async function cancelCoachingSession(
   userId: string,
   sessionId: unknown
 ): Promise<DeliveryResult> {
-  return updateScheduled(userId, sessionId, { status: 'cancelled' });
+  return updateScheduled(userId, sessionId, { status: 'cancelled' }, 'cancelled');
 }
 
 /** Finish a session with the summary and decisions the member sees as their session receipt. */
@@ -171,12 +179,17 @@ export async function completeCoachingSession(
   const followUpAt = text(input.followUpAt) ? instant(input.followUpAt) : null;
   if (text(input.followUpAt) && !followUpAt) return fail('The follow-up date is not valid.');
 
-  return updateScheduled(userId, sessionId, {
-    status: 'completed',
-    customerSummary,
-    decisionsJson: JSON.stringify(decisions),
-    followUpAt,
-  });
+  return updateScheduled(
+    userId,
+    sessionId,
+    {
+      status: 'completed',
+      customerSummary,
+      decisionsJson: JSON.stringify(decisions),
+      followUpAt,
+    },
+    'completed'
+  );
 }
 
 /** Mark the submitted assessment reviewed, with the feedback the member will read. */

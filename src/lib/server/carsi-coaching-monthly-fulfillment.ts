@@ -8,6 +8,7 @@ import {
   carsiCoachingProductName,
   formatCoachingAudFromCents,
 } from '@/lib/marketing/carsi-coaching-monthly';
+import { carsiCoachingPortalPath } from '@/lib/marketing/carsi-coaching-program';
 import { prisma } from '@/lib/prisma';
 import { getAppOrigin } from '@/lib/server/app-url';
 import { CARSI_COACHING_MONTHLY_CHECKOUT_SOURCE } from '@/lib/server/carsi-coaching-monthly-checkout';
@@ -228,7 +229,7 @@ export async function processCarsiCoachingMonthlyCheckoutCompleted(
   const amountLabel = resolveAmountLabel(session);
   const subscriptionId = subscriptionIdFromSession(session);
 
-  const dashboardUrl = `${appOrigin}/dashboard/student`;
+  const dashboardUrl = `${appOrigin}${carsiCoachingPortalPath}`;
   const coachingPageUrl = `${appOrigin}${carsiCoachingMonthlyPath}`;
 
   const { html, text } = renderCarsiCoachingMonthlyWelcomeEmail({

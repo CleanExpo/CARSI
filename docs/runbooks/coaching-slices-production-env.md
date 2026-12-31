@@ -10,15 +10,15 @@
 
 These must already be set for carsi.com.au; the new slices reuse them.
 
-| Variable                                          | Role                                                                                    |
-| ------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| `DATABASE_URL`                                    | Coaching portal, learning paths, accountability state                                   |
-| `STRIPE_SECRET_KEY`                               | $495/mo Business Coaching checkout (`price_data` in code — no separate Stripe Price id) |
-| `STRIPE_WEBHOOK_SECRET`                           | Subscription + coaching monthly fulfillment                                             |
-| `JWT_SECRET`                                      | Portal session                                                                          |
-| `OPENROUTER_API_KEY`                              | Ask my coach (GP-630) when enabled                                                      |
-| `MAILTRAP_API_KEY` (or configured mail transport) | Accountability nudges (GP-635) when email flag is on                                    |
-| `NEXT_PUBLIC_APP_URL`                             | Links in accountability emails (`https://carsi.com.au`)                                 |
+| Variable                | Role                                                                                                  |
+| ----------------------- | ----------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`          | Coaching portal, learning paths, accountability state                                                 |
+| `STRIPE_SECRET_KEY`     | $495/mo Business Coaching checkout (`price_data` in code — no separate Stripe Price id)               |
+| `STRIPE_WEBHOOK_SECRET` | Subscription + coaching monthly fulfillment                                                           |
+| `JWT_SECRET`            | Portal session                                                                                        |
+| `OPENROUTER_API_KEY`    | Onboarding brief and monthly review drafts (Ask my coach does not call a model)                       |
+| `MAILTRAP_API_KEY`      | All coaching email: welcome, onboarding, session booked / changed / cancelled / notes, quotes, nudges |
+| `NEXT_PUBLIC_APP_URL`   | Links in accountability emails (`https://carsi.com.au`)                                               |
 
 ---
 
@@ -68,14 +68,14 @@ Existing workflows (`notifications-recert.yml`, etc.) use the same secret.
 
 ## 4. Feature ↔ admin URLs (when flags on)
 
-| GP  | Admin                            | Member                                               |
-| --- | -------------------------------- | ---------------------------------------------------- |
-| 630 | `/admin/coaching-questions`      | Portal home — Ask my coach panel                     |
-| 633 | `/admin/coaching-learning-paths` | Prescribed path after coach approval                 |
-| 635 | `/admin/coaching-accountability` | `/dashboard/coaching/progress`                       |
-| 637 | Partner demo seed (script)       | `/ccw-training/partner-demo`                         |
+| GP  | Admin                            | Member                                                                                                                           |
+| --- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| 630 | `/admin/coaching-questions`      | Portal home — Ask my coach panel                                                                                                 |
+| 633 | `/admin/coaching-learning-paths` | Prescribed path after coach approval                                                                                             |
+| 635 | `/admin/coaching-accountability` | `/dashboard/coaching/progress`                                                                                                   |
+| 637 | Partner demo seed (script)       | `/ccw-training/partner-demo`                                                                                                     |
 | 634 | `/admin/coaching-actions`        | `/dashboard/coaching/marketing` — pack build; proposed fixes queue (no extra env flag; needs active coaching sub + DB migration) |
-| 638 | —                                | Live guard only (`live-buy-path-guard.yml` schedule) |
+| 638 | —                                | Live guard only (`live-buy-path-guard.yml` schedule)                                                                             |
 
 ---
 

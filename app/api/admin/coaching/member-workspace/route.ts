@@ -103,7 +103,10 @@ export async function POST(request: NextRequest) {
   if (Object.hasOwn(delivery, op)) {
     const result = await delivery[op]();
     if (!result.ok) return NextResponse.json({ detail: result.detail }, { status: 400 });
-    return NextResponse.json({ workspace: await getCoachingMemberWorkspace(userId) });
+    return NextResponse.json({
+      workspace: await getCoachingMemberWorkspace(userId),
+      emailed: result.emailed,
+    });
   }
 
   return NextResponse.json({ detail: 'Unknown op.' }, { status: 400 });
