@@ -192,7 +192,7 @@ const approved = (sql) =>
 expect(
   'the approved wording is unchanged',
   [23, 25, 27].map((n) => approved(files[n])),
-  ['0d125a123e53a53a', '64d3d4b8876e3a15', '460be077f284507e']
+  ['3b2711a1b6cfa7dc', '64d3d4b8876e3a15', '311e79de73d0ce36']
 );
 
 const slugs = [...new Set([...Object.keys(TARGETS), SAFETY])];
@@ -315,6 +315,21 @@ for (const [name, list] of [
       `${r.from} ${r.from}`,
       r.slug,
     ]);
+  }
+for (const [go, undo, list] of [
+  [23, 24, five],
+  [27, 28, six],
+])
+  for (const r of list) {
+    await seed(db);
+    await run(db, files[go]);
+    const { affectedRows } = await db.query(swap, [r.to, `${r.to} ${r.to}`, r.slug]);
+    const start = await snapshot(db);
+    expect(
+      `${undo} stops when the corrected ${r.ref} is there twice`,
+      [affectedRows > 0, await run(db, files[undo]), (await snapshot(db)) === start],
+      [true, 'stopped', true]
+    );
   }
 for (const mixed of [false, true]) {
   await seed(db);

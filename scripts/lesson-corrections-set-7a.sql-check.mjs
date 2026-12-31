@@ -125,7 +125,7 @@ expect(
     .update(JSON.stringify([rows, asked]))
     .digest('hex')
     .slice(0, 16),
-  '1df55a2eb398efc4'
+  '742012b76acdb212'
 );
 
 const uuid = (n) => `10000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
@@ -221,6 +221,21 @@ for (const r of rows)
        WHERE strpos(content_body, $1) > 0 AND module_id = $3`,
       [r.from, to, uuid(100 + slugs.indexOf(r.slug))]
     );
+for (const r of rows) {
+  await seed();
+  await run(go);
+  const { affectedRows } = await db.query(
+    `UPDATE lms_lessons SET content_body = replace(content_body, $1, $2)
+     WHERE strpos(content_body, $1) > 0 AND module_id = $3`,
+    [r.to, `${r.to} ${r.to}`, uuid(100 + slugs.indexOf(r.slug))]
+  );
+  const start = await snapshot();
+  expect(
+    `32 stops when the corrected ${r.ref} is there twice`,
+    [affectedRows, await run(undo), (await snapshot()) === start],
+    [1, 'stopped', true]
+  );
+}
 for (const mixed of [false, true]) {
   await seed();
   for (const [i, q] of asked.entries())

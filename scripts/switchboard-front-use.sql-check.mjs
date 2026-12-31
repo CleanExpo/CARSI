@@ -84,9 +84,17 @@ expect(
   [1, 2, 3, 4].map(() => [true, true])
 );
 expect(
+  'each passage asks what the whole board feeds, not one circuit, before anything is switched off',
+  board.map((t) => [
+    /ask what the (whole )?board feeds/.test(t),
+    /ask what it feeds|switch a circuit off, ask/.test(t),
+  ]),
+  [1, 2, 3, 4].map(() => [true, false])
+);
+expect(
   'the approved wording is unchanged',
   createHash('sha256').update(JSON.stringify(rows)).digest('hex').slice(0, 16),
-  '0c38f0fd1b4388aa'
+  '40c2440d0df621b5'
 );
 
 const explanation = (sql, word) => sql.match(new RegExp(`${word} \\$t\\$([\\s\\S]*?)\\$t\\$`))?.[1];
@@ -207,6 +215,21 @@ for (const r of rows)
       [1, 'stopped', true]
     );
   }
+for (const r of rows) {
+  await seed();
+  await run(go);
+  const { affectedRows } = await db.query(
+    `UPDATE lms_lessons SET content_body = replace(content_body, $1, $2)
+     WHERE strpos(content_body, $1) > 0 AND module_id = $3`,
+    [r.to, `${r.to} ${r.to}`, uuid(100 + rows.indexOf(r))]
+  );
+  const start = await snapshot();
+  expect(
+    `30 stops when the corrected ${r.ref} is there twice`,
+    [affectedRows, await run(undo), (await snapshot()) === start],
+    [1, 'stopped', true]
+  );
+}
 for (const set of [
   "explanation = 'edited'",
   'correct_index = 1',

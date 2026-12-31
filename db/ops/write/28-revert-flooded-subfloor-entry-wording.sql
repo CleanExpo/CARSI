@@ -24,7 +24,7 @@ BEGIN
     WHERE c.slug = course ORDER BY l.id FOR UPDATE OF l;
 
   FOR r IN SELECT * FROM (VALUES
-      ('W1', $t$Any subfloor space that has been flooded must be treated as a confined space. A competent person with calibrated gas detection equipment must test the air from outside before anyone enters. A good reading is not enough on its own: a competent person must rule out asbestos, a licensed electrician must confirm in writing that the power is off and that any solar panels and batteries are safe, and entry also needs a written permit, trained people, a rescue plan and a standby person outside.$t$,
+      ('W1', $t$Any subfloor space that has been flooded must be treated as a confined space. A competent person with calibrated gas detection equipment must test the air from outside before anyone enters. A good reading is not enough on its own: a competent person (in the ACT, a licensed asbestos assessor) must rule out asbestos, a licensed electrician must confirm in writing that the power is off and that any solar panels and batteries are safe, and entry also needs a written permit, trained people, a rescue plan and a standby person outside.$t$,
        $t$Any subfloor space that has been flooded must be treated as a confined space until a competent person with calibrated gas detection equipment has tested the atmosphere.$t$),
       ('W2', $t$A flooded subfloor must be treated as a confined space, and the air must be tested from outside by a competent person with calibrated gas detection equipment before anyone enters.$t$,
        $t$A flooded subfloor is a confined space under the Model WHS Regulations until the atmosphere has been tested by a competent person with calibrated gas detection equipment.$t$)
@@ -55,7 +55,7 @@ BEGIN
     WHERE q.quiz_id = z.id AND z.id = '8f05827b-f869-4ad4-94ab-ec2a55868311'::uuid AND c.slug = course
       AND q.question_text = $t$A flooded subfloor needs its air checked. Who does that, and when?$t$
       AND q.correct_index = 1
-      AND q.explanation = $t$Treat a flooded subfloor as a confined space. A competent person with calibrated gas detection equipment tests the air from outside before anyone enters. Low oxygen and toxic gas may give no warning. Air testing is not the only step: a competent person must rule out asbestos, a licensed electrician must confirm in writing that the power is off and that any solar panels and batteries are safe, and confined space entry also needs a written permit, trained people, a rescue plan and a standby person outside.$t$
+      AND q.explanation = $t$Treat a flooded subfloor as a confined space. A competent person with calibrated gas detection equipment tests the air from outside before anyone enters. Low oxygen and toxic gas may give no warning. Air testing is not the only step: a competent person (in the ACT, a licensed asbestos assessor) must rule out asbestos, a licensed electrician must confirm in writing that the power is off and that any solar panels and batteries are safe, and confined space entry also needs a written permit, trained people, a rescue plan and a standby person outside.$t$
       AND (SELECT array_agg(coalesce(e.v ->> 'text', e.v #>> '{}') ORDER BY e.n)
            FROM jsonb_array_elements(CASE WHEN jsonb_typeof(q.options) = 'array' THEN q.options ELSE '[]'::jsonb END) WITH ORDINALITY AS e(v, n))
         = ARRAY[$t$First technician in, wearing a mask$t$, $t$A competent person, before anyone enters$t$, $t$Any crew member, before pumping starts$t$, $t$The electrician, after power is restored$t$];
