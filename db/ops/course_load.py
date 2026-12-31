@@ -219,7 +219,8 @@ def entry_holds(entry, now):
         except ValueError:
             pass
     periods = entry["priorPeriods"]
-    for period in periods if isinstance(periods, list) else [None]:
+    # Empty or not a list: one period that cannot be read.
+    for period in periods if isinstance(periods, list) and periods else [None]:
         text = str(period.get("expiresAt") if isinstance(period, dict) else None).strip()
         try:
             end = datetime.strptime(text, "%Y-%m-%d")

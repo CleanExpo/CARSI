@@ -428,10 +428,10 @@ async function generate(timestamp: string): Promise<void> {
     throw new Error(`--persist=${persist} requires DATABASE_URL.`);
   }
   if (persist !== 'seed') {
-    // Before any paid voice: the brief's course must be the one its lesson is in.
+    // Before any paid voice: every lesson must exist, in the course its brief names.
     await requireIdsInCourse(
       await getPrisma(),
-      queue.map((b) => ({ slug: b.courseSlug, lessonIds: [b.lessonId] }))
+      queue.map((b) => ({ slug: b.courseSlug, savedLessonIds: [b.lessonId] }))
     );
   }
   if (!(await confirmSpend(queue.length))) return;

@@ -236,7 +236,7 @@ class Plan(Case):
                 with self.subTest(end=end, step=step):
                     self.refused(step, "old-credit")
         self.assertEqual(self.calls(), [])
-        for odd in ({}, "soon", [None], ["2020-01-03"]):
+        for odd in ({}, "soon", [], [None], ["2020-01-03"]):
             held = [{"slug": SLUG, "status": "not_submitted", "priorPeriods": odd}]
             self.assertTrue(cl.old_credit_holds({"approvals": held}, SLUG), odd)
         for start in ("2998-01-01", "", None, "2020-1-3"):  # an approval that has not started

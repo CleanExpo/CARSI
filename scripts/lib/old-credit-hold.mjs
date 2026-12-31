@@ -12,8 +12,9 @@
  * an empty one. Not covered: a person editing a lesson in the admin, and a db/ops/write SQL file.
  * Each of those is a deliberate, reviewed change to named lessons, not a course load.
  *
- * A file's course name is not proof of where its rows live. A script that writes a quiz or lesson
- * by id also calls requireIdsInCourse(), so an id that belongs to another course is refused.
+ * A file's course name is not proof of where its rows live. Scripts that take a quiz or lesson id
+ * from a data file also call requireIdsInCourse(), so an id that belongs to another course is
+ * refused. seed-all-quizzes.ts is the exception: src/lib/lms/quiz-seed.ts makes its own check.
  */
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -39,7 +40,7 @@ function isDate(day) {
  * The end date of the old approval still in force for this course, or null when it may be loaded.
  * Credit ends at 00:00 UTC on `expiresAt`, the same moment as src/lib/seed/cec-approvals.ts.
  * A date that is missing, empty or cannot be read counts as still in force, and so does a
- * `priorPeriods` that is not a list. A new approval lifts the hold only once it has started.
+ * `priorPeriods` that is empty or not a list. A new approval lifts the hold only once it has started.
  */
 export function oldCreditEnds(approvals, slug, now = new Date()) {
   // A course listed twice is held if either entry holds it, whichever comes first.
@@ -60,8 +61,9 @@ function entryEnds(entry, now) {
   ) {
     return null;
   }
-  // Not a list: one period that cannot be read.
-  const open = (Array.isArray(entry.priorPeriods) ? entry.priorPeriods : [null])
+  // Empty or not a list: one period that cannot be read.
+  const listed = Array.isArray(entry.priorPeriods) && entry.priorPeriods.length > 0;
+  const open = (listed ? entry.priorPeriods : [null])
     .map((p) => text(p?.expiresAt) || 'an unknown date')
     .filter((end) => !(isDate(end) && now.getTime() >= Date.parse(`${end}T00:00:00Z`)));
   return open.sort().at(-1) ?? null;
@@ -94,16 +96,27 @@ export function requireOldCreditEnded(
 
 /**
  * Ends the process before anything is written if any of these ids already belongs to a different
- * course in the database. `wanted` is a list of { slug, quizIds, lessonIds, moduleIds, assessmentIds }. Applies to
- * a local database too: moving a row between courses is a wrong file wherever it happens.
+ * course in the database, or is given to two courses in the same run. `wanted` is a list of
+ * { slug, quizIds, lessonIds, savedLessonIds, moduleIds, assessmentIds }; a lesson in savedLessonIds
+ * must already exist. Course names are compared exactly, as the database does. Applies to a local
+ * database too: moving a row between courses is a wrong file wherever it happens.
  */
 export async function requireIdsInCourse(db, wanted) {
   const wrong = [];
+  const givenTo = new Map();
   const inCourse = { id: true, course: { select: { slug: true } } };
   const find = (table, ids, select) =>
     ids?.length ? table().findMany({ where: { id: { in: ids } }, select }) : [];
   for (const { slug, ...ids } of wanted) {
-    const lessons = await find(() => db.lmsLesson, ids.lessonIds, {
+    for (const [kind, list] of Object.entries(ids)) {
+      for (const id of list) {
+        const first = givenTo.get(`${kind} ${id}`) ?? slug;
+        givenTo.set(`${kind} ${id}`, first);
+        if (first !== slug) wrong.push(`    ${id}: given to both ${first} and ${slug}`);
+      }
+    }
+    const saved = ids.savedLessonIds ?? [];
+    const lessons = await find(() => db.lmsLesson, [...(ids.lessonIds ?? []), ...saved], {
       id: true,
       module: { select: { course: { select: { slug: true } } } },
     });
@@ -115,13 +128,25 @@ export async function requireIdsInCourse(db, wanted) {
       ...(await own('module', () => db.lmsModule, ids.moduleIds)),
       ...(await own('assessment', () => db.lmsPracticalAssessment, ids.assessmentIds)),
     ];
+    for (const id of saved) {
+      if (!lessons.some((l) => l.id === id)) wrong.push(`    lesson ${id}: not in this database`);
+    }
     for (const [kind, id, owner] of found) {
-      if (norm(owner) !== norm(slug)) wrong.push(`    ${kind} ${id}: in ${owner}, not ${slug}`);
+      if (owner !== slug) wrong.push(`    ${kind} ${id}: in ${owner}, not ${slug}`);
     }
   }
   if (!wrong.length) return;
   console.error(
-    `refusing: these ids already belong to another course. NOTHING was written.\n${wrong.join('\n')}`
+    `refusing: these ids are missing or belong to another course. NOTHING was written.\n${wrong.join('\n')}`
   );
   process.exit(1);
+}
+
+/**
+ * For an upsert whose `where` names the course as well as the id. When another process has put that
+ * id in a different course since the check above, Postgres changes nothing and Prisma returns null
+ * without an error. Call this before writing any question or rubric under that id.
+ */
+export function requireSaved(row, id) {
+  if (!row) throw new Error(`${id} now belongs to another course, so it was not written.`);
 }

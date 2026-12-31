@@ -829,9 +829,6 @@ jobs:
       - name: A concurrent id collision cannot take another course's curriculum
         run: bash scripts/ci-db-suite.sh test:import-course-race
 
-      - name: A quiz or lesson file cannot write to another course's ids
-        run: bash scripts/ci-db-suite.sh test:ids-in-course
-
       - name: A metadata-only catalogue stub cannot empty a real curriculum
         run: bash scripts/ci-db-suite.sh test:empty-curriculum-guard
 

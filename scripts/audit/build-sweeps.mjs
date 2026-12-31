@@ -193,6 +193,8 @@ const results = guards.map((g) => {
   return { guard: g, exit: r.status, tail };
 });
 
+const register = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/seed/cec-approvals.json'), 'utf8'));
+const approvedCount = register.approvals.filter((a) => a.status === 'approved').length;
 const html = fs.readFileSync(path.join(ROOT, '.audit-cache/courses.html'), 'utf8');
 const metaDesc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
 const ogDesc = (html.match(/<meta property="og:description" content="([^"]*)"/) || [])[1] || '';
@@ -253,7 +255,7 @@ cmp.push('GP-519, GP-525 and GP-526.');
 cmp.push('');
 cmp.push('### Two claims, not one — and only one of them is evidenced');
 cmp.push('');
-cmp.push('The approvals registry holds **38 approved entries**, which evidences that CARSI holds');
+cmp.push(`The approvals registry holds **${approvedCount} approved entries**, which evidences that CARSI holds`);
 cmp.push('approved CEC **courses**. It does not evidence that CARSI is an accredited **provider**,');
 cmp.push('and that is the claim the live copy actually makes. No public IICRC register of approved');
 cmp.push('CEC providers exists to check it against — IICRC manages approval by submission to');
@@ -265,7 +267,7 @@ cmp.push('it. An earlier revision filed those surfaces as `VERIFIED` on the reas
 cmp.push('really is on the page; independent review called that a rationalisation, correctly — it let');
 cmp.push('the ledger preserve the licence-critical claim instead of blocking it.');
 cmp.push('');
-cmp.push('Note also that only **38 of 80** live courses carry a registry approval, so');
+cmp.push(`Note also that at most **${approvedCount} of 80** live courses carry a registry approval, so`);
 cmp.push('"Earn continuing education credits" is unsubstantiated for most of the catalogue.');
 cmp.push('');
 cmp.push('## Live URL slugs still carrying IICRC discipline acronyms');
@@ -280,7 +282,7 @@ cmp.push('live-copy decision — reported, not attempted.');
 cmp.push('');
 cmp.push('## GP-525 status change');
 cmp.push('');
-cmp.push('GP-525 was filed when `cec-approvals.json` held **zero** entries. It now holds **38** —');
+cmp.push(`GP-525 was filed when \`cec-approvals.json\` held **zero** entries. It now holds **${approvedCount}** approved —`);
 cmp.push('but `carpet-cleaning` and `carpet-cleaning-basics`, the two courses GP-525 names, are');
 cmp.push('**still not among them**. The finding survives in sharper form. Do not close GP-525 on');
 cmp.push('the grounds that the registry is no longer empty.');

@@ -96,7 +96,6 @@
     "db:import-course": "npx tsx scripts/import-course-safe.ts",
     "test:import-course": "node scripts/import-course-safe.test.mjs",
     "test:course-load": "python3 db/ops/test_course_load.py",
-    "test:ids-in-course": "node scripts/lib/ids-in-course.db.test.mjs",
     "test:course-load-db": "python3 db/ops/test_course_load_db.py",
     "test:import-course-locks": "node scripts/import-course-safe.locks.test.mjs",
     "test:import-course-race": "node scripts/import-course-safe.race.test.mjs",

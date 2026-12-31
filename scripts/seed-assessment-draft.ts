@@ -33,9 +33,10 @@ import 'dotenv/config';
 import { readdirSync, readFileSync } from 'node:fs';
 import { isAbsolute, join } from 'node:path';
 
+import type { Prisma } from '../src/generated/prisma/client';
 import { prisma } from '../src/lib/prisma';
 import { writeQuizQuestions } from '../src/lib/lms/quiz-explanation-carry';
-import { requireIdsInCourse, requireOldCreditEnded } from './lib/old-credit-hold.mjs';
+import { requireIdsInCourse, requireOldCreditEnded, requireSaved } from './lib/old-credit-hold.mjs';
 
 type QuizQuestion = {
   questionText: string;
@@ -106,8 +107,12 @@ function readQuizzesFile(path: string): QuizzesFile {
   return parsed;
 }
 
-async function seedFile(path: string, parsed: QuizzesFile): Promise<number> {
-  const course = await prisma.lmsCourse.findUnique({
+async function seedFile(
+  db: Prisma.TransactionClient,
+  path: string,
+  parsed: QuizzesFile
+): Promise<number> {
+  const course = await db.lmsCourse.findUnique({
     where: { slug: parsed.courseSlug },
     select: { id: true },
   });
@@ -130,8 +135,8 @@ async function seedFile(path: string, parsed: QuizzesFile): Promise<number> {
       }
     });
 
-    await prisma.lmsQuiz.upsert({
-      where: { id: quiz.quizId },
+    const saved = await db.lmsQuiz.upsert({
+      where: { id: quiz.quizId, courseId: course.id },
       create: {
         id: quiz.quizId,
         courseId: course.id,
@@ -140,20 +145,19 @@ async function seedFile(path: string, parsed: QuizzesFile): Promise<number> {
         attemptsAllowed: quiz.attemptsAllowed,
       },
       update: {
-        courseId: course.id,
         title: quiz.title,
         passPercentage: quiz.passPercentage,
         attemptsAllowed: quiz.attemptsAllowed,
       },
     });
+    requireSaved(saved, quiz.quizId);
 
     // Replace questions so re-runs stay in sync with the JSON.
     // Unchanged questions keep their ids; authored explanations are never erased.
-    await writeQuizQuestions(prisma, quiz.quizId, quiz.questions);
+    await writeQuizQuestions(db, quiz.quizId, quiz.questions);
     seeded += 1;
   }
 
-  console.log(`Seeded ${seeded} quiz(zes) for course "${parsed.courseSlug}" from "${path}".`);
   return seeded;
 }
 
@@ -168,10 +172,19 @@ async function main() {
       quizIds: f.parsed.quizzes.map((q) => q.quizId),
     }))
   );
-  let totalSeeded = 0;
-  for (const { path, parsed } of files) {
-    totalSeeded += await seedFile(path, parsed);
-  }
+  // One transaction, so a faulty file leaves nothing of the batch behind.
+  const counts = await prisma.$transaction(
+    async (tx) => {
+      const seeded: number[] = [];
+      for (const { path, parsed } of files) seeded.push(await seedFile(tx, path, parsed));
+      return seeded;
+    },
+    { maxWait: 30_000, timeout: 300_000 }
+  );
+  files.forEach(({ path, parsed }, i) => {
+    console.log(`Seeded ${counts[i]} quiz(zes) for course "${parsed.courseSlug}" from "${path}".`);
+  });
+  const totalSeeded = counts.reduce((sum, n) => sum + n, 0);
   console.log(`Done. Seeded ${totalSeeded} quiz(zes) across ${files.length} file(s).`);
 }
 
