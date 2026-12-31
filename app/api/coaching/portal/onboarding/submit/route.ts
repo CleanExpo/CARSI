@@ -38,8 +38,7 @@ export async function POST(request: NextRequest) {
   });
 
   if (!result.ok) {
-    const status =
-      result.code === 'already_submitted' ? 409 : result.code === 'validation' ? 400 : 400;
+    const status = result.code === 'already_submitted' ? 409 : 400;
     return NextResponse.json({ detail: result.detail, code: result.code }, { status });
   }
 

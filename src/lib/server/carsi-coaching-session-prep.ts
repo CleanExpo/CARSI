@@ -3,28 +3,21 @@ import { COACHING_SESSION_PREP_MIN_LENGTH } from '@/lib/coaching-portal/session-
 import { carsiCoachingPortalPath } from '@/lib/marketing/carsi-coaching-program';
 import { prisma } from '@/lib/prisma';
 import { getAppOrigin } from '@/lib/server/app-url';
+import { trySendEmail } from '@/lib/server/carsi-coaching-email';
+import { COACHING_TEXT_MAX } from '@/lib/server/carsi-coaching-input';
 import { getCarsiCoachingMonthlyNotifyRecipients } from '@/lib/server/carsi-coaching-monthly-notify';
 import {
   getCoachingPortalRowForUser,
   updateCoachingPortalWorkspace,
   workspaceFromRow,
 } from '@/lib/server/carsi-coaching-subscription-store';
-import { sendEmail } from '@/lib/server/email';
 import { renderCoachingSessionPrepCoachEmail } from '@/lib/server/email-templates';
 
 export async function persistCoachingSessionPrepNotes(
   userId: string,
   notes: string
 ): Promise<void> {
-  const row = await getCoachingPortalRowForUser(userId);
-  if (row) {
-    const current = workspaceFromRow(row);
-    await updateCoachingPortalWorkspace(userId, {
-      ...current,
-      sessionPrepNotes: notes,
-    });
-    return;
-  }
+  if (await updateCoachingPortalWorkspace(userId, { sessionPrepNotes: notes })) return;
 
   await prisma.carsiCoachingBusinessProfile.upsert({
     where: { userId },
@@ -50,13 +43,16 @@ export async function readCoachingSessionPrepNotes(userId: string): Promise<stri
 export async function saveCoachingSessionPrep(
   claims: SessionClaims,
   input: { notes: string; notifyCoach: boolean }
-): Promise<{ ok: true; savedAt: string } | { ok: false; detail: string }> {
+): Promise<{ ok: true; savedAt: string; coachNotified: boolean } | { ok: false; detail: string }> {
   const notes = input.notes.trim();
   if (notes.length < COACHING_SESSION_PREP_MIN_LENGTH) {
     return {
       ok: false,
       detail: `Add at least ${COACHING_SESSION_PREP_MIN_LENGTH} characters so Phill can prepare.`,
     };
+  }
+  if (notes.length > COACHING_TEXT_MAX) {
+    return { ok: false, detail: `Keep your notes under ${COACHING_TEXT_MAX} characters.` };
   }
 
   await persistCoachingSessionPrepNotes(claims.sub, notes);
@@ -66,6 +62,7 @@ export async function saveCoachingSessionPrep(
     select: { businessName: true },
   });
 
+  let coachNotified = false;
   if (input.notifyCoach) {
     const memberName = claims.full_name?.trim() || claims.email;
     const businessName = profile?.businessName?.trim() || memberName;
@@ -81,7 +78,7 @@ export async function saveCoachingSessionPrep(
       portalUrl,
     });
 
-    await sendEmail({
+    coachNotified = await trySendEmail('session-prep-coach', {
       to: getCarsiCoachingMonthlyNotifyRecipients(),
       subject: `[CARSI Coaching] Session prep — ${businessName}`,
       html: coachEmail.html,
@@ -90,5 +87,5 @@ export async function saveCoachingSessionPrep(
     });
   }
 
-  return { ok: true, savedAt: new Date().toISOString() };
+  return { ok: true, savedAt: new Date().toISOString(), coachNotified };
 }

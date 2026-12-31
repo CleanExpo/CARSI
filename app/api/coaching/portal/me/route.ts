@@ -1,9 +1,8 @@
-import { randomUUID } from 'node:crypto';
-
 import { NextRequest, NextResponse } from 'next/server';
 
 import type { CoachingPortalWorkspace } from '@/lib/coaching-portal/types';
 import { getSessionClaimsFromRequest } from '@/lib/server/auth-from-request';
+import { badRequest, firstTooLong, readJsonObject } from '@/lib/server/carsi-coaching-input';
 import { getCoachingPortalAccess } from '@/lib/server/carsi-coaching-portal-access';
 import { requireCoachingPortalEditor } from '@/lib/server/carsi-coaching-portal-gate';
 import { updateCoachingPortalWorkspace } from '@/lib/server/carsi-coaching-subscription-store';
@@ -23,40 +22,29 @@ export async function PATCH(request: NextRequest) {
   if ('error' in gate) return gate.error;
   const claims = gate.claims;
 
-  const body = (await request.json().catch(() => null)) as Partial<CoachingPortalWorkspace> | null;
-  if (!body || typeof body !== 'object') {
-    return NextResponse.json({ detail: 'Invalid body.' }, { status: 400 });
-  }
+  const body = await readJsonObject(request);
+  if (!body) return badRequest('Invalid body.');
 
-  const workspace: CoachingPortalWorkspace = {
-    horizontalSummary: typeof body.horizontalSummary === 'string' ? body.horizontalSummary : '',
-    directionSummary: typeof body.directionSummary === 'string' ? body.directionSummary : '',
-    sessionPrepNotes: typeof body.sessionPrepNotes === 'string' ? body.sessionPrepNotes : '',
-    monthlyActions: Array.isArray(body.monthlyActions)
-      ? body.monthlyActions
-          .filter((a) => a && typeof a === 'object')
-          .map((a) => {
-            const item = a as CoachingPortalWorkspace['monthlyActions'][number];
-            const status =
-              item.status === 'todo' ||
-              item.status === 'in_progress' ||
-              item.status === 'done' ||
-              item.status === 'blocked'
-                ? item.status
-                : 'todo';
-            return {
-              id: typeof item.id === 'string' && item.id.trim() ? item.id.trim() : randomUUID(),
-              title: typeof item.title === 'string' ? item.title.slice(0, 500) : '',
-              status,
-            };
-          })
-          .filter((a) => a.title.trim())
-          .slice(0, 40)
-      : [],
-  };
+  // Only what was sent is changed, so an old tab cannot blank a field it never showed.
+  const changes: Partial<CoachingPortalWorkspace> = {};
+  for (const key of ['horizontalSummary', 'directionSummary', 'sessionPrepNotes'] as const) {
+    if (typeof body[key] === 'string') changes[key] = body[key];
+  }
+  const tooLong = firstTooLong([
+    ['What you bring today', changes.horizontalSummary ?? ''],
+    ['Direction', changes.directionSummary ?? ''],
+    ['Session prep', changes.sessionPrepNotes ?? ''],
+  ]);
+  if (tooLong) return badRequest(tooLong);
 
   try {
-    const saved = await updateCoachingPortalWorkspace(claims.sub, workspace);
+    const saved = await updateCoachingPortalWorkspace(claims.sub, changes);
+    if (!saved) {
+      return NextResponse.json(
+        { detail: 'This account has no coaching subscription to save to.' },
+        { status: 409 }
+      );
+    }
     return NextResponse.json({ workspace: saved });
   } catch (error) {
     console.error('[coaching/portal/me] save failed', error);
