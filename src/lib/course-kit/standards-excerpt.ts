@@ -137,10 +137,25 @@ const PROMPT_TITLE = new RegExp(
  */
 const BROKEN_NUMBER = /(\d\.(?:\d{1,3}\.)?)\n(?=\d{1,3}\b(?!\. | (?!(?:and|or|to)\b)[a-z]))/g;
 
+/**
+ * A broken number can also run on into the sentence: "12.3." and then "1 says". The same start broken
+ * three times is a list of clauses, not three readings.
+ */
+const BROKEN_START = /\b(\d{1,2}\.\d{1,3}\.)\n(?=\d{1,3} [a-z])/g;
+
+function joinRepeated(text: string): string {
+  const times = new Map<string, number>();
+  for (const [, start] of text.matchAll(BROKEN_START))
+    times.set(start, (times.get(start) ?? 0) + 1);
+  return text.replace(BROKEN_START, (all, start: string) =>
+    (times.get(start) ?? 0) >= 3 ? start : all
+  );
+}
+
 /** Markdown marks and brackets, which can sit between a word and its number. */
 function words(reading: string): string {
   return (
-    reading
+    joinRepeated(reading)
       // A Markdown link keeps its words.
       .replace(/\]\([^()\s]*\)/g, ' ')
       .replace(/[*`~\\]+/g, '')
@@ -196,7 +211,8 @@ const VERSIONS =
   /(?<!\b(?:this|the|current|new|latest|old|\d{4}) )\b(?:versions?|firmware|release|v) ?\d+(?:\.\d+)+(?:(?:, | and |, and )\d+(?:\.\d+)+)*|\b(?=[\d.]{0,12}\d{3})\d{1,3}(?:\.\d{1,3}){3}\b/gi;
 /** The heading of a table column that lists sections. */
 const COLUMN = /^(?:section|clause)s?(?: ?\/ ?(?:section|clause)s?)?(?: no\.?| numbers?)?$/i;
-const COLUMN_NUMBER = /^\d{1,2}\.\d{1,3}[a-z]?(?: [A-Z].*)?$/;
+const COLUMN_NUMBER = /^\d{1,2}\.\d{1,3}[a-z]?(?:[,;]? (?:[A-Z\d]|and |or |to ).*)?$/;
+const CELL_NUMBERS = /(?<![\w.])\d{1,2}\.\d{1,3}[a-z]?(?=$|[,;]| (?:[A-Z\d]|and |or |to ))/g;
 
 /** Numbers like "4.2" listed under a "Section" heading, whatever is in the other columns. */
 function columnNumbers(text: string): number {
@@ -206,12 +222,15 @@ function columnNumbers(text: string): number {
     const cells = line.split('|').map((cell) => cell.trim());
     const heading = cells.findIndex((cell) => COLUMN.test(cell));
     if (heading >= 0) column = heading;
+    // A line that starts in lower case is the rest of a cell that wrapped.
+    else if (column >= 0 && cells.length === 1 && /^[a-z]/.test(line)) continue;
     else if (
       column >= cells.length ||
       (column >= 0 && cells.length === 1 && !COLUMN_NUMBER.test(line))
     )
       column = -1;
-    else if (column >= 0 && COLUMN_NUMBER.test(cells[column])) count += 1;
+    else if (column >= 0 && COLUMN_NUMBER.test(cells[column]))
+      count += countMatches(cells[column], CELL_NUMBERS);
   }
   return count;
 }
@@ -271,9 +290,14 @@ const NAME_WORD =
  */
 function isName(phrase: string): boolean {
   const before = phrase.replace(SOURCE_AT_END, '').trim().split(' ').filter(Boolean);
+  if (before.some((word) => /^(?:every|each|any|all)$/i.test(word))) return false;
   // One plain word may describe the source: "the hire agreement".
   return before.every((word, i) => NAME_WORD.test(word) || i === before.length - 1);
 }
+
+/** "duties under the Act" is the Act. "To meet the Act" is a sentence about something else. */
+const afterPreposition = (phrase: string): string =>
+  phrase.replace(/^.*\b(?:under|in|by|from|see) /i, '');
 
 const isOtherSource = (found: RegExpMatchArray | null): boolean =>
   found !== null && !THE_STANDARD.test(found[1]);
@@ -305,7 +329,8 @@ function sectionsIn(sentence: string): Sections {
       elsewhere: followed || led,
       // A contract or a form just before a list may be only a mention, so only a law is strong there.
       strong:
-        (followed && STRONG.test(after?.[1] ?? '')) || (led && NAMED_LAW.test(before?.[1] ?? '')),
+        (followed && STRONG.test(after?.[1] ?? '')) ||
+        (led && NAMED_LAW.test(before?.[1] ?? '') && isName(afterPreposition(before?.[1] ?? ''))),
       all: between + countMatches(m[1], /\d+(?:\.\d+)*(?:[a-z]\b)?(?: ?\([a-z0-9]{1,3}\))*/gi),
       // Written like a clause of a standard ("4.2"). An Act is cited as "section 19".
       dotted: between + countMatches(m[1], /\d+(?:\.\d+)+/g),
@@ -384,7 +409,9 @@ function readPart(part: ExcerptPart): ReadPart {
   return {
     part,
     text,
-    named: readings.some(namesStandard) || titles.some((t) => NAME_IN_TITLE.test(t)),
+    named:
+      [...readings, ...visibleReadings(text, false).map(words)].some(namesStandard) ||
+      titles.some((t) => NAME_IN_TITLE.test(t)),
     length: Math.max(0, ...readings.map((r) => r.length)),
     density: { cites: highest('cites'), spread: highest('spread'), shalls: highest('shalls') },
     original: [text, htmlToText(text), ...readings].some(originalMatch),

@@ -40,15 +40,18 @@ export function tidyText(text: string): string {
   );
 }
 
-/** Every different way the field could be shown, tidied. Empty for a blank field. */
-export function visibleReadings(raw: string): string[] {
+/**
+ * Every different way the field could be shown, tidied. Empty for a blank field. With `rows` off, a
+ * heading inside a table cell is on a line of its own.
+ */
+export function visibleReadings(raw: string, rows = true): string[] {
   const readings = new Set([tidyText(decodeEntities(raw.replace(NOT_WORDS, ' ')))]);
   let current = raw;
   for (let pass = 0; pass < MAX_PASSES; pass += 1) {
     if (!/[<&]/.test(current)) break;
     // Descriptions of pictures and hover labels are read out or shown too.
     const { labels } = extractAttributes(current);
-    const next = [htmlToLines(current), ...labels].join('\n');
+    const next = [htmlToLines(current, rows), ...labels].join('\n');
     if (next === current) break;
     readings.add(tidyText(next));
     current = next;

@@ -137,7 +137,7 @@ describe('draftReviewNotes', () => {
   );
 
   it('names a discipline code', () => {
-    expect(draftReviewNotes(draft(even, 'NZ too. WRT aligned.')).join('\n')).toContain(
+    expect(draftReviewNotes(draft(even, 'NZ too. Ask about WRT first.')).join('\n')).toContain(
       'discipline code'
     );
   });

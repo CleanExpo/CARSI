@@ -209,8 +209,10 @@ function shownText(html: string, gap: string, cellGap?: string): string {
     const isCell = tag.name === 'td' || tag.name === 'th';
     if (isCell || tag.name === 'tr' || tag.name === 'table') {
       const ends = source[tag.start + 1] === '/';
+      // `</td>` may be left out, so a new cell ends the one before it.
+      const endsCell = isCell && (ends || inCell);
       inCell = isCell && !ends;
-      return isCell ? (ends ? cellGap : ' ') : gap;
+      return endsCell ? cellGap : isCell ? ' ' : gap;
     }
     return inCell ? ' ' : gap;
   };
@@ -228,8 +230,11 @@ export function htmlToText(html: string | null | undefined): string {
   return shownText(html, ' ').replace(/\s+/g, ' ').trim();
 }
 
-/** Like `htmlToText`, but each block of text (a paragraph, a list item, a table row) is a line. */
-export function htmlToLines(html: string): string {
+/**
+ * Like `htmlToText`, but each block of text (a paragraph, a list item, a table row) is a line. With
+ * `rows` off, every block inside a table is a line of its own too.
+ */
+export function htmlToLines(html: string, rows = true): string {
   let hasBlocks = false;
   for (const tag of readTags(html)) {
     if (!INLINE_TAGS.has(tag.name)) {
@@ -238,7 +243,7 @@ export function htmlToLines(html: string): string {
     }
   }
   // Inside blocks a browser shows a typed line break as a space.
-  return shownText(hasBlocks ? html.replace(/[\r\n]+/g, ' ') : html, '\n', ' | ');
+  return shownText(hasBlocks ? html.replace(/[\r\n]+/g, ' ') : html, '\n', rows ? ' | ' : undefined);
 }
 
 const LABELS = new Set(['alt', 'title', 'aria-label']);

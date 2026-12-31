@@ -249,6 +249,63 @@ const COPIED: Array<[string, Field]> = [
     { title: SHORT, body: `${FILL}In this version 12.3.1, 12.3.2 and 12.3.3 are new.` },
   ],
   [
+    'several numbers in one table cell',
+    {
+      title: SHORT,
+      body: `<p>${FILL}</p><table><tr><th>Section</th><th>Rule</th></tr><tr><td>4.1<br>4.2<br>4.3</td><td>Do</td></tr></table>`,
+    },
+  ],
+  [
+    'a list in one table cell',
+    {
+      title: SHORT,
+      body: `<p>${FILL}</p><table><tr><th>Section</th><th>Rule</th></tr><tr><td><ul><li>4.1</li><li>4.2</li><li>4.3</li></ul></td><td>Do</td></tr></table>`,
+    },
+  ],
+  [
+    'cells with no closing tag',
+    {
+      title: SHORT,
+      body: `<p>${FILL}</p><table><tr><th>Section<th>Rule<tr><td>4.1<td>Do<tr><td>4.2<td>Do<tr><td>4.3<td>Do</table>`,
+    },
+  ],
+  [
+    'a code heading inside a layout table',
+    {
+      title: 'Carpet',
+      body: `<table><tr><td><h2>S100</h2><p>${FILL} See 12.3.1, 12.3.2 and 12.3.3.</p></td></tr></table>`,
+    },
+  ],
+  [
+    'broken numbers that run on',
+    { title: SHORT, body: `${FILL}As 12.3.\n1 says, and 12.3.\n2 says, and 12.3.\n3 says.` },
+  ],
+  [
+    'a law mentioned before the list',
+    {
+      title: SHORT,
+      body: `${FILL}To meet the WHS Act, Sections 10.2, 10.3 and 10.4 apply to all work.`,
+    },
+  ],
+  [
+    'any contract after the list',
+    { title: SHORT, body: `${FILL}Use Sections 10.2, 10.3 and 10.4 in every contract.` },
+  ],
+  [
+    'a law supported by the list',
+    {
+      title: SHORT,
+      body: `${FILL}This supports the WHS Regulations: Section 10.2, Section 10.3 and Section 10.4 set out the steps.`,
+    },
+  ],
+  [
+    'tab columns with wrapped rows',
+    {
+      title: SHORT,
+      body: `${FILL}\nSection\tRule\n4.1\tDo it\nand again.\n4.2\tDo it\nand again.\n4.3\tDo it\nand again.\n`,
+    },
+  ],
+  [
     'the standard called a guide',
     {
       title: NAMED,
@@ -312,6 +369,13 @@ const FINE: Array<[string, Field]> = [
     },
   ],
   ['a job form', { title: SHORT, body: `${FILL}Fill in sections 1, 2 and 3 of the job form.` }],
+  [
+    'dotted sections of a law named first',
+    {
+      title: SHORT,
+      body: `${FILL}Your duties under the WHS Regulations 2011, Sections 10.2, 10.3 and 10.4.`,
+    },
+  ],
   [
     'a table of readings',
     {
