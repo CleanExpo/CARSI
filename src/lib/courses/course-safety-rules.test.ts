@@ -139,7 +139,7 @@ const RULES: { rule: string; finds: RegExp; needs?: RegExp; learnersOnly?: boole
     rule: 'a shock never sends the reader to the switchboard without every condition',
     // Each condition can come anywhere in the same piece of text, in any order.
     finds:
-      /\b(switch|turn|shut|isolate)\w* (it |((the|your) )?(power|supply|mains|electricity|circuit|main switch) )?(off )?((the|your) (power|supply|electricity) )?(yourself )?(at|on) the (main )?(switch ?)?(board|mains)\b|power off at the (switch ?)?board before|use the switches on the front of (the|a) (switch)?board|\b(pull|drag|move) (him|her|them|the person|the victim)\b[^.]{0,30}\b(lead|cable|wire|power)/i,
+      /\b(switch|turn|shut|isolate|cut|kill|flick)(ed|es|s|ing|ting|ching|d)?\b(?! [^.]{0,40}\b(outlet|breaker at)\b)[^.:;,]{0,40}\b(at|on) the (main |meter )?(switch ?)?(board|mains|box)\b(?! is not proof)|power off at the (switch ?)?board before|use the switches on the front of (the|a) (switch)?board|\b(pull|drag|move) (him|her|them|the person|the victim)\b[^.]{0,30}\b(lead|cable|wire|power)/i,
     needs:
       /^(?=.*trained and authorised you)(?=.*person in charge)(?=.*dry and undamaged)(?=.*safety panel in place)(?=.*hands and footwear are dry)(?=.*without going through a wet area)(?=.*medical equipment)|off at the mains.{0,400}(do not touch|no technician touches) the switchboard/i,
     learnersOnly: true,
@@ -302,6 +302,11 @@ describe('safety rules repeated across courses', () => {
     'Turn off the power at the board',
     'Switch the supply off at the board',
     'Isolate the circuit at the switchboard',
+    'Turn off the circuit at the switchboard',
+    'Turn off all power at the switchboard',
+    'Isolate the electrical supply at the switchboard',
+    'Cut the power at the board',
+    'Turn the power off at the meter box',
     'Pull the person away from the lead',
     'Nothing is cut until the asbestos result is back.',
     'Asbestos is just as relevant: before you drill or cut any lining, check for a survey',

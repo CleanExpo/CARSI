@@ -8,7 +8,7 @@ Job address: ______________________   Date: ____/____/______   Supervisor: _____
 
 - [ ] Electric shock: do not touch the person, the lead or the machine while the power may still be on. Keep everyone clear. Call 000 (111 in New Zealand) if anyone is hurt, unwell or still in contact with it, or if you are not sure.
 - [ ] Electric shock, switching off: use the switches on the front of the board to switch the power off yourself only if your employer or business has trained and authorised you, the person in charge of the building has agreed, the board is dry and undamaged with its safety panel in place, your hands and footwear are dry, you can reach it without going through a wet area, and you know it does not feed medical equipment. Lock the switches off, or attach a danger tag if a lock cannot be fitted. In New Zealand you must lock it where the board has a way to do it. Nobody turns the power back on until a licensed electrician has checked it.
-- [ ] Electric shock, cannot switch off: if any of that is not true, or nobody is sure, keep clear and leave it to a licensed electrician or the emergency services.
+- [ ] Electric shock, cannot switch off: if any one of those conditions for switching off is not met, or nobody is sure, keep clear and leave it to a licensed electrician or the emergency services.
 - [ ] People first: area made safe, first aid given, 000 or 111 called if needed. Times.
 - [ ] Work stopped. Equipment involved tagged out and left in place, with the power off. Anyone who had a shock seen by a doctor.
 - [ ] Notifiable? Checked against your regulator's current guidance. If unsure, call the regulator.

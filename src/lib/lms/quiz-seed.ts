@@ -648,6 +648,7 @@ export async function runQuizSeed(argv: readonly string[], deps: RunDeps): Promi
       validateQuizzesFile(file, name);
       assertUniqueQuizIds([...taken, { path: name, file }]);
       if (args.dryRun) {
+        refuseUnopenedInCatalogue(deps.seedDir, [{ file }]);
         taken.push({ path: name, file });
         describeQuizzesFile({ path, source: 'catalogue', file }).forEach((l) => deps.log(l));
         continue;

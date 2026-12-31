@@ -75,7 +75,8 @@ REASONS = {
                       "so the load could not be checked. Use the manual steps in the runbook.",
     "bad-price": "The course's price in the catalogue is not a plain amount.",
     "quiz-refused": "The quiz seeder refused this course's quiz: there is no approved quiz file "
-                    "for it, the file is marked draft, or the file is not valid.",
+                    "for it, the file is marked draft, the file is not valid, or no lesson in "
+                    "the course opens the quiz.",
     "quiz-unreadable": "The quiz seeder's preview could not be read, so nothing is assumed.",
     "bad-number": "A number handed over from the preview is missing or is not 1 to 9 digits.",
     "git-failed": "main could not be fetched and compared, so nothing is assumed.",
