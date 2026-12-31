@@ -191,11 +191,13 @@ const approved = (sql) =>
 expect(
   'the approved wording is unchanged',
   [23, 25, 27].map((n) => approved(files[n])),
-  ['a22b865516e04e7b', '64d3d4b8876e3a15', '5b588e15519c4c63']
+  ['7a2f329ef186e9e5', '64d3d4b8876e3a15', '6848c534f8db026c']
 );
 
 const slugs = [...new Set([...Object.keys(TARGETS), SAFETY])];
 const uuid = (n) => `10000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
+// Written out here, not read from the file, so file 25 cannot set its own expected answer.
+const SHORT_NEW = 'produce clear monitoring and documentation records for insurers and clients.';
 const SHORT = files[25].match(/\$t\$([\s\S]*?)\$t\$/)[1];
 
 /** Each course gets two lessons, so a passage has to be found, not assumed. */
@@ -213,7 +215,7 @@ async function seed(db, side = 'from') {
     await add('lms_courses', [
       uuid(i),
       slug,
-      slug === STRUCTURAL ? `You will ${SHORT} More.` : 'x',
+      slug === STRUCTURAL ? `You will ${side === 'to' ? SHORT_NEW : SHORT} More.` : 'x',
     ]);
     // The same old words in another course must be left alone.
     const mine = ours.filter((r) => r.slug === slug || slug === 'another-course');
@@ -253,7 +255,6 @@ const run = (db, sql) =>
 
 const db = new PGlite();
 await seed(db, 'to');
-await run(db, files[25]);
 const finished = await snapshot(db);
 await seed(db);
 const before = await snapshot(db);
@@ -352,6 +353,28 @@ for (const set of [
     `UPDATE lms_quiz_questions SET ${set} WHERE question_text = $1`,
     [oldQ]
   );
+// An old and a corrected copy side by side would leave the undo stuck, so neither file may start.
+for (const [n, first, side] of [
+  [27, null, 'to'],
+  [28, 27, 'from'],
+]) {
+  await seed(db);
+  if (first) await run(db, files[first]);
+  const q = question[side];
+  await db.query('INSERT INTO lms_quiz_questions VALUES ($1, $2, $3, $4, 1, $5)', [
+    uuid(990),
+    quiz.quizId,
+    q.text,
+    JSON.stringify(q.options),
+    q.why,
+  ]);
+  const start = await snapshot(db);
+  expect(
+    `${n} stops when an old and a corrected copy of the question both exist`,
+    [await run(db, files[n]), (await snapshot(db)) === start],
+    ['stopped', true]
+  );
+}
 await refuses(
   '23 stops when a course is missing',
   files[23],

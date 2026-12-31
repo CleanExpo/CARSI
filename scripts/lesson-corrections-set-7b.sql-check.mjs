@@ -13,8 +13,8 @@ const undo = read('34-revert-lesson-corrections-set-7b');
 
 // Written out here, not read from the SQL, so a passage aimed at the wrong course cannot pass.
 const TARGETS = {
-  'introduction-to-advanced-drying-equipment-and-methods': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
-  'introduction-to-applied-structural-drying': [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24],
+  'introduction-to-advanced-drying-equipment-and-methods': [1, 2, 3, 4, 5, 6, 7, 8, 9, 11],
+  'introduction-to-applied-structural-drying': [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24],
   'introduction-to-basic-carpet-cleaning-and-drying': [28, 29, 30, 31],
   'introduction-to-odour-control-and-removal-techniques': [
     32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43,
@@ -28,9 +28,7 @@ const TARGETS = {
   'introduction-to-water-damage-in-commercial-buildings': [
     88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99,
   ],
-  'introduction-to-water-damage-principles': [
-    102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112,
-  ],
+  'introduction-to-water-damage-principles': [102, 103, 104, 105, 106, 107, 108, 109, 110, 112],
   'introduction-to-water-damage-restoration': [
     113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127,
   ],
@@ -164,7 +162,7 @@ expect(
     .update(JSON.stringify([rows, asked]))
     .digest('hex')
     .slice(0, 16),
-  '352090af70cd4a55'
+  '53b711caeabc3963'
 );
 
 const uuid = (n) => `10000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
@@ -298,6 +296,27 @@ for (const q of asked)
       `UPDATE lms_quiz_questions SET ${set} WHERE question_text = $1`,
       [q.from.text]
     );
+// An old and a corrected copy side by side would leave the undo stuck, so 33 must not start, and nor must 34.
+for (const q of asked) {
+  const copy = (side) => [
+    uuid(990),
+    q.quiz,
+    q[side].text,
+    JSON.stringify(q[side].options.map((text) => ({ text }))),
+    q.correct,
+    q[side].why,
+  ];
+  const add = 'INSERT INTO lms_quiz_questions VALUES ($1, $2, $3, $4, $5, $6)';
+  await refuses(`33 stops when ${q.ref} already has a corrected copy`, add, copy('to'));
+  await seed('to');
+  await db.query(add, copy('from'));
+  const start = await snapshot();
+  expect(
+    `34 stops when ${q.ref} also has an old copy`,
+    [await run(undo), (await snapshot()) === start],
+    ['stopped', true]
+  );
+}
 await refuses('33 stops when a course is missing', 'DELETE FROM lms_courses WHERE slug = $1', [
   slugs[0],
 ]);

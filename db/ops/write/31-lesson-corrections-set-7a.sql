@@ -186,6 +186,16 @@ BEGIN
     IF changed <> 1 THEN
       RAISE EXCEPTION 'Stopped: % matched % quiz questions, expected 1. Nothing was saved.', r.ref, changed;
     END IF;
+    -- A second copy that already holds this wording would leave the undo unable to tell the two apart.
+    SELECT count(*) INTO changed
+      FROM lms_quiz_questions q JOIN lms_quizzes z ON z.id = q.quiz_id JOIN lms_courses c ON c.id = z.course_id
+      WHERE z.id = r.quiz_id AND c.slug = r.slug
+        AND q.question_text = r.question AND q.correct_index = r.correct AND q.explanation = r.new_why
+        AND (SELECT array_agg(coalesce(e.v ->> 'text', e.v #>> '{}') ORDER BY e.n)
+               FROM jsonb_array_elements(CASE WHEN jsonb_typeof(q.options) = 'array' THEN q.options ELSE '[]'::jsonb END) WITH ORDINALITY AS e(v, n)) = r.new_options;
+    IF changed <> 1 THEN
+      RAISE EXCEPTION 'Stopped: % now has % copies with the same wording, expected 1. Nothing was saved.', r.ref, changed;
+    END IF;
     asked := asked + 1;
   END LOOP;
 

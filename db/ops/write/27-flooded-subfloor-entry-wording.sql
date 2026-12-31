@@ -63,5 +63,16 @@ BEGIN
   IF changed <> 1 THEN
     RAISE EXCEPTION 'Stopped: the quiz question matched % rows, expected 1. Nothing was saved.', changed;
   END IF;
+
+  -- A second copy that already holds this wording would leave the undo unable to tell the two apart.
+  SELECT count(*) INTO changed
+    FROM lms_quiz_questions q JOIN lms_quizzes z ON z.id = q.quiz_id JOIN lms_courses c ON c.id = z.course_id
+    WHERE z.id = '8f05827b-f869-4ad4-94ab-ec2a55868311'::uuid AND c.slug = course
+      AND q.question_text = $t$A flooded subfloor needs its air checked. Who does that, and when?$t$ AND q.correct_index = 1 AND q.explanation = $t$Treat a flooded subfloor as a confined space. A competent person with calibrated gas detection equipment tests the air from outside before anyone enters. Low oxygen and toxic gas may give no warning. Air testing is not the only step: a licensed electrician must confirm in writing that the power is off and that any solar panels and batteries are safe, and confined space entry also needs a written permit, trained people, a rescue plan and a standby person outside.$t$
+      AND (SELECT array_agg(coalesce(e.v ->> 'text', e.v #>> '{}') ORDER BY e.n)
+             FROM jsonb_array_elements(CASE WHEN jsonb_typeof(q.options) = 'array' THEN q.options ELSE '[]'::jsonb END) WITH ORDINALITY AS e(v, n)) = ARRAY[$t$First technician in, wearing a mask$t$, $t$A competent person, before anyone enters$t$, $t$Any crew member, before pumping starts$t$, $t$The electrician, after power is restored$t$];
+  IF changed <> 1 THEN
+    RAISE EXCEPTION 'Stopped: the quiz question now has % copies with the same wording, expected 1. Nothing was saved.', changed;
+  END IF;
   RAISE NOTICE 'Water damage safety: 2 passages and 1 quiz question changed.';
 END $do$;
