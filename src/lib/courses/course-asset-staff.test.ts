@@ -12,7 +12,13 @@ import { signSessionToken } from '@/lib/auth/session-jwt';
 
 import { courseAssetDecision } from './course-asset-access';
 
-const mocks = vi.hoisted(() => ({ updateSession: vi.fn(), renamed: vi.fn(), lookup: vi.fn() }));
+const mocks = vi.hoisted(() => ({
+  updateSession: vi.fn(),
+  renamed: vi.fn(),
+  lookup: vi.fn(),
+  adminRow: vi.fn(),
+}));
+vi.mock('@/lib/prisma', () => ({ prisma: { adminUser: { findUnique: mocks.adminRow } } }));
 vi.mock('@/lib/api/middleware', () => ({ updateSession: mocks.updateSession }));
 // GP-760: an admin token is staff only while the database agrees (isLmsSessionAdminNow, tested in
 // auth-current-role-readers.test.ts). Here the database agrees with the token's role.
@@ -26,7 +32,8 @@ vi.mock('@/lib/seo/renamed-course-slugs', () => ({
 
 const { proxy } = await import('../../../proxy');
 
-const DRAFT_FIELD_TOOL = '/courses/hard-floor-care/field-tools/floor-family-and-surface-layer-card.md';
+const DRAFT_FIELD_TOOL =
+  '/courses/hard-floor-care/field-tools/floor-family-and-surface-layer-card.md';
 
 const sessionCookie = async (role: string) =>
   `auth_token=${await signSessionToken({
@@ -49,6 +56,10 @@ beforeEach(() => {
   mocks.updateSession.mockImplementation(async () => NextResponse.next());
   mocks.lookup.mockReset();
   mocks.lookup.mockResolvedValue('unpublished');
+  // Name no settings administrator: that account needs no row, and these tests are about rows.
+  vi.stubEnv('ADMIN_EMAIL', '');
+  mocks.adminRow.mockReset();
+  mocks.adminRow.mockResolvedValue({ isActive: true, role: 'admin' });
 });
 
 describe('GP-730: draft course files for signed-in visitors', () => {
@@ -78,11 +89,23 @@ describe('GP-730: draft course files for signed-in visitors', () => {
     expect(mocks.updateSession).not.toHaveBeenCalled();
   });
 
-  it('a valid admin panel cookie gets the draft file', async () => {
+  it('a current admin panel cookie gets the draft file', async () => {
     const token = await createAdminSessionToken('admin@example.com');
     const res = await fetchThroughProxy(DRAFT_FIELD_TOOL, `${ADMIN_COOKIE_NAME}=${token}`);
     expect(res.status).toBe(200);
     expect(res.headers.get('cache-control')).toBe('private, no-store');
+  });
+
+  it.each([
+    ['removed', async () => null],
+    ['deactivated', async () => ({ isActive: false, role: 'admin' })],
+    ['demoted', async () => ({ isActive: true, role: 'student' })],
+    ['unreadable (database down)', async () => Promise.reject(new Error('db down'))],
+  ])('a valid cookie whose admin account is now %s gets 404', async (_state, row) => {
+    mocks.adminRow.mockImplementation(row);
+    const token = await createAdminSessionToken('admin@example.com');
+    const res = await fetchThroughProxy(DRAFT_FIELD_TOOL, `${ADMIN_COOKIE_NAME}=${token}`);
+    expect(res.status).toBe(404);
   });
 
   it('a published course file needs no session check and is not marked private', async () => {
