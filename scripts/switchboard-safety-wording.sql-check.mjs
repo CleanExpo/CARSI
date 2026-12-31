@@ -56,7 +56,11 @@ async function corrected() {
     const id = uuid((n += 1));
     await db.query('INSERT INTO lms_modules VALUES ($1, $2)', [id, uuid(1)]);
     for (const l of m.lessons) {
-      await db.query('INSERT INTO lms_lessons VALUES ($1, $2, $3)', [uuid((n += 1)), id, l.contentBody]);
+      await db.query('INSERT INTO lms_lessons VALUES ($1, $2, $3)', [
+        uuid((n += 1)),
+        id,
+        l.contentBody,
+      ]);
     }
   }
   // Another course that holds the same text must not change.
@@ -109,18 +113,26 @@ expect(
 
 expect('16 applies to the earlier wording', (await run(db, fwd)) === '');
 expect('and gives exactly the text that 29 starts from', (await snapshot(db)) === after);
-expect('29 has replaced one passage and one explanation here', later.lessons === 1 && later.questions === 1);
+expect(
+  '29 has replaced one passage and one explanation here',
+  later.lessons === 1 && later.questions === 1
+);
 
 // Then run 29 itself. It also changes four other courses, so give each the passage it looks for.
 const chain = await corrected();
-const others = [...file29.matchAll(new RegExp(String.raw`\('SB[2-5]', '([a-z0-9-]+)',\s*${T},`, 'g'))];
+const others = [
+  ...file29.matchAll(new RegExp(String.raw`\('SB[2-5]', '([a-z0-9-]+)',\s*${T},`, 'g')),
+];
 for (const [i, [, slug, text]] of others.entries()) {
   const id = uuid(900 + i);
   await chain.query('INSERT INTO lms_courses VALUES ($1, $2)', [id, slug]);
   await chain.query('INSERT INTO lms_modules VALUES ($1, $1)', [id]);
   await chain.query('INSERT INTO lms_lessons VALUES ($1, $1, $2)', [id, text]);
 }
-expect('29 runs on the text that 16 leaves', others.length === 4 && (await run(chain, file29)) === '');
+expect(
+  '29 runs on the text that 16 leaves',
+  others.length === 4 && (await run(chain, file29)) === ''
+);
 const held = {
   lessons: (
     await chain.query(
@@ -128,7 +140,9 @@ const held = {
       [uuid(1)]
     )
   ).rows.map((r) => r.t),
-  why: (await chain.query('SELECT explanation AS t FROM lms_quiz_questions ORDER BY id')).rows.map((r) => r.t),
+  why: (await chain.query('SELECT explanation AS t FROM lms_quiz_questions ORDER BY id')).rows.map(
+    (r) => r.t
+  ),
 };
 const [seedCourse, seedQuizzes] = JSON.parse(latest);
 expect(
@@ -152,12 +166,19 @@ const diff = changed(before, after);
 expect('one lesson changes', diff.lessons === 1);
 expect(
   'one question changes in each of the two quizzes',
-  JSON.stringify(diff.questions.map((q) => q.quiz_id).sort()) === JSON.stringify([...QUIZZES].sort())
+  JSON.stringify(diff.questions.map((q) => q.quiz_id).sort()) ===
+    JSON.stringify([...QUIZZES].sort())
 );
 
 for (const [label, sql] of [
-  ['a missing passage', `UPDATE lms_lessons SET content_body = replace(content_body, 'You do not reach', 'Do not reach')`],
-  ['an edited quiz answer', `UPDATE lms_quiz_questions SET explanation = 'edited' WHERE quiz_id = '${QUIZZES[1]}'`],
+  [
+    'a missing passage',
+    `UPDATE lms_lessons SET content_body = replace(content_body, 'You do not reach', 'Do not reach')`,
+  ],
+  [
+    'an edited quiz answer',
+    `UPDATE lms_quiz_questions SET explanation = 'edited' WHERE quiz_id = '${QUIZZES[1]}'`,
+  ],
 ]) {
   const fresh = await corrected();
   await run(fresh, back);
