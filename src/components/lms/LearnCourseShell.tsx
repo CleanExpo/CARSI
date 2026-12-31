@@ -2,7 +2,11 @@
 
 import { useAuth } from '@/components/auth/auth-provider';
 import { useLessonCheckpoint } from '@/hooks/use-lesson-checkpoint';
-import { CheckpointRequestError, singleLearnerRequest } from '@/lib/lms/checkpoint-controller';
+import {
+  CheckpointRequestError,
+  isRefusal,
+  singleLearnerRequest,
+} from '@/lib/lms/checkpoint-controller';
 import { readInteractiveProgress } from '@/lib/lms/interactive-progress';
 import { flushInteractiveProgressForLesson } from '@/lib/lms/interactive-progress-client';
 import type { InteractiveProgressDocument } from '@/lib/lms/interactive-progress-store';
@@ -160,6 +164,8 @@ export function LearnCourseShell({
   const [lessonError, setLessonError] = useState<string | null>(null);
   const [savingComplete, setSavingComplete] = useState(false);
   const [completeError, setCompleteError] = useState<string | null>(null);
+  /** `user:lesson` whose old quiz pass no longer covers what the lesson holds. */
+  const [passLapsedFor, setPassLapsedFor] = useState<string | null>(null);
   const [interactivePracticeReady, setInteractivePracticeReady] = useState(false);
   const [noteText, setNoteText] = useState('');
   const [loadingNote, setLoadingNote] = useState(false);
@@ -264,27 +270,28 @@ export function LearnCourseShell({
     supportedCheckpoint && checkpoint.state.response?.passedAttempt?.versionVerified
       ? checkpoint.state.response.passedAttempt
       : null;
-  // A saved pass that the usual result panel cannot show, because the quiz may have changed since it
-  // was earned. The server still accepts it for this lesson, so the learner always gets a working way
-  // to continue. It does not wait for checkpointReady: an edit also puts the saved draft in conflict.
-  const passForLesson =
-    checkpoint.state.response?.content.lesson.id === activeLessonId &&
-    checkpoint.state.response?.passedAttempt?.passed
-      ? checkpoint.state.response.passedAttempt
+  // A saved pass that the usual result panel cannot show, because the quiz was edited after it was
+  // earned. It is shown only when the server's latest answer says this learner has passed the quiz
+  // that is in the lesson now, so it goes when the quiz is swapped, removed or refused. It does not
+  // wait for checkpointReady: an edit also puts the saved draft in conflict.
+  const latestAnswer = supportedCheckpoint ? checkpoint.state.latest : null;
+  const savedPass =
+    latestAnswer?.content.lesson.id === activeLessonId &&
+    latestAnswer?.content.quiz &&
+    latestAnswer.passedAttempt?.passed
+      ? latestAnswer.passedAttempt
       : null;
-  const passThisSession =
-    quizResult?.passed && quizResult.userId === user?.id && quizResult.lessonId === activeLessonId
-      ? quizResult
+  const earlierPass =
+    savedPass && (checkpoint.state.status === 'conflict' || !savedPass.versionVerified)
+      ? savedPass
       : null;
-  const inConflict = checkpoint.state.status === 'conflict';
-  const earlierPassScore = !supportedCheckpoint
-    ? null
-    : passForLesson && (inConflict || !passForLesson.versionVerified)
-      ? passForLesson.scorePercent
-      : passThisSession && inConflict
-        ? passThisSession.score_percent
-        : null;
-  const hasEarlierPass = earlierPassScore !== null;
+  const hasEarlierPass = earlierPass !== null;
+  // A refused draft does not say what changed, so ask what the lesson holds now. Once per refusal.
+  const unexplainedConflict =
+    checkpoint.state.status === 'conflict' && checkpoint.state.latest === null;
+  useEffect(() => {
+    if (unexplainedConflict) void checkpoint.controller?.check().catch(() => undefined);
+  }, [unexplainedConflict, checkpoint.controller]);
   const learnerScope = `${user?.id ?? ''}:${activeLessonId ?? ''}:${checkpoint.state.response?.contentVersion ?? 'legacy'}`;
   const currentScope = useRef(learnerScope);
   useLayoutEffect(() => {
@@ -356,6 +363,7 @@ export function LearnCourseShell({
         `/api/lms/courses/${encodeURIComponent(slug)}/curriculum`
       );
       setCurriculum(data);
+      return data;
     } catch (e) {
       const msg =
         e instanceof ApiClientError
@@ -365,6 +373,7 @@ export function LearnCourseShell({
             : 'Failed to load course';
       setCurriculumError(msg);
       setCurriculum(null);
+      return null;
     } finally {
       setLoadingCurriculum(false);
     }
@@ -498,6 +507,8 @@ export function LearnCourseShell({
         return;
       submissionLock.current = true;
       setSubmittingQuiz(true);
+      setCompleteError(null);
+      setPassLapsedFor(null);
       const scope = learnerScope;
       try {
         if (supportedCheckpoint && !(await checkpoint.controller?.flush())) return;
@@ -531,6 +542,8 @@ export function LearnCourseShell({
           lessonId: activeLessonId,
           contentVersion: checkpoint.state.response?.contentVersion,
         });
+        // Have the server's own record of the pass in hand, in case the quiz is edited before Continue.
+        if (res.passed) void checkpoint.controller?.check().catch(() => undefined);
       } catch {
         if (currentScope.current !== scope) return;
         setUnknownResultKey(scope);
@@ -630,16 +643,19 @@ export function LearnCourseShell({
       if (
         currentScope.current.startsWith(identity) &&
         controller.getSnapshot().hydration > hydration
-      )
+      ) {
+        setPassLapsedFor(null);
         await controller.reset();
+      }
     } finally {
       resetLock.current = false;
       setResettingDraft(false);
     }
   }
 
-  async function selectLesson(lessonId: string) {
-    if (!(await canNavigate())) return;
+  /** `draftSpent`: the learner has passed this quiz, so its draft is not saved before moving on. */
+  async function selectLesson(lessonId: string, { draftSpent = false } = {}) {
+    if (draftSpent ? completionLock.current || resetLock.current : !(await canNavigate())) return;
     setQuizResult(null);
     setUnknownResultKey(null);
     setCompleteError(null);
@@ -673,7 +689,8 @@ export function LearnCourseShell({
 
   /**
    * `onSavedPass`: the learner has already passed this quiz, so its draft is spent. It is not saved
-   * first, and a content version that changes meanwhile does not stop them. The server still decides.
+   * first. Instead the server is asked whether the pass still covers what the lesson holds now, so a
+   * swapped quiz or a new reading is shown rather than completed unseen.
    */
   async function toggleComplete(completed: boolean, { onSavedPass = false } = {}) {
     if (
@@ -697,9 +714,32 @@ export function LearnCourseShell({
       return;
     }
     const lessonToAdvance = completed ? nextLesson : null;
+    const wasCompleted = Boolean(currentMeta?.completed);
     setCompleteError(null);
+    setPassLapsedFor(null);
     setSavingComplete(true);
     try {
+      if (onSavedPass) {
+        const now = await checkpoint.controller?.check().catch((error: unknown) => {
+          if (isRefusal(error)) throw error;
+          // The check is down, not the pass refused. A result still on screen goes to the save, where
+          // the server decides. The panel stands for changed content, so it waits for a real answer.
+          if (hasEarlierPass)
+            throw new CheckpointRequestError(
+              503,
+              'We could not check this lesson just now. Please try again shortly.'
+            );
+          return null;
+        });
+        if (!isCurrent()) return;
+        if (now && (!now.content.quiz || !now.passedAttempt?.passed)) {
+          setQuizResult(null);
+          setPassLapsedFor(identity);
+          void loadCurriculum();
+          void checkpoint.controller?.load(true);
+          return;
+        }
+      }
       if (completed && interactivePracticeReady && lessonDetail?.resources) {
         for (const interactive of lessonDetail.resources.filter(isInteractiveLessonResource)) {
           const snap =
@@ -812,7 +852,7 @@ export function LearnCourseShell({
         }
         if (lessonToAdvance) {
           completionLock.current = false;
-          void selectLesson(lessonToAdvance.id);
+          void selectLesson(lessonToAdvance.id, { draftSpent: onSavedPass });
         }
       }
     } catch (e) {
@@ -822,13 +862,39 @@ export function LearnCourseShell({
           ? e.message
           : 'Could not save your progress. Please check your connection and try again.'
       );
-      // A lost acknowledgement must not replay completion. Refresh read-only state instead.
-      void loadCurriculum();
-      // If the server no longer accepts the saved pass, stop saying that it counts.
-      if (onSavedPass) void checkpoint.controller?.load(true);
+      const refused = isRefusal(e);
+      // If the server refuses a quiz pass, stop saying that it counts, even if the reload fails.
+      if (refused && (onSavedPass || quizData)) {
+        setQuizResult(null);
+        const controller = checkpoint.controller;
+        controller?.forget();
+        void controller?.load(true).then(() => {
+          const latest = controller.getSnapshot().latest;
+          if (latest && !latest.passedAttempt?.passed && isCurrent()) setPassLapsedFor(identity);
+        });
+      }
+      // A lost acknowledgement must not replay completion. Refresh read-only state instead, and drop
+      // the error if it turns out the save did go through.
+      void loadCurriculum().then((fresh) => {
+        const saved = fresh?.modules
+          .flatMap((mod) => mod.lessons)
+          .find((lesson) => lesson.id === activeLessonId)?.completed;
+        if (!refused && wasCompleted !== completed && saved === completed && isCurrent())
+          setCompleteError(null);
+      });
     } finally {
       completionLock.current = false;
       setSavingComplete(false);
+    }
+  }
+
+  // Both ways of continuing on a pass: the ordinary result, and the saved-pass panel.
+  function continueOnPass() {
+    // Already complete: saving again would move the completion date, so just go on.
+    if (currentMeta?.completed) {
+      if (nextLesson) void selectLesson(nextLesson.id, { draftSpent: true });
+    } else {
+      void toggleComplete(true, { onSavedPass: supportedCheckpoint });
     }
   }
 
@@ -838,7 +904,7 @@ export function LearnCourseShell({
   // a passed quiz never advances. A failed quiz re-opens for another attempt.
   function handleQuizContinue() {
     if (displayedQuizResult?.passed) {
-      void toggleComplete(true);
+      continueOnPass();
     } else {
       setQuizResult(null);
     }
@@ -1213,7 +1279,10 @@ export function LearnCourseShell({
                 onSelectLesson={selectLesson}
                 onSelectModule={selectModuleOverview}
               />
-              <LearnerLearningJourneyPanel courseSlug={curriculum.course.slug} className="mt-4" />
+              {/* Its next steps can say to sit the quiz, which would contradict the saved pass. */}
+              {!hasEarlierPass ? (
+                <LearnerLearningJourneyPanel courseSlug={curriculum.course.slug} className="mt-4" />
+              ) : null}
             </>
           )}
         </aside>
@@ -1286,17 +1355,23 @@ export function LearnCourseShell({
                       You have already passed this quiz
                     </h2>
                     <p role="status" className="mt-2">
-                      You scored {earlierPassScore}%. The quiz may have changed since then, but your
-                      pass still counts. You do not need to sit it again.
+                      {Number.isFinite(earlierPass?.scorePercent)
+                        ? `You scored ${earlierPass?.scorePercent}%. `
+                        : ''}
+                      The quiz may have changed since then, but your pass still counts. You do not
+                      need to sit it again.
+                      {currentMeta?.completed ? ' This lesson is complete.' : ''}
                     </p>
-                    <Button
-                      type="button"
-                      className="mt-4"
-                      onClick={() => void toggleComplete(true, { onSavedPass: true })}
-                      disabled={savingComplete}
-                    >
-                      {savingComplete ? 'Saving…' : 'Continue'}
-                    </Button>
+                    {!currentMeta?.completed || nextLesson ? (
+                      <Button
+                        type="button"
+                        className="mt-4"
+                        onClick={continueOnPass}
+                        disabled={savingComplete}
+                      >
+                        {savingComplete ? 'Saving…' : 'Continue'}
+                      </Button>
+                    ) : null}
                     {completeError ? (
                       <p role="alert" className="mt-2 text-red-600">
                         {completeError}
@@ -1304,6 +1379,13 @@ export function LearnCourseShell({
                     ) : null}
                   </section>
                 </div>
+              ) : null}
+
+              {passLapsedFor === `${user?.id}:${activeLessonId}:` && !hasEarlierPass ? (
+                <p role="alert" className="mb-4 text-sm text-amber-800">
+                  This lesson has changed since you passed its quiz. Please complete it as it is
+                  now.
+                </p>
               ) : null}
 
               {(supportedCheckpoint ? checkpoint.state.status === 'loading' : loadingLesson) &&

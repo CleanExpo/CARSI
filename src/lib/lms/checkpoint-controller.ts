@@ -5,6 +5,12 @@ export type CheckpointStatus = 'loading' | 'pending' | 'saving' | 'saved' | 'err
 export type CheckpointState = {
   status: CheckpointStatus;
   response: CheckpointResponse | null;
+  /**
+   * The server's most recent answer about this lesson. `response` stays on the content the draft
+   * belongs to; this follows the server even while the draft is in conflict. Null until the server
+   * has answered, and again once it refuses.
+   */
+  latest: CheckpointResponse | null;
   draft: CheckpointDraft | null;
   dirty: boolean;
   error: string | null;
@@ -25,6 +31,11 @@ export class CheckpointRequestError extends Error {
   }
 }
 
+/** The server answered and said no. A lost connection or a server fault is not a refusal. */
+export function isRefusal(error: unknown): boolean {
+  return error instanceof CheckpointRequestError && error.status >= 400 && error.status < 500;
+}
+
 function same(a: CheckpointDraft, b: CheckpointDraft) {
   return (
     a.position.kind === b.position.kind &&
@@ -38,6 +49,7 @@ export class CheckpointController {
   private state: CheckpointState = {
     status: 'loading',
     response: null,
+    latest: null,
     draft: null,
     dirty: false,
     error: null,
@@ -47,6 +59,8 @@ export class CheckpointController {
   private generation = 0;
   private disposed = false;
   private saving: Promise<boolean> | null = null;
+  private asked = 0;
+  private answered = 0;
   private timer: ReturnType<typeof setTimeout> | undefined;
   constructor(
     private transport: CheckpointTransport,
@@ -67,12 +81,38 @@ export class CheckpointController {
     this.state = { ...this.state, ...update };
     this.listeners.forEach((listener) => listener());
   }
+  /** Ask the server, and keep its answer in `latest`. An older answer never replaces a newer one. */
+  private async ask(method: 'GET' | 'PATCH', input?: CheckpointInput): Promise<CheckpointResponse> {
+    const turn = ++this.asked;
+    const answer = (latest: CheckpointResponse | null) => {
+      if (turn < this.answered) return;
+      this.answered = turn;
+      this.publish({ latest });
+    };
+    try {
+      const response = await this.transport(method, input);
+      answer(response);
+      return response;
+    } catch (error) {
+      if (isRefusal(error)) answer(null);
+      throw error;
+    }
+  }
+  /** Refresh `latest` only. The draft and its status are left alone. Throws if the check fails. */
+  check(): Promise<CheckpointResponse> {
+    return this.ask('GET');
+  }
+  /** The server refused something that relied on `latest`, so it no longer stands. */
+  forget() {
+    this.answered = ++this.asked;
+    this.publish({ latest: null });
+  }
   async load(discard = false): Promise<boolean> {
     if (this.state.dirty && !discard) return false;
     const generation = ++this.generation;
     this.publish({ status: 'loading', error: null });
     try {
-      const response = await this.transport('GET');
+      const response = await this.ask('GET');
       if (this.disposed || generation !== this.generation) return false;
       const draft = response.stale
         ? null
@@ -107,7 +147,7 @@ export class CheckpointController {
     if (this.saving) await this.saving;
     const generation = this.generation;
     try {
-      const response = await this.transport('GET');
+      const response = await this.ask('GET');
       if (this.disposed || generation !== this.generation) return false;
       if (
         this.state.response &&
@@ -187,7 +227,7 @@ export class CheckpointController {
     this.publish({ status: 'saving', error: null });
     let acknowledged: CheckpointResponse;
     try {
-      acknowledged = await this.transport('PATCH', input);
+      acknowledged = await this.ask('PATCH', input);
     } catch (error) {
       if (this.disposed || generation !== this.generation) return false;
       if (error instanceof CheckpointRequestError && error.status === 409) {
@@ -205,7 +245,7 @@ export class CheckpointController {
         return false;
       }
       try {
-        acknowledged = await this.transport('GET');
+        acknowledged = await this.ask('GET');
         if (
           acknowledged.stale ||
           acknowledged.contentVersion !== input.contentVersion ||
