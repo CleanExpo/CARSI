@@ -43,6 +43,7 @@ import { chromium, type Browser, type BrowserContext, type Page } from '@playwri
 import { demoFlowsFile } from '../src/lib/screencast/demo-flows';
 import { isFlowRecordable, type DemoFlow, type DemoStep } from '../src/lib/screencast/demo-flow-types';
 import { isCloudinaryConfigured, uploadVideoToCloudinary } from '../src/lib/server/cloudinary-upload';
+import { requireOldCreditEnded } from './lib/old-credit-hold.mjs';
 
 const require = createRequire(import.meta.url);
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -612,6 +613,8 @@ async function main() {
 
   // Preflight for the spend/IO phases.
   if (command === 'upload' || command === 'execute') {
+    // A flow names a lesson, not its course, so every held course is in question.
+    if (!dryRun && doPersist) requireOldCreditEnded('all');
     if (!dryRun && !isCloudinaryConfigured()) {
       throw new Error('Cloudinary is not configured (CLOUDINARY_CLOUD_NAME/API_KEY/API_SECRET).');
     }

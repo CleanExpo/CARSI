@@ -34,6 +34,7 @@ import { prisma } from '../src/lib/prisma';
 import { hashPassword, setPasswordEndingSessions } from '../src/lib/server/lms-auth';
 import type { CoursesCatalogFile } from '../src/lib/seed/courses-catalog-types';
 import { isCoursesCatalogFile } from '../src/lib/seed/courses-catalog-types';
+import { requireOldCreditEnded } from './lib/old-credit-hold.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CATALOG_PATH = join(__dirname, '..', 'data', 'seed', 'courses-catalog.json');
@@ -106,6 +107,9 @@ async function main() {
     );
     process.exit(1);
   }
+
+  // It writes a quiz and a lesson into that course.
+  requireOldCreditEnded([course.slug]);
 
   const hashedPassword = await hashPassword(E2E_STUDENT.password);
 

@@ -11,8 +11,8 @@ vi.mock('@/lib/server/public-courses-list', () => ({
   getPublishedCourseListItemsFromDatabase: vi.fn().mockResolvedValue([
     {
       id: 'c1',
-      slug: 'introduction-to-porous-materials-drying',
-      title: 'Introduction to Porous Materials Drying',
+      slug: 'introduction-to-water-damage-estimating',
+      title: 'Introduction to Water Damage Estimating',
       price_aud: 29,
       is_free: false,
     },
@@ -22,7 +22,7 @@ vi.mock('@/lib/server/public-courses-list', () => ({
 import * as hub from '../../../app/(public)/iicrc-cec-courses/page';
 import { getCecApproval } from './cec-approvals';
 
-const SLUG = 'introduction-to-porous-materials-drying';
+const SLUG = 'introduction-to-water-damage-estimating';
 const ORIGINAL_ENV = { ...process.env };
 
 async function renderAt(iso: string): Promise<string> {

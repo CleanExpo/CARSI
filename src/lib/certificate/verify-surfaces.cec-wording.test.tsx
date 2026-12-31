@@ -18,7 +18,7 @@ const day = (iso: string) => certificateDay(new Date(iso));
  */
 
 const NOT_APPROVED_SLUG = 'water-damage-restoration-fundamentals';
-const APPROVED_SLUG = 'introduction-to-porous-materials-drying';
+const APPROVED_SLUG = 'introduction-to-water-damage-estimating';
 
 function text(html: string): string {
   return html

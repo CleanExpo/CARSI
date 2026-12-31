@@ -28,6 +28,7 @@ import {
   type KnowledgeCheckWriteDb,
 } from '../src/lib/lms/knowledge-check';
 import { loadQuizzesFile } from '../src/lib/lms/quiz-seed';
+import { requireOldCreditEnded } from './lib/old-credit-hold.mjs';
 
 const USAGE = 'Usage: attach-cec-knowledge-checks.ts (--all | --slug=<slug> ...) [--apply]';
 
@@ -67,6 +68,7 @@ let committed = false;
 async function main(): Promise<number> {
   const { targets, apply } = parseArgs(process.argv.slice(2));
   const host = databaseHost();
+  if (apply) requireOldCreditEnded(targets.map((t) => t.slug));
   const seedDir = join(process.cwd(), 'data', 'seed');
   const files = targets.map((t) => loadQuizzesFile(join(seedDir, knowledgeCheckFileName(t.slug))));
 

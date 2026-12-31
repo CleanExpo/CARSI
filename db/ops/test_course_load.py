@@ -226,6 +226,32 @@ class Plan(Case):
                 self.refused(step, "not-published")
         self.assertEqual(self.calls(), [])
 
+    def test_rewritten_course_waits_for_the_old_credit_to_end(self):
+        def entry(end, status="not_submitted"):
+            return [{"slug": SLUG, "status": status, "priorPeriods": [
+                {"approvedHours": 1, "approvedAt": "2024-01-18", "expiresAt": end}]}]
+        for end in ("2999-01-03", "soon", "", None, "2020-1-3", "2020-02-30"):
+            self.write([COURSE], approvals=entry(end))
+            for step in ("plan", "quiz-check", "load-check", "ca", "preview", "load", "check"):
+                with self.subTest(end=end, step=step):
+                    self.refused(step, "old-credit")
+        self.assertEqual(self.calls(), [])
+        for approvals in (entry("2020-01-03"), entry("2999-01-03", "approved"), []):
+            self.write([COURSE], approvals=approvals)
+            self.assertEqual(self.run_step("plan"), 0, self.log)
+
+    def test_old_credit_ends_at_midnight_utc_like_the_site(self):
+        utc = cl.timezone.utc
+        real = json.loads((REPO / cl.APPROVALS).read_text())
+        for name in ("porous-materials-drying", "mould-identification-and-remediation",
+                     "drying-techniques-and-equipment", "psychrometry-and-the-drying-process"):
+            slug = f"introduction-to-{name}"
+            self.assertTrue(cl.old_credit_holds(
+                real, slug, cl.datetime(2027, 1, 2, 23, 59, 59, tzinfo=utc)), slug)
+            self.assertFalse(cl.old_credit_holds(
+                real, slug, cl.datetime(2027, 1, 3, tzinfo=utc)), slug)
+        self.assertFalse(cl.old_credit_holds(real, "no-such-course"))
+
     def test_wrong_branch(self):
         for step in ALL_STEPS:
             self.refused(step, "not-main", GITHUB_REF="refs/heads/feature")

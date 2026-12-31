@@ -24,6 +24,7 @@ import { fileURLToPath } from 'node:url';
 
 import { prisma } from '../src/lib/prisma';
 import { writeQuizQuestions } from '../src/lib/lms/quiz-explanation-carry';
+import { requireOldCreditEnded } from './lib/old-credit-hold.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const QUIZZES_PATH = join(__dirname, '..', 'data', 'seed', 'h5-bird-flu-quiz.json');
@@ -63,6 +64,8 @@ async function main() {
   if (!isQuizzesFile(parsed)) {
     throw new Error('h5-bird-flu-quiz.json is not in the expected shape');
   }
+
+  requireOldCreditEnded([parsed.courseSlug]);
 
   const course = await prisma.lmsCourse.findUnique({
     where: { slug: parsed.courseSlug },

@@ -35,6 +35,7 @@ import { isAbsolute, join } from 'node:path';
 
 import { prisma } from '../src/lib/prisma';
 import { writeQuizQuestions } from '../src/lib/lms/quiz-explanation-carry';
+import { requireOldCreditEnded } from './lib/old-credit-hold.mjs';
 
 type QuizQuestion = {
   questionText: string;
@@ -97,12 +98,15 @@ function resolveTargetFiles(): string[] {
   );
 }
 
-async function seedFile(path: string): Promise<number> {
+function readQuizzesFile(path: string): QuizzesFile {
   const parsed: unknown = JSON.parse(readFileSync(path, 'utf8'));
   if (!isQuizzesFile(parsed)) {
     throw new Error(`"${path}" is not in the expected quizzes-file shape.`);
   }
+  return parsed;
+}
 
+async function seedFile(path: string, parsed: QuizzesFile): Promise<number> {
   const course = await prisma.lmsCourse.findUnique({
     where: { slug: parsed.courseSlug },
     select: { id: true },
@@ -154,10 +158,12 @@ async function seedFile(path: string): Promise<number> {
 }
 
 async function main() {
-  const files = resolveTargetFiles();
+  // Every file is read first, so one held or unreadable file stops the run before any write.
+  const files = resolveTargetFiles().map((path) => ({ path, parsed: readQuizzesFile(path) }));
+  requireOldCreditEnded(files.map((f) => f.parsed.courseSlug));
   let totalSeeded = 0;
-  for (const file of files) {
-    totalSeeded += await seedFile(file);
+  for (const { path, parsed } of files) {
+    totalSeeded += await seedFile(path, parsed);
   }
   console.log(`Done. Seeded ${totalSeeded} quiz(zes) across ${files.length} file(s).`);
 }

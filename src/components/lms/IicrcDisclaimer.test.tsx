@@ -80,7 +80,7 @@ describe('IICRC disclaimer', () => {
   });
 
   it('shows on every approved and applied course page, before the first enrol button', () => {
-    expect(approved.length).toBeGreaterThanOrEqual(38);
+    expect(approved.length).toBeGreaterThanOrEqual(34);
     for (const slug of [...approved, ...CEC_APPLICATION_SLUGS]) {
       const html = renderCoursePage(slug);
       expect(html, slug).toContain(IICRC_DISCLAIMER);

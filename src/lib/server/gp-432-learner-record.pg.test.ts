@@ -26,7 +26,7 @@ const TARGET = pgSuiteTarget(process.env);
 const RUNNABLE = TARGET.runnable;
 
 // A slug that IS in data/seed/cec-approvals.json with status 'approved' (registry, GP-498).
-const CEC_SLUG = 'introduction-to-porous-materials-drying';
+const CEC_SLUG = 'introduction-to-water-damage-estimating';
 const BOOTSTRAP_ADMIN = 'gp432-bootstrap-admin@pg-test.invalid';
 
 // The completion sync after an assessment pass fires the IICRC auto-submit; nothing is sent here.
