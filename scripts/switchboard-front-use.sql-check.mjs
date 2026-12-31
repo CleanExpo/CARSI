@@ -73,7 +73,7 @@ expect(
 expect(
   'the approved wording is unchanged',
   createHash('sha256').update(JSON.stringify(rows)).digest('hex').slice(0, 16),
-  '628da474231f79a2'
+  'a4352d9e77475b43'
 );
 
 const explanation = (sql, word) => sql.match(new RegExp(`${word} \\$t\\$([\\s\\S]*?)\\$t\\$`))?.[1];
@@ -98,6 +98,13 @@ const seeded = JSON.parse(
   .quizzes.flatMap((z) => z.questions)
   .find((q) => q.questionText === quiz.text);
 expect('the seed quiz matches', [seeded.explanation, seeded.correctIndex], [quiz.to, 2]);
+const answers = (sql) =>
+  [...sql.match(/= ARRAY\[([\s\S]*?)\]\n/)[1].matchAll(/\$t\$([\s\S]*?)\$t\$/g)].map((m) => m[1]);
+expect(
+  'the seed quiz has the same answers in the same order as 29 and 30',
+  [answers(go), answers(undo)],
+  [seeded.options, seeded.options]
+);
 
 const uuid = (n) => `10000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 const db = new PGlite();
@@ -108,17 +115,18 @@ async function seed() {
     CREATE TABLE lms_modules (id uuid primary key, course_id uuid);
     CREATE TABLE lms_lessons (id uuid primary key, module_id uuid, content_body text);
     CREATE TABLE lms_quizzes (id uuid primary key, course_id uuid);
-    CREATE TABLE lms_quiz_questions (id uuid primary key, quiz_id uuid, question_text text, correct_index int, explanation text);`);
+    CREATE TABLE lms_quiz_questions (id uuid primary key, quiz_id uuid, question_text text, correct_index int, explanation text, options jsonb);`);
   await db.query('INSERT INTO lms_quizzes VALUES ($1, $2)', [quiz.id, uuid(0)]);
   for (const [k, text] of [
     [900, quiz.text],
     [901, 'Another?'],
   ])
-    await db.query('INSERT INTO lms_quiz_questions VALUES ($1, $2, $3, 2, $4)', [
+    await db.query('INSERT INTO lms_quiz_questions VALUES ($1, $2, $3, 2, $4, $5)', [
       uuid(k),
       quiz.id,
       text,
       quiz.from,
+      JSON.stringify(seeded.options.map((text) => ({ text }))),
     ]);
   const all = [...rows, { slug: 'another-course' }];
   for (const [i, r] of all.entries()) {
@@ -186,7 +194,15 @@ for (const r of rows)
       [1, 'stopped', true]
     );
   }
-for (const set of ["explanation = 'edited'", 'correct_index = 1', "question_text = 'edited'"]) {
+for (const set of [
+  "explanation = 'edited'",
+  'correct_index = 1',
+  "question_text = 'edited'",
+  `options = jsonb_set(options, '{1,text}', '"edited"')`,
+  'options = (SELECT jsonb_agg(v ORDER BY n DESC) FROM jsonb_array_elements(options) WITH ORDINALITY AS e(v, n))',
+  "options = '{}'",
+  'options = NULL',
+]) {
   await seed();
   await db.query(`UPDATE lms_quiz_questions SET ${set} WHERE id = $1`, [uuid(900)]);
   const start = await snapshot();

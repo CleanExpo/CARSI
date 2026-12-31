@@ -191,7 +191,7 @@ const approved = (sql) =>
 expect(
   'the approved wording is unchanged',
   [23, 25, 27].map((n) => approved(files[n])),
-  ['690617cd2a169a75', '64d3d4b8876e3a15', '28d393f452d1f9b8']
+  ['a22b865516e04e7b', '64d3d4b8876e3a15', '5b588e15519c4c63']
 );
 
 const slugs = [...new Set([...Object.keys(TARGETS), SAFETY])];
