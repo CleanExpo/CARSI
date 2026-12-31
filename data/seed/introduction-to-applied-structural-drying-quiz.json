@@ -25,7 +25,7 @@
           "points": 1,
           "sourceRef": "M1 \u2014 Module 1: Building Components",
           "sourceQuote": "You need to score the paper face or cut holes at the base of the wall to get airflow moving through the cavity.",
-          "explanation": "Pointing air at the face only dries the surface; the bottom plate can stay saturated until an airflow path is created. Before anyone cuts, the wall is checked for asbestos, cables and pipes."
+          "explanation": "Pointing air at the face only dries the surface; the bottom plate can stay saturated until an airflow path is created. Before anyone cuts, the asbestos, cable, pipe and power checks must be clear."
         },
         {
           "questionText": "How do you confirm a concrete slab is ready before floor coverings are reinstated?",
@@ -98,7 +98,7 @@
           "explanation": "This creates a vortex effect that speeds evaporation from the floor and the wall face at the same time."
         },
         {
-          "questionText": "At what height should a flood cut be made in saturated plasterboard?",
+          "questionText": "What is the usual starting height for a flood cut in wet plasterboard?",
           "options": [
             "50 to 100 mm below waterline",
             "Exactly level with the visible waterline",
@@ -109,7 +109,7 @@
           "points": 1,
           "sourceRef": "M4 \u2014 Module 4: Drying Techniques",
           "sourceQuote": "The rule is straightforward: cut horizontally at 300 to 400 mm above the visible waterline, and cut to stud centres wherever you can.",
-          "explanation": "Cutting above the visible waterline removes all wet material, and cutting to stud centres makes reinstatement easier. Before anyone cuts, the asbestos, cable, pipe and power checks must be clear."
+          "explanation": "Before anyone cuts, the asbestos, cable, pipe and power checks must be clear. Water rises above the visible waterline, so 300 to 400 mm above it is the usual starting height. That does not prove all the wet material is gone. Take moisture readings up the wall first, and cut higher if the wall is still wet above that height. Cutting to stud centres makes reinstatement easier."
         },
         {
           "questionText": "Why should you resist blasting heat and airflow at a cupping glued-down hardwood surface?",

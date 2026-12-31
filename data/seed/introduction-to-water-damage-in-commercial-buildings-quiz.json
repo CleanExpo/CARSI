@@ -41,7 +41,7 @@
           "explanation": "Pipes, conduits and cables through the slab give water a path to lower floors, so you walk every floor below the source."
         },
         {
-          "questionText": "Once the power and asbestos checks are clear, where should you probe and lift panels?",
+          "questionText": "Once the asbestos, cable, pipe and power checks are clear, where should you probe and lift panels?",
           "options": [
             "Only after something visibly looks wet",
             "Only when the tenant reports leaks",
@@ -52,7 +52,7 @@
           "points": 1,
           "sourceRef": "M2 — Module 2: Major System Vulnerabilities",
           "sourceQuote": "On a commercial loss, the spaces above the ceiling line and under the access floor tiles need checking in the affected zone and in the zones around it.",
-          "explanation": "Water hides in ceiling cavities and access floor voids, so once the power and asbestos checks are clear you check the affected zone and the zones around it."
+          "explanation": "Water hides in ceiling cavities and access floor voids, so once the asbestos, cable, pipe and power checks are clear you check the affected zone and the zones around it."
         },
         {
           "questionText": "Why ask the facilities manager for building management system data?",

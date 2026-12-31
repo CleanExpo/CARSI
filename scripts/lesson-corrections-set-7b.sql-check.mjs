@@ -164,7 +164,7 @@ expect(
     .update(JSON.stringify([rows, asked]))
     .digest('hex')
     .slice(0, 16),
-  '345078f93ebd81ae'
+  '352090af70cd4a55'
 );
 
 const uuid = (n) => `10000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
@@ -288,6 +288,10 @@ for (const q of asked)
     "options = '{}'",
     "options = 'null'",
     'options = NULL',
+    // One answer reworded, and the same answers in another order.
+    `options = jsonb_set(options, '{1}', '"edited"')`,
+    "options = jsonb_set(options, '{1,text}', '\"edited\"')",
+    'options = (SELECT jsonb_agg(v ORDER BY n DESC) FROM jsonb_array_elements(options) WITH ORDINALITY AS e(v, n))',
   ])
     await refuses(
       `33 stops when ${q.ref} has ${set}`,

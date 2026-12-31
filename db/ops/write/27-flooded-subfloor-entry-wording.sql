@@ -50,7 +50,7 @@ BEGIN
                                     ELSE to_jsonb(o.t) END ORDER BY o.n)
                    FROM jsonb_array_elements(CASE WHEN jsonb_typeof(q.options) = 'array' THEN q.options ELSE '[]'::jsonb END) WITH ORDINALITY AS e(v, n)
                    JOIN unnest(ARRAY[$t$First technician in, wearing a mask$t$, $t$A competent person, before anyone enters$t$, $t$Any crew member, before pumping starts$t$, $t$The electrician, after power is restored$t$]) WITH ORDINALITY AS o(t, n) ON o.n = e.n),
-        explanation = $t$Treat a flooded subfloor as a confined space. A competent person with calibrated gas detection equipment tests the air from outside before anyone enters. Low oxygen and toxic gas may give no warning. Air testing is not the only step: a licensed electrician must confirm the power is off, and confined space entry also needs a written permit, trained people, a rescue plan and a standby person outside.$t$
+        explanation = $t$Treat a flooded subfloor as a confined space. A competent person with calibrated gas detection equipment tests the air from outside before anyone enters. Low oxygen and toxic gas may give no warning. Air testing is not the only step: a licensed electrician must confirm in writing that the power is off and that any solar panels and batteries are safe, and confined space entry also needs a written permit, trained people, a rescue plan and a standby person outside.$t$
     FROM lms_quizzes z JOIN lms_courses c ON c.id = z.course_id
     WHERE q.quiz_id = z.id AND z.id = '8f05827b-f869-4ad4-94ab-ec2a55868311'::uuid AND c.slug = course
       AND q.question_text = $t$Before anyone goes into a flooded subfloor space, what must happen first?$t$
