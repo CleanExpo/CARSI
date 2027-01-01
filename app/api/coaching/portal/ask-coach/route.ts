@@ -6,6 +6,7 @@ import { getAskCoachStore } from '@/lib/server/carsi-coaching-ask-coach-store';
 import { isCarsiCoachingAssistantEnabled } from '@/lib/server/carsi-coaching-assistant-flag';
 import { coachKnowledgeBaseFor } from '@/lib/server/carsi-coaching-coach-corpus';
 import { getCoachCorpusStore } from '@/lib/server/carsi-coaching-coach-corpus-store';
+import { coachingRateLimit } from '@/lib/server/carsi-coaching-input';
 import { requireCoachingPortalSubscriber } from '@/lib/server/carsi-coaching-portal-gate';
 
 export const dynamic = 'force-dynamic';
@@ -38,6 +39,9 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   const g = await gate(request);
   if ('error' in g) return g.error;
+
+  const limited = await coachingRateLimit('ask-coach', g.claims.sub);
+  if (limited) return limited;
 
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
   const store = getAskCoachStore();

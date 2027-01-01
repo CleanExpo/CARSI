@@ -25,10 +25,14 @@ import {
   coachingProgressTrackClass,
   coachingSecondaryBtn,
 } from '@/components/coaching-portal/coaching-ui';
+import { CoachingTextArea } from '@/components/coaching-portal/coaching-form-primitives';
 import { CoachingAskCoachPanel } from '@/components/coaching-portal/CoachingAskCoachPanel';
+import { CoachingBillingButton } from '@/components/coaching-portal/CoachingBillingButton';
 import { CoachingGrowthQuoteDialog } from '@/components/coaching-portal/CoachingGrowthQuoteDialog';
 import { useCoachingPortal } from '@/components/coaching-portal/CoachingPortalContext';
+import { CoachingPaymentDueNotice } from '@/components/coaching-portal/CoachingPaymentDueNotice';
 import { CoachingSessionPrepCard } from '@/components/coaching-portal/CoachingSessionPrepCard';
+import { SessionTime } from '@/components/coaching-portal/SessionTime';
 import {
   CoachingEmptyState,
   CoachingFilterPills,
@@ -126,26 +130,44 @@ const MEMBER_STATUS_OPTIONS = FILTERS.filter(
   (f) => f.id !== 'all' && f.id !== 'proposed' && f.id !== 'declined'
 );
 
+/** Send a change. Null when it was saved, otherwise a message to show the member. */
+async function sendJson(url: string, method: string, body: unknown): Promise<string | null> {
+  try {
+    const res = await fetch(url, {
+      method,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    if (res.ok) return null;
+    const data = (await res.json().catch(() => ({}))) as { detail?: string };
+    return data.detail ?? NOT_SAVED;
+  } catch {
+    return NOT_SAVED;
+  }
+}
+
+const NOT_SAVED = 'We could not save that. Check your connection and try again.';
+
 export function CoachingPlanPage() {
   const { access, plan } = useCoachingPortal();
   const meta = COACHING_PAGE_META.plan;
   const [horizontal, setHorizontal] = useState(access.workspace.horizontalSummary);
   const [direction, setDirection] = useState(access.workspace.directionSummary);
   const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   async function save() {
     if (!access.canEdit) return;
     setSaving(true);
-    await fetch('/api/coaching/portal/me', {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        horizontalSummary: horizontal,
-        directionSummary: direction,
-        sessionPrepNotes: access.workspace.sessionPrepNotes,
-        monthlyActions: access.workspace.monthlyActions,
-      }),
+    setSaved(false);
+    setError(null);
+    const problem = await sendJson('/api/coaching/portal/me', 'PATCH', {
+      horizontalSummary: horizontal,
+      directionSummary: direction,
     });
+    setError(problem);
+    setSaved(!problem);
     setSaving(false);
   }
 
@@ -174,38 +196,38 @@ export function CoachingPlanPage() {
         />
       )}
 
-      <CoachingSection
-        title="Business direction"
-        className="space-y-4"
-        testId="coaching-plan-direction"
-      >
-        <label className="block text-xs text-slate-400">Horizontal (what you bring today)</label>
-        <textarea
-          value={horizontal}
-          disabled={!access.canEdit}
-          onChange={(e) => setHorizontal(e.target.value)}
-          rows={4}
-          className="w-full rounded-lg border border-white/10 bg-[#060a14] px-3 py-2 text-sm text-white"
-        />
-        <label className="block text-xs text-slate-400">Direction (6 / 12 / 60 months)</label>
-        <textarea
-          value={direction}
-          disabled={!access.canEdit}
-          onChange={(e) => setDirection(e.target.value)}
-          rows={5}
-          className="w-full rounded-lg border border-white/10 bg-[#060a14] px-3 py-2 text-sm text-white"
-        />
-        {access.canEdit ? (
-          <button
-            type="button"
-            className={coachingPrimaryBtn}
-            disabled={saving}
-            onClick={() => void save()}
-          >
-            {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-            Save
-          </button>
-        ) : null}
+      <CoachingSection title="Business direction" testId="coaching-plan-direction">
+        <div className="space-y-4">
+          <CoachingTextArea
+            label="Horizontal (what you bring today)"
+            rows={4}
+            value={horizontal}
+            disabled={!access.canEdit}
+            onChange={setHorizontal}
+          />
+          <CoachingTextArea
+            label="Direction (6 / 12 / 60 months)"
+            rows={5}
+            value={direction}
+            disabled={!access.canEdit}
+            onChange={setDirection}
+          />
+          {access.canEdit ? (
+            <button
+              type="button"
+              className={coachingPrimaryBtn}
+              disabled={saving}
+              onClick={() => void save()}
+            >
+              {saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden /> : null}
+              Save
+            </button>
+          ) : null}
+          <div aria-live="polite">
+            {saved ? <p className="text-sm font-medium text-emerald-400/95">Saved.</p> : null}
+            {error ? <p className="text-sm text-red-300">{error}</p> : null}
+          </div>
+        </div>
       </CoachingSection>
 
       <CoachingAskCoachPanel className="mt-4" />
@@ -226,21 +248,26 @@ export function CoachingActionsPage() {
   const [filter, setFilter] = useState<'all' | CoachingActionStatus>('all');
   const [loading, setLoading] = useState(true);
 
+  const [error, setError] = useState<string | null>(null);
+
   const load = useCallback(async () => {
-    const res = await fetch('/api/coaching/portal/actions');
-    const data = (await res.json()) as { items?: ActionItem[] };
-    setItems(data.items ?? []);
-    setLoading(false);
+    try {
+      const res = await fetch('/api/coaching/portal/actions');
+      if (!res.ok) throw new Error('load failed');
+      const data = (await res.json()) as { items?: ActionItem[] };
+      setItems(data.items ?? []);
+    } catch {
+      setError('We could not load your actions. Refresh the page to try again.');
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
   useEffect(() => {
-    void fetch('/api/coaching/portal/actions')
-      .then((res) => res.json())
-      .then((data: { items?: ActionItem[] }) => {
-        setItems(data.items ?? []);
-        setLoading(false);
-      });
-  }, []);
+    void (async () => {
+      await load();
+    })();
+  }, [load]);
 
   const visible = useMemo(
     () =>
@@ -261,11 +288,7 @@ export function CoachingActionsPage() {
 
   async function updateAction(action: ActionItem) {
     if (!access.canEdit) return;
-    await fetch('/api/coaching/portal/actions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(action),
-    });
+    setError(await sendJson('/api/coaching/portal/actions', 'POST', action));
     await load();
   }
 
@@ -291,12 +314,18 @@ export function CoachingActionsPage() {
         testId="coaching-action-filters"
       />
 
+      {error ? (
+        <p role="alert" className="mt-4 text-sm text-red-300">
+          {error}
+        </p>
+      ) : null}
+
       {loading ? (
         <Loader2
           className="mx-auto mt-12 h-8 w-8 text-sky-400 motion-safe:animate-spin"
           aria-label="Loading"
         />
-      ) : visible.length === 0 ? (
+      ) : visible.length === 0 && !error ? (
         <div className="mt-8">
           <CoachingEmptyState
             icon={ClipboardList}
@@ -337,6 +366,7 @@ export function CoachingActionsPage() {
                   </>
                 ) : (
                   <select
+                    aria-label={`Status of ${a.title}`}
                     value={a.status}
                     disabled={!access.canEdit}
                     onChange={(e) =>
@@ -387,20 +417,22 @@ type SessionRow = {
 export function CoachingSessionsPage() {
   const { bookingUrl, access, sessions } = useCoachingPortal();
   const meta = COACHING_PAGE_META.sessions;
-  const [history, setHistory] = useState<SessionRow[]>([]);
+  const [history, setHistory] = useState<SessionRow[] | 'loading' | 'failed'>('loading');
 
   useEffect(() => {
-    void (async () => {
-      const res = await fetch('/api/coaching/portal/sessions');
-      const data = (await res.json()) as { sessions?: SessionRow[] };
-      setHistory(data.sessions ?? []);
-    })();
+    void fetch('/api/coaching/portal/sessions')
+      .then(async (res) => {
+        if (!res.ok) throw new Error('load failed');
+        const data = (await res.json()) as { sessions?: SessionRow[] };
+        setHistory(data.sessions ?? []);
+      })
+      .catch(() => setHistory('failed'));
   }, []);
 
   const upcoming = sessions.upcoming;
   const pastReceipts = useMemo(
     () =>
-      history
+      (Array.isArray(history) ? history : [])
         .filter((s) => isPastSession(s))
         .map((s) =>
           buildSessionReceiptView({
@@ -431,11 +463,7 @@ export function CoachingSessionsPage() {
         {upcoming ? (
           <>
             <p className="font-medium text-white">
-              {new Date(upcoming.scheduledAt).toLocaleString('en-AU', {
-                dateStyle: 'full',
-                timeStyle: 'short',
-                timeZoneName: 'short',
-              })}
+              <SessionTime at={upcoming.scheduledAt} />
             </p>
             <p className={coachingMuted}>
               {upcoming.durationMinutes} min · {upcoming.coachName}
@@ -443,7 +471,7 @@ export function CoachingSessionsPage() {
             {upcoming.meetingUrl ? (
               <a
                 href={upcoming.meetingUrl}
-                className={`inline-flex ${coachingPrimaryBtn}`}
+                className={`mt-4 inline-flex ${coachingPrimaryBtn}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -460,7 +488,7 @@ export function CoachingSessionsPage() {
               testId="coaching-sessions-empty-upcoming"
             />
             {access.canEdit && bookingUrl ? (
-              <a href={bookingUrl} className={`inline-flex ${coachingPrimaryBtn}`}>
+              <a href={bookingUrl} className={`mt-4 inline-flex ${coachingPrimaryBtn}`}>
                 Book your session
               </a>
             ) : null}
@@ -473,7 +501,15 @@ export function CoachingSessionsPage() {
           Every completed call stores a short summary and the decisions you agreed — your
           &quot;session receipt&quot; for the month.
         </p>
-        <CoachingSessionReceiptList receipts={pastReceipts} />
+        {history === 'loading' ? (
+          <Loader2 className="h-5 w-5 text-sky-400 motion-safe:animate-spin" aria-label="Loading" />
+        ) : history === 'failed' ? (
+          <p role="alert" className="text-sm text-red-300">
+            We could not load your past sessions. Refresh the page to try again.
+          </p>
+        ) : (
+          <CoachingSessionReceiptList receipts={pastReceipts} />
+        )}
       </CoachingSection>
 
       <CoachingSupportPanel
@@ -603,9 +639,6 @@ export function CoachingBillingPage() {
   const { access } = useCoachingPortal();
   const meta = COACHING_PAGE_META.billing;
   const subscription = access.subscription;
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
   const periodEnd = subscription?.currentPeriodEnd
     ? new Date(subscription.currentPeriodEnd).toLocaleDateString('en-AU', {
         day: 'numeric',
@@ -615,29 +648,9 @@ export function CoachingBillingPage() {
     : null;
 
   const statusLabel = subscription?.status?.replace(/_/g, ' ') ?? '—';
+  // A member who cancelled keeps the month they paid for; it does not renew.
+  const endsAtPeriod = subscription?.cancelAtPeriodEnd || subscription?.status === 'canceled';
   const isActive = subscription?.status === 'active' || subscription?.status === 'trialing';
-
-  async function openBilling() {
-    setLoading(true);
-    setError(null);
-    try {
-      const res = await fetch('/api/coaching/portal/billing', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: '{}',
-      });
-      const data = (await res.json()) as { url?: string; detail?: string };
-      if (!res.ok || !data.url) {
-        setError(data.detail ?? 'Could not open billing.');
-        return;
-      }
-      window.location.href = data.url;
-    } catch {
-      setError('Could not open billing.');
-    } finally {
-      setLoading(false);
-    }
-  }
 
   return (
     <div className={coachingPage} data-testid="coaching-billing-page">
@@ -648,6 +661,8 @@ export function CoachingBillingPage() {
         testId="coaching-billing-header"
       />
 
+      {subscription?.paymentDue ? <CoachingPaymentDueNotice /> : null}
+
       <CoachingSection title="Your membership" testId="coaching-billing-membership">
         <dl className="grid gap-5 sm:grid-cols-2">
           <div className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-4">
@@ -656,7 +671,6 @@ export function CoachingBillingPage() {
             </dt>
             <dd className="mt-1 text-lg font-semibold text-white">
               {carsiCoachingMonthlyPriceLabel}
-              <span className="text-sm font-normal text-slate-400"> / month</span>
             </dd>
           </div>
           <div className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-4">
@@ -675,7 +689,7 @@ export function CoachingBillingPage() {
           {periodEnd ? (
             <div className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-4 sm:col-span-2">
               <dt className="text-[11px] font-semibold tracking-wide text-slate-500 uppercase">
-                {subscription?.cancelAtPeriodEnd ? 'Access until' : 'Next renewal'}
+                {endsAtPeriod ? 'Access until' : 'Next renewal'}
               </dt>
               <dd className="mt-1 text-white">{periodEnd}</dd>
               {subscription?.cancelAtPeriodEnd ? (
@@ -699,20 +713,18 @@ export function CoachingBillingPage() {
           <li>Invoice history (PDF)</li>
           <li>Cancel or resume subscription</li>
         </ul>
-        {access.canEdit ? (
-          <button
-            type="button"
-            className={`mt-6 ${coachingPrimaryBtn}`}
-            disabled={loading}
-            onClick={() => void openBilling()}
-          >
-            {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-            Open Stripe billing portal
-          </button>
+        {subscription?.canManageBilling ? (
+          <CoachingBillingButton
+            className="mt-6"
+            label={subscription.paymentDue ? 'Update payment method' : undefined}
+          />
         ) : (
-          <p className={`mt-4 ${coachingMuted}`}>Subscribe to manage billing.</p>
+          <p className={`mt-4 ${coachingMuted}`}>
+            {subscription
+              ? 'Billing is not linked yet. Email support@carsi.com.au and we will sort it out.'
+              : 'Billing opens here once you subscribe.'}
+          </p>
         )}
-        {error ? <p className="mt-3 text-sm text-red-300">{error}</p> : null}
       </CoachingSection>
 
       <CoachingSection title="Growth services" testId="coaching-billing-services">

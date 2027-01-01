@@ -1,70 +1,67 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 import {
+  COACHING_SOCIAL_FIELDS,
   coachingProfileMeetsRequired,
+  EMPTY_COACHING_BUSINESS_PROFILE,
   type CoachingBusinessProfileForm,
 } from '@/lib/coaching-portal/business-profile';
 import { prisma } from '@/lib/prisma';
 import { getSessionClaimsFromRequest } from '@/lib/server/auth-from-request';
+import {
+  badRequest,
+  firstTooLong,
+  normaliseMemberUrl,
+  readJsonObject,
+} from '@/lib/server/carsi-coaching-input';
 import { requireCoachingPortalEditor } from '@/lib/server/carsi-coaching-portal-gate';
 
-function str(body: Record<string, unknown>, key: string): string {
-  return typeof body[key] === 'string' ? (body[key] as string).trim() : '';
+const FIELDS = Object.keys(
+  EMPTY_COACHING_BUSINESS_PROFILE
+) as (keyof CoachingBusinessProfileForm)[];
+const URL_FIELDS = new Set<keyof CoachingBusinessProfileForm>([
+  'website',
+  ...COACHING_SOCIAL_FIELDS.map((f) => f.key),
+]);
+
+/** Column limits in `carsi_coaching_business_profiles`; everything else is long text. */
+const FIELD_MAX: Partial<Record<keyof CoachingBusinessProfileForm, number>> = {
+  businessName: 255,
+  industry: 120,
+  location: 255,
+  yearsInBusiness: 64,
+  businessSize: 64,
+  employeeCount: 64,
+};
+
+function readProfile(
+  body: Record<string, unknown>
+): { ok: true; form: CoachingBusinessProfileForm } | { ok: false; detail: string } {
+  const form = { ...EMPTY_COACHING_BUSINESS_PROFILE };
+  for (const key of FIELDS) {
+    let value = typeof body[key] === 'string' ? body[key].trim() : '';
+    const isUrl = URL_FIELDS.has(key);
+    if (isUrl) {
+      const parsed = normaliseMemberUrl(value);
+      if (!parsed.ok) {
+        return { ok: false, detail: `“${value.slice(0, 60)}” is not a web address.` };
+      }
+      value = parsed.url;
+    }
+    const tooLong = firstTooLong([[fieldLabel(key), value, isUrl ? 500 : FIELD_MAX[key]]]);
+    if (tooLong) return { ok: false, detail: tooLong };
+    form[key] = value;
+  }
+  return { ok: true, form };
 }
 
-function profileDataFromBody(
-  body: Record<string, unknown>
-): Omit<CoachingBusinessProfileForm, never> & { completedAt?: Date } {
-  const form: CoachingBusinessProfileForm = {
-    businessName: str(body, 'businessName'),
-    industry: str(body, 'industry'),
-    location: str(body, 'location'),
-    serviceAreas: str(body, 'serviceAreas'),
-    yearsInBusiness: str(body, 'yearsInBusiness'),
-    businessSize: str(body, 'businessSize'),
-    employeeCount: str(body, 'employeeCount'),
-    mainServices: str(body, 'mainServices'),
-    website: str(body, 'website'),
-    googleBusinessUrl: str(body, 'googleBusinessUrl'),
-    facebookUrl: str(body, 'facebookUrl'),
-    instagramUrl: str(body, 'instagramUrl'),
-    linkedinUrl: str(body, 'linkedinUrl'),
-    tiktokUrl: str(body, 'tiktokUrl'),
-    youtubeUrl: str(body, 'youtubeUrl'),
-    xUrl: str(body, 'xUrl'),
-    socialNotes: str(body, 'socialNotes'),
-    challenges: str(body, 'challenges'),
-    shortTermGoals: str(body, 'shortTermGoals'),
-    longTermVision: str(body, 'longTermVision'),
-  };
-
-  const markComplete = body.markComplete === true;
-  const completedAt = markComplete || coachingProfileMeetsRequired(form) ? new Date() : undefined;
-
-  return {
-    ...form,
-    businessName: form.businessName || '',
-    industry: form.industry || '',
-    location: form.location || '',
-    serviceAreas: form.serviceAreas || '',
-    yearsInBusiness: form.yearsInBusiness || '',
-    businessSize: form.businessSize || '',
-    employeeCount: form.employeeCount || '',
-    mainServices: form.mainServices || '',
-    website: form.website || '',
-    googleBusinessUrl: form.googleBusinessUrl || '',
-    facebookUrl: form.facebookUrl || '',
-    instagramUrl: form.instagramUrl || '',
-    linkedinUrl: form.linkedinUrl || '',
-    tiktokUrl: form.tiktokUrl || '',
-    youtubeUrl: form.youtubeUrl || '',
-    xUrl: form.xUrl || '',
-    socialNotes: form.socialNotes || '',
-    challenges: form.challenges || '',
-    shortTermGoals: form.shortTermGoals || '',
-    longTermVision: form.longTermVision || '',
-    ...(completedAt ? { completedAt } : {}),
-  };
+/** 'mainServices' reads as 'Main services'. */
+function fieldLabel(key: string): string {
+  const words = key
+    .replace(/Url$/, ' link')
+    .replace(/([A-Z])/g, ' $1')
+    .toLowerCase();
+  return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
 export async function GET(request: NextRequest) {
@@ -82,33 +79,20 @@ export async function PATCH(request: NextRequest) {
   if ('error' in gate) return gate.error;
   const claims = gate.claims;
 
-  const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
-  if (!body) return NextResponse.json({ detail: 'Invalid body.' }, { status: 400 });
+  const body = await readJsonObject(request);
+  if (!body) return badRequest('Invalid body.');
 
-  const parsed = profileDataFromBody(body);
-  const { completedAt, ...form } = parsed;
+  const parsed = readProfile(body);
+  if (!parsed.ok) return badRequest(parsed.detail);
+  const { form } = parsed;
 
+  const completedAt =
+    body.markComplete === true || coachingProfileMeetsRequired(form) ? new Date() : undefined;
   const data = {
-    businessName: form.businessName || null,
-    industry: form.industry || null,
-    location: form.location || null,
-    serviceAreas: form.serviceAreas || null,
-    yearsInBusiness: form.yearsInBusiness || null,
-    businessSize: form.businessSize || null,
-    employeeCount: form.employeeCount || null,
-    mainServices: form.mainServices || null,
-    website: form.website || null,
-    googleBusinessUrl: form.googleBusinessUrl || null,
-    facebookUrl: form.facebookUrl || null,
-    instagramUrl: form.instagramUrl || null,
-    linkedinUrl: form.linkedinUrl || null,
-    tiktokUrl: form.tiktokUrl || null,
-    youtubeUrl: form.youtubeUrl || null,
-    xUrl: form.xUrl || null,
-    socialNotes: form.socialNotes || null,
-    challenges: form.challenges || null,
-    shortTermGoals: form.shortTermGoals || null,
-    longTermVision: form.longTermVision || null,
+    ...(Object.fromEntries(FIELDS.map((key) => [key, form[key] || null])) as Record<
+      keyof CoachingBusinessProfileForm,
+      string | null
+    >),
     ...(completedAt ? { completedAt } : {}),
   };
 

@@ -80,11 +80,11 @@ export const COACHING_PAGE_META = {
     title: 'Progress',
     description: 'Check-ins and quiet streaks — stay visible between sessions.',
     supportSubject: 'Business Coaching — progress check-ins',
-    supportTips: ['Progress tracking respects your subscription and feature flags.'],
+    supportTips: ['Email us if a number looks wrong or a check-in will not save.'],
   },
   marketing: {
     id: 'marketing',
-    eyebrow: 'Advantage A7',
+    eyebrow: 'Marketing',
     title: 'Marketing pack',
     description: 'Website review, checklist and social drafts with coach-approved fixes.',
     supportSubject: 'Business Coaching — marketing pack help',
@@ -95,7 +95,7 @@ export const COACHING_PAGE_META = {
   },
   tradehall: {
     id: 'tradehall',
-    eyebrow: 'Advantage A9',
+    eyebrow: 'Community',
     title: 'TradeHall',
     description: 'Your hall passport and on-demand chapter seminar replays.',
     supportSubject: 'Business Coaching — TradeHall',

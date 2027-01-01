@@ -4,6 +4,7 @@ import type { CoachingChapterCurrency } from '@/lib/coaching-portal/coaching-cha
 import { coachingPortalPath } from '@/lib/coaching-portal/coaching-portal-paths';
 import { MARKETING_ACTION_GOAL_PREFIX } from '@/lib/coaching-portal/marketing-pack/proposed-actions';
 import { hasMinimumMarketingVoice } from '@/lib/coaching-portal/marketing-pack/voice-gate';
+import { pickUpcomingSession } from '@/lib/coaching-portal/session-time';
 import type { CoachingActionStatus, CoachingPortalFeatures } from '@/lib/coaching-portal/types';
 import { prisma } from '@/lib/prisma';
 import { isCarsiCoachingAccountabilityEnabled } from '@/lib/server/carsi-coaching-accountability-flag';
@@ -153,32 +154,50 @@ export async function loadCoachingPortalDashboard(
 ): Promise<CoachingPortalDashboard> {
   const access = await getCoachingPortalAccess(claims);
   const userId = claims.sub;
+  const now = new Date();
 
   const subRow = await getCoachingPortalRowForUser(userId);
   if (subRow?.monthlyActionsJson) {
     await importLegacyActionsFromSubscriptionJson(userId, subRow.monthlyActionsJson);
   }
 
-  const [profile, draftAssessment, latestSubmitted, growthPlan, actions, sessions, latestPack] =
-    await Promise.all([
-      prisma.carsiCoachingBusinessProfile.findUnique({ where: { userId } }),
-      prisma.carsiCoachingAssessment.findFirst({
-        where: { userId, status: 'draft' },
-        orderBy: { updatedAt: 'desc' },
-      }),
-      prisma.carsiCoachingAssessment.findFirst({
-        where: { userId, status: { in: ['submitted', 'reviewed'] } },
-        orderBy: { submittedAt: 'desc' },
-      }),
-      prisma.carsiCoachingGrowthPlan.findUnique({ where: { userId } }),
-      listCoachingActionsForUser(userId),
-      prisma.carsiCoachingSession.findMany({
-        where: { userId },
-        orderBy: { scheduledAt: 'desc' },
-        take: 20,
-      }),
-      getLatestMarketingPackForUser(userId),
-    ]);
+  const [
+    profile,
+    draftAssessment,
+    latestSubmitted,
+    growthPlan,
+    actions,
+    scheduled,
+    anySession,
+    latestPack,
+  ] = await Promise.all([
+    prisma.carsiCoachingBusinessProfile.findUnique({ where: { userId } }),
+    prisma.carsiCoachingAssessment.findFirst({
+      where: { userId, status: 'draft' },
+      orderBy: { updatedAt: 'desc' },
+    }),
+    prisma.carsiCoachingAssessment.findFirst({
+      where: { userId, status: { in: ['submitted', 'reviewed'] } },
+      orderBy: { submittedAt: 'desc' },
+    }),
+    prisma.carsiCoachingGrowthPlan.findUnique({ where: { userId } }),
+    listCoachingActionsForUser(userId),
+    // From four hours ago, the longest a session can run, so one in progress keeps its link.
+    prisma.carsiCoachingSession.findMany({
+      where: {
+        userId,
+        status: 'scheduled',
+        scheduledAt: { gte: new Date(now.getTime() - 4 * 60 * 60 * 1000) },
+      },
+      orderBy: { scheduledAt: 'asc' },
+      take: 20,
+    }),
+    prisma.carsiCoachingSession.findFirst({
+      where: { userId, status: { not: 'cancelled' } },
+      select: { id: true },
+    }),
+    getLatestMarketingPackForUser(userId),
+  ]);
 
   const profileComplete = isProfileComplete(profile);
   const onboardingSubmitComplete = Boolean(profile?.onboardingSubmittedAt);
@@ -192,13 +211,8 @@ export async function loadCoachingPortalDashboard(
           : 'none';
   const assessmentSubmitted = assessmentStatus === 'submitted' || assessmentStatus === 'reviewed';
 
-  const now = new Date();
-  const upcoming =
-    sessions.find(
-      (s) =>
-        s.status === 'scheduled' && s.scheduledAt >= now && !Number.isNaN(s.scheduledAt.getTime())
-    ) ?? null;
-  const hasBookedAny = sessions.some((s) => s.status !== 'cancelled');
+  const upcoming = pickUpcomingSession(scheduled, now);
+  const hasBookedAny = Boolean(anySession);
 
   const hasApprovedPlan =
     growthPlan?.status === 'approved' &&
@@ -222,11 +236,16 @@ export async function loadCoachingPortalDashboard(
 
   let welcomeMessage = 'Here is what needs your attention this week.';
   if (access.mode === 'locked') {
-    welcomeMessage = 'Subscribe to unlock your coaching workspace.';
+    welcomeMessage = access.subscription?.paymentDue
+      ? 'Settle your latest payment to open your coaching workspace again.'
+      : 'Subscribe to unlock your coaching workspace.';
   } else if (homeState === 'onboarding') {
     welcomeMessage = "Let's get to know your business and prepare for your first coaching session.";
   } else if (homeState === 'assessment_pending') {
-    welcomeMessage = 'Your assessment is with Phill. Here is what happens next.';
+    welcomeMessage =
+      assessmentStatus === 'reviewed'
+        ? 'Phill has reviewed your assessment. Your growth plan is next.'
+        : 'Your assessment is with Phill. Here is what happens next.';
   }
 
   const bookingUrl =
@@ -333,9 +352,12 @@ export async function loadCoachingPortalDashboard(
     },
     plan: {
       hasApprovedPlan,
-      focusTitle: growthPlan?.focusTitle ?? null,
-      focusDescription: growthPlan?.focusDescription ?? null,
-      focusTargetDate: growthPlan?.focusTargetDate?.toISOString() ?? null,
+      // A draft is the coach's working copy; the member sees it only once approved.
+      focusTitle: hasApprovedPlan ? (growthPlan?.focusTitle ?? null) : null,
+      focusDescription: hasApprovedPlan ? (growthPlan?.focusDescription ?? null) : null,
+      focusTargetDate: hasApprovedPlan
+        ? (growthPlan?.focusTargetDate?.toISOString() ?? null)
+        : null,
       latestGuidance: growthPlan?.latestGuidance ?? null,
     },
     actions: {
@@ -365,7 +387,7 @@ export async function loadCoachingPortalDashboard(
             scheduledAt: upcoming.scheduledAt.toISOString(),
             durationMinutes: upcoming.durationMinutes,
             coachName: upcoming.coachName,
-            meetingUrl: upcoming.meetingUrl,
+            meetingUrl: access.canEdit ? upcoming.meetingUrl : null,
             status: upcoming.status,
           }
         : null,

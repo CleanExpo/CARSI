@@ -88,8 +88,7 @@ export const COACHING_RESOURCE_SECTIONS: CoachingResourceSection[] = [
   {
     id: 'community',
     title: 'Owner community & TradeHall',
-    description:
-      'Peer rooms and the in-portal TradeHall seminar replays (Advantage A9).',
+    description: 'Peer rooms and the in-portal TradeHall seminar replays.',
     anchorId: 'tradehall',
     items: [
       {
@@ -107,13 +106,6 @@ export const COACHING_RESOURCE_SECTIONS: CoachingResourceSection[] = [
           'Chapter replays and supplier briefings in your portal. Live Growth Days and Owner Circle stay your peer touchpoints between sessions.',
         href: coachingPortalPath('/tradehall'),
         tag: 'Preview',
-      },
-      {
-        id: 'partner-demo',
-        title: 'Partner demo walkthrough',
-        description: 'What a prospect coach sees on a sales call — every workspace screen.',
-        href: '/ccw-training/partner-demo',
-        tag: 'Sales',
       },
     ],
   },

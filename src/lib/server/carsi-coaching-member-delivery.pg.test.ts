@@ -69,7 +69,10 @@ describe.runIf(TARGET.runnable)('coaching member delivery (real PostgreSQL)', as
     const scheduledAt = new Date(Date.now() + 86_400_000).toISOString();
     await expect(
       delivery.bookCoachingSession(memberId, { scheduledAt, meetingUrl: 'https://meet.test/a' })
-    ).resolves.toEqual({ ok: true });
+    ).resolves.toMatchObject({ ok: true });
+    // A later booking must not hide the next one.
+    const later = new Date(Date.now() + 30 * 86_400_000).toISOString();
+    await delivery.bookCoachingSession(memberId, { scheduledAt: later });
     const booked = await loadCoachingPortalDashboard(claims);
     expect(booked.homeState).toBe('assessment_pending');
     expect(booked.sessions.upcoming?.meetingUrl).toBe('https://meet.test/a');
@@ -82,14 +85,27 @@ describe.runIf(TARGET.runnable)('coaching member delivery (real PostgreSQL)', as
     expect(active.plan.focusTitle).toBe('Quote faster');
   });
 
+  it('loads the portal with starter actions saved under older ids', async () => {
+    await prisma.carsiCoachingMonthlySubscription.update({
+      where: { userId: otherId },
+      data: {
+        monthlyActionsJson: '[{"id":"welcome-1","title":"Draft your plan","status":"todo"}]',
+      },
+    });
+    const dashboard = await loadCoachingPortalDashboard({ ...claims, sub: otherId });
+    expect(dashboard.actions.items.map((a) => a.title)).toEqual(['Draft your plan']);
+  });
+
   it('completes a session once, and never from another member’s page', async () => {
-    const id = (await getCoachingMemberWorkspace(memberId))?.sessions[0]?.id;
+    const id = (await loadCoachingPortalDashboard(claims)).sessions.upcoming?.id;
     const receipt = { summary: 'Agreed the pricing plan.', decisions: ['Raise call-out fee'] };
 
     expect((await delivery.completeCoachingSession(otherId, id, receipt)).ok).toBe(false);
     expect((await delivery.completeCoachingSession(memberId, id, receipt)).ok).toBe(true);
     expect((await delivery.cancelCoachingSession(memberId, id)).ok).toBe(false);
-    expect((await getCoachingMemberWorkspace(memberId))?.sessions[0]).toMatchObject({
+    expect(
+      (await getCoachingMemberWorkspace(memberId))?.sessions.find((s) => s.id === id)
+    ).toMatchObject({
       status: 'completed',
       summary: receipt.summary,
       decisions: receipt.decisions,

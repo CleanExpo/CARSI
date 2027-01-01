@@ -2,11 +2,11 @@ import { NextRequest, NextResponse } from 'next/server';
 
 import {
   COACHING_ASSESSMENT_SECTIONS,
-  emptyAssessmentResponses,
   parseAssessmentResponsesJson,
 } from '@/lib/coaching-portal/assessment-schema';
 import { prisma } from '@/lib/prisma';
 import { getSessionClaimsFromRequest } from '@/lib/server/auth-from-request';
+import { badRequest, firstTooLong, readJsonObject } from '@/lib/server/carsi-coaching-input';
 import { requireCoachingPortalEditor } from '@/lib/server/carsi-coaching-portal-gate';
 
 async function requireEntitledEditor(request: NextRequest) {
@@ -71,15 +71,20 @@ export async function PATCH(request: NextRequest) {
   if (gate.error) return gate.error;
   const claims = gate.claims!;
 
-  const body = (await request.json().catch(() => null)) as {
-    responses?: Record<string, string>;
-  } | null;
+  const body = await readJsonObject(request);
   if (!body?.responses || typeof body.responses !== 'object') {
-    return NextResponse.json({ detail: 'Invalid responses.' }, { status: 400 });
+    return badRequest('Invalid responses.');
   }
 
-  const merged = { ...emptyAssessmentResponses(), ...body.responses };
-  const responsesJson = JSON.stringify(merged);
+  // Only the questions we ask, and only text answers; anything else in the request is dropped.
+  const answers = parseAssessmentResponsesJson(JSON.stringify(body.responses));
+  const tooLong = firstTooLong(
+    COACHING_ASSESSMENT_SECTIONS.flatMap((s) =>
+      s.fields.map((f) => [`“${f.label}”`, answers[f.id]] as const)
+    )
+  );
+  if (tooLong) return badRequest(tooLong);
+  const responsesJson = JSON.stringify(answers);
 
   const existing = await prisma.carsiCoachingAssessment.findFirst({
     where: { userId: claims.sub, status: 'draft' },
@@ -136,13 +141,18 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const row = await prisma.carsiCoachingAssessment.update({
-    where: { id: draft.id },
-    data: { status: 'submitted', submittedAt: new Date() },
+  // A double-click submits once: the second UPDATE finds no draft.
+  const submittedAt = new Date();
+  const { count } = await prisma.carsiCoachingAssessment.updateMany({
+    where: { id: draft.id, status: 'draft' },
+    data: { status: 'submitted', submittedAt },
   });
+  if (count === 0) {
+    return NextResponse.json(
+      { detail: 'Your assessment has already been submitted.' },
+      { status: 409 }
+    );
+  }
 
-  return NextResponse.json({
-    id: row.id,
-    submittedAt: row.submittedAt?.toISOString(),
-  });
+  return NextResponse.json({ id: draft.id, submittedAt: submittedAt.toISOString() });
 }

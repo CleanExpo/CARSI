@@ -12,6 +12,11 @@ vi.mock('@/lib/server/carsi-coaching-learning-path', () => ({
   isCoachingMember: vi.fn(async () => true),
 }));
 
+const emailMember = vi.hoisted(() => vi.fn());
+vi.mock('@/lib/server/carsi-coaching-session-emails', () => ({
+  emailMemberAboutSession: emailMember,
+}));
+
 import {
   approveCoachingGrowthPlan,
   bookCoachingSession,
@@ -33,6 +38,8 @@ beforeEach(() => {
   db.carsiCoachingBusinessProfile.findUnique.mockResolvedValue(null);
   db.carsiCoachingSession.findFirst.mockResolvedValue(null);
   db.carsiCoachingSession.updateMany.mockResolvedValue({ count: 1 });
+  db.carsiCoachingSession.create.mockResolvedValue({ id: SESSION });
+  emailMember.mockReset().mockResolvedValue(true);
 });
 
 describe('parseSessionBooking', () => {
@@ -53,7 +60,8 @@ describe('bookCoachingSession', () => {
     const scheduledAt = soon();
     await expect(
       bookCoachingSession('u1', { scheduledAt, meetingUrl: 'https://meet.test/a' })
-    ).resolves.toEqual({ ok: true });
+    ).resolves.toEqual({ ok: true, emailed: true });
+    expect(emailMember).toHaveBeenCalledWith('u1', SESSION, 'booked');
     expect(db.carsiCoachingSession.create.mock.calls[0][0].data).toMatchObject({
       userId: 'u1',
       scheduledAt: new Date(scheduledAt),
@@ -86,7 +94,8 @@ describe('changing a session', () => {
         summary: ' Good call ',
         decisions: ['Raise prices', ' '],
       })
-    ).resolves.toEqual({ ok: true });
+    ).resolves.toEqual({ ok: true, emailed: true });
+    expect(emailMember).toHaveBeenCalledWith('u1', SESSION, 'completed');
     expect(db.carsiCoachingSession.updateMany).toHaveBeenCalledWith({
       where: { id: SESSION, userId: 'u1', status: 'scheduled' },
       data: {
@@ -98,11 +107,20 @@ describe('changing a session', () => {
     });
   });
 
+  it('stays saved, and says so, when the member could not be emailed', async () => {
+    emailMember.mockResolvedValue(false);
+    await expect(cancelCoachingSession('u1', SESSION)).resolves.toEqual({
+      ok: true,
+      emailed: false,
+    });
+  });
+
   it('refuses another member’s, finished or malformed session', async () => {
     db.carsiCoachingSession.updateMany.mockResolvedValue({ count: 0 });
     expect((await cancelCoachingSession('u1', SESSION)).ok).toBe(false);
     db.carsiCoachingSession.updateMany.mockClear();
     expect((await cancelCoachingSession('u1', 'nope')).ok).toBe(false);
+    expect(emailMember).not.toHaveBeenCalled();
     expect(db.carsiCoachingSession.updateMany).not.toHaveBeenCalled();
   });
 });

@@ -12,6 +12,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import Link from 'next/link';
+import { Suspense } from 'react';
 
 import { BusinessCoachingMonthlySubscribe } from '@/components/ccw/BusinessCoachingMonthlySubscribe';
 import {
@@ -19,6 +20,8 @@ import {
   BusinessCoachingInclusionsSection,
   BusinessCoachingPortalSection,
 } from '@/components/ccw/BusinessCoachingProgramSections';
+import { CoachingCheckoutNotice } from '@/components/ccw/CoachingCheckoutNotice';
+import { CoachingClosingCta } from '@/components/ccw/CoachingClosingCta';
 import { HomeFaqSection } from '@/components/landing/HomeFaqSection';
 import { HomeTrustStrip } from '@/components/landing/HomeTrustStrip';
 import {
@@ -30,7 +33,7 @@ import {
 import { MarketingGrowthLinks } from '@/components/marketing/MarketingGrowthLinks';
 import { PlatformContextualNext } from '@/components/marketing/platform/PlatformPagePattern';
 import { PlatformNav } from '@/components/marketing/PlatformNav';
-import { StaticMarketingClosingCta } from '@/components/marketing/StaticMarketingClosingCta';
+import { FAQSchema } from '@/components/seo/JsonLd';
 import {
   businessCoachingPath,
   businessCoachingProductName,
@@ -107,7 +110,7 @@ const faqs = [
     answer: `CARSI runs three separate programs. ${carsiCoachingProductName} (${carsiCoachingMonthlyPriceLabel}) is an ongoing subscription: LMS progress, a customised plan, and a recurring owner session with Phill. ${businessCoachingProductName} is a monthly after-hours group meetup at ${formatAudFromCents(businessCoachingSeatPriceCents)} per seat, booked one session at a time. The Business Growth Days are a one-off two-day in-person event with CCW, priced per sitting and booked through CCW — not a subscription.`,
   },
   {
-    question: 'What does $495/month include?',
+    question: `What does ${carsiCoachingMonthlyPriceLabel} include?`,
     answer:
       'Strategy (horizontal + direction, living business plan), marketing (website, GBP, social, SEO/AI visibility), operations (quoting and cash flow), curated CARSI modules, AI workflows, the Business Coaching Portal, and at least one live monthly session with Phill. See the full inclusion list on this page.',
   },
@@ -120,12 +123,22 @@ const faqs = [
   ...(publicCoachingOffer().addOnsBookable
     ? [
         {
-          question: 'Are add-ons included in $495/month?',
+          question: `Are add-ons included in ${carsiCoachingMonthlyPriceLabel}?`,
           answer:
             'No. Optional extras (partner seats, extra 1:1s, implementation sprints, etc.) are listed with their prices on this page.',
         },
       ]
     : []),
+  {
+    question: 'What happens after I subscribe?',
+    answer:
+      'Your coaching portal opens straight away. You complete a short business profile and assessment, Phill reviews them, and the CARSI team books your first monthly session.',
+  },
+  {
+    question: 'Can I cancel?',
+    answer:
+      'Yes. Cancel from Billing in your coaching portal at any time. You keep access until the end of the month you have already paid for.',
+  },
   {
     question: 'Do I need to be on-site?',
     answer:
@@ -159,8 +172,14 @@ export function CcwBusinessCoachingClient({ checkoutEnabled }: { checkoutEnabled
               {carsiCoachingMonthlyPriceLabel}
             </p>
             <div className="mt-8 flex flex-col items-center gap-4">
+              <Suspense fallback={null}>
+                <CoachingCheckoutNotice />
+              </Suspense>
               <div className="w-full max-w-md">
-                <BusinessCoachingMonthlySubscribe checkoutEnabled={checkoutEnabled} />
+                <BusinessCoachingMonthlySubscribe
+                  checkoutEnabled={checkoutEnabled}
+                  placement="hero"
+                />
               </div>
               <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-slate-600">
                 <Link
@@ -179,7 +198,7 @@ export function CcwBusinessCoachingClient({ checkoutEnabled }: { checkoutEnabled
                   href={carsiCoachingPortalPath}
                   className="font-medium text-[#146fc2] hover:underline"
                 >
-                  Coaching portal
+                  Member sign in
                 </Link>
               </p>
               <PlatformNav current={carsiCoachingMonthlyPath} />
@@ -312,10 +331,12 @@ export function CcwBusinessCoachingClient({ checkoutEnabled }: { checkoutEnabled
                 {carsiCoachingMonthlyPriceLabel}
               </p>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Sign in, subscribe securely, and we onboard you into your CARSI plan and LMS track.
+                Create an account or sign in, then subscribe through secure checkout. Your coaching
+                portal opens straight away.
               </p>
               <BusinessCoachingMonthlySubscribe
                 checkoutEnabled={checkoutEnabled}
+                placement="join"
                 className="mt-6"
               />
               <p className="mt-6 text-xs leading-relaxed text-slate-500">
@@ -323,7 +344,8 @@ export function CcwBusinessCoachingClient({ checkoutEnabled }: { checkoutEnabled
                 <Link href={businessCoachingPath} className="text-[#146fc2] hover:underline">
                   Owner Circle
                 </Link>{' '}
-                ($22/seat). For a two-day intensive, see{' '}
+                ({formatAudFromCents(businessCoachingSeatPriceCents)}/seat). For a two-day
+                intensive, see{' '}
                 <Link href={ccwRoadshowPath} className="text-[#146fc2] hover:underline">
                   Business Growth Days
                 </Link>
@@ -341,8 +363,8 @@ export function CcwBusinessCoachingClient({ checkoutEnabled }: { checkoutEnabled
           <div>
             <p className="text-sm font-semibold text-slate-900">Hands-on carpet workshop</p>
             <p className="mt-1 text-sm text-slate-600">
-              Two-day CARSI fibre &amp; chemistry workshop. The online course and participant
-              manual live on a separate page.
+              Two-day CARSI fibre &amp; chemistry workshop. The online course and participant manual
+              live on a separate page.
             </p>
           </div>
           <Link
@@ -355,12 +377,13 @@ export function CcwBusinessCoachingClient({ checkoutEnabled }: { checkoutEnabled
         </div>
       </section>
 
+      <FAQSchema questions={[...faqs]} />
       <HomeFaqSection faqs={[...faqs]} />
       <div className={`${PUBLIC_SHELL_INNER_CLASS} py-12`}>
         <MarketingGrowthLinks currentHref={carsiCoachingMonthlyPath} />
       </div>
       <PlatformContextualNext current={carsiCoachingMonthlyPath} />
-      <StaticMarketingClosingCta />
+      <CoachingClosingCta checkoutEnabled={checkoutEnabled} />
     </>
   );
 }

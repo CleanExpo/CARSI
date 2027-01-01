@@ -21,6 +21,10 @@ export type CoachingPortalAccess = {
     startedAt: string | null;
     currentPeriodEnd: string | null;
     cancelAtPeriodEnd: boolean;
+    /** Has a Stripe customer, so the billing portal can open even without access. */
+    canManageBilling: boolean;
+    /** Access is lost or at risk until the latest payment is settled. */
+    paymentDue: boolean;
   } | null;
   workspace: ReturnType<typeof workspaceFromRow>;
 };
@@ -52,6 +56,8 @@ export async function getCoachingPortalAccess(
           startedAt: row.createdAt?.toISOString() ?? null,
           currentPeriodEnd: row.currentPeriodEnd?.toISOString() ?? null,
           cancelAtPeriodEnd: row.cancelAtPeriodEnd,
+          canManageBilling: Boolean(row.stripeCustomerId?.trim()),
+          paymentDue: row.status === 'past_due' || row.status === 'unpaid',
         }
       : null,
     workspace: await (async () => {

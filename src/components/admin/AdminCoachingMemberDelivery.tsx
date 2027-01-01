@@ -246,8 +246,8 @@ function SessionRow({ session, busy, post }: { session: Session; busy: boolean; 
           ) : (
             <div className="space-y-3">
               <p className="text-sm text-slate-300">
-                This removes the session from the member&rsquo;s workspace. They are not emailed, so
-                let them know.
+                This removes the session from the member&rsquo;s workspace and emails them that it
+                is cancelled.
               </p>
               <button
                 type="button"
@@ -277,7 +277,7 @@ export function AdminCoachingSessions({
   return (
     <AdminCoachingSection
       title="Sessions"
-      description="A session added here appears in the member's workspace and finishes their onboarding. They are not emailed about it."
+      description="A session added here appears in the member's workspace and finishes their onboarding. They are emailed when you book, change, cancel or complete one."
       testId="admin-coaching-member-sessions"
     >
       <BookingForm busy={busy} onSubmit={(f) => post('book-session', f)} />

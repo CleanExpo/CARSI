@@ -15,8 +15,9 @@ import { prisma } from '@/lib/prisma';
 import { getAppOrigin } from '@/lib/server/app-url';
 import { generateAndStoreOnboardingCoachBrief } from '@/lib/server/carsi-coaching-onboarding-brief';
 import { assignLearningPathFromAssessment } from '@/lib/server/carsi-coaching-learning-path';
+import { trySendEmail } from '@/lib/server/carsi-coaching-email';
+import { firstTooLong } from '@/lib/server/carsi-coaching-input';
 import { getCarsiCoachingMonthlyNotifyRecipients } from '@/lib/server/carsi-coaching-monthly-notify';
-import { sendEmail } from '@/lib/server/email';
 import {
   renderCoachingOnboardingSubmittedCoachEmail,
   renderCoachingOnboardingSubmittedMemberEmail,
@@ -113,6 +114,12 @@ export async function submitCoachingOnboardingToCoach(
       detail: `Please describe your problem and goal in at least ${MIN_STATEMENT_LENGTH} characters each.`,
     };
   }
+  const tooLong = firstTooLong([
+    ['Your problem', problemStatement],
+    ['Your goal', goalStatement],
+    ['Extra notes', extraNotes],
+  ]);
+  if (tooLong) return { ok: false, code: 'validation', detail: tooLong };
 
   const userId = claims.sub;
   const eligibility = await getOnboardingSubmitEligibility(userId);
@@ -169,17 +176,21 @@ export async function submitCoachingOnboardingToCoach(
     statements,
   };
 
-  await prisma.carsiCoachingBusinessProfile.update({
-    where: { userId },
+  // Whoever sets `onboardingSubmittedAt` first owns the hand-off, so a double-click or a second
+  // tab cannot email the coach twice.
+  const { count } = await prisma.carsiCoachingBusinessProfile.updateMany({
+    where: { userId, onboardingSubmittedAt: null },
     data: {
       onboardingProblemStatement: problemStatement,
       onboardingGoalStatement: goalStatement,
       onboardingExtraNotes: extraNotes || null,
       onboardingSubmittedAt: submittedAt,
-      onboardingEmailsSentAt: submittedAt,
       onboardingSnapshotJson: serializeOnboardingSnapshot(snapshot),
     },
   });
+  if (count === 0) {
+    return { ok: false, code: 'already_submitted', detail: 'Onboarding already submitted.' };
+  }
 
   // GP-633: prescribe CARSI courses from the assessment gaps onto the action board. A failure
   // here must not block the onboarding hand-off; the coach can assign from the admin review.
@@ -226,7 +237,8 @@ export async function submitCoachingOnboardingToCoach(
     portalUrl,
   });
 
-  await sendEmail({
+  // Everything above is saved, so a mail failure is recorded, not thrown at the member.
+  const coachNotified = await trySendEmail('onboarding-coach', {
     to: coachRecipients,
     subject: `[CARSI Coaching] Onboarding ready — ${businessLabel}`,
     html: coachEmail.html,
@@ -243,12 +255,20 @@ export async function submitCoachingOnboardingToCoach(
     portalUrl,
   });
 
-  await sendEmail({
+  await trySendEmail('onboarding-member', {
     to: [member.email],
     subject: 'We have your business details — CARSI Business Coaching',
     html: memberEmail.html,
     text: memberEmail.text,
   });
+
+  // `onboardingEmailsSentAt` stays empty when the coach was never told, so it can be followed up.
+  if (coachNotified) {
+    await prisma.carsiCoachingBusinessProfile.updateMany({
+      where: { userId },
+      data: { onboardingEmailsSentAt: new Date() },
+    });
+  }
 
   return { ok: true, submittedAt: submittedAtIso };
 }

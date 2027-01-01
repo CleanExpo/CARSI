@@ -11,9 +11,12 @@ import {
   coachingPrimaryBtn,
   coachingSecondaryBtn,
 } from '@/components/coaching-portal/coaching-ui';
+import { CoachingBillingButton } from '@/components/coaching-portal/CoachingBillingButton';
+import { SessionTime } from '@/components/coaching-portal/SessionTime';
 import { CoachingCheckInCard } from '@/components/coaching-portal/CoachingAccountability';
 import { CoachingAskCoachPanel } from '@/components/coaching-portal/CoachingAskCoachPanel';
 import { CoachingOnboardingStatusBar } from '@/components/coaching-portal/CoachingOnboardingStatusBar';
+import { CoachingPaymentDueNotice } from '@/components/coaching-portal/CoachingPaymentDueNotice';
 import { useCoachingPortal } from '@/components/coaching-portal/CoachingPortalContext';
 import { CoachingCoachChapterCard } from '@/components/coaching-portal/visual/CoachingCoachChapterCard';
 import { CoachingFeatureSpotlight } from '@/components/coaching-portal/visual/CoachingFeatureSpotlight';
@@ -22,11 +25,41 @@ import { CoachingPageHeader } from '@/components/coaching-portal/visual/Coaching
 import { CoachingQuickLinks } from '@/components/coaching-portal/visual/CoachingQuickLinks';
 import { buildCoachingHomeMonthSummary } from '@/lib/coaching-portal/coaching-home-month-summary';
 import { coachingHomeQuickLinks } from '@/lib/coaching-portal/coaching-home-quick-links';
+import {
+  COACHING_SUPPORT_EMAIL,
+  coachingSupportMailtoUrl,
+} from '@/lib/coaching-portal/support-contact';
 import { coachingPortalPath } from '@/lib/coaching-portal/coaching-portal-paths';
 import { CheckCircle2, Circle, Megaphone } from 'lucide-react';
 
 function LockedHome() {
   const { access, checkoutEnabled } = useCoachingPortal();
+
+  // Their subscription is still open at Stripe: fix the payment, never subscribe a second time.
+  if (access.subscription?.paymentDue && access.subscription.canManageBilling) {
+    return (
+      <div className={coachingPage} data-testid="coaching-home-payment-due">
+        <div className={coachingCard}>
+          <h1 className="text-2xl font-semibold tracking-tight text-white">
+            Your coaching is paused
+          </h1>
+          <p className={`mt-2 ${coachingMuted}`}>
+            Your latest payment is not settled, so your workspace is locked for now. Your plan,
+            actions and session notes are saved. Update your card and everything opens again.
+          </p>
+          <CoachingBillingButton className="mt-6" label="Update payment method" />
+          <p className={`mt-4 text-xs ${coachingMuted}`}>
+            Think this is a mistake? Email{' '}
+            <a href={coachingSupportMailtoUrl('Business Coaching payment')} className="underline">
+              {COACHING_SUPPORT_EMAIL}
+            </a>
+            .
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={coachingPage}>
       <div className={coachingCard}>
@@ -123,6 +156,7 @@ function OnboardingChecklist() {
 
 function AssessmentPendingHome() {
   const { user, welcomeMessage, assessment } = useCoachingPortal();
+  const reviewed = assessment.status === 'reviewed';
   const submittedLabel = assessment.submittedAt
     ? new Date(assessment.submittedAt).toLocaleDateString('en-AU', {
         day: 'numeric',
@@ -141,13 +175,15 @@ function AssessmentPendingHome() {
       />
       <CoachingOnboardingStatusBar />
       <section className={coachingCard}>
-        <h2 className={coachingCardTitle}>Assessment submitted</h2>
+        <h2 className={coachingCardTitle}>
+          {reviewed ? 'Assessment reviewed' : 'Assessment submitted'}
+        </h2>
         <p className={`mt-2 ${coachingMuted}`}>
-          Phill is reviewing your answers{submittedLabel ? ` (submitted ${submittedLabel})` : ''}.
-          You&apos;ll receive your growth plan and monthly actions after your review — usually
-          before your next session.
+          {reviewed
+            ? 'Phill has been through your answers. Your growth plan and monthly actions appear here once Phill approves them.'
+            : `Phill is reviewing your answers${submittedLabel ? ` (submitted ${submittedLabel})` : ''}. Your growth plan and monthly actions follow the review, usually before your next session.`}
         </p>
-        {assessment.status === 'reviewed' && assessment.customerFeedback ? (
+        {reviewed && assessment.customerFeedback ? (
           <div className="mt-4 rounded-lg border border-sky-500/20 bg-sky-500/10 p-4 text-sm text-sky-100">
             {assessment.customerFeedback}
           </div>
@@ -212,7 +248,7 @@ function ActiveHome() {
       {marketing.profileReady ? (
         <CoachingFeatureSpotlight
           testId="home-marketing-pack-spotlight"
-          eyebrow="Advantage A7"
+          eyebrow="Marketing"
           title="Marketing pack"
           icon={Megaphone}
           description={
@@ -303,14 +339,7 @@ function ActiveHome() {
           {sessions.upcoming ? (
             <>
               <p className="mt-2 text-lg font-semibold text-white">
-                {new Date(sessions.upcoming.scheduledAt).toLocaleString('en-AU', {
-                  weekday: 'long',
-                  day: 'numeric',
-                  month: 'long',
-                  hour: 'numeric',
-                  minute: '2-digit',
-                  timeZoneName: 'short',
-                })}
+                <SessionTime at={sessions.upcoming.scheduledAt} />
               </p>
               <p className={`mt-1 ${coachingMuted}`}>
                 {sessions.upcoming.durationMinutes} min with {sessions.upcoming.coachName}
@@ -379,7 +408,20 @@ export function CoachingPortalHome() {
   }
 
   if (homeState === 'locked') return <LockedHome />;
-  if (homeState === 'onboarding') return <OnboardingChecklist />;
-  if (homeState === 'assessment_pending') return <AssessmentPendingHome />;
-  return <ActiveHome />;
+  return (
+    <>
+      {access.subscription?.paymentDue ? (
+        <div className={coachingPage}>
+          <CoachingPaymentDueNotice showLink />
+        </div>
+      ) : null}
+      {homeState === 'onboarding' ? (
+        <OnboardingChecklist />
+      ) : homeState === 'assessment_pending' ? (
+        <AssessmentPendingHome />
+      ) : (
+        <ActiveHome />
+      )}
+    </>
+  );
 }

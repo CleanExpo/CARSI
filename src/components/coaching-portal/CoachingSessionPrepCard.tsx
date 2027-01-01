@@ -17,7 +17,7 @@ export function CoachingSessionPrepCard() {
   const { access } = useCoachingPortal();
   const [notes, setNotes] = useState(access.workspace.sessionPrepNotes);
   const [saving, setSaving] = useState(false);
-  const [saved, setSaved] = useState(false);
+  const [saved, setSaved] = useState<'notified' | 'saved' | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const trimmedLen = notes.trim().length;
@@ -31,19 +31,22 @@ export function CoachingSessionPrepCard() {
     }
     setSaving(true);
     setError(null);
-    setSaved(false);
+    setSaved(null);
     try {
       const res = await fetch('/api/coaching/portal/session-prep', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ notes, notifyCoach: true }),
       });
-      const data = (await res.json().catch(() => ({}))) as { detail?: string };
+      const data = (await res.json().catch(() => ({}))) as {
+        detail?: string;
+        coachNotified?: boolean;
+      };
       if (!res.ok) {
         setError(data.detail ?? 'Could not save.');
         return;
       }
-      setSaved(true);
+      setSaved(data.coachNotified ? 'notified' : 'saved');
     } catch {
       setError('Could not save.');
     } finally {
@@ -85,11 +88,17 @@ export function CoachingSessionPrepCard() {
         </>
       ) : null}
       {saved ? (
-        <p className="mt-3 text-sm font-medium text-emerald-400/95">
-          Saved — Phill has been emailed.
+        <p role="status" className="mt-3 text-sm font-medium text-emerald-400/95">
+          {saved === 'notified'
+            ? 'Saved. Phill has been emailed.'
+            : 'Saved. The email to Phill did not go out, but your notes are here for your call.'}
         </p>
       ) : null}
-      {error ? <p className="mt-3 text-sm text-red-300">{error}</p> : null}
+      {error ? (
+        <p role="alert" className="mt-3 text-sm text-red-300">
+          {error}
+        </p>
+      ) : null}
     </section>
   );
 }

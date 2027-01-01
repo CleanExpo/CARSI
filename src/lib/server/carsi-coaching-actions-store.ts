@@ -17,6 +17,7 @@ import {
 } from '@/lib/coaching-portal/types';
 import type { Prisma } from '@/generated/prisma/client';
 import { prisma } from '@/lib/prisma';
+import { isUuidParam } from '@/lib/server/uuid-param';
 import { isLearningAction, syncLearningPath } from '@/lib/server/carsi-coaching-learning-path';
 
 const STATUS_MAP: Record<string, CoachingActionStatus> = {
@@ -123,7 +124,8 @@ export async function importLegacyActionsFromSubscriptionJson(
 
   await prisma.carsiCoachingAction.createMany({
     data: legacy.map((a, index) => ({
-      id: a.id?.trim() ? a.id : randomUUID(),
+      // Older ids ('welcome-1') are not UUIDs and would fail the whole portal load.
+      id: isUuidParam(a.id) ? a.id : randomUUID(),
       userId,
       title: a.title.slice(0, 500),
       status: memberStatus(a.status),
@@ -134,9 +136,7 @@ export async function importLegacyActionsFromSubscriptionJson(
 }
 
 export type UpsertCoachingActionResult =
-  | { ok: true }
-  | { ok: false; reason: 'awaiting_coach' }
-  | { ok: false };
+  { ok: true } | { ok: false; reason: 'awaiting_coach' } | { ok: false };
 
 /**
  * Member create/edit. A member may only set the four working statuses, and may not edit an
@@ -189,11 +189,11 @@ export async function upsertCoachingActionForUser(
       await prisma.carsiCoachingAction.update({ where: { id: owned.id }, data: update });
       return { ok: true };
     }
+    // Removed since the page loaded, or someone else's: never re-created under that id.
+    return { ok: false };
   }
 
-  await prisma.carsiCoachingAction.create({
-    data: { id: existingId || randomUUID(), userId, ...data },
-  });
+  await prisma.carsiCoachingAction.create({ data: { id: randomUUID(), userId, ...data } });
   return { ok: true };
 }
 

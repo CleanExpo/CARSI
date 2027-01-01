@@ -6,12 +6,16 @@ import { PUBLIC_SHELL_INNER_CLASS } from '@/components/landing/public-shell-widt
 import { BusinessOffersCompare } from '@/components/marketing/BusinessOffersCompare';
 import {
   carsiCoachingMonthlyPath,
+  carsiCoachingMonthlyPriceCents,
+  carsiCoachingMonthlyPriceLabel,
   carsiCoachingMonthlyTagline,
   carsiCoachingProductName,
 } from '@/lib/marketing/carsi-coaching-monthly';
 import { CcwFreeTools } from '@/components/marketing/CcwFreeTools';
 import { getPublicSiteUrl } from '@/lib/env/public-url';
 import { getBusinessOffers } from '@/lib/marketing/business-offers';
+import { buildMonthlyServiceSchema } from '@/lib/schema/service';
+import { SchemaMarkup } from '@/lib/schema/shared';
 import { OG_IMAGES } from '@/lib/seo/og-image';
 import { isCarsiCoachingMonthlyEnabled } from '@/lib/server/carsi-coaching-monthly-flag';
 import { OG_LOCALE_FIELDS } from '@/lib/seo/locale';
@@ -23,7 +27,7 @@ export const revalidate = 3600;
 const siteUrl = getPublicSiteUrl();
 
 export const metadata: Metadata = {
-  title: `${carsiCoachingProductName} — from $495/month`,
+  title: `${carsiCoachingProductName} — ${carsiCoachingMonthlyPriceLabel}`,
   description: carsiCoachingMonthlyTagline,
   alternates: { canonical: `${siteUrl}${carsiCoachingMonthlyPath}` },
   openGraph: {
@@ -52,6 +56,15 @@ export default function CcwTrainingPage() {
 
   return (
     <>
+      <SchemaMarkup
+        schema={buildMonthlyServiceSchema({
+          name: carsiCoachingProductName,
+          description: carsiCoachingMonthlyTagline,
+          url: `${siteUrl}${carsiCoachingMonthlyPath}`,
+          priceCents: carsiCoachingMonthlyPriceCents,
+          available: checkoutEnabled,
+        })}
+      />
       <Suspense fallback={<CcwCoachingFallback />}>
         <CcwBusinessCoachingClient checkoutEnabled={checkoutEnabled} />
       </Suspense>

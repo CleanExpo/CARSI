@@ -503,7 +503,11 @@ export function renderLearnerLifecycleEmail(params: {
   const { courseTitle, milestone } = params;
   const subjectLine =
     milestone === 'course_complete'
-      ? { preheader: `You finished ${courseTitle}`, eyebrow: 'Course complete', title: `Well done — ${courseTitle}` }
+      ? {
+          preheader: `You finished ${courseTitle}`,
+          eyebrow: 'Course complete',
+          title: `Well done — ${courseTitle}`,
+        }
       : milestone === 'stalled_d7'
         ? {
             preheader: `Pick up ${courseTitle} where you left off`,
@@ -538,7 +542,10 @@ export function renderLearnerLifecycleEmail(params: {
           label: 'Download your certificate',
           href: params.actionUrl || params.credentialsUrl,
         }
-      : { label: milestone === 'stalled_d7' ? 'Continue course' : 'Start lesson 1', href: params.actionUrl };
+      : {
+          label: milestone === 'stalled_d7' ? 'Continue course' : 'Start lesson 1',
+          href: params.actionUrl,
+        };
 
   return render(
     {
@@ -1382,7 +1389,7 @@ export function renderCarsiCoachingMonthlyFounderNotificationEmail(params: {
       eyebrow: 'Founder alert',
       title: 'New Business Coaching booking',
       paragraphs: [
-        'A customer completed Stripe checkout for CARSI Business Coaching ($495/month). Full booking details are below.',
+        'A customer completed Stripe checkout for CARSI Business Coaching. Full booking details are below.',
       ],
       details,
       cta: {
@@ -1475,6 +1482,42 @@ export function renderCoachingOnboardingSubmittedMemberEmail(params: {
       params.goalStatement,
       '',
       `Portal: ${params.portalUrl}`,
+    ].join('\n')
+  );
+}
+
+/** Session booked, moved, cancelled, or finished. The caller supplies the wording. */
+export function renderCoachingSessionMemberEmail(params: {
+  appOrigin: string;
+  name: string;
+  title: string;
+  intro: string;
+  details: { label: string; value: string }[];
+  message?: string;
+  cta: { label: string; href: string };
+}): RenderedEmail {
+  const name = params.name.trim() || 'there';
+  return render(
+    {
+      appOrigin: params.appOrigin,
+      preheader: params.intro,
+      eyebrow: 'Business Coaching',
+      title: params.title,
+      paragraphs: [`Hi ${name},`, params.intro],
+      details: params.details,
+      ...(params.message ? { messageHtml: formatPlainMessageAsHtml(params.message) } : {}),
+      cta: params.cta,
+      noteHtml: 'Need to change something? Reply to this email or write to support@carsi.com.au.',
+    },
+    [
+      `Hi ${name},`,
+      '',
+      params.intro,
+      '',
+      ...params.details.map((d) => `${d.label}: ${d.value}`),
+      ...(params.message ? ['', params.message] : []),
+      '',
+      `${params.cta.label}: ${params.cta.href}`,
     ].join('\n')
   );
 }

@@ -59,7 +59,7 @@ describe('CoachingMarketingPackPage (visual shell)', () => {
     await renderPage();
     expect(container.querySelector('[data-testid="marketing-pack-page"]')).toBeTruthy();
     expect(container.querySelector('[data-testid="marketing-pack-hero"]')?.textContent).toMatch(
-      /Advantage A7/
+      /Marketing pack/
     );
     expect(container.querySelector('[data-testid="marketing-pack-build"]')).toBeTruthy();
     expect(container.querySelector('[data-testid="marketing-pack-empty"]')).toBeTruthy();

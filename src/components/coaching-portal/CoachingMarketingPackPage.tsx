@@ -217,7 +217,7 @@ export function CoachingMarketingPackPage() {
         hasPack={Boolean(pack)}
       />
       <div className={coachingHeroBand} data-testid="marketing-pack-hero">
-        <p className={coachingEyebrow}>Marketing pack · Advantage A7</p>
+        <p className={coachingEyebrow}>Marketing pack</p>
         <h1 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-[1.75rem]">
           Your website, Google and social plan
         </h1>
