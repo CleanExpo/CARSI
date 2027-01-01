@@ -1,5 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+// The frozen list of 27/08/2026, so a renewal or a hold on the real register cannot change this test.
+vi.mock(
+  '../../../data/seed/cec-approvals.json',
+  () => import('../../../config/fixtures/cec-approvals-2026-08-27.json')
+);
+
 /**
  * Licence-critical: the renewal summary (`/api/lms/gamification/me/renewal-summary`) may credit
  * CEC for a completed course only while its IICRC approval was in force at completion — on or

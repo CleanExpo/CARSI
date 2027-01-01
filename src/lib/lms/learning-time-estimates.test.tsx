@@ -1,5 +1,12 @@
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+
+// The frozen list of 27/08/2026, so a renewal or a hold on the real register cannot change this test.
+vi.mock(
+  '../../../data/seed/cec-approvals.json',
+  () => import('../../../config/fixtures/cec-approvals-2026-08-27.json')
+);
+
 import { matchesDuration } from '@/components/lms/CourseGrid';
 import { CourseTextThumbnail } from '@/components/lms/CourseTextThumbnail';
 import { CourseSchema } from '@/components/seo/JsonLd';
@@ -10,7 +17,7 @@ import { isCecApprovedCourse } from '@/lib/seed/cec-approvals';
 const PRINCIPLES = 'introduction-to-water-damage-principles';
 
 describe('learning time estimates (GP-880)', () => {
-  it('covers the 12 word-counted courses, each one CEC-approved', () => {
+  it('covers the 12 word-counted courses, each one on the approved list of 27/08/2026', () => {
     expect(ESTIMATED_COURSE_SLUGS).toHaveLength(12);
     for (const slug of ESTIMATED_COURSE_SLUGS) expect(isCecApprovedCourse(slug), slug).toBe(true);
   });

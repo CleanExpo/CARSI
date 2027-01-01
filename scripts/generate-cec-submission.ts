@@ -17,7 +17,8 @@ import { fileURLToPath } from 'node:url';
 
 import type { CatalogCourse, CoursesCatalogFile } from '../src/lib/seed/courses-catalog-types';
 import { IICRC_APPROVED_CEC_PROVIDER } from '../src/lib/iicrc/approved-wording';
-import { getCecApproval } from '../src/lib/seed/cec-approvals';
+import { cecCreditWindows, cecWindowCovering, getCecApproval } from '../src/lib/seed/cec-approvals';
+import { isEntryPoint } from './lib/is-entry-point.mjs';
 import { resolveDurationHours } from '../src/lib/seed/cec-hours';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -45,11 +46,17 @@ function firstParagraph(s: string | null | undefined, maxLen = 900): string | nu
   return para.length > maxLen ? `${para.slice(0, maxLen).trimEnd()}…` : para;
 }
 
-function formatAuDate(d: Date): string {
-  return d.toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
+/** Approval dates are UTC days; "prepared on" is the day in Brisbane. */
+function formatAuDate(d: Date, timeZone = 'UTC'): string {
+  return d.toLocaleDateString('en-AU', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone,
+  });
 }
 
-function buildPack(course: CatalogCourse, instructorName: string | null): string {
+export function buildPack(course: CatalogCourse, instructorName: string | null): string {
   const durationHours = resolveDurationHours({
     durationHours: course.durationHours,
     shortDescription: course.shortDescription,
@@ -80,12 +87,21 @@ function buildPack(course: CatalogCourse, instructorName: string | null): string
   }
 
   const registryEntry = getCecApproval(course.slug);
-  const today = formatAuDate(new Date());
-  // A course already holding an IICRC approval is a RENEWAL, not a first submission. Saying
-  // "submitted before any CEC claim is made" about a course that has carried approved hours
-  // would misstate its history to the IICRC.
-  const renewal = registryEntry?.status === 'approved' ? registryEntry : null;
-  const expiry = renewal?.expiresAt ? formatAuDate(new Date(renewal.expiresAt)) : null;
+  const now = new Date();
+  const today = formatAuDate(now, 'Australia/Brisbane');
+  // The dates decide, never `status` alone: a course on hold or waiting for its renewal keeps its
+  // earlier approvals in `priorPeriods`, and an "approved" one may have ended or not started yet.
+  // A course that has ever held an approval is a RENEWAL. Calling it a first submission would
+  // misstate its history to the IICRC.
+  const windows = cecCreditWindows(registryEntry).map((w) => ({
+    ...w,
+    when:
+      now.getTime() >= w.to ? 'ended' : now.getTime() < w.from ? 'not started yet' : 'in force now',
+    text: `${w.approvedHours} CEC hour(s), ref ${w.iicrcReference}, ${formatAuDate(new Date(w.from))} to ${formatAuDate(new Date(w.to))}`,
+  }));
+  const renewal = windows.length > 0;
+  const current = cecWindowCovering(registryEntry, now);
+  const history = windows.map((w) => `${w.text} (${w.when})`).join('; ');
 
   return `# IICRC CEC Course Approval ${renewal ? 'Renewal' : 'Submission'} — ${course.title}
 
@@ -109,7 +125,7 @@ Prepared ${today} for submission to **CECCourse@iicrcnet.org**.
 - **Delivery:** online, self-paced (on demand) at ${PROVIDER_WEBSITE}
 ${
     renewal
-      ? `- **Renewal of an existing approval:** ${renewal.approvedHours} CEC hour(s), ref ${renewal.iicrcReference}${expiry ? `, expiring ${expiry}` : ''}. CARSI asks the IICRC to renew it.`
+      ? `- **Approvals on record:** ${history}. CARSI asks the IICRC to renew the approval.`
       : `- **Available from:** ${today} (submitted for approval before any CEC claim is made)`
   }
 - **Duration:** ${
@@ -119,7 +135,7 @@ ${
   }
 ${
     renewal
-      ? `- **CEC credit:** currently approved as above. CARSI asks the IICRC to confirm the credit on renewal. If the approval lapses, CARSI stops showing CEC hours for this course from its expiry date.`
+      ? `- **CEC credit:** ${current ? `${current.approvedHours} CEC hour(s) approved until ${formatAuDate(new Date(current.to))}` : 'no approval is in force today, and none is claimed'}. CARSI asks the IICRC to confirm the credit on renewal. CARSI shows CEC hours for this course only while an approval is in force.`
       : '- **CEC credit:** none claimed. CARSI asks the IICRC to determine the credit for the duration stated above. No CEC value is published for this course on any surface until an approval is recorded in `data/seed/cec-approvals.json`.'
   }
 
@@ -149,12 +165,14 @@ ${objectives.length > 0 ? objectives.map((o) => `- ${o}`).join('\n') : '- TBC �
 
 Registry status for this course: ${
     registryEntry
-      ? `**${registryEntry.status}**${registryEntry.status === 'approved' ? ` — ${registryEntry.approvedHours} CEC hour(s), ref ${registryEntry.iicrcReference}` : ''}`
+      ? `**${registryEntry.status}**${history ? ` — ${history}` : ''}`
       : '**not_submitted** (no entry in data/seed/cec-approvals.json yet)'
   }.
 On IICRC approval, the founder records {slug, status: "approved", approvedHours, approvedAt,
-iicrcReference, evidence} in \`data/seed/cec-approvals.json\` — only then may the course
-display CEC hours (validated by \`npm run check:cec\`).
+expiresAt, iicrcReference, evidence} in \`data/seed/cec-approvals.json\` — only then may the course
+display CEC hours (validated by \`npm run check:cec\`). The approvedHours, approvedAt, expiresAt,
+iicrcReference and evidence of any approval already on record are copied into \`priorPeriods\` unchanged first,
+because learners' past credit is read from them.
 `;
 }
 
@@ -164,10 +182,14 @@ function main() {
   let outPath: string | null = null;
   if (outFlag !== -1) {
     outPath = args[outFlag + 1] ?? null;
+    if (!outPath || outPath.startsWith('-')) {
+      console.error('--out needs a file name, so nothing was written.');
+      process.exit(1);
+    }
     args.splice(outFlag, 2);
   }
   const slug = args[0]?.trim();
-  if (!slug) {
+  if (!slug || args.length > 1) {
     console.error('Usage: npx tsx scripts/generate-cec-submission.ts <course-slug> [--out <file>]');
     process.exit(1);
   }
@@ -191,4 +213,4 @@ function main() {
   }
 }
 
-main();
+if (isEntryPoint(import.meta.url)) main();

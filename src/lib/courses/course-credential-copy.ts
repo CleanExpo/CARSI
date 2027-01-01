@@ -1,7 +1,7 @@
 /**
  * Course-page credential wording (Linear GP-748, founder ruling 21/11/2026: "Drop IICRC entirely").
  *
- * Only a course approved in data/seed/cec-approvals.json (isCecApprovedCourse) may name the
+ * Only a course approved in data/seed/cec-approvals.json (mayNameTheIicrc) may name the
  * IICRC on its page; it keeps the GP-704 disclaimer. Every other course says only that it is a
  * CARSI course and a CARSI-issued credential. The page, the credential paragraph
  * (CoursePublicDetail) and the Course JSON-LD (courseCredentialStatement) all take the same flag.

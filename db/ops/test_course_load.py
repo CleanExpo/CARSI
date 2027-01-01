@@ -517,6 +517,21 @@ class PageCheck(unittest.TestCase):
         self.assertEqual(self.bad(page(), approved=True), ["credential sentence"])
         self.assertEqual(len(self.bad("")), 4)
 
+    def test_expects_the_iicrc_sentence_when_the_page_shows_it(self):
+        def period(start, end):
+            return {"approvedHours": 1, "approvedAt": start, "expiresAt": end}
+        running, over = period("2020-01-01", "2999-01-01"), period("2020-01-01", "2021-01-01")
+        for entry, want in (
+                (None, False),
+                ({"status": "approved", **over}, True),
+                ({"status": "pending", "priorPeriods": [running]}, True),
+                ({"status": "pending", "priorPeriods": [over]}, False),
+                ({"status": "pending", "priorPeriods": [period("2998-01-01", "2999-01-01")]}, False),
+                ({"status": "pending", "priorPeriods": [{**running, "approvedHours": 0.5}]}, False),
+                ({"status": "pending", "priorPeriods": "unreadable"}, False)):
+            approvals = {"approvals": [{"slug": SLUG, **entry}] if entry else []}
+            self.assertEqual(cl.page_names_iicrc(approvals, SLUG), want, entry)
+
     def test_retries_for_ten_minutes(self):
         os.environ.update(GITHUB_REF="refs/heads/main", SLUG=SLUG)
         old = cl.fetch, cl.read_json, cl.time.sleep
@@ -536,6 +551,20 @@ class PageCheck(unittest.TestCase):
             cl.step_check()
         self.assertGreaterEqual(sum(waits[2:]), 600)
 
+    def test_the_approval_dates_are_read_again_on_each_try(self):
+        os.environ.update(GITHUB_REF="refs/heads/main", SLUG=SLUG)
+        old = cl.fetch, cl.read_json, cl.time.sleep, cl.page_names_iicrc
+        self.addCleanup(lambda: (setattr(cl, "fetch", old[0]), setattr(cl, "read_json", old[1]),
+                                 setattr(cl.time, "sleep", old[2]), setattr(cl, "page_names_iicrc", old[3])))
+        cl.read_json = lambda rel: {"courses": [COURSE], "approvals": []}
+        cl.time.sleep = lambda wait: None
+        # The approval ends after the first try: a page still showing the credit is then wrong.
+        names, replies = [True, False, False], [None, page(sentence=cl.CEC_SENTENCE), page()]
+        cl.page_names_iicrc = lambda approvals, slug: names.pop(0)
+        cl.fetch = lambda url: replies.pop(0)
+        cl.step_check()
+        self.assertEqual((names, replies), ([], []))
+
     def test_rules_copied_from_the_page_still_match_it(self):
         def text(rel):
             return (REPO / rel).read_text(encoding="utf-8")
@@ -548,8 +577,10 @@ class PageCheck(unittest.TestCase):
         self.assertIn("How the course is built</h2>", detail)
         self.assertIn(f"CARSI_CREDENTIAL_STATEMENT = '{cl.CARSI_SENTENCE}'",
                       text("src/components/seo/JsonLd.tsx"))
-        self.assertIn("isCecApprovedCourse(course.slug)",
+        self.assertIn("const cecApproved = mayNameTheIicrc(course.slug);",
                       text("app/(public)/courses/[slug]/page.tsx"))
+        self.assertIn("return isCecApprovedCourse(slug) || offeredCecHours(slug, now) !== null;",
+                      text("src/lib/server/course-cec-hours.ts"))
         self.assertIn("return getCecApproval(slug)?.status === 'approved';",
                       text("src/lib/seed/cec-approvals.ts"))
         self.assertIn("process.env.DATABASE_CA_CERT", text("src/lib/prisma.ts"))

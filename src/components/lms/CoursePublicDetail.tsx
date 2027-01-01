@@ -94,7 +94,7 @@ export function CoursePublicDetail({
   previewLesson?: { title: string; preview_body: string } | null;
   aggregateRating?: { ratingValue: number; reviewCount: number } | null;
   /**
-   * True only for a course approved in data/seed/cec-approvals.json (isCecApprovedCourse). Only
+   * True only for a course approved in data/seed/cec-approvals.json (mayNameTheIicrc). Only
    * then does the page name the IICRC (the GP-704 disclaimer); every other course says only that
    * it is a CARSI course and credential (GP-748). Defaults to false: fail closed.
    * One exception: a course CARSI is applying for carries the IICRC's own disclaimer

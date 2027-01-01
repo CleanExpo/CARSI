@@ -17,12 +17,13 @@
  */
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
+import { RECORDED_APPROVED } from '../src/test-utils/cec-register.mjs';
 import { evaluate, scopeHits } from './check-iicrc-scope.mjs';
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -225,8 +226,11 @@ test('fails closed: unknown field, unknown seed file, unreadable JSON, empty reg
 
 test('reads the real repository at full scope (scope floor)', () => {
   const { stats } = evaluate(REPO);
-  assert.ok(stats.courses.size >= 40, `only ${stats.courses.size} non-approved courses scanned`);
-  assert.ok(stats.approvedSkipped.size >= 38, `only ${stats.approvedSkipped.size} approved courses seen`);
+  // Every course in the catalogue is either approved or scanned, by name.
+  const catalogue = JSON.parse(readFileSync(join(REPO, 'data/seed/courses-catalog.json'), 'utf8')).courses.map((c) => c.slug);
+  assert.ok(catalogue.length >= 80, `only ${catalogue.length} courses in the catalogue`);
+  assert.deepEqual(catalogue.filter((slug) => !RECORDED_APPROVED.includes(slug) && !stats.courses.has(slug)), []);
+  assert.deepEqual([...stats.approvedSkipped].sort(), RECORDED_APPROVED);
   assert.ok(stats.surfaces >= 2000, `only ${stats.surfaces} surfaces scanned`);
 });
 

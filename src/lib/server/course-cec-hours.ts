@@ -3,11 +3,18 @@ import { type CertificateDay, certificateDay } from '@/lib/certificate/certifica
 import { isCecExcludedSlug } from '@/lib/seed/cec-professional-assignments';
 import {
   type CecApprovalEntry,
+  type CecCreditWindow,
   cecCreditWindows,
   cecWindowCovering,
   getApprovedCecHours,
+  getCecApproval,
   getCecApprovalEntries,
+  hasCreditToCome,
+  isCecApprovedCourse,
 } from '@/lib/seed/cec-approvals';
+
+// The founder's list as it was recorded on 27/08/2026, kept unchanged. See `isOriginalApproval`.
+import originalList from '../../../config/fixtures/cec-approvals-2026-08-27.json';
 
 /** Course fields used to resolve IICRC CEC hours for certificates and credentials. */
 export type LmsCourseCecSource = {
@@ -62,7 +69,8 @@ export type CompletionDates = {
 /**
  * Why a course carries the hours it does:
  * - `approved-window`: finished while an approval was in force.
- * - `before-register`: finished before the first approval on the register. Certificates only.
+ * - `before-register`: finished before the first approval on the founder's original list.
+ *   Certificates only.
  * - `offer`: not finished; finishing it now would earn the hours of the approval in force.
  * - `none`: no credit.
  */
@@ -83,6 +91,22 @@ export type CourseCredit = {
 };
 
 /**
+ * True when this is the approval the founder's original list records for this course: same start,
+ * hours and reference (its end may since have come forward). A date alone is not enough. An approval
+ * recorded later with an early start date would otherwise give credit on certificates issued before
+ * anybody had applied for it.
+ */
+function isOriginalApproval(slug: string, window: CecCreditWindow): boolean {
+  return originalList.approvals.some(
+    (o) =>
+      o.slug === slug &&
+      o.approvedAt === window.approvedAt &&
+      o.approvedHours === window.approvedHours &&
+      o.iicrcReference === window.iicrcReference
+  );
+}
+
+/**
  * THE ONE PLACE a learner's CEC credit is decided: which date counts, how many hours, and why.
  * Certificates, the verify page, transcripts, dashboards, renewal totals, reminders, IICRC
  * submissions and "what would I earn today" all call this, so they cannot disagree.
@@ -90,8 +114,10 @@ export type CourseCredit = {
  *
  * `use` is required, so each caller says what its figure is for:
  * - `certificate`: evidence the learner already holds. A completion before the first recorded
- *   window keeps that window's hours. The register starts at the founder's 2024 list and does not
- *   say whether an earlier approval existed, so those issued certificates are not changed here.
+ *   window keeps that window's hours, for courses on the founder's original list only. That list
+ *   starts in 2024 and does not say whether an earlier approval existed, so those issued
+ *   certificates are not changed here. A course approved since then had no approval before it, so
+ *   finishing it earlier earned nothing.
  * - `claim`: anything counted toward an IICRC renewal or sent to the IICRC. Only an approval on
  *   the register that covers the completion counts.
  *
@@ -135,7 +161,12 @@ export function resolveCourseCredit({
   if (earned) return { ...credit, earnedHours: earned.approvedHours, rule: 'approved-window' };
 
   const first = cecCreditWindows(entry)[0];
-  if (use === 'certificate' && first && completedOn.getTime() < first.from) {
+  if (
+    use === 'certificate' &&
+    first &&
+    isOriginalApproval(key, first) &&
+    completedOn.getTime() < first.from
+  ) {
     return { ...credit, earnedHours: first.approvedHours, rule: 'before-register' };
   }
   return credit;
@@ -163,12 +194,22 @@ export function offeredCecHours(
 }
 
 /**
+ * True when a course page may name the IICRC (GP-748): the course is approved on the register, or an
+ * approval of it still runs. A course on hold gives credit until its date, so its page must say so.
+ */
+export function mayNameTheIicrc(slug: string | null | undefined, now: Date = new Date()): boolean {
+  return isCecApprovedCourse(slug) || offeredCecHours(slug, now) !== null;
+}
+
+/**
  * True when a completion could carry CEC credit, so the course needs a passed assessment (GP-432):
- * it is approved on the register, or an earlier approval still runs while its renewal is pending.
+ * it is approved on the register, or an earlier approval still runs, or is yet to start, while its
+ * renewal is pending. A course published just before its credit starts must already have its quiz.
  * The completion rule and the publish check both ask this, so they cannot disagree (GP-827).
  */
 export function needsAssessmentForCec(slug: string): boolean {
-  return resolveLmsCourseCecHours({ slug }) !== null || offeredCecHours(slug) !== null;
+  if (isCecExcludedSlug(slug)) return false;
+  return resolveLmsCourseCecHours({ slug }) !== null || hasCreditToCome(getCecApproval(slug), new Date());
 }
 
 /** Formatted CEC label for listings and certificates (`"4"`, `"2.5"`, or null). */

@@ -3,11 +3,22 @@
  * the publish gate refuses one that gives the learner no quiz to take. A course not on the
  * register completes on lessons and is not held to this.
  */
-import { describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it, vi } from 'vitest';
+
+// The frozen list of 27/08/2026, on a day inside its approvals, so neither a hold on the real
+// register nor the day the test runs on can turn the CEC course below into one without credit.
+vi.mock(
+  '../../../data/seed/cec-approvals.json',
+  () => import('../../../config/fixtures/cec-approvals-2026-08-27.json')
+);
+vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-01T00:00:00Z') });
+afterAll(() => vi.useRealTimers());
+
+import { getCecApproval } from '@/lib/seed/cec-approvals';
 
 import { assessmentBlockers, evaluatePublishGate, type PublishGateCourse } from './course-publish-gate';
 
-// On data/seed/cec-approvals.json with status 'approved' (the registry the completion rule reads).
+// Approved on that list (the completion rule reads the same register).
 const CEC_SLUG = 'introduction-to-porous-materials-drying';
 const NON_CEC_SLUG = 'gp-827-course-with-no-cec-approval';
 const QUIZ_ID = '11111111-2222-4333-8444-555555555555';
@@ -76,6 +87,26 @@ describe('GP-827 publish gate: a CEC course must have a quiz a learner can reach
     const c = course(CEC_SLUG, { quiz: true, lesson: 'body' });
     c.quizzes.push({ ...c.quizzes[0]!, id: '99999999-2222-4333-8444-555555555555', title: 'Orphan' });
     expect(assessmentBlockers(c)).toEqual([expect.objectContaining({ check: 'assessment', message: expect.stringMatching(/Orphan/) })]);
+  });
+
+  it.each([
+    ['yet to start', '2026-12-05', '2026-12-20', 1],
+    ['still running', '2026-11-01', '2026-12-20', 1],
+    ['over', '2026-11-01', '2026-12-01', 0],
+  ])('a course on hold whose credit is %s gives %s to %s: %i blocker(s)', (_n, approvedAt, expiresAt, blockers) => {
+    const entry = getCecApproval(CEC_SLUG)!;
+    const before = { ...entry };
+    Object.assign(entry, {
+      status: 'not_submitted',
+      approvedHours: null,
+      priorPeriods: [{ approvedHours: 1, approvedAt, expiresAt, iicrcReference: 'R' }],
+    });
+    try {
+      expect(assessmentBlockers(course(CEC_SLUG))).toHaveLength(blockers);
+    } finally {
+      delete entry.priorPeriods;
+      Object.assign(entry, before);
+    }
   });
 
   it('does not hold a course without CEC approval to it (it completes on lessons)', () => {

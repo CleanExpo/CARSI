@@ -31,8 +31,8 @@ const RESULTS: Record<string, (...args: unknown[]) => unknown> = {
   'lmsLessonProgress.upsert': () => ({}),
   'lmsQuiz.findMany': () => [{ id: 'q1' }],
   'lmsQuizAttempt.findMany': () => [{ quizId: 'q1' }],
-  'lmsPracticalAssessment.findMany': () => [],
-  'lmsAssessmentSubmission.findMany': () => [],
+  'lmsPracticalAssessment.findMany': () => [{ id: 'a1' }],
+  'lmsAssessmentSubmission.findMany': () => [{ assessmentId: 'a1' }],
   $queryRaw: () => [{ id: 'e1', studentId: 's1', courseId: 'c1', status: 'active' }],
 };
 
@@ -99,7 +99,8 @@ describe('GP-432: completion is decided from evidence read under the enrolment r
     const lock = calls.indexOf('tx:$queryRaw');
     expect(lock).toBeGreaterThan(-1);
     const evidence = calls.filter((c) => EVIDENCE.some((e) => c.endsWith(`:${e}`)));
-    expect(evidence.length).toBeGreaterThan(0);
+    // Every kind of evidence is read, so none is left unchecked below.
+    expect([...new Set(evidence.map((c) => c.split(':')[1]))].sort()).toEqual([...EVIDENCE].sort());
     for (const read of evidence) {
       expect(read.startsWith('tx:'), `${read} must run inside the locked transaction`).toBe(true);
       expect(calls.indexOf(read), `${read} must come after the lock`).toBeGreaterThan(lock);

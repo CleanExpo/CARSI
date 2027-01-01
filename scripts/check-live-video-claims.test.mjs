@@ -14,7 +14,9 @@ const entry = (over) => ({
   slug: 'a-course', urls: [`${HOST}/v1/a.mp4`], verdict: 'clear', reviewedAt: '2026-12-27',
   saysAccredited: null, cecHoursShown: null, ...over,
 });
-const approval = { slug: 'a-course', status: 'approved', approvedHours: 1, expiresAt: '2027-01-18' };
+const approval = {
+  slug: 'a-course', status: 'approved', approvedHours: 1, approvedAt: '2024-01-18', expiresAt: '2027-01-18',
+};
 
 test('the committed ledger is valid', () => {
   assert.deepEqual(ledgerProblems(ledger, approvals, NOW), []);
@@ -44,6 +46,7 @@ test('a credit number must match an approval that is in force', () => {
   assert.match(ledgerProblems(shows(2), [approval], NOW)[0], /shows 2 CEC, which no approval in force/);
   assert.match(ledgerProblems(shows(1), [], NOW)[0], /no approval in force/);
   assert.match(ledgerProblems(shows(1), [approval], new Date('2027-01-18T00:00:00Z'))[0], /no approval in force/);
+  assert.match(ledgerProblems(shows(1), [approval], new Date('2024-01-17T00:00:00Z'))[0], /no approval in force/);
 });
 
 test('an entry that leaves out a finding is a problem', () => {
@@ -56,6 +59,13 @@ test('an entry that leaves out a finding is a problem', () => {
 test('a partial review must say what was looked at', () => {
   assert.deepEqual(ledgerProblems({ videos: [entry({ evidence: 'captions only' })] }, [], NOW), []);
   assert.match(ledgerProblems({ videos: [entry({ evidence: ' ' })] }, [], NOW)[0], /evidence/);
+});
+
+test('a review in the wrong shape is a problem, not a crash', () => {
+  for (const wrong of [
+    null, {}, entry({ slug: 7 }), entry({ urls: [null] }), entry({ urls: 'x' }),
+    entry({ reviewedAt: '2026-02-30' }), entry({ cecHoursShown: [1] }), entry({ cecHoursShown: '1' }),
+  ]) assert.ok(ledgerProblems({ videos: [wrong] }, [approval], NOW).length > 0, JSON.stringify(wrong));
 });
 
 test('one video cannot have two entries', () => {
@@ -84,7 +94,7 @@ const WITHHELD = 'https://www.youtube.com/watch?v=2Q2ZKFMMMKc';
 const CLEAR = 'https://www.youtube.com/watch?v=ivoWtiCSDx8';
 
 /** Run the real daily check against a site whose courses show these videos. */
-async function runLive(t, videos, change = {}) {
+async function runLive(t, videos, change = {}, files = undefined, onRead = () => {}) {
   const pages = {
     '/api/lms/courses': { items: Object.keys(videos).map((slug) => ({ slug })), total: Object.keys(videos).length },
     ...Object.fromEntries(
@@ -94,14 +104,16 @@ async function runLive(t, videos, change = {}) {
   };
   const lines = [];
   t.mock.method(globalThis, 'fetch', async (url) => {
-    const page = pages[new URL(url).pathname];
+    const { pathname } = new URL(url);
+    const page = pages[pathname];
+    if (pathname !== '/api/lms/courses') onRead();
     if (page === undefined) return new Response('', { status: 404 });
     return typeof page === 'string' ? new Response(page) : Response.json(page);
   });
   t.mock.method(console, 'log', () => {});
   t.mock.method(console, 'error', (line) => lines.push(line));
   try {
-    const code = await main(['--live', 'https://site.test']);
+    const code = await main(['--live', 'https://site.test'], files);
     return { code, errors: lines.join('\n') };
   } finally {
     t.mock.restoreAll();
@@ -137,6 +149,7 @@ test('live: a run that could not see every course is not a pass', async (t) => {
   for (const [name, change] of Object.entries({
     'empty list': { '/api/lms/courses': { items: [], total: 0 } },
     'short list': { '/api/lms/courses': { items: [{ slug: 'a' }], total: 2 } },
+    'a course listed twice': { '/api/lms/courses': { items: [{ slug: 'a' }, { slug: 'a' }], total: 2 } },
     'list entry without a slug': { '/api/lms/courses': { items: [{ slug: 'a' }, {}], total: 2 } },
     'list is a web page': { '/api/lms/courses': '<!doctype html><title>Back soon</title>' },
     'course missing': { '/api/lms/courses/b': undefined },
@@ -145,4 +158,29 @@ test('live: a run that could not see every course is not a pass', async (t) => {
     'a different course': { '/api/lms/courses/b': { slug: 'c', intro_video_url: null } },
     'video in an unknown shape': { '/api/lms/courses/b': { slug: 'b', intro_video_url: [WITHHELD] } },
   })) await assert.rejects(runLive(t, { a: CLEAR, b: null }, change), undefined, name);
+});
+
+test('live: a video with a credit number is allowed only on the course it was cleared for', async (t) => {
+  // Its own review and approval, so that this runs whatever the committed ledger holds today.
+  const files = { ledger: { videos: [entry({ urls: [CLEAR], cecHoursShown: 1 })] }, approvals: [approval] };
+  t.mock.timers.enable({ apis: ['Date'], now: NOW });
+  assert.equal((await runLive(t, { 'a-course': CLEAR, b: null }, {}, files)).code, 0);
+  const reused = await runLive(t, { 'a-course': CLEAR, b: CLEAR }, {}, files);
+  assert.equal(reused.code, 1);
+  assert.match(reused.errors, /WITHHELD: b shows/);
+  assert.doesNotMatch(reused.errors, /a-course shows/);
+});
+
+test('live: an approval that ends while a course is being read', async (t) => {
+  const files = { ledger: { videos: [entry({ urls: [CLEAR], cecHoursShown: 1 })] }, approvals: [approval] };
+  // The clock moves past the end during the first `crossings` reads of the course.
+  for (const [crossings, start, code] of [[0, 1, 0], [0, 0, 1], [1, 1, 1]]) {
+    t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2027-01-18T00:00:00Z') - start });
+    const result = await runLive(t, { 'a-course': CLEAR }, {}, files, () => crossings && t.mock.timers.tick(1));
+    assert.equal(result.code, code, `${crossings} ${start}`);
+    t.mock.timers.reset();
+  }
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2027-01-17T23:59:59.999Z') });
+  const DAY = 24 * 60 * 60 * 1000;
+  await assert.rejects(runLive(t, { 'a-course': CLEAR }, {}, files, () => t.mock.timers.tick(DAY)), /one UTC day/);
 });

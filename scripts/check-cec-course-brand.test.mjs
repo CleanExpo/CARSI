@@ -16,16 +16,16 @@
  */
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 
-import { brandHits, evaluate, loadRepoInputs } from './check-cec-course-brand.mjs';
+import { APPROVED_OR_RUNNING, ORIGINAL_APPROVED } from '../src/test-utils/cec-register.mjs';
+import { brandHits, cecCourses, evaluate, loadRepoInputs } from './check-cec-course-brand.mjs';
 
 const real = loadRepoInputs(process.cwd());
 const clone = () => structuredClone(real);
-const CARD_SLUG = 'introduction-to-air-quality-fundamentals';
 
 function findJson(inputs, path) {
   const file = inputs.jsonFiles.find((f) => f.path === path);
@@ -45,18 +45,51 @@ function firstLesson(course) {
   return lesson;
 }
 
+/** An approved course that has every kind of surface planted below, whichever is approved today. */
+const CARD_SLUG = APPROVED_OR_RUNNING.find(
+  (slug) =>
+    real.jsonFiles.some((f) => f.path === `data/seo/course-cards/${slug}.json`) &&
+    findJson(real, 'data/video/course-intro-video-briefs.json').briefs.some((b) => b.courseSlug === slug) &&
+    findJson(real, 'data/video/course-intro-video-results.json').results[slug]
+);
+assert.ok(CARD_SLUG, 'an approved course with a card, an intro brief and an intro video is needed');
+
 const findingsFor = (inputs, slug) => evaluate(inputs).findings.filter((f) => f.includes(slug));
 
 test('reads the real registry and every approved course (scope floor)', () => {
-  assert.equal(real.approvedSlugs.length, 38);
+  assert.deepEqual([...real.approvedSlugs].sort(), APPROVED_OR_RUNNING);
   assert.ok(real.productNames.length >= 200);
   const { surfaces } = evaluate(real);
   const kinds = (pattern) => surfaces.filter((s) => pattern.test(s.where)).length;
+  const coursesIn = (pattern) => [...new Set(surfaces.filter((s) => pattern.test(s.where)).map((s) => s.slug))].sort();
   // Distinct courses, not surfaces: another course may link an approved one (pathway nextSteps).
-  assert.equal(new Set(surfaces.filter((s) => /courses-catalog\.json/.test(s.where)).map((s) => s.slug)).size, 38);
-  assert.ok(kinds(/data\/seo\/course-cards\//) >= 20);
+  assert.deepEqual(coursesIn(/courses-catalog\.json/), APPROVED_OR_RUNNING);
+  const cards = readdirSync('data/seo/course-cards').map((name) => name.replace(/\.json$/, ''));
+  const approvedCards = APPROVED_OR_RUNNING.filter((slug) => cards.includes(slug));
+  // A hold changes which cards are checked, never how many the original courses have.
+  assert.ok(ORIGINAL_APPROVED.filter((slug) => cards.includes(slug)).length >= 20);
+  assert.ok(approvedCards.length > 0);
+  assert.deepEqual(coursesIn(/data\/seo\/course-cards\//).filter((slug) => cards.includes(slug)), approvedCards);
   assert.ok(kinds(/course-intro-video-briefs\.json/) >= 1);
   assert.ok(kinds(/course-thumbnail-briefs\.json/) >= 1);
+});
+
+test('a course on hold is checked until its approval ends', () => {
+  const term = { approvedHours: 1, approvedAt: '2024-01-18', expiresAt: '2027-01-07' };
+  const approvals = [
+    { slug: 'held', status: 'not_submitted', priorPeriods: [term] },
+    { slug: 'lapsed', status: 'approved', ...term },
+    { slug: 'never', status: 'submitted' },
+  ];
+  assert.deepEqual(cecCourses(approvals, new Date('2027-01-06T23:59:59.999Z')), ['held', 'lapsed']);
+  assert.deepEqual(cecCourses(approvals, new Date('2027-01-07T00:00:00Z')), ['lapsed']);
+});
+
+test('a course on hold before its credit starts is already kept free of the brand', () => {
+  const period = { approvedHours: 1, approvedAt: '2027-02-01', expiresAt: '2027-03-01', iicrcReference: 'R' };
+  const approvals = [{ slug: 'ahead', status: 'not_submitted', priorPeriods: [period] }];
+  assert.deepEqual(cecCourses(approvals, new Date('2027-01-06T00:00:00Z')), ['ahead']);
+  assert.deepEqual(cecCourses(approvals, new Date('2027-03-01T00:00:00Z')), []);
 });
 
 test('the real tree has no CCW brand in any CEC-approved course', () => {

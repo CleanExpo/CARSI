@@ -89,25 +89,71 @@ Their live pages returned "Course Not Found"; psychrometry has no summary or out
 - [ ] Sent to `CECCourse@iicrcnet.org` (date: ____)
 - [ ] IICRC renewal confirmed, then recorded in `data/seed/cec-approvals.json` (ask an agent;
       `npm run check:cec` validates it). Never overwrite the old dates: copy the old
-      `approvedHours`, `approvedAt`, `expiresAt` and `iicrcReference` into `priorPeriods` first,
-      then set the new ones. Learners' past credit is read from those old dates.
-      Never add an approval older than the first one recorded: certificates from before it keep its
-      hours, and `check:cec` refuses the change.
-      To put credit on hold instead: copy the old window into `priorPeriods` and there bring only its
+      `approvedHours`, `approvedAt`, `expiresAt`, `iicrcReference` and `evidence` into `priorPeriods` first,
+      then set the new ones, with the new approval's own reference and evidence. Learners' past
+      credit is read from those old dates.
+      Never add an approval older than one already recorded, in front of it or in a gap between two:
+      it would change what certificates say for people who finished then. `check:cec` refuses it, and
+      Phill decides.
+- [ ] To put credit on hold instead: copy the old window into `priorPeriods` and there bring only its
       `expiresAt` forward, to a date a few days ahead. On the entry itself set `status` to
       `not_submitted` and `approvedHours` to null, remove its dates and reference, and set the
       course's `cecHours` to 0 in `courses-catalog.json` if it is above 0. Never use today or an
       earlier date: an approval ends at 00:00 UTC (10:00 am in Brisbane), so that would take credit
-      back from people who have already finished. `check:cec` needs at least 24 hours, and checks
-      again at release.
-      **Limit of that check.** After merging a hold, confirm `/api/health` reports the merged commit
-      before the end date. If the release failed or is late, move the end date forward before anything else is
-      released. The check catches this by comparing with the live site, but when the live site
-      cannot be read it only warns, so that a fix for a site that is down is never blocked.
-      **Undoing a release.** Revert the code only and keep `data/seed/cec-approvals.json` as it is. A
-      revert that also takes back a renewal or a hold is refused by `check:cec`. Restoring an older
-      build in DigitalOcean brings back that build's register too, so put the current one live again
-      as soon as the fault is fixed.
+      back from people who have already finished. Release a hold on its own, and confirm it
+      is live before recording a new approval of the same course.
+      A course on hold no longer counts as approved, so `npm run check:iicrc-scope` then lists every
+      mention of the IICRC in its description and lessons. Reword each one in the same change, and
+      run it again until it lists none. The course page itself keeps its credit notice until the end
+      date, then drops it with no further change. A stored copy of the page can show it to the first
+      visitor after that.
+
+### What `check:cec` refuses, and when
+
+It runs on the pull request and again on the merged commit. Each time it uses that moment's date and
+compares the register with the one on main; on the merged commit it also compares it with the one that
+is live. These pass:
+
+- the same approvals as before;
+- an approval's end brought forward to a date at least 24 hours away;
+- one new current approval, newer than any on record and still running, with its own reference and no
+  more hours than the course is long. It may be recorded after its start date, because the IICRC's
+  letter always comes later. Check that date against the letter.
+
+Everything else is refused. In particular, an earlier period that was never on the register is refused,
+because people who finished then were told they had no credit.
+
+**When something else is needed, Phill decides.** The check never works out for itself that an old
+approval did not count, for example because a release failed. The usual case is a hold whose release
+failed or was late, so its date passed before learners saw it. Phill decides what those learners
+keep. An agent then records that decision in `data/seed/cec-approval-decisions.json`, in the same
+pull request as the correction:
+
+- `slug`, `decidedBy`, `decidedOn` (YYYY-MM-DD) and `reason`;
+- `approvals`: every approval the course is to hold afterwards, oldest first, each with `approvedHours`,
+  `approvedAt`, `expiresAt` and `iicrcReference`.
+
+Add it at the end of the list: only a course's last decision counts. Changing the start, hours or
+reference of an approval on the original list also removes the credit it gives certificates from before
+it began, so say so when asking Phill. Changing only its end does not.
+
+It allows exactly that result, for 14 days, and the check prints a warning that names the course. Phill
+reads it before merging. An agent never writes one without Phill's own words.
+
+**What the check cannot see**
+
+- After merging a hold, confirm `/api/health` reports the merged commit before the end date. If a
+  release is retried by hand later, the dates are not checked again.
+- When the live site cannot be read, only main is compared, with a warning, so that a fix for a site
+  that is down is never blocked.
+
+### Undoing a release
+
+Roll back the code only and keep `data/seed/cec-approvals.json` as it is. Restoring an older build in
+DigitalOcean brings back that build's register too, so put the current one live again as soon as the
+fault is fixed. If the older build is from before a hold and the hold's date has passed, some learners
+were refused credit and others were given it. The next release is refused until Phill decides what each
+group keeps.
 
 ## For Rana: locate the 4 courses not found on the live site (read-only)
 

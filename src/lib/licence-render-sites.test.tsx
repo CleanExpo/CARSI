@@ -9,13 +9,17 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
+// The frozen list of 27/08/2026, so a renewal or a hold on the real register cannot change this test.
+vi.mock(
+  '../../data/seed/cec-approvals.json',
+  () => import('../../config/fixtures/cec-approvals-2026-08-27.json')
+);
 vi.mock('next/link', () => ({
   default: ({ href, children }: { href: string; children: React.ReactNode }) =>
     createElement('a', { href }, children),
 }));
 
 import { approvedCoursesNeeded, CERT_LEVELS, DISCIPLINES } from '@/components/tools/CECCalculator';
-import { getCecApprovalEntries, isCecApprovalCurrent } from '@/lib/seed/cec-approvals';
 import { ALL_IICRC_CODES } from '@/lib/iicrc-discipline-display';
 import { CertificateArt } from '@/lib/certificate/CertificateArt';
 import {
@@ -88,31 +92,15 @@ describe('CEC calculator states the IICRC renewal rule correctly', () => {
 /**
  * Review of fc8d274a (P1-CALCULATOR-COURSE-UNDERCOUNT): the calculator divided the CECs still
  * needed by an assumed 2–3 CECs per course, so a Technician at 0 CECs was told 7 courses would
- * do, while every current approval in data/seed/cec-approvals.json is worth 1 CEC. The count now
+ * do, while every approval in data/seed/cec-approvals.json was worth 1 CEC. The count now
  * comes from the approvals in force when the calculator runs.
  */
 describe('CEC calculator course count comes from the approvals registry', () => {
-  function expectedFromRegistry(remaining: number, now: Date) {
-    const hours = getCecApprovalEntries()
-      .filter((e) => isCecApprovalCurrent(e, now))
-      .map((e) => e.approvedHours as number)
-      .sort((a, b) => b - a);
-    let total = 0;
-    let courses = 0;
-    for (const h of hours) {
-      if (total >= remaining) break;
-      total += h;
-      courses += 1;
-    }
-    return { courses, enough: total >= remaining, approvedCourses: hours.length };
-  }
-
-  it('calculator: a Technician at 0 CECs needs as many approved courses as the registry says', () => {
+  it('calculator: a Technician at 0 CECs needs 14 approved courses', () => {
     const now = new Date('2026-10-19T00:00:00Z');
     const result = approvedCoursesNeeded(14, now);
-    expect(result).toEqual(expectedFromRegistry(14, now));
-    // every current approval is worth 1 CEC, so 14 CECs needs 14 courses, not 7
-    expect(result.courses).toBeGreaterThanOrEqual(14);
+    // All 38 approvals in force that day are worth 1 CEC, so 14 CECs needs 14 courses, not 7.
+    expect(result).toEqual({ courses: 14, enough: true, approvedCourses: 38 });
   });
 
   it('calculator: once every approval has lapsed, no course counts', () => {

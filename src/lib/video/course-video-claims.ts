@@ -14,6 +14,10 @@ import ledger from '../../../data/video/course-video-claims.json';
 import { getCecApprovalEntries } from '@/lib/seed/cec-approvals';
 import { clearedVideoUrl } from './cleared-course-video.mjs';
 
-export function clearedCourseVideoUrl(stored: unknown, now: Date = new Date()): string | null {
-  return clearedVideoUrl(stored, ledger.videos, getCecApprovalEntries(), now);
+export function clearedCourseVideoUrl(
+  stored: unknown,
+  courseSlug: string,
+  now: Date = new Date()
+): string | null {
+  return clearedVideoUrl(stored, courseSlug, ledger.videos, getCecApprovalEntries(), now);
 }

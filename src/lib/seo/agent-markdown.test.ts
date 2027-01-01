@@ -1,6 +1,14 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it, vi } from 'vitest';
+
+// The frozen list of 27/08/2026, so a renewal or a hold on the real register cannot change this test.
+vi.mock('../../../data/seed/cec-approvals.json', () =>
+  import('../../../config/fixtures/cec-approvals-2026-08-27.json')
+);
+// A day inside those approvals, whatever day the test runs on.
+vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-01T00:00:00Z') });
+afterAll(() => vi.useRealTimers());
 
 import type { CourseListItem } from '@/lib/course-list-item';
 import { catalogueFromItems } from '@/lib/agents/public-catalogue';

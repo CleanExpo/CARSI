@@ -29,7 +29,8 @@ import { getDesignationForCourseSlug } from '@/lib/designations/registry';
 import { getCourseAudienceItems } from '@/lib/lms/course-audience';
 import { IICRC_DISCLAIMER } from '@/lib/iicrc/approved-wording';
 import { isCecApplicationCourse } from '@/lib/iicrc/cec-application-courses';
-import { getApprovedCecSlugs, isCecApprovedCourse } from '@/lib/seed/cec-approvals';
+import { mayNameTheIicrc } from '@/lib/server/course-cec-hours';
+import { APPLICANTS, APPROVED_OR_RUNNING, ORIGINAL_APPROVED } from '@/test-utils/cec-register.mjs';
 
 import { getCourseLearningOutcomes } from './course-credential-copy';
 
@@ -37,7 +38,7 @@ const REPO = join(__dirname, '..', '..', '..');
 const catalogue = JSON.parse(readFileSync(join(REPO, 'data/seed/courses-catalog.json'), 'utf8')) as {
   courses: { slug: string; title: string }[];
 };
-const approved = new Set(getApprovedCecSlugs());
+const approved = new Set(APPROVED_OR_RUNNING);
 const nonApproved = catalogue.courses.filter((c) => !approved.has(c.slug));
 const anApproved = catalogue.courses.find((c) => approved.has(c.slug));
 
@@ -86,16 +87,22 @@ function withoutDisclaimer(slug: string, html: string): string {
 
 describe('course page credential wording (GP-748)', () => {
   it('reads the real registry and catalogue (scope floor)', () => {
-    expect(approved.size).toBeGreaterThanOrEqual(38);
-    expect(nonApproved.length).toBeGreaterThanOrEqual(20);
-    expect(isCecApprovedCourse('water-damage-restoration-fundamentals')).toBe(false);
-    expect(anApproved && isCecApprovedCourse(anApproved.slug)).toBe(true);
-    expect(isCecApprovedCourse(null)).toBe(false);
+    // The page asks mayNameTheIicrc, so its answer for every course is compared with the file.
+    const said = catalogue.courses.map((c) => c.slug).filter((s) => mayNameTheIicrc(s));
+    expect(said.sort()).toEqual(APPROVED_OR_RUNNING);
+    // These are neither on the founder's list nor put forward, so no approval can ever remove them.
+    const never = catalogue.courses
+      .map((c) => c.slug)
+      .filter((s) => ![...ORIGINAL_APPROVED, ...APPLICANTS].includes(s));
+    expect(catalogue.courses.length).toBeGreaterThanOrEqual(80);
+    expect(never.length).toBeGreaterThan(0);
+    expect(nonApproved.map((c) => c.slug)).toEqual(expect.arrayContaining(never));
+    expect(mayNameTheIicrc(null)).toBe(false);
   });
 
   it('every non-approved catalogue course renders a page and JSON-LD with no IICRC beyond the #63 disclaimer', () => {
     for (const c of nonApproved) {
-      const html = renderPage(c.slug, c.title, isCecApprovedCourse(c.slug));
+      const html = renderPage(c.slug, c.title, mayNameTheIicrc(c.slug));
       expect(withoutDisclaimer(c.slug, html), c.slug).not.toMatch(/iicrc/i);
       expect(html, c.slug).toContain('A CARSI course and a CARSI-issued credential.');
     }
@@ -131,7 +138,7 @@ describe('course page credential wording (GP-748)', () => {
 
   it('the course page computes the flag from the registry and passes it to both components', () => {
     const src = readFileSync(join(REPO, 'app/(public)/courses/[slug]/page.tsx'), 'utf8');
-    expect(src).toMatch(/const cecApproved = isCecApprovedCourse\(course\.slug\);/);
+    expect(src).toMatch(/const cecApproved = mayNameTheIicrc\(course\.slug\);/);
     expect(src.match(/cecApproved=\{cecApproved\}/g)?.length).toBe(2);
     expect(src).toMatch(/getCourseLearningOutcomes\(course, designation, cecApproved\)/);
     // No IICRC wording may live in the page template itself; it is owned by the flagged helpers.

@@ -7,6 +7,12 @@
 import { PDFDocument, PDFRawStream, decodePDFRawStream } from 'pdf-lib';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+// The frozen list of 27/08/2026, so a renewal or a hold on the real register cannot change this test.
+vi.mock(
+  '../../../data/seed/cec-approvals.json',
+  () => import('../../../config/fixtures/cec-approvals-2026-08-27.json')
+);
+
 const mocks = vi.hoisted(() => ({ user: vi.fn(), enrollments: vi.fn() }));
 vi.mock('@/lib/prisma', () => ({
   prisma: {

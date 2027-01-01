@@ -7,7 +7,7 @@
  * only in data/seed/cec-approvals.json.
  *
  * Remove a slug if its application is dropped. Once a course is recorded as approved, remove it
- * here too; IicrcDisclaimer.test.tsx fails while a slug is in both places.
+ * here in the same change; IicrcDisclaimer.test.tsx fails while a slug is in both places.
  */
 export const CEC_APPLICATION_SLUGS: readonly string[] = [
   // Wave 1: published courses

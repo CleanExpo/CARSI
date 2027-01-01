@@ -35,8 +35,10 @@
  */
 import { readFileSync } from 'node:fs';
 
+import { cecHoursOn, slugKey } from '../src/lib/seed/cec-windows.mjs';
 import { blockBrowserRequest } from './check-live-buy-path.mjs';
 import { isEntryPoint } from './lib/is-entry-point.mjs';
+import { readInOneDay } from './lib/read-in-one-day.mjs';
 
 const SITE = (process.env.CARSI_SITE || 'https://carsi.com.au').replace(/\/$/, '');
 
@@ -107,17 +109,16 @@ export function judgeFirstScreen({ site, label, courseLinks, links }) {
   return { fault, pricedClasses, cecLinks };
 }
 
-/** Slugs with an approval in force at `now` (mirrors isCecApprovalCurrent; fails closed). */
+/** Slugs with an approval in force at `now` (the site's own rule; fails closed). */
 export function currentCecSlugs(registry, now = new Date()) {
-  const out = new Set();
-  for (const e of registry?.approvals || []) {
-    if (!e || typeof e.slug !== 'string' || e.status !== 'approved') continue;
-    const hours = e.approvedHours;
-    if (!(typeof hours === 'number' && Number.isFinite(hours) && hours > 0)) continue;
-    const expires = e.expiresAt ? Date.parse(e.expiresAt) : Number.NaN;
-    if (Number.isFinite(expires) && now.getTime() < expires) out.add(e.slug.toLowerCase());
-  }
-  return out;
+  const slugs = (registry?.approvals || []).map((e) => slugKey(e?.slug)).filter(Boolean);
+  return new Set(slugs.filter((s) => cecHoursOn(registry.approvals, s, now) !== null));
+}
+
+/** The CEC list, with the approvals in force at the moment it was read. */
+export async function readCecListWithApprovals(read, registry, clock) {
+  const { value, at } = await readInOneDay(read, clock);
+  return { ...value, approved: currentCecSlugs(registry, at) };
 }
 
 /** Rule 2 on what the CEC link opened. `error` means it could not be judged (exit 2). */
@@ -128,8 +129,9 @@ export function judgeCecList({ slugs, counter, activeTab, approved }) {
       `CEC LINK ${CEC_PATH} opened the "${activeTab || 'no'}" tab, not "IICRC CEC": the list shown is not the CEC classes`
     );
   }
-  for (const slug of slugs) {
-    if (!approved.has(slug.toLowerCase())) {
+  const named = slugs.filter((slug) => slugKey(slug));
+  for (const slug of named) {
+    if (!approved.has(slugKey(slug))) {
       faults.push(
         `NOT CEC-APPROVED /courses/${slug} is listed under ${CEC_PATH} but has no current approval in data/seed/cec-approvals.json`
       );
@@ -137,6 +139,9 @@ export function judgeCecList({ slugs, counter, activeTab, approved }) {
   }
   let error = null;
   if (slugs.length === 0) error = `the CEC list at ${CEC_PATH} was empty`;
+  // A row we cannot name, or one listed twice, would stand in for a class that was never read.
+  else if (new Set(named.map(slugKey)).size !== slugs.length)
+    error = `${CEC_PATH} listed a class twice, or one without an address`;
   else if (!Number.isInteger(counter))
     error = `could not read the "N courses" counter on ${CEC_PATH}`;
   else if (counter !== slugs.length)
@@ -274,7 +279,6 @@ export async function audit(faults = [], errors = []) {
   const registry = JSON.parse(
     readFileSync(new URL('../data/seed/cec-approvals.json', import.meta.url), 'utf8')
   );
-  const approved = currentCecSlugs(registry);
   let screensRead = 0;
   let cecRead = 0;
 
@@ -312,19 +316,22 @@ export async function audit(faults = [], errors = []) {
     const page = await browser.newPage({ viewport: VIEWPORTS[0].viewport });
     try {
       await guardRequests(page, CEC_PATH, faults);
-      await page.goto(SITE + CEC_PATH, { waitUntil: 'domcontentloaded', timeout: 30000 });
-      await page.waitForSelector(RESULTS, { timeout: 20000 });
-      // Show every row; a pager would otherwise hide all but the first 12. A choice made before
-      // React hydrates is silently dropped (seen live: 12 of 27 read), so choose again until the
-      // list matches its counter or 20 s pass. A list still short then is exit 2, never green.
-      const rows = page.locator('select[aria-label="Rows per page"]');
-      let list = await page.evaluate(readCecList, RESULTS);
-      for (let i = 0; i < 20 && list.slugs.length !== list.counter; i += 1) {
-        if (await rows.count()) await rows.first().selectOption('all');
-        await page.waitForTimeout(1000);
-        list = await page.evaluate(readCecList, RESULTS);
-      }
-      const r = judgeCecList({ ...list, approved });
+      const list = await readCecListWithApprovals(async () => {
+        await page.goto(SITE + CEC_PATH, { waitUntil: 'domcontentloaded', timeout: 30000 });
+        await page.waitForSelector(RESULTS, { timeout: 20000 });
+        // Show every row; a pager would otherwise hide all but the first 12. A choice made before
+        // React hydrates is silently dropped (seen live: 12 of 27 read), so choose again until the
+        // list matches its counter or 20 s pass. A list still short then is exit 2, never green.
+        const rows = page.locator('select[aria-label="Rows per page"]');
+        let seen = await page.evaluate(readCecList, RESULTS);
+        for (let i = 0; i < 20 && seen.slugs.length !== seen.counter; i += 1) {
+          if (await rows.count()) await rows.first().selectOption('all');
+          await page.waitForTimeout(1000);
+          seen = await page.evaluate(readCecList, RESULTS);
+        }
+        return seen;
+      }, registry);
+      const r = judgeCecList(list);
       faults.push(...r.faults);
       if (r.error) errors.push(r.error);
       else cecRead = list.slugs.length;

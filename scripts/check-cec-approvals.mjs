@@ -14,28 +14,33 @@
  * the registry has not approved. That keeps the registry the effective SSOT without changing
  * the resolver. The pure `validateCecApprovals` is unit-tested by check-cec-approvals.test.mjs.
  *
- * It ALSO compares every approval window with the version on the base branch, because learners'
- * past credit is read from those windows (`findChangedCecHistory`).
+ * It ALSO compares every approval window with the register on main and, before a release, with the one
+ * that is live, because learners' past credit is read from those windows (`findChangedCecHistory`).
+ * It never works out for itself that an old approval did not count. When one has to be corrected,
+ * Phill decides, and the decision is recorded in data/seed/cec-approval-decisions.json.
  *
- *   node scripts/check-cec-approvals.mjs      # CI + manual
+ *   node scripts/check-cec-approvals.mjs   # CI + manual
  */
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isCalendarDate, isCecHours, slugKey } from '../src/lib/seed/cec-windows.mjs';
 import { isEntryPoint } from './lib/is-entry-point.mjs';
 
-/**
- * "YYYY-MM-DD" and a real day. A time without a zone means a different moment on each machine, and
- * 30 February silently becomes 2 March; either would move the end of an approval.
- */
-function isCalendarDate(value) {
-  if (typeof value !== 'string' || !/^\d{4}-\d\d-\d\d$/.test(value)) return false;
-  const at = new Date(`${value}T00:00:00Z`);
-  return !Number.isNaN(at.getTime()) && at.toISOString().startsWith(value);
-}
-
 const VALID_STATUSES = ['approved', 'submitted', 'not_submitted'];
+
+/**
+ * What an earlier approval may record. Anything else, a slug or a status above all, means that a
+ * whole entry was pasted in, perhaps another course's.
+ */
+const PERIOD_FIELDS = ['approvedHours', 'approvedAt', 'expiresAt', 'iicrcReference', 'evidence', 'note'];
+
+/** A course length in hours. A number too big to be exact is a slip, and would allow any claim. */
+const isCourseLength = (value) =>
+  typeof value === 'number' && value > 0 && value <= Number.MAX_SAFE_INTEGER;
+
+const isRecord = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
 
 /**
  * Validate a parsed registry against a parsed catalogue. Pure (no I/O, no process.exit) so it
@@ -51,27 +56,41 @@ export function validateCecApprovals(registry, catalog) {
   }
 
   const courses = Array.isArray(catalog?.courses) ? catalog.courses : [];
-  const catalogBySlug = new Map(courses.map((c) => [c.slug, c]));
+  const catalogBySlug = new Map();
+  courses.forEach((course, i) => {
+    const slug = course?.slug;
+    if (typeof slug !== 'string' || !slug || slug !== slugKey(slug)) {
+      fail(`courses-catalog.json courses[${i}] needs a "slug" in lower case, without spaces around it.`);
+    } else if (catalogBySlug.has(slug)) {
+      // Two rows could give two lengths, and only one of them would be compared with the hours.
+      fail(`courses-catalog.json lists the course "${slug}" twice.`);
+    } else {
+      catalogBySlug.set(slug, course);
+    }
+  });
   if (catalogBySlug.size === 0) {
     fail('courses catalog has no courses; cannot validate registry slugs.');
     return { errors, approvedCount: 0 };
   }
 
   /**
-   * Earlier approval windows (`priorPeriods`). Learners' credit is read from these, so an
-   * overlapping or unreadable window would change what a finished course earned.
+   * Every approval window: the earlier ones (`priorPeriods`) and, while approved, the current one.
+   * Learners' credit is read from these, so an overlapping or unreadable window would change what a
+   * finished course earned, and a current approval with no end date would advertise hours that
+   * nobody who finishes is given.
    */
-  const checkPriorPeriods = (entry, label) => {
-    if (entry.priorPeriods == null) return;
-    if (!Array.isArray(entry.priorPeriods)) {
+  const checkPeriods = (entry, label) => {
+    const priorPeriods = entry.priorPeriods ?? [];
+    if (!Array.isArray(priorPeriods)) {
       fail(`${label}: "priorPeriods" must be an array of earlier approvals, oldest first.`);
       return;
     }
     let previousEnd = Number.NEGATIVE_INFINITY;
     const checkWindow = (period, name) => {
-      const from = Date.parse(period?.approvedAt);
-      const to = Date.parse(period?.expiresAt);
-      if (!isCalendarDate(period?.approvedAt) || !isCalendarDate(period?.expiresAt) || from >= to) {
+      const dated = isCalendarDate(period?.approvedAt) && isCalendarDate(period?.expiresAt);
+      const from = dated ? Date.parse(period.approvedAt) : Number.NaN;
+      const to = dated ? Date.parse(period.expiresAt) : Number.NaN;
+      if (!(from < to)) {
         fail(
           `${label}: ${name} must record "approvedAt" before "expiresAt", both real dates written YYYY-MM-DD.`
         );
@@ -82,14 +101,25 @@ export function validateCecApprovals(registry, catalog) {
       }
       previousEnd = to;
     };
-    entry.priorPeriods.forEach((period, n) => {
+    priorPeriods.forEach((period, n) => {
       const name = `priorPeriods[${n}]`;
+      const extra = isRecord(period) ? Object.keys(period).filter((k) => !PERIOD_FIELDS.includes(k)) : [];
+      if (extra.length > 0) {
+        fail(
+          `${label}: ${name} must hold only ${PERIOD_FIELDS.join(', ')}, not ${extra.join(', ')}. ` +
+            'Copy those fields of this course\'s own approval, never a whole entry.'
+        );
+        return;
+      }
       checkWindow(period, name);
-      if (!Number.isInteger(period?.approvedHours) || period.approvedHours < 1) {
+      if (!isCecHours(period?.approvedHours)) {
         fail(`${label}: ${name} must record "approvedHours" as a whole number of 1 or more.`);
       }
       if (typeof period?.iicrcReference !== 'string' || !period.iicrcReference.trim()) {
         fail(`${label}: ${name} must record "iicrcReference".`);
+      }
+      if (typeof period?.evidence !== 'string' || !period.evidence.trim()) {
+        fail(`${label}: ${name} must record "evidence" (where the approval proof lives).`);
       }
     });
     if (entry.status === 'approved') checkWindow(entry, 'the current approval');
@@ -97,9 +127,9 @@ export function validateCecApprovals(registry, catalog) {
 
   const seen = new Set();
   registry.approvals.forEach((entry, i) => {
-    const label = `approvals[${i}]${entry?.slug ? ` (${entry.slug})` : ''}`;
+    const label = `approvals[${i}]${typeof entry?.slug === 'string' ? ` (${entry.slug})` : ''}`;
 
-    if (typeof entry !== 'object' || entry === null) {
+    if (!isRecord(entry)) {
       fail(`${label}: entry must be an object.`);
       return;
     }
@@ -108,6 +138,9 @@ export function validateCecApprovals(registry, catalog) {
       return;
     }
     const slug = entry.slug.trim();
+    if (entry.slug !== slugKey(entry.slug)) {
+      fail(`${label}: "slug" must be in lower case, without spaces around it.`);
+    }
     if (seen.has(slug.toLowerCase())) {
       fail(`${label}: duplicate entry for slug "${slug}".`);
     }
@@ -120,38 +153,34 @@ export function validateCecApprovals(registry, catalog) {
 
     if (!VALID_STATUSES.includes(entry.status)) {
       fail(
-        `${label}: status "${entry.status}" invalid — must be one of ${VALID_STATUSES.join(' | ')}.`
+        `${label}: status ${JSON.stringify(entry.status)} invalid — must be one of ${VALID_STATUSES.join(' | ')}.`
       );
       return;
     }
 
-    checkPriorPeriods(entry, label);
+    checkPeriods(entry, label);
 
     if (entry.status === 'approved') {
       const hours = entry.approvedHours;
       if (typeof hours !== 'number' || !Number.isFinite(hours)) {
         fail(`${label}: approved entry must record numeric "approvedHours".`);
       } else {
-        if (!Number.isInteger(hours)) {
+        if (!Number.isSafeInteger(hours)) {
           fail(
-            `${label}: approvedHours ${hours} is fractional — 1 CEC = 1 whole educational hour (iicrc.org).`
+            `${label}: approvedHours ${hours} is not a whole number — 1 CEC = 1 whole educational hour (iicrc.org).`
           );
         }
         if (hours < 1) {
           fail(`${label}: approvedHours ${hours} must be ≥ 1 for an approved course.`);
         }
         const eduHours = course?.durationHours;
-        if (typeof eduHours === 'number' && Number.isFinite(eduHours) && hours > eduHours) {
+        if (typeof eduHours === 'number' && !isCourseLength(eduHours)) {
+          fail(`${label}: the course's "durationHours" (${eduHours}) is not a length a course can have.`);
+        } else if (typeof eduHours === 'number' && hours > eduHours) {
           fail(
             `${label}: approvedHours ${hours} exceeds the course's educational hours (${eduHours}) — 1 CEC = 1 contact hour, so CECs can never exceed course hours.`
           );
         }
-      }
-      if (!isCalendarDate(entry.approvedAt)) {
-        fail(`${label}: approved entry must record "approvedAt" as a real date, YYYY-MM-DD.`);
-      }
-      if (entry.expiresAt != null && !isCalendarDate(entry.expiresAt)) {
-        fail(`${label}: "expiresAt" must be a real date, YYYY-MM-DD.`);
       }
       if (typeof entry.iicrcReference !== 'string' || !entry.iicrcReference.trim()) {
         fail(
@@ -166,7 +195,7 @@ export function validateCecApprovals(registry, catalog) {
       !(typeof entry.approvedHours === 'number' && entry.approvedHours === 0)
     ) {
       fail(
-        `${label}: status "${entry.status}" must not carry approvedHours (${entry.approvedHours}) — hours are recorded only on approval.`
+        `${label}: status "${entry.status}" must not carry approvedHours (${JSON.stringify(entry.approvedHours)}) — hours are recorded only on approval.`
       );
     }
   });
@@ -176,10 +205,8 @@ export function validateCecApprovals(registry, catalog) {
   // would be parsed to a positive by resolveCatalogCecHours (parseFloat), so a non-number is a
   // hazard and is rejected. Every finite positive value MUST have an `approved` registry entry,
   // so an unapproved positive can never exist in the catalogue for the resolver to surface.
-  const approvedSlugs = new Set(
-    registry.approvals
-      .filter((e) => e && e.status === 'approved' && typeof e.slug === 'string')
-      .map((e) => e.slug.trim().toLowerCase())
+  const approvedHours = new Map(
+    registry.approvals.filter((e) => e?.status === 'approved').map((e) => [slugKey(e.slug), e.approvedHours])
   );
   for (const course of courses) {
     const hours = course?.cecHours;
@@ -193,7 +220,17 @@ export function validateCecApprovals(registry, catalog) {
       );
       continue;
     }
-    if (hours > 0 && (!slug || !approvedSlugs.has(slug.toLowerCase()))) {
+    if (hours < 0 || !Number.isInteger(hours)) {
+      fail(`courses-catalog.json course "${slug}" has cecHours ${hours}, not a whole number of 0 or more.`);
+      continue;
+    }
+    const approved = approvedHours.get(slugKey(slug));
+    if (hours > 0 && slug && approvedHours.has(slugKey(slug)) && hours !== approved) {
+      fail(
+        `courses-catalog.json course "${slug}" advertises cecHours ${hours} but the approval on the ` +
+          `register is for ${JSON.stringify(approved)}.`
+      );
+    } else if (hours > 0 && (!slug || !approvedHours.has(slugKey(slug)))) {
       fail(
         `courses-catalog.json course "${slug || '(no slug)'}" advertises cecHours ${hours} but has no ` +
           `approved registry entry — CEC hours require a founder-confirmed IICRC approval in ` +
@@ -206,69 +243,161 @@ export function validateCecApprovals(registry, catalog) {
   return { errors, approvedCount };
 }
 
-/** Every approval window on an entry, as recorded: earlier ones, then the current one if approved. */
+/**
+ * Every approval window on an entry, as recorded: earlier ones, then the current one if approved.
+ * One the site cannot read gave nobody credit, so it is left out (cecCreditWindows).
+ */
 function recordedWindows(entry) {
   const prior = Array.isArray(entry?.priorPeriods) ? entry.priorPeriods : [];
-  return entry?.status === 'approved' ? [...prior, entry] : prior;
+  return [...prior, ...(entry?.status === 'approved' ? [entry] : [])].filter(
+    (w) => isCecHours(w?.approvedHours) && isCalendarDate(w.approvedAt) && isCalendarDate(w.expiresAt)
+  );
 }
+
+/** Course slug to its entry. Anything that is not a register gives an empty map. */
+const bySlug = (registry) =>
+  new Map(
+    (Array.isArray(registry?.approvals) ? registry.approvals : [])
+      .filter((e) => slugKey(e?.slug))
+      .map((e) => [slugKey(e.slug), e])
+  );
+
+/** Two records of one approval: only its end may differ. */
+const sameApproval = (a, b) =>
+  a.approvedHours === b.approvedHours &&
+  a.approvedAt === b.approvedAt &&
+  a.iicrcReference === b.iicrcReference;
 
 const windowText = (w) =>
   `${w.approvedHours} hour(s), ${w.approvedAt} to ${w.expiresAt}, reference "${w.iicrcReference}"`;
 
+const DAY = 24 * 60 * 60 * 1000;
+
+/** The day the founder's original list became the register. Nothing it holds starts later than 2025. */
+const ORIGINAL_LIST_RECORDED = '2026-08-27';
+
+/** How long a decision can be used. After that an old one could wave through a later mistake. */
+const DECISION_DAYS = 14;
+
 /**
- * Approval windows on the base register that the new register no longer records exactly: same
- * course, hours, start, end and reference. Learners' past credit is read from these windows, so a
- * renewal typed over one, or a changed hour or reference, silently changes what people earned.
- * Recording a renewal means copying the old window into `priorPeriods` first, every time.
+ * The courses whose approvals are exactly what a recorded decision says they must be. A decision lists
+ * every approval the course is to hold, so it excuses that one result and nothing else. New ones go at
+ * the end of the list.
+ */
+export function decidedCourses(registry, file, now = new Date()) {
+  const errors = [];
+  const decided = new Set();
+  const list = file?.decisions;
+  if (!Array.isArray(list)) {
+    return { decided, errors: ['cec-approval-decisions.json must hold a "decisions" list.'] };
+  }
+  const next = bySlug(registry);
+  /** The last decision for each course. An earlier one was replaced by it, so it excuses nothing. */
+  const latest = new Map();
+  list.forEach((d, i) => {
+    const text = (value) => typeof value === 'string' && value.trim() !== '';
+    if (
+      !isRecord(d) ||
+      ![d.slug, d.decidedBy, d.reason].every(text) ||
+      !isCalendarDate(d.decidedOn) ||
+      !Array.isArray(d.approvals)
+    ) {
+      errors.push(
+        `decisions[${i}] in cec-approval-decisions.json needs "slug", "decidedBy", "decidedOn" (YYYY-MM-DD), "reason" and an "approvals" list.`
+      );
+      return;
+    }
+    latest.set(slugKey(d.slug), d);
+  });
+  for (const [slug, d] of latest) {
+    // Brisbane's day starts before the same day does in UTC.
+    const age = now.getTime() - Date.parse(d.decidedOn);
+    if (age < -DAY || age > DECISION_DAYS * DAY) continue;
+    const windows = recordedWindows(next.get(slug));
+    const same = (w, o) => isRecord(o) && sameApproval(w, o) && w.expiresAt === o.expiresAt;
+    if (windows.length === d.approvals.length && windows.every((w, n) => same(w, d.approvals[n]))) {
+      decided.add(slug);
+    }
+  }
+  return { decided, errors };
+}
+
+const ASK_PHILL =
+  ' If this is a correction, Phill decides what learners keep, and it is recorded in cec-approval-decisions.json.';
+
+/**
+ * What `registry` would change for learners who were served the register `past`. Certificates and
+ * past credit are read from the approval windows, so every window `past` held must still be there
+ * with the same hours, start and reference. A renewal typed over one, or a changed hour or reference,
+ * silently changes what people earned.
  *
  * The one change allowed is closing a window early (credit withdrawn or put on hold): the same
  * window with an earlier end at least 24 hours away. An approval ends at 00:00 UTC on its end date,
- * so ending it "today" would take credit back from everyone who finished since that midnight. The
- * day also covers the time the change takes to go live. This runs again on the merged commit, before
- * the live site is updated, so a change that waited too long to be merged is refused there.
+ * so ending it "today" would take credit back from everyone who finished since that midnight.
  * Pure; returns one message per problem.
  */
-export function findChangedCecHistory(baseRegistry, registry, now = new Date()) {
+export function findChangedCecHistory(past, registry, now = new Date(), decided = new Set()) {
   const errors = [];
-  const norm = (slug) =>
-    String(slug ?? '')
-      .trim()
-      .toLowerCase();
-  const earliestEnd = now.getTime() + 24 * 60 * 60 * 1000;
-  const current = new Map();
-  for (const entry of registry?.approvals ?? []) current.set(norm(entry?.slug), entry);
-
-  for (const baseEntry of baseRegistry?.approvals ?? []) {
-    const windows = recordedWindows(current.get(norm(baseEntry?.slug)));
-    // Certificates from before the first recorded approval keep its hours (`before-register` in
-    // resolveCourseCredit). An older approval added in front moves that boundary and changes them.
-    const starts = (list) => list.map((w) => Date.parse(w.approvedAt)).filter(Number.isFinite);
-    const firstStart = Math.min(...starts(recordedWindows(baseEntry)));
-    if (starts(windows).some((from) => from < firstStart)) {
+  const earliestEnd = now.getTime() + DAY;
+  const next = bySlug(registry);
+  for (const [slug, entry] of bySlug(past)) {
+    if (decided.has(slug)) continue;
+    const windows = recordedWindows(next.get(slug));
+    for (const old of recordedWindows(entry)) {
+      const kept = windows.find((w) => sameApproval(w, old));
+      const end = Date.parse(kept?.expiresAt);
+      if (kept?.expiresAt === old.expiresAt) continue;
+      if (kept && end < Date.parse(old.expiresAt) && end >= earliestEnd) continue;
       errors.push(
-        `"${baseEntry.slug}": an approval older than the first one on record was added. Certificates ` +
-          'from before the first approval keep its hours, so this would change what they say. ' +
-          'Change resolveCourseCredit to protect them before recording it.'
+        `"${slug}": the approval of ${windowText(old)} is no longer on the register as recorded. ` +
+          'Copy it into "priorPeriods" unchanged before setting new dates. To end an approval ' +
+          'early, change only its expiresAt, to a date at least 24 hours away; allow a few days, ' +
+          `because this is checked again when the change is released.${ASK_PHILL}`
       );
     }
-    for (const old of recordedWindows(baseEntry)) {
-      const kept = windows.some((w) => {
-        const same =
-          w.approvedHours === old.approvedHours &&
-          w.approvedAt === old.approvedAt &&
-          w.iicrcReference === old.iicrcReference;
-        if (!same) return false;
-        if (w.expiresAt === old.expiresAt) return true;
-        const end = Date.parse(w.expiresAt);
-        return end < Date.parse(old.expiresAt) && end >= earliestEnd;
-      });
-      if (!kept) {
-        errors.push(
-          `"${baseEntry.slug}": the approval of ${windowText(old)} is no longer on the register as ` +
-            'recorded. Copy it into "priorPeriods" unchanged before setting new dates. To end an ' +
-            'approval early, change only its expiresAt, to a date at least 24 hours away; allow a ' +
-            'few days, because this is checked again when the change is released.'
-        );
+  }
+  return errors;
+}
+
+/**
+ * Approvals none of the `known` registers hold for that course. Each one grants credit, so only the
+ * ordinary case passes without a decision: one current approval, newer than every other, still
+ * running, with a reference of its own and no more hours than the course is long.
+ *
+ * An earlier period is never ordinary. The approval it replaces was on the register first, so one
+ * that is not would give credit to people who finished then and were told they had none.
+ */
+export function findUnprovenApprovals(known, registry, catalog, now = new Date(), decided = new Set()) {
+  const courses = new Map(
+    (Array.isArray(catalog?.courses) ? catalog.courses : []).map((c) => [slugKey(c?.slug), c])
+  );
+  const errors = [];
+  for (const [slug, entry] of bySlug(registry)) {
+    if (decided.has(slug)) continue;
+    const old = known.flatMap((k) => recordedWindows(bySlug(k).get(slug)));
+    const windows = recordedWindows(entry);
+    for (const w of windows) {
+      if (old.some((o) => sameApproval(o, w))) continue;
+      const fail = (why) => errors.push(`"${slug}": the new approval of ${windowText(w)} ${why}${ASK_PHILL}`);
+      if (w !== entry) {
+        fail('is an earlier period that was never on the register as a current approval.');
+        continue;
+      }
+      if (old.some((o) => Date.parse(o.approvedAt) > Date.parse(w.approvedAt))) {
+        fail('is older than one already on record.');
+      }
+      if (w.approvedAt < ORIGINAL_LIST_RECORDED) {
+        fail(`starts before ${ORIGINAL_LIST_RECORDED}, when the founder's list was recorded, and is not on it.`);
+      }
+      if (Date.parse(w.expiresAt) <= now.getTime()) fail('has already ended.');
+      if (windows.some((o) => o !== w && slugKey(o.iicrcReference) === slugKey(w.iicrcReference))) {
+        fail('uses the reference of another approval of this course. A new approval has its own.');
+      }
+      const duration = courses.get(slug)?.durationHours;
+      if (!isCourseLength(duration)) {
+        fail('cannot be checked: the course has no numeric "durationHours" in courses-catalog.json.');
+      } else if (w.approvedHours > duration) {
+        fail(`has more hours than the course is long (${duration}).`);
       }
     }
   }
@@ -393,12 +522,24 @@ if (isEntryPoint(import.meta.url)) {
 
   const { errors, approvedCount } = validateCecApprovals(registry, catalog);
 
-  const base = readBaseRegistry(ROOT, 'data/seed/cec-approvals.json');
   if (registry?.approvals?.length === 0) {
     errors.push('the register has no entries, so there was nothing to check.');
   }
+
+  const now = new Date();
+  let decisions = null;
+  try {
+    decisions = JSON.parse(readFileSync(join(ROOT, 'data/seed/cec-approval-decisions.json'), 'utf8'));
+  } catch {
+    // Said below: a file that cannot be read excuses nothing.
+  }
+  const { decided, errors: decisionErrors } = decidedCourses(registry, decisions, now);
+  errors.push(...decisionErrors);
+
+  const base = readBaseRegistry(ROOT, 'data/seed/cec-approvals.json');
+  const known = [];
   if (base) {
-    errors.push(...findChangedCecHistory(base.registry, registry));
+    known.push(base.registry);
   } else if (process.env.CI) {
     errors.push('cannot read the register on the base branch, so past approvals are unchecked.');
   } else {
@@ -413,13 +554,27 @@ if (isEntryPoint(import.meta.url)) {
   if (process.env.GITHUB_EVENT_NAME === 'push' && process.env.GITHUB_REF === 'refs/heads/main') {
     const live = await readLiveRegistry(ROOT, 'data/seed/cec-approvals.json');
     if (live) {
-      const changed = findChangedCecHistory(live.registry, registry);
-      errors.push(...changed.filter((e) => !errors.includes(e)));
+      known.push(live.registry);
       console.log(`Compared with the register live now (${live.ref}).`);
     } else {
       // Not a failure: a site that is down must still be able to receive the release that fixes it.
       console.log(
         '::warning title=CEC live register not compared::The live site did not report a readable commit, so past approvals were compared with the parent commit only.'
+      );
+    }
+  }
+  if (known.length > 0) {
+    const changed = known.flatMap((past) => findChangedCecHistory(past, registry, now, decided));
+    errors.push(...new Set(changed), ...findUnprovenApprovals(known, registry, catalog, now, decided));
+    const differs = [...decided].filter((slug) => {
+      const only = { approvals: [bySlug(registry).get(slug)].filter(Boolean) };
+      const was = known.map((k) => ({ approvals: [bySlug(k).get(slug)].filter(Boolean) }));
+      return was.some((k) => findChangedCecHistory(k, only, now).length > 0) ||
+        findUnprovenApprovals(was, only, catalog, now).length > 0;
+    });
+    for (const slug of differs) {
+      console.log(
+        `::warning title=CEC approval corrected by decision::"${slug}" is allowed only because cec-approval-decisions.json records it. Check that Phill made that decision.`
       );
     }
   }
@@ -446,7 +601,7 @@ if (isEntryPoint(import.meta.url)) {
   const total = registry.approvals.length;
   console.log(
     `✓ CEC approvals registry valid — ${total} entr${total === 1 ? 'y' : 'ies'} (${approvedCount} approved)` +
-      (base ? `; every past approval matches ${base.ref}.` : '.')
+      (base ? `; every past approval matches ${base.ref}, or was changed in a way that is allowed.` : '.')
   );
   process.exit(0);
 }

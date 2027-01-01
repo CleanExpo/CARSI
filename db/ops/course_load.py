@@ -44,6 +44,7 @@ import dburl  # noqa: E402
 
 CATALOG = "data/seed/courses-catalog.json"
 APPROVALS = "data/seed/cec-approvals.json"
+CEC_WINDOWS = "src/lib/seed/cec-windows.mjs"  # the only reader of approval dates
 # If main has changed what decides or writes the load, the approved preview no longer describes it.
 LOADER_FILES = ("scripts/import-course-safe.ts", "scripts/seed-all-quizzes.ts",
                 "src/lib/lms/quiz-seed.ts", "src/lib/lms/quiz-explanation-carry.ts")
@@ -712,14 +713,34 @@ def fetch(url):
         return None
 
 
+def page_names_iicrc(approvals, slug):
+    """The page's own rule (mayNameTheIicrc in src/lib/server/course-cec-hours.ts): approved on the
+    register, or an approval that still runs while its renewal is pending. The dates are read by the
+    site's one reader of them, so the two cannot disagree."""
+    entry = cec_entry(approvals, slug)
+    if entry and entry.get("status") == "approved":
+        return True
+    code = ("const { cecHoursOn } = await import(process.argv[1]);"
+            "const { approvals } = JSON.parse(process.argv[2]);"
+            "console.log(cecHoursOn(approvals, process.argv[3], new Date()) !== null)")
+    reader = "file://" + os.path.join(ROOT, *CEC_WINDOWS.split("/"))
+    done = subprocess.run(["node", "--input-type=module", "-e", code, reader,
+                           json.dumps({"approvals": [entry] if entry else []}), slug],
+                          stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60)
+    if done.returncode or done.stdout.strip() not in ("true", "false"):
+        raise Stop("page-wrong")
+    return done.stdout.strip() == "true"
+
+
 def step_check(tries=21, wait=30):
     course = allowed_course()
-    entry = cec_entry(read_json(APPROVALS), course["slug"])
-    approved = bool(entry) and entry.get("status") == "approved"  # isCecApprovedCourse
+    approvals = read_json(APPROVALS)
     url = f"{SITE}/courses/{course['slug']}"
     bad = []
     for n in range(1, tries + 1):
         html = fetch(url)
+        # Asked again each time: an approval can end while this waits for the page.
+        approved = page_names_iicrc(approvals, course["slug"])
         bad = ["page did not open"] if html is None else page_problems(html, course, approved)
         if not bad:
             summary([f"**Live page checked:** {url} shows the right title, price, module and "

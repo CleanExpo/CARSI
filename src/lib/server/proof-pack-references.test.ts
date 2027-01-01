@@ -1,13 +1,19 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+
+// The frozen list of 27/08/2026, so a renewal or a hold on the real register cannot change this test.
+vi.mock(
+  '../../../data/seed/cec-approvals.json',
+  () => import('../../../config/fixtures/cec-approvals-2026-08-27.json')
+);
 
 import { isCecApprovedCourse } from '@/lib/seed/cec-approvals';
 import { getCourseReferences } from '@/lib/seo/course-references-index';
 
 import { proofPackReferencesForCourse } from './proof-pack-references';
 
-// A published course that is NOT in data/seed/cec-approvals.json and does cite sources.
+// A published course that is NOT on that list and does cite sources.
 const NON_CEC_WITH_REFS = 'moisture-meters-readings-and-dry-standards';
-// A course that IS in the approvals registry.
+// A course that IS on it.
 const CEC_APPROVED = 'introduction-to-water-damage-restoration';
 
 describe('proofPackReferencesForCourse (BACKLOG #26)', () => {

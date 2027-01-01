@@ -11,7 +11,6 @@ import ledger from '../../../data/video/course-video-claims.json';
 import CourseDetailPage from '../../../app/(public)/courses/[slug]/page';
 import { GET as courseApi } from '../../../app/api/lms/courses/[slug]/route';
 import { GET as courseListApi } from '../../../app/api/lms/courses/route';
-import { getCecApprovalEntries } from '@/lib/seed/cec-approvals';
 import { projectLearnerCourseMeta } from '@/lib/lms/learner-course-meta';
 import { clearedVideoUrl } from './cleared-course-video.mjs';
 import { clearedCourseVideoUrl } from './course-video-claims';
@@ -47,9 +46,9 @@ const NOT_LISTED: unknown[] = [
   '', ' ', null, undefined, 7, [youtube], { url: youtube },
 ];
 
-function row(introVideoUrl: unknown) {
+function row(introVideoUrl: unknown, slug = SLUG) {
   return {
-    id: 'c1', slug: SLUG, title: 'A course', shortDescription: 'Short.', description: 'Long.',
+    id: 'c1', slug, title: 'A course', shortDescription: 'Short.', description: 'Long.',
     priceAud: { toString: () => '29' }, isFree: false, iicrcDiscipline: null, thumbnailUrl: PICTURE,
     level: null, category: null, tags: [], status: 'published', cecHours: null, durationHours: null,
     updatedAt: new Date('2026-12-27T00:00:00Z'), instructor: null, meta: { introVideoUrl }, modules: [],
@@ -57,14 +56,14 @@ function row(introVideoUrl: unknown) {
   };
 }
 
-async function pageHtml() {
-  return renderToStaticMarkup(await CourseDetailPage({ params: Promise.resolve({ slug: SLUG }) }));
+async function pageHtml(slug = SLUG) {
+  return renderToStaticMarkup(await CourseDetailPage({ params: Promise.resolve({ slug }) }));
 }
 
 /** What the course page gives a visitor (the player) and a search engine (the data), separately. */
-async function coursePage(stored: unknown) {
-  findFirst.mockResolvedValue(row(stored));
-  const html = await pageHtml();
+async function coursePage(stored: unknown, slug = SLUG) {
+  findFirst.mockResolvedValue(row(stored, slug));
+  const html = await pageHtml(slug);
   const data = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)]
     .map((match) => JSON.parse(match[1]))
     .filter((schema) => schema['@type'] === 'VideoObject');
@@ -76,10 +75,10 @@ async function coursePage(stored: unknown) {
   };
 }
 
-async function courseApiVideo(stored: unknown) {
-  findFirst.mockResolvedValue(row(stored));
+async function courseApiVideo(stored: unknown, slug = SLUG) {
+  findFirst.mockResolvedValue(row(stored, slug));
   const response = await courseApi(new NextRequest('https://carsi.com.au/api'), {
-    params: Promise.resolve({ slug: SLUG }),
+    params: Promise.resolve({ slug }),
   });
   expect(response.status).toBe(200);
   return (await response.json()).intro_video_url;
@@ -101,12 +100,13 @@ const playerFor = (url: string) =>
   url.replace(/^https:\/\/www\.youtube\.com\/watch\?v=(.+)$/, 'https://www.youtube-nocookie.com/embed/$1?rel=0&modestbranding=1');
 
 describe('every cleared video shows', () => {
-  const urls = clear.flatMap((v) => v.urls);
+  // On the course it was reviewed for: one that shows a credit number may play on no other.
+  const videos = clear.flatMap((v) => v.urls.map((url) => ({ url, slug: v.slug })));
 
   it('in the player, and in the data for search engines', async () => {
-    expect(urls.length).toBeGreaterThan(0);
-    for (const url of urls) {
-      const { players, playerTags, dataUrls } = await coursePage(url);
+    expect(videos.length).toBeGreaterThan(0);
+    for (const { url, slug } of videos) {
+      const { players, playerTags, dataUrls } = await coursePage(url, slug);
       expect(players, url).toEqual([playerFor(url)]);
       expect(playerTags, url).toBe(1);
       expect(dataUrls, url).toEqual([url]);
@@ -114,7 +114,7 @@ describe('every cleared video shows', () => {
   });
 
   it('in the course API', async () => {
-    for (const url of urls) expect(await courseApiVideo(url)).toBe(url);
+    for (const { url, slug } of videos) expect(await courseApiVideo(url, slug)).toBe(url);
   });
 });
 
@@ -166,28 +166,66 @@ describe('paths that carry no course video address', () => {
 
 describe('the rule itself', () => {
   it('ignores only spaces around a stored address', () => {
-    expect(clearedCourseVideoUrl(` ${youtube}\n`)).toBe(youtube);
+    expect(clearedCourseVideoUrl(` ${youtube}\n`, SLUG)).toBe(youtube);
   });
 
   it('stops showing a video whose credit number no longer matches an approval in force', () => {
-    const approvals = getCecApprovalEntries();
-    const { slug, approvedHours, expiresAt } = approvals.find(
-      (entry) => entry.status === 'approved' && entry.expiresAt && entry.approvedHours
-    )!;
-    const lapses = Date.parse(expiresAt!);
-    const review = { slug, urls: [youtube], verdict: 'clear', saysAccredited: null, cecHoursShown: approvedHours! };
-    const shown = (over: object, at: number) => clearedVideoUrl(youtube, [{ ...review, ...over }], approvals, new Date(at));
+    const slug = 'renewed-course';
+    const approvedHours = 1;
+    const first = { approvedHours, approvedAt: '2024-01-18', expiresAt: '2027-01-18' };
+    const renewal = { approvedHours: 2, approvedAt: '2027-02-08', expiresAt: '2030-02-08' };
+    const approvals = [
+      { slug, status: 'approved', ...renewal, priorPeriods: [first] },
+      { slug: 'on-hold', status: 'not_submitted', priorPeriods: [{ ...first, expiresAt: '2027-01-03' }] },
+    ];
+    const lapses = Date.parse(first.expiresAt);
+    const review = { slug, urls: [youtube], verdict: 'clear', saysAccredited: null, cecHoursShown: approvedHours };
+    const shown = (over: object, at: number) => {
+      const video = { ...review, ...over };
+      return clearedVideoUrl(youtube, video.slug, [video], approvals, new Date(at));
+    };
     expect(shown({}, lapses - 1)).toBe(youtube);
     expect(shown({}, lapses)).toBeNull();
-    expect(shown({ cecHoursShown: approvedHours! + 1 }, lapses - 1)).toBeNull();
+    expect(shown({ cecHoursShown: approvedHours + 1 }, lapses - 1)).toBeNull();
+    expect(shown({}, Date.parse(first.approvedAt) - 1)).toBeNull();
+    expect(shown({}, Date.parse(first.approvedAt))).toBe(youtube);
+    expect(shown({ cecHoursShown: 2 }, Date.parse(renewal.approvedAt) - 1)).toBeNull();
+    expect(shown({ cecHoursShown: 2 }, Date.parse(renewal.approvedAt))).toBe(youtube);
+    expect(shown({ slug: 'on-hold' }, Date.parse('2027-01-03') - 1)).toBe(youtube);
+    expect(shown({ slug: 'on-hold' }, Date.parse('2027-01-03'))).toBeNull();
     expect(shown({ slug: 'not-approved' }, lapses - 1)).toBeNull();
     expect(shown({ cecHoursShown: null }, lapses)).toBe(youtube);
     expect(shown({ verdict: 'withheld' }, lapses - 1)).toBeNull();
     expect(shown({ saysAccredited: 'on screen' }, lapses - 1)).toBeNull();
   });
 
+  // The number would be read as the credit of the course whose page shows it.
+  it('shows a video with a credit number only on the course it was cleared for', () => {
+    const term = { approvedHours: 1, approvedAt: '2024-01-18', expiresAt: '2027-01-18' };
+    const approvals = [
+      { slug: 'made-for', status: 'approved', ...term },
+      { slug: 'also-approved', status: 'approved', ...term },
+      { slug: 'waiting', status: 'submitted' },
+    ];
+    const at = new Date('2026-12-29T00:00:00Z');
+    const on = (course: string, cecHoursShown: number | null) =>
+      clearedVideoUrl(
+        youtube,
+        course,
+        [{ slug: 'made-for', urls: [youtube], verdict: 'clear', saysAccredited: null, cecHoursShown }],
+        approvals,
+        at
+      );
+    expect(on('made-for', 1)).toBe(youtube);
+    expect(on(' Made-For ', 1)).toBe(youtube);
+    for (const course of ['waiting', 'also-approved', 'not-listed', '']) {
+      expect(on(course, 1), course).toBeNull();
+      expect(on(course, null), course).toBe(youtube);
+    }
+  });
+
   it('withholds an address that any review withholds', () => {
     const review = { slug: 'x', urls: [youtube], verdict: 'clear', saysAccredited: null, cecHoursShown: null };
-    expect(clearedVideoUrl(youtube, [review, { ...review, verdict: 'withheld' }], [])).toBeNull();
+    expect(clearedVideoUrl(youtube, 'x', [review, { ...review, verdict: 'withheld' }], [])).toBeNull();
   });
 });
