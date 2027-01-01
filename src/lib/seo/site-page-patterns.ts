@@ -85,6 +85,7 @@ export const SITE_PAGE_PATTERNS: readonly string[] = [
   "/dashboard/credentials/[credentialId]",
   "/dashboard/help",
   "/dashboard/learn/[slug]",
+  "/dashboard/membership",
   "/dashboard/onboarding",
   "/dashboard/onboarding/[slug]",
   "/dashboard/onboarding/[slug]/supervisor",

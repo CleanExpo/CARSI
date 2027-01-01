@@ -8,7 +8,10 @@
  *
  * When SUBSCRIPTIONS_ENABLED is off, or the user is not signed in, it returns
  * the same "no subscription" payload the stub returned — so behaviour is
- * unchanged until the feature is switched on. Fails closed on any error.
+ * unchanged until the feature is switched on.
+ *
+ * A failed lookup answers 503 with `status_check_failed`, not "no subscription": it still grants
+ * nothing, but a paying member is not told to buy what they already have.
  */
 
 import { NextRequest, NextResponse } from 'next/server';
@@ -39,7 +42,7 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const ent = await getEntitlements(claims.sub);
+    const ent = await getEntitlements(claims.sub, { throwOnError: true });
     return NextResponse.json({
       has_subscription: ent.hasActiveMembership,
       status: ent.status,
@@ -51,7 +54,7 @@ export async function GET(request: NextRequest) {
       in_grace: ent.reason === 'grace',
     });
   } catch (error) {
-    console.error('[subscription/status] failed (fail-closed):', error);
-    return NextResponse.json(NO_SUBSCRIPTION);
+    console.error('[subscription/status] lookup failed:', error);
+    return NextResponse.json({ ...NO_SUBSCRIPTION, status_check_failed: true }, { status: 503 });
   }
 }

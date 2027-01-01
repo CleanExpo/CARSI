@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 
+import { getEntitlements } from '@/lib/server/entitlements';
 import { verifyActiveSession } from '@/lib/server/user-active-cache';
 import { computeDiscountedAud, findActiveUserDiscount } from '@/lib/server/user-discounts';
 import { getOrCreateCourseBySlug } from '@/lib/server/course-catalog-sync';
@@ -62,6 +63,11 @@ export async function GET(request: NextRequest, context: Params) {
     });
   }
 
+  // The real price stays in the answer: a member pays nothing for their own place, but still pays
+  // this price for seats they buy for other people.
+  const ent = await getEntitlements(userId);
+  const includedInMembership = ent.hasActiveMembership && !listFree;
+
   const discount = await findActiveUserDiscount(userId, course.id);
   if (!discount) {
     return NextResponse.json({
@@ -71,6 +77,7 @@ export async function GET(request: NextRequest, context: Params) {
       payableAud: listFree ? 0 : listPriceAud,
       hasDiscount: false,
       isFree: listFree,
+      included_in_membership: includedInMembership,
     });
   }
 
@@ -86,5 +93,6 @@ export async function GET(request: NextRequest, context: Params) {
     hasDiscount: true,
     discountType: discount.discountType,
     isFree: effectiveFree,
+    included_in_membership: includedInMembership,
   });
 }
