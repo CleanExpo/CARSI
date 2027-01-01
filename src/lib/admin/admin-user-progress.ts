@@ -44,6 +44,8 @@ export type AdminCourseProgressForUser = {
   modules: AdminCourseModuleProgress[];
   renewalSubmissionId: string | null;
   renewalStatus: string | null;
+  /** Where the email itself stands. `unconfirmed` means it may have gone and must be checked. */
+  renewalDeliveryStatus: string | null;
   renewalCommunicationCount: number;
   renewalSentAt: string | null;
 };
@@ -259,6 +261,7 @@ export function mapUserToAdminProgress(
       modules: course ? buildModuleProgress(course, completedModules) : [],
       renewalSubmissionId: renewal?.submission_id ?? null,
       renewalStatus: renewal?.renewal_status ?? null,
+      renewalDeliveryStatus: renewal?.status ?? null,
       renewalCommunicationCount: renewal?.communication_count ?? 0,
       renewalSentAt: renewal?.sent_at ?? null,
     };

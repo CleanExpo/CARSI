@@ -96,7 +96,6 @@
      "/api/admin/iicrc-cec-submissions/[id]",
      "/api/admin/iicrc-cec-submissions/[id]/inbound-reply",
      "/api/admin/iicrc-cec-submissions/[id]/notes",
-     "/api/admin/iicrc-cec-submissions/process",
      "/api/admin/login",
      "/api/admin/marketing-email",
      "/api/admin/partner-referrals",

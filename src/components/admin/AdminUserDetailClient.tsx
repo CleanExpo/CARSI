@@ -86,6 +86,19 @@ function nextLesson(enrollment: AdminCourseProgressForUser): string | null {
   return open ? `${open.title} · ${open.lessonTitle}` : null;
 }
 
+/**
+ * What staff can do about the IICRC report: nothing (it was sent), nothing (`decided`: staff
+ * marked it sent by hand, or the IICRC has decided, though no email from here is known to have gone), check the earlier email, or send it.
+ */
+function renewalSendState(
+  enrollment: AdminCourseProgressForUser
+): 'sent' | 'decided' | 'check' | 'ready' {
+  if (enrollment.renewalDeliveryStatus === 'unconfirmed') return 'check';
+  if (enrollment.renewalDeliveryStatus === 'sent') return 'sent';
+  if (['sent', 'approved', 'completed'].includes(enrollment.renewalStatus ?? '')) return 'decided';
+  return 'ready';
+}
+
 function enrollmentUrgency(enrollment: AdminCourseProgressForUser): number {
   if (isNotStarted(enrollment)) return 0;
   if (!isCompletedEnrollment(enrollment)) return 1;
@@ -134,11 +147,9 @@ function CourseEnrollmentCard({
   const isComplete = isCompletedEnrollment(enrollment);
   const stuck = isNotStarted(enrollment);
   const cecEligible = isCecEligibleEnrollment(enrollment);
-  const renewalAlreadySent =
-    enrollment.renewalStatus === 'sent' ||
-    enrollment.renewalStatus === 'approved' ||
-    enrollment.renewalStatus === 'completed';
-  const canSendIicrc = isComplete && cecEligible && hasIicrcMemberNumber && !renewalAlreadySent;
+  const sendState = renewalSendState(enrollment);
+  const canSendIicrc =
+    isComplete && cecEligible && hasIicrcMemberNumber && sendState === 'ready';
   const upcoming = nextLesson(enrollment);
 
   return (
@@ -328,6 +339,11 @@ function CourseEnrollmentCard({
                   )}
                 </Button>
               ) : null}
+              {sendState === 'check' ? (
+                <span className="text-xs text-amber-200/90">
+                  An earlier email may have reached the IICRC. Check it in the communication log.
+                </span>
+              ) : null}
               {!hasIicrcMemberNumber && isComplete ? (
                 <span className="text-xs text-amber-200/70">IICRC member number required</span>
               ) : null}
@@ -452,13 +468,7 @@ export function AdminUserDetailClient({
 
   const cecReadyToSend = useMemo(
     () =>
-      cecEligibleCompleted.filter((e) => {
-        const sent =
-          e.renewalStatus === 'sent' ||
-          e.renewalStatus === 'approved' ||
-          e.renewalStatus === 'completed';
-        return !sent;
-      }),
+      cecEligibleCompleted.filter((e) => renewalSendState(e) === 'ready'),
     [cecEligibleCompleted]
   );
 
@@ -751,7 +761,21 @@ export function AdminUserDetailClient({
             'IICRC CEC submission was skipped — verify course CEC eligibility, MAILTRAP_API_KEY, and completion status.'
         );
       }
+      if (!payload.status && !payload.alreadySent) {
+        setActionError(
+          'No clear answer from the server. Refresh the page and check the status before trying again.'
+        );
+      }
+      if (payload.status === 'unconfirmed') {
+        setActionError(
+          payload.detail ?? 'The email may have reached the IICRC. Check it before sending again.'
+        );
+      }
       router.refresh();
+    } catch {
+      setActionError(
+        'No answer yet. Refresh the page and check the communication log before sending again.'
+      );
     } finally {
       setPendingSendIicrcIds(new Set());
     }
@@ -1307,18 +1331,27 @@ export function AdminUserDetailClient({
               </CardHeader>
               <CardContent className="space-y-2 pt-5">
                 {cecEligibleCompleted.map((e) => {
-                  const alreadySent =
-                    e.renewalStatus === 'sent' ||
-                    e.renewalStatus === 'approved' ||
-                    e.renewalStatus === 'completed';
+                  const packState = renewalSendState(e);
                   return (
                     <div
                       key={e.enrollmentId}
                       className="flex items-center justify-between gap-2 rounded-lg border border-white/[0.06] px-3 py-2"
                     >
                       <p className="truncate text-xs text-white/80">{e.courseTitle}</p>
-                      {alreadySent ? (
+                      {packState === 'sent' ? (
                         <StatusBadge label="Sent" tone="success" />
+                      ) : packState === 'decided' ? (
+                        <StatusBadge
+                          label={renewalStatusLabel(e.renewalStatus as RenewalStatus)}
+                          tone="muted"
+                        />
+                      ) : packState === 'check' ? (
+                        <Link
+                          href={`/admin/iicrc-cec/${e.renewalSubmissionId}`}
+                          className="text-xs font-medium text-amber-200 hover:underline"
+                        >
+                          Check delivery
+                        </Link>
                       ) : hasIicrcMemberNumber ? (
                         <Button
                           type="button"

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowDownLeft,
   ArrowLeft,
@@ -16,6 +16,14 @@ import {
 } from 'lucide-react';
 
 import { adminGlassCard, formatAdminDateTime } from '@/components/admin/admin-learner-ui';
+import {
+  type DeliveryAnswer,
+  DeliveryCheck,
+  deliveryLabel,
+  postSubmission,
+  submissionRequest,
+} from '@/components/admin/DeliveryCheck';
+import { useDeliveryRecheck } from '@/components/admin/useDeliveryRecheck';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import {
@@ -212,10 +220,13 @@ function NoteCard({ note }: { note: RenewalSubmissionNote }) {
 export function AdminIicrcCecSubmissionDetailClient({ submissionId }: { submissionId: string }) {
   const [detail, setDetail] = useState<RenewalSubmissionDetail | null>(null);
   const [loading, setLoading] = useState(true);
+  /** What the last action came to. Loading again, which happens by itself, keeps it. */
   const [error, setError] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [savingStatus, setSavingStatus] = useState(false);
   const [savingNote, setSavingNote] = useState(false);
   const [savingReply, setSavingReply] = useState(false);
+  const [answering, setAnswering] = useState(false);
 
   const [noteBody, setNoteBody] = useState('');
   const [followUpAction, setFollowUpAction] = useState('');
@@ -226,21 +237,32 @@ export function AdminIicrcCecSubmissionDetailClient({ submissionId }: { submissi
   const [replyBody, setReplyBody] = useState('');
   const [replyStatus, setReplyStatus] = useState<RenewalStatus>('awaiting_response');
 
+  const latest = useRef(0);
+
+  /** Replies can arrive out of order: only the newest is shown. A failed one keeps what is there. */
   const load = useCallback(async () => {
-    setError(null);
-    const res = await fetch(`/api/admin/iicrc-cec-submissions/${submissionId}`, {
-      credentials: 'include',
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) {
-      setError(typeof data.detail === 'string' ? data.detail : 'Failed to load submission');
+    const mine = ++latest.current;
+    let data: { submission?: RenewalSubmissionDetail; detail?: unknown } | null = null;
+    let ok = false;
+    try {
+      const res = await fetch(`/api/admin/iicrc-cec-submissions/${submissionId}`, {
+        credentials: 'include',
+      });
+      ok = res.ok;
+      data = await res.json().catch(() => null);
+    } catch {
+      // Told below, like any other failure to load.
+    }
+    if (mine !== latest.current) return;
+    const submission = data?.submission;
+    if (!ok || !submission) {
+      setLoadError(typeof data?.detail === 'string' ? data.detail : 'Failed to load submission');
       return;
     }
-    setDetail(data.submission ?? null);
-    if (data.submission?.recipient_email && !replyFrom) {
-      setReplyFrom(data.submission.recipient_email);
-    }
-  }, [submissionId, replyFrom]);
+    setLoadError(null);
+    setDetail(submission);
+    setReplyFrom((from) => from || submission.recipient_email);
+  }, [submissionId]);
 
   useEffect(() => {
     let cancelled = false;
@@ -257,8 +279,23 @@ export function AdminIicrcCecSubmissionDetailClient({ submissionId }: { submissi
     };
   }, [load]);
 
+  const checked = useMemo(() => (detail ? [detail] : []), [detail]);
+  useDeliveryRecheck(checked, load);
+
+  async function answerDelivery(answer: DeliveryAnswer) {
+    setAnswering(true);
+    setError(null);
+    try {
+      setError(await postSubmission(submissionRequest(submissionId, answer)));
+      await load();
+    } finally {
+      setAnswering(false);
+    }
+  }
+
   async function updateStatus(renewalStatus: RenewalStatus) {
     setSavingStatus(true);
+    setError(null);
     try {
       const res = await fetch(`/api/admin/iicrc-cec-submissions/${submissionId}`, {
         method: 'PATCH',
@@ -271,7 +308,10 @@ export function AdminIicrcCecSubmissionDetailClient({ submissionId }: { submissi
         setError(typeof data.detail === 'string' ? data.detail : 'Failed to update status');
         return;
       }
-      setDetail(data.submission ?? null);
+      // Load it, so a slower reply asked for earlier cannot put the old state back.
+      await load();
+    } catch {
+      setError('No answer from the server. Refresh and check before trying again.');
     } finally {
       setSavingStatus(false);
     }
@@ -281,6 +321,7 @@ export function AdminIicrcCecSubmissionDetailClient({ submissionId }: { submissi
     e.preventDefault();
     if (!noteBody.trim()) return;
     setSavingNote(true);
+    setError(null);
     try {
       const res = await fetch(`/api/admin/iicrc-cec-submissions/${submissionId}/notes`, {
         method: 'POST',
@@ -301,6 +342,8 @@ export function AdminIicrcCecSubmissionDetailClient({ submissionId }: { submissi
       setFollowUpAction('');
       setFollowUpDueAt('');
       await load();
+    } catch {
+      setError('No answer from the server. Refresh and check before trying again.');
     } finally {
       setSavingNote(false);
     }
@@ -310,6 +353,7 @@ export function AdminIicrcCecSubmissionDetailClient({ submissionId }: { submissi
     e.preventDefault();
     if (!replyFrom.trim() || !replySubject.trim() || !replyBody.trim()) return;
     setSavingReply(true);
+    setError(null);
     try {
       const res = await fetch(
         `/api/admin/iicrc-cec-submissions/${submissionId}/inbound-reply`,
@@ -332,7 +376,10 @@ export function AdminIicrcCecSubmissionDetailClient({ submissionId }: { submissi
       }
       setReplySubject('');
       setReplyBody('');
-      setDetail(data.submission ?? null);
+      // Load it, so a slower reply asked for earlier cannot put the old state back.
+      await load();
+    } catch {
+      setError('No answer from the server. Refresh and check before trying again.');
     } finally {
       setSavingReply(false);
     }
@@ -350,7 +397,7 @@ export function AdminIicrcCecSubmissionDetailClient({ submissionId }: { submissi
   if (!detail) {
     return (
       <div className="px-6 py-12">
-        <p className="text-sm text-red-200">{error ?? 'Submission not found'}</p>
+        <p className="text-sm text-red-200">{loadError ?? 'Submission not found'}</p>
         <Link href="/admin/iicrc-cec" className="mt-4 inline-block text-sm text-[#7ec5ff] hover:underline">
           Back to submissions
         </Link>
@@ -403,18 +450,26 @@ export function AdminIicrcCecSubmissionDetailClient({ submissionId }: { submissi
           type="button"
           variant="outline"
           className="border-white/15 text-white/80"
-          onClick={() => void load()}
+          onClick={() => {
+            setError(null);
+            void load();
+          }}
         >
           <RefreshCw className="mr-2 h-4 w-4" />
           Refresh
         </Button>
       </div>
 
-      {error ? (
-        <p className="mb-4 rounded-md border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-200">
-          {error}
-        </p>
-      ) : null}
+      {[error, loadError && `${loadError}. What is shown below may be out of date.`].map((text, i) =>
+        text ? (
+          <p
+            key={i}
+            className="mb-4 rounded-md border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-200"
+          >
+            {text}
+          </p>
+        ) : null
+      )}
 
       <div className="mb-8 grid gap-4 lg:grid-cols-3">
         <div className={cn(adminGlassCard, 'p-5 lg:col-span-2')}>
@@ -430,7 +485,14 @@ export function AdminIicrcCecSubmissionDetailClient({ submissionId }: { submissi
             </div>
             <div>
               <dt className="text-xs text-white/35">Email status</dt>
-              <dd className="mt-0.5 capitalize text-white/75">{detail.status}</dd>
+              <dd className="mt-0.5 text-white/75">
+                <span className="capitalize">{deliveryLabel(detail)}</span>
+                <DeliveryCheck
+                  row={detail}
+                  disabled={answering}
+                  onAnswer={(answer) => void answerDelivery(answer)}
+                />
+              </dd>
             </div>
             <div>
               <dt className="text-xs text-white/35">Sent at</dt>

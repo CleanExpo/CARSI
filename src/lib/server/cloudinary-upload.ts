@@ -245,7 +245,8 @@ export async function uploadCourseAudioToCloudinary(
 
 /**
  * Upload a completion certificate PDF to Cloudinary (`resource_type: raw`).
- * Returns a public HTTPS URL suitable for linking in IICRC renewal emails.
+ * Returns a public HTTPS URL suitable for linking in IICRC renewal emails. Every upload is a new
+ * file: one already linked in an email to the IICRC is never changed by a later upload.
  */
 export async function uploadCertificatePdfToCloudinary(
   buffer: Buffer,
@@ -254,9 +255,9 @@ export async function uploadCertificatePdfToCloudinary(
   const safeId = enrollmentId.replace(/[^a-zA-Z0-9_-]/g, '');
   return uploadWithRetries(buffer, {
     folder: CERTIFICATE_FOLDER,
-    publicId: safeId || randomUUID(),
+    publicId: [safeId, randomUUID()].filter(Boolean).join('-'),
     resourceType: 'raw',
     format: 'pdf',
-    overwrite: true,
+    overwrite: false,
   });
 }

@@ -401,7 +401,7 @@ model LmsIicrcCecSubmission {
   courseId              String    @map("course_id") @db.Uuid
   recipientEmail        String    @map("recipient_email") @db.VarChar(320)
   technicianEmail       String    @map("technician_email") @db.VarChar(320)
-  /// Delivery status: pending | sent | failed | skipped
+  /// Delivery status: pending | unconfirmed (handed to the mail provider, may have gone) | sent | failed | skipped
   status                String    @default("pending") @db.VarChar(16)
   /// Workflow status: pending | sent | awaiting_response | approved | rejected | completed | skipped | failed
   renewalStatus         String    @default("pending") @map("renewal_status") @db.VarChar(24)
@@ -415,6 +415,13 @@ model LmsIicrcCecSubmission {
   ccEmails              String?   @map("cc_emails") @db.Text
   providerMessageId     String?   @map("provider_message_id") @db.VarChar(128)
   failureReason         String?   @map("failure_reason") @db.Text
+  /// The communication row of the latest email handed to the mail provider.
+  attemptId             String?   @map("attempt_id") @db.Uuid
+  /// When that email was handed over. Never changed by later edits, unlike updatedAt.
+  handedOverAt          DateTime? @map("handed_over_at") @db.Timestamptz(6)
+  /// Equal to updatedAt while the code that tracks sends wrote the row last. An older release
+  /// changes updatedAt only, and its "failed" may still have gone.
+  trackedAt             DateTime? @map("tracked_at") @db.Timestamptz(6)
   sentAt                DateTime? @map("sent_at") @db.Timestamptz(6)
   createdAt             DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt             DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
@@ -461,6 +468,8 @@ model LmsIicrcCecCommunication {
   failureReason         String?   @map("failure_reason") @db.Text
   sentAt                DateTime? @map("sent_at") @db.Timestamptz(6)
   receivedAt            DateTime? @map("received_at") @db.Timestamptz(6)
+  /// What a report to the IICRC stated (hours, member number, addresses), as sent in this email.
+  reported              Json?
   createdAt             DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
 
   submission  LmsIicrcCecSubmission                @relation(fields: [submissionId], references: [id], onDelete: Cascade)

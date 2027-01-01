@@ -1,7 +1,10 @@
 import { randomUUID } from 'node:crypto';
 
+import type { Prisma } from '@/generated/prisma/client';
 import { prisma } from '@/lib/prisma';
 import { resolveCourseCredit } from '@/lib/server/course-cec-hours';
+import { deliveryView, SEND_EVIDENCE } from '@/lib/server/iicrc-cec-delivery-state';
+import { shownFailure } from '@/lib/server/iicrc-cec-failure-message';
 import type {
   CommunicationDirection,
   CommunicationKind,
@@ -33,6 +36,15 @@ function serializeEmailList(emails: string | string[] | undefined | null): strin
   return JSON.stringify(list.filter(Boolean));
 }
 
+/** What a report to the IICRC stated about the learner, kept with the email that stated it. */
+export type ReportedDetails = {
+  technicianEmail: string;
+  recipientEmail: string;
+  cecHours: number | null;
+  iicrcDiscipline: string | null;
+  iicrcMemberNumber: string | null;
+};
+
 export type LogCommunicationParams = {
   submissionId: string;
   enrollmentId: string;
@@ -52,6 +64,7 @@ export type LogCommunicationParams = {
   failureReason?: string | null;
   sentAt?: Date | null;
   receivedAt?: Date | null;
+  reported?: ReportedDetails;
   attachments?: {
     filename: string;
     mimeType: string;
@@ -62,9 +75,10 @@ export type LogCommunicationParams = {
 
 export async function logRenewalCommunication(
   params: LogCommunicationParams,
+  client: Prisma.TransactionClient = prisma,
 ): Promise<string> {
   const id = randomUUID();
-  await prisma.lmsIicrcCecCommunication.create({
+  await client.lmsIicrcCecCommunication.create({
     data: {
       id,
       submissionId: params.submissionId,
@@ -85,6 +99,7 @@ export async function logRenewalCommunication(
       failureReason: params.failureReason ?? null,
       sentAt: params.sentAt ?? null,
       receivedAt: params.receivedAt ?? null,
+      reported: params.reported,
       attachments: params.attachments?.length
         ? {
             create: params.attachments.map((a) => ({
@@ -154,7 +169,7 @@ function mapCommunication(row: {
     html_body: row.htmlBody,
     delivery_status: row.deliveryStatus as DeliveryStatus,
     provider_message_id: row.providerMessageId,
-    failure_reason: row.failureReason,
+    failure_reason: shownFailure(row.failureReason),
     sent_at: row.sentAt?.toISOString() ?? null,
     received_at: row.receivedAt?.toISOString() ?? null,
     created_at: row.createdAt.toISOString(),
@@ -215,7 +230,7 @@ export async function getRenewalSubmissionDetail(
     course_slug: row.course.slug,
     recipient_email: row.recipientEmail,
     technician_email: row.technicianEmail,
-    status: row.status,
+    ...deliveryView(row),
     renewal_status: row.renewalStatus as RenewalStatus,
     initiated_by_admin_email: row.initiatedByAdminEmail,
     // REGISTRY-ONLY, FAIL-CLOSED (GP-498). Re-resolve the displayed CEC hours from the
@@ -233,7 +248,7 @@ export async function getRenewalSubmissionDetail(
     email_html_body: row.emailHtmlBody,
     cc_emails: parseEmailList(row.ccEmails),
     sent_at: row.sentAt?.toISOString() ?? null,
-    failure_reason: row.failureReason,
+    failure_reason: shownFailure(row.failureReason),
     provider_message_id: row.providerMessageId,
     created_at: row.createdAt.toISOString(),
     updated_at: row.updatedAt.toISOString(),
@@ -271,7 +286,7 @@ export async function listRenewalSubmissionsForStudent(
     course_slug: row.course.slug,
     recipient_email: row.recipientEmail,
     technician_email: row.technicianEmail,
-    status: row.status,
+    ...deliveryView(row),
     renewal_status: row.renewalStatus as RenewalStatus,
     initiated_by_admin_email: row.initiatedByAdminEmail,
     // REGISTRY-ONLY, FAIL-CLOSED (GP-498). Re-resolve the displayed CEC hours from the
@@ -289,7 +304,7 @@ export async function listRenewalSubmissionsForStudent(
     email_html_body: row.emailHtmlBody,
     cc_emails: parseEmailList(row.ccEmails),
     sent_at: row.sentAt?.toISOString() ?? null,
-    failure_reason: row.failureReason,
+    failure_reason: shownFailure(row.failureReason),
     provider_message_id: row.providerMessageId,
     created_at: row.createdAt.toISOString(),
     updated_at: row.updatedAt.toISOString(),
@@ -298,14 +313,27 @@ export async function listRenewalSubmissionsForStudent(
   }));
 }
 
+/**
+ * Set the workflow status and nothing else. It is written directly so that `updated_at` keeps
+ * meaning "when the email's own state last changed", which decides whether a send is still running.
+ */
+export async function setRenewalStatus(
+  submissionId: string,
+  to: string,
+  options: { from?: string[] } = {},
+  client: Prisma.TransactionClient = prisma,
+): Promise<void> {
+  await client.$executeRaw`
+    UPDATE lms_iicrc_cec_submissions SET renewal_status = ${to}
+    WHERE id = ${submissionId}::uuid
+      AND (${options.from === undefined} OR renewal_status = ANY(${options.from ?? []}))`;
+}
+
 export async function updateRenewalSubmissionStatus(
   submissionId: string,
   renewalStatus: RenewalStatus,
 ): Promise<void> {
-  await prisma.lmsIicrcCecSubmission.update({
-    where: { id: submissionId },
-    data: { renewalStatus },
-  });
+  await setRenewalStatus(submissionId, renewalStatus);
 }
 
 export async function addRenewalSubmissionNote(params: {
@@ -314,8 +342,8 @@ export async function addRenewalSubmissionNote(params: {
   body: string;
   followUpAction?: string | null;
   followUpDueAt?: Date | null;
-}): Promise<RenewalSubmissionNote> {
-  const row = await prisma.lmsIicrcCecSubmissionNote.create({
+}, client: Prisma.TransactionClient = prisma): Promise<RenewalSubmissionNote> {
+  const row = await client.lmsIicrcCecSubmissionNote.create({
     data: {
       id: randomUUID(),
       submissionId: params.submissionId,
@@ -371,10 +399,7 @@ export async function logInboundRenewalReply(params: {
   });
 
   const nextStatus = params.setRenewalStatus ?? 'awaiting_response';
-  await prisma.lmsIicrcCecSubmission.update({
-    where: { id: submission.id },
-    data: { renewalStatus: nextStatus },
-  });
+  await setRenewalStatus(submission.id, nextStatus);
 }
 
 export async function getRenewalSummaryByEnrollmentIds(
@@ -408,9 +433,9 @@ export async function getRenewalSummaryByEnrollmentIds(
     select: {
       id: true,
       enrollmentId: true,
-      status: true,
       renewalStatus: true,
       sentAt: true,
+      ...SEND_EVIDENCE,
     },
   });
 
@@ -430,7 +455,7 @@ export async function getRenewalSummaryByEnrollmentIds(
   for (const r of rows) {
     out.set(r.enrollmentId, {
       submission_id: r.id,
-      status: r.status,
+      status: deliveryView(r).status,
       renewal_status: isRenewalStatus(r.renewalStatus) ? r.renewalStatus : 'pending',
       sent_at: r.sentAt?.toISOString() ?? null,
       communication_count: countBySubmission.get(r.id) ?? 0,

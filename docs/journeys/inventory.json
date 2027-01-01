@@ -1748,13 +1748,6 @@
      ]
     },
     {
-     "route": "/api/admin/iicrc-cec-submissions/process",
-     "file": "app/api/admin/iicrc-cec-submissions/process/route.ts",
-     "methods": [
-      "POST"
-     ]
-    },
-    {
      "route": "/api/admin/login",
      "file": "app/api/admin/login/route.ts",
      "methods": [

@@ -85,10 +85,12 @@ afterEach(() => {
   container.remove();
 });
 
-function render(status: string) {
+function render(status: string, renewal: Partial<AdminCourseProgressForUser> = {}) {
+  const user = learner(status);
+  Object.assign(user.enrollments[0], renewal);
   act(() => {
     root.render(
-      <AdminUserDetailClient user={learner(status)} roleNames={['student']} catalogCourses={[]} />
+      <AdminUserDetailClient user={user} roleNames={['student']} catalogCourses={[]} />
     );
   });
   const buttons = Array.from(container.querySelectorAll('button')).map((b) =>
@@ -113,4 +115,32 @@ describe('AdminUserDetailClient completion display (GP-769)', () => {
     expect(text).toMatch(/IICRC CEC course ready/);
     expect(text).toContain('IICRC CEC hours');
   });
+
+  it.each([
+    ['sent', 'Sent'],
+    ['failed', 'Approved'],
+  ])('an approved renewal whose email %s shows "%s" in the pack list', (delivery, label) => {
+    render('completed', {
+      renewalSubmissionId: 's1',
+      renewalStatus: 'approved',
+      renewalDeliveryStatus: delivery,
+    });
+    const pack = Array.from(container.querySelectorAll('p'))
+      .filter((p) => p.textContent === 'Synthetic Course')
+      .at(-1)!.parentElement!;
+    expect(pack.textContent).toBe(`Synthetic Course${label}`);
+  });
+
+  it.each(['skipped', 'failed'])(
+    'a report staff marked "Sent" by hand is not offered again when its email %s',
+    (delivery) => {
+      render('completed', {
+        renewalSubmissionId: 's1',
+        renewalStatus: 'sent',
+        renewalDeliveryStatus: delivery,
+      });
+      expect(container.textContent).not.toContain('CEC course ready');
+      expect(container.textContent).not.toMatch(/Send CEC|Send IICRC/);
+    }
+  );
 });

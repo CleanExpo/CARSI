@@ -1,19 +1,27 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Loader2, Mail, RefreshCw } from 'lucide-react';
 import Link from 'next/link';
 
 import { AdminPagination } from '@/components/admin/AdminPagination';
 import { adminGlassCard, formatAdminDateTime } from '@/components/admin/admin-learner-ui';
 import { useAdminListPaging } from '@/components/admin/use-admin-list-paging';
+import {
+  type DeliveryAnswer,
+  DeliveryCheck,
+  deliveryLabel,
+  postSubmission,
+  submissionRequest,
+} from '@/components/admin/DeliveryCheck';
+import { useDeliveryRecheck } from '@/components/admin/useDeliveryRecheck';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
-import type { RenewalStatus } from '@/types/iicrc-renewal';
+import type { DeliveryView, RenewalStatus } from '@/types/iicrc-renewal';
 import { renewalStatusLabel } from '@/types/iicrc-renewal';
 
-type SubmissionRow = {
+type SubmissionRow = DeliveryView & {
   id: string;
   enrollment_id: string;
   student_id: string;
@@ -21,7 +29,6 @@ type SubmissionRow = {
   student_email: string;
   course_title: string;
   course_slug: string;
-  status: string;
   renewal_status: RenewalStatus;
   initiated_by_admin_email: string | null;
   communication_count: number;
@@ -59,6 +66,7 @@ function statusClass(status: string): string {
     case 'failed':
       return 'border-red-500/35 bg-red-500/10 text-red-200';
     case 'pending':
+    case 'unconfirmed':
       return 'border-amber-500/35 bg-amber-500/10 text-amber-200';
     default:
       return 'border-white/15 bg-white/5 text-white/55';
@@ -68,18 +76,37 @@ function statusClass(status: string): string {
 export function AdminIicrcCecSubmissionsClient() {
   const [rows, setRows] = useState<SubmissionRow[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  /** What the last action came to. Loading the list again, which happens by itself, keeps it. */
+  const [notice, setNotice] = useState<string | null>(null);
   const [retryingId, setRetryingId] = useState<string | null>(null);
 
+  const latest = useRef(0);
+
+  /**
+   * Replies can arrive out of order: only the newest one is shown. One that cannot be read leaves
+   * the rows as they were, because an empty list would say there is nothing to do.
+   */
   const load = useCallback(async () => {
-    setError(null);
-    const res = await fetch('/api/admin/iicrc-cec-submissions', { credentials: 'include' });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) {
-      setError(typeof data.detail === 'string' ? data.detail : 'Failed to load submissions');
+    const mine = ++latest.current;
+    let data: { submissions?: SubmissionRow[]; detail?: unknown } | null = null;
+    let ok = false;
+    try {
+      const res = await fetch('/api/admin/iicrc-cec-submissions', { credentials: 'include' });
+      ok = res.ok;
+      data = await res.json().catch(() => null);
+    } catch {
+      // Told below, like any other failure to load.
+    }
+    if (mine !== latest.current) return;
+    if (!ok || !Array.isArray(data?.submissions)) {
+      setError(typeof data?.detail === 'string' ? data.detail : 'Failed to load submissions');
       return;
     }
-    setRows(Array.isArray(data.submissions) ? data.submissions : []);
+    setError(null);
+    setLoaded(true);
+    setRows(data.submissions);
   }, []);
 
   useEffect(() => {
@@ -96,26 +123,13 @@ export function AdminIicrcCecSubmissionsClient() {
       cancelled = true;
     };
   }, [load]);
+  useDeliveryRecheck(rows, load);
 
-  async function retry(submissionId: string) {
+  async function act(submissionId: string, answer?: DeliveryAnswer) {
     setRetryingId(submissionId);
+    setNotice(null);
     try {
-      const res = await fetch('/api/admin/iicrc-cec-submissions', {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ submissionId }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (res.status === 202) {
-        setError(null);
-        await load();
-        return;
-      }
-      if (!res.ok) {
-        setError(typeof data.detail === 'string' ? data.detail : 'Retry failed');
-        return;
-      }
+      setNotice(await postSubmission(submissionRequest(submissionId, answer)));
       await load();
     } finally {
       setRetryingId(null);
@@ -150,7 +164,10 @@ export function AdminIicrcCecSubmissionsClient() {
           type="button"
           variant="outline"
           className="border-white/15 text-white/80"
-          onClick={() => void load()}
+          onClick={() => {
+            setNotice(null);
+            void load();
+          }}
           disabled={loading}
         >
           <RefreshCw className={cn('mr-2 h-4 w-4', loading && 'animate-spin')} />
@@ -158,18 +175,24 @@ export function AdminIicrcCecSubmissionsClient() {
         </Button>
       </div>
 
-      {error ? (
-        <p className="mb-4 rounded-md border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-200">
-          {error}
-        </p>
-      ) : null}
+      {[notice, error && loaded ? `${error}. The list below may be out of date.` : error].map(
+        (text, i) =>
+          text ? (
+            <p
+              key={i}
+              className="mb-4 rounded-md border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-200"
+            >
+              {text}
+            </p>
+          ) : null
+      )}
 
       {loading ? (
         <div className="flex items-center gap-2 text-sm text-white/50">
           <Loader2 className="h-4 w-4 animate-spin" />
           Loading submissions…
         </div>
-      ) : rows.length === 0 ? (
+      ) : !loaded ? null : rows.length === 0 ? (
         <p className={cn(adminGlassCard, 'px-5 py-8 text-sm text-white/45')}>
           No CEC submissions yet. They appear when a learner completes a course with CEC hours or an
           IICRC discipline.
@@ -213,7 +236,7 @@ export function AdminIicrcCecSubmissionsClient() {
                         statusClass(row.status),
                       )}
                     >
-                      {row.status}
+                      {deliveryLabel(row)}
                     </span>
                     {row.failure_reason ? (
                       <p className="mt-1 max-w-[220px] text-xs text-red-200/80">{row.failure_reason}</p>
@@ -256,7 +279,7 @@ export function AdminIicrcCecSubmissionsClient() {
                           variant="outline"
                           className="border-white/15 text-white/75"
                           disabled={retryingId === row.id}
-                          onClick={() => void retry(row.id)}
+                          onClick={() => void act(row.id)}
                         >
                           {retryingId === row.id ? (
                             <Loader2 className="mr-1 h-3 w-3 animate-spin" />
@@ -264,6 +287,11 @@ export function AdminIicrcCecSubmissionsClient() {
                           Retry
                         </Button>
                       ) : null}
+                      <DeliveryCheck
+                        row={row}
+                        disabled={retryingId === row.id}
+                        onAnswer={(answer) => void act(row.id, answer)}
+                      />
                       <Link
                         href={`/admin/users/${row.student_id}`}
                         className="text-xs text-[#7ec5ff] hover:underline"

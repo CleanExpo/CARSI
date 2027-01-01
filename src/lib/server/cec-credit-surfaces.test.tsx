@@ -27,6 +27,7 @@ const h = vi.hoisted(() => ({
   register: { version: 1, approvals: [] as Record<string, unknown>[] },
   enrolment: {} as Record<string, unknown>,
   submission: null as Record<string, unknown> | null,
+  communication: null as Record<string, unknown> | null,
   certificates: [] as Record<string, unknown>[],
   emails: [] as { subject: string; text: string; html: string }[],
 }));
@@ -92,9 +93,19 @@ vi.mock('@/lib/prisma', () => {
         findMany: async (args?: { include?: { enrollment?: { select?: Row } } }) =>
           h.submission ? [submissionRow(args)] : [],
         create: async ({ data }: { data: Row }) => (h.submission = data),
-        update: async ({ data }: { data: Row }) => (h.submission = { ...h.submission, ...data }),
+        update: async ({ data }: { data: Row }) =>
+          (h.submission = { ...h.submission, ...data }),
       },
-      lmsIicrcCecCommunication: { create: async () => ({ id: 'c' }), groupBy: async () => [] },
+      lmsIicrcCecCommunication: {
+        create: async ({ data }: { data: Row }) =>
+          (h.communication = { createdAt: new Date(), ...data }),
+        update: async ({ data }: { data: Row }) =>
+          (h.communication = { ...h.communication, ...data }),
+        findUniqueOrThrow: async () => h.communication,
+        findFirst: async () => null,
+        groupBy: async () => [],
+      },
+      $executeRaw: async () => 1,
       $queryRaw: async () => [
         { id: 'enrolment', studentId: 'learner', courseId: 'course', status: 'completed' },
       ],
@@ -254,6 +265,7 @@ function enrol(entry: CecApprovalEntry, first: string | null, latest: string) {
     courseId: 'course',
     status: 'failed',
     renewalStatus: 'failed',
+    trackedAt: NOW,
     recipientEmail: 'renewals@example.invalid',
     createdAt: NOW,
     updatedAt: NOW,
