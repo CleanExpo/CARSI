@@ -6,6 +6,7 @@ import {
   Home,
   ListOrdered,
   Settings,
+  Sparkles,
   User,
 } from 'lucide-react';
 
@@ -27,6 +28,7 @@ export const LEARNER_NAV_RECORDS: LearnerNavItem[] = [
 ];
 
 export const LEARNER_NAV_ACCOUNT: LearnerNavItem[] = [
+  { href: '/dashboard/membership', label: 'Membership & billing', icon: Sparkles },
   { href: '/dashboard/student/profile', label: 'Profile', icon: User },
   { href: '/dashboard/settings', label: 'Settings', icon: Settings },
   { href: '/dashboard/help', label: 'Help', icon: CircleHelp },

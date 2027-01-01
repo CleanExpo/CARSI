@@ -102,7 +102,7 @@ describe('shared card pieces used by My Learning and Certificates (GP-655)', () 
 
   it('both client pages feed the period summary into the render-tested pieces', () => {
     for (const file of [
-      'app/(dashboard)/dashboard/student/page.tsx',
+      'src/components/dashboard/StudentDashboardPageClient.tsx',
       'app/(dashboard)/dashboard/student/credentials/page.tsx',
     ]) {
       // Comments stripped, so a commented-out mount does not count.

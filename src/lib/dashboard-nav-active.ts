@@ -17,6 +17,9 @@ export function isDashboardNavActive(pathname: string, href: string): boolean {
   if (h === '/dashboard/onboarding') {
     return p === '/dashboard/onboarding' || p.startsWith('/dashboard/onboarding/');
   }
+  if (h === '/dashboard/membership') {
+    return p === '/dashboard/membership' || p.startsWith('/dashboard/membership/');
+  }
   if (h === '/dashboard/courses')
     return p === '/dashboard/courses' || p.startsWith('/dashboard/courses/');
   if (h === '/dashboard/student/profile') {
@@ -70,6 +73,7 @@ export function getDashboardSectionLabel(pathname: string): string {
   if (p.startsWith('/dashboard/instructor')) return 'Instructor';
   if (p.startsWith('/dashboard/settings')) return 'Settings';
   if (p.startsWith('/dashboard/help')) return 'Help';
+  if (p.startsWith('/dashboard/membership')) return 'Membership & billing';
   if (p.startsWith('/admin')) return 'Admin';
   return 'Home';
 }

@@ -32,7 +32,13 @@ vi.mock('@/lib/api/client', () => ({
     get: (endpoint: string) =>
       h.pending
         ? new Promise(() => undefined) // never settles: the page is mid-load
-        : Promise.resolve(endpoint.includes('enrollments') ? [enrolment] : endpoint.includes('credentials') ? [] : null),
+        : Promise.resolve(
+            endpoint.includes('enrollments')
+              ? [enrolment]
+              : endpoint.includes('credentials')
+                ? []
+                : null
+          ),
   },
 }));
 vi.mock('@/hooks/use-renewal-summary', () => ({ useRenewalSummary: () => null }));
@@ -50,14 +56,14 @@ vi.mock('@/components/onboarding/OnboardingProgramsStrip', () => ({
   OnboardingProgramsStrip: () => null,
   OnboardingQuickLink: () => null,
 }));
+vi.mock('@/components/membership/MemberLearningValueBanner', () => ({
+  MemberLearningValueBanner: () => null,
+}));
 
-import {
-  isDashboardPageReady,
-  resetDashboardPageReadyForTests,
-} from '@/lib/onboarding/page-ready';
+import { isDashboardPageReady, resetDashboardPageReadyForTests } from '@/lib/onboarding/page-ready';
 
+import { StudentDashboardPageClient as Student } from '@/components/dashboard/StudentDashboardPageClient';
 import Credentials from '../../../app/(dashboard)/dashboard/student/credentials/page';
-import Student from '../../../app/(dashboard)/dashboard/student/page';
 
 let root: ReturnType<typeof createRoot> | null = null;
 beforeEach(() => {
@@ -78,7 +84,9 @@ async function mount(Page: () => unknown) {
 }
 
 function tab(div: HTMLElement, label: string): HTMLElement {
-  const el = [...div.querySelectorAll('[role="tab"]')].find((n) => n.textContent?.startsWith(label));
+  const el = [...div.querySelectorAll('[role="tab"]')].find((n) =>
+    n.textContent?.startsWith(label)
+  );
   expect(el, `no tab ${label}`).toBeTruthy();
   return el as HTMLElement;
 }

@@ -22,6 +22,8 @@ type Props = {
    * but anyone may buy seats for their staff (DECISIONS #41, founder decision 02/11/2026).
    */
   teamOnly?: boolean;
+  /** Replaces the prerequisite note when seats are sold on their own for another reason. */
+  teamOnlyNote?: string;
 };
 
 export function CoursePurchaseOptions({
@@ -33,6 +35,7 @@ export function CoursePurchaseOptions({
   disabled,
   surface = 'light',
   teamOnly = false,
+  teamOnlyNote = "Each person's seat, including yours, stays locked until they complete the prerequisite.",
 }: Props) {
   const styles = formSurfaceStyles[surface];
   const totalAud = mode === 'team' ? unitPriceAud * teamSeats : unitPriceAud;
@@ -43,10 +46,7 @@ export function CoursePurchaseOptions({
         {teamOnly ? 'Buy seats for your team' : 'Who is this for?'}
       </legend>
       {teamOnly ? (
-        <p className={`text-xs ${styles.help}`}>
-          Each person&apos;s seat, including yours, stays locked until they complete the
-          prerequisite.
-        </p>
+        <p className={`text-xs ${styles.help}`}>{teamOnlyNote}</p>
       ) : (
         <label className={`flex cursor-pointer items-start gap-2.5 text-sm ${styles.label}`}>
           <input

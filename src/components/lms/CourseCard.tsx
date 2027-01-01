@@ -8,6 +8,7 @@ import { useCourseBrowseBase } from '@/components/lms/CourseBrowseContext';
 import { CourseTextThumbnail } from '@/components/lms/CourseTextThumbnail';
 import { catalogueCourseCta } from '@/lib/learner-course-cta';
 import type { LearningTimeEstimate } from '@/lib/lms/learning-time-estimates';
+import { MEMBER_COURSE_INCLUDED_LABEL } from '@/lib/lms/member-catalogue-ux';
 import { isOnboardingCourse, ONBOARDING_BRAND } from '@/lib/onboarding/enterprise';
 import { getOnboardingLearnPath, resolveDashboardCourseHref } from '@/lib/onboarding/navigation';
 
@@ -61,23 +62,25 @@ const premiumShellClass =
   'learner-home-surface learner-home-surface--flush learner-home-card group flex h-full flex-col overflow-hidden rounded-2xl';
 
 export function CourseCard({ course, priorityImage, variant = 'catalog' }: CourseCardProps) {
+  const { courseLinkBase, enrolledSlugs, membershipIncludesCatalogue } = useCourseBrowseBase();
   const priceNum =
     typeof course.price_aud === 'string' ? parseFloat(course.price_aud) : course.price_aud;
   const isFree = course.is_free || priceNum === 0;
-  const price = isFree ? 'Free' : `$${priceNum.toFixed(0)}`;
+  const enrolled = enrolledSlugs.has(course.slug);
+  const includedInMembership = membershipIncludesCatalogue && !isFree;
+  const showMemberPrice = includedInMembership && !enrolled;
+  const price = isFree ? 'Free' : showMemberPrice ? '' : `$${priceNum.toFixed(0)}`;
+  const thumbnailPriceLabel = showMemberPrice ? MEMBER_COURSE_INCLUDED_LABEL : price ? price : null;
 
   // GP-523: do NOT re-derive an IICRC discipline from the category string. That was a
   // fail-OPEN branding path — it re-attached a discipline acronym to a CARSI course even
   // after the stored `iicrcDiscipline` was nulled. Absent by default; only an explicitly
   // stored value is honoured, and it is rendered as a plain-English topic, never an acronym.
   const discipline = course.discipline ?? null;
-
-  const { courseLinkBase, enrolledSlugs } = useCourseBrowseBase();
   const thumbSrc = course.thumbnail_url ?? undefined;
   const isFeatured = variant === 'featured';
   const isPremium = variant === 'premium';
   const onboarding = isOnboardingCourse({ slug: course.slug, category: course.category });
-  const enrolled = enrolledSlugs.has(course.slug);
   const detailHref = resolveDashboardCourseHref({
     slug: course.slug,
     category: course.category,
@@ -106,8 +109,8 @@ export function CourseCard({ course, priorityImage, variant = 'catalog' }: Cours
           title={course.title}
           category={onboarding ? 'Organisation onboarding' : course.category}
           discipline={discipline}
-          priceLabel={price}
-          isFree={isFree}
+          priceLabel={thumbnailPriceLabel}
+          isFree={isFree && !includedInMembership}
           level={course.level}
           cecHoursLabel={isPremium ? null : course.cec_hours}
           moduleCount={isPremium ? null : course.module_count}
@@ -134,6 +137,11 @@ export function CourseCard({ course, priorityImage, variant = 'catalog' }: Cours
               : onboarding
                 ? 'Organisation program'
                 : 'Professional learning'}
+          </p>
+        ) : null}
+        {isPremium && includedInMembership ? (
+          <p className="text-[10px] font-semibold tracking-wide text-sky-200/90 uppercase">
+            {MEMBER_COURSE_INCLUDED_LABEL}
           </p>
         ) : null}
         <h3
@@ -217,7 +225,11 @@ export function CourseCard({ course, priorityImage, variant = 'catalog' }: Cours
                 ? 'Continue'
                 : isFree
                   ? 'View free course'
-                  : `View · ${price}`
+                  : includedInMembership
+                    ? 'View course'
+                    : price
+                      ? `View · ${price}`
+                      : 'View course'
               : cta}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden />
           </Link>

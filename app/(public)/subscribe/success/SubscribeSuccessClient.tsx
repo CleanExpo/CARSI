@@ -153,6 +153,12 @@ export function SubscribeSuccessClient({ sessionId }: { sessionId: string }) {
           >
             Go to My learning
           </Link>
+          <Link
+            href="/dashboard/membership?welcome=1"
+            className="w-full rounded-sm border border-white/[0.08] py-3 font-mono text-sm font-semibold text-white/80 transition-colors hover:border-white/20 hover:text-white"
+          >
+            See my membership
+          </Link>
         </div>
 
         {/* Receipt note */}
