@@ -1,6 +1,14 @@
 'use client';
 
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useLandingReveal } from '@/components/landing/use-landing-reveal';
+import {
+  LANDING_SPRING_HEAVY,
+  LANDING_VIEWPORT,
+  REVEAL_VISIBLE,
+  revealInitial,
+  staggerListVariants,
+} from '@/components/landing/landing-motion';
 import {
   ArrowRight,
   Baby,
@@ -123,8 +131,6 @@ const SECTORS = [
   },
 ] as const;
 
-const spring = { type: 'spring' as const, stiffness: 120, damping: 22 };
-
 /**
  * Interactive sector explorer. A rail of sector links drives a large
  * premium preview panel: hovering or focusing a sector crossfades the panel to
@@ -132,7 +138,9 @@ const spring = { type: 'spring' as const, stiffness: 120, damping: 22 };
  * collapses to a horizontally scrollable chip row on small screens.
  */
 export function HomeIndustriesSection() {
+  const headerReveal = useLandingReveal();
   const reduceMotion = useReducedMotion();
+  const railMotion = staggerListVariants(reduceMotion);
   const [activeIndex, setActiveIndex] = useState(0);
   const active = SECTORS[activeIndex];
   const ActiveIcon = active.icon;
@@ -157,21 +165,35 @@ export function HomeIndustriesSection() {
       </div>
 
       <div className={`relative ${PUBLIC_SHELL_INNER_CLASS}`}>
-        <div className="max-w-xl">
-          <p className={LANDING_EYEBROW_CLASS}>Industries</p>
-          <h2 id="home-industries-heading" className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}>
+        <motion.div {...headerReveal.group} className="max-w-xl">
+          <motion.p {...headerReveal.item} className={LANDING_EYEBROW_CLASS}>
+            Industries
+          </motion.p>
+          <motion.h2
+            {...headerReveal.heading}
+            id="home-industries-heading"
+            className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}
+          >
             Trained for every sector you serve
-          </h2>
-          <p className={`mt-4 ${LANDING_LEAD_CLASS}`}>
+          </motion.h2>
+          <motion.p {...headerReveal.item} className={`mt-4 ${LANDING_LEAD_CLASS}`}>
             From hospitals to hotels, sector-specific pathways prepare crews for the standards each
             workplace expects, including <AcronymTooltip term="IICRC" /> continuing education.
-          </p>
-        </div>
+          </motion.p>
+        </motion.div>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-[minmax(280px,0.85fr)_minmax(0,1.15fr)] lg:gap-14">
           {/* Sector rail */}
           <div className="min-w-0">
-            <ul className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-3 lg:mx-0 lg:flex-col lg:gap-0.5 lg:overflow-visible lg:px-0 lg:pb-0">
+            {/* The rail scrolls sideways on mobile, so chips past the right edge never enter the
+                viewport themselves: the list's own visibility drives every chip's reveal. */}
+            <motion.ul
+              className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-3 lg:mx-0 lg:flex-col lg:gap-0.5 lg:overflow-visible lg:px-0 lg:pb-0"
+              initial={reduceMotion ? false : 'hidden'}
+              whileInView="visible"
+              viewport={LANDING_VIEWPORT}
+              variants={railMotion.list}
+            >
               {SECTORS.map((sector, index) => {
                 const Icon = sector.icon;
                 const isActive = index === activeIndex;
@@ -179,10 +201,7 @@ export function HomeIndustriesSection() {
                   <motion.li
                     key={sector.slug}
                     className="shrink-0 lg:shrink"
-                    initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ ...spring, delay: Math.min(index * 0.04, 0.44) }}
+                    variants={railMotion.item}
                   >
                     <Link
                       href={`/industries/${sector.slug}`}
@@ -228,7 +247,7 @@ export function HomeIndustriesSection() {
                   </motion.li>
                 );
               })}
-            </ul>
+            </motion.ul>
 
             <Link
               href="/industries"
@@ -242,10 +261,10 @@ export function HomeIndustriesSection() {
           {/* Live preview panel */}
           <motion.div
             className="relative lg:sticky lg:top-28 lg:self-start"
-            initial={reduceMotion ? false : { opacity: 0, y: 26 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ ...spring, stiffness: 95 }}
+            initial={revealInitial(reduceMotion, 'md')}
+            whileInView={REVEAL_VISIBLE}
+            viewport={LANDING_VIEWPORT}
+            transition={LANDING_SPRING_HEAVY}
           >
             <div
               className="pointer-events-none absolute -inset-7 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(36,144,237,0.16),transparent_65%)] blur-2xl"
@@ -275,7 +294,7 @@ export function HomeIndustriesSection() {
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div
                     key={active.slug}
-                    initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+                    initial={revealInitial(reduceMotion, 'sm')}
                     animate={{ opacity: 1, y: 0 }}
                     exit={reduceMotion ? undefined : { opacity: 0, y: -10 }}
                     transition={

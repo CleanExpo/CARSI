@@ -1,6 +1,13 @@
 'use client';
 
 import { motion, useReducedMotion } from 'framer-motion';
+import { useLandingReveal } from '@/components/landing/use-landing-reveal';
+import {
+  LANDING_VIEWPORT,
+  REVEAL_VISIBLE,
+  revealInitial,
+  revealTransition,
+} from '@/components/landing/landing-motion';
 import { ArrowRight, Check } from 'lucide-react';
 import Link from 'next/link';
 
@@ -37,8 +44,6 @@ type HomeTier = {
   comingSoon?: boolean;
 };
 
-const spring = { type: 'spring' as const, stiffness: 120, damping: 22 };
-
 /** Perforation line with punched notches, the ticket detail. */
 function Perforation({ notchClass }: { notchClass: string }) {
   return (
@@ -67,6 +72,7 @@ export function HomePricingSection({
   /** "From $N" from the live catalogue; omitted when the lowest price is unknown. */
   perCoursePriceLabel?: string;
 }) {
+  const headerReveal = useLandingReveal();
   const reduceMotion = useReducedMotion();
   const { perCourse, yearly } = buildHomeTiers(subscriptionsEnabled);
 
@@ -130,16 +136,22 @@ export function HomePricingSection({
       </div>
 
       <div className={`relative ${PUBLIC_SHELL_INNER_CLASS}`}>
-        <div className="max-w-xl">
-          <p className={LANDING_EYEBROW_CLASS}>Pricing</p>
-          <h2 id="home-pricing-heading" className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}>
+        <motion.div {...headerReveal.group} className="max-w-xl">
+          <motion.p {...headerReveal.item} className={LANDING_EYEBROW_CLASS}>
+            Pricing
+          </motion.p>
+          <motion.h2
+            {...headerReveal.heading}
+            id="home-pricing-heading"
+            className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}
+          >
             Pay for training, not for overheads
-          </h2>
-          <p className={`mt-4 ${LANDING_LEAD_CLASS}`}>
+          </motion.h2>
+          <motion.p {...headerReveal.item} className={`mt-4 ${LANDING_LEAD_CLASS}`}>
             Start free, buy single courses as you need them, or unlock the whole catalogue.
             Transparent AUD pricing with CEC tracking included on approved courses.
-          </p>
-        </div>
+          </motion.p>
+        </motion.div>
 
         <div className="mt-14 grid gap-8 md:grid-cols-3 md:gap-5 lg:gap-7">
           {tiers.map((tier, index) => {
@@ -148,10 +160,10 @@ export function HomePricingSection({
               <motion.div
                 key={tier.name}
                 className={isDark ? 'md:-mt-4 md:-mb-4' : ''}
-                initial={reduceMotion ? false : { opacity: 0, y: 26 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ ...spring, delay: index * 0.1 }}
+                initial={revealInitial(reduceMotion, 'md', { depth: true })}
+                whileInView={REVEAL_VISIBLE}
+                viewport={LANDING_VIEWPORT}
+                transition={revealTransition(index)}
               >
                 <div
                   className={`relative flex h-full flex-col overflow-hidden rounded-3xl px-7 pt-7 pb-7 transition-transform duration-300 motion-safe:hover:-translate-y-1.5 sm:px-8 ${

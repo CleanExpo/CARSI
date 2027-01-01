@@ -1,6 +1,13 @@
 'use client';
 
 import { motion, useReducedMotion } from 'framer-motion';
+import {
+  LANDING_SPRING,
+  LANDING_VIEWPORT,
+  REVEAL_VISIBLE,
+  revealInitial,
+  revealTransition,
+} from '@/components/landing/landing-motion';
 
 import {
   LANDING_EYEBROW_CLASS,
@@ -23,8 +30,6 @@ const PRINCIPLES = [
   },
 ] as const;
 
-const spring = { type: 'spring' as const, stiffness: 120, damping: 22 };
-
 /**
  * Editorial narrative band. A single large statement with tonal emphasis and
  * three hairline-separated principles. No cards, no icons, pure typography.
@@ -39,10 +44,10 @@ export function HomeStorySection() {
     >
       <div className={PUBLIC_SHELL_INNER_CLASS}>
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={spring}
+          initial={revealInitial(reduceMotion, 'md')}
+          whileInView={REVEAL_VISIBLE}
+          viewport={LANDING_VIEWPORT}
+          transition={LANDING_SPRING}
         >
           <p className={LANDING_EYEBROW_CLASS}>Why CARSI exists</p>
           <h2 id="home-story-heading" className="sr-only">
@@ -52,11 +57,9 @@ export function HomeStorySection() {
             Most training asks a technician to{' '}
             <span className="font-medium text-slate-950">leave the tools</span>, travel to a
             classroom, and give up{' '}
-            <span className="font-medium text-slate-950">a day of income</span>. CARSI was built
-            so the industry can{' '}
-            <span className="font-medium text-slate-950">
-              keep working while it keeps learning
-            </span>
+            <span className="font-medium text-slate-950">a day of income</span>. CARSI was built so
+            the industry can{' '}
+            <span className="font-medium text-slate-950">keep working while it keeps learning</span>
             .
           </p>
         </motion.div>
@@ -66,10 +69,10 @@ export function HomeStorySection() {
             <motion.div
               key={principle.title}
               className="md:border-l md:border-slate-200/70 md:pl-8 md:first:border-l-0 md:first:pl-0"
-              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ ...spring, delay: i * 0.08 }}
+              initial={revealInitial(reduceMotion, 'sm')}
+              whileInView={REVEAL_VISIBLE}
+              viewport={LANDING_VIEWPORT}
+              transition={revealTransition(i)}
             >
               <h3 className="font-[family-name:var(--font-display)] text-lg font-semibold tracking-[-0.01em] text-slate-950">
                 {principle.title}

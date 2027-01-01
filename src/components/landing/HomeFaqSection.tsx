@@ -1,6 +1,14 @@
 'use client';
 
 import { motion, useReducedMotion } from 'framer-motion';
+import { useLandingReveal } from '@/components/landing/use-landing-reveal';
+import {
+  LANDING_SPRING,
+  LANDING_VIEWPORT,
+  REVEAL_VISIBLE,
+  revealInitial,
+  revealTransition,
+} from '@/components/landing/landing-motion';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
@@ -16,8 +24,6 @@ interface Faq {
   question: string;
   answer: string;
 }
-
-const spring = { type: 'spring' as const, stiffness: 120, damping: 22 };
 
 function LedgerItem({
   faq,
@@ -37,7 +43,13 @@ function LedgerItem({
   const panelId = `home-faq-panel-${index}`;
 
   return (
-    <li className="border-b border-slate-200/80 first:border-t">
+    <motion.li
+      className="border-b border-slate-200/80 first:border-t"
+      initial={revealInitial(reduceMotion, 'sm')}
+      whileInView={REVEAL_VISIBLE}
+      viewport={LANDING_VIEWPORT}
+      transition={revealTransition(index)}
+    >
       <h3>
         <button
           type="button"
@@ -78,7 +90,7 @@ function LedgerItem({
             <motion.span
               className="absolute h-3.5 w-px bg-current"
               animate={{ rotate: isOpen ? 90 : 0, opacity: isOpen ? 0 : 1 }}
-              transition={reduceMotion ? { duration: 0 } : spring}
+              transition={reduceMotion ? { duration: 0 } : LANDING_SPRING}
             />
           </span>
         </button>
@@ -101,7 +113,7 @@ function LedgerItem({
           <span className="w-9 sm:w-10" aria-hidden />
         </div>
       </div>
-    </li>
+    </motion.li>
   );
 }
 
@@ -119,6 +131,7 @@ export function HomeFaqSection({
   title?: string;
   lead?: string;
 }) {
+  const headerReveal = useLandingReveal();
   const reduceMotion = useReducedMotion();
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
@@ -143,15 +156,26 @@ export function HomeFaqSection({
 
       <div className={`relative ${PUBLIC_SHELL_INNER_CLASS}`}>
         <div className="grid gap-12 lg:grid-cols-[minmax(260px,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <p className={LANDING_EYEBROW_CLASS}>Frequently asked</p>
-            <h2 id="home-faq-heading" className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}>
+          <motion.div {...headerReveal.group} className="lg:sticky lg:top-28 lg:self-start">
+            <motion.p {...headerReveal.item} className={LANDING_EYEBROW_CLASS}>
+              Frequently asked
+            </motion.p>
+            <motion.h2
+              {...headerReveal.heading}
+              id="home-faq-heading"
+              className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}
+            >
               {title}
-            </h2>
-            <p className={`mt-4 max-w-sm ${LANDING_LEAD_CLASS}`}>{lead}</p>
+            </motion.h2>
+            <motion.p {...headerReveal.item} className={`mt-4 max-w-sm ${LANDING_LEAD_CLASS}`}>
+              {lead}
+            </motion.p>
 
             {/* Support card */}
-            <div className="relative mt-10 max-w-sm overflow-hidden rounded-2xl border border-slate-200/90 bg-[#fafbfc] p-6 shadow-[0_24px_50px_-38px_rgba(15,23,42,0.35)]">
+            <motion.div
+              {...headerReveal.item}
+              className="relative mt-10 max-w-sm overflow-hidden rounded-2xl border border-slate-200/90 bg-[#fafbfc] p-6 shadow-[0_24px_50px_-38px_rgba(15,23,42,0.35)]"
+            >
               <div
                 className="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full bg-[radial-gradient(closest-side,rgba(36,144,237,0.16),transparent_70%)] blur-xl"
                 aria-hidden
@@ -173,8 +197,8 @@ export function HomeFaqSection({
                 Message CARSI support
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
 
           <ul>
             {faqs.map((faq, index) => (
