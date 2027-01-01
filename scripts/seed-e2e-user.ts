@@ -34,6 +34,7 @@ import { prisma } from '../src/lib/prisma';
 import { hashPassword, setPasswordEndingSessions } from '../src/lib/server/lms-auth';
 import type { CoursesCatalogFile } from '../src/lib/seed/courses-catalog-types';
 import { isCoursesCatalogFile } from '../src/lib/seed/courses-catalog-types';
+import { requireIdsInCourse, requireOldCreditEnded, requireSaved } from './lib/old-credit-hold.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CATALOG_PATH = join(__dirname, '..', 'data', 'seed', 'courses-catalog.json');
@@ -107,6 +108,17 @@ async function main() {
     process.exit(1);
   }
 
+  // It writes a quiz and a lesson into that course, and takes neither from another.
+  requireOldCreditEnded([course.slug]);
+  await requireIdsInCourse(prisma, [
+    {
+      slug: course.slug,
+      moduleIds: course.modules.slice(0, 1).map((m) => m.id),
+      quizIds: [E2E_QUIZ.quizId],
+      lessonIds: [E2E_QUIZ.lessonId],
+    },
+  ]);
+
   const hashedPassword = await hashPassword(E2E_STUDENT.password);
 
   // Create or update the test user by email (the unique login key). Always reset the
@@ -172,8 +184,8 @@ async function main() {
 
   const firstModuleId = course.modules[0]?.id;
   if (firstModuleId) {
-    await prisma.lmsQuiz.upsert({
-      where: { id: E2E_QUIZ.quizId },
+    const saved = await prisma.lmsQuiz.upsert({
+      where: { id: E2E_QUIZ.quizId, courseId: dbCourse.id },
       create: {
         id: E2E_QUIZ.quizId,
         courseId: dbCourse.id,
@@ -181,8 +193,9 @@ async function main() {
         passPercentage: 80,
         attemptsAllowed: 3,
       },
-      update: { courseId: dbCourse.id },
+      update: {},
     });
+    requireSaved(saved, E2E_QUIZ.quizId);
     await prisma.lmsQuizQuestion.upsert({
       where: { id: E2E_QUIZ.questionId },
       create: {

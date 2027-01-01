@@ -49,6 +49,7 @@ import {
   type LessonAudioResource,
   type VoiceBriefsFile,
 } from '../src/lib/voice/course-voice-briefs-types';
+import { requireIdsInCourse, requireOldCreditEnded } from './lib/old-credit-hold.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CATALOG_PATH = join(__dirname, '..', 'data', 'seed', 'courses-catalog.json');
@@ -406,6 +407,8 @@ async function generate(timestamp: string): Promise<void> {
     return;
   }
 
+  if (persist !== 'seed') requireOldCreditEnded(queue.map((b) => b.courseSlug));
+
   // Real run: preflight config, then confirm spend.
   const apiKey = process.env.ELEVENLABS_API_KEY?.trim();
   if (!apiKey) throw new Error('ELEVENLABS_API_KEY is not set (required for voice synthesis).');
@@ -423,6 +426,13 @@ async function generate(timestamp: string): Promise<void> {
   }
   if (persist !== 'seed' && !process.env.DATABASE_URL?.trim()) {
     throw new Error(`--persist=${persist} requires DATABASE_URL.`);
+  }
+  if (persist !== 'seed') {
+    // Before any paid voice: every lesson must exist, in the course its brief names.
+    await requireIdsInCourse(
+      await getPrisma(),
+      queue.map((b) => ({ slug: b.courseSlug, savedLessonIds: [b.lessonId] }))
+    );
   }
   if (!(await confirmSpend(queue.length))) return;
 

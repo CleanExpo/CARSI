@@ -33,6 +33,7 @@ import tempfile
 import time
 import urllib.error
 import urllib.request
+from datetime import datetime, timezone
 from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 from html.parser import HTMLParser
 
@@ -46,7 +47,8 @@ CATALOG = "data/seed/courses-catalog.json"
 APPROVALS = "data/seed/cec-approvals.json"
 # If main has changed what decides or writes the load, the approved preview no longer describes it.
 LOADER_FILES = ("scripts/import-course-safe.ts", "scripts/seed-all-quizzes.ts",
-                "src/lib/lms/quiz-seed.ts", "src/lib/lms/quiz-explanation-carry.ts")
+                "src/lib/lms/quiz-seed.ts", "src/lib/lms/quiz-explanation-carry.ts",
+                "scripts/lib/old-credit-hold.mjs", "scripts/lib/local-database-only.mjs")
 SITE = "https://carsi.com.au"
 
 # Copies of three page rules. test_course_load.py fails if the page code stops matching them.
@@ -69,6 +71,9 @@ REASONS = {
                      "catalogue on main. Drafts are never loaded.",
     "no-modules": "That course has no modules or lessons in the catalogue, so loading it would "
                   "empty the live course.",
+    "old-credit": "The old version of this course still earns IICRC credit, so its new lessons "
+                  "cannot be loaded yet. The date is in priorPeriods in "
+                  "data/seed/cec-approvals.json: from 10 am Brisbane (00:00 UTC) that day.",
     "no-public-page": "That is an organisation onboarding course. Its public page only redirects, "
                       "so the load could not be checked. Use the manual steps in the runbook.",
     "bad-price": "The course's price in the catalogue is not a plain amount.",
@@ -191,6 +196,43 @@ def price_of(course):
     return price
 
 
+def old_credit_holds(approvals, slug, now=None):
+    """True while a rewritten course's old approval is still in force: finishing it earns the old
+    version's credit until 00:00 UTC on the end date. The same rule as
+    scripts/lib/old-credit-hold.mjs. A date that cannot be read counts as still in force."""
+    wanted = str(slug).strip().lower()
+    now = now or datetime.now(timezone.utc)
+    # A course listed twice is held if either entry holds it, whichever comes first.
+    return any(entry_holds(entry, now) for entry in approvals.get("approvals") or []
+               if str(entry.get("slug", "")).strip().lower() == wanted)
+
+
+def entry_holds(entry, now):
+    if entry.get("priorPeriods") is None:
+        return False
+    if entry.get("status") == "approved":  # a new approval lifts the hold only once it has started
+        started = str(entry.get("approvedAt")).strip()
+        try:
+            start = datetime.strptime(started, "%Y-%m-%d")
+            if start.strftime("%Y-%m-%d") == started and now >= start.replace(tzinfo=timezone.utc):
+                return False
+        except ValueError:
+            pass
+    periods = entry["priorPeriods"]
+    # Empty or not a list: one period that cannot be read.
+    for period in periods if isinstance(periods, list) and periods else [None]:
+        text = str(period.get("expiresAt") if isinstance(period, dict) else None).strip()
+        try:
+            end = datetime.strptime(text, "%Y-%m-%d")
+            if end.strftime("%Y-%m-%d") != text:  # "2020-1-3"
+                return True
+        except ValueError:
+            return True
+        if now < end.replace(tzinfo=timezone.utc):
+            return True
+    return False
+
+
 def allowed_course():
     """The one course this run may touch. Every step calls this again; none trusts another job."""
     require_main()
@@ -202,6 +244,8 @@ def allowed_course():
         raise Stop("no-modules")
     if is_onboarding(course):
         raise Stop("no-public-page")
+    if old_credit_holds(read_json(APPROVALS), course["slug"]):
+        raise Stop("old-credit")
     price_of(course)
     return course
 

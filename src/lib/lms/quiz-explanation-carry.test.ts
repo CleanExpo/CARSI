@@ -163,7 +163,7 @@ describe('explanation carry-forward', () => {
     for (const [file, src] of scripts) {
       expect(src, file).not.toMatch(/lmsQuizQuestion\.deleteMany\(/);
     }
-    const seeds = scripts.filter(([, src]) => /writeQuizQuestions\(prisma, /.test(src));
+    const seeds = scripts.filter(([, src]) => /writeQuizQuestions\((prisma|db), /.test(src));
     expect(seeds.map(([f]) => f).sort()).toEqual([
       'seed-assessment-draft.ts',
       'seed-commercial-floor-care-quiz.ts',

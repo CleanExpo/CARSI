@@ -20,6 +20,7 @@ import { fileURLToPath } from 'node:url';
 
 import { prisma } from '../src/lib/prisma';
 import { writeQuizQuestions } from '../src/lib/lms/quiz-explanation-carry';
+import { requireIdsInCourse, requireOldCreditEnded, requireSaved } from './lib/old-credit-hold.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const QUIZZES_PATH = join(__dirname, '..', 'data', 'seed', 'floor-care-quizzes.json');
@@ -60,6 +61,11 @@ async function main() {
     throw new Error('floor-care-quizzes.json is not in the expected shape');
   }
 
+  requireOldCreditEnded([parsed.courseSlug]);
+  await requireIdsInCourse(prisma, [
+    { slug: parsed.courseSlug, quizIds: parsed.quizzes.map((q) => q.quizId) },
+  ]);
+
   const course = await prisma.lmsCourse.findUnique({
     where: { slug: parsed.courseSlug },
     select: { id: true },
@@ -83,8 +89,8 @@ async function main() {
       }
     });
 
-    await prisma.lmsQuiz.upsert({
-      where: { id: quiz.quizId },
+    const saved = await prisma.lmsQuiz.upsert({
+      where: { id: quiz.quizId, courseId: course.id },
       create: {
         id: quiz.quizId,
         courseId: course.id,
@@ -93,12 +99,12 @@ async function main() {
         attemptsAllowed: quiz.attemptsAllowed,
       },
       update: {
-        courseId: course.id,
         title: quiz.title,
         passPercentage: quiz.passPercentage,
         attemptsAllowed: quiz.attemptsAllowed,
       },
     });
+    requireSaved(saved, quiz.quizId);
 
     // Replace questions so re-runs stay in sync with the JSON.
     // Unchanged questions keep their ids; authored explanations are never erased.

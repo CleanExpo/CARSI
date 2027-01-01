@@ -37,4 +37,14 @@ describe('planCecRemediation (GP-498)', () => {
     ]);
     expect(plan.every((p) => p.target === 0)).toBe(true);
   });
+
+  it('keeps the old hours of a rewritten course until its old approval ends, and not after', () => {
+    const slug = 'introduction-to-porous-materials-drying';
+    const before = new Date('2027-01-02T23:59:59Z');
+    const after = new Date('2027-01-03T00:00:00Z');
+    expect(planCecRemediation([{ slug, current: 1 }], before)).toHaveLength(0);
+    expect(planCecRemediation([{ slug, current: 0 }], before)).toHaveLength(0);
+    expect(planCecRemediation([{ slug, current: 2 }], before)).toEqual([{ slug, current: 2, target: 0 }]);
+    expect(planCecRemediation([{ slug, current: 1 }], after)).toEqual([{ slug, current: 1, target: 0 }]);
+  });
 });

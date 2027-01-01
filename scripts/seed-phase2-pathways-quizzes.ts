@@ -5,6 +5,7 @@
  * Usage: npx tsx scripts/seed-phase2-pathways-quizzes.ts
  */
 import { prisma } from '../src/lib/prisma';
+import { requireOldCreditEnded } from './lib/old-credit-hold.mjs';
 
 const SAMPLE_QUESTIONS = [
   {
@@ -20,6 +21,8 @@ const SAMPLE_QUESTIONS = [
 ];
 
 async function main() {
+  requireOldCreditEnded('all');
+
   const pathways = await prisma.lmsLearningPathway.findMany({
     where: { isPublished: true },
   });

@@ -33,15 +33,31 @@ import 'dotenv/config';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-import { runQuizSeed, type QuizSeedDb } from '../src/lib/lms/quiz-seed';
+import {
+  parseSeedArgs,
+  runQuizSeed,
+  type QuizSeedDb,
+  type SeedArgs,
+} from '../src/lib/lms/quiz-seed';
+import { requireOldCreditEnded } from './lib/old-credit-hold.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SEED_DIR = join(__dirname, '..', 'data', 'seed');
 
 async function main(): Promise<number> {
+  const args = process.argv.slice(2);
+  let parsed: SeedArgs | undefined;
+  try {
+    parsed = parseSeedArgs(args);
+  } catch {
+    // runQuizSeed reports what is wrong with the arguments, and writes nothing.
+  }
+  if (parsed && !parsed.dryRun) {
+    requireOldCreditEnded(parsed.mode === 'slug' ? [parsed.slug] : 'all');
+  }
   let disconnect: (() => Promise<void>) | undefined;
   try {
-    return await runQuizSeed(process.argv.slice(2), {
+    return await runQuizSeed(args, {
       seedDir: SEED_DIR,
       getDb: async () => {
         // Imported lazily so --dry-run and refused runs never open a connection.

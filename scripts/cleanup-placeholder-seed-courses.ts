@@ -16,6 +16,7 @@
 import 'dotenv/config';
 
 import { prisma } from '../src/lib/prisma';
+import { requireOldCreditEnded } from './lib/old-credit-hold.mjs';
 
 const PLACEHOLDER_SLUGS = [
   'wrt-water-damage-essentials',
@@ -32,6 +33,7 @@ async function main() {
     process.exit(1);
   }
   const apply = process.argv.includes('--apply');
+  if (apply) requireOldCreditEnded(PLACEHOLDER_SLUGS);
 
   const rows = await prisma.lmsCourse.findMany({
     where: { slug: { in: PLACEHOLDER_SLUGS } },

@@ -13,6 +13,7 @@ import { pathToFileURL } from 'node:url';
 import { prisma } from '@/lib/prisma';
 import { stripAiWritingFromUnknown, stripAiWritingSigns } from '@/lib/lms/strip-ai-writing-signs';
 import { sanitizeLearnerContent } from '@/lib/seed/sanitize-learner-content';
+import { requireOldCreditEnded } from './lib/old-credit-hold.mjs';
 
 function cleanText(raw: string | null | undefined): string | null {
   if (raw == null) return raw ?? null;
@@ -32,6 +33,8 @@ async function main() {
     console.error('DATABASE_URL is required.');
     process.exit(1);
   }
+
+  if (!dryRun) requireOldCreditEnded(slugArg ? [slugArg] : 'all');
 
   const courseWhere = slugArg ? { slug: slugArg } : undefined;
   const courses = await prisma.lmsCourse.findMany({

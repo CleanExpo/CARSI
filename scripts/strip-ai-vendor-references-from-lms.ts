@@ -8,6 +8,7 @@ import 'dotenv/config';
 
 import { prisma } from '@/lib/prisma';
 import { sanitizeLearnerContent } from '@/lib/seed/sanitize-learner-content';
+import { requireOldCreditEnded } from './lib/old-credit-hold.mjs';
 
 async function main() {
   const dryRun = process.argv.includes('--dry-run');
@@ -16,6 +17,8 @@ async function main() {
     console.error('DATABASE_URL is required.');
     process.exit(1);
   }
+
+  if (!dryRun) requireOldCreditEnded('all');
 
   let lessonUpdates = 0;
   let courseUpdates = 0;

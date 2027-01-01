@@ -21,7 +21,7 @@ import { getApprovedCecHours, isCecApprovedCourse } from '@/lib/seed/cec-approva
 import { getProofPackPayloadForStudent } from './proof-pack';
 import { buildProofPackPdf } from './proof-pack-pdf';
 
-const APPROVED_A = 'introduction-to-porous-materials-drying';
+const APPROVED_A = 'introduction-to-water-damage-estimating';
 const APPROVED_B = 'introduction-to-structural-drying-concepts';
 const NOT_APPROVED = 'social-media-marketing';
 const NOT_APPROVED_WITH_REFS = 'moisture-meters-readings-and-dry-standards';
@@ -127,7 +127,7 @@ describe('proof-pack IICRC/CEC scope (GP-748, GP-704)', () => {
   it('a learner with an approved course: the approved hours and the approved wording appear', async () => {
     const hours = getApprovedCecHours(APPROVED_A)!;
     const { payload, text } = await build([
-      enrolment('e1', APPROVED_A, 'Introduction to Porous Materials Drying'),
+      enrolment('e1', APPROVED_A, 'Introduction to Water Damage Estimating'),
     ]);
 
     expect(payload.summary.total_cec_hours).toBe(hours);
@@ -142,7 +142,7 @@ describe('proof-pack IICRC/CEC scope (GP-748, GP-704)', () => {
   it('mixed: only the approved courses are counted, and the non-approved row carries no CEC', async () => {
     const expected = getApprovedCecHours(APPROVED_A)! + getApprovedCecHours(APPROVED_B)!;
     const { payload, text } = await build([
-      enrolment('e1', APPROVED_A, 'Introduction to Porous Materials Drying'),
+      enrolment('e1', APPROVED_A, 'Introduction to Water Damage Estimating'),
       enrolment('e2', NOT_APPROVED, 'Social Media Marketing'),
       enrolment('e3', APPROVED_B, 'Introduction to Structural Drying Concepts'),
     ]);

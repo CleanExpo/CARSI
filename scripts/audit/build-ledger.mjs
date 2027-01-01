@@ -46,7 +46,9 @@ const liveSlugs = [
 // every IICRC code (data/iicrc-codes.json) plus the legacy non-IICRC slug prefixes ccu, osr, wlp
 const ACRONYMS = new RegExp(`^(${[...IICRC_CODES, ...['CCU', 'OSR', 'WLP']].join('|')})-`, 'i');
 const acronymSlugs = liveSlugs.filter((s) => ACRONYMS.test(s));
-const approvedSlugs = new Set(approvals.map((a) => a.slug));
+// The register also lists courses that are not approved, so only these count as evidence of credit.
+const approved = approvals.filter((a) => a.status === 'approved');
+const approvedSlugs = new Set(approved.map((a) => a.slug));
 
 const E = [];
 const add = (e) => E.push(e);
@@ -77,11 +79,16 @@ add({
   status: 'VERIFIED', source_url: 'repo:data/seed/courses-catalog.json', access_date: ACCESS,
   quote: `courses array length ${seed.length}`, feeds: ['catalogue'], check_by: '2026-12-07',
 });
+const byStatus = Object.entries(
+  approvals.reduce((n, a) => ({ ...n, [a.status]: (n[a.status] ?? 0) + 1 }), {})
+)
+  .map(([status, count]) => `${count} ${status}`)
+  .join(', ');
 add({
   id: 'GP567-005', claim_class: 'cec-approval', surface: 'repo:data/seed/cec-approvals.json',
-  claim: `The CEC approvals registry holds ${approvals.length} entries, all status approved.`,
+  claim: `The CEC approvals registry holds ${approvals.length} entries, by status: ${byStatus}.`,
   status: 'VERIFIED', source_url: 'repo:data/seed/cec-approvals.json', access_date: ACCESS,
-  quote: `approvals length ${approvals.length}, all "status":"approved"`, feeds: ['cec-registry'], check_by: '2026-12-07',
+  quote: `approvals length ${approvals.length}; ${byStatus}`, feeds: ['cec-registry'], check_by: '2026-12-07',
 });
 add({
   id: 'GP567-006', claim_class: 'legacy-data', surface: 'repo:data/wordpress-export/courses.json',
@@ -139,7 +146,7 @@ add({
   claim: 'The live /courses meta description asserts CARSI is "an IICRC CEC Accredited provider" — a provider-level accreditation claim.',
   status: 'GAP',
   reason:
-    'Nothing located establishes PROVIDER-level accreditation. The approvals registry evidences 38 per-course CEC approvals, which is a different and weaker claim. The wording is also in the prohibited public-language class per GP-560.',
+    `Nothing located establishes PROVIDER-level accreditation. The approvals registry evidences ${approved.length} per-course CEC approvals, which is a different and weaker claim. The wording is also in the prohibited public-language class per GP-560.`,
   recommended_action: 'rewrite',
   quote: 'Study online with CARSI, an IICRC CEC Accredited provider.',
   access_date: ACCESS,
@@ -151,7 +158,7 @@ add({
   claim: 'The live /courses og:description asserts "IICRC CEC Accredited courses" and invites visitors to "Earn continuing education credits".',
   status: 'GAP',
   reason:
-    'Same provider/course conflation, plus "Earn continuing education credits" tells a prospective learner they will receive CECs. Only 38 of 80 live courses have a registry approval, so the invitation is unsubstantiated for the majority of the catalogue.',
+    `Same provider/course conflation, plus "Earn continuing education credits" tells a prospective learner they will receive CECs. At most ${approved.length} of 80 live courses have a registry approval, so the invitation is unsubstantiated for the majority of the catalogue.`,
   recommended_action: 'rewrite',
   quote: 'IICRC CEC Accredited courses ... Earn continuing education credits and track your progress.',
   access_date: ACCESS,
@@ -160,7 +167,7 @@ add({
 });
 add({
   id: 'GP567-013', claim_class: 'accreditation', surface: 'repo:data/seed/cec-approvals.json',
-  claim: 'CARSI holds founder-recorded IICRC CEC approvals for 38 specific courses.',
+  claim: `CARSI holds founder-recorded IICRC CEC approvals for ${approved.length} specific courses.`,
   status: 'JUSTIFIED', confidence: 'medium',
   reasoning:
     'A primary artefact EXISTS and directly evidences this claim: data/seed/cec-approvals.json, whose evidence field cites CARSI_courses.pdf supplied by the founder 2026-08-27. What is unavailable is INDEPENDENT PUBLIC RE-VERIFICATION of that artefact: a search for a public IICRC register of approved CEC providers found none, IICRC manages CEC approval by submission to CECCourse@iicrcnet.org (the same address this repo scripts against) and its published guidance is to contact IICRC directly, which is founder-gated. That is the JUSTIFIED condition exactly - a named best-available source that cannot be re-checked from outside. Contrast GP567-025, which has no artefact of any kind and is therefore GAP; the absent public register is cited in both entries but does DIFFERENT work in each, and conflating the two is what round-3 review did.',
@@ -205,11 +212,11 @@ for (const slug of ['carpet-cleaning', 'carpet-cleaning-basics']) {
     claim: `Course "${slug}" asserts IICRC CEC hours (${lg?.cec_hours ?? 'unknown'}) in the legacy export.`,
     status: approvedSlugs.has(slug) ? 'VERIFIED' : 'GAP',
     ...(approvedSlugs.has(slug)
-      ? { source_url: 'repo:data/seed/cec-approvals.json', access_date: ACCESS, quote: 'slug present in approvals registry' }
+      ? { source_url: 'repo:data/seed/cec-approvals.json', access_date: ACCESS, quote: 'slug approved in approvals registry' }
       : {
-          reason: `The registry now holds ${approvals.length} approvals but "${slug}" is not among them, so nothing backs this course's CEC hours.`,
+          reason: `The registry now holds ${approved.length} approvals but "${slug}" is not among them, so nothing backs this course's CEC hours.`,
           recommended_action: 'substantiate',
-          note: 'GP-525 filed this when the registry held ZERO entries. The registry has since been populated with 38 — but not these two. The finding survives in sharper form; do not close GP-525 on the registry no longer being empty.',
+          note: 'GP-525 filed this when the registry held ZERO entries. The registry has since been populated, but not with these two. The finding survives in sharper form; do not close GP-525 on the registry no longer being empty.',
         }),
     feeds: [slug], check_by: '2026-10-07',
   });
@@ -252,7 +259,7 @@ add({
   id: 'GP567-023', claim_class: 'guard-coverage', surface: 'repo:package.json',
   claim: 'All seven CARSI compliance guards pass on this branch: iicrc-compliance, iicrc-terminology, cec, cec-surfaces, standards-claims, designations, au-english.',
   status: 'VERIFIED', source_url: 'repo:package.json', access_date: ACCESS,
-  quote: 'seven guards exit 0; cec reports 38 entries (38 approved)',
+  quote: `seven guards exit 0; cec reports ${approvals.length} entries (${approved.length} approved)`,
   note: 'Passing means these guards find nothing in the surfaces they scan. GP-519 and GP-525 both record scope blind spots, and none of them reads a live response, so a pass here is not catalogue-wide assurance.',
   feeds: ['compliance-gate'], check_by: '2026-10-07',
 });

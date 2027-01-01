@@ -7,6 +7,7 @@
 import 'dotenv/config';
 
 import { prisma } from '../src/lib/prisma';
+import { requireOldCreditEnded } from './lib/old-credit-hold.mjs';
 
 const SLUG = 'introduction-to-monitoring-air-quality-job-site';
 
@@ -15,6 +16,8 @@ async function main() {
     console.error('DATABASE_URL is not set.');
     process.exit(1);
   }
+
+  requireOldCreditEnded([SLUG]);
 
   const result = await prisma.lmsCourse.deleteMany({
     where: { slug: SLUG },

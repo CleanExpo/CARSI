@@ -25,6 +25,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { prisma } from '../src/lib/prisma';
+import { requireIdsInCourse, requireOldCreditEnded, requireSaved } from './lib/old-credit-hold.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_PATH = join(__dirname, '..', 'data', 'seed', 'ccw-truckmount-assessment.json');
@@ -72,6 +73,7 @@ async function main() {
   }
 
   const { courseSlug, assessment } = parsed;
+  requireOldCreditEnded([courseSlug]);
 
   assessment.criteria.forEach((c) => {
     if (!c.label?.trim()) throw new Error('A rubric criterion is missing a label.');
@@ -91,8 +93,10 @@ async function main() {
     );
   }
 
-  await prisma.lmsPracticalAssessment.upsert({
-    where: { id: assessment.id },
+  await requireIdsInCourse(prisma, [{ slug: courseSlug, assessmentIds: [assessment.id] }]);
+
+  const saved = await prisma.lmsPracticalAssessment.upsert({
+    where: { id: assessment.id, courseId: course.id },
     create: {
       id: assessment.id,
       courseId: course.id,
@@ -102,13 +106,14 @@ async function main() {
       isPublished: assessment.isPublished,
     },
     update: {
-      courseId: course.id,
       title: assessment.title,
       instructions: assessment.instructions,
       passThreshold: assessment.passThreshold,
       isPublished: assessment.isPublished,
     },
   });
+
+  requireSaved(saved, assessment.id);
 
   await prisma.lmsRubricCriterion.deleteMany({ where: { assessmentId: assessment.id } });
   for (let i = 0; i < assessment.criteria.length; i += 1) {

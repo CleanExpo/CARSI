@@ -13,7 +13,7 @@
  * to 0 (the explicit "not approved" opt-out; the resolver maps explicit 0 → no badge).
  */
 
-import { getApprovedCecHours } from './cec-approvals';
+import { getApprovedCecHours, getCurrentCecApproval } from './cec-approvals';
 
 /** Registry-approved hours for a course, or 0 when it holds no recorded IICRC approval. */
 export function resolveApprovedCecTarget(slug: string | null | undefined): number {
@@ -36,13 +36,20 @@ export interface CecRemediationPlanItem {
  * A stored NULL and a stored 0 are equivalent (both = no CEC) and are not rewritten
  * to each other — only genuine differences (a stale positive to clear, or a real
  * approval to backfill) appear in the plan.
+ *
+ * A rewritten course is recorded as not approved while its old approval runs out (`priorPeriods`).
+ * Until that end date the old hours are still backed by the IICRC, so holding them is not drift.
  */
-export function planCecRemediation(rows: CecRemediationRow[]): CecRemediationPlanItem[] {
+export function planCecRemediation(
+  rows: CecRemediationRow[],
+  now: Date = new Date()
+): CecRemediationPlanItem[] {
   const plan: CecRemediationPlanItem[] = [];
   for (const row of rows) {
     const target = resolveApprovedCecTarget(row.slug);
     const current = row.current == null ? 0 : Number(row.current);
-    if (current !== target) {
+    const stillInForce = getCurrentCecApproval(row.slug, now)?.approvedHours;
+    if (current !== target && current !== stillInForce) {
       plan.push({ slug: row.slug, current: row.current, target });
     }
   }
