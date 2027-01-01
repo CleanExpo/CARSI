@@ -25,9 +25,9 @@ export const PLATFORM_SURFACE_PAGES: PlatformSurfacePage[] = [
   {
     href: '/restoration-training-cost-australia',
     label: 'Training costs',
-    eyebrow: 'Australian pricing, in Australian dollars',
-    headline: 'What restoration training actually costs in Australia',
-    lead: 'Training gets sold with the price at the bottom of the page, so here it is at the top — one published fee read at source, set beside what a CARSI course costs, dated and linked so you can verify it.',
+    eyebrow: 'Certification guide, with Australian prices',
+    headline: 'Restoration certification in Australia: routes and costs',
+    lead: 'How water damage and fire restoration certification works in Australia, who delivers it, and one published fee beside what a CARSI course costs. CARSI does not deliver IICRC certification.',
     summary:
       'Honest price anchoring: published training fees beside CARSI course prices, with sources and dates.',
   },

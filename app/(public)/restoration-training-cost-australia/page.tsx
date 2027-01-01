@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 
 import { HomeFaqSection } from '@/components/landing/HomeFaqSection';
 import { LANDING_LEAD_CLASS } from '@/components/landing/public-shell-width';
@@ -23,7 +24,7 @@ import { OG_LOCALE_FIELDS } from '@/lib/seo/locale';
  *
  * 1. EVERY external price is verified at its source and carries the date it was
  *    checked. The one comparison figure below was read off the provider's own
- *    booking page on 2026-09-08. A price we cannot open and read does not appear
+ *    booking page on 2026-12-29. A price we cannot open and read does not appear
  *    here at all — a wrong competitor price is a credibility and legal risk, and
  *    credibility is the entire asset this page trades on.
  *
@@ -45,25 +46,57 @@ import { OG_LOCALE_FIELDS } from '@/lib/seo/locale';
 // the price is filled in on the first revalidation at run time.
 export const revalidate = 300;
 
-const CHECKED_ON = '8 September 2026';
+const CHECKED_ON = '29 December 2026';
 
 // Read from https://deconsystems.arlo.co/w/courses/13-iicrc-water-damage-restoration-technician-wrt-online/331
-// on 2026-09-08. Quoted verbatim as "$695.00 incl. GST", 3 days delivered over 5
-// online webinar sessions, with a separate $70 exam fee payable to the IICRC.
+// on 2026-12-29. Quoted verbatim as "3 Days $770.00 incl. GST", with "A $70 exam fee is payable
+// to IICRC". The page gives both 3 and 5 webinar sessions, so no session count is repeated here.
+// The IICRC's Australian FAQ (iicrc.org/ausfaqs) also gives the exam fee as AU$70.00.
 const COMPARISON = {
   provider: 'Decon Systems',
   course: 'IICRC Water Damage Restoration Technician (WRT), online',
-  courseFee: 695,
+  courseFee: 770,
   examFee: 70,
-  format: '3 days, delivered over 5 online webinar sessions',
+  format: '3 days, delivered as online webinar sessions',
   source:
     'https://deconsystems.arlo.co/w/courses/13-iicrc-water-damage-restoration-technician-wrt-online/331',
 } as const;
 
 const COMPARISON_TOTAL = COMPARISON.courseFee + COMPARISON.examFee;
 
+// Primary sources for the routes section, each opened on CHECKED_ON:
+// - iicrc.org/wrt and iicrc.org/fsrt: "There are no prerequisites for this certification." and
+//   "Live-stream and in-person certification available."
+// - iicrccert.org: the IICRC's own course finder, linked from both pages.
+// - training.gov.au: CPPCLO4104 and CPPCLO4108, both listed as current.
+const SOURCES = {
+  waterCertification: 'https://iicrc.org/wrt/',
+  fireCertification: 'https://iicrc.org/fsrt/',
+  courseFinder: 'https://iicrccert.org/',
+  nationalUnit: 'https://training.gov.au/Training/Details/CPPCLO4104',
+  nationalFireUnit: 'https://training.gov.au/training/details/CPPCLO4108',
+} as const;
+
+const SOURCE_LINK_CLASS =
+  'font-medium text-[#146fc2] underline underline-offset-2 hover:text-[#0f5fa8]';
+
 function buildFaqItems(perCourseLabel: string | null) {
   return [
+    {
+      question: 'How do I get water damage restoration certification in Australia?',
+      answer:
+        'IICRC certification is earned through a school approved by the IICRC and its examination, and the IICRC lists no prerequisites for its water damage technician certification. Australia also has a nationally recognised unit, CPPCLO4104 Restore water-damaged structures and contents, assessed by registered training organisations.',
+    },
+    {
+      question: 'Is there a separate certification for fire and smoke restoration?',
+      answer:
+        'Yes. The IICRC has a separate fire and smoke certification, earned through a school approved by the IICRC. The IICRC lists no prerequisites for it and says it is available by live stream and in person. The national unit for this work is CPPCLO4108 Restore fire and smoke-affected structures and contents.',
+    },
+    {
+      question: 'Can I get restoration certification online?',
+      answer:
+        'The IICRC says its water damage and fire and smoke certifications are available by live stream as well as in person, through schools approved by the IICRC. CARSI courses are self-paced and online, and they lead to a CARSI designation, not an IICRC certification.',
+    },
     {
       question: 'Does a CARSI course make me IICRC certified?',
       answer: `No, and any provider telling you otherwise is misleading you. IICRC certification is earned through a school approved by the IICRC and its examination. CARSI is an ${IICRC_APPROVED_CEC_PROVIDER}, which is a different standing: CARSI courses carry CARSI Southern Hemisphere Restoration Designations in their own right, and where an individual course has been approved by the IICRC, the credits it carries are shown on that course and tracked in your dashboard.`,
@@ -71,7 +104,7 @@ function buildFaqItems(perCourseLabel: string | null) {
     {
       question: 'So what am I actually comparing?',
       answer:
-        'Two different purchases. A certification course is a one-off you buy once per discipline from a school approved by the IICRC. CECs are the recurring cost of keeping that certification current, year after year. This page is about the recurring half, because that is the one that repeats for the life of your career.',
+        'Two different purchases. An IICRC certification is earned once per discipline, through a school approved by the IICRC and its examination. CECs are the recurring cost of keeping that certification current. The price comparison on this page sets one beside the other so you can budget for both.',
     },
     {
       question: 'Why is a CARSI course priced differently from a certification course?',
@@ -92,9 +125,9 @@ function buildFaqItems(perCourseLabel: string | null) {
 }
 
 export const metadata: Metadata = {
-  title: 'What restoration training actually costs in Australia',
+  title: 'Restoration certification in Australia: routes and costs',
   description:
-    'What restoration training costs in Australia: one published Australian certification-course fee, checked at source, and what per-course CARSI enrolment costs. Two different purchases — certification is bought once, continuing education recurs.',
+    'How to get water damage or fire restoration certification in Australia: the IICRC route, the national units and one checked fee. CARSI does not deliver IICRC certification.',
   keywords: [
     'restoration training cost Australia',
     'IICRC CEC cost Australia',
@@ -105,9 +138,9 @@ export const metadata: Metadata = {
   openGraph: {
     ...OG_LOCALE_FIELDS,
     images: OG_IMAGES,
-    title: 'What restoration training actually costs in Australia | CARSI',
+    title: 'Restoration certification in Australia: routes and costs | CARSI',
     description:
-      'One published Australian certification-course fee, checked at source, and what a CARSI course costs. Different purchases, not substitutes: certification is bought once, continuing education recurs.',
+      'How water damage and fire restoration certification works in Australia, and one published fee checked at source. CARSI does not deliver IICRC certification.',
     type: 'website',
     url: 'https://carsi.com.au/restoration-training-cost-australia',
   },
@@ -128,7 +161,7 @@ export default async function RestorationTrainingCostPage() {
           { name: 'Home', url: 'https://carsi.com.au' },
           { name: 'Pricing', url: 'https://carsi.com.au/pricing' },
           {
-            name: 'What restoration training costs in Australia',
+            name: 'How restoration certification works in Australia',
             url: 'https://carsi.com.au/restoration-training-cost-australia',
           },
         ]}
@@ -148,9 +181,89 @@ export default async function RestorationTrainingCostPage() {
       />
 
       <PlatformPageSection
+        id="certification-routes"
+        eyebrow="Water, fire and smoke"
+        title="How to get restoration certification in Australia"
+        tone="white"
+      >
+        <p className={`mt-4 max-w-2xl ${LANDING_LEAD_CLASS}`}>
+          Two common options are IICRC certification and nationally recognised units. CARSI delivers
+          neither. Which one you need depends on who is asking for it, so check with the insurer,
+          builder or employer before you book.
+        </p>
+        <div className="mt-8 max-w-3xl space-y-8 text-[15px] leading-relaxed text-slate-700">
+          <div>
+            <h3 className="text-lg font-semibold text-slate-950">
+              IICRC water damage restoration certification
+            </h3>
+            <p className="mt-2">
+              The IICRC certification is{' '}
+              <a href={SOURCES.waterCertification} className={SOURCE_LINK_CLASS}>
+                IICRC Water Damage Restoration Technician (WRT)
+              </a>
+              . The IICRC lists no prerequisites and says it is available by live stream and in person.
+              You take the class with a school approved by the IICRC, then sit the examination.
+            </p>
+          </div>
+          <div>
+            <h3 className="text-lg font-semibold text-slate-950">
+              IICRC fire and smoke restoration certification
+            </h3>
+            <p className="mt-2">
+              This IICRC certification is separate:{' '}
+              <a href={SOURCES.fireCertification} className={SOURCE_LINK_CLASS}>
+                IICRC Fire and Smoke Restoration Technician (FSRT)
+              </a>
+              . The IICRC lists no prerequisites for this one either. You can search for both on the{' '}
+              <a href={SOURCES.courseFinder} className={SOURCE_LINK_CLASS}>
+                IICRC class finder
+              </a>
+              .
+            </p>
+          </div>
+          <div>
+            <h3 className="text-lg font-semibold text-slate-950">
+              Nationally recognised units for water and fire damage
+            </h3>
+            <p className="mt-2">
+              <a href={SOURCES.nationalUnit} className={SOURCE_LINK_CLASS}>
+                CPPCLO4104 Restore water-damaged structures and contents
+              </a>{' '}
+              and{' '}
+              <a href={SOURCES.nationalFireUnit} className={SOURCE_LINK_CLASS}>
+                CPPCLO4108 Restore fire and smoke-affected structures and contents
+              </a>{' '}
+              are units on Australia&rsquo;s National Training Register, assessed by registered
+              training organisations. They are vocational training, separate from the IICRC.
+            </p>
+          </div>
+          <div>
+            <h3 className="text-lg font-semibold text-slate-950">Where CARSI fits</h3>
+            <p className="mt-2">
+              CARSI courses help you learn the work before you book with a school approved by the
+              IICRC, or keep learning afterwards. You can start with the{' '}
+              <Link
+                href="/courses/water-damage-restoration-fundamentals"
+                className={SOURCE_LINK_CLASS}
+              >
+                CARSI Water Restoration Practitioner
+              </Link>{' '}
+              course online. It earns a CARSI designation, not an IICRC certification. If you already
+              hold one, see the{' '}
+              <Link href="/iicrc-cec-courses" className={SOURCE_LINK_CLASS}>
+                courses with a current IICRC CEC approval
+              </Link>
+              .
+            </p>
+          </div>
+        </div>
+        <p className="mt-6 text-sm text-slate-600">Sources opened on {CHECKED_ON}.</p>
+      </PlatformPageSection>
+
+      <PlatformPageSection
         id="different-purchases"
         eyebrow="Two purchases"
-        title="First, the thing most comparisons get wrong"
+        title="The thing most cost comparisons get wrong"
         tone="muted"
       >
         <p className={`mt-4 max-w-2xl ${LANDING_LEAD_CLASS}`}>

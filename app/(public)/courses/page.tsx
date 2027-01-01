@@ -41,7 +41,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const { items } = await getCoursesCached();
   const facts = deriveCatalogueFactsFromCourseItems(items);
   return {
-    title: 'Restoration and Cleaning Courses',
+    title: 'Restoration, Carpet and Floor Cleaning Courses Online',
     description: coursesIndexMetaDescription(facts),
     alternates: { canonical: '/courses' },
   };
@@ -212,7 +212,7 @@ export default async function CoursesPage({
           <h1
             className={`mt-3 max-w-3xl font-[family-name:var(--font-display)] text-[2.15rem] leading-[1.1] font-semibold tracking-[-0.02em] text-slate-950 md:text-[3.1rem] md:leading-[1.06]`}
           >
-            Restoration training you can start tonight
+            Online restoration, carpet and floor cleaning courses for Australia
           </h1>
           <p className={`mt-5 max-w-2xl text-pretty ${LANDING_LEAD_CLASS}`}>
             {catalogueAvailable

@@ -34,7 +34,7 @@ export const dynamic = 'force-dynamic';
 const PAGE_PATH = '/iicrc-cec-courses';
 
 export const metadata: Metadata = {
-  title: `Courses ${APPROVED_FOR_IICRC_CECS}, online`,
+  title: `Courses ${APPROVED_FOR_IICRC_CECS}, online in Australia`,
   description:
     'CARSI courses with a current IICRC approval for Continuing Education Credit (CEC) hours: price, CEC hours and approval expiry for each, all self-paced online.',
   alternates: { canonical: PAGE_PATH },

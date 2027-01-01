@@ -82,6 +82,15 @@ describe('POST /mcp', () => {
     expect(limited).toBe(1);
   });
 
+  it('never sends a browser to the internal host address behind the proxy', () => {
+    const response = GET(
+      new Request('https://localhost:8080/mcp', { headers: { accept: 'text/html' } })
+    );
+    const location = new URL(response.headers.get('location') ?? '');
+    expect(location.pathname).toBe('/mcp-server');
+    expect(location.host).not.toBe('localhost:8080');
+  });
+
   it('sends a browser to the human page and refuses a bare GET', async () => {
     const browser = GET(new Request('https://carsi.com.au/mcp', { headers: { accept: 'text/html' } }));
     expect(browser.status).toBe(302);

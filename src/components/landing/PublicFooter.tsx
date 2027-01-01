@@ -29,7 +29,7 @@ const industries = [
 const platformLinks = [
   { label: 'Courses', href: '/courses' },
   { label: 'Pathways', href: '/pathways' },
-  { label: 'Training costs', href: '/restoration-training-cost-australia' },
+  { label: 'How IICRC certification works', href: '/restoration-training-cost-australia' },
   { label: 'CARSI Roadshow', href: '/events/ccw-roadshow' },
   { label: 'Business Coaching', href: '/ccw-training' },
   { label: 'CARSI Workshop', href: '/workshops/carpet-cleaning' },

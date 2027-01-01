@@ -45,7 +45,7 @@ test.describe('Public course catalogue', () => {
     // Page heading
     const heading = page.getByRole('heading', {
       level: 1,
-      name: 'Restoration training you can start tonight',
+      name: 'Online restoration, carpet and floor cleaning courses for Australia',
       exact: true,
     });
     await expect(heading).toHaveCount(1, { timeout: 15_000 });
