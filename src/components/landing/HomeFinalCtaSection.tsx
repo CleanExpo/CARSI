@@ -1,6 +1,12 @@
 'use client';
 
 import { motion, useReducedMotion } from 'framer-motion';
+import {
+  LANDING_SPRING,
+  LANDING_VIEWPORT,
+  REVEAL_VISIBLE,
+  revealInitial,
+} from '@/components/landing/landing-motion';
 import { ArrowRight, Compass, Ticket } from 'lucide-react';
 import Link from 'next/link';
 
@@ -10,8 +16,6 @@ import {
   PUBLIC_SHELL_INNER_CLASS,
 } from '@/components/landing/public-shell-width';
 import { ccwRoadshowPath } from '@/lib/marketing/ccw-roadshow';
-
-const spring = { type: 'spring' as const, stiffness: 120, damping: 22 };
 
 /**
  * Light closing CTA. Soft ice blue band, not a dark immersive strip.
@@ -29,7 +33,7 @@ export function HomeFinalCtaSection() {
         aria-hidden
       />
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.35] [mask-image:radial-gradient(ellipse_70%_80%_at_50%_50%,black,transparent)]"
+        className="pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_70%_80%_at_50%_50%,black,transparent)] opacity-[0.35]"
         style={{
           backgroundImage:
             'linear-gradient(rgba(15,23,42,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(15,23,42,0.05) 1px, transparent 1px)',
@@ -41,10 +45,10 @@ export function HomeFinalCtaSection() {
       <div className={`relative ${PUBLIC_SHELL_INNER_CLASS}`}>
         <motion.div
           className="mx-auto max-w-2xl text-center"
-          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={spring}
+          initial={revealInitial(reduceMotion, 'md')}
+          whileInView={REVEAL_VISIBLE}
+          viewport={LANDING_VIEWPORT}
+          transition={LANDING_SPRING}
         >
           <p className={LANDING_EYEBROW_CLASS}>Get started</p>
           <h2

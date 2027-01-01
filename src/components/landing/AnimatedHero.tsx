@@ -2,7 +2,14 @@
 
 import { HeroTrainingInfographic } from '@/components/landing/HeroTrainingInfographic';
 import { PUBLIC_SHELL_INNER_CLASS } from '@/components/landing/public-shell-width';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import {
+  LANDING_SPRING,
+  LANDING_VIEWPORT,
+  REVEAL_VISIBLE,
+  revealInitial,
+  revealTransition,
+} from '@/components/landing/landing-motion';
 import { ArrowRight, BadgeCheck, Check, GraduationCap, TrendingUp } from 'lucide-react';
 import { carsiCoachingMonthlyPath } from '@/lib/marketing/carsi-coaching-monthly';
 import Link from 'next/link';
@@ -40,12 +47,19 @@ export function AnimatedHero({ benefits: _benefits }: AnimatedHeroProps) {
   const panoramaLift = useTransform(scrollYProgress, [0, 0.6], reduceMotion ? [0, 0] : [0, -20]);
   const contentDrift = useTransform(scrollYProgress, [0, 0.5], reduceMotion ? [0, 0] : [0, -36]);
   const contentFade = useTransform(scrollYProgress, [0, 0.45], reduceMotion ? [1, 1] : [1, 0.35]);
+  // Ambient loops are CSS (compositor-only, see .landing-ambient in globals.css) and pause
+  // once the hero has scrolled away, so nothing animates while the reader is further down.
+  const heroOnScreen = useInView(sectionRef);
+  // The blurred glows are very large layers; their drift is driven by framer (measured
+  // cheaper than a CSS keyframe here) and stops as soon as the hero leaves the viewport.
+  const glowsAnimate = !reduceMotion && heroOnScreen;
 
   return (
     <section
       ref={sectionRef}
       className="relative isolate overflow-hidden bg-[#fafbfc]"
       aria-label="CARSI homepage hero"
+      data-ambient={heroOnScreen ? 'running' : 'paused'}
     >
       {/* Layered light atmosphere: tinted plane, drifting aurora, halo rings, beam, grid, grain */}
       <div className="pointer-events-none absolute inset-0" aria-hidden>
@@ -54,26 +68,18 @@ export function AnimatedHero({ benefits: _benefits }: AnimatedHeroProps) {
         {/* Aurora fields with slow ambient drift */}
         <motion.div
           className="absolute top-[-14%] left-1/2 h-[52rem] w-[84rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(36,144,237,0.42),transparent_72%)] blur-[70px]"
-          animate={reduceMotion ? undefined : { scale: [1, 1.06, 1] }}
-          transition={
-            reduceMotion ? undefined : { duration: 16, repeat: Infinity, ease: 'easeInOut' }
-          }
+          animate={glowsAnimate ? { scale: [1, 1.06, 1] } : undefined}
+          transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
         />
         <motion.div
           className="absolute top-[2%] left-[-16%] h-[38rem] w-[38rem] rounded-full bg-[radial-gradient(closest-side,rgba(56,189,248,0.34),transparent_70%)] blur-[80px]"
-          animate={reduceMotion ? undefined : { y: [0, 30, 0], scale: [1, 1.08, 1] }}
-          transition={
-            reduceMotion ? undefined : { duration: 20, repeat: Infinity, ease: 'easeInOut' }
-          }
+          animate={glowsAnimate ? { y: [0, 30, 0], scale: [1, 1.08, 1] } : undefined}
+          transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
         />
         <motion.div
           className="absolute top-[16%] right-[-14%] h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(closest-side,rgba(124,110,245,0.26),transparent_70%)] blur-[80px]"
-          animate={reduceMotion ? undefined : { y: [0, -26, 0], scale: [1, 1.05, 1] }}
-          transition={
-            reduceMotion
-              ? undefined
-              : { duration: 18, repeat: Infinity, ease: 'easeInOut', delay: 3 }
-          }
+          animate={glowsAnimate ? { y: [0, -26, 0], scale: [1, 1.05, 1] } : undefined}
+          transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut', delay: 3 }}
         />
         <div className="absolute bottom-[-16%] left-1/2 h-[34rem] w-[68rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(36,144,237,0.30),transparent_70%)] blur-[90px]" />
 
@@ -261,15 +267,7 @@ export function AnimatedHero({ benefits: _benefits }: AnimatedHeroProps) {
             animate={{ opacity: 1, y: 0, rotate: 3 }}
             transition={{ ...springSoft, delay: 1.4 }}
           >
-            <motion.div
-              className="rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-[0_28px_60px_-26px_rgba(15,23,42,0.35)] backdrop-blur-sm"
-              animate={reduceMotion ? undefined : { y: [0, -9, 0] }}
-              transition={
-                reduceMotion
-                  ? undefined
-                  : { duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 2.2 }
-              }
-            >
+            <div className="landing-ambient landing-ambient--float-up rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-[0_28px_60px_-26px_rgba(15,23,42,0.35)] backdrop-blur-sm">
               <div className="flex items-center gap-2">
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
                   <BadgeCheck className="h-4 w-4" aria-hidden />
@@ -289,7 +287,7 @@ export function AnimatedHero({ benefits: _benefits }: AnimatedHeroProps) {
                 </span>
                 <span className="text-[10px] font-semibold text-emerald-700">Valid</span>
               </div>
-            </motion.div>
+            </div>
           </motion.div>
 
           {/* Floating proof: CEC hours toast */}
@@ -299,15 +297,7 @@ export function AnimatedHero({ benefits: _benefits }: AnimatedHeroProps) {
             animate={{ opacity: 1, y: 0, rotate: -2 }}
             transition={{ ...springSoft, delay: 1.6 }}
           >
-            <motion.div
-              className="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white/90 py-3 pr-5 pl-3.5 shadow-[0_28px_60px_-26px_rgba(15,23,42,0.35)] backdrop-blur-sm"
-              animate={reduceMotion ? undefined : { y: [0, 8, 0] }}
-              transition={
-                reduceMotion
-                  ? undefined
-                  : { duration: 7, repeat: Infinity, ease: 'easeInOut', delay: 2.6 }
-              }
-            >
+            <div className="landing-ambient landing-ambient--float-down flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white/90 py-3 pr-5 pl-3.5 shadow-[0_28px_60px_-26px_rgba(15,23,42,0.35)] backdrop-blur-sm">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#eef5fb] text-[#146fc2]">
                 <GraduationCap className="h-4 w-4" aria-hidden />
               </span>
@@ -317,7 +307,7 @@ export function AnimatedHero({ benefits: _benefits }: AnimatedHeroProps) {
                 </p>
                 <p className="text-[10px] text-slate-600">Logged to your record automatically</p>
               </div>
-            </motion.div>
+            </div>
           </motion.div>
         </motion.div>
       </div>
@@ -362,12 +352,15 @@ interface AnimatedCardProps {
 }
 
 export function AnimatedCard({ children, index }: AnimatedCardProps) {
+  const reduceMotion = useReducedMotion();
+  // Cards rise and settle from a hair below full size: a little depth, no layout movement.
+  // Stagger restarts per row of three so lower rows don't wait behind the first.
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ ...springSoft, delay: index * 0.05 }}
+      initial={revealInitial(reduceMotion, 'md', { depth: true })}
+      whileInView={REVEAL_VISIBLE}
+      viewport={LANDING_VIEWPORT}
+      transition={revealTransition(index % 3)}
     >
       {children}
     </motion.div>
@@ -391,16 +384,17 @@ export function AnimatedSection({
   className = '',
   minimalHeader = false,
 }: AnimatedSectionProps) {
+  const reduceMotion = useReducedMotion();
   return (
     <section
       className={`relative border-t border-slate-200/70 bg-[#fafbfc] py-16 md:py-24 ${className}`}
     >
       <div className={PUBLIC_SHELL_INNER_CLASS}>
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={springSoft}
+          initial={revealInitial(reduceMotion, 'sm')}
+          whileInView={REVEAL_VISIBLE}
+          viewport={LANDING_VIEWPORT}
+          transition={LANDING_SPRING}
           className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
         >
           <div>

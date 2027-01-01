@@ -1,5 +1,13 @@
 'use client';
 
+import { motion } from 'framer-motion';
+import {
+  LANDING_SPRING,
+  LANDING_VIEWPORT,
+  REVEAL_VISIBLE,
+  revealInitial,
+} from '@/components/landing/landing-motion';
+import { useLandingReveal } from '@/components/landing/use-landing-reveal';
 import { AnimatedCard } from '@/components/landing/AnimatedHero';
 import {
   LANDING_DISPLAY_H2_CLASS,
@@ -31,6 +39,9 @@ function FeaturedCourseSkeleton() {
   );
 }
 
+// Same DOM as next/link, so the CTA can reveal without a wrapper changing its flex sizing.
+const MotionLink = motion.create(Link);
+
 /**
  * Light institutional shell around the product-critical course cards, the one place
  * on the homepage where cards are appropriate (interactive catalogue product).
@@ -39,6 +50,7 @@ export function HomeFeaturedCoursesSection({
   courses,
   courseCountLabel,
 }: HomeFeaturedCoursesSectionProps) {
+  const headerReveal = useLandingReveal();
   return (
     <section
       aria-labelledby="home-featured-courses-heading"
@@ -46,25 +58,38 @@ export function HomeFeaturedCoursesSection({
     >
       <div className={PUBLIC_SHELL_INNER_CLASS}>
         <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <p className={LANDING_EYEBROW_CLASS}>Featured courses</p>
-            <h2 id="home-featured-courses-heading" className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}>
+          <motion.div {...headerReveal.group} className="max-w-2xl">
+            <motion.p {...headerReveal.item} className={LANDING_EYEBROW_CLASS}>
+              Featured courses
+            </motion.p>
+            <motion.h2
+              {...headerReveal.heading}
+              id="home-featured-courses-heading"
+              className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}
+            >
               The courses working crews start with
-            </h2>
-            <p className={`mt-4 max-w-xl text-pretty ${LANDING_LEAD_CLASS}`}>
+            </motion.h2>
+            <motion.p
+              {...headerReveal.item}
+              className={`mt-4 max-w-xl text-pretty ${LANDING_LEAD_CLASS}`}
+            >
               Self-paced training you can begin tonight and finish around the roster. Filter by
               discipline, level, or outcome
               {courseCountLabel ? ` across ${courseCountLabel} published courses` : ''}.
-            </p>
-          </div>
+            </motion.p>
+          </motion.div>
 
-          <Link
+          <MotionLink
             href="/courses"
+            initial={revealInitial(headerReveal.reduceMotion, 'sm')}
+            whileInView={REVEAL_VISIBLE}
+            viewport={LANDING_VIEWPORT}
+            transition={{ ...LANDING_SPRING, delay: 0.2 }}
             className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-[#146fc2] px-6 text-sm font-semibold text-white shadow-[0_14px_40px_-16px_rgba(20,111,194,0.55)] transition hover:bg-[#0f5fa8] focus-visible:ring-2 focus-visible:ring-[#2490ed]/45 focus-visible:outline-none"
           >
             View all courses
             <ArrowRight className="h-4 w-4" aria-hidden />
-          </Link>
+          </MotionLink>
         </div>
 
         <CourseBrowseProvider courseLinkBase="/courses">

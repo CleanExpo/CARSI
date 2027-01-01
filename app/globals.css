@@ -1216,3 +1216,51 @@ html[data-margot-open] .lesson-footer-nav {
     transition: none;
   }
 }
+
+/* ============================================
+   LANDING AMBIENT MOTION (homepage hero floating proof cards)
+   Transform-only keyframes run on the compositor thread: no main-thread work per frame.
+   Paused while the hero is off screen ([data-ambient='paused'] set by AnimatedHero) and
+   disabled for prefers-reduced-motion. Timings match the previous framer loops.
+   No will-change: promoting these layers measured slower while scrolling.
+   ============================================ */
+.landing-ambient {
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.landing-ambient--float-up {
+  animation-name: landing-float-up;
+  animation-duration: 6s;
+  animation-delay: 2.2s;
+}
+.landing-ambient--float-down {
+  animation-name: landing-float-down;
+  animation-duration: 7s;
+  animation-delay: 2.6s;
+}
+[data-ambient='paused'] .landing-ambient {
+  animation-play-state: paused;
+}
+@keyframes landing-float-up {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -9px, 0);
+  }
+}
+@keyframes landing-float-down {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 8px, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-ambient {
+    animation: none;
+  }
+}
