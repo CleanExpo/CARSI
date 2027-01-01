@@ -2,6 +2,15 @@ import { NextRequest, NextResponse } from 'next/server';
 
 import { getAdminSessionOrNull } from '@/lib/admin/admin-session';
 import {
+  approveCoachingGrowthPlan,
+  bookCoachingSession,
+  cancelCoachingSession,
+  completeCoachingSession,
+  rescheduleCoachingSession,
+  reviewCoachingAssessment,
+  type DeliveryResult,
+} from '@/lib/server/carsi-coaching-member-delivery';
+import {
   applyCoachBriefToDraftPlan,
   getCoachingMemberWorkspace,
   regenerateCoachingMemberBrief,
@@ -16,7 +25,7 @@ export const dynamic = 'force-dynamic';
  * GP-561 / GP-632 — coach admin: member chapter, A1 brief, draft plan from brief.
  * GET            → coaching members list
  * GET ?userId=   → workspace detail for one member
- * POST           → { userId, op, chapterSlug?, coachUserId? }
+ * POST           → { userId, op, ...fields for that op }
  */
 export async function GET(request: NextRequest) {
   if (!(await getAdminSessionOrNull())) {
@@ -41,6 +50,16 @@ export async function POST(request: NextRequest) {
     op?: string;
     chapterSlug?: string | null;
     coachUserId?: string | null;
+    sessionId?: unknown;
+    scheduledAt?: unknown;
+    durationMinutes?: unknown;
+    meetingUrl?: unknown;
+    summary?: unknown;
+    decisions?: unknown;
+    followUpAt?: unknown;
+    feedback?: unknown;
+    focusTitle?: unknown;
+    focusDescription?: unknown;
   } | null;
 
   const userId = body?.userId;
@@ -69,6 +88,20 @@ export async function POST(request: NextRequest) {
 
   if (op === 'apply-brief-plan') {
     const result = await applyCoachBriefToDraftPlan(userId);
+    if (!result.ok) return NextResponse.json({ detail: result.detail }, { status: 400 });
+    return NextResponse.json({ workspace: await getCoachingMemberWorkspace(userId) });
+  }
+
+  const delivery: Record<string, () => Promise<DeliveryResult>> = {
+    'book-session': () => bookCoachingSession(userId, body),
+    'reschedule-session': () => rescheduleCoachingSession(userId, body.sessionId, body),
+    'cancel-session': () => cancelCoachingSession(userId, body.sessionId),
+    'complete-session': () => completeCoachingSession(userId, body.sessionId, body),
+    'review-assessment': () => reviewCoachingAssessment(userId, body),
+    'approve-plan': () => approveCoachingGrowthPlan(userId, body),
+  };
+  if (Object.hasOwn(delivery, op)) {
+    const result = await delivery[op]();
     if (!result.ok) return NextResponse.json({ detail: result.detail }, { status: 400 });
     return NextResponse.json({ workspace: await getCoachingMemberWorkspace(userId) });
   }

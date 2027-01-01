@@ -27,6 +27,8 @@ type GrantResult = {
   coursesFailed: number;
   publishedCourseCount: number;
   priceLabel: string;
+  membershipRecord?: 'recorded' | 'kept_existing';
+  membershipEndsAt?: string | null;
   welcomeEmail?: WelcomeEmailDelivery;
 };
 
@@ -228,7 +230,9 @@ export function AdminYearlyMembershipClient() {
             />
             <span>
               <span className="font-medium text-white">Complimentary</span>
-              <span className="mt-0.5 block text-xs text-white/40">No charge — full library access</span>
+              <span className="mt-0.5 block text-xs text-white/40">
+                No charge — full library access
+              </span>
             </span>
           </label>
           <label className="flex cursor-pointer items-start gap-2.5 text-sm text-white/80">
@@ -279,25 +283,37 @@ export function AdminYearlyMembershipClient() {
                 {result.email}
               </li>
               <li>{result.priceLabel}</li>
+              {result.membershipRecord === 'recorded' && result.membershipEndsAt ? (
+                <li>
+                  Membership runs until{' '}
+                  {new Date(result.membershipEndsAt).toLocaleDateString('en-AU', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric',
+                    timeZone: 'Australia/Sydney',
+                  })}
+                </li>
+              ) : null}
+              {result.membershipRecord === 'kept_existing' ? (
+                <li className="font-semibold text-amber-200">
+                  This learner already pays for a membership, or has a checkout open now, so that
+                  was left as it is and no 12-month grant was recorded.
+                </li>
+              ) : null}
               <li>
                 {result.coursesGranted} new enrollment
                 {result.coursesGranted === 1 ? '' : 's'}
-                {result.alreadyEnrolled > 0
-                  ? ` · ${result.alreadyEnrolled} already enrolled`
-                  : ''}
+                {result.alreadyEnrolled > 0 ? ` · ${result.alreadyEnrolled} already enrolled` : ''}
                 {result.coursesFailed > 0 ? ` · ${result.coursesFailed} failed` : ''}
               </li>
               {result.welcomeEmail === undefined ? null : result.welcomeEmail.delivered ? (
-                <li>
-                  Welcome email sent with login credentials. {welcomeEmailRecovery(true)}
-                </li>
+                <li>Welcome email sent with login credentials. {welcomeEmailRecovery(true)}</li>
               ) : (
                 <li className="font-semibold text-amber-200">
-                  Welcome email NOT delivered — {describeWelcomeEmailFailure(
-                    result.welcomeEmail.reason
-                  )}
-                  . The membership is granted, but the password existed only in that email, so{' '}
-                  {result.email} cannot sign in yet. {welcomeEmailRecovery(false)}
+                  Welcome email NOT delivered —{' '}
+                  {describeWelcomeEmailFailure(result.welcomeEmail.reason)}. The membership is
+                  granted, but the password existed only in that email, so {result.email} cannot
+                  sign in yet. {welcomeEmailRecovery(false)}
                 </li>
               )}
             </ul>

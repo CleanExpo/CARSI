@@ -116,9 +116,11 @@ describe('GP-759: the seat step is the only writer of seat and session state', (
     ];
     // Writes on the global client that never set a Stripe-derived status: checkout reservations
     // (`checkout_pending`, no subscription id), the optimistic seat-limit bump after expand-seats,
-    // and the coaching portal workspace text. Counted, so a new global write fails here.
+    // the coaching portal workspace text, and admin-granted memberships (`granted`, no subscription
+    // id, only ever over a row that is not live). Counted, so a new global write fails here.
     const GLOBAL_WRITES_ALLOWED: Record<string, number> = {
       [store('membership-checkout-reservation.ts')]: 6,
+      [store('membership-grant-record.ts')]: 2,
       [join('app', 'api', 'lms', 'subscription', 'teams', 'expand-seats', 'route.ts')]: 1,
       [store('carsi-coaching-subscription-store.ts')]: 1,
     };

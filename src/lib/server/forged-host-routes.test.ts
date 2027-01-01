@@ -46,6 +46,9 @@ vi.mock('@/lib/server/carsi-coaching-monthly-flag', () => ({
   isCarsiCoachingMonthlyEnabled: () => true,
 }));
 
+vi.mock('@/lib/server/carsi-coaching-checkout-guard', () => ({
+  coachingCheckoutDecisionFor: vi.fn(async () => ({ allowed: true })),
+}));
 vi.mock('@/lib/server/carsi-coaching-monthly-checkout', () => ({
   createCarsiCoachingMonthlyCheckoutSession: mocks.createCoachingCheckout,
 }));
@@ -140,7 +143,11 @@ describe('GP-700 forged Host header', () => {
   });
 
   it('Stripe success and cancel URLs use the canonical origin, ignoring a foreign return URL', async () => {
-    mocks.claimsFromRequest.mockResolvedValue({ sub: 'u3', email: 'c@example.com', full_name: 'C' });
+    mocks.claimsFromRequest.mockResolvedValue({
+      sub: 'u3',
+      email: 'c@example.com',
+      full_name: 'C',
+    });
     const res = await coaching.POST(
       forgedRequest('/api/coaching/monthly/checkout', {
         method: 'POST',
@@ -159,8 +166,14 @@ describe('GP-700 forged Host header', () => {
   });
 
   it('Stripe default success and cancel URLs use the canonical origin', async () => {
-    mocks.claimsFromRequest.mockResolvedValue({ sub: 'u4', email: 'd@example.com', full_name: 'D' });
-    await coaching.POST(forgedRequest('/api/coaching/monthly/checkout', { method: 'POST', body: {} }));
+    mocks.claimsFromRequest.mockResolvedValue({
+      sub: 'u4',
+      email: 'd@example.com',
+      full_name: 'D',
+    });
+    await coaching.POST(
+      forgedRequest('/api/coaching/monthly/checkout', { method: 'POST', body: {} })
+    );
     const arg = mocks.createCoachingCheckout.mock.calls[0][0] as {
       successUrl: string;
       cancelUrl: string;
