@@ -3,6 +3,10 @@
 **CARSI Fire & Smoke Restoration Practitioner — field tool (Module 5)**
 *DRAFT v1 for SME review. Australian and New Zealand. 230 V / 50 Hz, metric, AS/NZS.*
 
+**Before you start any part of this sheet:** power isolated and confirmed by an electrician, hazardous-materials check cleared, gloves, eye protection and respirator on.
+
+**Fire-damaged battery, gas bottle or chemical container:** leave it, keep everyone out and get a competent person to assess it.
+
 ## Corrosion priority (start early; corrosion worsens with time and humidity)
 
 | Priority | Item | Location | Start time | Action taken | Result |
@@ -26,15 +30,17 @@
 
 Food, drinks and medicines exposed to fire, smoke or water: discard, including food in cans and jars (FSANZ; Fire and Emergency New Zealand). Photograph and list them first. Sentimental items: talk to the owner.
 
-## HVAC check
+## HVAC check (look only; the contractor opens it)
+
+**First:** power isolated and confirmed by an electrician (Module 1). If the unit, its controller or any switch, wiring, wall or floor near them is wet or burnt, or you are not sure, keep clear, do not touch it and leave it to the electrician. Only if all are dry and undamaged: set the controller to off and tag it "do not use".
 
 | Check | Finding |
 | --- | --- |
 | Did the system run during or after the fire? | |
-| Supply and return outlets (soot around / inside) | |
-| Filter (photograph before removal; size in mm) | |
-| Coil and fan | |
-| Ductwork interior | |
+| Supply and return outlets (soot seen with the grille in place) | |
+| Filter (contractor removes it and photographs it first; size in mm) | |
+| Coil and fan (contractor) | |
+| Ductwork interior (contractor) | |
 
 - [ ] System switched off and isolated until professionally cleaned and filters replaced
 - [ ] Outlets in cleaned rooms sealed while work continues

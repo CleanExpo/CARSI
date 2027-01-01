@@ -8,6 +8,7 @@ Use at each numbered point on every visit.
 - [ ] Shape: cup / crown / buckle / flat
 - [ ] Expansion gaps at walls and fixed objects: open / closed (a raised floor with closed gaps may be peaking, not cupping)
 - [ ] Straightedge gap in mm (centre or edge)
+- [ ] Before any pins go in: power confirmed off; cables, pipes and floor heating found and isolated; old coverings and adhesive cleared of asbestos
 - [ ] Moisture reading at edge and centre
 - [ ] Reference reading on the same visit
 - [ ] Photo taken with a ruler in shot

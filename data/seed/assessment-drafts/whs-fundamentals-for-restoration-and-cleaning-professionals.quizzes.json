@@ -265,7 +265,7 @@
    "attemptsAllowed": 3,
    "questions": [
     {
-     "questionText": "In Australia, a workplace in a building built before which date needs an asbestos register?",
+     "questionText": "Under the model WHS Regulations, outside Queensland, a workplace in a building built before which date needs an asbestos register?",
      "options": [
       "31 December 2003",
       "31 December 1979",
@@ -278,7 +278,7 @@
      "sourceRef": "Lesson 3.1"
     },
     {
-     "questionText": "Outside the ACT, what is the most non-friable asbestos that may be removed without a licence?",
+     "questionText": "Under the model WHS Regulations, outside the ACT, what is the most non-friable asbestos that may be removed without a licence?",
      "options": [
       "20 square metres",
       "5 square metres",
@@ -287,7 +287,7 @@
      ],
      "correctIndex": 2,
      "points": 1,
-     "explanation": "No licence is needed for 10 m² or less of non-friable asbestos, except in the ACT where any amount needs a licence. Friable asbestos always needs Class A.",
+     "explanation": "No licence is needed for 10 m² or less of non-friable asbestos, except in the ACT where any amount needs a licence. Friable asbestos always needs Class A. Victoria also limits the time. CARSI's working rule is that technicians do not remove any.",
      "sourceRef": "Lesson 3.1"
     },
     {
@@ -396,7 +396,7 @@
       "In any disposable mask",
       "With two P2 masks",
       "In a full-face respirator",
-      "With a cloth mask"
+      "In a half-face respirator"
      ],
      "correctIndex": 2,
      "points": 1,
@@ -539,7 +539,7 @@
      ],
      "correctIndex": 1,
      "points": 1,
-     "explanation": "Treat every circuit as live and unsafe until a licensed electrician has inspected and confirmed the installation.",
+     "explanation": "Treat every circuit as live and unsafe, and stay out, until a licensed electrician has isolated the power and confirmed it.",
      "sourceRef": "Lesson 5.1"
     },
     {
@@ -574,15 +574,15 @@
       "Tests air once then departs",
       "Works inside beside the entrant",
       "Monitors and communicates from outside",
-      "Leaves to fetch more equipment"
+      "Goes in if entrant collapses"
      ],
      "correctIndex": 2,
      "points": 1,
-     "explanation": "The system of work includes continuous communication with the worker from outside and monitoring by a standby person in the vicinity (r 69).",
+     "explanation": "The system of work includes continuous communication with the worker from outside and monitoring by a standby person in the vicinity (r 69). The standby person does not go in to attempt a rescue.",
      "sourceRef": "Lesson 5.2"
     },
     {
-     "questionText": "What is the first step in dealing with mould on a water-damaged wall?",
+     "questionText": "The power is confirmed off and a water-damaged wall is cleared of asbestos. What is the first step in dealing with mould on it?",
      "options": [
       "Sand the wall lining",
       "Run air movers directly",
@@ -591,7 +591,7 @@
      ],
      "correctIndex": 3,
      "points": 1,
-     "explanation": "Control moisture first, then contain the area, then remove the mould with methods that keep spores contained.",
+     "explanation": "Once the power is confirmed off and the material is cleared of asbestos, control moisture, then contain the area, then remove the mould with methods that keep spores contained.",
      "sourceRef": "Lesson 5.2"
     },
     {

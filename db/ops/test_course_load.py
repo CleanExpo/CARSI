@@ -447,6 +447,22 @@ class LoadCheck(Case):
                 self.main_moves(change)
                 self.refused("load-check", "main-changed", GITHUB_SHA=self.sha)
 
+    def test_every_loader_file_stops_the_load(self):
+        for rel in cl.LOADER_FILES:
+            with self.subTest(rel):
+                self.main_moves(lambda: (self.root / rel).write_text("// changed\n"))
+                self.refused("load-check", "main-changed", GITHUB_SHA=self.sha)
+
+    def test_loader_files_hold_every_rule_the_scripts_import(self):
+        """A rule the importer or the quiz loader reads from src/lib/seed or src/lib/lms is listed."""
+        repo = HERE.parents[1]
+        self.assertTrue(all((repo / rel).is_file() for rel in cl.LOADER_FILES))
+        for rel in cl.LOADER_FILES:
+            for name in re.findall(r"from '(\.[^']+)'", (repo / rel).read_text()):
+                target = os.path.relpath((repo / rel).parent / f"{name}.ts", repo)
+                if target.startswith(("src/lib/seed/", "src/lib/lms/")):
+                    self.assertIn(target, cl.LOADER_FILES, rel)
+
     def test_unreachable_main_or_wrong_checkout_stops(self):
         self.refused("load-check", "git-failed", GITHUB_SHA="0" * 40)
         self.sh("remote", "set-url", "origin", (self.origin / "gone.git").as_uri())

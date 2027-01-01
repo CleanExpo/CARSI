@@ -14,7 +14,8 @@
 
 ## Occupants at higher risk
 
-- [ ] Very young, very old, or an underlying medical condition in the household
+- [ ] Very young, very old, pregnant, a weakened immune system, or an underlying medical condition in the household
+- [ ] Advised to stay somewhere else until the rooms are cleared. Date and who was told: ____________________
 - [ ] Told what the work involves and how long it takes; health questions referred to their own doctor
 - Poisons: 13 11 26 (Australia) · 0800 764 766 (New Zealand) · Healthline (NZ) 0800 611 116 · Emergency 000 (AU) / 111 (NZ)
 

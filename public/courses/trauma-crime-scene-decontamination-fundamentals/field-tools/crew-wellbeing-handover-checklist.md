@@ -5,6 +5,7 @@
 
 ## 1. Before the job
 
+- [ ] At least two people on the job; each worker has a buddy for every block
 - [ ] Crew told what they are likely to see and smell, without graphic detail
 - [ ] Anyone may step back without penalty
 - [ ] Clean break space set up away from the affected room
@@ -25,6 +26,8 @@ Plan by area: total affected m² ÷ m² per block = number of blocks. Example: 1
 - [ ] Short debrief: what went well, what was hard, what we change
 - [ ] Check-in over the next few days (date: ____ )
 - [ ] Support information given
+
+If someone talks about suicide or self-harm, stay with them. Call the emergency number if they are in danger.
 
 | | Australia | New Zealand |
 | --- | --- | --- |

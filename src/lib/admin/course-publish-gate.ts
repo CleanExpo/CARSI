@@ -22,6 +22,8 @@
  *               (GP-432, enrollment-service requiredAssessmentsPassed), so without one no learner
  *               can ever finish it or get a certificate (GP-827: three paid learners stuck).
  *               The CEC test is the completion rule's own, resolveLmsCourseCecHours.
+ *   credit      a course rewritten after its class was approved stays a draft while the register
+ *               still gives the old text credit (src/lib/seed/credit-hold.ts).
  *   approval    a named admin recorded an approval of exactly the current content
  *               (`courseContentSha256`). Any content change after the approval needs a new one.
  *
@@ -46,9 +48,10 @@ import type { KitCourse } from '@/lib/course-kit/types';
 import { isPublishedCourseStatus } from '@/lib/courses/course-status';
 import { extractQuizIdFromLesson } from '@/lib/lms/quiz-from-lesson';
 import { getCurrentCecApproval } from '@/lib/seed/cec-approvals';
+import { creditHoldReason } from '@/lib/seed/credit-hold';
 import { needsAssessmentForCec } from '@/lib/server/course-cec-hours';
 
-export type PublishGateCheck = 'workflow' | 'evidence' | 'visuals' | 'compliance' | 'assessment' | 'approval';
+export type PublishGateCheck = 'workflow' | 'evidence' | 'visuals' | 'compliance' | 'assessment' | 'credit' | 'approval';
 
 export type PublishBlocker = { check: PublishGateCheck; message: string };
 
@@ -441,6 +444,12 @@ export function assessmentBlockers(course: PublishGateCourse): PublishBlocker[] 
   ];
 }
 
+/** A held course is refused whatever its content, approval or catalogue notes say. */
+export function creditBlockers(slug: string, now: Date = new Date()): PublishBlocker[] {
+  const message = creditHoldReason(slug, now);
+  return message ? [{ check: 'credit', message }] : [];
+}
+
 function approvalBlockers(course: PublishGateCourse, approval: RecordedApproval | null): PublishBlocker[] {
   if (!approval) {
     return [
@@ -481,6 +490,7 @@ export function evaluatePublishGate(
     ...visualsBlockers(course, root),
     ...complianceBlockers(course),
     ...assessmentBlockers(course),
+    ...creditBlockers(course.slug),
     ...approvalBlockers(course, approval),
   ];
 }

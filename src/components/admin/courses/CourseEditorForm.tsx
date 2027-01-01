@@ -47,6 +47,7 @@ type CourseDto = {
   category?: string | null;
   resolvedCecHours?: string | null;
   cecMissing?: boolean;
+  cecOnHold?: boolean;
   cecExcluded?: boolean;
   resolvedDurationHours?: string | null;
   contentDigest: string;
@@ -118,6 +119,7 @@ function CourseEditorFormContent({ courseId }: { courseId?: string }) {
   const [iicrcDiscipline, setIicrcDiscipline] = useState('');
   const [level, setLevel] = useState('');
   const [category, setCategory] = useState('');
+  const [cecOnHold, setCecOnHold] = useState(false);
   const [cecMissing, setCecMissing] = useState(false);
   const [cecExcluded, setCecExcluded] = useState(false);
   const [resolvedCecHours, setResolvedCecHours] = useState<string | null>(null);
@@ -159,6 +161,7 @@ function CourseEditorFormContent({ courseId }: { courseId?: string }) {
         setLevel(c.level ?? '');
         setCategory(c.category ?? '');
         setCecMissing(Boolean(c.cecMissing));
+        setCecOnHold(Boolean(c.cecOnHold));
         setCecExcluded(Boolean(c.cecExcluded));
         setResolvedCecHours(c.resolvedCecHours ?? null);
         setResolvedDurationHours(c.resolvedDurationHours ?? null);
@@ -694,6 +697,11 @@ function CourseEditorFormContent({ courseId }: { courseId?: string }) {
                     className={cn('h-11 tabular-nums', fieldClass)}
                     placeholder="e.g. 2"
                   />
+                  {cecOnHold ? (
+                    <p className="text-xs text-white/45">
+                      On credit hold: rewritten after its approval, so the new text earns no CEC.
+                    </p>
+                  ) : null}
                   {!cecExcluded && resolvedCecHours ? (
                     <p className="text-xs text-white/45">
                       Effective on site: {resolvedCecHours} CEC — resolved from the IICRC approvals

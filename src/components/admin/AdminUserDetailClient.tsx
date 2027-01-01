@@ -540,10 +540,18 @@ export function AdminUserDetailClient({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ studentId: user.userId, courseSlugs: slugs }),
       });
-      const payload = (await res.json().catch(() => ({}))) as { detail?: string };
+      const payload = (await res.json().catch(() => ({}))) as {
+        detail?: string;
+        noAccess?: string[];
+      };
       if (!res.ok) {
         setActionError(payload.detail ?? 'Could not grant course access');
         return;
+      }
+      if (payload.noAccess?.length) {
+        setActionError(
+          `No access was given to: ${payload.noAccess.join(', ')}. This learner's earlier enrolment there was removed, refunded or disputed, and it was left as it is.`
+        );
       }
       setSelectedCourseSlugs(new Set());
       router.refresh();

@@ -34,7 +34,7 @@
 <rect x="176" y="82" width="132" height="100" rx="8" fill="url(#gRed)" stroke="#b42318" stroke-width="2" filter="url(#sh)"/>
 <text x="242" y="108" font-size="14" font-weight="700" fill="#1f2933" text-anchor="middle">Stop</text>
 <text x="242" y="130" font-size="12" fill="#52606d" text-anchor="middle">hold point:</text>
-<text x="242" y="146" font-size="12" fill="#52606d" text-anchor="middle">no cutting yet</text>
+<text x="242" y="146" font-size="12" fill="#52606d" text-anchor="middle">nothing disturbed yet</text>
 <line x1="318" y1="132" x2="328" y2="132" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
 <polygon points="334,82 344,74 470,74 460,82" fill="url(#gSlabTopW)" stroke="#52606d" stroke-width="1"/>
 <polygon points="460,88 470,80 470,170 460,178" fill="url(#gSlabSideW)" stroke="#52606d" stroke-width="1"/>

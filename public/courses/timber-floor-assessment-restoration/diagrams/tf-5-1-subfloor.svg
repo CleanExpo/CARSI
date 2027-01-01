@@ -39,8 +39,8 @@
 <text x="566.0" y="156" font-size="12" fill="#52606d">Room drying stalls</text>
 <rect x="552.0" y="218" width="224.0" height="98" rx="10" fill="url(#gCard)" stroke="#9aa5b1" stroke-width="2" filter="url(#sh)"/>
 <text x="566.0" y="244" font-size="14" font-weight="700" fill="#1f2933">4. Check below</text>
-<text x="566.0" y="266" font-size="12" fill="#52606d">Count the vents</text>
-<text x="566.0" y="282" font-size="12" fill="#52606d">Soil and water</text>
+<text x="566.0" y="266" font-size="12" fill="#52606d">Entry cleared first</text>
+<text x="566.0" y="282" font-size="12" fill="#52606d">Vents, soil, water</text>
 <text x="566.0" y="298" font-size="12" fill="#52606d">Read the framing</text>
 <rect x="288.0" y="218" width="224.0" height="98" rx="10" fill="url(#gBlue)" stroke="#1f5f8b" stroke-width="2" filter="url(#sh)"/>
 <text x="302.0" y="244" font-size="14" font-weight="700" fill="#1f2933">5. Record and clear</text>
@@ -51,7 +51,7 @@
 <text x="38.0" y="244" font-size="14" font-weight="700" fill="#1f2933">6. Dry it too</text>
 <text x="38.0" y="266" font-size="12" fill="#52606d">Dehumidify the space</text>
 <text x="38.0" y="282" font-size="12" fill="#52606d">Mould rule applies</text>
-<text x="38.0" y="298" font-size="12" fill="#52606d">Re-read framing</text>
+<text x="38.0" y="298" font-size="12" fill="#52606d">Clear entry each visit</text>
 <path d="M252.0,125.0 L286.0,125.0" stroke="#0b6e4f" stroke-width="2" fill="none" marker-end="url(#arrowG)"/>
 <path d="M516.0,125.0 L550.0,125.0" stroke="#0b6e4f" stroke-width="2" fill="none" marker-end="url(#arrowG)"/>
 <path d="M664.0,178.0 L664.0,216.0" stroke="#0b6e4f" stroke-width="2" fill="none" marker-end="url(#arrowG)"/>

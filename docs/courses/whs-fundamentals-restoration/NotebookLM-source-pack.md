@@ -127,7 +127,7 @@ Silica is the fastest-changing hazard in this trade. Two things you must know:
 
 The current workplace exposure standard for respirable crystalline silica is 0.05 mg/m³ (8-hour TWA). From 1 December 2026 the “workplace exposure standards (WES)” become “workplace exposure limits (WEL)”; the silica limit itself is under further review, so keep working to 0.05 mg/m³ and watch for the updated figure.
 
-> Controls in order: engineering first — on-tool water suppression or H-class dust extraction — then RPE (minimum P2, correctly fit-tested) as the last line, never the only line.
+> Controls in order: material cleared of asbestos and hidden cables and pipes isolated by the right trade; then engineering controls — on-tool water suppression or H-class dust extraction — then RPE (minimum P2, correctly fit-tested) as the last line, never the only line.
 
 ### Lead, and chemicals under the GHS
 
@@ -197,7 +197,7 @@ Confined spaces. Subfloors, crawl spaces, roof voids, tanks, pits and sumps beco
 
 Biohazard and Category 3 water. There is no single Australian “biohazard standard”; the duty is the general WHS risk-control duty plus state health infection-control practice (there is no local equivalent of the US Bloodborne Pathogens standard). Grossly contaminated (Category 3) water and sewage need full PPE, source control, no aerosolisation, decontamination and tracked waste. The IICRC S500 (water, with its Category 1/2/3 classes) and S540 (trauma) are the recognised industry methods you use to meet your Australian WHS duty — they are not Australian law.
 
-Mould. Likewise there is no single Australian mould standard: the duty is met through WHS risk management, enHealth guidance and state health advice, with IICRC S520 as the recognised industry method. Control moisture first, then contain, then run HEPA-filtered negative air. Where mould is present, dry with air-filtration devices and dehumidifiers — do not run air movers, which aerosolise spores, until the area is contained and cleared to Condition 1.
+Mould. Likewise there is no single Australian mould standard: the duty is met through WHS risk management, enHealth guidance and state health advice, with IICRC S520 as the recognised industry method. Once the power is confirmed off and the material is cleared of asbestos, control moisture, then contain, then run HEPA-filtered negative air. Where mould is present, dry with air-filtration devices and dehumidifiers — do not run air movers, which aerosolise spores, until the area is contained and cleared to Condition 1.
 
 ### Heat, manual handling, falls and noise
 

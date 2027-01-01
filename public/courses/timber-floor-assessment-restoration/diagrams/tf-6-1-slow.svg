@@ -29,9 +29,9 @@
 <text x="38.0" y="156" font-size="12" fill="#52606d">60% RH: about 11% MC</text>
 <rect x="288.0" y="76" width="224.0" height="98" rx="10" fill="url(#gCard)" stroke="#9aa5b1" stroke-width="2" filter="url(#sh)"/>
 <text x="302.0" y="102" font-size="14" font-weight="700" fill="#1f2933">2. Gentle air</text>
-<text x="302.0" y="124" font-size="12" fill="#52606d">Low velocity</text>
-<text x="302.0" y="140" font-size="12" fill="#52606d">Across the floor</text>
-<text x="302.0" y="156" font-size="12" fill="#52606d">Not jets at surface</text>
+<text x="302.0" y="124" font-size="12" fill="#52606d">None on mould or dirt</text>
+<text x="302.0" y="140" font-size="12" fill="#52606d">until cleaned and cleared</text>
+<text x="302.0" y="156" font-size="12" fill="#52606d">Low, across the floor</text>
 <rect x="552.0" y="76" width="224.0" height="98" rx="10" fill="url(#gRed)" stroke="#b42318" stroke-width="2" filter="url(#sh)"/>
 <text x="566.0" y="102" font-size="14" font-weight="700" fill="#1f2933">3. No heat on floor</text>
 <text x="566.0" y="124" font-size="12" fill="#52606d">Heaters dry the top</text>
@@ -40,7 +40,7 @@
 <rect x="552.0" y="218" width="224.0" height="98" rx="10" fill="url(#gBlue)" stroke="#1f5f8b" stroke-width="2" filter="url(#sh)"/>
 <text x="566.0" y="244" font-size="14" font-weight="700" fill="#1f2933">4. Underneath, from day 1</text>
 <text x="566.0" y="266" font-size="12" fill="#52606d">Subfloor or slab</text>
-<text x="566.0" y="282" font-size="12" fill="#52606d">Alongside steps 1 to 3</text>
+<text x="566.0" y="282" font-size="12" fill="#52606d">Clear entry first (5.1)</text>
 <text x="566.0" y="298" font-size="12" fill="#52606d">Mould rule applies</text>
 <rect x="288.0" y="218" width="224.0" height="98" rx="10" fill="url(#gWarn)" stroke="#b54708" stroke-width="2" filter="url(#sh)"/>
 <text x="302.0" y="244" font-size="14" font-weight="700" fill="#1f2933">5. Watch the air</text>

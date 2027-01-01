@@ -30,6 +30,13 @@ anyone re-enters to clean and dry, and who needs to be called?*
 
 Readings at 10:00 am (illustrative):
 
+A licensed electrician had already isolated the house, solar and battery and confirmed it was safe to
+enter. A builder had confirmed the front entry and floors were sound. Two people then took the
+readings in protective clothing suited to sewage. They went in by the front door, away from the deck
+and the broken lining, with a trained standby person outside.
+The standby person does not go in to attempt a rescue.
+Safe to enter for readings does not mean ready to reconnect power or start cleaning.
+
 | Reading | Value | Instrument / mode | Location |
 | --- | --- | --- | --- |
 | Air temperature, RH | 27 °C, 85 %RH | Thermo-hygrometer, stabilised | Living room, 1.2 m |
@@ -78,7 +85,9 @@ Derived (IEA-144): indoors **19.1 g/kg** (dew point 24.3 °C); outdoors **19.7 g
 order of work. **Recommendations:** licensed electrician before any power; licensed asbestos
 assessor or competent person for the eave lining before work near it; builder or structural
 engineer for the deck and stairs; vet for the dog today; people stay out of the flooded areas and
-keep children and animals away until cleaned (IEA-140); then a restoration contractor removes
+keep children and animals away until cleaned (IEA-140); then, once
+wall linings and floor coverings are cleared of asbestos (a licensed removalist takes out any that
+is found), a restoration contractor removes
 contaminated materials and dries the building. No water blasters on silt (IEA-141).
 
 ## 4. Plausible competing causes
@@ -103,7 +112,7 @@ contaminated materials and dries the building. No water blasters on silt (IEA-14
 | Mould later found over a large area | Mould remediation professional | IEA-111 |
 
 **Stop rules met:** electrical, structural and suspect asbestos. No one enters the flooded rooms to
-clean until the first two are cleared, and no one works near the eave lining until it is assessed.
+clean until all three are cleared, and no one works near the eave lining until it is assessed.
 
 ## 6. Student debrief
 
@@ -116,8 +125,10 @@ clean until the first two are cleared, and no one works near the eave lining unt
 - **New Zealand learners:** relocate the case to Gisborne. Health NZ: always assume floodwater is
   contaminated with farm run-off, animal and human sewage and chemicals (IEA-138); cleaning out
   buildings where animals have been may expose people to leptospirosis and salmonella (IEA-149);
-  turn the power off at the mains and get an electrician to check before turning it on (IEA-137);
-  health concerns go to a doctor or Healthline 0800 611 116 (IEA-148); emergencies 111.
+  turn the power off at the mains and get an electrician to check before turning it on (IEA-137).
+  CARSI's working rule is stricter: on this flooded site no technician touches the switchboard. Stay
+  away from it, warn others, and have a licensed electrician turn the power off and confirm it.
+  Health concerns go to a doctor or Healthline 0800 611 116 (IEA-148); emergencies 111.
 
 ## 7. Instructor notes
 
@@ -145,7 +156,7 @@ Captioned "AI illustration, not a site photo"; no words, logos, real people or a
 | IE-002-IMG-1 | Still, 16:9 | Low-set brick house in south-east Queensland two days after a flood: brown water line about 300 mm up the internal walls, silt on tiled floors, furniture pushed aside, humid morning light. No people or animals in frame. | Flood-affected living room with a water line low on the walls and silt on the floor |
 | IE-002-IMG-2 | Still, 4:3 | Exterior: an external meter box with its door closed, rooftop solar panels visible above, a broken fibre-cement eave lining with debris on the ground below, barrier tape around it. | Meter box, rooftop solar and a taped-off broken eave lining |
 | IE-002-VID-1 | 15 s loop, muted | A technician in boots, gloves and P2 mask stops at the doorway and photographs the room from outside, not entering. | Technician photographing a flooded room from the doorway |
-| IE-002-DGM-1 | Diagram (hand-built SVG) | Order-of-work ladder: electrician → asbestos assessor → builder or engineer → vet (parallel, today) → contaminated-material removal → drying; "mould not observed day 2" note at the side. | Ladder showing the order of referrals before cleaning and drying |
+| IE-002-DGM-1 | Diagram (hand-built SVG) | Order-of-work ladder: electrician → asbestos assessor → builder or engineer → vet (parallel, today) → linings assessed for asbestos → contaminated-material removal → drying; "mould not observed day 2" note at the side. | Ladder showing the order of referrals before cleaning and drying |
 
 ## 9. CPCSUS4002 reference mapping (not recognition)
 

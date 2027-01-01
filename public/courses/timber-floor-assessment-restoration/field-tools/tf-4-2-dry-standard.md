@@ -5,6 +5,7 @@ CARSI · Timber Floor Assessment and Restoration · Lesson 4.2
 Complete before the first drying day ends.
 
 - [ ] Reference area: room, species, construction
+- [ ] Before any pins go in: power confirmed off; cables, pipes and floor heating found and isolated; old coverings and adhesive cleared of asbestos
 - [ ] Five reference readings, meter, setting, depth
 - [ ] Average (%)
 - [ ] Tolerance used and why (CARSI rule +1 point)

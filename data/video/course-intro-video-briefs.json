@@ -378,7 +378,7 @@
       "lessonTitle": "Module 1: Course Objectives & How This Training Works",
       "moduleTitle": "Module 1: Course Objectives & How This Training Works",
       "title": "Welcome — CARSI Mould Remediation Practitioner",
-      "script": "Welcome to the CARSI Mould Remediation Practitioner course. Mould is a familiar problem on Australian and New Zealand restoration jobs, and a professional result depends on working to a clear sequence rather than simply cleaning what you can see. Over the coming modules you'll learn to understand mould biology and its health considerations, assess a site as Condition 1, 2 or 3, set up containment and engineering controls, follow the correct remediation sequence, match PPE to the condition you're working in, and verify and document the outcome. This training leads to the CARSI Mould Remediation Practitioner designation. By the end you'll be ready to remediate mould methodically and prove the area is returned to a clean condition. Let's begin.",
+      "script": "Welcome to the CARSI Mould Remediation Practitioner course. Mould is a familiar problem on Australian and New Zealand restoration jobs, and a professional result depends on working to a clear sequence rather than simply cleaning what you can see. You complete Level 2 first. Then, over three modules of case studies, you'll apply it to whole jobs: planning from scope to sign-off, making the calls on site, and writing the job file. A fourth module holds the practical task and the final exam. This training leads to the CARSI Mould Remediation Practitioner designation. By the end you'll be ready to remediate mould methodically and prove the area is returned to a clean condition. Let's begin.",
       "format": "course-intro",
       "durationSeconds": 50,
       "avatarId": null,
@@ -386,7 +386,7 @@
       "locale": "en-AU",
       "captions": true,
       "visualDirection": "Presenter to camera, CARSI slate background; lower-third with course title on the opening line.",
-      "authorNote": "Biology/health M2; Condition 1/2/3 assessment M3; containment/engineering controls M4; remediation sequence M5; PPE by condition M6; verification + documentation M7 (verified-to-Condition-1 from sample). Approved-for-IICRC-CECs line + designation from short. No standards-content claims. en-AU."
+      "authorNote": "Case studies M1 to M3; practical task and final exam M4. Approved-for-IICRC-CECs line + designation from short. No standards-content claims. en-AU."
     },
     {
       "courseSlug": "structural-drying-fundamentals",
@@ -522,7 +522,7 @@
       "lessonTitle": "Welcome: winning and keeping school & childcare floor-care work",
       "moduleTitle": "Foundations: WHS, SDS & Child-Safe Selection",
       "title": "Welcome — Commercial Floor Care for Schools & Childcare",
-      "script": "Welcome to Commercial Floor Care for Schools and Childcare Contracts. These are some of the most demanding environments in Australian floor care — you're working around children, under tight term-break windows, and against real compliance requirements. Over the coming modules you'll learn child-safe chemical selection, WHS and SDS compliance, strip-and-seal versus maintenance programs, and how to quote and win school contracts that renew year after year. By the end you'll be ready to run a floor-care program that keeps facilities managers calling you back. Let's get started.",
+      "script": "Welcome to Commercial Floor Care for Schools and Childcare Contracts. These are some of the most demanding environments in Australian floor care — you're working around children, under tight term-break windows, and against real compliance requirements. Over the coming modules you'll learn child-safe chemical selection, WHS and SDS compliance, carpet, tile and grout, vinyl strip and seal and pressure washing, and how to put a clear offer to a school or childcare client. By the end you'll be ready to run a floor-care program that keeps facilities managers calling you back. Let's get started.",
       "format": "course-intro",
       "durationSeconds": 50,
       "avatarId": null,
@@ -586,7 +586,7 @@
       "lessonTitle": "What this course covers and who it is for",
       "moduleTitle": "Module 1: Course Objectives & How This Training Works",
       "title": "Welcome — CARSI Timber Floor Restoration Practitioner",
-      "script": "Welcome to the CARSI Timber Floor Restoration Practitioner course. Timber floors are where restoration meets craftsmanship — get the moisture reading wrong and you're replacing boards, not drying them. Over the coming modules you'll learn timber species and construction types, moisture assessment with metric readings, drying system design, sanding and finishing fundamentals, and the documentation that proves the job was done right. By the end you'll be ready to assess and restore water-affected timber floors to a defensible standard. Let's get started.",
+      "script": "Welcome to the CARSI Timber Floor Restoration Practitioner course. Timber floors are where restoration meets craftsmanship — get the moisture reading wrong and you're replacing boards, not drying them. Over the coming modules you'll learn timber species and construction types, moisture assessment with metric readings, slow controlled drying, the restore-or-replace decision, and the documentation that proves the job was done right. By the end you'll be ready to assess and dry a water-affected timber floor, and to show why it should be restored or replaced. Let's get started.",
       "format": "course-intro",
       "durationSeconds": 50,
       "avatarId": null,

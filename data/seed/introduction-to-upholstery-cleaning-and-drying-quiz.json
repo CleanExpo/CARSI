@@ -1,0 +1,479 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-upholstery-cleaning-and-drying",
+  "disclaimer": "Educational assessment. This is a CARSI course, written as original Australian training.",
+  "note": "Draft. Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "bfe78850-1bb3-52c1-b5ab-cbc854254e1e",
+      "lessonTitle": "Module 1 check",
+      "title": "Introduction to Upholstery Cleaning and Drying — Module 1 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Which cover needs the most care because its fibre loses much of its strength when wet?",
+          "options": [
+            "A polyester plainweave",
+            "A cotton canvas",
+            "A viscose chenille",
+            "A linen twill"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Know the fibre before you touch the fabric",
+          "explanation": "CAMEO lists viscose at 1.0 to 1.5 g/denier wet against 2.0 to 2.6 dry. Cotton and linen are listed as stronger when wet, and polyester takes up very little moisture."
+        },
+        {
+          "questionText": "The label is gone and the owner cannot name the fibre. What do you record?",
+          "options": [
+            "Fibre unknown, treated as delicate",
+            "Fibre synthetic, treated as robust",
+            "Fibre cotton, treated as washable",
+            "Fibre blended, treated as standard"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Know the fibre before you touch the fabric",
+          "explanation": "The CARSI rule is to write fibre unknown and treat the cover as weak when wet until someone identifies it."
+        },
+        {
+          "questionText": "A cover is 70% polyester and 30% viscose. Which fibre sets the limits for cleaning?",
+          "options": [
+            "Polyester, being the larger share",
+            "Neither, since blends cancel out",
+            "Polyester, since it resists stains",
+            "Viscose, being the delicate share"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Cover, filling and frame: read the whole item",
+          "explanation": "Treat a blend as its most delicate fibre. In the lesson's 60/40 example, viscose held about 95% of the moisture."
+        },
+        {
+          "questionText": "A chair cover feels dry, but a white towel pressed hard into the seat comes up wet. Where is the water?",
+          "options": [
+            "Only on the surface",
+            "Below, in the core",
+            "Only in the frame",
+            "Outside in humid air"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Cover, filling and frame: read the whole item",
+          "explanation": "The cover is only the first layer. Pressing brings up water held in the wadding or foam beneath it."
+        }
+      ]
+    },
+    {
+      "quizId": "92b15968-a3e2-5944-8e09-690a2551d090",
+      "lessonTitle": "Module 2 check",
+      "title": "Introduction to Upholstery Cleaning and Drying — Module 2 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "The room is electrically safe and the water was clean. A wet red throw is folded over the arm of a cream sofa. What is the first step?",
+          "options": [
+            "Wring it over the sofa",
+            "Leave it there to dry",
+            "Spray it with cleaning solution",
+            "Lift it, lay it flat"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Colour, rings and shrinkage in the cover",
+          "explanation": "Loose dye transfers through folds and onto whatever it touches. Remove the throw and lay it flat on clean plastic."
+        },
+        {
+          "questionText": "What does CCI link to brown line staining on cotton and linen?",
+          "options": [
+            "Vacuuming with a stiff brush",
+            "Wetting followed by slow drying",
+            "Blotting with a white towel",
+            "Quick drying in moving air"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Colour, rings and shrinkage in the cover",
+          "explanation": "CCI says wetting and slow drying of cellulosic textiles causes the brown line. Prompt drying limits it."
+        },
+        {
+          "questionText": "River water soaked a lounge overnight. The cover looks clean. What do you recommend in writing?",
+          "options": [
+            "Extraction, then three days' drying",
+            "Shampoo with a stronger product",
+            "Disposal, after recording the item",
+            "Cover removal and machine washing"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Water inside the cushion and what it carries",
+          "explanation": "Outside flood water is contaminated however it looks, and the core cannot be checked. The supervisor settles it with the owner and insurer."
+        },
+        {
+          "questionText": "A foam cushion has a volume of 40 L. If 10% of that is water, about how much weight is added?",
+          "options": [
+            "About 4 kg",
+            "About 40 kg",
+            "About 0.4 kg",
+            "About 14 kg"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Water inside the cushion and what it carries",
+          "explanation": "10% of 40 L is 4 L, and a litre of water is about 1 kg."
+        }
+      ]
+    },
+    {
+      "quizId": "46916178-22ec-5440-ba9e-e018565cfa41",
+      "lessonTitle": "Module 3 check",
+      "title": "Introduction to Upholstery Cleaning and Drying — Module 3 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "A blue stripe passes the water test but colours the cloth in the product test. What now?",
+          "options": [
+            "Use the product faster",
+            "Stop that wet cleaning",
+            "Dilute it by guesswork",
+            "Clean around the stripe"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Inspect, vacuum and test first",
+          "explanation": "The second test uses the real solution because dye can be stable in water and move in a product. A fail stops the work and is reported."
+        },
+        {
+          "questionText": "How should you vacuum a sound, dry fabric cover before cleaning?",
+          "options": [
+            "High suction with beater bar",
+            "Low suction with soft brush",
+            "Low suction, nozzle pressed hard",
+            "High suction across the pile"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Inspect, vacuum and test first",
+          "explanation": "CCI's advice is reduced suction, a soft natural brush, no pressure on the nozzle and movement along the weave or pile."
+        },
+        {
+          "questionText": "Which product choice suits a wool armchair that is approved for wet cleaning?",
+          "options": [
+            "Strongly alkaline degreaser for grease",
+            "Diluted chlorine bleach for whiteness",
+            "Ordinary soap for gentle washing",
+            "Low alkalinity cleaner naming wool"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Choose a method and control the water",
+          "explanation": "CCI says weak alkalis such as soap damage wool, and chlorine harms it. WoolSafe asks for low alkalinity."
+        },
+        {
+          "questionText": "You spray on 5.0 L and recover 4.0 L. What is the next useful step?",
+          "options": [
+            "Make extra dry vacuum passes",
+            "Start another full wet pass",
+            "Pack up, recovery is complete",
+            "Add product to lift moisture"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Choose a method and control the water",
+          "explanation": "One litre is still in the item. Dry passes take water out without adding more."
+        }
+      ]
+    },
+    {
+      "quizId": "1fe506d3-42b9-5f79-8015-4993dc19f455",
+      "lessonTitle": "Module 4 check",
+      "title": "Introduction to Upholstery Cleaning and Drying — Module 4 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "How should an air mover be aimed at the back of a damp lounge?",
+          "options": [
+            "Along the face of fabric",
+            "Straight at the wettest spot",
+            "Upward towards the room ceiling",
+            "Down into the seat gap"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Set up air, dehumidifier and power",
+          "explanation": "WA Health says to direct air across the face of a surface, not directly onto it."
+        },
+        {
+          "questionText": "A dehumidifier is running on a rainy day. What should happen to the windows?",
+          "options": [
+            "Open them fully",
+            "Open one only",
+            "Keep them closed",
+            "Open them hourly"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Set up air, dehumidifier and power",
+          "explanation": "BRANZ says doors and windows should be closed if using dehumidifiers. Open windows let wet air back in."
+        },
+        {
+          "questionText": "The dry twin weighs 2.00 kg. Which cushion weight is inside the 2% rule?",
+          "options": [
+            "A weight of 2.20 kg",
+            "A weight of 2.10 kg",
+            "A weight of 2.06 kg",
+            "A weight of 2.03 kg"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Decide when the item is dry",
+          "explanation": "Two per cent of 2.00 kg is 0.04 kg, so the limit is 2.04 kg. Only 2.03 kg is inside it."
+        },
+        {
+          "questionText": "A timber moisture meter shows 14 on a cushion. How do you report it?",
+          "options": [
+            "As 14% moisture in cushion",
+            "As proof the core dried",
+            "As a comparison with dry",
+            "As a fault in meter"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Decide when the item is dry",
+          "explanation": "The scale was made for another material. On upholstery the number is used only against a dry reference, same meter and same setting."
+        }
+      ]
+    },
+    {
+      "quizId": "854844dc-8248-5d43-a2d8-09a4d0020fcb",
+      "lessonTitle": "Module 5 check",
+      "title": "Introduction to Upholstery Cleaning and Drying — Module 5 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "A sofa got wet on Monday at 3 pm and you arrive Wednesday at 5 pm. How long has it been wet?",
+          "options": [
+            "For 48 hours",
+            "For 26 hours",
+            "For 74 hours",
+            "For 50 hours"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Mould, timing and people at risk",
+          "explanation": "Monday 3 pm to Wednesday 3 pm is 48 hours, plus 2 hours is 50. It has passed the 48-hour line."
+        },
+        {
+          "questionText": "You find grey fuzz on the back of a damp chair. What do you do?",
+          "options": [
+            "Close room and call supervisor",
+            "Carry it outside to brush",
+            "Vacuum it, then report back",
+            "Dry it out with fans"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Mould, timing and people at risk",
+          "explanation": "Brushing and moving air can spread spores. Keep people out, keep the air still and escalate."
+        },
+        {
+          "questionText": "What does a P2 mask protect you from?",
+          "options": [
+            "Solvent vapour while cleaning",
+            "Particles, but not vapours",
+            "Vapours, but not dust",
+            "Low oxygen in rooms"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Chemicals, power and a safe handover",
+          "explanation": "WorkSafe Queensland says particulate filters do not protect against gases or vapours."
+        },
+        {
+          "questionText": "An owner sprayed an unknown cleaner on a stain last night. What is the safe step?",
+          "options": [
+            "Apply your product more lightly",
+            "Hold your product and ask",
+            "Neutralise it with white vinegar",
+            "Rinse it through with bleach"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Chemicals, power and a safe handover",
+          "explanation": "Mixing can produce toxic fumes. Find out what was used, and if nobody knows, do not add yours."
+        }
+      ]
+    },
+    {
+      "quizId": "f877356f-93b3-55b6-bb10-0468189924b0",
+      "lessonTitle": "Final knowledge check",
+      "title": "Introduction to Upholstery Cleaning and Drying — Final knowledge check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "On a job in Bendigo you must choose which wet item to handle most gently. Which one is it?",
+          "options": [
+            "The polyester office chair",
+            "The antique silk cushion",
+            "The new cotton slipcover",
+            "The linen covered stool"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Know the fibre before you touch the fabric",
+          "explanation": "CCI says silk becomes weaker when wet, and an antique leaves no room for error. Cotton and linen are listed as stronger when wet."
+        },
+        {
+          "questionText": "A retailer's label carries one letter and no words. A cleaning website explains it. What do you rely on?",
+          "options": [
+            "The website's explanation of it",
+            "Your memory of similar labels",
+            "The owner's guess about it",
+            "The maker's confirmation of it"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Cover, filling and frame: read the whole item",
+          "explanation": "The lesson's rule is to confirm a letter or symbol with the maker or retailer. If that fails, the supervisor decides."
+        },
+        {
+          "questionText": "A lift chair stood in clean water and its motor housing is damp. The owner needs it tonight. What do you say?",
+          "options": [
+            "It stays unplugged until checked",
+            "It can run after drying",
+            "It works through safety switches",
+            "It is safe on battery"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Cover, filling and frame: read the whole item",
+          "explanation": "A licensed electrician checks electrical parts that have been wet before anyone uses them."
+        },
+        {
+          "questionText": "Cotton cushion covers measure 500 mm. You are asked what 2% shrinkage would mean. What is the new length?",
+          "options": [
+            "About 490 mm long",
+            "About 498 mm long",
+            "About 480 mm long",
+            "About 450 mm long"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Colour, rings and shrinkage in the cover",
+          "explanation": "500 x 0.02 = 10 mm, and 500 - 10 = 490 mm."
+        },
+        {
+          "questionText": "A Lismore house has been flooded, and has solar panels and a battery. When do you go in to inspect the lounge?",
+          "options": [
+            "After switching off the mains",
+            "After the water level drops",
+            "After an electrician confirms isolation",
+            "After the owner walks through"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Water inside the cushion and what it carries",
+          "explanation": "Panels and batteries can stay live with the mains off, so a licensed electrician isolates and confirms before entry."
+        },
+        {
+          "questionText": "Toilet overflow has soaked the base of an armchair. The owner offers to pay extra for cleaning. What is your answer?",
+          "options": [
+            "Clean it with stronger disinfectant",
+            "Clean the cover, replace nothing",
+            "Dry it, then review smell",
+            "Record it and recommend disposal"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Water inside the cushion and what it carries",
+          "explanation": "Sewage in a cushion or base cannot be seen or verified as gone. Payment does not change the source of the water."
+        },
+        {
+          "questionText": "You have tested a six-colour fabric with water only, and nothing moved. You have read the SDS, let in fresh air and asked what is already on the fabric. What is still missing?",
+          "options": [
+            "A burn test on threads",
+            "The test with mixed solution",
+            "A second gentle vacuum pass",
+            "A stronger product on stains"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Inspect, vacuum and test first",
+          "explanation": "The second pass uses the exact solution you plan to use, and then the patch must dry before you decide."
+        },
+        {
+          "questionText": "One arm of a sofa is stained. The colour tests passed. Where do you stop cleaning?",
+          "options": [
+            "At the stain's outer edge",
+            "Halfway along the arm panel",
+            "At the nearest panel seam",
+            "Wherever the fabric feels damp"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Choose a method and control the water",
+          "explanation": "Cleaning seam to seam avoids a wet edge in the middle of a panel, where a ring can form."
+        },
+        {
+          "questionText": "Your machines draw 7.5 A on a 10 A outlet. The owner wants to add a 1,150 W heater. What is the total?",
+          "options": [
+            "The total is 12.5 A",
+            "The total is 8.0 A",
+            "The total is 10.0 A",
+            "The total is 9.5 A"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Set up air, dehumidifier and power",
+          "explanation": "1,150 / 230 = 5.0 A, and 7.5 + 5.0 = 12.5 A. That is over the 10 A outlet."
+        },
+        {
+          "questionText": "After 40 hours a cushion has stopped losing weight but is still 9% heavier than its twin. What does that suggest?",
+          "options": [
+            "Normal for clean foam",
+            "A twin gone faulty",
+            "Drying is now finished",
+            "Trapped water, poor airflow"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Decide when the item is dry",
+          "explanation": "A level curve is only one of four checks. Still heavy means a wet pocket or poor airflow, so find out why."
+        },
+        {
+          "questionText": "An elderly tenant with lung disease wants to sit with you while a mouldy chair is assessed. What do you do?",
+          "options": [
+            "Offer a dust mask first",
+            "Open the door for airflow",
+            "Ask them to stay out",
+            "Explain that mould is harmless"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Mould, timing and people at risk",
+          "explanation": "enHealth lists lung disease among the conditions that make symptoms more likely. Keep the person away from the room."
+        },
+        {
+          "questionText": "The chairs passed every dryness check. Which line belongs in your handover note?",
+          "options": [
+            "The chairs are now sterile",
+            "The chairs match dry reference",
+            "The chairs are allergy safe",
+            "The chairs are mould free"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Chemicals, power and a safe handover",
+          "explanation": "A weight compared with a dry twin is a fact you measured. The other three go beyond what cleaning and a dry reading can show."
+        }
+      ]
+    }
+  ]
+}

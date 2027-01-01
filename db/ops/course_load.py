@@ -46,7 +46,9 @@ CATALOG = "data/seed/courses-catalog.json"
 APPROVALS = "data/seed/cec-approvals.json"
 # If main has changed what decides or writes the load, the approved preview no longer describes it.
 LOADER_FILES = ("scripts/import-course-safe.ts", "scripts/seed-all-quizzes.ts",
-                "src/lib/lms/quiz-seed.ts", "src/lib/lms/quiz-explanation-carry.ts")
+                "src/lib/lms/quiz-seed.ts", "src/lib/lms/quiz-explanation-carry.ts",
+                "src/lib/seed/credit-hold.ts", "src/lib/seed/course-rewrites.ts",
+                "src/lib/seed/cec-approvals.ts", "src/lib/seed/catalogue-ids.ts")
 SITE = "https://carsi.com.au"
 
 # Copies of three page rules. test_course_load.py fails if the page code stops matching them.
@@ -73,7 +75,8 @@ REASONS = {
                       "so the load could not be checked. Use the manual steps in the runbook.",
     "bad-price": "The course's price in the catalogue is not a plain amount.",
     "quiz-refused": "The quiz seeder refused this course's quiz: there is no approved quiz file "
-                    "for it, the file is marked draft, or the file is not valid.",
+                    "for it, the file is marked draft, the file is not valid, or no lesson in "
+                    "the course opens the quiz.",
     "quiz-unreadable": "The quiz seeder's preview could not be read, so nothing is assumed.",
     "bad-number": "A number handed over from the preview is missing or is not 1 to 9 digits.",
     "git-failed": "main could not be fetched and compared, so nothing is assumed.",

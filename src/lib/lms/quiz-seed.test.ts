@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -22,9 +22,28 @@ const WDRF_QUIZ_IDS = WDRF_FILE.quizzes.map((q) => q.quizId);
 const WDRF_QUIZ = WDRF_QUIZ_IDS[0];
 const WDRF_QUESTIONS = WDRF_FILE.quizzes.reduce((n, q) => n + q.questions.length, 0);
 
+/** Every quiz id written anywhere in data/seed, so each has a lesson that opens it. */
+const ALL_QUIZ_IDS = [SEED_DIR, join(SEED_DIR, 'assessment-drafts')].flatMap((dir) =>
+  readdirSync(dir)
+    .filter((n) => /quiz.*\.json$/.test(n))
+    .flatMap((n) =>
+      (
+        JSON.parse(readFileSync(join(dir, n), 'utf8')) as { quizzes: { quizId: string }[] }
+      ).quizzes.map((q) => q.quizId)
+    )
+);
+
+type CreateArgs = { create: { courseId: string } };
+
 /** Mocked Prisma: every course in the catalogue exists, with id `course:<slug>`. */
-function mockDb(existingQuizzes: Record<string, string> = {}) {
+function mockDb(existingQuizzes: Record<string, string> = {}, openedQuizIds = ALL_QUIZ_IDS) {
   const db = {
+    $transaction: vi.fn(async (fn: (tx: unknown) => Promise<unknown>) => fn(db)) as ReturnType<
+      typeof vi.fn
+    >,
+    lmsLesson: {
+      findMany: vi.fn(async () => openedQuizIds.map((id) => ({ contentBody: id }))),
+    },
     lmsCourse: {
       findUnique: vi.fn(async ({ where }: { where: { slug: string } }) => ({
         id: `course:${where.slug}`,
@@ -34,7 +53,7 @@ function mockDb(existingQuizzes: Record<string, string> = {}) {
       findUnique: vi.fn(async ({ where }: { where: { id: string } }) =>
         existingQuizzes[where.id] ? { courseId: existingQuizzes[where.id] } : null
       ),
-      upsert: vi.fn(async () => ({})),
+      upsert: vi.fn(async ({ create }: CreateArgs) => ({ courseId: create.courseId })),
     },
     lmsQuizQuestion: {
       findMany: vi.fn(async () => []),
@@ -101,7 +120,7 @@ describe('runQuizSeed --slug', () => {
     const courseSlugs = r.db.lmsCourse.findUnique.mock.calls.map(([a]) => a.where.slug);
     expect(courseSlugs).toEqual([WDRF]);
     const upserted = r.db.lmsQuiz.upsert.mock.calls.map(
-      ([a]) => (a as { where: { id: string } }).where.id
+      ([a]) => (a as unknown as { where: { id: string } }).where.id
     );
     expect(upserted).toEqual(WDRF_QUIZ_IDS);
     const questionQuizIds = new Set([
@@ -209,5 +228,191 @@ describe('runQuizSeed --all', () => {
     expect(await r.done).toBe(0);
     expect(r.db.lmsCourse.findUnique).toHaveBeenCalledTimes(QUIZ_FILES.length);
     expect(r.error).not.toHaveBeenCalled();
+  });
+
+  it('a refused file does not hold its quiz ids: the good file after it still loads', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'quiz-seed-'));
+    tmpDirs.push(dir);
+    const [first, second] = QUIZ_FILES;
+    const file = JSON.parse(
+      readFileSync(join(SEED_DIR, 'agi-essentials-small-business-quiz.json'), 'utf8')
+    );
+    writeFileSync(join(dir, first), JSON.stringify({ ...file, courseSlug: 'missing-course' }));
+    writeFileSync(join(dir, second), JSON.stringify(file));
+    const db = mockDb();
+    db.lmsCourse.findUnique.mockImplementation((async ({ where }: { where: { slug: string } }) =>
+      where.slug === 'missing-course' ? null : { id: `course:${where.slug}` }) as never);
+    const r = run(['--all', '--allow-draft'], db, dir);
+    expect(await r.done).toBe(0);
+    expect(r.db.lmsQuiz.upsert).toHaveBeenCalledTimes(file.quizzes.length);
+    expect(r.error.mock.calls.flat().join(' ')).not.toContain('is used twice');
+  });
+
+  it('can load the Level 3 mould quiz, which was once left off the list', () => {
+    expect(QUIZ_FILES).toContain('level-3-mould-remediation-c5797369-quiz.json');
+  });
+
+  it('skips a second file that uses a quiz id an earlier file already used', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'quiz-seed-'));
+    tmpDirs.push(dir);
+    const [first, second] = QUIZ_FILES;
+    const file = JSON.parse(
+      readFileSync(join(SEED_DIR, 'agi-essentials-small-business-quiz.json'), 'utf8')
+    );
+    for (const name of [first, second]) writeFileSync(join(dir, name), JSON.stringify(file));
+    const r = run(['--all', '--allow-draft'], mockDb(), dir);
+    expect(await r.done).toBe(0);
+    expect(r.db.lmsQuiz.upsert).toHaveBeenCalledTimes(file.quizzes.length);
+    expect(r.error.mock.calls.flat().join(' ')).toContain('is used twice');
+  });
+});
+
+describe('what the run says about the database', () => {
+  const slug = `--slug=${WDRF}`;
+  const said = (r: ReturnType<typeof run>) =>
+    [...r.log.mock.calls, ...r.error.mock.calls].flat().join('\n');
+
+  it('refuses a quiz that no lesson opens, before writing', async () => {
+    const r = run(
+      [slug],
+      mockDb(
+        {},
+        ALL_QUIZ_IDS.filter((id) => id !== WDRF_QUIZ_IDS[1])
+      )
+    );
+    expect(await r.done).toBe(1);
+    expect(said(r)).toContain(`opens quiz ${WDRF_QUIZ_IDS[1]}`);
+    expect(said(r)).toContain('Nothing was written.');
+    expect(writeCount(r.db)).toBe(0);
+  });
+
+  it('looks for the lesson in the same course only', async () => {
+    const r = run([slug]);
+    await r.done;
+    expect(r.db.lmsLesson.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { contentType: 'quiz', module: { courseId: `course:${WDRF}` } },
+      })
+    );
+  });
+
+  it('says nothing was written when a write fails part-way', async () => {
+    const db = mockDb();
+    db.lmsQuizQuestion.create.mockRejectedValue(new Error('disk full'));
+    const r = run([slug], db);
+    expect(await r.done).toBe(1);
+    expect(said(r)).toContain('Nothing was written.');
+  });
+
+  it('does not say nothing was written when the answer to the save is lost', async () => {
+    const db = mockDb();
+    db.$transaction.mockImplementation(async (fn: (tx: unknown) => Promise<unknown>) => {
+      await fn(db);
+      throw new Error('Connection terminated');
+    });
+    const r = run([slug], db);
+    expect(await r.done).toBe(1);
+    expect(said(r)).not.toContain('Nothing was written');
+    expect(said(r)).toContain('may or may not have been written');
+  });
+
+  it('reads the database back after a lost answer, and reports a save that went through', async () => {
+    const db = mockDb();
+    const quizzes = new Map<string, object>();
+    const questions = new Map<string, object[]>();
+    db.lmsQuiz.findUnique.mockImplementation(
+      (async ({ where }: { where: { id: string } }) => quizzes.get(where.id) ?? null) as never
+    );
+    db.lmsQuiz.upsert.mockImplementation((async ({ create }: { create: { id: string } }) => {
+      quizzes.set(create.id, create);
+      return create;
+    }) as never);
+    db.lmsQuizQuestion.findMany.mockImplementation(
+      (async (a: { where: { quizId: string } }) => questions.get(a.where.quizId) ?? []) as never
+    );
+    db.lmsQuizQuestion.create.mockImplementation((async ({
+      data,
+    }: {
+      data: { quizId: string };
+    }) => {
+      questions.set(data.quizId, [...(questions.get(data.quizId) ?? []), data]);
+      return data;
+    }) as never);
+    db.$transaction.mockImplementation(async (fn: (tx: unknown) => Promise<unknown>) => {
+      await fn(db);
+      throw new Error('Connection terminated');
+    });
+    const r = run([slug], db);
+    expect(await r.done).toBe(0);
+    expect(said(r)).toContain(`Seeded ${WDRF_QUIZ_IDS.length} quiz(zes)`);
+  });
+
+  it('two loads of one new id for two courses: the second is refused by the write itself', async () => {
+    // Both see no quiz when they check. The other load then saves its quiz first.
+    const db = mockDb();
+    db.lmsQuiz.upsert.mockResolvedValue({ courseId: 'course:the-other-load' });
+    const r = run([slug], db);
+    expect(await r.done).toBe(1);
+    expect(said(r)).toContain('already belongs to another course');
+    expect(db.lmsQuizQuestion.findMany).not.toHaveBeenCalled();
+    expect(db.lmsQuizQuestion.deleteMany).not.toHaveBeenCalled();
+    expect(db.lmsQuizQuestion.create).not.toHaveBeenCalled();
+  });
+
+  it('the preview refuses two files of one course that share a quiz id, as the write does', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'quiz-seed-'));
+    tmpDirs.push(dir);
+    const file = JSON.parse(
+      readFileSync(join(SEED_DIR, 'agi-essentials-small-business-quiz.json'), 'utf8')
+    );
+    QUIZ_FILES.forEach((name, i) =>
+      writeFileSync(
+        join(dir, name),
+        JSON.stringify(i < 2 ? { ...file, courseSlug: 'one' } : { courseSlug: 'x', quizzes: [] })
+      )
+    );
+    const r = run(['--slug=one', '--dry-run', '--allow-draft'], mockDb(), dir);
+    expect(await r.done).toBe(1);
+    expect(said(r)).toContain('is used twice');
+  });
+
+  it('the preview refuses a quiz no catalogue lesson opens, before the course is loaded', async () => {
+    const r = run(['--slug=carpet-cleaning-fundamentals', '--dry-run', '--allow-draft']);
+    expect(await r.done).toBe(1);
+    expect(said(r)).toContain('No lesson in "carpet-cleaning-fundamentals" opens quiz');
+    expect(r.getDb).not.toHaveBeenCalled();
+  });
+
+  it('--all counts a file with a lost answer as not confirmed, never as skipped', async () => {
+    const db = mockDb();
+    db.$transaction.mockImplementation(async (fn: (tx: unknown) => Promise<unknown>) => {
+      await fn(db);
+      throw new Error('Connection terminated');
+    });
+    const r = run(['--all', '--allow-draft'], db);
+    expect(await r.done).toBe(0);
+    expect(said(r)).toContain('0 file(s) skipped');
+    expect(said(r)).toContain(`${QUIZ_FILES.length} file(s) NOT CONFIRMED`);
+  });
+
+  it('every quiz on the list is opened by a lesson of its course in the catalogue', () => {
+    const { courses } = JSON.parse(
+      readFileSync(join(SEED_DIR, 'courses-catalog.json'), 'utf8')
+    ) as {
+      courses: { slug: string; modules?: { lessons: Record<string, string | null>[] }[] }[];
+    };
+    const unopened = QUIZ_FILES.flatMap((name) => {
+      const file = JSON.parse(readFileSync(join(SEED_DIR, name), 'utf8')) as {
+        courseSlug: string;
+        quizzes: { quizId: string }[];
+      };
+      const opened = (courses.find((c) => c.slug === file.courseSlug)?.modules ?? [])
+        .flatMap((m) => m.lessons)
+        .filter((l) => l.contentType === 'quiz')
+        .map((l) => l.contentBody);
+      return file.quizzes.some((q) => !opened.includes(q.quizId)) ? [name] : [];
+    });
+    // Carpet cleaning has no quiz lesson yet, so the loader and its preview refuse the file.
+    expect(unopened).toEqual(['carpet-cleaning-fundamentals-quiz.json']);
   });
 });

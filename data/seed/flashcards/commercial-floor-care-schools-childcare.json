@@ -14,7 +14,7 @@
           "back": "Victoria. For a VIC contract, work to OHS and check with WorkSafe Victoria; the duties are broadly similar but the wording and references differ."
         },
         {
-          "front": "You decant a stripper from its drum into a spray bottle. What must you do?",
+          "front": "You decant a stripper from its drum into a bucket. What must you do?",
           "back": "Correctly label the decanted (secondary) container as well, not just the original drum."
         },
         {
@@ -31,7 +31,7 @@
         },
         {
           "front": "What are the practical steps for cleaning responsibly in occupied, child-occupied rooms?",
-          "back": "Select lower-tox products, dilute per the label (no stronger 'to be sure'), ventilate while working and while products dry, and isolate wet or treated areas from children until they are genuinely ready."
+          "back": "Have children out of the room first. Select lower-tox products, dilute per the label (no stronger 'to be sure'), ventilate while working and while products dry, and isolate wet or treated areas from children until they are genuinely ready."
         },
         {
           "front": "What kind of course is this?",
@@ -72,7 +72,7 @@
         },
         {
           "front": "When cleaning carpet in a child-occupied room, which hazard controls apply?",
-          "back": "Isolate and sign damp floors, route and manage cords so they are not a trip hazard, keep equipment away from children, and sequence rooms so each dries and reopens."
+          "back": "Children out of the room first. Isolate and sign damp floors, route and manage cords so they are not a trip hazard, keep equipment away from children, and sequence rooms so each dries and reopens."
         }
       ]
     },
@@ -89,14 +89,14 @@
         },
         {
           "front": "What is the correct order for a sound tile and grout method?",
-          "back": "Pre-wet, apply the solution, dwell (per the label), agitate, rinse, then recover."
+          "back": "With children out, the area closed and PPE on: pre-wet, apply the solution, dwell (per the label), agitate, rinse, then recover."
         },
         {
           "front": "Which CCW tool suits production cleaning across an open tiled floor?",
           "back": "The Hydroforce SX-7 spinner head, which pairs pressurised solution with a contained spinning action to clean and recover in one pass. The Dirty Grout Demon brushes suit detail, edges and small areas."
         },
         {
-          "front": "What does the SDS for an alkaline product such as Defender SV (AP672) provide?",
+          "front": "What does the SDS for an alkaline hard-floor cleaner provide?",
           "back": "The hazards, PPE, safe handling and storage, and first-aid measures - not the site's slip class and not a re-entry time."
         },
         {
@@ -118,7 +118,7 @@
       "cards": [
         {
           "front": "What is the correct order of stages in the generic strip-and-seal process?",
-          "back": "Strip the old finish, rinse and neutralise, dry the floor, then apply multiple thin coats of sealer and finish with drying between each coat."
+          "back": "Once the asbestos record or a competent person has cleared that floor: strip the old finish, rinse and neutralise, dry the floor, then apply multiple thin coats of sealer and finish with drying between each coat."
         },
         {
           "front": "Where do dilution, coat counts and dry/cure/re-entry times come from?",
@@ -155,11 +155,11 @@
       "cards": [
         {
           "front": "How do you choose pressure and nozzle for a surface?",
-          "back": "Match them to the surface: hard sound concrete tolerates higher pressure, while pavers, soft-fall, painted line-marking, timber and coated surfaces need the lowest practical pressure or another method. Use the widest fan that still works, keep the nozzle moving, and test a small out-of-the-way patch first if unsure."
+          "back": "Never pressure wash old cement sheet, which may contain asbestos, or flaking old paint, which may contain lead. For sound surfaces, match them to the surface: hard sound concrete tolerates higher pressure, while pavers, soft-fall, painted line-marking, timber and coated surfaces need the lowest practical pressure or another method. Use the widest fan that still works, keep the nozzle moving, and test a small out-of-the-way patch first if unsure."
         },
         {
           "front": "Why treat the pressure washer as a genuine injury hazard?",
-          "back": "High-pressure water can break skin and inject contaminants. Never point the lance at yourself or anyone, never clear a blockage with the trigger live, and wear eye protection, sturdy footwear and hearing protection as needed."
+          "back": "High-pressure water can break skin and inject contaminants. Never point the lance at yourself or anyone, never clear a blockage or change a nozzle until the machine is off, unplugged and the pressure is let out, and wear eye protection, sturdy footwear and hearing protection as needed."
         },
         {
           "front": "When should outdoor pressure washing be scheduled at a childcare centre?",
@@ -204,7 +204,7 @@
         },
         {
           "front": "Is a Working With Children check a single national credential?",
-          "back": "No. WWC checks are legislated and administered separately per state/territory (NSW WWCC, VIC Working with Children Check, QLD Blue Card, ACT WWVP), are generally not auto-transferable, and may not be the only screening a site requires."
+          "back": "No. WWC checks are legislated and administered separately per state/territory (for example the QLD Blue Card, NT Ochre Card and ACT WWVP), are generally not auto-transferable, and may not be the only screening a site requires."
         },
         {
           "front": "What is the standard for a 'current' SDS in the pre-contract paperwork baseline?",

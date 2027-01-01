@@ -48,7 +48,7 @@ point **4.8 °C**, **5.3 g/kg**. Indoor air carries **3.6 g/kg** more water than
 | Corner damp to touch at 7:30 am; tenant says it is dry by mid-afternoon | Moisture 38 at corner vs 12 at reference, same meter and scale | Liquid water from roof or gutter |
 | From the manhole: ceiling insulation pulled back about 0.5 m at the eave above the corner | Mid-wall 15.5 °C, above dew point | Missing insulation makes the corner a cold spot (thermal bridge, IEA-113) |
 | Clothes airer in the room; window shut overnight; no exhaust in the bedroom | Indoor 8.9 g/kg vs outdoor 5.3 g/kg | High overnight moisture load with no ventilation |
-| Shower on the other side of the west wall | West wall unchanged after a 10-minute shower test | Shower or pipe leak into the wall |
+| Shower on the other side of the west wall | West wall unchanged after a licensed plumber ran the shower for 10 minutes | Shower or pipe leak into the wall |
 | Split system used for heating only in winter | — | Split-system condensate leaking in the wall (IEA-119) |
 | Tenant reports baby's cough for two weeks | — | Not a hypothesis for the assessor: record and refer (IEA-112) |
 
@@ -79,10 +79,10 @@ not blame.
    window is the cheapest way to reduce indoor moisture (IEA-116, IEA-117).
 
 **Root causes to act on:** (a) missing ceiling insulation at the eave; (b) overnight moisture load
-with no ventilation. **Recommendations tied to findings:** builder or insulation installer reinstates
-the insulation (IEA-118); occupants dry clothes outside or in a vented space and ventilate the room
-(a lockable window restrictor lets a window stay slightly open); clean the small affected area as
-enHealth describes and control the source so it does not recur (IEA-110); re-read the corner surface
+with no ventilation. **Recommendations tied to findings:** first, power isolated and the ceiling
+and roof space assessed for asbestos; then a builder or insulation installer reinstates the insulation (IEA-118); occupants dry clothes outside or in a vented space and ventilate the room
+(a lockable window restrictor lets a window stay slightly open); once
+the ceiling is cleared of asbestos, clean the small affected area as enHealth describes and control the source so it does not recur (IEA-110); re-read the corner surface
 and the room after 2 weeks at the same time of day. If the gutter overflow recurs in rain, a roof
 plumber checks it.
 

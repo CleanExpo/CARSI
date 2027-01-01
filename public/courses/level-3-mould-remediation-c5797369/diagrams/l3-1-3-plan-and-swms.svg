@@ -30,11 +30,11 @@
 <text x="105" y="142" font-size="12" font-weight="700" fill="#1f2933" text-anchor="middle">Areas and</text>
 <text x="105" y="160" font-size="12" fill="#52606d" text-anchor="middle">Conditions</text>
 <rect x="162" y="118" width="94" height="58" rx="8" fill="#ffffff" stroke="#0b6e4f" stroke-width="1.5" filter="url(#shS)"/>
-<text x="209" y="142" font-size="12" font-weight="700" fill="#1f2933" text-anchor="middle">Access</text>
-<text x="209" y="160" font-size="12" fill="#52606d" text-anchor="middle">and zones</text>
+<text x="209" y="142" font-size="12" font-weight="700" fill="#1f2933" text-anchor="middle">Safety</text>
+<text x="209" y="160" font-size="12" fill="#52606d" text-anchor="middle">hold points</text>
 <rect x="266" y="118" width="94" height="58" rx="8" fill="#ffffff" stroke="#0b6e4f" stroke-width="1.5" filter="url(#shS)"/>
-<text x="313" y="142" font-size="12" font-weight="700" fill="#1f2933" text-anchor="middle">Hazmat</text>
-<text x="313" y="160" font-size="12" fill="#52606d" text-anchor="middle">hold points</text>
+<text x="313" y="142" font-size="12" font-weight="700" fill="#1f2933" text-anchor="middle">Access</text>
+<text x="313" y="160" font-size="12" fill="#52606d" text-anchor="middle">and zones</text>
 <rect x="370" y="118" width="94" height="58" rx="8" fill="#ffffff" stroke="#0b6e4f" stroke-width="1.5" filter="url(#shS)"/>
 <text x="417" y="142" font-size="12" font-weight="700" fill="#1f2933" text-anchor="middle">Removal and</text>
 <text x="417" y="160" font-size="12" fill="#52606d" text-anchor="middle">cleaning</text>
@@ -44,7 +44,7 @@
 <rect x="578" y="118" width="94" height="58" rx="8" fill="#ffffff" stroke="#0b6e4f" stroke-width="1.5" filter="url(#shS)"/>
 <text x="625" y="142" font-size="12" font-weight="700" fill="#1f2933" text-anchor="middle">Checks, waste,</text>
 <text x="625" y="160" font-size="12" fill="#52606d" text-anchor="middle">handover</text>
-<text x="58" y="202" font-size="12" fill="#52606d">In work order, from the first area to handover.</text>
+<text x="58" y="202" font-size="12" fill="#52606d">Clear the power, structure and hazmat holds before any zone is fixed in place.</text>
 <polygon points="46,304 58,295 692,295 680,304" fill="url(#gSlabTopW)" stroke="#52606d" stroke-width="1"/>
 <polygon points="680,310 692,301 692,431 680,440" fill="url(#gSlabSideW)" stroke="#52606d" stroke-width="1"/>
 <rect x="40" y="304" width="640" height="140" rx="8" fill="url(#gWarn)" stroke="#b54708" stroke-width="2" filter="url(#sh)"/>
@@ -53,11 +53,11 @@
 <text x="105" y="374" font-size="12" font-weight="700" fill="#1f2933" text-anchor="middle">Powered</text>
 <text x="105" y="392" font-size="12" fill="#52606d" text-anchor="middle">mobile plant</text>
 <rect x="162" y="350" width="94" height="58" rx="8" fill="#ffffff" stroke="#b54708" stroke-width="1.5" filter="url(#shS)"/>
-<text x="209" y="374" font-size="12" font-weight="700" fill="#1f2933" text-anchor="middle">Falls over</text>
-<text x="209" y="392" font-size="12" fill="#52606d" text-anchor="middle">2 metres</text>
+<text x="209" y="374" font-size="12" font-weight="700" fill="#1f2933" text-anchor="middle">Disturbing</text>
+<text x="209" y="392" font-size="12" fill="#52606d" text-anchor="middle">asbestos</text>
 <rect x="266" y="350" width="94" height="58" rx="8" fill="#ffffff" stroke="#b54708" stroke-width="1.5" filter="url(#shS)"/>
-<text x="313" y="374" font-size="12" font-weight="700" fill="#1f2933" text-anchor="middle">Disturbing</text>
-<text x="313" y="392" font-size="12" fill="#52606d" text-anchor="middle">asbestos</text>
+<text x="313" y="374" font-size="12" font-weight="700" fill="#1f2933" text-anchor="middle">Falls over</text>
+<text x="313" y="392" font-size="12" fill="#52606d" text-anchor="middle">2 metres</text>
 <rect x="370" y="350" width="94" height="58" rx="8" fill="#ffffff" stroke="#b54708" stroke-width="1.5" filter="url(#shS)"/>
 <text x="417" y="374" font-size="12" font-weight="700" fill="#1f2933" text-anchor="middle">Temporary</text>
 <text x="417" y="392" font-size="12" fill="#52606d" text-anchor="middle">support</text>
@@ -69,9 +69,9 @@
 <line x1="318" y1="222" x2="318" y2="300" stroke="#b54708" stroke-width="2" marker-end="url(#arrowW)"/>
 <line x1="422" y1="222" x2="422" y2="300" stroke="#b54708" stroke-width="2" marker-end="url(#arrowW)"/>
 <text x="40" y="262" font-size="12" fill="#b54708">office EWP</text>
-<text x="222" y="256" font-size="12" fill="#b54708">6.5 m</text>
-<text x="222" y="272" font-size="12" fill="#b54708">stairwell</text>
-<text x="326" y="264" font-size="12" fill="#b54708">1974 building</text>
+<text x="222" y="264" font-size="12" fill="#b54708">1974 building</text>
+<text x="326" y="256" font-size="12" fill="#b54708">6.5 m</text>
+<text x="326" y="272" font-size="12" fill="#b54708">stairwell</text>
 <text x="430" y="264" font-size="12" fill="#b54708">rotten bearer</text>
 <rect x="560" y="232" width="216" height="56" rx="10" fill="url(#gCard)" stroke="#9aa5b1" stroke-width="2"/>
 <text x="576" y="254" font-size="12" fill="#1f2933">Each high-risk step in the plan</text>

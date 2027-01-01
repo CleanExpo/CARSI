@@ -30,7 +30,7 @@ Worked: 340 m³/h × 1.2 = 408 kg/h; × 3.7 g/kg ÷ 1000 = 1.51 kg/h; × 24 = ab
 
 ## 3. Cross-check
 
-Condensate logged (pump counter or emptied bucket): ______ L since last visit.
-Big gap from the calculation? Check filter, outlet, pump line and meter.
+Condensate logged (pump counter or emptied bucket): ______ L in ______ hours. Compare it with the calculation for the same hours. A desiccant has no condensate to log.
+Big gap from the calculation? Check filter, outlet, pump line and meter. **Switch off and unplug before you open the unit, pull the filter or deal with an iced coil.**
 
 A daily figure that falls as the room dries is expected, provided the materials are approaching their dry standard.

@@ -11,6 +11,7 @@
  * allow-list from the same file, so there is exactly one place approval lives.
  */
 
+import { COURSE_REWRITES, isUnapprovedRewrite } from './course-rewrites';
 import { formatCecHoursForDisplay } from '@/lib/cec-display';
 
 import registryJson from '../../../data/seed/cec-approvals.json';
@@ -147,6 +148,21 @@ export function cecWindowCovering(
 }
 
 /**
+ * True while the register gives this entry credit now or later: an approval in force, an approval
+ * recorded ahead of its start, or an earlier period still running while a renewal is pending.
+ * FAIL-CLOSED: a period whose hours or dates cannot be read counts as still giving credit.
+ */
+export function registerStillGivesCredit(
+  entry: CecApprovalEntry | null | undefined,
+  now: Date = new Date()
+): boolean {
+  if (!entry) return false;
+  const recorded = (entry.priorPeriods?.length ?? 0) + (entry.status === 'approved' ? 1 : 0);
+  const readable = cecCreditWindows(entry);
+  return readable.length < recorded || readable.some((w) => w.to > now.getTime());
+}
+
+/**
  * True when an approval window covers `now`. A renewal recorded before its start date is not in
  * force yet, and an approval lapses at 00:00 UTC on its `expiresAt` date.
  */
@@ -162,15 +178,36 @@ export function isCecApprovalCurrent(entry: CecApprovalEntry, now: Date = new Da
 export function getCurrentCecApproval(
   slug: string | null | undefined,
   now: Date = new Date(),
-  entries: readonly CecApprovalEntry[] = getCecApprovalEntries()
+  entries: readonly CecApprovalEntry[] = getCecApprovalEntries(),
+  rewrites = COURSE_REWRITES
 ): CecApprovalEntry | null {
   if (!slug?.trim()) return null;
   const key = slug.trim().toLowerCase();
   const entry = entries.find((e) => e.slug.trim().toLowerCase() === key);
   const window = cecWindowCovering(entry, now);
   if (!entry || !window) return null;
+  // Rewritten after its approval: the listing, the count and the page all drop its hours together.
+  if (isUnapprovedRewrite(key, now, rewrites)) return null;
   const { approvedHours, approvedAt, expiresAt, iicrcReference } = window;
   return { ...entry, status: 'approved', approvedHours, approvedAt, expiresAt, iicrcReference };
+}
+
+/**
+ * The approval that lets the page at `url` state a credit figure today, or null. Only a course's own
+ * page counts, matched on the whole slug: a slug that is part of a longer one is another course.
+ */
+export function currentCecApprovalForUrl(
+  url: string,
+  now: Date = new Date()
+): CecApprovalEntry | null {
+  let path: string;
+  try {
+    path = decodeURIComponent(new URL(url).pathname);
+  } catch {
+    return null;
+  }
+  const slug = /^\/courses\/([^/]+)\/?$/.exec(path)?.[1];
+  return slug ? getCurrentCecApproval(slug, now) : null;
 }
 
 /**

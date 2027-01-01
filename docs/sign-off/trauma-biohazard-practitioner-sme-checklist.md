@@ -44,7 +44,7 @@ Only the GAP claims need you. VERIFIED and JUSTIFIED claims already carry a sour
 
 - [ ] OK  [ ] Fix  [ ] Cut — **TBP-040** — Trauma-site hazards to assess include hidden fluid migration under floor coverings and into furniture, and heat strain in full PPE.
     - _Why it is open:_ CARSI practice wording with no graded source opened. The SME confirms it from field experience.
-- [ ] OK  [ ] Fix  [ ] Cut — **TBP-146** — NZ practice: record task steps, hazards and controls in a written task plan or job safety analysis; and on suspected asbestos, clean only what can be reached without cutting, cordon, and arrange sampling by a competent asbestos assessor before cutting.
+- [ ] OK  [ ] Fix  [ ] Cut — **TBP-146** — NZ practice: record task steps, hazards and controls in a written task plan or job safety analysis; and on suspected asbestos, clean only what can be reached without cutting, lifting or moving anything, cordon, and arrange sampling by a competent asbestos assessor before anything is cut, drilled, lifted, moved or removed.
     - _Why it is open:_ CARSI practice wording added for the 4-hour depth pass; no AU or NZ regulator source was opened that states it. The SME confirms it from field experience.
 
 ## M3 · Selecting, fitting and removing PPE

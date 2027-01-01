@@ -8,8 +8,8 @@ Job address: ______________________   Date: ____/____/______   Technician: _____
 
 - [ ] Where is the job (state, territory or New Zealand), and which regulator covers it?
 - [ ] Year the building was built, and any known renovation years.
-- [ ] What will the work disturb: linings, floors, ceilings, paint, soil, sewage?
-- [ ] Are the power, water and gas safe or isolated?
+- [ ] What will the work disturb: linings, floors, ceilings, paint, soil, sewage? Old material is assessed for asbestos before anything is cut, lifted or removed.
+- [ ] Are the power (solar and batteries too), water and gas safe or isolated, and who confirmed it? If the building is wet, nobody goes in until a licensed electrician has confirmed the power is isolated.
 - [ ] Is there any space a person would have to crawl or climb into?
 - [ ] Who is on site: workers, other trades, residents, children, pets?
 - [ ] Who do you call if something goes wrong: supervisor, 000 (Australia) or 111 (New Zealand)?

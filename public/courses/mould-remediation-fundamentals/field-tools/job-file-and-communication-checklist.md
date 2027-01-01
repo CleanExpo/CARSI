@@ -23,7 +23,7 @@
 - [ ] Drying log (°C, %RH, g/kg) and material readings vs reference
 - [ ] Verification (before the containment came down)
 - [ ] Communication log and approvals (below)
-- [ ] Quotes and invoices in AUD with 10% GST shown
+- [ ] Quotes and invoices in AUD with 10% GST shown (New Zealand: NZD with 15% GST)
 
 ## 3. "Not recorded" register (honest gaps — never invent readings)
 
@@ -37,10 +37,10 @@
 | --- | --- | --- | --- | --- |
 | | | | | |
 
-No health advice: anyone unwell or worried is referred to their GP (000 in an emergency). No "safe level" promised — there is no exposure limit or health guideline value for mould (enHealth).
+No health advice: anyone unwell or worried is referred to their GP, or in New Zealand their doctor or Healthline 0800 611 116 (emergency: 000 in Australia, 111 in New Zealand). No "safe level" promised — there is no exposure limit or health guideline value for mould (enHealth).
 
 ## 5. Approvals register (scope and variations, in writing before the work)
 
-| Date | Change | Area (m²) | Price ex GST | GST | Total inc GST (AUD) | Approved by |
+| Date | Change | Area (m²) | Price ex GST | GST | Total inc GST (AUD or NZD) | Approved by |
 | --- | --- | --- | --- | --- | --- | --- |
 | | | | | | | |

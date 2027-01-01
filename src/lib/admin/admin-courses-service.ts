@@ -11,6 +11,7 @@ import type { CurriculumModule } from '@/lib/server/ai-course-curriculum';
 import { isCecExcludedSlug } from '@/lib/seed/cec-professional-assignments';
 import { getCecApproval } from '@/lib/seed/cec-approvals';
 import { resolveLmsCourseCecHours } from '@/lib/server/course-cec-hours';
+import { isCreditHeld } from '@/lib/seed/credit-hold';
 import { formatLmsCourseDurationHoursLabel } from '@/lib/server/course-duration-hours';
 import {
   courseWithCurriculum,
@@ -18,7 +19,7 @@ import {
   ensureCatalogInstructor,
   type CourseWithCurriculum,
 } from '@/lib/server/course-catalog-sync';
-import { writeQuizQuestions } from '@/lib/lms/quiz-explanation-carry';
+import { writeOwnedQuiz, writeQuizQuestions } from '@/lib/lms/quiz-explanation-carry';
 import {
   CoursePublishBlockedError,
   courseContentSha256,
@@ -384,17 +385,15 @@ export async function writeModuleQuiz(
   const quizId = quiz.id ?? existingQuizId ?? randomUUID();
   // Defaults apply only to a new quiz. An existing quiz keeps any setting the save leaves out:
   // its title, pass mark and attempt limit are part of the lesson's content version.
-  await tx.lmsQuiz.upsert({
-    where: { id: quizId },
+  await writeOwnedQuiz(tx, {
+    id: quizId,
+    courseId,
     create: {
-      id: quizId,
-      courseId,
       title: quiz.title ?? `${moduleTitle} — Knowledge check`,
       passPercentage: quiz.passPercentage ?? 80,
       attemptsAllowed: quiz.attemptsAllowed ?? 3,
     },
     update: {
-      courseId,
       ...(quiz.title !== undefined ? { title: quiz.title } : {}),
       ...(quiz.passPercentage !== undefined ? { passPercentage: quiz.passPercentage } : {}),
       ...(quiz.attemptsAllowed !== undefined ? { attemptsAllowed: quiz.attemptsAllowed } : {}),
@@ -597,8 +596,9 @@ export function courseToAdminDto(course: CourseWithCurriculum) {
     iicrcDiscipline: course.iicrcDiscipline,
     level: course.level,
     category: course.category,
-    resolvedCecHours: resolved != null ? String(resolved) : null,
+    resolvedCecHours: resolved != null && !isCreditHeld(course.slug) ? String(resolved) : null,
     cecMissing: !isCecExcludedSlug(course.slug) && resolved == null,
+    cecOnHold: isCreditHeld(course.slug),
     cecExcluded: isCecExcludedSlug(course.slug),
     resolvedDurationHours: resolvedDuration,
     durationMissing: resolvedDuration == null,
@@ -778,8 +778,9 @@ export async function adminListCourses(options: AdminListCoursesOptions = {}) {
       iicrcDiscipline: c.iicrcDiscipline,
       cecHours: c.cecHours != null ? String(c.cecHours) : null,
       durationHours: c.durationHours != null ? String(c.durationHours) : null,
-      resolvedCecHours: resolved != null ? String(resolved) : null,
+      resolvedCecHours: resolved != null && !isCreditHeld(c.slug) ? String(resolved) : null,
       cecMissing: !isCecExcludedSlug(c.slug) && resolved == null,
+      cecOnHold: isCreditHeld(c.slug),
       cecExcluded: isCecExcludedSlug(c.slug),
       resolvedDurationHours: resolvedDuration,
       durationMissing: resolvedDuration == null,
@@ -962,7 +963,9 @@ export async function adminCreateCourse(
           m.title,
           m.textContent,
           m.videoUrl,
-          m.quiz,
+          // A new course owns no quiz yet: an id sent with it belongs to the course it was copied
+          // from, so the copy gets its own.
+          m.quiz && { ...m.quiz, id: undefined },
           [],
           i === 0
         );

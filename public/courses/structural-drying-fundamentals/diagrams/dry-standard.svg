@@ -40,7 +40,8 @@
 <rect x="282.66666666666663" y="194" width="234.66666666666666" height="103" rx="10" fill="url(#gCard)" stroke="#52606d" stroke-width="2" filter="url(#sh)"/>
 <text x="298.66666666666663" y="218" font-size="14" font-weight="700" fill="#1f2933">Same meter</text>
 <text x="298.66666666666663" y="237" font-size="12" fill="#1f2933">Pin or pinless, the one used on</text>
-<text x="298.66666666666663" y="254" font-size="12" fill="#1f2933">day one.</text>
+<text x="298.66666666666663" y="254" font-size="12" fill="#1f2933">day one. No pins until the</text>
+<text x="298.66666666666663" y="271" font-size="12" fill="#1f2933">asbestos result is clear.</text>
 <rect x="541.3333333333333" y="194" width="234.66666666666666" height="103" rx="10" fill="url(#gCard)" stroke="#52606d" stroke-width="2" filter="url(#sh)"/>
 <text x="557.3333333333333" y="218" font-size="14" font-weight="700" fill="#1f2933">Same scale</text>
 <text x="557.3333333333333" y="237" font-size="12" fill="#1f2933">Relative numbers compare only</text>

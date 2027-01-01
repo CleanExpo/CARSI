@@ -1,0 +1,479 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-hvac-systems-and-drying-strategies",
+  "disclaimer": "Educational assessment. This is a CARSI course, written as original Australian training.",
+  "note": "Draft. Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "c860ac09-4d9f-5523-923b-3cb43c479462",
+      "lessonTitle": "Module 1 check",
+      "title": "Introduction to HVAC Systems and Drying Strategies — Module 1 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Which part of a ducted system does room air enter first?",
+          "options": [
+            "The return grille",
+            "The supply vents",
+            "The drain pan",
+            "The outdoor unit"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Trace the air through the building",
+          "explanation": "Room air goes in at the return grille. It leaves again at the supply vents."
+        },
+        {
+          "questionText": "A system moves 500 L/s through a house of 300 m³. How many times an hour does the house air pass through it?",
+          "options": [
+            "About 1.7 times",
+            "About 60 times",
+            "About 6 times",
+            "About 0.6 times"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Trace the air through the building",
+          "explanation": "500 × 3.6 = 1,800 m³/h. 1,800 ÷ 300 = 6."
+        },
+        {
+          "questionText": "Damp under a wall unit grows on nights when it cools, and never after rain. What does the pattern suggest?",
+          "options": [
+            "A leaking roof above the unit",
+            "A drain pan or drain fault",
+            "A burst water supply pipe nearby",
+            "A cracked wall letting rain through"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Find where the system makes and drains water",
+          "explanation": "The damp follows running hours, so the unit or its drain is the lead. The mechanic confirms it."
+        },
+        {
+          "questionText": "You suspect a blocked condensate drain. The controller, the unit, the wiring and the floor are all dry. What do you do?",
+          "options": [
+            "Remove the cover, clear the drain",
+            "Switch off, record, call the mechanic",
+            "Tip water through to test it",
+            "Leave it running until someone arrives"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Find where the system makes and drains water",
+          "explanation": "When the controller, the unit, the wiring and the floor are all dry, technicians switch off at the controller, record and refer. If any is wet, or you are not sure, keep clear and call the electrician. The pan sits among live parts, a fan and refrigerant pipes."
+        }
+      ]
+    },
+    {
+      "quizId": "c1c865c6-5782-51f4-adc5-02f3993a1a26",
+      "lessonTitle": "Module 2 check",
+      "title": "Introduction to HVAC Systems and Drying Strategies — Module 2 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "The insulation around a flexible duct has been soaked by flood water. What should you expect?",
+          "options": [
+            "The fan will dry it overnight",
+            "Disinfectant spray will fully restore it",
+            "The outer wrap still protects it",
+            "The insulation will need full replacement"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Judge what water has done to ducts and insulation",
+          "explanation": "The US EPA says wet duct insulation cannot be effectively cleaned and should be removed and replaced. The mechanic confirms and does the work."
+        },
+        {
+          "questionText": "A 200 mm duct holds about 31 L for each metre when full. A 5 m length is half full. About what does the water weigh?",
+          "options": [
+            "About 155 kg",
+            "About 16 kg",
+            "About 78 kg",
+            "About 31 kg"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Judge what water has done to ducts and insulation",
+          "explanation": "31 × 5 = 155 L full. Half is about 78 L, and a litre weighs about 1 kg."
+        },
+        {
+          "questionText": "Your controller shows OFF. The mechanic has arrived to work on the indoor unit. What is still needed?",
+          "options": [
+            "A licensed electrician isolates the unit",
+            "A second press of the button",
+            "A warning sign on the door",
+            "A sealed vent in each room"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Stop the system spreading the problem",
+          "explanation": "Off at the controller stops the system. It does not make it electrically safe."
+        },
+        {
+          "questionText": "The ceiling is sound, old coatings have been assessed for asbestos and your respirator is on. In what order do you deal with the vents of a mouldy work area?",
+          "options": [
+            "Seal return, then supply, then fan off",
+            "Seal supply, then fan off, then return",
+            "Fan on, then seal supply, then return",
+            "Fan off, then seal return, then supply"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Stop the system spreading the problem",
+          "explanation": "The fan is stopped first. Then the return is sealed, followed by each supply vent."
+        }
+      ]
+    },
+    {
+      "quizId": "6cfca730-25c9-5da4-97ef-4fdf76f3fc8a",
+      "lessonTitle": "Module 3 check",
+      "title": "Introduction to HVAC Systems and Drying Strategies — Module 3 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Air is cooled from 24 °C to 20 °C and no water is removed. What happens to its relative humidity?",
+          "options": [
+            "It falls, because cooling removes the water",
+            "It rises, though the water is unchanged",
+            "It stays level, because nothing was added",
+            "It drops to zero at the coil"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Decide whether the building's air conditioning should run",
+          "explanation": "Relative humidity depends on temperature. The same water in cooler air gives a higher percentage."
+        },
+        {
+          "questionText": "The electrician has cleared a ducted system. Nobody has inspected the ducts. The owner wants it on. What do you do?",
+          "options": [
+            "Leave it off until the mechanic replies",
+            "Run it on fan only for today",
+            "Run it with every window wide open",
+            "Run it for one hour and check"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Decide whether the building's air conditioning should run",
+          "explanation": "All four answers must be yes. An unknown air path counts as a no."
+        },
+        {
+          "questionText": "Where does the humidity sensor go in a closed drying room?",
+          "options": [
+            "Directly under the nearest supply vent",
+            "In front of the dehumidifier's outlet",
+            "Beside the door, moved each morning",
+            "Mid-room, chest height, same place daily"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Set up drying around vents, sensors and power",
+          "explanation": "Air near vents, doors and machines may not represent the room. A fixed spot makes the trend fair."
+        },
+        {
+          "questionText": "The rating plates say 6.2 A for a dehumidifier and 1.6 A for each of two air movers. Your limit is 8 A a circuit. Do they fit on one?",
+          "options": [
+            "Yes, they need 7.8 A",
+            "Yes, they need 6.2 A",
+            "No, they need 9.4 A",
+            "No, they need 12.4 A"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Set up drying around vents, sensors and power",
+          "explanation": "6.2 + (2 × 1.6) = 9.4 A, which is over the 8 A working margin. Use the plate amps, because motors draw more than watts ÷ 230."
+        }
+      ]
+    },
+    {
+      "quizId": "3e9f3764-e111-57ed-8a2d-3a20d6704d65",
+      "lessonTitle": "Module 4 check",
+      "title": "Introduction to HVAC Systems and Drying Strategies — Module 4 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "A client asks you to spray disinfectant through a sealed return grille after a sewage overflow. What do you say?",
+          "options": [
+            "Yes, provided the fan is off",
+            "Yes, provided the filter comes out",
+            "No, unless the spray is light",
+            "No, that part is the mechanic's"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Clean the room and leave the system shut",
+          "explanation": "Your work stops at the outer edge of the grille. Spraying wets what is behind and cleans nothing you can check."
+        },
+        {
+          "questionText": "Which step comes straight before disinfecting a hard floor?",
+          "options": [
+            "Starting the air movers early",
+            "Removing the vent seals carefully",
+            "Detergent wash, then clean rinse",
+            "Blasting with a pressure washer"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Clean the room and leave the system shut",
+          "explanation": "Surfaces are washed and rinsed first, so products do not mix. Then they are disinfected, with fresh air coming in. High-pressure hoses spread contaminants into the air."
+        },
+        {
+          "questionText": "What should you ask an air conditioning mechanic in New Zealand for?",
+          "options": [
+            "Their Australian refrigerant licence number",
+            "Their trade qualification and experience",
+            "Their council permit for drying",
+            "Their asbestos removal licence class"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Brief the mechanic and check the cleaning record",
+          "explanation": "The ARC licence is Australian. In New Zealand, ask for the qualification, experience and who does the electrical part."
+        },
+        {
+          "questionText": "The mechanic's record covers the coil, fan and ducts, but not the drain pan. What next?",
+          "options": [
+            "Open the unit and check it",
+            "Assume it was done and reopen",
+            "Ask, and keep the seals on",
+            "Copy it in from the invoice"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Brief the mechanic and check the cleaning record",
+          "explanation": "A gap goes back to the mechanic as a question. You do not open the unit or fill in the record."
+        }
+      ]
+    },
+    {
+      "quizId": "ff031555-cb64-5d27-8050-910ae1f9be07",
+      "lessonTitle": "Module 5 check",
+      "title": "Introduction to HVAC Systems and Drying Strategies — Module 5 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Who decides how to repair a wet joist that carries an indoor unit?",
+          "options": [
+            "The air conditioning mechanic",
+            "A builder or engineer",
+            "The senior restoration technician",
+            "The plasterer closing up"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Plan the rebuild with the right trades",
+          "explanation": "Structure belongs to the builder or engineer. The mechanic deals with the unit."
+        },
+        {
+          "questionText": "In Queensland the wall frame reads 13, 14, 18 and 15%. Your job limit is below 16%. May the wall close?",
+          "options": [
+            "Yes, the average passes comfortably",
+            "Yes, most points now pass",
+            "No, one point still fails",
+            "No, every point still fails"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Plan the rebuild with the right trades",
+          "explanation": "Every point must pass. The 18% point fails, whatever the average says."
+        },
+        {
+          "questionText": "When do the vent seals come off?",
+          "options": [
+            "When the mechanic is ready to start",
+            "When the plasterer has finished the ceiling",
+            "When the whole room first looks clean",
+            "When the last dehumidifier is switched off"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Restart, reopen and hand over",
+          "explanation": "Seals stay on until the record is complete and the mechanic is there to run the first start."
+        },
+        {
+          "questionText": "The room's dew point is 17 °C. The mechanic reads a vent face at 14 °C. What does that mean?",
+          "options": [
+            "The room air is too dry",
+            "The drain must now be blocked",
+            "The vent face is safely warm",
+            "Water may form on the vent"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Restart, reopen and hand over",
+          "explanation": "The face is 3 °C below the dew point, so condensation can form and drip."
+        }
+      ]
+    },
+    {
+      "quizId": "ea114fde-6921-5506-9239-7ebcca866e1c",
+      "lessonTitle": "Final knowledge check",
+      "title": "Introduction to HVAC Systems and Drying Strategies — Final knowledge check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "You reach a flooded house in Wagga Wagga. The mains is off, and there are solar panels and a battery. The controller is across a wet floor. What do you do?",
+          "options": [
+            "Cross in rubber boots, switch off",
+            "Press it using a dry broom",
+            "Wait until the electrician has finished",
+            "Ask the owner to cross instead"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Trace the air through the building",
+          "explanation": "Solar and batteries can stay live with the mains off. Nobody crosses a wet floor until a licensed electrician has isolated and confirmed."
+        },
+        {
+          "questionText": "A shop in Alice Springs has an evaporative cooler. You are about to run two dehumidifiers. What happens to the cooler?",
+          "options": [
+            "It runs with them all day",
+            "It stays off while they run",
+            "It runs at night on low",
+            "It runs with vents half shut"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Decide whether the building's air conditioning should run",
+          "explanation": "The cooler brings in outside air through wet pads. That works against a closed room with dehumidifiers."
+        },
+        {
+          "questionText": "A bucket under a wall unit caught 3 L over 6 running hours. The ceiling is dry and it has not rained. What do you write?",
+          "options": [
+            "Confirmed roof leak, 0.5 L an hour",
+            "Likely drainage fault, 2 L an hour",
+            "Confirmed water pipe leak, 18 L hourly",
+            "Likely drainage fault, 0.5 L an hour"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Find where the system makes and drains water",
+          "explanation": "3 ÷ 6 = 0.5 L an hour. The pattern fits a drainage fault, but it is a lead until the mechanic confirms it."
+        },
+        {
+          "questionText": "Creek water stopped below the floor of a house in Whanganui. The rooms are dry, but one floor vent smells of sewage. What goes in the scope?",
+          "options": [
+            "Technician to crawl under today",
+            "Mechanic to inspect the ducts",
+            "Fan to clear the smell",
+            "Deodoriser to treat every vent"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Judge what water has done to ducts and insulation",
+          "explanation": "The smell suggests water reached the duct. The system stays off and the mechanic inspects once the space is cleared for entry."
+        },
+        {
+          "questionText": "A grille measures 500 mm × 300 mm. You allow 75 mm of overlap on every side. What size do you cut the plastic?",
+          "options": [
+            "650 mm × 450 mm",
+            "575 mm × 375 mm",
+            "500 mm × 300 mm",
+            "800 mm × 600 mm"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Stop the system spreading the problem",
+          "explanation": "Add 75 mm at both ends of each side: 500 + 150 = 650, and 300 + 150 = 450."
+        },
+        {
+          "questionText": "You switched a system off at 10 am. At 5 pm the fan starts by itself. What was missed?",
+          "options": [
+            "The timer or the app schedule",
+            "The tape around the supply vents",
+            "The filter behind the return grille",
+            "The label on the outdoor unit"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Stop the system spreading the problem",
+          "explanation": "Timers and app schedules can restart a system. Cancel them when you switch off."
+        },
+        {
+          "questionText": "It is winter in Invercargill. A bedroom is wet and cold. A wall heat pump in a clean, dry lounge has written clearance from both trades. How can it be used?",
+          "options": [
+            "For cooling the bedroom to remove water",
+            "For gentle warmth towards about 20 °C",
+            "For blowing directly on the wet wall",
+            "For running with the bedroom window open"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Decide whether the building's air conditioning should run",
+          "explanation": "It passes the four questions, and gentle warmth is a drying reason. BRANZ gives about 20 °C as a useful level."
+        },
+        {
+          "questionText": "Vapour pressure in a closed room reads 15.0, 12.8 and then 14.9 hPa. A new gap shows in the plastic over a ceiling vent. The ceiling is sound and no mould shows. What is your first move?",
+          "options": [
+            "Add two more machines straight away",
+            "Move the sensor under the vent",
+            "Record the room as nearly dry",
+            "Reseal the vent and keep logging"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Set up drying around vents, sensors and power",
+          "explanation": "The rise has a likely cause you can fix. Seal the vent, then see whether the trend resumes."
+        },
+        {
+          "questionText": "Sewage has crossed a tiled floor and touched a low return grille. The crew has washed and disinfected the floor. What happens to the plastic over the grille?",
+          "options": [
+            "Wipe it and leave it on",
+            "Remove it and spray the filter",
+            "Remove it and run the fan",
+            "Cut it open for air flow"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Clean the room and leave the system shut",
+          "explanation": "The room comes first, then the system, then the seals. The return is contaminated and waits for the mechanic."
+        },
+        {
+          "questionText": "A Brisbane contractor offers to replace the coil and refrigerant pipes in a wet unit. What do you ask to see?",
+          "options": [
+            "General building contractor licence",
+            "Commercial carpet cleaning certificate",
+            "Class A asbestos licence",
+            "Current refrigerant handling licence"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Brief the mechanic and check the cleaning record",
+          "explanation": "In Australia a person who handles refrigerant or works on that equipment must hold a refrigerant handling licence."
+        },
+        {
+          "questionText": "The ceiling frame is dry and the builder is ready. The mechanic says the duct is finished but has sent no photo. What do you do?",
+          "options": [
+            "Close it and collect photos later",
+            "Hold the ceiling until it arrives",
+            "Climb up and photograph it yourself",
+            "Close it but leave one hole"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Plan the rebuild with the right trades",
+          "explanation": "Photos of the finished ducts are part of the hold point. Once the ceiling is closed, nobody can check."
+        },
+        {
+          "questionText": "A property manager asks for a letter saying the ducts are mould free. What can you honestly give?",
+          "options": [
+            "A letter of clearance",
+            "A photo of vents",
+            "The mechanic's dated record",
+            "A promise to return"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Restart, reopen and hand over",
+          "explanation": "You did not open the system, so you report what was recorded, by whom and when."
+        }
+      ]
+    }
+  ]
+}

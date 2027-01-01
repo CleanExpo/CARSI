@@ -44,9 +44,9 @@
 <text x="612.0" y="298" font-size="12" fill="#52606d">Then pick one:</text>
 <rect x="404.0" y="218" width="176.0" height="98" rx="10" fill="url(#gGreen)" stroke="#0b6e4f" stroke-width="2" filter="url(#sh)"/>
 <text x="416.0" y="244" font-size="14" font-weight="700" fill="#1f2933">Restore</text>
-<text x="416.0" y="266" font-size="12" fill="#52606d">If all defects</text>
-<text x="416.0" y="282" font-size="12" fill="#52606d">sand out within</text>
-<text x="416.0" y="298" font-size="12" fill="#52606d">tongue/wear layer</text>
+<text x="416.0" y="266" font-size="12" fill="#52606d">If defects sand out</text>
+<text x="416.0" y="282" font-size="12" fill="#52606d">and asbestos, lead</text>
+<text x="416.0" y="298" font-size="12" fill="#52606d">results are clear</text>
 <rect x="208.0" y="218" width="176.0" height="98" rx="10" fill="url(#gWarn)" stroke="#b54708" stroke-width="2" filter="url(#sh)"/>
 <text x="220.0" y="244" font-size="14" font-weight="700" fill="#1f2933">Part-replace</text>
 <text x="220.0" y="266" font-size="12" fill="#52606d">If damage is local</text>

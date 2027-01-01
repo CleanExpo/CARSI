@@ -97,7 +97,7 @@
 <text x="514" y="234" font-size="12" fill="#52606d">in the ceiling insulation</text>
 <rect x="500" y="270" width="276" height="86" rx="10" fill="url(#gRed)" stroke="#b42318" stroke-width="2" filter="url(#sh)"/>
 <text x="514" y="296" font-size="14" font-weight="700" fill="#1f2933">1.9 °C below dew point</text>
-<text x="514" y="318" font-size="12" fill="#52606d">water forms every cold night,</text>
+<text x="514" y="318" font-size="12" fill="#52606d">water forms on nights like this,</text>
 <text x="514" y="334" font-size="12" fill="#52606d">and mould follows</text>
 <path d="M500,200 L348,158" stroke="#1f5f8b" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/>
 <circle cx="346" cy="157" r="3" fill="#1f5f8b"/>

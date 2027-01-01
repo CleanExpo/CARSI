@@ -9,7 +9,7 @@
 - **Proposed slug:** `commercial-floor-care-schools-childcare`
 - **Working title:** Commercial Floor Care for Schools & Childcare Contracts
 - **Domain:** Commercial cleaning (floor care) — carpet, tile & grout, vinyl strip & seal, pressure washing.
-- **IICRC discipline:** Not a core restoration discipline. Closest certification is **CCT (Carpet Cleaning Technician)** for the carpet module; the rest is general commercial floor care + WHS/contract practice. **CEC relevance: low/none** — position as professional development & contract-readiness, **not** as an IICRC CEC Accredited course (it is not IICRC CEC accredited; no overclaiming).
+- **IICRC discipline:** Not a core restoration discipline. Closest certification is **CCT (Carpet Cleaning Technician)** for the carpet module; the rest is general commercial floor care + WHS/contract practice. **CEC relevance: low/none** — position as professional development & contract-readiness. It is not approved for IICRC CECs, and the course carries no IICRC content.
 - **Duplication check:** No existing CARSI course covers commercial floor care, schools, or childcare (the catalogue is restoration/air-quality/drying). Clear differentiator — no duplicate.
 
 ## Learner frame
@@ -84,10 +84,10 @@ Source: `data/seed/ccw-products.json` (250 products; 116 with SDS). **76 product
 
 **Vinyl strip & seal (complete Actichem system, all SDS):**
 - `Actichem Instastrip` (SDS AP400) · `Actichem Power Strip` (SDS AP404) — strippers (alkaline/caustic → Topic 7.2)
-- `Actichem Pre-Seal / Preseal Pro` (SDS AP171) — neutralise/prep
+- `Actichem Pre-Seal / Preseal Pro` (SDS AP171) — alkaline penetrating pre-sealer for stone and porous tile; NOT a neutraliser, not for vinyl
 - `Actichem Instaseal` (SDS AP420) — sealer
 - `Actichem Instagloss` (SDS AP422) — finish/gloss
-- `Actichem Defender SV` (SDS AP672), `Granite Polish` (AP183)
+- `Actichem Defender SV` (SDS AP672): Class 3 flammable water repellent for porous stone, NOT a cleaner. `Granite Polish` (AP183)
 
 **Carpet — prespray & extraction (SDS):** `Actichem Clean Force` (AP453), `Extracta Pro` (AP457), `Colloidal Boost` (AP475), `Foamex Liquid/Powder` (AP435/AP436), `Oxyboost Plus` (AP446); `Hydramaster Release w/ Oxybreak`, `Rinse Free`, `SoilBreak Enzyme`; `Bridgepoint`, `Prochem`.
 **Carpet — spotters (SDS):** `Actichem Brownaway` (AP494), `Bust` (AP496), `Conquer`/`Conquer O2` (AP462/AP478), `GumGone` (AP483); `VacAway Red Vanish`; `Bridgepoint Avenge Pro / Gel Break / T-Rust`.

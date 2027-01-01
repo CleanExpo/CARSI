@@ -15,14 +15,14 @@
 ## Stall diagnosis — change one thing
 
 - Air g/kg not falling → dehumidification short or outside air entering: check depression, seal the zone, add dehumidification. **Not** more air movers.
-- Air dry, material static → bound or covered water: add heat, focus airflow, or open it up (asbestos check first).
+- Air dry, material static → bound or covered water: add heat, focus airflow, or, once the asbestos check is clear and cables and pipes are found and isolated, open it up.
 - Surface below dew point → condensation: lower g/kg or warm the surface.
 
-## If someone is hurt
+## If someone is hurt: get emergency help first
 
 - New Zealand: notify WorkSafe as soon as possible after a notifiable event; a death is reported immediately on 0800 030 040.
 - Australia: follow your state or territory WHS regulator's notification process.
-- Poisons: Australia 13 11 26 · New Zealand 0800 764 766. Safety data sheets on site for every chemical used (required in New Zealand under the hazardous-substances rules).
+- Poisons: Australia 13 11 26 · New Zealand 0800 764 766. Safety data sheets on site for every hazardous chemical used (required in Australia and in New Zealand).
 
 ## Completion — the drying file
 
@@ -35,7 +35,7 @@
 - [ ] Dated photos
 - [ ] **Final readings: every mapped point at its reference**
 - [ ] Plain-English owner summary: what was wet, what was done, how dryness was proved
-- [ ] Invoice in local currency with GST shown (Australia: GST 10 %)
+- [ ] Invoice in local currency with GST shown (GST: Australia 10 %, New Zealand 15 %)
 
 Consumers are protected in both countries: services carried out with due care and skill (Australian Consumer Law) and with reasonable care and skill (Consumer Guarantees Act 1993, New Zealand). The file is how you show it.
 

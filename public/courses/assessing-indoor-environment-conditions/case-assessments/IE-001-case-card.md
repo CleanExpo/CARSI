@@ -25,7 +25,7 @@ done?*
 | Moisture meter (relative scale) | 38 corner, 12 reference | Corner vs internal hallway wall |
 | Weather | No rain for 5 days | Bureau of Meteorology |
 | Roof space (seen from the manhole) | Insulation pulled back at the eave above the corner | — |
-| Shower test | No change on the west wall after 10 minutes | — |
+| Shower test | No change on the west wall after a licensed plumber ran the shower for 10 minutes | — |
 
 ## Your tasks
 

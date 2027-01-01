@@ -48,16 +48,16 @@
           "explanation": "WorkSafe NZ advises that a home built before 1 January 2000 may contain asbestos, including in vinyl backing."
         },
         {
-          "questionText": "Of spotted gum, blackbutt, jarrah, brush box and Tasmanian oak, which has the lowest seasoned density?",
+          "questionText": "Water covers a lounge floor near the power points. What comes first?",
           "options": [
-            "Spotted gum",
-            "Brush box",
-            "Coastal blackbutt",
-            "Tasmanian oak"
+            "Unplug the wet appliances yourself",
+            "Reset the tripped safety switch",
+            "Wear rubber boots and enter",
+            "Licensed electrician isolates and confirms"
           ],
           "correctIndex": 3,
           "points": 1,
-          "explanation": "Business Queensland gives Tasmanian oak 675 to 770 kg/m3 at 12% MC, the lowest of the five; mountain ash, one of its three species, has the highest shrinkage from green."
+          "explanation": "Nobody steps onto a wet floor near power until a licensed electrician has isolated it and confirmed it is off. Boots do not make it safe, and a wet switchboard is not yours to touch. Ask about solar and batteries too: they can stay live with the mains off."
         },
         {
           "questionText": "A 130 mm blackbutt board rises from 11% to 17% MC. About how much does it swell?",
@@ -149,7 +149,7 @@
             "In-service moisture varies by location",
             "Meters cannot read below 10%",
             "Coatings need wetter timber underneath",
-            "Insurers always set own goals"
+            "Insurers choose their own goals"
           ],
           "correctIndex": 0,
           "points": 1,
@@ -168,7 +168,7 @@
           "explanation": "44 m x 6,000 mm2 per metre of wall = 264,000 mm2, under NCC 2022 Housing Provisions Table 6.2.1a."
         },
         {
-          "questionText": "You find mud leads on a pier while lifting a damaged board. What do you do?",
+          "questionText": "The power, entry and asbestos checks are done. Lifting a damaged board, you find mud leads on a pier. What do you do?",
           "options": [
             "Break the leads, keep drying",
             "Stop there, record and notify",

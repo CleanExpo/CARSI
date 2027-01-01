@@ -12,7 +12,8 @@ Job address: ______________________   Date: ____/____/______   Technician: _____
 - [ ] First aid kit checked and restocked today; eyewash and spill kit added for chemical or biohazard work.
 - [ ] Who calls 000 (Australia) or 111 (New Zealand), and what to say.
 - [ ] Assembly point and head count method.
-- [ ] Specific procedures for this job's hazards; rescue plan before any confined-space entry.
-- [ ] Check-in time with the office for remote or lone work.
+- [ ] Plan explained to every worker and tested by walking through it with the crew (date, and when it will be tested again).
+- [ ] Specific procedures for this job's hazards; rescue plan before any confined-space entry, with a trained standby person outside. The standby person does not go in to attempt a rescue.
+- [ ] Check-in time with the office for remote or lone work, and a way to call when mobile coverage fails. Nobody works alone in a flooded or underfloor space.
 
 Notes:

@@ -13,8 +13,8 @@
 
 ## If it happens: wash, report, get assessed
 
-1. **Needlestick or cut:** wash with soap and water for **at least 30 seconds**. Do **not** squeeze the wound.
-2. **Eyes:** irrigate well with clean water or saline. **Mouth:** spit out and rinse with water.
+1. **Needlestick or cut:** wash with soap and water for **at least 30 seconds**. Do **not** squeeze or rub the wound, or put a surface disinfectant in it. No water: use a waterless hand cleanser or a skin antiseptic. Cover it with a clean dressing.
+2. **Eyes:** take out contact lenses and irrigate with clean water or saline for at least 30 seconds, eyes open. **Mouth:** spit out and rinse with water.
 3. **Clothing:** remove contaminated clothing.
 4. **Report** to your supervisor now: time, task, what happened.
 5. **Go straight to a doctor or emergency department.** If HIV PEP is recommended it should start as soon as possible and **within 72 hours**.
@@ -25,7 +25,7 @@
 
 ## Is it notifiable? (supervisor)
 
-- **Australia (model WHS):** notify the regulator **immediately** if the worker needs medical treatment within 48 hours of the exposure, or an infection follows. **NSW test:** HIV PEP, or hepatitis B vaccine plus immunoglobulin for a non-immune worker, within 48 hours. Preserve the site, but help the worker and make the site safe. **Victoria:** check WorkSafe Victoria's rules.
+- **Australia (model WHS):** notify the regulator **immediately** if the worker needs medical treatment within 48 hours of the exposure, or an infection follows. **NSW test:** HIV PEP, or hepatitis B vaccine plus immunoglobulin for a non-immune worker, within 48 hours. Preserve the site, but help the worker and make the site safe. Keep the record for at least 5 years. **Victoria:** check WorkSafe Victoria's rules.
 - **New Zealand (HSWA s 23, s 56):** notify WorkSafe **as soon as possible** if medical treatment is needed within 48 hours of exposure to a substance, or a serious infection follows. Keep the record for at least 5 years.
 
 | Treatment given within 48 h? | Regulator notified (time) | Reference number |

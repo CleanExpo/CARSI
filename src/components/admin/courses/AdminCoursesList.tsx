@@ -863,9 +863,11 @@ export function AdminCoursesList() {
                       ? 'n/a'
                       : c.cecMissing
                         ? 'Missing'
-                        : c.resolvedCecHours
-                          ? `${c.resolvedCecHours} h`
-                          : '—'}
+                        : c.cecOnHold
+                          ? 'On hold'
+                          : c.resolvedCecHours
+                            ? `${c.resolvedCecHours} h`
+                            : '—'}
                   </td>
                   <td className="px-3 py-3 text-white/50">{formatAdminDate(c.updatedAt)}</td>
                   <td className="px-3 py-3 text-right" onClick={(e) => e.stopPropagation()}>
@@ -925,6 +927,10 @@ export function AdminCoursesList() {
                 {c.cecMissing ? (
                   <span className="absolute bottom-2 left-2 z-20 rounded-md border border-amber-500/40 bg-amber-500/20 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-amber-100 uppercase">
                     CEC missing
+                  </span>
+                ) : c.cecOnHold ? (
+                  <span className="absolute bottom-2 left-2 z-20 rounded-md border border-amber-500/40 bg-amber-500/20 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-amber-100 uppercase">
+                    Credit on hold
                   </span>
                 ) : null}
                 <label

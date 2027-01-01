@@ -11,12 +11,16 @@ Contain → Remove → Clean and disinfect → **Verify clean** → Dry → **Ve
 
 ## Drying power budget (230 V, 10 A circuits)
 
-| Circuit | Equipment | Current (A) each | Total (A) — must stay under 10 A |
-| --- | --- | --- | --- |
-| A | | | |
-| B | | | |
+| Circuit | Outlet | Equipment | Current (A) each | Outlet total (A), no more than 10 A | Circuit total (A) |
+| --- | --- | --- | --- | --- | --- |
+| A | | | | | |
+| B | | | | | |
 
-Power (W) = 230 V x total A. Every lead tested and tagged and on an RCD.
+- **Outlet, plug, lead, power board:** never more than 10 A through any one that is rated 10 A. A bigger circuit does not change this. The lowest-rated part sets the limit.
+- **Circuit:** no more than 10 A in total, unless an electrician has confirmed a higher rating.
+- **Example:** 4.5 + 4.5 + 2.5 = 11.5 A is too much for one 10 A outlet, even on a 16 A circuit. Split it: 7.0 A on circuit A, 4.5 A on circuit B.
+
+Load (VA) = 230 V x total A. This is not watts. Every lead tested and tagged and on an RCD.
 
 ## Verify clean
 
@@ -41,4 +45,4 @@ Power (W) = 230 V x total A. Every lead tested and tagged and on an RCD.
 - [ ] 7 Drying readings
 - [ ] 8 Clearance and signed handover
 
-**Invoice:** AUD, GST shown (Australia 10 %). Services carried out with due care and skill (AU, ACL) / reasonable care and skill (NZ, Consumer Guarantees Act).
+**Invoice:** Australian job: AUD, GST shown at 10 %. New Zealand job: NZ GST shown at 15 %, currency stated. Services carried out with due care and skill (AU, ACL) / reasonable care and skill (NZ, Consumer Guarantees Act).

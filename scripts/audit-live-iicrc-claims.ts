@@ -6,8 +6,8 @@
  *   1. Banned-pattern hits (the same rule set as the course-kit scanner /
  *      check-iicrc-terminology guard — src/lib/course-kit/iicrc-phrases.ts), and
  *   2. A numeric-CEC census: every page displaying a specific CEC-hour claim, which is
- *      only legitimate for a course with a recorded approval in
- *      data/seed/cec-approvals.json (the SSOT).
+ *      only legitimate on that course's own page, while an approval in
+ *      data/seed/cec-approvals.json (the SSOT) is in force for the text it shows.
  *
  * Read-only (GET requests against the public site). Exit code 1 when banned patterns are
  * found OR a numeric CEC claim appears for a slug without a registry approval.
@@ -17,7 +17,7 @@
  *   npx tsx scripts/audit-live-iicrc-claims.ts --courses-only  # only /courses/* pages
  */
 import { BANNED_PHRASE_RULES } from '../src/lib/course-kit/iicrc-phrases';
-import { getApprovedCecSlugs } from '../src/lib/seed/cec-approvals';
+import { currentCecApprovalForUrl, getApprovedCecSlugs } from '../src/lib/seed/cec-approvals';
 
 const args = process.argv.slice(2);
 const baseIdx = args.indexOf('--base');
@@ -87,7 +87,10 @@ async function auditPage(url: string): Promise<PageResult> {
   }
 
   const cecMatch = CEC_NUMBER.exec(text);
-  if (cecMatch && !CEC_NUMBER_ALLOW.test(text.slice(Math.max(0, cecMatch.index - 120), cecMatch.index + 160))) {
+  if (
+    cecMatch &&
+    !CEC_NUMBER_ALLOW.test(text.slice(Math.max(0, cecMatch.index - 120), cecMatch.index + 160))
+  ) {
     result.cecClaims.push(cecMatch[0].trim());
   }
 
@@ -117,18 +120,23 @@ async function main() {
   const errors = results.filter((r) => r.error);
   const banned = results.filter((r) => r.bannedHits.length > 0);
   const cecPages = results.filter((r) => r.cecClaims.length > 0);
-  const approvedSlugs = getApprovedCecSlugs();
-  const unapprovedCecPages = cecPages.filter(
-    (r) => !approvedSlugs.some((slug) => r.url.includes(slug))
+  const now = new Date();
+  const approvedSlugs = getApprovedCecSlugs().filter(
+    (slug) => currentCecApprovalForUrl(`${BASE}/courses/${slug}`, now) !== null
   );
+  const unapprovedCecPages = cecPages.filter((r) => !currentCecApprovalForUrl(r.url, now));
 
   console.log('\n=== Summary ===');
   console.log(`Pages audited:            ${results.length}`);
   console.log(`Fetch errors:             ${errors.length}`);
   console.log(`Banned-pattern pages:     ${banned.length}`);
-  console.log(`Numeric-CEC census:       ${cecPages.length} page(s) display a specific CEC-hour claim`);
+  console.log(
+    `Numeric-CEC census:       ${cecPages.length} page(s) display a specific CEC-hour claim`
+  );
   console.log(`  …without registry approval: ${unapprovedCecPages.length}`);
-  console.log(`Registry-approved slugs:  ${approvedSlugs.length ? approvedSlugs.join(', ') : '(none — registry is empty)'}`);
+  console.log(
+    `Approvals in force:       ${approvedSlugs.length ? approvedSlugs.join(', ') : '(none)'}`
+  );
 
   if (banned.length > 0) {
     console.log('\n--- Banned-pattern hits ---');
@@ -142,8 +150,10 @@ async function main() {
   if (cecPages.length > 0) {
     console.log('\n--- Numeric-CEC census ---');
     for (const r of cecPages) {
-      const ok = approvedSlugs.some((slug) => r.url.includes(slug));
-      console.log(`  ${ok ? '[approved]  ' : '[UNAPPROVED]'} ${r.url} → "${r.cecClaims.join('", "')}"`);
+      const ok = currentCecApprovalForUrl(r.url, now) !== null;
+      console.log(
+        `  ${ok ? '[approved]  ' : '[UNAPPROVED]'} ${r.url} → "${r.cecClaims.join('", "')}"`
+      );
     }
   }
 

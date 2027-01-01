@@ -4,6 +4,8 @@ CARSI · Timber Floor Assessment and Restoration · Lesson 1.1
 
 Use this on the first visit, before any equipment goes in.
 
+- [ ] Before entry: power isolated and confirmed off by a licensed electrician, solar and batteries included
+- [ ] Before any sample, cut or lift: old coverings and sheet assessed for asbestos
 - [ ] Room sizes in metres and floor area in m²
 - [ ] Species (or 'unknown, sample taken') and board cover width in mm
 - [ ] Construction: solid, engineered or parquet; fixed, glued or floating

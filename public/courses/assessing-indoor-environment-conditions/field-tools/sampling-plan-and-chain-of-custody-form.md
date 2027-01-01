@@ -8,9 +8,12 @@
 - Written question a sample can answer: ______________________________
 - Decision the result will change: ______________________________
 - [ ] Mould is **not** already visible in the area in question (where it is visible, testing is generally not considered necessary — enHealth).
-- [ ] Comparison samples planned (for example outdoor and an unaffected indoor area, same time, same method).
+- [ ] Comparison samples agreed with the occupational hygienist and the laboratory (for example outdoor and an unaffected indoor area, same time, same method).
 
-**If the first line is empty, do not sample.**
+- [ ] Nothing to be sampled or opened may contain asbestos (or a competent person has assessed it).
+- [ ] Power isolated by a licensed electrician before any cavity is opened.
+
+**If the first line is empty, do not sample. If the asbestos or power check is not done, do not sample there or open anything.**
 
 ## 2. Laboratory
 
@@ -20,7 +23,7 @@
 | Accreditation (NATA in Australia / IANZ in New Zealand) and number | |
 | Test needed is on the laboratory's NATA (AU) or IANZ (NZ) scope of tests? (Y/N, checked on date) | |
 | Submission, storage and transport rules read? | |
-| Quoted price (AUD ex GST) and turnaround | |
+| Quoted price (AUD or NZD, ex GST) and turnaround | |
 
 ## 3. Samples
 

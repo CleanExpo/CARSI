@@ -1,0 +1,479 @@
+{
+  "version": 1,
+  "status": "draft",
+  "courseSlug": "introduction-to-developing-a-drying-protocol",
+  "disclaimer": "Educational assessment. This is a CARSI course, written as original Australian training.",
+  "note": "Draft. Founder to review before wiring live.",
+  "quizzes": [
+    {
+      "quizId": "de7e6057-31d6-5985-9af9-40b420a288d4",
+      "lessonTitle": "Module 1 check",
+      "title": "Introduction to Developing a Drying Protocol — Module 1 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "A burst hose has flooded a unit with rooftop solar. The owner has turned off the main switch. What must happen before you step onto the wet floor?",
+          "options": [
+            "The owner confirms the main switch",
+            "You test the outlets with gloves",
+            "A licensed electrician isolates and confirms",
+            "The solar panels stop at sunset"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Make it safe, then map the loss",
+          "explanation": "The solar and battery can stay live with the main switch off. A licensed electrician isolates and confirms all supplies first."
+        },
+        {
+          "questionText": "A lounge is 5.0 m × 4.0 m, and half of its floor is wet. What wet area goes on the map?",
+          "options": [
+            "10 m² of wet floor",
+            "20 m² of wet floor",
+            "9 m² of wet floor",
+            "40 m² of wet floor"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Make it safe, then map the loss",
+          "explanation": "5.0 × 4.0 = 20 m², and half of that is 10 m². Map what is wet, not the whole room."
+        },
+        {
+          "questionText": "You need reference readings for a wet pine bottom plate. Which points are the fairest?",
+          "options": [
+            "Dry plasterboard directly above the wet plate",
+            "Dry pine offcuts from the supplier's yard",
+            "Dry hardwood flooring in the next room",
+            "Dry pine framing elsewhere in the house"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Read the moisture and find the true edge",
+          "explanation": "The reference must be the same kind of material, unaffected, in the same building."
+        },
+        {
+          "questionText": "Readings along a plate are 22%, 18%, 15% and 12%, taken at 0, 0.3, 0.6 and 0.9 m. The limit is 14%. How far do you plan to dry?",
+          "options": [
+            "To the 0.6 m point",
+            "To the 0.9 m point",
+            "To the 0.3 m point",
+            "To the visible stain edge"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Read the moisture and find the true edge",
+          "explanation": "The edge lies between 0.6 m (15%, wet) and 0.9 m (12%, dry). CARSI's rule is to plan to the first dry point."
+        }
+      ]
+    },
+    {
+      "quizId": "41815521-fdbe-5acb-b213-6fd9dc9f301e",
+      "lessonTitle": "Module 2 check",
+      "title": "Introduction to Developing a Drying Protocol — Module 2 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "The floor has been assessed for asbestos and released. Which scope line can another person price and check?",
+          "options": [
+            "Bedroom 2, wet carpet, lift wherever it is needed",
+            "Bedroom 2, wet carpet, 11 m², lift, two technicians",
+            "Bedroom 2, 11 m², make good, as previously discussed",
+            "Whole house, wet carpet, two technicians, dry thoroughly throughout"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Turn findings into scope lines",
+          "explanation": "It states where, what material, how much, what action and who. Each of the others leaves out at least one."
+        },
+        {
+          "questionText": "The highest wet reading on a wall is 200 mm, over a length of 5.0 m. The builder chooses the strip that ends 300 mm above the wet zone. How much board comes off?",
+          "options": [
+            "2.5 m² of plasterboard",
+            "1.0 m² of plasterboard",
+            "1.5 m² of plasterboard",
+            "6.0 m² of plasterboard"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Turn findings into scope lines",
+          "explanation": "200 + 300 = 500 mm, and 5.0 × 0.5 = 2.5 m²."
+        },
+        {
+          "questionText": "An Australian job has a reference of 15% and a margin of 2 points. What is the goal for the framing before relining?",
+          "options": [
+            "At or below 17% moisture",
+            "Below the 20% relining limit",
+            "At exactly 15% moisture content",
+            "Below the 16% relining limit"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Set the drying goal and control changes",
+          "explanation": "15 + 2 = 17%, which is above the QBCC relining limit of 16%. The lowest figure applies, so the goal is below 16%."
+        },
+        {
+          "questionText": "You could not reach the slab under a fixed kitchen island. What belongs in the scope?",
+          "options": [
+            "A reading copied from the nearest slab",
+            "A line saying the slab is dry",
+            "A written note: not tested, no access",
+            "No mention unless the client asks later"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Set the drying goal and control changes",
+          "explanation": "State what was not tested and why. The other choices hide the gap or claim something that was not measured."
+        }
+      ]
+    },
+    {
+      "quizId": "e16880b1-b5ea-5041-b774-a43a216318e5",
+      "lessonTitle": "Module 3 check",
+      "title": "Introduction to Developing a Drying Protocol — Module 3 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Outside air is 10 °C at 90% relative humidity. Room air is 22 °C at 60%. What should you compare to decide whether ventilating could help?",
+          "options": [
+            "The vapour pressure of each",
+            "The relative humidity of each",
+            "The air temperature of each",
+            "The wind speed of each"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Choose the drying method for the conditions",
+          "explanation": "Relative humidity depends on temperature, so the two percentages cannot be compared directly. Vapour pressure can."
+        },
+        {
+          "questionText": "A dehumidifier is running in a wet bedroom. What should happen to the windows and door?",
+          "options": [
+            "Open them wide on dry days",
+            "Leave them ajar for fresh air",
+            "Keep them closed while it runs",
+            "Open them whenever the tank fills"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Choose the drying method for the conditions",
+          "explanation": "BRANZ says doors and windows should be closed when using dehumidifiers. Otherwise the machine works on outside air."
+        },
+        {
+          "questionText": "A dehumidifier is rated at 60 L a day. On CARSI's rule, what do you plan on for the first day?",
+          "options": [
+            "60 L a day",
+            "30 L a day",
+            "42 L a day",
+            "18 L a day"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Size the equipment and check the power",
+          "explanation": "60 × 0.30 = 18 L. Replace the figure with your own measurement after day one."
+        },
+        {
+          "questionText": "Four machines have 4 A, 4 A, 1 A and 1 A on their rating plates. Two more air movers of 1 A each are added. What is right about one 10 A outlet?",
+          "options": [
+            "The new load is exactly its limit",
+            "The new load is over its limit",
+            "The new load is under its limit",
+            "The new load has no set limit"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Size the equipment and check the power",
+          "explanation": "The first four draw 10 A, which is already the maximum. Adding 2 A makes 12 A, so the load must be split across circuits."
+        }
+      ]
+    },
+    {
+      "quizId": "b1c09817-7b23-5fff-bc48-14f3ed4b3694",
+      "lessonTitle": "Module 4 check",
+      "title": "Introduction to Developing a Drying Protocol — Module 4 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "The laboratory result for old wall lining is due tomorrow. Which job can the crew do today in rooms cleared for entry?",
+          "options": [
+            "Lift the old vinyl flooring",
+            "Cut the lining above skirting",
+            "Drill holes in the lining",
+            "Extract water from the carpet"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Put the work in order",
+          "explanation": "Extraction disturbs nothing suspect. Lifting, cutting and drilling are held until asbestos, cables, pipes and bracing are all cleared."
+        },
+        {
+          "questionText": "The walls are open and the floor still has silt on it. The air movers have arrived early. What comes next?",
+          "options": [
+            "Start them, then clean the area",
+            "Clean the area, then start them",
+            "Start them on their lowest setting",
+            "Point them away from the silt"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Put the work in order",
+          "explanation": "Clean is a hold point. No air movers run before dirt and residue are gone."
+        },
+        {
+          "questionText": "Where do you start when you plan the layout of equipment in a home that people are living in?",
+          "options": [
+            "The clear path people will use",
+            "The outlet nearest the front door",
+            "The wettest corner of the room",
+            "The spot with the least noise"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Set up safely and run the daily plan",
+          "explanation": "Draw the clear path first, then place machines and leads around it."
+        },
+        {
+          "questionText": "How often should you press the test button on a portable RCD during a five day drying job?",
+          "options": [
+            "Before delivery, then not again",
+            "After connection, then at pick-up",
+            "After connection, then every day",
+            "Only after it has tripped"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Set up safely and run the daily plan",
+          "explanation": "Test it once it is plugged in and every day it is in use."
+        }
+      ]
+    },
+    {
+      "quizId": "f33e1fd6-8012-5dc7-adf6-3628040181f0",
+      "lessonTitle": "Module 5 check",
+      "title": "Introduction to Developing a Drying Protocol — Module 5 check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "A point reads 26%, 22%, 19% and 17% on four mornings. The goal is 15%. What does the log show?",
+          "options": [
+            "A stall that needs checking today",
+            "Normal drying with falls getting smaller",
+            "A completed point approved for replastering",
+            "A meter fault at every reading"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Read the trend and act on a stall",
+          "explanation": "The falls are 4, 3 and 2 points. Smaller falls are normal, and 2 points in a day is well above the stall trigger of 0.5."
+        },
+        {
+          "questionText": "Air enters a dehumidifier at 10.4 g/kg and leaves at 10.3 g/kg. The room is still damp. What should you check first?",
+          "options": [
+            "The machine and its filter",
+            "The wall for hidden insulation",
+            "The roof for new leaks",
+            "The lining maker's moisture limit"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Read the trend and act on a stall",
+          "explanation": "Only 0.1 g/kg is being removed, so the machine is hardly working. Fix that before looking for a fault in the building."
+        },
+        {
+          "questionText": "After a 24 hour rest, five points read 13%, 13%, 14%, 14% and 18%. The goal is 16%. What is the decision?",
+          "options": [
+            "Finished, because the average is lower",
+            "Finished, because four points have passed",
+            "Not finished, because all points failed",
+            "Not finished, because one point failed"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Prove it is dry and hand it over",
+          "explanation": "Each point is judged alone. The 18% point is above the goal, even though the average is 14.4%."
+        },
+        {
+          "questionText": "Which sentence belongs in a handover?",
+          "options": [
+            "The whole house is dry and safe to reline",
+            "The house is now certified as free from mould",
+            "Points 1 to 6 met the goal on Friday",
+            "All of the materials should be fully dry now"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Prove it is dry and hand it over",
+          "explanation": "It states what was measured, where and when. The others claim more than the readings show."
+        }
+      ]
+    },
+    {
+      "quizId": "bc640e42-21f0-55ca-971c-068a9b8f5aca",
+      "lessonTitle": "Final knowledge check",
+      "title": "Introduction to Developing a Drying Protocol — Final knowledge check",
+      "passPercentage": 80,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "You arrive at a flooded 1980s house in Dunedin. River water has been through the lower floor. Before any testing, how do you treat the water?",
+          "options": [
+            "As clean, provided it looks clear",
+            "As contaminated, however clear it looks",
+            "As clean, after mud has settled",
+            "As contaminated, only where something smells"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Make it safe, then map the loss",
+          "explanation": "Outside flood water is always treated as contaminated. Look and smell do not settle it."
+        },
+        {
+          "questionText": "Water needs pumping from under a house. The electrician has isolated the power. What must happen before anyone goes under?",
+          "options": [
+            "A second technician agrees to follow",
+            "The access hatch is wedged open",
+            "The pump is tested outdoors beforehand",
+            "A competent person checks the space"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Make it safe, then map the loss",
+          "explanation": "A competent person checks the structure and decides whether it is a confined space. If it is, the air is tested and an entry permit issued first. A trained standby person stays outside."
+        },
+        {
+          "questionText": "The surface of a wall is beaded with water. You only have a pinless meter with you. What do you do?",
+          "options": [
+            "Wipe it dry, then read",
+            "Read it, then halve it",
+            "Read through surface water anyway",
+            "Heat it hard, then read"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Read the moisture and find the true edge",
+          "explanation": "A pinless meter should not be used with moisture on the surface. Dry the surface first."
+        },
+        {
+          "questionText": "The builder says a wet plasterboard wall is bracing the house. What does that change in your scope?",
+          "options": [
+            "The technicians remove it in narrow strips",
+            "The technicians dry it using extra heat",
+            "The builder plans removal and temporary bracing",
+            "The technicians screw replacement sheets straight over"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Turn findings into scope lines",
+          "explanation": "BRANZ says bracing plasterboard is removed and replaced as complete sheets, with temporary bracing while it is off. That is builder's work."
+        },
+        {
+          "questionText": "A New Zealand job has a reference of 14% and a margin of 2 points. The lining maker's limit is 18%. What is the goal?",
+          "options": [
+            "18% or lower",
+            "20% or lower",
+            "14% or lower",
+            "16% or lower"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Set the drying goal and control changes",
+          "explanation": "14 + 2 = 16%. That is lower than the maker's 18% and the New Zealand relining figure of 20%, so it is the goal."
+        },
+        {
+          "questionText": "You open a wall and find 2 m² more wet insulation than the scope allows. Nothing is unsafe. What is the right order?",
+          "options": [
+            "Remove, photograph, then inform the client",
+            "Stop, measure, get approval, then remove",
+            "Stop, measure, then close it up",
+            "Remove, finish, then invoice the extra"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Set the drying goal and control changes",
+          "explanation": "Record the change and get it approved before the extra work starts. The new area also needs its own release for asbestos, cables, pipes and bracing."
+        },
+        {
+          "questionText": "It is 8 °C inside an empty house in Queenstown and the heating is off. Which first choice suits a closed-up drying plan?",
+          "options": [
+            "Refrigerant machine with every window open",
+            "Air movers with portable gas heating",
+            "Desiccant machine with gentle electric heat",
+            "Refrigerant machine without any additional heating"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Choose the drying method for the conditions",
+          "explanation": "A desiccant machine keeps working in cold air, and gentle electric heat helps. A refrigerant coil may freeze, and fuel-burning heaters are not used indoors."
+        },
+        {
+          "questionText": "A job needs three dehumidifiers at 4 A and two air movers at 1 A, by their rating plates. Which split keeps two separate 10 A circuits within 10 A each?",
+          "options": [
+            "Two dehumidifiers, then one with both movers",
+            "Three dehumidifiers, then the two movers alone",
+            "Three dehumidifiers with one mover, then one",
+            "All five machines, then a spare circuit"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Size the equipment and check the power",
+          "explanation": "Two dehumidifiers draw 8 A. One dehumidifier and both air movers draw 6 A. Three dehumidifiers together draw 12 A, which is over the limit."
+        },
+        {
+          "questionText": "On the day 2 visit you see mould on a wall with an air mover blowing across it. What do you do first?",
+          "options": [
+            "Turn up the air mover speed",
+            "Move the air mover much closer",
+            "Leave it all running until tomorrow",
+            "Turn off the air mover there"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "sourceRef": "Set up safely and run the daily plan",
+          "explanation": "Air movers do not run over visible mould. Turn it off in that area, then call the supervisor."
+        },
+        {
+          "questionText": "The electrician finishes at 9 am. The builder and assessor take 2 hours and send a sample away. The result takes 24 hours. The cables, pipes and bracing in that wall are already cleared. When can the old lining be cut, if the result is clear?",
+          "options": [
+            "11 am the next day",
+            "9 am the next day",
+            "11 am the same day",
+            "1 pm the same day"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "sourceRef": "Put the work in order",
+          "explanation": "9 am + 2 h = 11 am, and + 24 h = 11 am the next day. Cutting waits for every release, not just the asbestos one."
+        },
+        {
+          "questionText": "A point is stuck at 20% with a goal of 15%. The meter, machines, room and air all check out. Where do you look next?",
+          "options": [
+            "In the log, for all earlier readings",
+            "In the van, for a second dehumidifier",
+            "In the building, for any hidden water",
+            "In the scope, for higher moisture goals"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "sourceRef": "Read the trend and act on a stall",
+          "explanation": "When the first four checks are fine, water is hidden or still arriving. Look for covered wet material or a new leak."
+        },
+        {
+          "questionText": "Framing points all pass the rest check, but the concrete slab was also wet. A timber meter reads low on it. What is the next step?",
+          "options": [
+            "Sign off the concrete slab",
+            "Arrange a flooring hygrometer test",
+            "Average slab and framing readings",
+            "Install flooring now, recheck later"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "sourceRef": "Prove it is dry and hand it over",
+          "explanation": "A timber meter does not verify concrete. BRANZ and QBCC both name the flooring hygrometer as the most reliable test."
+        }
+      ]
+    }
+  ]
+}

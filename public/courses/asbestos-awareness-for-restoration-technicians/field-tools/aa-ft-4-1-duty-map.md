@@ -11,7 +11,7 @@ Job address: ______________________   Date: ____/____/______   Technician: _____
 - [ ] Check the date of identification for each entry, and the condition noted.
 - [ ] Ask for the asbestos management plan and its last review date.
 - [ ] Note any area marked inaccessible, assumed or not inspected.
-- [ ] If anything is missing, out of date or does not cover your area: escalate and treat as suspect.
+- [ ] If anything is missing, out of date or does not cover your area: escalate and treat as suspect. Stripping or other refurbishment does not start until a competent person has inspected for asbestos (Australia: built before 31 December 2003, Queensland 31 December 1989; New Zealand: built before 1 January 2000).
 - [ ] Victoria, the ACT and New Zealand: check the local regulator's rules.
 
 Notes:

@@ -32,7 +32,7 @@ function fakeDb(prior: Row[]) {
   const ops: string[] = [];
   const created: Record<string, unknown>[] = [];
   const db = {
-    lmsQuiz: { upsert: vi.fn(async () => ({})) },
+    lmsQuiz: { upsert: vi.fn(async () => ({ courseId: 'course-1' })) },
     lmsQuizQuestion: {
       findMany: vi.fn(async () => {
         ops.push('read');
@@ -163,7 +163,12 @@ describe('explanation carry-forward', () => {
     for (const [file, src] of scripts) {
       expect(src, file).not.toMatch(/lmsQuizQuestion\.deleteMany\(/);
     }
-    const seeds = scripts.filter(([, src]) => /writeQuizQuestions\(prisma, /.test(src));
+    // No script writes quizzes itself. Each goes through the one checked, all-or-nothing writer.
+    for (const [file, src] of scripts) {
+      if (file === 'seed-e2e-user.ts') continue; // writes one made-up quiz for the browser tests
+      expect(src, file).not.toMatch(/lmsQuiz\.upsert\(|writeQuizQuestions\(/);
+    }
+    const seeds = scripts.filter(([, src]) => /seedQuizPaths\(prisma, /.test(src));
     expect(seeds.map(([f]) => f).sort()).toEqual([
       'seed-assessment-draft.ts',
       'seed-commercial-floor-care-quiz.ts',
@@ -175,7 +180,7 @@ describe('explanation carry-forward', () => {
       /from '\.\.\/src\/lib\/lms\/quiz-seed'/
     );
     const core = readFileSync(path.join(process.cwd(), 'src/lib/lms/quiz-seed.ts'), 'utf8');
-    expect(core).toMatch(/writeQuizQuestions\(db, /);
+    expect(core).toMatch(/writeQuizQuestions\(tx, /);
     expect(core).not.toMatch(/lmsQuizQuestion\.deleteMany\(/);
   });
 });

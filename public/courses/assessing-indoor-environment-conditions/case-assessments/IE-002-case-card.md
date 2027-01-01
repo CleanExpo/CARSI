@@ -17,6 +17,13 @@ re-enters to clean and dry, and who needs to be called?*
 
 ## Readings at 10:00 am (illustrative)
 
+A licensed electrician had already isolated the house, solar and battery and confirmed it was safe to
+enter. A builder had confirmed the front entry and floors were sound. Two people then took the
+readings in protective clothing suited to sewage. They went in by the front door, away from the deck
+and the broken lining, with a trained standby person outside.
+The standby person does not go in to attempt a rescue.
+Safe to enter for readings does not mean ready to reconnect power or start cleaning.
+
 | Reading | Value | Where |
 | --- | --- | --- |
 | Air | 27 °C, 85 %RH | Living room |

@@ -10,7 +10,12 @@ vi.mock('@/lib/prisma', () => ({
 
 import { getPublishedCourseListItemsFromDatabase } from './public-courses-list';
 import { formatCurrentCecHoursLabel, formatLmsCourseCecHoursLabel } from './course-cec-hours';
-import { getCecApprovalEntries, selectCurrentCecCourses } from '@/lib/seed/cec-approvals';
+import {
+  getCecApprovalEntries,
+  selectCurrentCecCourses,
+  withCurrentCecHoursOnly,
+} from '@/lib/seed/cec-approvals';
+import { CREDIT_HOLD_SLUGS } from '@/lib/seed/credit-hold';
 
 /**
  * GP-653. The catalogue resolved CEC hours from the approvals registry without reading
@@ -51,6 +56,7 @@ function row(slug: string) {
 }
 
 // Every approved registry slug, so the expired ones and the ones still in force are both present.
+// The held courses are here too: they are drafts, but if one were listed it must show no hours.
 const ROWS = getCecApprovalEntries()
   .filter((e) => e.status === 'approved')
   .map((e) => row(e.slug));
@@ -99,6 +105,17 @@ describe('public catalogue CEC hours follow approval expiry (GP-653)', () => {
     const before = await catalogueAt(DAY_BEFORE);
     const after = await catalogueAt(SAME_HOURS_LATER);
     expect(after.labelled.length).toBeLessThan(before.labelled.length);
+  });
+
+  it('a rewritten course shows no hours on the list, in the hero count or on its page', async () => {
+    const now = new Date('2026-12-31T00:00:00Z');
+    const { labelled, hero } = await catalogueAt(now);
+    for (const slug of CREDIT_HOLD_SLUGS) {
+      expect(ROWS.map((r) => r.slug)).toContain(slug);
+      expect(labelled, slug).not.toContain(slug);
+      expect(hero, slug).not.toContain(slug);
+      expect(withCurrentCecHoursOnly({ slug, cec_hours: '1' }, now).cec_hours, slug).toBeNull();
+    }
   });
 
   it('formatCurrentCecHoursLabel is null after expiry; the certificate resolver keeps the approved hours', () => {

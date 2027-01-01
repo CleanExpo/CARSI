@@ -3,6 +3,8 @@
 **CARSI Fire & Smoke Restoration Practitioner — field tool (Module 2)**
 *DRAFT v1 for SME review. Australian and New Zealand. 230 V / 50 Hz, metric, AS/NZS.*
 
+**Before you look:** make-safe finished and the electrician has confirmed the power is off. Look into a roof space from the hatch. Do not open walls, floors, ducts or electrical cupboards. Nobody goes into a roof space or under a floor alone: a competent person decides whether it is a confined space and what must be in place, with the air tested and an entry permit issued first if it is. Confined space or not, a trained standby person stays outside. The standby person does not go in to attempt a rescue.
+
 ## For each room, tick the pathways you found evidence of
 
 | Room | Burn condition inferred (fast/hot or smouldering) | Heat and buoyancy | Stack effect | Pressure / air movement / HVAC | Cool surfaces | Porous absorption | Evidence (seen, smelt, measured) | Photo refs |

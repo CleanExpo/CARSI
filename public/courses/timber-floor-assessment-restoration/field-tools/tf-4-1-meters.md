@@ -4,6 +4,7 @@ CARSI · Timber Floor Assessment and Restoration · Lesson 4.1
 
 One row per point per visit.
 
+- [ ] Before any pins go in: power confirmed off; cables, pipes and floor heating found and isolated; old coverings and adhesive cleared of asbestos
 - [ ] Meter make and model, pin or pinless, setting used
 - [ ] Species correction applied (or table used)
 - [ ] Board temperature in °C

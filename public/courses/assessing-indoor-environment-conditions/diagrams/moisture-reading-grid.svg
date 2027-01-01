@@ -24,8 +24,8 @@
 </defs>
 <rect x="24.0" y="76" width="224" height="90" rx="10" fill="url(#gCard)" stroke="#9aa5b1" stroke-width="2" filter="url(#sh)"/>
 <text x="38.0" y="102" font-size="14" font-weight="700" fill="#1f2933">Grid</text>
-<text x="38.0" y="124" font-size="12" fill="#52606d">3.0 m wall elevation</text>
-<text x="38.0" y="140" font-size="12" fill="#52606d">Points every 0.5 m</text>
+<text x="38.0" y="124" font-size="12" fill="#52606d">Power confirmed off first</text>
+<text x="38.0" y="140" font-size="12" fill="#52606d">3.0 m wall, every 0.5 m</text>
 <text x="38.0" y="156" font-size="12" fill="#52606d">P1 to P7 at two heights</text>
 <rect x="288.0" y="76" width="224" height="90" rx="10" fill="url(#gCard)" stroke="#9aa5b1" stroke-width="2" filter="url(#sh)"/>
 <text x="302.0" y="102" font-size="14" font-weight="700" fill="#1f2933">Heights</text>
