@@ -13,9 +13,12 @@
  * Every other source (a failed query, a cached answer, the seed) can only keep it closed.
  *
  * - Published in the database (asked on this request): served to everyone.
- * - Draft, archived or no row: served only to staff (a valid admin cookie, or a verified session
- *   whose role opens the admin panel), never cached; everyone else gets 404.
- * - Database configured but the query failed: refused (staff still served). Fail closed.
+ * - Draft, archived or no row: served only to staff, never cached; everyone else gets 404. Staff
+ *   means an admin cookie the admin panel accepts now, or an `auth_token` whose user is an admin
+ *   now. Both are checked against the database, except the cookie of the administrator named in
+ *   the server's settings, which is enough while its signature is valid.
+ * - Database configured but the query failed: refused. Staff who need the database check are refused
+ *   too when it cannot be reached. Fail closed.
  * - No database configured at all (local runs, CI): the seed catalogue decides. The proxy only
  *   passes the seed when `DATABASE_URL` is unset.
  * - An undecodable address, or a `.`/`..`/backslash segment: refused for everyone.
@@ -148,14 +151,21 @@ export function cachedCourseSlugLookup(
 }
 
 /**
- * Staff session check for the proxy: a valid admin cookie, or a verified `auth_token` whose user is
- * an admin in the database now (GP-760: isLmsSessionAdminNow, fails closed), so a demoted or
- * deactivated admin's 7-day token stops opening draft course files on the next request.
+ * Staff session check for the proxy. Either an admin cookie the admin panel itself would accept now
+ * (verifyAdminSessionToken), or a verified `auth_token` whose user is an admin in the database now
+ * (GP-760: isLmsSessionAdminNow, fails closed). A removed, demoted or deactivated admin's cookie or
+ * token stops opening draft course files on the next request. The administrator named in the
+ * server's settings has no database check: their signed admin cookie works until it expires.
  */
 export async function hasStaffSession(cookies: {
   get(name: string): { value: string } | undefined;
 }): Promise<boolean> {
-  if (await isValidAdminSessionCookie(cookies.get(ADMIN_COOKIE_NAME)?.value)) return true;
+  const adminToken = cookies.get(ADMIN_COOKIE_NAME)?.value;
+  // Signature first, so a forged cookie costs no database read; then the admin panel's own rule.
+  if (adminToken && (await isValidAdminSessionCookie(adminToken))) {
+    const { verifyAdminSessionToken } = await import('@/lib/admin/admin-auth');
+    if (await verifyAdminSessionToken(adminToken)) return true;
+  }
   const token = cookies.get('auth_token')?.value;
   if (!token) return false;
   const claims = await verifySessionToken(token);
