@@ -15,7 +15,7 @@ const base = {
   completedDay: certificateDay(new Date('2026-03-01T00:00:00Z')),
   completedOn: new Date('2026-03-01T00:00:00Z'),
   discipline: 'WRT',
-  courseSlug: 'introduction-to-porous-materials-drying',
+  courseSlug: 'introduction-to-water-damage-estimating',
   courseLevel: 'Professional development',
   credentialId: '00000000-0000-0000-0000-000000000001',
 };

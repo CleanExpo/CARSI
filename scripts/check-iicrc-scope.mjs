@@ -16,7 +16,7 @@
  *   - the word IICRC in any form (ANSI/IICRC, AS-IICRC, iicrc.org links), and the IICRC's name
  *     spelled out;
  *   - an IICRC standard number: S100, S210, S220, S300, S400, S500, S520, S540, S600, S700, S800
- *     (also "S 500" and "S-500");
+ *     (also "S 500" and "S-500", with any kind of hyphen or dash, encoded or not);
  *   - an IICRC certification or designation acronym from data/iicrc-codes.json (WRT, ASD, AMRT,
  *     FSRT, CCT, TCST ...), matched as an upper-case word. Codes that are also ordinary words
  *     (Oct, BMI, CPT, RCT, RFI, SCI, Mrs) are skipped; beside the word IICRC they are caught anyway.
@@ -39,7 +39,7 @@
  *   assessment-drafts, flashcards, slides, audio-overview) and every other JSON file directly in
  *   data/courses/<slug>/v1-draft/ or v1/
  *     file:     disclaimer
- *     quiz:     title, lessonTitle; question: questionText, options[], explanation, unit
+ *     quiz:     title, lessonTitle; question: questionText, options[], explanation, unit, sourceQuote
  *     assessment: title, instructions, every string under criteria
  *     decks / segments (flashcards, slides, audio overview): every string
  *   Course files served from public/courses/<folder>/ (field tools, diagrams, course packs): every
@@ -66,7 +66,7 @@
  * its text names an AS, AS/NZS, NZS or ISO standard fails, so cutting an IICRC standard cannot
  * blank the course's real standards list.
  *
- * FAIL CLOSED: exits 1 on a hit, on no approved slugs, on no catalogue course read, on a JSON
+ * FAIL CLOSED: exits 2 when it scanned nothing, and 1 on a hit, on no approved slugs, on no catalogue course read, on a JSON
  * file that will not parse, on a data/seed JSON file that is neither a course file nor a known
  * registry, and on any field this header does not classify (a new field must be classified here
  * before it can pass). Files are enumerated from the filesystem, so a new untracked file is seen.
@@ -91,7 +91,7 @@ const TERMS = [
     label: 'IICRC standard number',
     // Case-insensitive: "s500:2025" names the standard as surely as "S500". (Acronyms below stay
     // uppercase-only, because several are ordinary lowercase words.)
-    pattern: new RegExp(`(?<![A-Za-z0-9])S[\\s-]?(?:${STANDARD_NUMBERS.join('|')})(?![0-9])`, 'i'),
+    pattern: new RegExp(`(?<![A-Za-z0-9])S[\\s-]*(?:${STANDARD_NUMBERS.join('|')})(?![0-9])`, 'i'),
   },
   {
     label: 'IICRC certification acronym',
@@ -108,6 +108,9 @@ const PRODUCT_NAMES = [/\bCDS xDrive\b/g];
 /** Tags that start a new line of text for the reader; every other tag is inline. */
 const BLOCK_TAG = /<\/?(?:address|article|aside|blockquote|br|dd|details|div|dl|dt|figcaption|figure|footer|h[1-6]|header|hr|li|main|nav|ol|p|pre|section|summary|table|tbody|td|tfoot|th|thead|tr|ul)\b[^>]*>/gi;
 
+/** Hyphen, non-breaking hyphen, figure, en and em dash, bar, minus and the small and wide forms. */
+const DASHES = /[\u2010-\u2015\u2212\ufe58\ufe63\uff0d]/g;
+
 /**
  * Every view of the text a reader or a search engine can see. One owner for this: the guard and
  * its snippets both read these views, never a copy of them.
@@ -117,7 +120,8 @@ const BLOCK_TAG = /<\/?(?:address|article|aside|blockquote|br|dd|details|div|dl|
  *  - every tag a space (keeps words apart where a block tag is unusual markup).
  */
 export function readerViews(text) {
-  const normal = normaliseForScan(String(text));
+  // Every hyphen, dash and minus a reader takes for "-" is read as "-", however it was encoded.
+  const normal = normaliseForScan(String(text)).replace(DASHES, '-');
   const reader = normal.replace(BLOCK_TAG, ' ').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ');
   const spaced = normal.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
   return [normal, reader, spaced].map((v) => PRODUCT_NAMES.reduce((t, re) => t.replace(re, ' '), v));
@@ -163,7 +167,7 @@ const FILE_LEARNER = new Set(['disclaimer', 'quizzes', 'assessment', 'decks', 's
 const FILE_INTERNAL = new Set(['courseSlug', 'version', 'status', 'note']);
 const QUIZ_LEARNER = new Set(['title', 'lessonTitle', 'questions']);
 const QUIZ_INTERNAL = new Set(['quizId', 'attemptsAllowed', 'passPercentage']);
-const QUESTION_LEARNER = new Set(['questionText', 'options', 'explanation', 'unit']);
+const QUESTION_LEARNER = new Set(['questionText', 'options', 'explanation', 'unit', 'sourceQuote']);
 const QUESTION_INTERNAL = new Set(['correctIndex', 'points', 'sourceRef']);
 const ASSESSMENT_LEARNER = new Set(['title', 'instructions', 'criteria']);
 const ASSESSMENT_INTERNAL = new Set(['id', 'isPublished', 'passThreshold']);
@@ -238,7 +242,8 @@ export function evaluate(rootDir) {
     }
   };
   const scan = (file, slug, field, text) => {
-    stats.surfaces += 1;
+    // Text that shows a learner nothing, such as <p>&nbsp;</p>, is still matched but not counted.
+    if (readerViews(text)[1].trim()) stats.surfaces += 1;
     for (const label of scopeHits(text)) findings.push(`${file} :: ${slug} :: ${field} :: ${label} :: "${snippet(text, label)}"`);
   };
   const unclassified = (file, slug, field) =>
@@ -421,6 +426,12 @@ function main() {
     console.error(findings.map((f) => `  ${f}`).join('\n'));
     console.error(`\n${notScanned}\n`);
     process.exit(1);
+  }
+  // An empty scan is not a pass: exit 2 tells it apart from findings (exit 1).
+  if (stats.surfaces === 0) {
+    console.error('✖ IICRC scope guard scanned 0 learner-facing strings and files; refusing to pass.');
+    console.error(notScanned);
+    process.exit(2);
   }
   console.log(
     `✓ IICRC scope guard passed — ${stats.courses.size} non-approved courses, ${stats.surfaces} learner-facing strings and files, ` +

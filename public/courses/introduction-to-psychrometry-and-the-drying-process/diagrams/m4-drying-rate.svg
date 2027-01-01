@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
 <title id="t">Daily drop shows the drying rate</title>
-<desc id="d">Bars of daily moisture content drop in a stud: 3.0 points on day two, then 2.5, 2.0 and 1.5. The readings fall from 26 percent to 17 percent over five days, and the target is 16 percent.</desc>
+<desc id="d">Bars of daily moisture content drop in a stud: 3.0 points on day two, then 2.5, 2.0 and 1.5. The readings fall from 26 percent to 17 percent over five days, and the target is below 16 percent. The pattern reaches 16.0 on day six and 15.5 on day seven.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#52606d"/></marker></defs>
 <rect width="800" height="420" fill="#ffffff"/>
 <text x="24" y="36" font-size="20" font-weight="700" fill="#1f2933">Daily drop shows the drying rate</text>
@@ -20,10 +20,10 @@
 <rect x="24" y="280" width="360" height="76" rx="8" fill="#f3f5f7" stroke="#52606d" stroke-width="1.5"/>
 <text x="34" y="306" font-size="14" font-weight="700" fill="#1f2933">Readings (% MC)</text>
 <text x="34" y="324" font-size="12" fill="#3e4c59">Day 1: 26.0 · Day 2: 23.0 · Day 3: 20.5</text>
-<text x="34" y="340" font-size="12" fill="#3e4c59">Day 4: 18.5 · Day 5: 17.0 · Target: 16.0</text>
+<text x="34" y="340" font-size="12" fill="#3e4c59">Day 4: 18.5 · Day 5: 17.0 · Target: below 16</text>
 <rect x="416" y="280" width="360" height="76" rx="8" fill="#fdf0e6" stroke="#b45309" stroke-width="1.5"/>
 <text x="426" y="306" font-size="14" font-weight="700" fill="#1f2933">Reading the trend</text>
-<text x="426" y="324" font-size="12" fill="#3e4c59">Last drop 1.5 points. One point to go, but the drops</text>
-<text x="426" y="340" font-size="12" fill="#3e4c59">keep shrinking, so plan on 2 more days.</text>
+<text x="426" y="324" font-size="12" fill="#3e4c59">Pattern: 16.0 on day 6, which is not below 16, then</text>
+<text x="426" y="340" font-size="12" fill="#3e4c59">15.5 on day 7. Plan on 2 more days, not 1.</text>
 <text x="24" y="406" font-size="11" fill="#616e7c">CARSI · Introduction to Psychrometry and the Drying Process · schematic, not to scale</text>
 </svg>

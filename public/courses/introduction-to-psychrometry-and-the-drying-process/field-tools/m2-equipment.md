@@ -22,6 +22,7 @@ Power (W) / 230 gives only the least current. Motors draw more, and more again a
 | | | |
 | Total | | |
 
+- [ ] Use only a circuit a licensed electrician has tested and cleared after the water.
 - [ ] Total under the outlet rating; if not, use a separate circuit.
 - [ ] Leads and equipment inspected; test-and-tag label in date (AS/NZS 3760).
 - [ ] Safety switch (RCD) in the supply; test button pressed and it trips.

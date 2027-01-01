@@ -11,7 +11,7 @@
 | Lining | | |
 | Floor | | |
 
-Queensland guidance (QBCC): no re-lining until framing is below 16% and sound. Other states and New Zealand: use the figure the builder or lining maker sets, and check WorkSafe NZ and current NZ guidance.
+Queensland guidance (QBCC): no re-lining until framing is below 16% and sound. Other states and New Zealand: use the figure the builder or lining maker sets, and check current NZ guidance.
 
 ## 2. Daily log (same marked point every day)
 

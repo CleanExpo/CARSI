@@ -10,7 +10,7 @@
 - [ ] Count the items needed for the days of work and add spares.
 - [ ] Plan the work for cooler parts of the day, with breaks and drinking water.
 - [ ] Set out soap, water and paper towel for hand washing.
-- [ ] Bag used items before they leave the work area.
+- [ ] At the edge of the work area, take the respirator off last. Bag used disposable items there.
 
 ## 2. Record line
 

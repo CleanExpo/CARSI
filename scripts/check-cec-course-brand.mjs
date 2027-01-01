@@ -74,7 +74,7 @@ function productPatterns(names) {
 /** Named HTML entities that can spell out a brand term (letters have no named entity). */
 const NAMED_ENTITIES = {
   amp: '&', nbsp: ' ', NonBreakingSpace: ' ', ensp: ' ', emsp: ' ', thinsp: ' ', hairsp: ' ',
-  Tab: ' ', NewLine: ' ', period: '.', sol: '/', colon: ':', hyphen: '-', dash: '-', lowbar: '_',
+  Tab: ' ', NewLine: ' ', period: '.', sol: '/', colon: ':', hyphen: '-', dash: '-', ndash: '-', mdash: '-', minus: '-', horbar: '-', lowbar: '_',
   ast: '*', midast: '*', quot: '"', apos: "'", lt: '<', gt: '>', commat: '@', num: '#', percnt: '%',
   shy: '', ZeroWidthSpace: '', zwj: '', zwnj: '', NoBreak: '', lrm: '', rlm: '',
 };

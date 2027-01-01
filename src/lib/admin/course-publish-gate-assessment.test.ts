@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { assessmentBlockers, evaluatePublishGate, type PublishGateCourse } from './course-publish-gate';
 
 // On data/seed/cec-approvals.json with status 'approved' (the registry the completion rule reads).
-const CEC_SLUG = 'introduction-to-porous-materials-drying';
+const CEC_SLUG = 'introduction-to-water-damage-estimating';
 const NON_CEC_SLUG = 'gp-827-course-with-no-cec-approval';
 const QUIZ_ID = '11111111-2222-4333-8444-555555555555';
 

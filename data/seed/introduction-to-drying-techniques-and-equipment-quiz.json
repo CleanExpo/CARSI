@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "status": "draft",
+  "status": "approved",
   "courseSlug": "introduction-to-drying-techniques-and-equipment",
   "disclaimer": "Educational assessment. This is a CARSI course, written as original Australian training.",
-  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own lessons (built 11/12/2026). Founder to review before wiring live.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own lessons (built 11/12/2026). Approved for release by the founder on 27/12/2026.",
   "quizzes": [
     {
       "quizId": "79e1956f-ac1d-444e-90f8-d23134816934",
@@ -85,16 +85,16 @@
         {
           "questionText": "The dry reference is 12 percent and a floor point reads 15 percent. How is the point treated on the map?",
           "options": [
-            "Wet, outside the band",
-            "Dry, within two points",
+            "Wet, 3 points above",
+            "Dry, it's close enough",
             "Dry, below the line",
             "Reference must be reset"
           ],
           "correctIndex": 0,
           "points": 1,
           "sourceRef": "Measuring moisture: meters, a dry reference and a map",
-          "sourceQuote": "a reading within 2 points of the reference is treated as dry",
-          "explanation": "The point is 3 points above the reference, outside the 2-point band, so it is mapped as wet."
+          "sourceQuote": "a reading less than 2 points above the reference is treated as dry",
+          "explanation": "The point is 3 points above the reference. Only a reading less than 2 points above it is treated as dry, so it is mapped as wet."
         }
       ]
     },
@@ -120,9 +120,9 @@
           "explanation": "The Bureau lists cloudiness, air temperature and wind speed, and indoors air movement and temperature carry over."
         },
         {
-          "questionText": "Air at 20 C holds the same water at 80 percent RH and at 40 percent RH after drying. Which has the wider vapour pressure gap?",
+          "questionText": "Air at 20 C is dried from 80 percent RH to 40 percent RH. At which reading is the vapour pressure gap wider?",
           "options": [
-            "Neither, they match",
+            "Neither, both match",
             "Forty percent RH",
             "Eighty percent RH",
             "Cold wall only"
@@ -134,7 +134,7 @@
           "explanation": "Drier air leaves more room for water, so 40 percent RH gives a gap of 14.0 hPa against 4.7 hPa at 80 percent."
         },
         {
-          "questionText": "Why does warming a closed room with no extra water speed drying?",
+          "questionText": "Heat is added and the damp air can leave. Why does a wet surface dry faster?",
           "options": [
             "RH falls, the gap widens",
             "Water moves out of timber",
@@ -172,7 +172,7 @@
           "correctIndex": 0,
           "points": 1,
           "sourceRef": "The dry standard and when drying is finished",
-          "sourceQuote": "Re-lining should not be carried out until the moisture content in the timber wall framing has dropped below 16%",
+          "sourceQuote": "re-lining should not be carried out until the moisture content in the timber wall framing has dropped below 16%",
           "explanation": "The QBCC ties re-lining to the framing dropping below 16 percent and presenting as sound, not to how the surface feels."
         },
         {
@@ -255,7 +255,7 @@
           "explanation": "The Country Fire Authority gives one metre as the minimum distance for drying items from any heating."
         },
         {
-          "questionText": "What comes first before drilling a lining in a house built in 1975?",
+          "questionText": "What comes first before a lining is drilled or a skirting pulled in a house built in 1975?",
           "options": [
             "Drill a trial hole",
             "Switch on the heater",
@@ -265,8 +265,8 @@
           "correctIndex": 2,
           "points": 1,
           "sourceRef": "Air movers, heaters and injection systems",
-          "sourceQuote": "built or renovated before 1990 it might contain asbestos",
-          "explanation": "A home built or renovated before 1990 might contain asbestos, so the lining is checked before any hole is drilled."
+          "sourceQuote": "any Australian building from before 2004 gets the check",
+          "explanation": "Asbestos was banned in Australia in 2003, and a 1975 house is well before that, so the lining and skirting are checked before anything is drilled or removed. The power is isolated as well."
         },
         {
           "questionText": "A 2,000 W heater runs at 230 V. About what current does it draw?",
@@ -320,7 +320,7 @@
           "explanation": "The QBCC says such absorbent items, including wet insulation, must be disposed of, not dried in place."
         },
         {
-          "questionText": "Which checks come before cutting or drilling a wall?",
+          "questionText": "Which checks come before any part of a wall is opened or removed?",
           "options": [
             "Quote signed and invoice sent out",
             "Fans collected and skirting repainted today",
@@ -330,8 +330,8 @@
           "correctIndex": 3,
           "points": 1,
           "sourceRef": "Walls, ceilings and wall cavities",
-          "sourceQuote": "Two safety checks come before any cutting or drilling.",
-          "explanation": "The two checks are power, made safe by disconnecting it, and asbestos, checked if the building dates from before 1990."
+          "sourceQuote": "Two safety checks come before anything is cut, drilled, lifted, moved or removed.",
+          "explanation": "The two checks are power, isolated by a licensed electrician, and asbestos, checked by a competent person if the building dates from before 2004 (before 2000 in New Zealand). Wall lining also stays on until a builder says it is not bracing, or has put temporary bracing in place."
         },
         {
           "questionText": "What does the QBCC say about timber laid on concrete?",
@@ -402,7 +402,7 @@
           "questionText": "How is a wet appliance treated?",
           "options": [
             "Plugged in briefly to test",
-            "Dried with a heater first",
+            "Dried with heat, then used",
             "Run empty for an hour",
             "Stays unplugged until checked safe"
           ],
@@ -413,7 +413,7 @@
           "explanation": "The QBCC says appliances are individually checked and tagged as safe or disconnected before use."
         },
         {
-          "questionText": "86 items are recorded at 6 minutes each. About how long does the recording take?",
+          "questionText": "One person records 86 items at 6 minutes each. About how long does the recording take?",
           "options": [
             "4.3 hours",
             "14.3 hours",
@@ -623,16 +623,16 @@
             "Makes the paper stronger now",
             "Dries it out and flattens",
             "Makes the ink fully permanent",
-            "Digests and stains it irreversibly"
+            "Digests it and stains it"
           ],
           "correctIndex": 3,
           "points": 1,
           "sourceRef": "Paper, books and photographs",
-          "sourceQuote": "Mould digests and stains paper, sometimes irreversibly",
+          "sourceQuote": "mould digests and stains paper, sometimes irreversibly",
           "explanation": "The Archives says mould digests and stains paper, sometimes irreversibly, and is a health risk to those working with records."
         },
         {
-          "questionText": "Which step comes before anyone cuts or drills the lining of the 1985 townhouse?",
+          "questionText": "Which step comes before anything is opened or lifted in the 1985 townhouse?",
           "options": [
             "Painting the lining",
             "Switching on heaters",
@@ -642,8 +642,8 @@
           "correctIndex": 3,
           "points": 1,
           "sourceRef": "Whole-job review: a burst pipe in a Canberra townhouse",
-          "sourceQuote": "the lining is checked for asbestos before anyone cuts or drills it",
-          "explanation": "A building from 1985 might contain asbestos, so the lining is checked before any cutting or drilling."
+          "sourceQuote": "the linings, skirtings and floor coverings are checked for asbestos before anything is cut, drilled, lifted, moved or removed",
+          "explanation": "A building from 1985 might contain asbestos, so linings, skirtings and floor coverings are checked before anything is disturbed. If it is asbestos, a licensed asbestos removalist takes over."
         }
       ]
     }

@@ -15,7 +15,7 @@ import { completionCertificateDataFromEnrollment } from '@/lib/server/certificat
 /** Live on the site, not on the register (GP-748 sweep). */
 const NOT_APPROVED_SLUG = 'water-damage-restoration-fundamentals';
 /** On the register with status approved. */
-const APPROVED_SLUG = 'introduction-to-porous-materials-drying';
+const APPROVED_SLUG = 'introduction-to-water-damage-estimating';
 
 function text(html: string): string {
   return html

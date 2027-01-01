@@ -10,7 +10,7 @@
 <text x="76" y="87" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">Water leak or moisture problem fixed</text>
 <rect x="24" y="116" width="34" height="34" fill="#e8f5ec" stroke="#2f855a" stroke-width="1.5" />
 <text x="41" y="140" font-size="20" font-weight="700" fill="#2f855a" text-anchor="middle">✓</text>
-<text x="76" y="139" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">No visible mould, damaged materials or mouldy odour</text>
+<text x="76" y="139" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">No visible mould, mould-damaged materials or mouldy odour</text>
 <rect x="24" y="168" width="34" height="34" fill="#e8f5ec" stroke="#2f855a" stroke-width="1.5" />
 <text x="41" y="192" font-size="20" font-weight="700" fill="#2f855a" text-anchor="middle">✓</text>
 <text x="76" y="191" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">Final clean for settled dust done</text>

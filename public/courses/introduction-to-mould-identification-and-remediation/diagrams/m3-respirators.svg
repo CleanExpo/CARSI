@@ -19,8 +19,8 @@
 <text x="562" y="123" font-size="12" fill="#3e4c59">Does not replace a fit test</text>
 <rect x="24" y="188" width="240" height="100" rx="8" fill="#fdf0e6" stroke="#b45309" stroke-width="1.5"/>
 <text x="34" y="210" font-size="14" font-weight="700" fill="#1f2933">4 Clean-shaven</text>
-<text x="34" y="230" font-size="12" fill="#3e4c59">No facial hair where</text>
-<text x="34" y="247" font-size="12" fill="#3e4c59">the mask seals</text>
+<text x="34" y="230" font-size="12" fill="#3e4c59">No beard or stubble, not even</text>
+<text x="34" y="247" font-size="12" fill="#3e4c59">one day of growth</text>
 <rect x="288" y="188" width="240" height="100" rx="8" fill="#e8f5ec" stroke="#2f855a" stroke-width="1.5"/>
 <text x="298" y="210" font-size="14" font-weight="700" fill="#1f2933">5 Record</text>
 <text x="298" y="230" font-size="12" fill="#3e4c59">Make, model, size,</text>

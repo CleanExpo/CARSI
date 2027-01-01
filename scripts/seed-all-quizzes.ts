@@ -34,14 +34,22 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { runQuizSeed, type QuizSeedDb } from '../src/lib/lms/quiz-seed';
+import { getCecApprovalEntries } from '../src/lib/seed/cec-approvals';
+import { requireOldCreditEnded } from './lib/old-credit-hold.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SEED_DIR = join(__dirname, '..', 'data', 'seed');
 
 async function main(): Promise<number> {
+  const args = process.argv.slice(2);
+  if (!args.includes('--dry-run')) {
+    // With --all, or no slug at all, every held course is in question.
+    const named = args.filter((a) => a.startsWith('--slug=')).map((a) => a.slice('--slug='.length));
+    requireOldCreditEnded(named.length ? named : getCecApprovalEntries().map((e) => e.slug));
+  }
   let disconnect: (() => Promise<void>) | undefined;
   try {
-    return await runQuizSeed(process.argv.slice(2), {
+    return await runQuizSeed(args, {
       seedDir: SEED_DIR,
       getDb: async () => {
         // Imported lazily so --dry-run and refused runs never open a connection.

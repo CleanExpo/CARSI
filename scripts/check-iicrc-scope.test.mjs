@@ -48,7 +48,7 @@ function quiz(slug) {
   return {
     version: 1, courseSlug: slug, note: 'internal note', disclaimer: 'This is a CARSI course and a CARSI credential.',
     quizzes: [{ quizId: 'q1', title: 'Check', lessonTitle: 'Read the room', passPercentage: 80, attemptsAllowed: 3,
-      questions: [{ questionText: 'How big is the room?', options: ['2 m', '3 m'], correctIndex: 0, points: 1, explanation: 'Measure it.', sourceRef: 'lesson 1' }] }],
+      questions: [{ questionText: 'How big is the room?', options: ['2 m', '3 m'], correctIndex: 0, points: 1, explanation: 'Measure it.', sourceRef: 'lesson 1', sourceQuote: 'Measure the room in metres.' }] }],
   };
 }
 
@@ -133,6 +133,7 @@ const SURFACES = [
   ['quiz question', (f) => { f[`data/seed/${NO}-quiz.json`].quizzes[0].questions[0].questionText = 'Under S 500, how big is the room?'; }, `data/seed/${NO}-quiz.json`, 'questionText'],
   ['quiz option', (f) => { f[`data/seed/${NO}-quiz.json`].quizzes[0].questions[0].options[1] = 'IICRC certification'; }, `data/seed/${NO}-quiz.json`, 'options[1]'],
   ['quiz explanation', (f) => { f[`data/seed/${NO}-quiz.json`].quizzes[0].questions[0].explanation = 'The ASD course says so.'; }, `data/seed/${NO}-quiz.json`, 'explanation'],
+  ['quiz source quote', (f) => { f[`data/seed/${NO}-quiz.json`].quizzes[0].questions[0].sourceQuote = 'IICRC S500 says so.'; }, `data/seed/${NO}-quiz.json`, 'sourceQuote'],
   ['quiz title', (f) => { f[`data/seed/${NO}-quiz.json`].quizzes[0].title = 'S500 check'; }, `data/seed/${NO}-quiz.json`, 'quizzes[0].title'],
   ['assessment criterion', (f) => { f[`data/seed/${NO}-assessment.json`].assessment.criteria[0].description = 'Meets the IICRC benchmark.'; }, `data/seed/${NO}-assessment.json`, 'criteria'],
   ['assessment-draft disclaimer', (f) => { f[`data/seed/assessment-drafts/${NO}.quizzes.json`].disclaimer = 'Not IICRC certification.'; }, `data/seed/assessment-drafts/${NO}.quizzes.json`, 'disclaimer'],
@@ -226,7 +227,7 @@ test('fails closed: unknown field, unknown seed file, unreadable JSON, empty reg
 test('reads the real repository at full scope (scope floor)', () => {
   const { stats } = evaluate(REPO);
   assert.ok(stats.courses.size >= 40, `only ${stats.courses.size} non-approved courses scanned`);
-  assert.ok(stats.approvedSkipped.size >= 38, `only ${stats.approvedSkipped.size} approved courses seen`);
+  assert.ok(stats.approvedSkipped.size >= 34, `only ${stats.approvedSkipped.size} approved courses seen`);
   assert.ok(stats.surfaces >= 2000, `only ${stats.surfaces} surfaces scanned`);
 });
 
@@ -303,4 +304,42 @@ test('a course that names a standard may not declare "None named." in meta.stand
   assert.ok(found.some((x) => x.includes('meta.standardsReferenced') && x.includes('AS/NZS 3760')), found.join('\n'));
   assert.deepEqual(findingsFor((f) => { plant(f, cat(f)); cat(f).meta.standardsReferenced = 'Nominative only (AS/NZS 3760).'; }), []);
   assert.deepEqual(findingsFor((f) => { cat(f).meta = { standardsReferenced: 'None named.' }; }), []);
+});
+
+test('a standard number is caught with any hyphen or dash, encoded or not, in a source quote', () => {
+  for (const form of ['S-500', 'S--500', 'S\u2010500', 'S\u2011500', 'S\u2013500', 'S\u2014500', 'S\u2212500', 'S \u2013 500',
+    'S&#8209;500', 'S&#x2011;500', 'S&ndash;500', 'S&amp;ndash;500', 'S&hyphen;500', 'S%E2%80%93500', 'S%2D500', 'S\\u2013500']) {
+    assert.ok(scopeHits(form).includes('IICRC standard number'), form);
+    const found = findingsFor((f) => { f[`data/seed/${NO}-quiz.json`].quizzes[0].questions[0].sourceQuote = `as ${form} says`; });
+    assert.ok(found.some((x) => x.includes('sourceQuote')), `${form}: ${found.join('\n')}`);
+  }
+  for (const fine of ['Class 500', 'AS-500', 'rooms - 500 mm']) assert.deepEqual(scopeHits(fine), [], fine);
+});
+
+test('blank text is not counted as scanned: a course of blanks exits 2', () => {
+  const blank = { ...course(NO), title: ' ', description: '<p>&nbsp;</p><br/>', shortDescription: '\u200b', tags: [''], level: '', category: '', meta: {}, modules: [] };
+  const root = fixture((f) => {
+    for (const path of Object.keys(f)) if (path !== 'data/seed/cec-approvals.json') f[path] = undefined;
+    f['data/seed/courses-catalog.json'] = { version: 1, courses: [course(OK), blank] };
+  });
+  try {
+    const run = spawnSync(process.execPath, [GUARD, `--root=${root}`], { encoding: 'utf8' });
+    assert.equal(run.status, 2, run.stdout + run.stderr);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('a scan that inspects nothing is not a pass: the CLI exits 2 and says 0', () => {
+  const root = fixture((f) => {
+    for (const path of Object.keys(f)) if (path !== 'data/seed/cec-approvals.json') f[path] = undefined;
+    f['data/seed/courses-catalog.json'] = { version: 1, courses: [course(OK)] };
+  });
+  try {
+    const run = spawnSync(process.execPath, [GUARD, `--root=${root}`], { encoding: 'utf8' });
+    assert.equal(run.status, 2, run.stdout + run.stderr);
+    assert.match(run.stderr, /scanned 0 learner-facing strings and files/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });

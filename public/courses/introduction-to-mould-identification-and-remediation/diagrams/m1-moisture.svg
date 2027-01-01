@@ -12,7 +12,7 @@
 <rect x="24" y="160" width="250" height="82" rx="8" fill="#e6f0fa" stroke="#2b6cb0" stroke-width="1.5"/>
 <text x="34" y="182" font-size="14" font-weight="700" fill="#1f2933">Indoor activities</text>
 <text x="34" y="202" font-size="12" fill="#3e4c59">People, showers, cooking, drying</text>
-<text x="34" y="219" font-size="12" fill="#3e4c59">7 to 22 kg of vapour a day (ABCB)</text>
+<text x="34" y="219" font-size="12" fill="#3e4c59">Family of four: 7 to 22 kg a day (ABCB)</text>
 <line x1="274" y1="201" x2="336" y2="200" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="24" y="256" width="250" height="82" rx="8" fill="#e6f0fa" stroke="#2b6cb0" stroke-width="1.5"/>
 <text x="34" y="278" font-size="14" font-weight="700" fill="#1f2933">Condensation</text>

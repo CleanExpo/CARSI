@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
 <title id="t">A one-page psychrometric routine</title>
-<desc id="d">Five steps for each visit: measure temperature and RH, convert to g/kg and dew point, compare with outside and the target, check the equipment and power, then log the result and the material readings.</desc>
+<desc id="d">Five steps for each visit: measure temperature and RH, convert to g/kg and dew point, compare with outside and the target and check the dew point against the coldest surface, check the equipment and power, then log the result and the material readings.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#52606d"/></marker></defs>
 <rect width="800" height="460" fill="#ffffff"/>
 <text x="24" y="36" font-size="20" font-weight="700" fill="#1f2933">A one-page psychrometric routine</text>
@@ -19,7 +19,7 @@
 <text x="44" y="244" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
 <rect x="80" y="212" width="696" height="60" rx="8" fill="#e6f0fa" stroke="#2b6cb0" stroke-width="1.5"/>
 <text x="90" y="238" font-size="14" font-weight="700" fill="#1f2933">Compare</text>
-<text x="90" y="256" font-size="12" fill="#3e4c59">Room g/kg against outside and the target</text>
+<text x="90" y="256" font-size="12" fill="#3e4c59">Room g/kg against outside and the target, and the dew point against the coldest surface</text>
 <circle cx="44" cy="313" r="16" fill="#2b6cb0" stroke="#2b6cb0" stroke-width="1.5"/>
 <text x="44" y="318" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
 <rect x="80" y="286" width="696" height="60" rx="8" fill="#f3f5f7" stroke="#52606d" stroke-width="1.5"/>

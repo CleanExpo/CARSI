@@ -6,9 +6,9 @@
 ## 1. The four levers, checked on arrival
 
 - [ ] Warmth: air temperature recorded; heat only where the building can take it (QBCC warns that too much heat can warp and split wood).
-- [ ] Moving air: air is moving across the wet surfaces, not just through the room.
+- [ ] Moving air: air is moving across the wet surfaces, not just through the room. Never over visible mould, or over a contaminated surface that has not been cleaned.
 - [ ] Dry air: RH and g/kg recorded; damp air is being removed, not just heated.
-- [ ] Exposed area: skirtings, plinths and linings opened where water is trapped behind.
+- [ ] Exposed area: skirtings, plinths and linings opened where water is trapped behind. Nothing is cut, drilled, lifted, moved or removed until power is confirmed off by a licensed electrician and asbestos is checked by a competent person. Wall lining also stays on until a builder says it is not bracing, or has put temporary bracing in place. If asbestos is found, stop: a licensed asbestos removalist takes over.
 
 ## 2. Vapour pressure gap (CARSI arithmetic)
 

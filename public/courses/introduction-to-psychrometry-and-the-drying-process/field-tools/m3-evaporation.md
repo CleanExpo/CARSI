@@ -5,9 +5,11 @@
 
 ## 1. Steps
 
+- [ ] Clean water only. Sewage, floodwater or not sure? Stop: protect, remove and clean before any fan runs.
+- [ ] Before anyone steps into the wet: power isolated and confirmed off by a licensed electrician, solar and batteries included. Wet appliances unplugged until an electrician has checked them.
 - [ ] Remove standing water first (extraction beats evaporation every time).
-- [ ] Start airflow across wet surfaces; keep air moving over them.
-- [ ] Start dehumidification; keep windows and doors shut unless outside g/kg is lower than room g/kg.
+- [ ] Start airflow across clean, wet surfaces, on a circuit the electrician has cleared, and keep it moving. Never run an air mover over visible mould or an uncleaned contaminated surface.
+- [ ] Start dehumidification on a circuit the electrician has cleared; keep windows and doors shut unless outside g/kg is lower than room g/kg.
 - [ ] Record room and outside air (temperature, RH, g/kg).
 - [ ] Note the surface temperature of the wettest material.
 

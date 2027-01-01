@@ -42,7 +42,7 @@
 <text x="282.5" y="230.651" font-size="14" font-weight="700" fill="#2b6cb0">B</text>
 <path d="M370,211.651 L370,380" stroke="#b42318" stroke-width="1.5" fill="none" stroke-dasharray="4 4"/>
 <path d="M278.5,211.651 L278.5,380" stroke="#2b6cb0" stroke-width="1.5" fill="none" stroke-dasharray="4 4"/>
-<rect x="590" y="92" width="186" height="110" rx="8" fill="#fff6f5" stroke="#b42318" stroke-width="1.5"/>
+<rect x="590" y="92" width="186" height="102" rx="8" fill="#fff6f5" stroke="#b42318" stroke-width="1.5"/>
 <text x="600" y="118" font-size="14" font-weight="700" fill="#1f2933">A: the air in the</text>
 <text x="600" y="136" font-size="14" font-weight="700" fill="#1f2933">room</text>
 <text x="600" y="154" font-size="12" fill="#3e4c59">30 °C dry-bulb</text>

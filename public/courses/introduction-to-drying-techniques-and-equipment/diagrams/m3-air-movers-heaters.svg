@@ -12,7 +12,7 @@
 <text x="438" y="119" font-size="13" font-weight="700" fill="#1f2933">7.0 A</text>
 <text x="40" y="158" font-size="13" fill="#1f2933">Heater alone</text>
 <rect x="260" y="142" width="211.1111111111111" height="24" rx="4" fill="#fdf0e6" stroke="#b45309" stroke-width="1.5"/>
-<text x="512.7777777777778" y="159" font-size="13" font-weight="700" fill="#1f2933">8.7 A</text>
+<text x="463" y="159" text-anchor="end" font-size="13" font-weight="700" fill="#1f2933">8.7 A</text>
 <text x="40" y="198" font-size="13" fill="#1f2933">All on one outlet</text>
 <rect x="260" y="182" width="381.2" height="24" rx="4" fill="#fff6f5" stroke="#b42318" stroke-width="1.5"/>
 <text x="649.2" y="199" font-size="13" font-weight="700" fill="#1f2933">15.7 A</text>
