@@ -1,0 +1,704 @@
+{
+  "version": 1,
+  "courseSlug": "introduction-to-drying-industrial-and-manufacturing-sites",
+  "status": "draft",
+  "note": "Draft module checks and final assessment for practitioner review. Original questions; no standard text reproduced.",
+  "quizzes": [
+    {
+      "quizId": "97f0a6ca-e20c-57da-82a3-68f317c373d8",
+      "lessonTitle": "Module 1 check",
+      "title": "Introduction to Drying Industrial and Manufacturing Sites: Module 1 check",
+      "passPercentage": 70,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Line A loses more each day but waits six weeks for a drive. Line B only needs drying. Where does extra equipment go first?",
+          "options": [
+            "To Line B, where drying is the delay",
+            "To Line A, where losses are the highest",
+            "To both lines, split evenly by floor area",
+            "To neither line, until the drive has arrived"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "Extra drying only saves money where drying is what holds the line up. Line A still waits for its drive."
+        },
+        {
+          "questionText": "The hall is dry but the chillers will not start. Where should you look?",
+          "options": [
+            "High roof sheets, gutters and skylights",
+            "Low pits, trenches and plant rooms",
+            "Front office walls, carpets and ceilings",
+            "Dispatch area racks, pallets and cartons"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Services often sit at the lowest points, so water can reach them even when the production floor looks fine."
+        },
+        {
+          "questionText": "Why ask about the plant's condition before the event?",
+          "options": [
+            "To set a fair baseline for drying",
+            "To find reasons for reducing the claim",
+            "To avoid taking any readings on site",
+            "To choose which supervisor is at fault"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "A baseline stops old dampness and old faults being mixed up with new damage, and keeps the drying goal realistic."
+        },
+        {
+          "questionText": "A forklift driver is tipping wet pallets into a skip as you arrive. What comes first?",
+          "options": [
+            "Help load so the floor clears",
+            "Photograph the skip once it's full",
+            "Count only pallets that look wet",
+            "Stop disposal and set up holding"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "Once stock leaves, its identity, condition and ownership are hard to prove. Hold it until it's recorded and approved."
+        },
+        {
+          "questionText": "The client asks whether insurance will pay for night shift. What do you say?",
+          "options": [
+            "Say yes, because faster work saves money",
+            "Say no, because night work costs more",
+            "Give cost and benefit, refer cover questions",
+            "Refuse to discuss any costs or timing"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "You can explain the cost and time saved. Whether the policy responds is for the insurer or broker."
+        },
+        {
+          "questionText": "Water reached 90 mm. Cartons sit on pallet decks 140 mm high. What is the most likely concern?",
+          "options": [
+            "Full immersion of the lowest carton layer",
+            "Humidity and wet timber under the stock",
+            "Structural failure of the pallet racking uprights",
+            "Fire risk from wet cardboard drying out"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "The stock base was 50 mm above the water, so it was not immersed. Damp air and wet pallets are the likely issue."
+        }
+      ]
+    },
+    {
+      "quizId": "76e96498-b376-5811-990f-473f41b132d5",
+      "lessonTitle": "Module 2 check",
+      "title": "Introduction to Drying Industrial and Manufacturing Sites: Module 2 check",
+      "passPercentage": 70,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Water is running across a foundry floor and a furnace holds molten metal. What do you do?",
+          "options": [
+            "Squeegee the water to one side",
+            "Start pumps beside the furnace base",
+            "Spray the metal until it cools",
+            "Stay out and ask the foundry"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "Moisture meeting molten metal can cause a steam explosion. The people who run the foundry control that hazard."
+        },
+        {
+          "questionText": "A bakery has flour dust on cable trays above a wet floor. What about the fans?",
+          "options": [
+            "Run them low and face them upwards",
+            "Run them only while staff are outside",
+            "Keep them off until dust is cleared",
+            "Use them to blow the trays clean"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "Airflow can lift combustible dust into a cloud near an ignition source, and ordinary fans are not rated for that area."
+        },
+        {
+          "questionText": "Under the model code, when does entry to a confined space begin?",
+          "options": [
+            "When both feet touch the bottom",
+            "When head or torso is inside",
+            "When work inside takes ten minutes",
+            "When the stand-by person walks away"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Leaning in counts. Your head and upper body are in the space, so the permit process applies first."
+        },
+        {
+          "questionText": "Which of these is an isolation?",
+          "options": [
+            "A personal lock on the energy source",
+            "A signed tag tied to the switch",
+            "A pressed emergency stop on the panel",
+            "A verbal promise from the day shift"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "Tags give information and emergency stops are not isolation. A lock held by each exposed person is what protects them."
+        },
+        {
+          "questionText": "A flood has moved a drum and washed off its label. What do you do?",
+          "options": [
+            "Open it slowly and smell it",
+            "Keep clear and have it identified",
+            "Roll it outside to the yard",
+            "Empty it into the floodwater tank"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Treat an unlabelled container as unknown. Opening, moving or mixing it can create a new emergency."
+        },
+        {
+          "questionText": "Someone narrowly avoids a serious electric shock. Nobody is hurt. What applies in Australia?",
+          "options": [
+            "It may be notifiable, so preserve the site",
+            "It is never notifiable unless someone is hurt",
+            "It can wait until the job is finished",
+            "It only matters if some equipment was damaged"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "A dangerous incident can be notifiable without an injury. Make people safe, leave the scene and contact the regulator."
+        }
+      ]
+    },
+    {
+      "quizId": "4b7cad03-4a2b-5ea8-bfcf-f301798058f6",
+      "lessonTitle": "Module 3 check",
+      "title": "Introduction to Drying Industrial and Manufacturing Sites: Module 3 check",
+      "passPercentage": 70,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Your drying zone shares a wall with a line that is restarting. What do you check first?",
+          "options": [
+            "Which brand of sheeting was used",
+            "Which way the air is moving",
+            "Whether the floor has been painted",
+            "How many crew shirts are clean"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Air carries dust, moisture and odour across boundaries. The drying side should not blow towards production."
+        },
+        {
+          "questionText": "A supervisor says bay 4 is ready. What is the best reply?",
+          "options": [
+            "Great, start the line!",
+            "Good, remove every lock!",
+            "Fine, send everyone home!",
+            "Ready for what, exactly?"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "Ready to enter, energise, run empty and make saleable product are different stages with different people signing."
+        },
+        {
+          "questionText": "Enclosure air rises from 8 to 11 g/kg on the first production morning. What is the likely cause?",
+          "options": [
+            "Grams per kilogram rises with temperature",
+            "The moisture meter batteries have failed",
+            "Restarted production is adding moist air",
+            "Steel machinery is releasing stored water"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "Doors, washdown, warm product and make-up air all change on restart. Look at what changed before swapping machines."
+        },
+        {
+          "questionText": "A safety switch trips at midnight and holds after one reset. What now?",
+          "options": [
+            "Find the faulty item before continuing",
+            "Carry on, because it is holding",
+            "Tape the switch in the on-position",
+            "Move the load to another switch"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "It tripped because current leaked. The fault is still there until somebody finds it and tags it out."
+        },
+        {
+          "questionText": "Where does a petrol generator belong on a drying job?",
+          "options": [
+            "Inside, beside an open roller door",
+            "Outside, well away from air intakes",
+            "Inside, under a working exhaust fan",
+            "Outside, against the desiccant air intake"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Carbon monoxide has no smell or colour. A shed with an open door is still indoors, and intakes can draw exhaust in."
+        },
+        {
+          "questionText": "Sprinklers will be off overnight while drying equipment runs. What is needed?",
+          "options": [
+            "Agreed fire watch and notified parties",
+            "Extra dehumidifiers and a locked gate",
+            "Dimmed lighting and a morning check",
+            "Wider plastic sheets across the aisles"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "Reduced protection with running equipment needs someone watching, no hot work, and the right people told beforehand."
+        }
+      ]
+    },
+    {
+      "quizId": "65cfb65d-594c-57b9-a1cb-29e063e36396",
+      "lessonTitle": "Module 4 check",
+      "title": "Introduction to Drying Industrial and Manufacturing Sites: Module 4 check",
+      "passPercentage": 70,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Air is 24 °C at 65% RH. A press frame is 14 °C. What happens?",
+          "options": [
+            "Water evaporates from the press frame",
+            "Water condenses on the press frame",
+            "Nothing, because the air feels warm",
+            "Nothing, because steel cannot hold water"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "The dew point of that air is about 17 °C. The steel is colder than that, so moisture forms on it."
+        },
+        {
+          "questionText": "A coastal flood leaves salt on machinery. Air is held at 45% RH. What can still happen?",
+          "options": [
+            "Salt can stay wet and corrode steel",
+            "Salt will evaporate along with the water",
+            "Salt will protect steel from further rust",
+            "Salt can only react above ninety percent"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "Magnesium chloride in sea salt takes up water from about 35% RH. Clean the salt off before final drying."
+        },
+        {
+          "questionText": "Steel-skinned panels stood in water. The faces are dry. What next?",
+          "options": [
+            "Sign off, because the metal faces are dry",
+            "Heat the faces until the joints turn warm",
+            "Drill several holes wherever it seems most convenient",
+            "Check base channels and joints with a contractor"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "The skins hide water in the core and base channel. The core type and any fire or structural role must be known first."
+        },
+        {
+          "questionText": "You find wet, old pipe lagging with a chalky cover. What do you do?",
+          "options": [
+            "Cut a small piece for testing",
+            "Wrap it tightly and add heat",
+            "Leave it and call an assessor",
+            "Vacuum it with the workshop machine"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "You can't identify asbestos by looking. Keep people away until an assessor or competent person has checked it."
+        },
+        {
+          "questionText": "Dehumidifiers collect 500 L a day in a large shed but material readings do not move. What is likely?",
+          "options": [
+            "They are drying outside air",
+            "They are drying the slab",
+            "They are all switched off",
+            "They are set too cold"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "Leakage can bring in hundreds of litres a day. Compare inside and outside g/kg, then shrink and seal the space."
+        },
+        {
+          "questionText": "Where must the wet exhaust from a desiccant unit go?",
+          "options": [
+            "Upwards, towards the highest roof beam",
+            "Outside, away from every air intake",
+            "Sideways, into the next empty bay",
+            "Back, into the unit's own inlet"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "That airstream carries the water you removed. Venting it indoors moves the moisture instead of removing it."
+        }
+      ]
+    },
+    {
+      "quizId": "f5c18184-8a0f-56c1-a2b4-cbd0860a9424",
+      "lessonTitle": "Module 5 check",
+      "title": "Introduction to Drying Industrial and Manufacturing Sites: Module 5 check",
+      "passPercentage": 70,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "A 3 °C margin above dew point is best described as what?",
+          "options": [
+            "A limit in the safety regulations",
+            "A working margin from good practice",
+            "A clause in every insurance policy",
+            "A rule set by each council"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "It's a practical margin. Calling it law when it isn't costs you credibility with the client's engineer."
+        },
+        {
+          "questionText": "A crew from Albury is sent to Wodonga. What changes?",
+          "options": [
+            "The safety Act that applies",
+            "The boiling point of water",
+            "The voltage of ordinary outlets",
+            "The meaning of relative humidity"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "Wodonga is in Victoria, which has its own Occupational Health and Safety Act. Check the local rules before starting."
+        },
+        {
+          "questionText": "Floodwater in a factory yard looks clear. Can you pump it to the grate?",
+          "options": [
+            "Yes, clear water is always clean",
+            "Yes, if the pump is small",
+            "No, clear water can be contaminated",
+            "No, unless it is raining heavily"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "Looks don't prove anything. Find out what it touched, where the grate goes and who has to approve the discharge."
+        },
+        {
+          "questionText": "The client has a trade wastewater agreement. Does it cover the flood water?",
+          "options": [
+            "Always, because water is just water",
+            "Always, once the pump is hired",
+            "Only if the water looks dirty",
+            "Only if the authority confirms it"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "An agreement usually covers the normal process. Get confirmation that this water is included before you discharge it."
+        },
+        {
+          "questionText": "Why keep slightly dirty water apart from spilled plating solution?",
+          "options": [
+            "Mixing makes the pump run much slower",
+            "Mixing makes all of it harder waste",
+            "Mixing makes the sample bottles look cloudy",
+            "Mixing makes the floor take longer drying"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "One small hazardous stream can turn thousands of litres into waste that needs special handling."
+        },
+        {
+          "questionText": "You find an error in yesterday's drying log. What do you do?",
+          "options": [
+            "Add a dated correction beside it",
+            "Rewrite the page so it's neat",
+            "Delete the entry and say nothing",
+            "Wait until somebody else notices it"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "An honest, dated correction keeps the record believable. Changing the original damages trust in all of it."
+        }
+      ]
+    },
+    {
+      "quizId": "737957c4-b711-53af-ba6e-3e240de6d5bd",
+      "lessonTitle": "Module 6 check",
+      "title": "Introduction to Drying Industrial and Manufacturing Sites: Module 6 check",
+      "passPercentage": 70,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "A fitter wants to bump a flooded motor for one second. What do you say?",
+          "options": [
+            "Yes, because one second is harmless",
+            "No power until it is tested",
+            "Yes, if the casing feels dry",
+            "No, unless the room is warm"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "A moment of power can destroy a wet winding. It needs inspection and testing by the right people first."
+        },
+        {
+          "questionText": "Gearbox oil looks clear at the dipstick after a flood. What does that prove?",
+          "options": [
+            "Plenty, as water floats above oil",
+            "Plenty, as gearboxes are always sealed",
+            "Little, as oil absorbs every contaminant",
+            "Little, as water sinks below oil"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "Water collects at the bottom. Take the sample from the lowest point before anyone turns the shaft."
+        },
+        {
+          "questionText": "A cabinet sits above the tide mark but its cables run through a flooded trench. What now?",
+          "options": [
+            "Clear it, because the cabinet stayed dry",
+            "Have the electrician check the cable entries",
+            "Heat it strongly until the trench dries",
+            "Seal it tightly and restore the power"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Water can travel along cables into a box that never flooded. The electrician decides if it can be energised."
+        },
+        {
+          "questionText": "When should safety interlocks be proved?",
+          "options": [
+            "Before the machine they protect runs",
+            "After the first full production week",
+            "During the final invoice and handover",
+            "Whenever the production manager has time"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "Guards, interlocks and emergency stops protect the people doing the dry run, so they have to be proved first."
+        },
+        {
+          "questionText": "A cooling tower sat idle for three weeks. What is needed before restart?",
+          "options": [
+            "Approval from the nearest neighbouring business",
+            "A full tank of ordinary detergent",
+            "Input from the water treatment contractor",
+            "Two hours of running without water"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "Idle water systems can grow Legionella. The treatment contractor needs to be part of the restart plan."
+        },
+        {
+          "questionText": "A motor casing was 42 °C in a 22 °C room. Now it is 50 °C in a 23 °C room, same load. What does that show?",
+          "options": [
+            "Its temperature rise is 7 °C higher",
+            "Its temperature rise is 8 °C lower",
+            "Its temperature rise has not changed yet",
+            "Its temperature rise cannot be compared here"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "The rise was 20 °C and is now 27 °C at the same load. Compare rise over room temperature, then call the electrician."
+        }
+      ]
+    },
+    {
+      "quizId": "59119bed-5256-513d-a84f-a35f51b574fe",
+      "lessonTitle": "Module 7 check",
+      "title": "Introduction to Drying Industrial and Manufacturing Sites: Module 7 check",
+      "passPercentage": 70,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Wet silt covers a workshop floor. What is the best order?",
+          "options": [
+            "Dry it, sweep it, then rinse",
+            "Blow it out, then mop up",
+            "Remove it damp, rinse, then dry",
+            "Heat it, then vacuum the dust"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "Dry silt becomes airborne dust that spreads through the building. Take it up while it's still wet."
+        },
+        {
+          "questionText": "Several people have headaches near a running heater. What comes first?",
+          "options": [
+            "Get everyone out and call for help",
+            "Get water and keep everyone working inside",
+            "Get the manual and check the warranty",
+            "Get more fans and turn heat up"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "It could be carbon monoxide. Move people to fresh air and get emergency help before anyone investigates."
+        },
+        {
+          "questionText": "You need 3,600 m³/h and each scrubber measures 1,350 m³/h in place. How many units?",
+          "options": [
+            "Two",
+            "Three",
+            "One",
+            "Five"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "3,600 divided by 1,350 is 2.7, so three. Use measured airflow, because a loaded filter moves less than the label says."
+        },
+        {
+          "questionText": "Final readings pass while the equipment is still running. What next?",
+          "options": [
+            "Turn it off and recheck later",
+            "Pack up and issue the certificate",
+            "Increase the heat and leave it",
+            "Average the results with day one"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "Hidden water shows up once the airflow stops. Recheck after at least 24 hours with equipment off."
+        },
+        {
+          "questionText": "You are asked to add \"safe for food production\" to a drying certificate. What do you do?",
+          "options": [
+            "Add it, because the room is dry",
+            "Add it, if the client insists strongly",
+            "Refuse to issue any certificate at all",
+            "Certify the drying and refer food release"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "Your evidence covers drying. Fitness for food is decided by the client's quality manager."
+        },
+        {
+          "questionText": "An air sample is below the workplace exposure limit. Is the room cleared for reopening?",
+          "options": [
+            "Yes, that is what limits mean",
+            "Not from that result by itself",
+            "Yes, if the room smells fresh",
+            "Not until the limit is halved"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Exposure limits protect workers over a shift. Clearance uses criteria agreed for this job and this space."
+        }
+      ]
+    },
+    {
+      "quizId": "8351bc11-0cfe-579f-b834-81f5b40c343c",
+      "lessonTitle": "Final assessment",
+      "title": "Introduction to Drying Industrial and Manufacturing Sites: Final assessment",
+      "passPercentage": 70,
+      "attemptsAllowed": 3,
+      "questions": [
+        {
+          "questionText": "Sunday night, the fire panel is off and your equipment will run unattended in a powder coating plant. What is the best plan?",
+          "options": [
+            "Leave quietly and check the panel on Monday",
+            "Turn lights on and lock the front gate",
+            "Arrange a fire watch and tell everyone affected",
+            "Add more fans so the drying finishes sooner"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "Protection is reduced while risk is higher. A person on watch and informed parties cover that gap."
+        },
+        {
+          "questionText": "The air is 13 °C at 85% RH and a press frame is 11 °C. The client wants heaters now. What is the best first step?",
+          "options": [
+            "Add heat quickly before lowering the humidity",
+            "Lower the dew point before adding heat",
+            "Open the doors before adding any equipment",
+            "Wrap the press before removing the salt"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "The dew point is about 10.5 °C, so there's almost no margin. Heating a wet space first would make the steel sweat."
+        },
+        {
+          "questionText": "Two businesses are working in the same bay. Who holds safety duties?",
+          "options": [
+            "Only the business with more workers",
+            "Only the business that arrived first",
+            "Both of them, for own work",
+            "Neither of them, once insurers attend"
+          ],
+          "correctIndex": 2,
+          "points": 1,
+          "explanation": "Each business has duties that can't be transferred, and they must consult and coordinate with each other."
+        },
+        {
+          "questionText": "A flooded plant needs compressed air for both priority lines. The compressor controls are under water. What saves most time?",
+          "options": [
+            "Drying the whole production hall much faster",
+            "Arranging a temporary compressor outside very early",
+            "Painting the compressor room before it restarts",
+            "Waiting for the compressor pit to drain"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Both lines depend on that service. Replacing it temporarily removes the hold-up while repairs happen."
+        },
+        {
+          "questionText": "A shed leaks 4,000 m³/h. Outside air holds 4 g/kg more than your target. Air is 1.2 kg/m³. Roughly how much water enters each day?",
+          "options": [
+            "About 460 litres",
+            "About 46 litres",
+            "About 4,600 litres",
+            "About 19 litres"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "4,000 × 1.2 × 4 ÷ 1,000 is 19.2 L an hour, and × 24 is about 461 L a day."
+        },
+        {
+          "questionText": "What is the first step for salt-contaminated steel?",
+          "options": [
+            "Lower humidity to sixty percent",
+            "Spray oil over the residue",
+            "Wrap it tightly in plastic",
+            "Clean off the salt properly"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "Salt keeps pulling moisture from the air. Remove it, then dry and protect the steel."
+        },
+        {
+          "questionText": "A material stays at the same reading for 24 hours while the air is dry and steady. What should you do?",
+          "options": [
+            "Ask where the water is trapped",
+            "Sign it off as fully dried",
+            "Double the number of air movers",
+            "Change the meter until it passes"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "If the air is right and the material isn't responding, the water is trapped or the target is wrong."
+        },
+        {
+          "questionText": "You did not enter a pit because there was no permit. What goes in the record?",
+          "options": [
+            "Nothing, because no work was done there",
+            "A note that all areas were completed",
+            "Only the time the crew finished work",
+            "The pit, the reason and who knew"
+          ],
+          "correctIndex": 3,
+          "points": 1,
+          "explanation": "Recording what you didn't do, why, and who was told protects the client and you."
+        },
+        {
+          "questionText": "Which statement belongs on your own release document?",
+          "options": [
+            "Press area met agreed drying goals",
+            "Whole plant is safe to operate",
+            "All product is fit for sale",
+            "Every electrical item is now sound"
+          ],
+          "correctIndex": 0,
+          "points": 1,
+          "explanation": "Sign for what you assessed. Electrical safety, product release and plant safety belong to other people."
+        },
+        {
+          "questionText": "Why plan a visit one month after restart?",
+          "options": [
+            "Moisture meters need one month's rest",
+            "Corrosion and bearing faults appear later",
+            "Insurers always pay after one month",
+            "Drying equipment must stay one month"
+          ],
+          "correctIndex": 1,
+          "points": 1,
+          "explanation": "Many restart failures show up between day 2 and day 30. A follow-up catches them during a planned stop."
+        }
+      ]
+    }
+  ]
+}
