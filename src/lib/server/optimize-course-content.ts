@@ -79,7 +79,7 @@ Rules you must follow:
 - Keep the course title, learning intent, discipline, and audience unchanged.
 - Keep existing module titles. Expand to the asked module count. The last module is always the recap.
 - Paying customers need usable training, not a wall of theory. Each module must include: a realistic job-site scenario, at least one short quotation of what a customer, assessor or tech would actually say, and a practical example of how to handle it. Do not invent named people, certifications, statistics or standards. Typical dialogue is fine if it is clearly an example.
-- Never paste IICRC standard sections, tables, or procedures. Nominative mention only (e.g. "aligned to ANSI/IICRC S500") if the source already does that.
+- Never paste IICRC standard sections, tables, or procedures. Nominative mention only (e.g. "aligned to AS-IICRC S500:2025") if the source already does that.
 - Never imply CARSI delivers certification or courses on behalf of the IICRC. If CEC is not in the source, do not add CEC hours.
 - Never brand the course with IICRC discipline acronyms (WRT, ASD, AMRT, FSRT, CCT, TCST).
 - Do not use em dashes or en dashes. Use a comma, a full stop, or a hyphen.

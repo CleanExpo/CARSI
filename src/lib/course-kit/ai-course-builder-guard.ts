@@ -6,7 +6,7 @@
  * course-builder submission with the shared standards-excerpt heuristic and REJECTS the
  * request BEFORE any model call when a field looks like pasted IICRC standard body text.
  *
- * Nominative references ("aligned to ANSI/IICRC S500:2021") carry no cite-density and
+ * Nominative references ("aligned to AS-IICRC S500:2025") carry no cite-density and
  * pass — reproduced standard sections, clause-numbered procedures and repeated normative
  * "shall" language do not. This is fail-closed: a hit blocks generation, it does not warn.
  */
@@ -21,7 +21,7 @@ export class CourseBuilderInputError extends Error {
       'Submission appears to contain IICRC standard text, which must never be entered into AI ' +
         'tooling (IICRC AI Use Policy). Describe the topic in your own words or paste a ' +
         'CARSI-authored outline instead — reference a standard nominatively (e.g. "aligned to ' +
-        'ANSI/IICRC S500"), never its sections, tables or procedures.'
+        'AS-IICRC S500:2025"), never its sections, tables or procedures.'
     );
     this.name = 'CourseBuilderInputError';
     this.hits = hits;
