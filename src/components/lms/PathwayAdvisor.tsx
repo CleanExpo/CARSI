@@ -81,7 +81,7 @@ export function PathwayAdvisor() {
               type="button"
               onClick={() => setSelectedId(option.id)}
               aria-pressed={active}
-              className={`group relative flex h-56 w-44 shrink-0 snap-start flex-col justify-end overflow-hidden rounded-[1.75rem] bg-[#071426] p-5 text-left text-white transition-shadow focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[#146fc2] lg:h-72 lg:w-auto ${
+              className={`group relative flex h-52 w-36 shrink-0 snap-start flex-col justify-end overflow-hidden rounded-[1.75rem] bg-[#071426] p-4 text-left text-white transition-shadow focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[#146fc2] lg:h-72 lg:w-auto lg:p-5 ${
                 active ? 'ring-4 ring-[#146fc2]' : ''
               }`}
             >
@@ -89,7 +89,7 @@ export function PathwayAdvisor() {
                 src={tile.src}
                 alt=""
                 fill
-                sizes="(min-width: 1024px) 18vw, 11rem"
+                sizes="(min-width: 1024px) 18vw, 9rem"
                 className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                 style={{ objectPosition: tile.focus }}
               />
