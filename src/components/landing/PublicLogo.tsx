@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { CARSI_LOGO_SRC } from './carsi-logo';
 
 type PublicLogoProps = {
-  variant: 'nav' | 'footer' | 'auth';
+  variant: 'nav' | 'footer' | 'auth' | 'document';
   /**
    * Background the wordmark sits on. `light` (default) uses the navy-lettered
    * `/logo/logo1.png`; `chrome` is for the dark navy bands (auth card, dark nav and
@@ -35,6 +35,14 @@ const logoConfig = {
     className: 'h-14 w-auto max-w-[min(240px,88vw)] object-contain',
     sizes: '(max-width: 768px) 88vw, 240px',
     priority: true,
+  },
+  /** On a certificate, ticket or page masthead. */
+  document: {
+    width: 142,
+    height: 40,
+    className: 'h-10 w-auto object-contain',
+    sizes: '142px',
+    priority: false,
   },
 } as const;
 

@@ -1,6 +1,7 @@
 'use client';
 
 import { motion, useReducedMotion } from 'framer-motion';
+import { PublicLogo } from '@/components/landing/PublicLogo';
 import { useLandingReveal } from '@/components/landing/use-landing-reveal';
 import {
   LANDING_EASE,
@@ -164,14 +165,9 @@ export function HomeGrowthSection({ stops }: { stops: RoadshowStop[] }) {
               <div className="min-w-0 flex-1 px-6 py-6 sm:px-8 sm:py-7">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
-                    <span
-                      className="flex h-6 w-6 items-center justify-center rounded-md bg-[#146fc2] text-[10px] font-bold text-white"
-                      aria-hidden
-                    >
-                      C
-                    </span>
+                    <PublicLogo variant="document" />
                     <span className="font-[family-name:var(--font-display)] text-sm font-semibold tracking-[0.02em] text-slate-900">
-                      CARSI <span className="font-normal text-slate-400">×</span> CCW
+                      <span className="font-normal text-slate-400">×</span> CCW
                     </span>
                   </div>
                   <span className="rounded-full border border-[#ed9d24]/35 bg-[#fff8ef] px-2.5 py-1 text-[9px] font-semibold tracking-[0.14em] text-[#a85500] uppercase">

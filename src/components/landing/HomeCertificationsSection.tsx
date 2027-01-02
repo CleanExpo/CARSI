@@ -10,6 +10,7 @@ import { useRef } from 'react';
 import { useScrollDepth } from '@/components/landing/use-scroll-depth';
 import { Award, BadgeCheck, ShieldCheck } from 'lucide-react';
 
+import { PublicLogo } from '@/components/landing/PublicLogo';
 import { PUBLIC_SHELL_INNER_CLASS } from '@/components/landing/public-shell-width';
 
 import { DISPLAY_XL } from '@/components/marketing/buttons';
@@ -99,16 +100,8 @@ export function HomeCertificationsSection({
                 />
 
                 <div className="relative text-center">
-                  <div className="flex items-center justify-center gap-2">
-                    <span
-                      className="flex h-6 w-6 items-center justify-center rounded-md bg-[#146fc2] text-[10px] font-bold text-white"
-                      aria-hidden
-                    >
-                      C
-                    </span>
-                    <span className="font-[family-name:var(--font-display)] text-sm font-semibold tracking-[0.02em] text-slate-900">
-                      CARSI
-                    </span>
+                  <div className="flex justify-center">
+                    <PublicLogo variant="document" />
                   </div>
                   <p className="mt-4 text-[9px] font-semibold tracking-[0.32em] text-slate-600 uppercase">
                     Certificate of Designation
@@ -162,7 +155,7 @@ export function HomeCertificationsSection({
 
                     <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/70 bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold text-emerald-700">
                       <ShieldCheck className="h-3 w-3" aria-hidden />
-                      carsi.au/verify
+                      carsi.com.au
                     </div>
                   </div>
                 </div>
