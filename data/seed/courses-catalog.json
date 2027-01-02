@@ -9340,6 +9340,20 @@
          "kind": "image"
         }
        ]
+      },
+      {
+       "id": "7c4e9f12-8b3a-4d5e-9f1a-2b3c4d5e6f70",
+       "title": "Final knowledge check",
+       "contentType": "quiz",
+       "contentBody": "9e586bc9-f573-4fa8-b5e7-d1ab58378c88",
+       "orderIndex": 2,
+       "isPreview": false,
+       "resources": [
+        {
+         "label": "CARSI Carpet Cleaning Practitioner — Knowledge Check",
+         "url": "quiz:9e586bc9-f573-4fa8-b5e7-d1ab58378c88"
+        }
+       ]
       }
      ]
     }
