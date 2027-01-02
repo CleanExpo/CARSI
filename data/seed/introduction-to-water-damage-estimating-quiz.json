@@ -3,7 +3,7 @@
   "status": "draft",
   "courseSlug": "introduction-to-water-damage-estimating",
   "disclaimer": "Educational assessment. This is a CARSI course and a CARSI credential, written as original Australian training.",
-  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026). Founder to review before wiring live.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026, with later safety corrections that go live only when their database files are run). Founder to review before wiring live.",
   "quizzes": [
     {
       "quizId": "ff83777e-8b5a-4738-baeb-8ef6c9570514",
@@ -157,14 +157,14 @@
           "options": [
             "Remove the wet insulation, then photograph",
             "Phone the insurer before taking photographs",
-            "Stop, then photograph and log readings",
+            "Stop, redo safety checks, then record it",
             "Finish the wall, then document everything"
           ],
           "correctIndex": 2,
           "points": 1,
           "sourceRef": "M6 — Module 6: Documentation and Dispute Resolution",
-          "sourceQuote": "The practical rule is simple: before you remove anything that reveals concealed damage, stop and document what you found.",
-          "explanation": "Before you remove anything that reveals concealed damage, stop and document it with photographs and readings so a supplement can be approved."
+          "sourceQuote": "The practical rule is simple: when removal reveals concealed damage, stop, check that the asbestos, cable, pipe and power checks cover what is now exposed, and document what you found.",
+          "explanation": "When removal reveals concealed damage, stop, check that the asbestos, cable, pipe and power checks cover what is now exposed, then document it with photographs and readings so a supplement can be approved."
         },
         {
           "questionText": "Which cost sits on top of your direct costs in a price build-up?",

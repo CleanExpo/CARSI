@@ -59,7 +59,7 @@ export const WATER_DAMAGE_INTERACTIVE_PILOT: InteractiveExperience = {
               label: 'Keep everyone out until a licensed electrician confirms the supply is off',
               correct: true,
               feedback:
-                'Correct. Only touch a switchboard you can reach dry-footed and that water has had no chance of getting into. Once the supply is confirmed safe, connect extraction gear through a tested-and-tagged lead and a portable RCD.',
+                'Correct. Use the switches on the front of a switchboard only if all of this is true: your employer or business has trained and authorised you, the person in charge of the building agrees, the board is dry and undamaged with its safety panel in place, your hands and footwear are dry, you can reach the board without going through a wet area, water has never had a chance of getting into it, no storm is close, there has been no earthquake or structural damage, and it does not feed medical equipment. If any of these is not true, or you are not sure, leave it to a licensed electrician. Never reset a tripped circuit breaker or safety switch on a switchboard. Leave it off and call a licensed electrician. Once the supply is confirmed safe, connect extraction gear through a tested-and-tagged lead and a portable RCD.',
             },
             {
               id: 'rcd-only',

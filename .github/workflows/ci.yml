@@ -227,6 +227,11 @@ jobs:
       - name: Prisma migration guard self-test
         run: npm run test:migrations
 
+      # Runs every database correction file and its undo on an embedded Postgres. One correction can change the
+      # wording another check relies on, so all of them run, not only the newest.
+      - name: Database correction files self-test
+        run: npm run test:sql-corrections
+
       # GP-889: the job that loads a course on the live site. Its refusals, its public-log rule
       # (never a login or a learner) and the shape of course-load.yml. No database here; the
       # Learner Data Protection job runs it against a real Postgres.

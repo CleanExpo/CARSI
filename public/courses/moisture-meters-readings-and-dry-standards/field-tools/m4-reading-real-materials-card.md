@@ -10,7 +10,7 @@
 - [ ] Plasterboard: read a known-dry patch of the same board first (the baseline), then trace and mark the boundary
 - [ ] Plasterboard: re-read the baseline every visit
 - [ ] Concrete: check the slab temperature against the room dew point; record surface readings as qualitative
-- [ ] Concrete: before any hole is drilled, get the point cleared for in-slab heating, services, reinforcement and post-tensioned cables; if it cannot be cleared, do not drill there
+- [ ] Concrete: before any hole is drilled, get the point cleared for in-slab heating, services, reinforcement, post-tensioned cables and asbestos in any floor covering or adhesive; if it cannot be cleared, do not drill there
 - [ ] Concrete: specify a hygrometer test to the named method; the floor covering maker and the standard named in the job specification set the limit
 - [ ] Odd number? Run the false-reading table below before you record it
 
@@ -39,7 +39,7 @@
 1. White beads through the whole hole wall and all the spoil: an EPS bead screed or fill. Identify the product and layer, and use the test method and limits its maker accepts for the floor finish. Do not apply a normal-concrete scale or correction.
 2. Dense concrete in the hole wall and solid foam at the bottom: the hole broke into a pod or void. **Record that point as invalid for concrete RH.** Do not move the probe up or drill deeper to rescue it.
 3. A pod is not part of the concrete thickness. Set the depth from the concrete section at that exact point (rib or pod), not the nominal slab thickness.
-4. Before drilling: confirm the build-up, and get the point cleared for post-tensioned cables, reinforcement and services. Control dust at the drill.
+4. Before drilling: confirm the build-up, and get the point cleared for in-slab heating, services, reinforcement, post-tensioned cables and asbestos in any floor covering or adhesive. If it cannot be cleared, do not drill there. Control dust at the drill.
 5. No safe, representative point? Record **"no valid in-situ result"** and seek an alternative accepted for that floor assembly. A calcium chloride test is an alternative only where it suits that floor and the specification and floor covering maker accept it. Never substitute a surface reading and call the floor ready.
 
 ## Reading table (repeat the same points each visit)

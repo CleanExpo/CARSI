@@ -3,7 +3,7 @@
   "status": "draft",
   "courseSlug": "introduction-to-odour-control-and-removal-techniques",
   "disclaimer": "Educational assessment. This is a CARSI course and a CARSI credential, written as original Australian training.",
-  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026). Founder to review before wiring live.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026, with later safety corrections that go live only when their database files are run). Founder to review before wiring live.",
   "quizzes": [
     {
       "quizId": "61e24fdc-ef54-4939-beb1-00427602e8c7",
@@ -24,7 +24,7 @@
           "correctIndex": 1,
           "points": 1,
           "sourceRef": "M1 — Module 1: Odour Basics",
-          "sourceQuote": "Walk in, do your odour assessment immediately, and do it fast, because you have roughly fifteen to twenty minutes before olfactory fatigue sets in and you stop noticing what the nose picked up on entry.",
+          "sourceQuote": "Once it is safe to go in, do your odour assessment immediately, and do it fast, because you have roughly fifteen to twenty minutes before olfactory fatigue sets in and you stop noticing what the nose picked up on entry.",
           "explanation": "Your nose adapts within about fifteen to twenty minutes, so the initial walk-through is your best diagnostic window."
         },
         {
@@ -52,7 +52,7 @@
           "correctIndex": 0,
           "points": 1,
           "sourceRef": "M2 — Module 2: Containment Strategies",
-          "sourceQuote": "While you are setting that up, shut down the HVAC system before you do anything else.",
+          "sourceQuote": "While you are setting that up, turn the HVAC system off at its normal controls, or have an HVAC technician or licensed electrician isolate it, before you do anything else.",
           "explanation": "A running air handler pulls contaminated air from the source zone and pushes it through the duct network within minutes, so the HVAC system is shut down before anything else."
         },
         {

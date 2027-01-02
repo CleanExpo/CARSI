@@ -3,7 +3,7 @@
   "status": "draft",
   "courseSlug": "introduction-to-advanced-drying-equipment-and-methods",
   "disclaimer": "Educational assessment. This is a CARSI course and a CARSI credential, written as original Australian training.",
-  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026). Founder to review before wiring live.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026, with later safety corrections that go live only when their database files are run). Founder to review before wiring live.",
   "quizzes": [
     {
       "quizId": "10fbeb1a-6208-47a5-b163-2e27a2854e65",
@@ -44,16 +44,16 @@
         {
           "questionText": "You need to push a concentrated stream of air into a wall cavity through the gap at the base. Which air mover suits this?",
           "options": [
-            "Centrifugal mover with broad flow",
+            "Axial mover with broad flow",
             "Air scrubber with HEPA filter",
-            "Axial mover with narrow beam",
+            "Centrifugal mover with focused stream",
             "Heated blower with ducted outlet"
           ],
           "correctIndex": 2,
           "points": 1,
           "sourceRef": "M2 \u2014 Module 2: Mechanical Drying Elements",
-          "sourceQuote": "An axial mover produces a high-velocity, narrow beam of air, which makes it ideal for floor-level carpet and subfloor drying, and for directing airflow into wall cavities.",
-          "explanation": "Axial movers give a directed, high-velocity stream, while centrifugal movers give broad coverage with less precision."
+          "sourceQuote": "A centrifugal mover produces a focused, higher-pressure stream of air, which makes it ideal for floor-level carpet drying along the wall base, and for directing airflow into wall cavities.",
+          "explanation": "Centrifugal movers give a focused, higher-pressure stream, while axial movers give broad coverage with less precision."
         },
         {
           "questionText": "At a monitoring visit an air mover motor feels far too hot to touch. What is the right response?",
@@ -98,7 +98,7 @@
           "explanation": "You compare specific humidity readings inside and outside; how dry the air feels is not a reliable guide."
         },
         {
-          "questionText": "You are about to push a pin meter into a gypsum wall. What must you confirm first?",
+          "questionText": "The asbestos, cable, pipe and power checks are clear, and you are about to push a pin meter into a gypsum wall. What must you confirm about the meter?",
           "options": [
             "Wood setting stays selected always",
             "Probe tips are freshly polished",
@@ -114,16 +114,16 @@
         {
           "questionText": "A non-invasive meter lights up across an entire tiled bathroom floor. What should you do next?",
           "options": [
-            "Declare the whole subfloor saturated now",
-            "Confirm using a pin meter reading",
-            "Log the reading and move on",
+            "Declare the whole subfloor fully saturated now",
+            "After safety checks, use a pin meter",
+            "Log the reading and then move on",
             "Order desiccant plant for the room"
           ],
           "correctIndex": 1,
           "points": 1,
           "sourceRef": "M4 \u2014 Module 4: Monitoring Equipment",
-          "sourceQuote": "Before you tell the owner the whole subfloor is saturated, you confirm with a pin meter through a grout joint or a small test hole.",
-          "explanation": "Conductive materials can throw a non-invasive meter, so a pin meter confirms whether the material is actually wet."
+          "sourceQuote": "Before you tell the owner the whole subfloor is saturated, you confirm with a pin meter through a grout joint or a small test hole, but only once a competent person (in the ACT, a licensed asbestos assessor) has ruled out asbestos in the floor, including any adhesive and backing, and any hidden cables and pipes have been located. If the floor is wet, a licensed electrician must also have confirmed that the power there is off. If the building has solar panels or a battery, a licensed electrician must also have said it is safe, even if everything is dry.",
+          "explanation": "Conductive materials can throw a non-invasive meter. Once the asbestos, cable, pipe and power checks are clear, a pin meter confirms whether the material is actually wet."
         },
         {
           "questionText": "Weeks after pack-up, an assessor asks why you ran four dehumidifiers. What best supports your answer?",

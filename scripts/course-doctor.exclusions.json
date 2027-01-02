@@ -313,6 +313,11 @@
       "reason": "Needs a running Postgres database, which the doctor never opens."
     },
     {
+      "command": "npm run test:sql-corrections",
+      "class": "needs-database",
+      "reason": "Starts its own embedded Postgres database, which the doctor never opens."
+    },
+    {
       "command": "npm run test:course-load-db",
       "class": "needs-database",
       "reason": "Starts its own Postgres database, which the doctor never opens."

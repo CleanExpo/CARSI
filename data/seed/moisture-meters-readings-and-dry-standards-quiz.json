@@ -47,7 +47,7 @@
           "explanation": "Those labels mark CARSI's own field method and arithmetic, which you can check with the formula beside it. Quotes and linked paraphrase are labelled differently, and no standard text is copied."
         },
         {
-          "questionText": "You need a reading on wet plasterboard beside a double GPO. What goes first?",
+          "questionText": "A licensed electrician has confirmed that the power is off and that any solar panels and batteries are safe. You need a reading on wet plasterboard beside a double GPO. What goes first?",
           "options": [
             "Pins straight into the board",
             "Pinless scan away from outlet",
@@ -56,7 +56,7 @@
           ],
           "correctIndex": 1,
           "points": 1,
-          "explanation": "Once power is confirmed safe, pinless mode scans without piercing anything you have not checked, and you move off the GPO and its service lines before confirming with pins. Pins first risks hitting a cable or pipe."
+          "explanation": "Once a licensed electrician has confirmed the power is off, pinless mode scans without piercing anything. Move off the GPO and its service lines, and use pins only once the asbestos, cable, pipe and power checks are clear. Pins first risks hitting a cable or pipe."
         },
         {
           "questionText": "On a contaminated job, which area do you test first so you do not spread contamination?",

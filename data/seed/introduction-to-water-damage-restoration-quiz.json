@@ -3,7 +3,7 @@
   "status": "draft",
   "courseSlug": "introduction-to-water-damage-restoration",
   "disclaimer": "Educational assessment. This is a CARSI course and a CARSI credential, written as original Australian training.",
-  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026). Founder to review before wiring live.",
+  "note": "Australian-produced. Every question is grounded in a quoted sentence of the course's own live lessons (snapshot 11/12/2026, with later safety corrections that go live only when their database files are run). Founder to review before wiring live.",
   "quizzes": [
     {
       "quizId": "8a37395f-8688-419b-a124-aa13dcf057bd",
@@ -27,9 +27,9 @@
           "explanation": "The PCBU, usually the owner-operator or employer in a small restoration business, carries the primary duty to make sure workers and others on site are not exposed to health and safety risks."
         },
         {
-          "questionText": "A supervisor asks you to enter a subfloor to place a hose. What do you need first?",
+          "questionText": "A supervisor asks you to enter a subfloor to place a hose. A licensed electrician has confirmed that the power is off and that any solar panels and batteries are safe, and a competent person (in the ACT, a licensed asbestos assessor) has ruled out asbestos. What else do you need first?",
           "options": [
-            "A safe work method statement",
+            "Space assessed, SWMS, standby",
             "Verbal approval from the owner",
             "An approved quote from insurer",
             "A photograph of the entry"
@@ -37,8 +37,8 @@
           "correctIndex": 0,
           "points": 1,
           "sourceRef": "M1 — Module 1: Health and Safety",
-          "sourceQuote": "Safe work method statements are required for high-risk activities that come up regularly in water damage work: confined space entry such as a subfloor or roof void, work at heights when you are accessing a roof cavity to assess or dry structural material, and any work where asbestos is present or suspected.",
-          "explanation": "Confined space entry is a high-risk activity that needs a safe work method statement before work starts."
+          "sourceQuote": "Before I go in there, I need a licensed electrician to confirm the power is off and any solar panels and batteries are safe, a competent person (in the ACT, a licensed asbestos assessor) to rule out asbestos, a competent person to assess the space, a SWMS and a trained standby person outside. If it has been flooded or is a confined space, I also need a written entry permit, the air tested from outside and a rescue plan.",
+          "explanation": "Before anyone goes in, a licensed electrician confirms the power is off and any solar panels and batteries are safe, a competent person (in the ACT, a licensed asbestos assessor) rules out asbestos, a competent person assesses the space, a safe work method statement is completed and a trained standby person is outside. Treat a flooded subfloor as a confined space. A confined space also needs a written entry permit, air testing done from outside and a rescue plan."
         },
         {
           "questionText": "What must you confirm before beginning extraction or drying?",
@@ -79,7 +79,7 @@
           "correctIndex": 1,
           "points": 1,
           "sourceRef": "M3 — Module 3: Controlling Moisture Sources",
-          "sourceQuote": "If your moisture readings are elevated but you cannot find a plumbing failure, a roof leak, or any other intrusion pathway, stop and assess the ventilation conditions and vapour barrier before you commit to a full water damage scope.",
+          "sourceQuote": "If your moisture readings are elevated but you cannot find a plumbing failure, a roof leak, or any other intrusion pathway, stop and assess the ventilation conditions and vapour barrier, with subfloor or roof space entry cleared first, before you commit to a full water damage scope.",
           "explanation": "Condensation is often misread as an intrusion event, so check ventilation and the vapour barrier first."
         },
         {
