@@ -2,7 +2,7 @@
   "version": 1,
   "courseSlug": "water-damage-restoration-fundamentals",
   "status": "approved",
-  "note": "Practical task for the CARSI Water Restoration Practitioner course. Instructor-graded against the rubric. Original CARSI task written for Australian conditions; no IICRC standard text reproduced. SME sign-off 02/11/2026 (PR #992); promoted 03/11/2026 (DECISIONS #48). No seeder reads this file yet: scripts/seed-ccw-truckmount-assessment.ts is hard-wired to the CCW file, so the task is entered in the admin practical-assessment screen.",
+  "note": "Practical task for the CARSI Water Restoration Practitioner course. Instructor-graded against the rubric. Original CARSI task written for Australian conditions; no IICRC standard text reproduced. SME sign-off 02/11/2026 (PR #992); promoted 03/11/2026 (DECISIONS #48). No seeder reads this file yet, so the task is entered in the admin practical-assessment screen.",
   "assessment": {
     "id": "01333fce-79ba-4b80-9e26-5f5888bfdd13",
     "title": "CARSI Water Restoration Practitioner — Practical task: plan and evidence a Category 2 water loss",
