@@ -108,7 +108,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
   return (
     <>
       <PageHero
-        scene="office-plans"
+        scene="contact"
         inset="van"
         title={isDirectoryNotify ? 'Join the launch list' : 'Contact CARSI'}
         lead={

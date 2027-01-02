@@ -143,7 +143,7 @@ export function CcwBusinessCoachingClient({
   return (
     <>
       <PageHero
-        scene="office-plans"
+        scene="owner"
         inset="whole-job"
         title="Business coaching for cleaning and restoration owners"
         lead={carsiCoachingMonthlyTagline}

@@ -99,7 +99,7 @@ export function PhotoCards({
         <li key={item.href + item.title} className={lead && index === 0 ? 'sm:col-span-2' : ''}>
           <Link
             href={item.href}
-            className="group relative flex h-full min-h-[22rem] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-[#071426] p-7 text-white focus-visible:ring-2 focus-visible:ring-[#146fc2] focus-visible:ring-offset-2 focus-visible:outline-none"
+            className="group relative flex h-full min-h-[24rem] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-[#071426] p-7 text-white focus-visible:ring-2 focus-visible:ring-[#146fc2] focus-visible:ring-offset-2 focus-visible:outline-none"
           >
             <Image
               src={item.photo.src}
@@ -114,7 +114,7 @@ export function PhotoCards({
               style={{ objectPosition: item.photo.focus }}
             />
             <span
-              className="absolute inset-0 bg-gradient-to-t from-[#071426] from-10% via-[#071426]/75 via-45% to-transparent to-85%"
+              className="absolute inset-0 bg-gradient-to-t from-[#071426] from-15% via-[#071426]/80 via-55% to-transparent"
               aria-hidden
             />
             <span className="relative flex items-end justify-between gap-4">

@@ -325,7 +325,7 @@ export function CarsiWorkshopPage({ access }: { access: WorkshopAccessState }) {
       />
       <PlatformContextualNext current={CARSI_WORKSHOP_PATH} />
       <HomeFinalCtaSection
-        scene="office-plans"
+        scene="owner"
         title="Want help with the business side?"
         body="Monthly coaching with Phill covers pricing, marketing and the numbers behind the jobs."
         primary={{ label: 'See Business Coaching', href: carsiCoachingMonthlyPath }}

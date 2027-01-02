@@ -6,7 +6,7 @@ import { HomeFinalCtaSection } from '@/components/landing/HomeFinalCtaSection';
 import { BUTTON_ON_DARK, BUTTON_WHITE } from '@/components/marketing/buttons';
 import { PageHero } from '@/components/marketing/page/PageHero';
 import { PhotoCards, PhotoSection } from '@/components/marketing/page/PagePhoto';
-import { getPageScene, sceneForHref, type PageSceneKey } from '@/lib/marketing/page-scenes';
+import { getPageScene, type PageSceneKey } from '@/lib/marketing/page-scenes';
 import {
   PageSection,
   PANEL_BODY,
@@ -102,17 +102,20 @@ const GUIDE_SCENES: Record<
     inset: 'rug-wash',
     steps: 'carpet-office',
   },
-  'buying-a-cleaning-business': { scene: 'office-plans', inset: 'van', steps: 'quoting' },
+  'buying-a-cleaning-business': { scene: 'van', inset: 'quoting', steps: 'owner' },
   'equipment-before-you-buy': { scene: 'hard-floor', inset: 'vehicle', steps: 'drying-room' },
   'chemistry-for-beginners': { scene: 'rug-wash', inset: 'upholstery', steps: 'leather' },
   'quoting-and-pricing': { scene: 'quoting', inset: 'timber-floor', steps: 'supervisor' },
   'certification-and-trust': { scene: 'presenter', inset: 'slab-test', steps: 'submit' },
-  'service-models': { scene: 'van', inset: 'stone-floor', steps: 'city-windows' },
+  'service-models': { scene: 'stone-floor', inset: 'van', steps: 'city-windows' },
 };
 
 function guideScenes(slug: string) {
   return GUIDE_SCENES[slug] ?? GUIDE_SCENES['no-experience'];
 }
+
+/** Two of these links go to Contact, so photos go by position, not by page. */
+const LEAD_PATH_PHOTOS = ['drying-office', 'rug-wash', 'vehicle', 'owner'] as const;
 
 function LeadPathCards({
   items,
@@ -121,11 +124,11 @@ function LeadPathCards({
 }) {
   return (
     <PhotoCards
-      items={items.map(({ href, title, body }) => ({
+      items={items.map(({ href, title, body }, index) => ({
         href,
         title,
         body,
-        photo: sceneForHref(href),
+        photo: getPageScene(LEAD_PATH_PHOTOS[index % LEAD_PATH_PHOTOS.length]),
       }))}
     />
   );

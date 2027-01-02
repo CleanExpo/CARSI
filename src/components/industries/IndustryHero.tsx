@@ -31,6 +31,27 @@ interface IndustryHeroProps {
   stats: Stat[];
 }
 
+/** Second photo for each industry hero, chosen so the main industries do not share one. */
+const INDUSTRY_INSETS: Partial<Record<PageSceneKey, PageSceneKey>> = {
+  'industry:healthcare': 'containment',
+  'industry:aged-care': 'clinic',
+  'industry:hospitality': 'stone-floor',
+  'industry:facility-management': 'carpet-office',
+  'industry:government-defence': 'slab-test',
+  'industry:commercial-cleaning': 'hard-floor',
+  'industry:education': 'carpet-office',
+  'industry:insurance': 'flood-crew',
+  'industry:strata': 'city-windows',
+  'industry:mining': 'drying-room',
+  'industry:construction': 'supervisor',
+  'industry:property-management': 'timber-floor',
+  'industry:real-estate': 'leather',
+  'industry:emergency-management': 'van',
+  'industry:caravan-parks': 'flood-crew',
+  'industry:food-processing': 'hard-floor',
+  'industry:museums-cultural': 'thermal',
+};
+
 export function IndustryHero({
   scene,
   headline,
@@ -39,8 +60,7 @@ export function IndustryHero({
   disciplines,
   stats,
 }: IndustryHeroProps) {
-  // Equipment close-up in the corner, unless the industry's own photo is already one.
-  const inset: PageSceneKey = scene === 'industry:plumbing-trades' ? 'thermal' : 'youtube';
+  const inset = INDUSTRY_INSETS[scene] ?? 'moisture-map';
   return (
     <PageHero
       title={`${headline} ${headlineAccent}`}

@@ -234,14 +234,14 @@ const PAGE_SCENES = {
     alt: 'Technician cleaning commercial carpet in a city office',
   },
   // Shared photos, used beside text and in cards on more than one page.
-  'office-plans': {
-    src: '/images/courses/starting-a-business.webp',
-    alt: 'Person writing plans at a wooden desk with a laptop open',
-  },
   'carpet-office': {
     src: '/images/courses/intro-carpet-cleaning-drying.webp',
     alt: 'Technician cleaning carpet in a bright office',
     focus: '88% 50%',
+  },
+  containment: {
+    src: '/images/courses/containment-barriers.webp',
+    alt: 'Plastic containment sheeting and an air mover in a doorway',
   },
   'rug-wash': {
     src: '/images/courses/rug-cleaning.webp',
@@ -373,8 +373,8 @@ const SCENE_BY_HREF: Record<string, PageSceneKey> = {
   '/about': 'about',
   '/authority': 'thermal',
   '/calendar': 'presenter',
-  '/ccw-training': 'office-plans',
-  '/contact': 'office-plans',
+  '/ccw-training': 'owner',
+  '/contact': 'contact',
   '/courses': 'drying-office',
   '/events/ccw-roadshow': 'van',
   '/for': 'supervisor',

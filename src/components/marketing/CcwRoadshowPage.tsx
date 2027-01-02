@@ -53,12 +53,36 @@ import { getBusinessOffers } from '@/lib/marketing/business-offers';
 const siteUrl = getPublicSiteUrl();
 const canonical = `${siteUrl}${ccwRoadshowPath}`;
 
-const PILLAR_PHOTOS = ['rug-wash', 'hard-floor', 'quoting'] as const;
+type CityPhotos = {
+  scene: PageSceneKey;
+  inset: PageSceneKey;
+  pillars: readonly PageSceneKey[];
+  venue: PageSceneKey;
+  closing: PageSceneKey;
+};
 
-const CITY_PHOTOS: Record<string, { scene: PageSceneKey; inset: PageSceneKey }> = {
-  all: { scene: 'presenter', inset: 'van' },
-  Melbourne: { scene: 'carpet-office', inset: 'presenter' },
-  Sydney: { scene: 'stone-floor', inset: 'rug-wash' },
+const CITY_PHOTOS: Record<string, CityPhotos> = {
+  all: {
+    scene: 'presenter',
+    inset: 'van',
+    pillars: ['rug-wash', 'hard-floor', 'quoting'],
+    venue: 'upholstery',
+    closing: 'drying-office',
+  },
+  Melbourne: {
+    scene: 'carpet-office',
+    inset: 'presenter',
+    pillars: ['timber-floor', 'vehicle', 'laptop-desk'],
+    venue: 'rug-wash',
+    closing: 'stone-floor',
+  },
+  Sydney: {
+    scene: 'stone-floor',
+    inset: 'rug-wash',
+    pillars: ['upholstery', 'owner', 'moisture-map'],
+    venue: 'hard-floor',
+    closing: 'city-windows',
+  },
 };
 
 const breadcrumbs = [
@@ -175,7 +199,7 @@ export function CcwRoadshowContent({ focusSlug }: { focusSlug?: CcwFocusCity }) 
         ]
       : faqs;
 
-  const heroPhotos = CITY_PHOTOS[focusEvent?.city ?? ''] ?? CITY_PHOTOS.all;
+  const photos = CITY_PHOTOS[focusEvent?.city ?? ''] ?? CITY_PHOTOS.all;
 
   // No strip of "to be announced" values: an ended sitting shows only its city's next dates, if any.
   const heroStats = nextDatesTba
@@ -221,8 +245,8 @@ export function CcwRoadshowContent({ focusSlug }: { focusSlug?: CcwFocusCity }) 
       ))}
 
       <PageHero
-        scene={heroPhotos.scene}
-        inset={heroPhotos.inset}
+        scene={photos.scene}
+        inset={photos.inset}
         title={
           focusEvent?.bookingUrl && !nextDatesTba
             ? focusEvent.title
@@ -309,7 +333,7 @@ export function CcwRoadshowContent({ focusSlug }: { focusSlug?: CcwFocusCity }) 
           {Object.values(ccwRoadshowCampaignPillars).map((pillar, index) => (
             <article key={pillar.eyebrow} className="overflow-hidden rounded-[1.75rem] bg-white">
               <ScenePhoto
-                scene={PILLAR_PHOTOS[index % PILLAR_PHOTOS.length]}
+                scene={photos.pillars[index % photos.pillars.length]}
                 className="aspect-[4/3] rounded-none"
                 sizes="(min-width: 768px) 30vw, 94vw"
               />
@@ -414,7 +438,7 @@ export function CcwRoadshowContent({ focusSlug }: { focusSlug?: CcwFocusCity }) 
         </ol>
       </PageSection>
 
-      <PhotoSection scene="upholstery" tone="soft">
+      <PhotoSection scene={photos.venue} tone="soft">
         <div>
           <SectionHead title="Practical training inside Carpet Cleaners Warehouse" size="md" />
           <p className="mt-6 text-base leading-relaxed text-slate-600 md:text-lg">
@@ -443,7 +467,7 @@ export function CcwRoadshowContent({ focusSlug }: { focusSlug?: CcwFocusCity }) 
         lead="Who the days suit, where they run and what they cover."
       />
       <HomeFinalCtaSection
-        scene="drying-office"
+        scene={photos.closing}
         title="Keep learning between events"
         body="Courses run online and at your own pace, so the next sitting is not the only way to start."
       />
