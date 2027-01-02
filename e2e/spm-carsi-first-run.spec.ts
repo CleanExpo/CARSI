@@ -7,7 +7,7 @@ import { expect, test } from '@playwright/test';
 test.describe('SPM CARSI first-run (GP-591)', () => {
   test('stranger can reach the catalogue from pathways without signing in', async ({ page }) => {
     await page.goto('/pathways');
-    await expect(page.getByRole('heading', { name: 'A structured path, not a pile of courses' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Find your restoration training pathway' })).toBeVisible();
     await page.getByRole('link', { name: 'Courses', exact: true }).first().click();
     await expect(page).toHaveURL(/\/courses$/);
     await expect(page.getByRole('heading', { name: /courses/i }).first()).toBeVisible();
