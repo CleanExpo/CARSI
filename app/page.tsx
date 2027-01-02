@@ -8,9 +8,8 @@ import { HomeGrowthSection } from '@/components/landing/HomeGrowthSection';
 import { HomeHowItWorksSection } from '@/components/landing/HomeHowItWorksSection';
 import { HomeIndustriesSection } from '@/components/landing/HomeIndustriesSection';
 import { HomePricingSection } from '@/components/landing/HomePricingSection';
-import { HomeStorySection } from '@/components/landing/HomeStorySection';
 import { HomeTestimonialsSection } from '@/components/landing/HomeTestimonialsSection';
-import { HomeTrustStrip } from '@/components/landing/HomeTrustStrip';
+import { HomeWhySection } from '@/components/landing/HomeWhySection';
 import { PublicFooter } from '@/components/landing/PublicFooter';
 import { PublicNavbar } from '@/components/landing/PublicNavbar';
 import FloatingChatGate from '@/components/lms/FloatingChatGate';
@@ -60,8 +59,6 @@ export default async function Home() {
   const faqs = buildHomeFaqs(catalogueFacts);
   const disciplineCountLabel = restorationTopicCount(catalogueFacts);
   const stats = [
-    { value: '24/7', label: 'Study anytime' },
-    { value: '12+', label: 'Industries served' },
     {
       value:
         catalogueFacts.publishedCourseCount > 0
@@ -69,10 +66,8 @@ export default async function Home() {
           : '70+',
       label: 'Courses',
     },
-    {
-      value: formatCourseCountForCopy(disciplineCountLabel),
-      label: 'Restoration topics',
-    },
+    { value: '12+', label: 'Industries served' },
+    { value: '24/7', label: 'Study anytime' },
   ];
 
   return (
@@ -83,8 +78,7 @@ export default async function Home() {
       </header>
       <main id="main-content">
         <AnimatedHero />
-        <HomeTrustStrip stats={stats} />
-        <HomeStorySection />
+        <HomeWhySection stats={stats} />
         <HomeFeaturedCoursesSection
           courses={featuredCourses}
           courseCountLabel={
