@@ -1,3 +1,10 @@
+export type PageScene = {
+  src: string;
+  alt: string;
+  /** CSS object-position, for a photo whose subject sits off centre. */
+  focus?: string;
+};
+
 /**
  * The photo for each public page. Every file is already in `public/images/` and listed in
  * `config/media.manifest.json`, so nothing here is new or hot-linked.
@@ -12,6 +19,7 @@ const PAGE_SCENES = {
   about: {
     src: '/images/courses/team-leadership.webp',
     alt: 'Restoration crew around a table while a team leader explains a job plan',
+    focus: '50% 14%',
   },
   courses: {
     src: '/images/courses/intro-drying-techniques.webp',
@@ -64,6 +72,7 @@ const PAGE_SCENES = {
   podcast: {
     src: '/images/courses/starting-a-business.webp',
     alt: 'Business owner working through paperwork at a timber desk',
+    focus: '50% 14%',
   },
   'training-cost': {
     src: '/images/courses/pricing-quoting.webp',
@@ -88,6 +97,7 @@ const PAGE_SCENES = {
   owner: {
     src: '/images/courses/starting-a-business.webp',
     alt: 'Business owner working through paperwork at a timber desk',
+    focus: '50% 14%',
   },
   field: {
     src: '/images/courses/intro-applied-structural-drying.webp',
@@ -116,6 +126,7 @@ const PAGE_SCENES = {
   'industry:commercial-cleaning': {
     src: '/images/og/cct-og.webp',
     alt: 'Cleaner using a carpet extractor in an office',
+    focus: '50% 14%',
   },
   'industry:construction': {
     src: '/images/courses/risk-assessment.webp',
@@ -136,6 +147,7 @@ const PAGE_SCENES = {
   'industry:facility-management': {
     src: '/images/courses/hard-floor-cleaning.webp',
     alt: 'Cleaner running a floor scrubber through a building lobby',
+    focus: '50% 14%',
   },
   'industry:food-processing': {
     src: '/images/courses/commercial-kitchen-cleaning.webp',
@@ -152,6 +164,7 @@ const PAGE_SCENES = {
   'industry:hospitality': {
     src: '/images/courses/upholstery-cleaning.webp',
     alt: 'Cleaner extracting upholstery in a hotel lounge',
+    focus: '50% 14%',
   },
   'industry:insurance': {
     src: '/images/courses/fire-damage-assessment.webp',
@@ -221,18 +234,18 @@ const PAGE_SCENES = {
     src: '/images/courses/carpet-cleaning-basics.webp',
     alt: 'Technician cleaning commercial carpet in a city office',
   },
-} as const satisfies Record<string, { src: string; alt: string }>;
+} as const satisfies Record<string, PageScene>;
 
 export type PageSceneKey = keyof typeof PAGE_SCENES;
 
 export const PAGE_SCENE_LIST = Object.entries(PAGE_SCENES).map(([key, scene]) => ({ key, ...scene }));
 
-export function getPageScene(key: PageSceneKey): { src: string; alt: string } {
+export function getPageScene(key: PageSceneKey): PageScene {
   return PAGE_SCENES[key];
 }
 
 /** The scene for an industry page, or null for an industry without a photo. */
-export function getIndustryScene(slug: string): { src: string; alt: string } | null {
+export function getIndustryScene(slug: string): PageScene | null {
   const key = `industry:${slug}`;
   return key in PAGE_SCENES ? PAGE_SCENES[key as PageSceneKey] : null;
 }

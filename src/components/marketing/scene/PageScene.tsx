@@ -14,7 +14,7 @@ import { getPageScene, type PageSceneKey } from '@/lib/marketing/page-scenes';
  * `compact` is for pages whose form or table should show without much scrolling.
  */
 export function HeroScene({ scene, compact }: { scene: PageSceneKey; compact?: boolean }) {
-  const { src, alt } = getPageScene(scene);
+  const { src, alt, focus } = getPageScene(scene);
   return (
     <div className={`hero-scene ${compact ? 'hero-scene--compact' : ''}`}>
       <div className="hero-scene__frame">
@@ -25,6 +25,7 @@ export function HeroScene({ scene, compact }: { scene: PageSceneKey; compact?: b
           priority
           sizes="100vw"
           className="hero-scene__image object-cover"
+          style={{ objectPosition: focus }}
         />
       </div>
     </div>
