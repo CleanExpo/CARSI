@@ -1,3 +1,4 @@
+import { HeroScene } from '@/components/marketing/scene/PageScene';
 import type { Metadata } from 'next';
 import { BadgeCheck, Shield } from 'lucide-react';
 
@@ -86,10 +87,6 @@ export default async function AboutPage() {
   return (
     <>
       <section className="relative overflow-hidden border-b border-slate-200/70 bg-white">
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_20%_0%,rgba(36,144,237,0.11),transparent_58%)]"
-          aria-hidden
-        />
         <div className={`relative ${PUBLIC_SHELL_INNER_CLASS} py-16 md:py-24`}>
           <p className={LANDING_EYEBROW_CLASS}>About CARSI</p>
           <h1 className="mt-3 max-w-4xl font-[family-name:var(--font-display)] text-[2.15rem] leading-[1.1] font-semibold tracking-[-0.02em] text-slate-950 md:text-[3.1rem] md:leading-[1.06]">
@@ -102,6 +99,7 @@ export default async function AboutPage() {
             without leaving the job site, from an {IICRC_APPROVED_CEC_PROVIDER}.
           </p>
         </div>
+        <HeroScene scene="about" />
       </section>
 
       <HomeTrustStrip stats={stats} />

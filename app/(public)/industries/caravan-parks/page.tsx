@@ -101,6 +101,7 @@ export default async function CaravanParksIndustryPage() {
     <IndustryPageLayout>
       <FAQSchema questions={faqs} />
       <IndustryHero
+        scene="industry:caravan-parks"
         icon={Tent}
         industryName="Caravan Parks & Holiday Accommodation"
         accentColor={ACCENT_COLOR}

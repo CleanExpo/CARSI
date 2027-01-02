@@ -75,6 +75,7 @@ export default async function EducationIndustryPage() {
   return (
     <IndustryPageLayout>
       <IndustryHero
+        scene="industry:education"
         icon={GraduationCap}
         industryName="Education"
         accentColor={ACCENT_COLOR}

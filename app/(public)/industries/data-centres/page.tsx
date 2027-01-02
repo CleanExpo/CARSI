@@ -101,6 +101,7 @@ export default async function DataCentresIndustryPage() {
     <IndustryPageLayout>
       <FAQSchema questions={faqs} />
       <IndustryHero
+        scene="industry:data-centres"
         icon={Server}
         industryName="Data Centres"
         accentColor={ACCENT_COLOR}

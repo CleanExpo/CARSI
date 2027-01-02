@@ -1,11 +1,8 @@
+import { SceneBackdrop } from '@/components/marketing/scene/PageScene';
 import { ArrowRight, Compass, Ticket } from 'lucide-react';
 import Link from 'next/link';
 
-import {
-  LANDING_EYEBROW_CLASS,
-  LANDING_LEAD_CLASS,
-  PUBLIC_SHELL_INNER_CLASS,
-} from '@/components/landing/public-shell-width';
+import { PUBLIC_SHELL_INNER_CLASS } from '@/components/landing/public-shell-width';
 import { ccwRoadshowPath } from '@/lib/marketing/ccw-roadshow';
 
 /**
@@ -15,21 +12,21 @@ export function StaticMarketingClosingCta() {
   return (
     <section
       aria-labelledby="marketing-closing-cta-heading"
-      className="relative overflow-hidden border-t border-slate-200/70 bg-[#eef5fb] py-20 md:py-28"
+      className="relative overflow-hidden bg-[#071426] py-24 md:py-36"
     >
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_50%_0%,rgba(36,144,237,0.12),transparent_60%)]"
-        aria-hidden
-      />
+      <SceneBackdrop scene="closing" />
+
       <div className={`relative mx-auto max-w-2xl text-center ${PUBLIC_SHELL_INNER_CLASS}`}>
-        <p className={LANDING_EYEBROW_CLASS}>Get started</p>
+        <p className="text-[11px] font-medium tracking-[0.24em] text-[#9fd0fb] uppercase">
+          Get started
+        </p>
         <h2
           id="marketing-closing-cta-heading"
-          className="mt-4 font-[family-name:var(--font-display)] text-[2rem] leading-[1.12] font-semibold tracking-[-0.02em] text-slate-950 md:text-[2.6rem] md:leading-[1.08]"
+          className="mt-4 font-[family-name:var(--font-display)] text-[2rem] leading-[1.12] font-semibold tracking-[-0.02em] text-white md:text-[3.2rem] md:leading-[1.08]"
         >
           Your next credential can start tonight
         </h2>
-        <p className={`mx-auto mt-5 max-w-lg ${LANDING_LEAD_CLASS}`}>
+        <p className="mx-auto mt-5 max-w-lg text-[15px] leading-relaxed text-white/80 md:text-base">
           Open the catalogue and start a free course now, follow a structured pathway, or book a
           Business Growth Day near you. No classroom required.
         </p>

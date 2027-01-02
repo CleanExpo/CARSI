@@ -1,3 +1,4 @@
+import { HeroScene } from '@/components/marketing/scene/PageScene';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { COURSE_CTA_EVENT } from '@/lib/analytics/carsi-events';
@@ -73,10 +74,6 @@ export default async function PathwaysPage() {
   return (
     <>
       <section className="relative overflow-hidden border-b border-slate-200/70 bg-white">
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_80%_0%,rgba(36,144,237,0.11),transparent_58%)]"
-          aria-hidden
-        />
         <div className={`relative ${PUBLIC_SHELL_INNER_CLASS} py-16 md:py-24`}>
           <p className={LANDING_EYEBROW_CLASS}>Pathways</p>
           <h1 className="mt-3 max-w-3xl font-[family-name:var(--font-display)] text-[2.15rem] leading-[1.1] font-semibold tracking-[-0.02em] text-slate-950 md:text-[3.1rem] md:leading-[1.06]">
@@ -96,6 +93,7 @@ export default async function PathwaysPage() {
             Find training for your role and compare costs
           </Link>
         </div>
+        <HeroScene scene="pathways" />
       </section>
 
       <HomeTrustStrip

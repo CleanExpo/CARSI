@@ -74,6 +74,7 @@ const SUBMISSION_TYPES: SubmissionType[] = [
 export default function SubmitIndexPage() {
   return (
     <CommunityHubShell
+      scene="submit"
       eyebrow="Community & resources"
       title="Submit to the Hub"
       description="Help us build Australia’s most comprehensive resource directory for restoration, HVAC, and cleaning trade professionals. All submissions are reviewed before publication."

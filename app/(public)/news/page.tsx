@@ -230,6 +230,7 @@ export default async function NewsPage({
       ))}
 
       <CommunityHubShell
+        scene="news"
         eyebrow="Community & resources"
         title="Industry News"
         description="AI-curated news from trade publications — restoration, HVAC, flooring, indoor air quality, and the broader Australian construction industry."

@@ -233,6 +233,7 @@ export default async function JobsPage({
       <BreadcrumbSchema items={breadcrumbs} />
 
       <CommunityHubShell
+        scene="jobs"
         eyebrow="Community & resources"
         title="Industry Jobs"
         description="Jobs across the Australian restoration, HVAC, flooring, and indoor environment industries. Posted directly by employers — no recruitment fees."

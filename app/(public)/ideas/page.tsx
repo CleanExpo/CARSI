@@ -6,6 +6,7 @@ import { CommunityHubShell } from '@/components/marketing/hub/CommunityHubShell'
 export default function CourseIdeasPage() {
   return (
     <CommunityHubShell
+      scene="ideas"
       eyebrow="Community & resources"
       title="Community Ideas"
       description="Course idea voting is not open yet. Until it is, tell us which courses you would like CARSI to build."

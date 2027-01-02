@@ -1,5 +1,6 @@
 'use client';
 
+import { SceneBackdrop } from '@/components/marketing/scene/PageScene';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   LANDING_SPRING,
@@ -10,15 +11,11 @@ import {
 import { ArrowRight, Compass, Ticket } from 'lucide-react';
 import Link from 'next/link';
 
-import {
-  LANDING_EYEBROW_CLASS,
-  LANDING_LEAD_CLASS,
-  PUBLIC_SHELL_INNER_CLASS,
-} from '@/components/landing/public-shell-width';
+import { PUBLIC_SHELL_INNER_CLASS } from '@/components/landing/public-shell-width';
 import { ccwRoadshowPath } from '@/lib/marketing/ccw-roadshow';
 
 /**
- * Light closing CTA. Soft ice blue band, not a dark immersive strip.
+ * Closing CTA over a darkened photo that drifts as the page scrolls.
  */
 export function HomeFinalCtaSection() {
   const reduceMotion = useReducedMotion();
@@ -26,21 +23,9 @@ export function HomeFinalCtaSection() {
   return (
     <section
       aria-labelledby="home-final-cta-heading"
-      className="relative overflow-hidden border-t border-slate-200/70 bg-[#eef5fb] py-20 md:py-28"
+      className="relative overflow-hidden bg-[#071426] py-24 md:py-36"
     >
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_50%_0%,rgba(36,144,237,0.12),transparent_60%)]"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_70%_80%_at_50%_50%,black,transparent)] opacity-[0.35]"
-        style={{
-          backgroundImage:
-            'linear-gradient(rgba(15,23,42,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(15,23,42,0.05) 1px, transparent 1px)',
-          backgroundSize: '48px 48px',
-        }}
-        aria-hidden
-      />
+      <SceneBackdrop scene="closing" />
 
       <div className={`relative ${PUBLIC_SHELL_INNER_CLASS}`}>
         <motion.div
@@ -50,14 +35,16 @@ export function HomeFinalCtaSection() {
           viewport={LANDING_VIEWPORT}
           transition={LANDING_SPRING}
         >
-          <p className={LANDING_EYEBROW_CLASS}>Get started</p>
+          <p className="text-[11px] font-medium tracking-[0.24em] text-[#9fd0fb] uppercase">
+            Get started
+          </p>
           <h2
             id="home-final-cta-heading"
-            className="mt-4 font-[family-name:var(--font-display)] text-[2rem] leading-[1.12] font-semibold tracking-[-0.02em] text-slate-950 md:text-[2.6rem] md:leading-[1.08]"
+            className="mt-4 font-[family-name:var(--font-display)] text-[2rem] leading-[1.12] font-semibold tracking-[-0.02em] text-white md:text-[3.2rem] md:leading-[1.08]"
           >
             Your next credential can start tonight
           </h2>
-          <p className={`mx-auto mt-5 max-w-lg ${LANDING_LEAD_CLASS}`}>
+          <p className="mx-auto mt-5 max-w-lg text-[15px] leading-relaxed text-white/80 md:text-base">
             Open the catalogue and start a free course now, follow a structured pathway, or book a
             Business Growth Day near you. No classroom required.
           </p>

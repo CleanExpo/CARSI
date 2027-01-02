@@ -75,6 +75,7 @@ export default async function RetailIndustryPage() {
   return (
     <IndustryPageLayout>
       <IndustryHero
+        scene="industry:retail"
         icon={Store}
         industryName="Retail & Shopping Centres"
         accentColor={ACCENT_COLOR}

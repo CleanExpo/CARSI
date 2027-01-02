@@ -207,8 +207,10 @@ const REVIEWED_SOURCE_SHA256: Record<string, string> = {
   // GP-880 re-pin: the duration shown and the structured-data duration come from
   // courseDurationLabel/courseDurationIso, so 12 courses show estimated minutes. No IICRC, CEC or
   // credential copy changed in this file.
+  // Page photo re-pin: the hero's decorative glow is replaced by <HeroScene> (import + one element).
+  // Layout only: no visible text, and no IICRC, CEC or credential sentence, was added or edited.
   'app/(public)/courses/page.tsx':
-    'fbff6261660ee2efbf0f0f21c733a8ae427cbaf62cedc01bb34de584a556252e',
+    'bce4940fcc8c4ba47bc19688469a3e7d391ccd05c7b4a1e20841df289fb1ed8b',
   // BACKLOG #22 re-pin: adds the <CourseReferences> block only (import + one element). It adds no
   // IICRC, CEC, certification, accreditation or approval sentence: IICRC-naming sources are held
   // back from that block (src/lib/seo/course-references.ts NAMES_IICRC_RE) pending GP-639 review.

@@ -134,6 +134,7 @@ export default async function AgedCareIndustryPage() {
     <IndustryPageLayout>
       <FAQSchema questions={faqs} />
       <IndustryHero
+        scene="industry:aged-care"
         icon={HeartPulse}
         industryName="Aged Care Industry"
         accentColor={ACCENT_COLOR}

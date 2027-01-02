@@ -151,6 +151,7 @@ export default async function PodcastPage({
 
       <PlatformPageHeroFromSurface
         current="/podcast"
+        scene="podcast"
         variant="catalog"
         glow="right"
         overrides={{ headline: 'Podcast directory' }}

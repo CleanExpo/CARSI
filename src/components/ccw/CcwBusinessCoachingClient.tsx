@@ -1,5 +1,6 @@
 'use client';
 
+import { SceneBand } from '@/components/marketing/scene/PageScene';
 import {
   ArrowRight,
   Bot,
@@ -206,6 +207,7 @@ export function CcwBusinessCoachingClient({ checkoutEnabled }: { checkoutEnabled
           </div>
         </div>
       </section>
+      <SceneBand scene="owner" />
 
       <HomeTrustStrip
         stats={[

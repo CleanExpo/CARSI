@@ -117,6 +117,7 @@ export default function RegistrantHubPage() {
 
       <PlatformPageHeroFromSurface
         current={REGISTRANT_HUB_PATH}
+        scene="renewal"
         variant="editorial"
         actions={
           <>

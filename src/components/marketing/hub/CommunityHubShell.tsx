@@ -1,5 +1,7 @@
 'use client';
 
+import { HeroScene } from '@/components/marketing/scene/PageScene';
+import type { PageSceneKey } from '@/lib/marketing/page-scenes';
 import Link from 'next/link';
 
 import { HomeFinalCtaSection } from '@/components/landing/HomeFinalCtaSection';
@@ -20,22 +22,20 @@ export function CommunityHubShell({
   eyebrow,
   title,
   description,
+  scene,
   stats,
   children,
 }: {
   eyebrow: string;
   title: string;
   description: string;
+  scene: PageSceneKey;
   stats?: { value: string; label: string }[];
   children: React.ReactNode;
 }) {
   return (
     <>
       <section className="relative overflow-hidden border-b border-slate-200/70 bg-white">
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_20%_0%,rgba(36,144,237,0.11),transparent_58%)]"
-          aria-hidden
-        />
         <div className={`relative ${PUBLIC_SHELL_INNER_CLASS} py-16 md:py-24`}>
           <p className={LANDING_EYEBROW_CLASS}>{eyebrow}</p>
           <h1 className="mt-3 max-w-3xl font-[family-name:var(--font-display)] text-[2.15rem] leading-[1.1] font-semibold tracking-[-0.02em] text-slate-950 md:text-[3.1rem] md:leading-[1.06]">
@@ -54,6 +54,7 @@ export function CommunityHubShell({
             ))}
           </nav>
         </div>
+        <HeroScene scene={scene} />
       </section>
 
       {stats && stats.length > 0 ? <HomeTrustStrip stats={stats} /> : null}

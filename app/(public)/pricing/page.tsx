@@ -1,3 +1,4 @@
+import { SceneBand } from '@/components/marketing/scene/PageScene';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
@@ -172,6 +173,7 @@ export default async function PricingPage() {
               Facility management path
             </Link>
           </section>
+          <SceneBand scene="team" className="my-14 overflow-hidden rounded-3xl !bg-transparent" />
 
           <PricingTiers
             subscriptionsEnabled={live}

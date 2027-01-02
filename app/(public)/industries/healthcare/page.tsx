@@ -133,6 +133,7 @@ export default async function HealthcareIndustryPage() {
     <IndustryPageLayout>
       <FAQSchema questions={faqs} />
       <IndustryHero
+        scene="industry:healthcare"
         icon={Stethoscope}
         industryName="Healthcare Industry"
         accentColor={ACCENT_COLOR}

@@ -53,8 +53,7 @@ const whyCards = [
   {
     icon: Droplets,
     title: 'Moisture and Mould Control',
-    description:
-      'Training covers moisture management and mould control during construction.',
+    description: 'Training covers moisture management and mould control during construction.',
     color: '#f57c00',
   },
   {
@@ -74,6 +73,7 @@ export default async function ConstructionIndustryPage() {
   return (
     <IndustryPageLayout>
       <IndustryHero
+        scene="industry:construction"
         icon={HardHat}
         industryName="Construction Industry"
         accentColor={ACCENT_COLOR}

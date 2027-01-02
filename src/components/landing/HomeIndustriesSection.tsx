@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useLandingReveal } from '@/components/landing/use-landing-reveal';
 import {
+  LANDING_EASE,
   LANDING_SPRING_HEAVY,
   LANDING_VIEWPORT,
   REVEAL_VISIBLE,
@@ -25,6 +26,7 @@ import {
   ShoppingBag,
   Sparkles,
 } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 
@@ -34,6 +36,7 @@ import {
   LANDING_LEAD_CLASS,
   PUBLIC_SHELL_INNER_CLASS,
 } from '@/components/landing/public-shell-width';
+import { getIndustryScene } from '@/lib/marketing/page-scenes';
 import { AcronymTooltip } from '@/components/ui/AcronymTooltip';
 
 const SECTORS = [
@@ -144,6 +147,7 @@ export function HomeIndustriesSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const active = SECTORS[activeIndex];
   const ActiveIcon = active.icon;
+  const activeScene = getIndustryScene(active.slug);
 
   return (
     <section
@@ -271,26 +275,34 @@ export function HomeIndustriesSection() {
               aria-hidden
             />
 
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0d5391] via-[#146fc2] to-[#1b7fd6] shadow-[0_48px_95px_-44px_rgba(20,111,194,0.7)]">
-              {/* Top highlight hairline, corner sheen, and dot texture */}
+            <div className="relative overflow-hidden rounded-3xl bg-[#071426] shadow-[0_48px_95px_-44px_rgba(15,23,42,0.7)]">
+              <AnimatePresence initial={false}>
+                {activeScene ? (
+                  <motion.div
+                    key={active.slug}
+                    className="absolute inset-0"
+                    initial={reduceMotion ? false : { opacity: 0, scale: 1.08 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={reduceMotion ? undefined : { opacity: 0 }}
+                    transition={{ duration: reduceMotion ? 0 : 0.6, ease: LANDING_EASE }}
+                  >
+                    <Image
+                      src={activeScene.src}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 60vw, 94vw"
+                      className="object-cover"
+                    />
+                  </motion.div>
+                ) : null}
+              </AnimatePresence>
+              {/* Keeps the white copy readable over any photo */}
               <div
-                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/60 to-transparent"
-                aria-hidden
-              />
-              <div
-                className="pointer-events-none absolute -top-24 right-[-12%] h-64 w-96 rounded-full bg-white/15 blur-3xl"
-                aria-hidden
-              />
-              <div
-                className="pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_85%_75%_at_25%_15%,black,transparent)] opacity-[0.14]"
-                style={{
-                  backgroundImage: 'radial-gradient(rgba(255,255,255,0.55) 1px, transparent 1px)',
-                  backgroundSize: '20px 20px',
-                }}
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071426] via-[#071426]/80 to-[#071426]/35"
                 aria-hidden
               />
 
-              <div className="relative min-h-[22rem] p-7 sm:min-h-[21rem] sm:p-9">
+              <div className="relative flex min-h-[30rem] flex-col justify-end p-7 sm:min-h-[34rem] sm:p-10">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div
                     key={active.slug}

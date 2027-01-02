@@ -102,6 +102,7 @@ export default async function EmergencyManagementIndustryPage() {
     <IndustryPageLayout>
       <FAQSchema questions={faqs} />
       <IndustryHero
+        scene="industry:emergency-management"
         icon={AlertTriangle}
         industryName="Emergency Management & SES"
         accentColor={ACCENT_COLOR}

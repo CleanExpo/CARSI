@@ -75,6 +75,7 @@ export default async function StrataIndustryPage() {
   return (
     <IndustryPageLayout>
       <IndustryHero
+        scene="industry:strata"
         icon={Building2}
         industryName="Strata & Body Corporate"
         accentColor={ACCENT_COLOR}

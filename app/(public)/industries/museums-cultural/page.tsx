@@ -101,6 +101,7 @@ export default async function MuseumsCulturalIndustryPage() {
     <IndustryPageLayout>
       <FAQSchema questions={faqs} />
       <IndustryHero
+        scene="industry:museums-cultural"
         icon={Landmark}
         industryName="Museums & Cultural Institutions"
         accentColor={ACCENT_COLOR}

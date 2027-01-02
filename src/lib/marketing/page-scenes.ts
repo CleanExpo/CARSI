@@ -1,0 +1,214 @@
+/**
+ * The photo for each public page. Every file is already in `public/images/` and listed in
+ * `config/media.manifest.json`, so nothing here is new or hot-linked.
+ *
+ * Never point one at `/courses/<slug>/...`: `proxy.ts` refuses those files to the public unless
+ * that course is published (GP-730), so the photo would break.
+ *
+ * Alt text says what is in the frame and nothing more: no names, no claim that the people shown
+ * are CARSI staff, learners or customers.
+ */
+const PAGE_SCENES = {
+  about: {
+    src: '/images/courses/team-leadership.webp',
+    alt: 'Restoration crew around a table while a team leader explains a job plan',
+  },
+  courses: {
+    src: '/images/courses/intro-water-damage-restoration.webp',
+    alt: 'Technician in blue overalls checking a wall with a moisture meter',
+  },
+  pathways: {
+    src: '/images/courses/communication-skills.webp',
+    alt: 'Crew in a training room listening to a presenter',
+  },
+  contact: {
+    src: '/images/courses/customer-service.webp',
+    alt: 'Office worker on a headset beside a computer',
+  },
+  research: {
+    src: '/images/courses/intro-digital-moisture-mapping.webp',
+    alt: 'Technician holding a tablet that shows a moisture map',
+  },
+  news: {
+    src: '/images/courses/insurance-documentation.webp',
+    alt: 'Job folders, paperwork and a tablet on a desk',
+  },
+  jobs: {
+    src: '/images/courses/wall-cavity-drying.webp',
+    alt: 'Technician fitting drying hoses to a wall cavity',
+  },
+  youtube: {
+    src: '/images/courses/moisture-meter-training.webp',
+    alt: 'Gloved hand holding a moisture meter against wall framing',
+  },
+  ideas: {
+    src: '/images/courses/intro-project-management.webp',
+    alt: 'Supervisor in a hard hat planning a job on a tablet',
+  },
+  submit: {
+    src: '/images/courses/risk-assessment.webp',
+    alt: 'Supervisor writing a checklist on a building site',
+  },
+  renewal: {
+    src: '/images/courses/administration-course.webp',
+    alt: 'Office desk with two screens, folders and a wall planner',
+  },
+  'cec-courses': {
+    src: '/images/courses/containment-barriers.webp',
+    alt: 'Plastic containment sheeting and an air mover in a doorway',
+  },
+  resources: {
+    src: '/images/courses/whs-awareness.webp',
+    alt: 'Workshop with tools and safety gear stored on the wall',
+  },
+  podcast: {
+    src: '/images/courses/starting-a-business.webp',
+    alt: 'Business owner working through paperwork at a timber desk',
+  },
+  'training-cost': {
+    src: '/images/courses/pricing-quoting.webp',
+    alt: 'Calculator, paperwork and a tablet on a desk',
+  },
+  closing: {
+    src: '/images/courses/intro-water-extraction.webp',
+    alt: 'Technician extracting water from an office floor',
+  },
+  team: {
+    src: '/images/courses/communication-skills.webp',
+    alt: 'Crew in a training room listening to a presenter',
+  },
+  growth: {
+    src: '/images/courses/carpet-cleaning-basics.webp',
+    alt: 'Technician cleaning commercial carpet in a city office',
+  },
+  'whole-job': {
+    src: '/images/courses/intro-drying-techniques.webp',
+    alt: 'Technician setting out air movers in a stripped office',
+  },
+  owner: {
+    src: '/images/courses/starting-a-business.webp',
+    alt: 'Business owner working through paperwork at a timber desk',
+  },
+  field: {
+    src: '/images/courses/intro-applied-structural-drying.webp',
+    alt: 'Air movers and dehumidifiers drying a large stripped floor',
+  },
+  van: {
+    src: '/images/courses/emergency-response.webp',
+    alt: 'Restoration van open in a suburban street',
+  },
+  'drying-room': {
+    src: '/images/courses/ventilation-equipment.webp',
+    alt: 'Rows of air movers in a warehouse',
+  },
+  'industry:healthcare': {
+    src: '/images/courses/healthcare-cleaning.webp',
+    alt: 'Cleaners in protective clothing working in a hospital room',
+  },
+  'industry:aged-care': {
+    src: '/images/courses/wall-cavity-drying.webp',
+    alt: 'Technician fitting drying hoses to a wall cavity',
+  },
+  'industry:childcare': {
+    src: '/images/courses/infection-control-childcare.webp',
+    alt: 'Bright childcare room with low tables and toys',
+  },
+  'industry:commercial-cleaning': {
+    src: '/images/og/cct-og.webp',
+    alt: 'Cleaner using a carpet extractor in an office',
+  },
+  'industry:construction': {
+    src: '/images/courses/risk-assessment.webp',
+    alt: 'Supervisor writing a checklist on a building site',
+  },
+  'industry:data-centres': {
+    src: '/images/courses/intro-hvac-drying.webp',
+    alt: 'Climate control plant inside a large technical facility',
+  },
+  'industry:education': {
+    src: '/images/courses/school-cleaning.webp',
+    alt: 'Cleaners wiping down a school classroom',
+  },
+  'industry:emergency-management': {
+    src: '/images/courses/flood-restoration.webp',
+    alt: 'Crew clearing flood water and mud from a house',
+  },
+  'industry:facility-management': {
+    src: '/images/courses/hard-floor-cleaning.webp',
+    alt: 'Cleaner running a floor scrubber through a building lobby',
+  },
+  'industry:food-processing': {
+    src: '/images/courses/commercial-kitchen-cleaning.webp',
+    alt: 'Cleaners working through a commercial kitchen',
+  },
+  'industry:government-defence': {
+    src: '/images/courses/intro-large-loss-drying.webp',
+    alt: 'Rows of large drying units staged in a warehouse',
+  },
+  'industry:gyms-fitness': {
+    src: '/images/courses/gym-cleaning.webp',
+    alt: 'Rows of equipment on a gym floor',
+  },
+  'industry:hospitality': {
+    src: '/images/courses/upholstery-cleaning.webp',
+    alt: 'Cleaner extracting upholstery in a hotel lounge',
+  },
+  'industry:insurance': {
+    src: '/images/courses/insurance-documentation.webp',
+    alt: 'Job folders, paperwork and a tablet on a desk',
+  },
+  'industry:mining': {
+    src: '/images/courses/intro-safety-procedures.webp',
+    alt: 'Worker in safety gear kneeling on red ground at a remote site',
+  },
+  'industry:museums-cultural': {
+    src: '/images/courses/document-drying.webp',
+    alt: 'Wet documents laid out beside drying equipment',
+  },
+  'industry:ndis-disability': {
+    src: '/images/courses/leather-cleaning.webp',
+    alt: 'Cleaners working in a bright living room',
+  },
+  'industry:plumbing-trades': {
+    src: '/images/courses/moisture-meter-training.webp',
+    alt: 'Gloved hand holding a moisture meter against wall framing',
+  },
+  'industry:property-management': {
+    src: '/images/courses/intro-water-damage-restoration.webp',
+    alt: 'Technician in blue overalls checking a wall with a moisture meter',
+  },
+  'industry:real-estate': {
+    src: '/images/courses/intro-carpet-cleaning-drying.webp',
+    alt: 'Technician cleaning carpet in a bright office',
+  },
+  'industry:retail': {
+    src: '/images/courses/retail-cleaning.webp',
+    alt: 'Cleaners working the aisles of a store after hours',
+  },
+  'industry:strata': {
+    src: '/images/courses/pressure-washing.webp',
+    alt: 'Rope access crew washing the facade of an apartment tower',
+  },
+  'industry:transport-logistics': {
+    src: '/images/courses/warehouse-cleaning.webp',
+    alt: 'Cleaners scrubbing the floor of a large warehouse',
+  },
+  'industry:caravan-parks': {
+    src: '/images/courses/emergency-response.webp',
+    alt: 'Restoration van open in a suburban street',
+  },
+} as const satisfies Record<string, { src: string; alt: string }>;
+
+export type PageSceneKey = keyof typeof PAGE_SCENES;
+
+export const PAGE_SCENE_LIST = Object.entries(PAGE_SCENES).map(([key, scene]) => ({ key, ...scene }));
+
+export function getPageScene(key: PageSceneKey): { src: string; alt: string } {
+  return PAGE_SCENES[key];
+}
+
+/** The scene for an industry page, or null for an industry without a photo. */
+export function getIndustryScene(slug: string): { src: string; alt: string } | null {
+  const key = `industry:${slug}`;
+  return key in PAGE_SCENES ? PAGE_SCENES[key as PageSceneKey] : null;
+}

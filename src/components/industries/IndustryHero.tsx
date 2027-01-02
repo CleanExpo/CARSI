@@ -1,3 +1,5 @@
+import { HeroScene } from '@/components/marketing/scene/PageScene';
+import type { PageSceneKey } from '@/lib/marketing/page-scenes';
 import type { LucideIcon } from 'lucide-react';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
@@ -24,6 +26,8 @@ interface Stat {
 
 interface IndustryHeroProps {
   icon: LucideIcon;
+  /** Photo for this industry, from `page-scenes.ts`. */
+  scene: PageSceneKey;
   industryName: string;
   accentColor: string;
   headline: string;
@@ -35,6 +39,7 @@ interface IndustryHeroProps {
 
 export function IndustryHero({
   icon: Icon,
+  scene,
   industryName,
   headline,
   headlineAccent,
@@ -45,10 +50,6 @@ export function IndustryHero({
   return (
     <>
       <section className="relative overflow-hidden border-b border-slate-200/70 bg-white">
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_20%_0%,rgba(36,144,237,0.11),transparent_58%)]"
-          aria-hidden
-        />
         <div className={`relative ${PUBLIC_SHELL_INNER_CLASS} py-16 md:py-24`}>
           <p className={`${LANDING_EYEBROW_CLASS} inline-flex items-center gap-2`}>
             <Icon className="h-3.5 w-3.5" aria-hidden />
@@ -87,6 +88,7 @@ export function IndustryHero({
             ))}
           </div>
         </div>
+        <HeroScene scene={scene} />
       </section>
 
       <HomeTrustStrip

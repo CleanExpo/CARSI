@@ -122,6 +122,7 @@ export default async function HospitalityIndustryPage() {
     <IndustryPageLayout>
       <FAQSchema questions={faqs} />
       <IndustryHero
+        scene="industry:hospitality"
         icon={Hotel}
         industryName="Hospitality & Tourism"
         accentColor={ACCENT_COLOR}

@@ -96,6 +96,7 @@ export default async function GovernmentDefenceIndustryPage() {
     <IndustryPageLayout>
       <FAQSchema questions={faqs} />
       <IndustryHero
+        scene="industry:government-defence"
         icon={Building2}
         industryName="Government & Defence"
         accentColor={ACCENT_COLOR}

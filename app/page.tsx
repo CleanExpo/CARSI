@@ -1,3 +1,4 @@
+import { SceneBand } from '@/components/marketing/scene/PageScene';
 import { AnimatedHero } from '@/components/landing/AnimatedHero';
 import { HomeCertificationsSection } from '@/components/landing/HomeCertificationsSection';
 import { HomeFaqSection } from '@/components/landing/HomeFaqSection';
@@ -103,6 +104,7 @@ export default async function Home() {
         }
       />
 
+      <SceneBand scene="field" />
       <HomeHowItWorksSection />
       <HomeTestimonialsSection />
       <HomeCertificationsSection disciplineCountLabel={disciplineCountLabel} />

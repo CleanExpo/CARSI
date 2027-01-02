@@ -55,7 +55,7 @@ const faqs = [
   {
     question: 'How does mould training support HACCP programs in food facilities?',
     answer:
-      'HACCP plans depend on staff who can prevent contamination. Mould remediation training gives maintenance teams documented training in identifying and remediating mould, bacteria and biofilms in cold rooms, processing lines and drains. It supports, and does not replace, the facility\'s own HACCP plan and verification.',
+      "HACCP plans depend on staff who can prevent contamination. Mould remediation training gives maintenance teams documented training in identifying and remediating mould, bacteria and biofilms in cold rooms, processing lines and drains. It supports, and does not replace, the facility's own HACCP plan and verification.",
   },
   {
     question: 'What is mould remediation training for cold storage facilities?',
@@ -64,8 +64,7 @@ const faqs = [
   },
   {
     question: 'Can food processing staff complete this training while maintaining shift patterns?',
-    answer:
-      `Yes. CARSI, an ${IICRC_APPROVED_CEC_PROVIDER}, offers courses online and self-paced. Staff can complete modules around production schedules and shift rotations. Courses issue verifiable digital credentials on completion.`,
+    answer: `Yes. CARSI, an ${IICRC_APPROVED_CEC_PROVIDER}, offers courses online and self-paced. Staff can complete modules around production schedules and shift rotations. Courses issue verifiable digital credentials on completion.`,
   },
 ];
 
@@ -102,6 +101,7 @@ export default async function FoodProcessingIndustryPage() {
     <IndustryPageLayout>
       <FAQSchema questions={faqs} />
       <IndustryHero
+        scene="industry:food-processing"
         icon={Factory}
         industryName="Food Processing Industry"
         accentColor={ACCENT_COLOR}

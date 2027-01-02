@@ -1,3 +1,4 @@
+import { HeroScene } from '@/components/marketing/scene/PageScene';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
@@ -145,6 +146,7 @@ export default async function IicrcCecCoursesPage() {
             .
           </p>
         </div>
+        <HeroScene scene="cec-courses" />
       </section>
 
       <section

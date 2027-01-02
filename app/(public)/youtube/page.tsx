@@ -260,6 +260,7 @@ export default async function YouTubePage({
         ))}
 
       <CommunityHubShell
+        scene="youtube"
         eyebrow="Community & resources"
         title="Industry YouTube Channels"
         description="YouTube channels for Australian restoration, HVAC, flooring, indoor air quality, and environmental professionals — curated and updated weekly by CARSI."

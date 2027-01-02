@@ -101,6 +101,7 @@ export default async function TransportLogisticsIndustryPage() {
     <IndustryPageLayout>
       <FAQSchema questions={faqs} />
       <IndustryHero
+        scene="industry:transport-logistics"
         icon={Truck}
         industryName="Transport & Logistics"
         accentColor={ACCENT_COLOR}

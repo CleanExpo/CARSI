@@ -75,6 +75,7 @@ export default async function MiningIndustryPage() {
   return (
     <IndustryPageLayout>
       <IndustryHero
+        scene="industry:mining"
         icon={Pickaxe}
         industryName="Mining Industry"
         accentColor={ACCENT_COLOR}

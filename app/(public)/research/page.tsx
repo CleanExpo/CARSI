@@ -168,6 +168,7 @@ export default async function ResearchPage({
       <BreadcrumbSchema items={breadcrumbs} />
 
       <CommunityHubShell
+        scene="research"
         eyebrow="Community & resources"
         title="Research Articles"
         description={

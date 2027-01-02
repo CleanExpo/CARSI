@@ -100,6 +100,7 @@ export default async function CommercialCleaningIndustryPage() {
     <IndustryPageLayout>
       <FAQSchema questions={faqs} />
       <IndustryHero
+        scene="industry:commercial-cleaning"
         icon={Sparkles}
         industryName="Commercial Cleaning"
         accentColor={ACCENT_COLOR}

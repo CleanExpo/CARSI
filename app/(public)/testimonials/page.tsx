@@ -1,3 +1,4 @@
+import { SceneBand } from '@/components/marketing/scene/PageScene';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
@@ -89,6 +90,8 @@ export default function TestimonialsPage() {
           { value: 'AU', label: 'Field operators' },
         ]}
       />
+
+      <SceneBand scene="field" />
 
       <PlatformPageSection
         id="featured-review"

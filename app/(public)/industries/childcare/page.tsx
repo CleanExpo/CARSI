@@ -74,6 +74,7 @@ export default async function ChildcareIndustryPage() {
   return (
     <IndustryPageLayout>
       <IndustryHero
+        scene="industry:childcare"
         icon={Baby}
         industryName="Childcare Industry"
         accentColor={ACCENT_COLOR}

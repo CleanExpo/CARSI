@@ -1,3 +1,5 @@
+import { HeroScene } from '@/components/marketing/scene/PageScene';
+import type { PageSceneKey } from '@/lib/marketing/page-scenes';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
@@ -23,6 +25,7 @@ export type PlatformHeroVariant = 'editorial' | 'centered' | 'ledger' | 'catalog
 
 export function PlatformPageHero({
   current,
+  scene,
   eyebrow,
   title,
   lead,
@@ -34,6 +37,8 @@ export function PlatformPageHero({
   stats,
 }: {
   current: string;
+  /** Photo beside a left-aligned hero. Not used with `aside` or the centred variant. */
+  scene?: PageSceneKey;
   eyebrow: string;
   title: string;
   lead: string;
@@ -104,7 +109,7 @@ export function PlatformPageHero({
 
         {stats && stats.length > 0 ? (
           <div
-            className={`mt-12 grid grid-cols-2 gap-3 md:grid-cols-4 ${variant === 'ledger' ? '' : 'md:gap-4'}`}
+            className={`mt-12 grid grid-cols-2 gap-3 ${scene ? '' : 'md:grid-cols-4'} ${variant === 'ledger' ? '' : 'md:gap-4'}`}
           >
             {stats.map((stat) => (
               <div
@@ -124,12 +129,14 @@ export function PlatformPageHero({
           </div>
         ) : null}
       </div>
+      {scene && !aside && variant !== 'centered' ? <HeroScene scene={scene} /> : null}
     </section>
   );
 }
 
 export function PlatformPageHeroFromSurface({
   current,
+  scene,
   variant,
   glow,
   actions,
@@ -139,6 +146,7 @@ export function PlatformPageHeroFromSurface({
   overrides,
 }: {
   current: string;
+  scene?: PageSceneKey;
   variant?: PlatformHeroVariant;
   glow?: keyof typeof glowClass;
   actions?: ReactNode;
@@ -154,6 +162,7 @@ export function PlatformPageHeroFromSurface({
   return (
     <PlatformPageHero
       current={current}
+      scene={scene}
       variant={variant}
       eyebrow={overrides?.eyebrow ?? surface.eyebrow}
       title={overrides?.headline ?? surface.headline}

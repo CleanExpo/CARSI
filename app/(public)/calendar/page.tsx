@@ -1,3 +1,4 @@
+import { SceneBand } from '@/components/marketing/scene/PageScene';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
@@ -239,6 +240,7 @@ export default async function CalendarPage({
           </div>
         </div>
       </section>
+      <SceneBand scene="whole-job" />
 
       <HomeTrustStrip
         stats={[

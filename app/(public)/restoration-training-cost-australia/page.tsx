@@ -137,6 +137,7 @@ export default async function RestorationTrainingCostPage() {
 
       <PlatformPageHeroFromSurface
         current="/restoration-training-cost-australia"
+        scene="training-cost"
         variant="ledger"
         glow="left"
         stats={[

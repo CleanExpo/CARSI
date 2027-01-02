@@ -1,3 +1,4 @@
+import { HeroScene } from '@/components/marketing/scene/PageScene';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { cache } from 'react';
@@ -203,10 +204,6 @@ export default async function CoursesPage({
       ) : null}
 
       <section className="relative overflow-hidden border-b border-slate-200/70 bg-white">
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_20%_0%,rgba(36,144,237,0.12),transparent_58%)]"
-          aria-hidden
-        />
         <div className={`relative ${PUBLIC_SHELL_INNER_CLASS} py-16 md:py-24`}>
           <p className={LANDING_EYEBROW_CLASS}>Course catalogue</p>
           <h1
@@ -259,6 +256,7 @@ export default async function CoursesPage({
             through schools and examinations approved by the IICRC.
           </p>
         </div>
+        <HeroScene scene="courses" />
       </section>
 
       <HomeTrustStrip stats={stats} />

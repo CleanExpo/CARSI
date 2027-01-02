@@ -1,3 +1,4 @@
+import { SceneBand } from '@/components/marketing/scene/PageScene';
 import Link from 'next/link';
 import { ArrowRight, MapPin } from 'lucide-react';
 
@@ -333,6 +334,8 @@ export function CcwRoadshowContent({ focusSlug }: { focusSlug?: CcwFocusCity }) 
           </ol>
         </div>
       </section>
+
+      <SceneBand scene="growth" />
 
       <section
         id="program"

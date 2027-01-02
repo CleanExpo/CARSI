@@ -108,6 +108,7 @@ export default async function FacilityManagementIndustryPage() {
     <IndustryPageLayout>
       <FAQSchema questions={facilityManagementFaqs} />
       <IndustryHero
+        scene="industry:facility-management"
         icon={Briefcase}
         industryName="Facility management"
         accentColor={ACCENT_COLOR}

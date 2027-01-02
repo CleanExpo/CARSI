@@ -101,6 +101,7 @@ export default async function GymsFitnessIndustryPage() {
     <IndustryPageLayout>
       <FAQSchema questions={faqs} />
       <IndustryHero
+        scene="industry:gyms-fitness"
         icon={Activity}
         industryName="Gyms & Fitness Centres"
         accentColor={ACCENT_COLOR}

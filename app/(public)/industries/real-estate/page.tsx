@@ -102,6 +102,7 @@ export default async function RealEstateIndustryPage() {
     <IndustryPageLayout>
       <FAQSchema questions={faqs} />
       <IndustryHero
+        scene="industry:real-estate"
         icon={Home}
         industryName="Real Estate & Property Sales"
         accentColor={ACCENT_COLOR}
