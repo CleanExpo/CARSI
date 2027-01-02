@@ -1404,6 +1404,17 @@ section:has(> .hero-scene) > [aria-hidden] {
     translate: 0 -70px;
   }
 }
+@keyframes portrait-rise {
+  from {
+    opacity: 0;
+    translate: 0 90px;
+  }
+}
+@keyframes portrait-drift {
+  to {
+    transform: translateY(var(--portrait-drift, 40px));
+  }
+}
 @keyframes scene-settle {
   from {
     scale: 1.22;
@@ -1451,6 +1462,13 @@ section:has(> .hero-scene) > [aria-hidden] {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .about-portrait {
+    animation: portrait-rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .about-portrait--low {
+    --portrait-drift: -110px;
+    animation-delay: 0.14s;
+  }
   .hero-scene__image {
     scale: 1.04;
     animation: scene-settle 2.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
@@ -1469,6 +1487,13 @@ section:has(> .hero-scene) > [aria-hidden] {
   }
 
   @supports (animation-timeline: view()) {
+    .about-portrait {
+      animation:
+        portrait-rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) backwards,
+        portrait-drift linear both;
+      animation-timeline: auto, scroll(root);
+      animation-range: normal, 0px 900px;
+    }
     /* Scrolling away, the photo closes from edge to edge into a card and the copy lifts off. */
     section:has(> .hero-scene) {
       view-timeline: --hero block;
@@ -1525,8 +1550,12 @@ section:has(> .hero-scene) > [aria-hidden] {
       > :is(article, a, li, div)
       :is(h2, a, li, div, article),
     .public-motion form *,
-    .public-motion [style*='opacity'] {
+    .public-motion [style*='opacity'],
+    .public-motion .about-hero :is(h2, li, div) {
       animation-name: none;
+    }
+    .public-motion .about-hero .about-portrait {
+      animation-name: portrait-rise, portrait-drift;
     }
 
     .public-scroll-progress {
@@ -1540,5 +1569,14 @@ section:has(> .hero-scene) > [aria-hidden] {
       animation: public-progress linear;
       animation-timeline: scroll(root);
     }
+  }
+}
+
+/* A printed page has no scroll position, so nothing may wait for one. */
+@media print {
+  .public-motion *,
+  .hero-scene__frame,
+  .scene-band__frame {
+    animation: none !important;
   }
 }
