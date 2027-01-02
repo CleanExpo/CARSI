@@ -5,7 +5,7 @@ import { CheckpointController, singleLearnerRequest } from '@/lib/lms/checkpoint
 import type { CheckpointState } from '@/lib/lms/checkpoint-controller';
 import type { LessonPosition } from '@/lib/lms/lesson-checkpoint';
 
-const unavailable: CheckpointState = { status: 'loading', response: null, draft: null, dirty: false, error: null, hydration: 0 };
+const unavailable: CheckpointState = { status: 'loading', response: null, latest: null, draft: null, dirty: false, error: null, hydration: 0 };
 const noSubscribe = () => () => {};
 const getUnavailable = () => unavailable;
 

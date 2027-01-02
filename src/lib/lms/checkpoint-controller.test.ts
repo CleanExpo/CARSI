@@ -18,6 +18,24 @@ const draft = (value: number) => ({ position: { kind: 'quiz' as const, value }, 
 function deferred<T>() { let resolve!: (value: T) => void; const promise = new Promise<T>((r) => { resolve = r; }); return { promise, resolve }; }
 
 describe('learner checkpoint controller', () => {
+  it('keeps the newest server answer in latest when answers arrive out of order', async () => {
+    const slow = deferred<CheckpointResponse>();
+    const transport = vi.fn<CheckpointTransport>().mockResolvedValueOnce(response())
+      .mockReturnValueOnce(slow.promise).mockResolvedValueOnce({ ...response(), revision: 9 });
+    const controller = new CheckpointController(transport, 'quiz'); await controller.load();
+    const older = controller.check(); await controller.check();
+    slow.resolve({ ...response(), revision: 3 }); await older;
+    expect(controller.getSnapshot().latest?.revision).toBe(9); controller.dispose();
+  });
+  it('drops latest when the server refuses, and keeps it when the connection fails', async () => {
+    const transport = vi.fn<CheckpointTransport>().mockResolvedValueOnce(response())
+      .mockRejectedValueOnce(new TypeError('offline')).mockRejectedValueOnce(new CheckpointRequestError(503))
+      .mockRejectedValueOnce(new CheckpointRequestError(403));
+    const controller = new CheckpointController(transport, 'quiz'); await controller.load();
+    await controller.revalidate(); expect(controller.getSnapshot().latest).not.toBeNull();
+    await controller.revalidate(); expect(controller.getSnapshot().latest).not.toBeNull();
+    await controller.revalidate(); expect(controller.getSnapshot().latest).toBeNull(); controller.dispose();
+  });
   it('is loading until hydration and does not report an unsaved edit saved', async () => {
     const transport = vi.fn<CheckpointTransport>().mockResolvedValue(response());
     const controller = new CheckpointController(transport, 'quiz');
