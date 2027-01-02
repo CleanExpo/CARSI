@@ -255,7 +255,7 @@
     "prisma": "7.10.1",
     "tailwindcss": "^4.1.18",
     "tsx": "^4.23.16",
-    "typescript": "^5.7.2",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   },
   "overrides": {
