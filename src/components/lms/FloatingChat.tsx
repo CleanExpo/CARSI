@@ -103,8 +103,13 @@ function TypingIndicator() {
   );
 }
 
+type FloatingChatProps = {
+  /** The page has the phone tab bar (DashboardMobileNav), so sit above it below `md`. */
+  aboveTabBar?: boolean;
+};
+
 /** First-party LMS chat only — the Convai voice widget is not mounted (DECISIONS #23). */
-export default function FloatingChat() {
+export default function FloatingChat({ aboveTabBar = false }: FloatingChatProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
@@ -675,7 +680,11 @@ export default function FloatingChat() {
         onDragStart={handleDragStart}
         onDragEnd={handleDragEnd}
         style={{ x: posX, y: posY }}
-        className="fixed right-3 bottom-3 z-50 flex flex-col items-end gap-2 sm:right-6 sm:bottom-6"
+        className={`fixed right-3 z-50 flex flex-col items-end gap-2 sm:right-6 ${
+          aboveTabBar
+            ? 'bottom-[calc(4.25rem+env(safe-area-inset-bottom))] md:bottom-6'
+            : 'bottom-3 sm:bottom-6'
+        }`}
       >
         <AnimatePresence>
           {open && (
@@ -685,8 +694,12 @@ export default function FloatingChat() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.94, y: 16 }}
               transition={{ duration: 0.22, ease: [0.4, 0, 0.2, 1] }}
-              className="flex w-[min(100vw-1.5rem,420px)] flex-col overflow-hidden rounded-2xl border border-white/[0.1] shadow-[0_24px_80px_rgba(0,0,0,0.55)]"
-              style={{ height: 'min(560px, calc(100vh - 5.5rem))', background: '#060a14' }}
+              className={`flex ${
+                aboveTabBar
+                  ? 'h-[min(560px,calc(100vh-9rem-env(safe-area-inset-bottom)))] md:h-[min(560px,calc(100vh-5.5rem))]'
+                  : 'h-[min(560px,calc(100vh-5.5rem))]'
+              } w-[min(100vw-1.5rem,420px)] flex-col overflow-hidden rounded-2xl border border-white/[0.1] shadow-[0_24px_80px_rgba(0,0,0,0.55)]`}
+              style={{ background: '#060a14' }}
             >
               <div
                 onPointerDown={handleHeaderPointerDown}

@@ -109,7 +109,10 @@ async function fetchApi<T>(
       }
       // Refresh failed — redirect only from protected LMS routes (not /courses, /, etc.)
       if (typeof window !== 'undefined' && shouldRedirect401ToLogin()) {
-        window.location.href = new URL('/login', window.location.origin).href;
+        // Come back to the same page (and lesson) after signing in again.
+        const login = new URL('/login', window.location.origin);
+        login.searchParams.set('next', `${window.location.pathname}${window.location.search}`);
+        window.location.href = login.href;
       }
       throw new ApiClientError('Session expired', 401);
     }

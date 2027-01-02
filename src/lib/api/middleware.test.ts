@@ -96,4 +96,27 @@ describe('updateSession never traps a signed cookie the server may have ended', 
     expect(location.pathname).toBe('/login');
     expect(location.searchParams.get('next')).toBe('/dashboard/coaching');
   });
+
+  it('keeps the lesson in the address it returns to after sign-in', async () => {
+    const response = await updateSession(
+      new NextRequest('https://carsi.com.au/dashboard/learn/water?lesson=abc-123&module=m%261')
+    );
+    const location = new URL(response.headers.get('location')!);
+    expect(location.pathname).toBe('/login');
+    expect(location.searchParams.get('next')).toBe(
+      '/dashboard/learn/water?lesson=abc-123&module=m%261'
+    );
+    // Only `next`: the page's own query must not be left on /login as well.
+    expect([...location.searchParams.keys()]).toEqual(['next']);
+  });
+
+  it('cannot be steered to another site by a `next` already on the protected address', async () => {
+    const response = await updateSession(
+      new NextRequest('https://carsi.com.au/dashboard/student?next=https://evil.example')
+    );
+    const location = new URL(response.headers.get('location')!);
+    expect(location.searchParams.getAll('next')).toEqual([
+      '/dashboard/student?next=https://evil.example',
+    ]);
+  });
 });

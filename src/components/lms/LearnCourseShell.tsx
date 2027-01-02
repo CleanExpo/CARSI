@@ -43,11 +43,7 @@ import { INTERACTIVE_PILOT_LESSON_IDS } from '@/lib/lms/interactive-lesson-ids';
 import type { LessonResource } from '@/lib/lms/lesson-resources';
 import { scrollLessonToTop } from '@/lib/lms/lesson-scroll';
 import { applyNoteFormatting, type NoteFormatAction } from '@/lib/lms/note-formatting';
-import {
-  buildProgressShareDraft,
-  type ProgressShareDraft,
-  type ProgressShareType,
-} from '@/lib/lms/progress-share-post';
+import { buildProgressShareDraft, type ProgressShareDraft } from '@/lib/lms/progress-share-post';
 import type { QuizFeedbackItem } from '@/lib/lms/quiz-feedback';
 import { extractQuizIdFromLesson } from '@/lib/lms/quiz-from-lesson';
 import { isOnboardingCourse, parseOnboardingMeta } from '@/lib/onboarding/enterprise';
@@ -91,6 +87,10 @@ interface CurriculumResponse {
     } | null;
   };
   enrollment_id: string;
+  /** The server has completed this enrolment, so its certificate exists. */
+  course_completed?: boolean;
+  /** The course has assessments and this learner has passed every one. */
+  assessment_passed?: boolean;
   modules: CurriculumModule[];
   resume_lesson_id?: string | null;
 }
@@ -168,7 +168,6 @@ export function LearnCourseShell({
   const [noteStatus, setNoteStatus] = useState<string | null>(null);
   const noteEditorRef = useRef<HTMLTextAreaElement | null>(null);
   const [shareDraft, setShareDraft] = useState<ProgressShareDraft | null>(null);
-  const shownShareKeysRef = useRef(new Set<string>());
   const [legacyQuizData, setQuizData] = useState<{
     id: string;
     title: string;
@@ -268,6 +267,10 @@ export function LearnCourseShell({
   const currentScope = useRef(learnerScope);
   useLayoutEffect(() => {
     currentScope.current = learnerScope;
+    // Leaving the page ends the scope, so a reply that arrives later cannot navigate from it.
+    return () => {
+      currentScope.current = '';
+    };
   }, [learnerScope]);
   const unknownQuizResult = unknownResultKey === learnerScope;
   const scopedQuizResult =
@@ -512,10 +515,9 @@ export function LearnCourseShell({
         });
       } catch {
         if (currentScope.current !== scope) return;
+        // The "Assessment result unknown" notice follows from this key and hides itself once a
+        // saved pass is found. A separate error message stayed on screen beside the pass.
         setUnknownResultKey(scope);
-        setCompleteError(
-          'Assessment result is not confirmed. Check for a saved pass; do not submit again.'
-        );
         await checkpoint.controller?.load();
       } finally {
         submissionLock.current = false;
@@ -648,6 +650,24 @@ export function LearnCourseShell({
   const nextLesson =
     activeIndex >= 0 && activeIndex < flatLessons.length - 1 ? flatLessons[activeIndex + 1] : null;
 
+  /**
+   * Every lesson is done. Ask the server whether the course is complete before opening the
+   * certificate: a practical assessment can still be outstanding, and then there is no
+   * certificate page to open. If the check fails, the completion banner still links to it.
+   */
+  async function openCertificateIfIssued(scope: string): Promise<boolean> {
+    const fresh = await apiClient
+      .get<CurriculumResponse>(`/api/lms/courses/${encodeURIComponent(slug)}/curriculum`)
+      .catch(() => null);
+    if (!fresh || currentScope.current !== scope) return false;
+    setCurriculum(fresh);
+    if (!fresh.course_completed) return false;
+    router.push(
+      `/dashboard/credentials/${encodeURIComponent(fresh.enrollment_id)}?completed=1&course=${encodeURIComponent(slug)}`
+    );
+    return true;
+  }
+
   async function toggleComplete(completed: boolean) {
     if (
       !activeLessonId ||
@@ -700,90 +720,31 @@ export function LearnCourseShell({
         }
       );
       if (currentScope.current !== scope) return;
-      let nextShare: ProgressShareDraft | null = null;
-      let nextShareKey: string | null = null;
-      let certificateEnrollmentId: string | null = null;
-      setCurriculum((prev) => {
-        if (!prev) return prev;
-        const oldCourseComplete = prev.modules.every((m) => m.lessons.every((l) => l.completed));
-        const moduleIndexById = new Map(prev.modules.map((m, i) => [m.id, i + 1]));
-        const targetModule = prev.modules.find((m) =>
-          m.lessons.some((l) => l.id === activeLessonId)
-        );
-        const oldModuleComplete = targetModule
-          ? targetModule.lessons.every((l) => l.completed)
-          : false;
-        const wasLessonComplete =
-          targetModule?.lessons.some((l) => l.id === activeLessonId && l.completed) ?? false;
-
-        const next = {
-          ...prev,
-          modules: prev.modules.map((mod) => ({
-            ...mod,
-            lessons: mod.lessons.map((l) => (l.id === activeLessonId ? { ...l, completed } : l)),
-          })),
-        };
-        if (completed && !wasLessonComplete) {
-          const nextTargetModule =
-            next.modules.find((m) => m.lessons.some((l) => l.id === activeLessonId)) ?? null;
-          const newModuleComplete = nextTargetModule
-            ? nextTargetModule.lessons.every((l) => l.completed)
-            : false;
-          const newCourseComplete = next.modules.every((m) => m.lessons.every((l) => l.completed));
-
-          if (!oldCourseComplete && newCourseComplete) {
-            certificateEnrollmentId = prev.enrollment_id;
-          } else {
-            const completedLesson = nextTargetModule?.lessons.find((l) => l.id === activeLessonId);
-            const lessonTitleForShare = completedLesson?.title ?? '';
-
-            const shareType: ProgressShareType =
-              !oldModuleComplete && newModuleComplete ? 'module' : 'lesson';
-
-            const moduleNumber = nextTargetModule
-              ? (moduleIndexById.get(nextTargetModule.id) ?? null)
-              : null;
-            const key =
-              shareType === 'module'
-                ? `module:${next.course.slug}:${nextTargetModule?.id ?? 'unknown'}`
-                : `lesson:${next.course.slug}:${activeLessonId}`;
-
-            if (!shownShareKeysRef.current.has(key)) {
-              if (shareType === 'module') {
-                nextShare = buildProgressShareDraft({
-                  type: 'module',
-                  courseTitle: next.course.title,
-                  moduleTitle: nextTargetModule?.title ?? null,
-                  moduleNumber,
-                });
-              } else {
-                nextShare = buildProgressShareDraft({
-                  type: 'lesson',
-                  courseTitle: next.course.title,
-                  lessonTitle: lessonTitleForShare,
-                  moduleTitle: nextTargetModule?.title ?? null,
-                  moduleNumber,
-                });
-              }
-              nextShareKey = key;
+      // Decide from the current curriculum, not inside the state updater: React runs updaters
+      // later, so a value assigned in one is not set yet on the next line.
+      const wasCourseComplete = allLessonsComplete;
+      const isCourseComplete =
+        completed && flatLessons.every((l) => l.id === activeLessonId || l.completed);
+      setCurriculum((prev) =>
+        prev
+          ? {
+              ...prev,
+              modules: prev.modules.map((mod) => ({
+                ...mod,
+                lessons: mod.lessons.map((l) =>
+                  l.id === activeLessonId ? { ...l, completed } : l
+                ),
+              })),
             }
-          }
-        }
-        return next;
-      });
-      if (certificateEnrollmentId) {
-        router.push(
-          `/dashboard/credentials/${encodeURIComponent(certificateEnrollmentId)}?completed=1&course=${encodeURIComponent(slug)}`
-        );
-      } else {
-        if (nextShare) {
-          setShareDraft(nextShare);
-          if (nextShareKey) shownShareKeysRef.current.add(nextShareKey);
-        }
-        if (lessonToAdvance) {
-          completionLock.current = false;
-          void selectLesson(lessonToAdvance.id);
-        }
+          : prev
+      );
+      // The lesson is saved, so the learner may move on while the certificate check runs.
+      completionLock.current = false;
+      const certificateOpened =
+        isCourseComplete && !wasCourseComplete && (await openCertificateIfIssued(scope));
+      if (currentScope.current !== scope) return;
+      if (!certificateOpened && lessonToAdvance) {
+        void selectLesson(lessonToAdvance.id);
       }
     } catch (e) {
       if (currentScope.current !== scope) return;
@@ -820,7 +781,6 @@ export function LearnCourseShell({
         courseTitle: curriculum.course.title,
       })
     );
-    shownShareKeysRef.current.add(`course:${curriculum.course.slug}`);
   }
 
   function openLessonSharePrompt() {
@@ -1030,6 +990,7 @@ export function LearnCourseShell({
           enrollmentId={curriculum.enrollment_id}
           courseSlug={curriculum.course.slug}
           onShare={openCourseSharePrompt}
+          assessmentPassed={curriculum.assessment_passed === true}
           variant={isOnboardingProgram ? 'enterprise' : 'default'}
         />
       ) : null}

@@ -10,15 +10,16 @@ import { apiClient } from './client';
 const realLocation = window.location;
 let navigatedTo: string | null;
 
-function stubLocation(pathname: string) {
+function stubLocation(pathname: string, search = '') {
   navigatedTo = null;
   Object.defineProperty(window, 'location', {
     configurable: true,
     value: {
       origin: 'https://carsi.example',
       pathname,
+      search,
       get href() {
-        return `https://carsi.example${pathname}`;
+        return `https://carsi.example${pathname}${search}`;
       },
       set href(next: string) {
         navigatedTo = next;
@@ -50,6 +51,14 @@ describe('GP-745 401 session-expiry redirect', () => {
     const dest = new URL(navigatedTo as string);
     expect(dest.origin).toBe('https://carsi.example');
     expect(dest.pathname).toBe('/login');
+  });
+
+  it('comes back to the same lesson after signing in again', async () => {
+    stubLocation('/dashboard/learn/water', '?lesson=abc-123');
+    await expect(apiClient.get('/api/lms/me')).rejects.toThrow('Session expired');
+    expect(new URL(navigatedTo as string).searchParams.get('next')).toBe(
+      '/dashboard/learn/water?lesson=abc-123'
+    );
   });
 
   it('does not navigate a public page', async () => {

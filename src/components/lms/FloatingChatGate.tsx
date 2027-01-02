@@ -6,7 +6,7 @@ import { Suspense } from 'react';
 import FloatingChat from '@/components/lms/FloatingChat';
 
 /** `useSearchParams` requires a Suspense boundary in the App Router. */
-export default function FloatingChatGate() {
+export default function FloatingChatGate({ aboveTabBar = false }: { aboveTabBar?: boolean }) {
   const pathname = usePathname();
 
   if (pathname === '/events/ccw-roadshow') {
@@ -15,7 +15,7 @@ export default function FloatingChatGate() {
 
   return (
     <Suspense fallback={null}>
-      <FloatingChat />
+      <FloatingChat aboveTabBar={aboveTabBar} />
     </Suspense>
   );
 }
