@@ -99,11 +99,13 @@ describe('calendar list', () => {
     });
     const html = await render();
     expect(html).not.toContain(name);
-    expect(upcoming(html)).toMatch(/(^|\|)1\|Upcoming events/);
+    expect(upcoming(html)).toContain('|1 dated event listed.');
   });
 
-  it('shows a dash, not a number, when every event is removed', async () => {
+  it('shows no count when every event is removed', async () => {
     backend({ data: [event({ title: name })], total: 1, limit: 50, offset: 0 });
-    expect(upcoming(await render())).toMatch(/\|—\|Upcoming events/);
+    const text = upcoming(await render());
+    expect(text).toContain('|Upcoming events|');
+    expect(text).not.toMatch(/\d+ dated event/);
   });
 });

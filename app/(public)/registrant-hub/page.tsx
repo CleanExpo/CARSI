@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { BadgeCheck, BookOpen, Building2, CalendarDays, ExternalLink, Users } from 'lucide-react';
 
 import { HomeFaqSection } from '@/components/landing/HomeFaqSection';
+import { BUTTON_ON_DARK, BUTTON_WHITE } from '@/components/marketing/buttons';
 import {
   PlatformContextualNext,
   PlatformMidCtaBanner,
@@ -117,20 +118,12 @@ export default function RegistrantHubPage() {
 
       <PlatformPageHeroFromSurface
         current={REGISTRANT_HUB_PATH}
-        scene="renewal"
-        variant="editorial"
         actions={
           <>
-            <Link
-              href="#cec-planner"
-              className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#146fc2] px-7 text-sm font-semibold text-white hover:bg-[#0f5fa8]"
-            >
+            <Link href="#cec-planner" className={BUTTON_WHITE}>
               Plan my CEC renewal
             </Link>
-            <Link
-              href="/iicrc-cec-courses"
-              className="inline-flex min-h-12 items-center justify-center rounded-full border border-slate-200 bg-white px-7 text-sm font-semibold text-slate-800 hover:border-[#2490ed]/40 hover:text-[#146fc2]"
-            >
+            <Link href="/iicrc-cec-courses" className={BUTTON_ON_DARK}>
               {COURSES_APPROVED_LABEL}
             </Link>
           </>
@@ -139,7 +132,6 @@ export default function RegistrantHubPage() {
 
       <PlatformPageSection
         id="hub-who"
-        eyebrow="One hub, five doors"
         title="Start where you stand"
         lead={`Run by CARSI, an ${IICRC_APPROVED_CEC_PROVIDER}, for the whole industry across Australia and New Zealand — not only CARSI students. Free to use.`}
       >
@@ -241,7 +233,6 @@ export default function RegistrantHubPage() {
 
       <PlatformPageSection
         id="standards"
-        eyebrow="IICRC standards"
         title="Current editions, at a glance"
         lead="Names, editions and publication dates only. CARSI does not reproduce standard text; buy the standard from its publisher."
         tone="white"
@@ -314,7 +305,6 @@ export default function RegistrantHubPage() {
 
       <PlatformPageSection
         id="verify"
-        eyebrow="Before you hire"
         title="How to check a restorer against the IICRC’s own register"
         layout="split"
       >

@@ -1,4 +1,4 @@
-import { Quote } from 'lucide-react';
+import { PANEL_WHITE } from '@/components/marketing/page/PageSection';
 
 export interface Testimonial {
   name: string;
@@ -9,11 +9,11 @@ export interface Testimonial {
 
 function StarRow() {
   return (
-    <div className="flex gap-0.5" aria-label="5 out of 5 stars">
+    <div className="flex gap-0.5" role="img" aria-label="5 out of 5 stars">
       {Array.from({ length: 5 }).map((_, i) => (
         <svg
           key={i}
-          className="h-3.5 w-3.5 text-[#146fc2]"
+          className="h-4 w-4 text-[#146fc2]"
           viewBox="0 0 20 20"
           fill="currentColor"
           aria-hidden
@@ -26,27 +26,15 @@ function StarRow() {
 }
 
 export function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
-  const featured = testimonial.featured;
-
   return (
-    <figure
-      className={`relative flex h-full flex-col rounded-2xl border bg-white p-6 shadow-sm ${
-        featured ? 'border-[#146fc2] p-7 sm:p-8' : 'border-slate-200/80'
-      }`}
-    >
-      <Quote
-        className={`mb-3 h-5 w-5 ${featured ? 'text-[#146fc2]' : 'text-slate-300'}`}
-        aria-hidden
-      />
+    <figure className={`break-inside-avoid ${PANEL_WHITE}`}>
       <StarRow />
-      <blockquote
-        className={`mt-4 flex-1 leading-relaxed text-slate-600 ${featured ? 'text-lg' : 'text-sm'}`}
-      >
+      <blockquote className="mt-5 text-[17px] leading-relaxed text-slate-800">
         &ldquo;{testimonial.quote}&rdquo;
       </blockquote>
-      <figcaption className="mt-5 border-t border-slate-200/80 pt-4">
-        <p className="text-sm font-semibold text-slate-950">{testimonial.name}</p>
-        <p className="mt-0.5 text-xs text-slate-500">{testimonial.company}</p>
+      <figcaption className="mt-6 text-[15px]">
+        <p className="font-semibold text-slate-950">{testimonial.name}</p>
+        <p className="mt-0.5 text-slate-600">{testimonial.company}</p>
       </figcaption>
     </figure>
   );

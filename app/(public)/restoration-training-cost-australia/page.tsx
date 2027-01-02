@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 
 import { HomeFaqSection } from '@/components/landing/HomeFaqSection';
-import { LANDING_LEAD_CLASS } from '@/components/landing/public-shell-width';
+import { PANEL_TITLE } from '@/components/marketing/page/PageSection';
 import {
   PlatformContextualNext,
   PlatformMidCtaBanner,
   PlatformPageHeroFromSurface,
   PlatformPageSection,
 } from '@/components/marketing/platform/PlatformPagePattern';
-import { StaticMarketingClosingCta } from '@/components/marketing/StaticMarketingClosingCta';
+import { HomeFinalCtaSection } from '@/components/landing/HomeFinalCtaSection';
 import { BreadcrumbSchema, FAQSchema } from '@/components/seo';
 import { PER_COURSE_PRICE_FALLBACK_LABEL, perCoursePriceLabel } from '@/lib/lms/pricing-tiers';
 import { OG_IMAGES } from '@/lib/seo/og-image';
@@ -137,24 +137,19 @@ export default async function RestorationTrainingCostPage() {
 
       <PlatformPageHeroFromSurface
         current="/restoration-training-cost-australia"
-        scene="training-cost"
-        variant="ledger"
-        glow="left"
         stats={[
-          { value: `$${COMPARISON_TOTAL}`, label: 'One-off cert example' },
-          { value: PER_COURSE_LABEL, label: 'CARSI per course' },
-          { value: CHECKED_ON, label: 'Comparison checked' },
-          { value: 'AUD', label: 'All figures' },
+          { value: `$${COMPARISON_TOTAL}`, label: 'One school course and exam' },
+          { value: PER_COURSE_LABEL, label: 'One CARSI course' },
+          { value: CHECKED_ON, label: 'Price last checked' },
         ]}
       />
 
       <PlatformPageSection
         id="different-purchases"
-        eyebrow="Two purchases"
         title="First, the thing most comparisons get wrong"
-        tone="muted"
+        layout="split"
       >
-        <p className={`mt-4 max-w-2xl ${LANDING_LEAD_CLASS}`}>
+        <p>
           A certification course and a continuing education course are not competing products. You
           buy an IICRC certification once per discipline, from a school approved by the IICRC and
           its examination. Keeping that certification current is a separate, recurring cost for the
@@ -162,129 +157,54 @@ export default async function RestorationTrainingCostPage() {
           side. CARSI does not deliver IICRC certification, and no CARSI course will make you IICRC
           certified.
         </p>
-        <p className={`mt-4 max-w-2xl ${LANDING_LEAD_CLASS}`}>
+        <p className="mt-5">
           So the honest question is not &ldquo;which is cheaper&rdquo;. It is: once you hold a
           certification, what does it cost you every year to keep it?
         </p>
       </PlatformPageSection>
 
-      <PlatformPageSection id="the-numbers" eyebrow="The ledger" title="The numbers" tone="white">
-        <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-slate-700">
-          Read these as two separate line items, not as two prices for the same thing. The first is
-          a one-off certification bought from a school approved by the IICRC. The second is
-          continuing education, which recurs for as long as you hold the certification.
-        </p>
-
-        <div className="mt-6 space-y-4 md:hidden">
-          <article className="rounded-xl border border-slate-200 bg-white p-4">
-            <p className="text-xs font-bold tracking-wide text-slate-500 uppercase">
-              One-off · certification
+      <PlatformPageSection
+        id="the-numbers"
+        title="The numbers"
+        lead="Read these as two separate line items, not as two prices for the same thing. The first is a one-off certification bought from a school approved by the IICRC. The second is continuing education, which recurs for as long as you hold the certification."
+        tone="soft"
+      >
+        <div className="grid gap-5 lg:grid-cols-2">
+          <article className="flex flex-col rounded-[2rem] bg-white p-8 md:p-12">
+            <p className="text-base font-semibold text-slate-600">One-off course and exam</p>
+            <p className="mt-6 font-[family-name:var(--font-display)] text-6xl leading-none font-semibold tracking-[-0.04em] text-slate-950 md:text-7xl">
+              ${COMPARISON_TOTAL}
             </p>
-            <h3 className="mt-2 text-base font-semibold text-slate-900">{COMPARISON.course}</h3>
-            <p className="mt-1 text-sm text-slate-600">
-              {COMPARISON.provider} · {COMPARISON.format}
+            <p className="mt-4 text-base leading-relaxed text-slate-600">
+              ${COMPARISON.courseFee} incl GST, plus a ${COMPARISON.examFee} exam fee paid to the
+              IICRC
             </p>
-            <p className="mt-3 text-slate-800">
-              <strong>${COMPARISON.courseFee} incl GST</strong>
-              <span className="mt-1 block text-sm text-slate-600">
-                plus a ${COMPARISON.examFee} exam fee paid to the IICRC
-              </span>
-              <span className="mt-1 block text-sm font-semibold text-slate-800">
-                ${COMPARISON_TOTAL} in total
-              </span>
+            <h3 className={`mt-10 ${PANEL_TITLE}`}>{COMPARISON.course}</h3>
+            <p className="mt-2 text-base text-slate-600">
+              {COMPARISON.provider}. {COMPARISON.format}.
             </p>
-            <p className="mt-3 text-sm text-slate-700">
+            <p className="mt-6 border-t border-slate-200 pt-6 text-base leading-relaxed text-slate-700">
               One IICRC certification, bought once. Three days of your week.
             </p>
           </article>
-          <article className="rounded-xl border border-slate-200 bg-white p-4">
-            <p className="text-xs font-bold tracking-wide text-slate-500 uppercase">
-              Recurring · continuing education
+          <article className="flex flex-col rounded-[2rem] bg-[#146fc2] p-8 text-white md:p-12">
+            <p className="text-base font-semibold">Recurring continuing education</p>
+            <p className="mt-6 font-[family-name:var(--font-display)] text-6xl leading-none font-semibold tracking-[-0.04em] md:text-7xl">
+              {PER_COURSE_LABEL}
             </p>
-            <h3 className="mt-2 text-base font-semibold text-slate-900">A CARSI course</h3>
-            <p className="mt-1 text-sm text-slate-600">Online, taken in your own time</p>
-            <p className="mt-3 text-slate-800">
-              <strong>{PER_COURSE_LABEL}</strong>
-              <span className="mt-1 block text-sm text-slate-600">bought one course at a time</span>
-            </p>
-            <p className="mt-3 text-sm text-slate-700">
+            <p className="mt-4 text-base leading-relaxed">Bought one course at a time</p>
+            <h3 className="mt-10 font-[family-name:var(--font-display)] text-2xl leading-tight font-semibold tracking-[-0.015em]">
+              A CARSI course
+            </h3>
+            <p className="mt-2 text-base">Online, taken in your own time.</p>
+            <p className="mt-6 border-t border-white/30 pt-6 text-base leading-relaxed">
               A CARSI Southern Hemisphere Restoration Designation, and any IICRC CECs that course
               carries tracked in your dashboard. No days off the tools.
             </p>
           </article>
         </div>
 
-        <div className="mt-6 hidden overflow-x-auto md:block">
-          <table className="w-full border-collapse text-left text-[15px]">
-            <caption className="sr-only">
-              What each purchase costs. These are two different purchases, not two prices for the
-              same thing. A certification is bought once per discipline, from a school approved by
-              the IICRC and its examination. Continuing education recurs for as long as the
-              certification is held.
-            </caption>
-            <thead>
-              <tr className="border-b border-slate-300">
-                <th scope="col" className="py-3 pr-4 font-semibold text-slate-900">
-                  What you are buying
-                </th>
-                <th scope="col" className="py-3 pr-4 font-semibold text-slate-900">
-                  Published price
-                </th>
-                <th scope="col" className="py-3 font-semibold text-slate-900">
-                  What it gets you
-                </th>
-              </tr>
-            </thead>
-            <tbody className="align-top">
-              <tr className="border-b border-slate-200">
-                <th scope="row" className="py-4 pr-4 font-medium text-slate-900">
-                  <span className="mb-1 block text-xs font-bold tracking-wide text-slate-500 uppercase">
-                    One-off &middot; certification
-                  </span>
-                  {COMPARISON.course}
-                  <span className="mt-1 block text-sm font-normal text-slate-600">
-                    {COMPARISON.provider} &middot; {COMPARISON.format}
-                  </span>
-                </th>
-                <td className="py-4 pr-4 text-slate-800">
-                  <strong>${COMPARISON.courseFee} incl GST</strong>
-                  <span className="mt-1 block text-sm text-slate-600">
-                    plus a ${COMPARISON.examFee} exam fee paid to the IICRC
-                  </span>
-                  <span className="mt-1 block text-sm font-semibold text-slate-800">
-                    ${COMPARISON_TOTAL} in total
-                  </span>
-                </td>
-                <td className="py-4 text-slate-700">
-                  One IICRC certification, bought once. Three days of your week.
-                </td>
-              </tr>
-              <tr>
-                <th scope="row" className="py-4 pr-4 font-medium text-slate-900">
-                  <span className="mb-1 block text-xs font-bold tracking-wide text-slate-500 uppercase">
-                    Recurring &middot; continuing education
-                  </span>
-                  A CARSI course
-                  <span className="mt-1 block text-sm font-normal text-slate-600">
-                    Online, taken in your own time
-                  </span>
-                </th>
-                <td className="py-4 pr-4 text-slate-800">
-                  <strong>{PER_COURSE_LABEL}</strong>
-                  <span className="mt-1 block text-sm text-slate-600">
-                    bought one course at a time
-                  </span>
-                </td>
-                <td className="py-4 text-slate-700">
-                  A CARSI Southern Hemisphere Restoration Designation, and any IICRC CECs that
-                  course carries tracked in your dashboard. No days off the tools.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <p className="mt-5 text-sm leading-relaxed text-slate-600">
+        <p className="mt-8 max-w-4xl text-[15px] leading-relaxed text-slate-600">
           Comparison price read from{' '}
           <a
             className="underline decoration-slate-400 underline-offset-2 hover:text-slate-900"
@@ -294,25 +214,24 @@ export default async function RestorationTrainingCostPage() {
           >
             the provider&rsquo;s published booking page
           </a>{' '}
-          on {CHECKED_ON}. It is one Australian provider and one course, quoted so you can verify it
-          — not a survey of the market, and not the only option worth looking at.
+          on {CHECKED_ON}. It is one Australian provider and one course, quoted so you can verify
+          it. It is not a survey of the market, and not the only option worth looking at.
         </p>
       </PlatformPageSection>
 
       <PlatformPageSection
         id="hidden-cost"
-        eyebrow="Off the invoice"
         title="The cost that never appears on the invoice"
-        tone="muted"
+        layout="split"
       >
-        <p className={`mt-4 max-w-2xl ${LANDING_LEAD_CLASS}`}>
+        <p>
           A three-day course costs you the fee plus three days you were not earning. We are not
           going to invent a day rate for you, because yours is the only one that matters. Take what
           your crew bills in a day, multiply by three, and add it to the course fee. For most
           restoration businesses that second number is the larger of the two.
         </p>
-        <p className={`mt-4 max-w-2xl ${LANDING_LEAD_CLASS}`}>
-          That is the whole argument for online CECs. Not that classroom training is bad — hands-on
+        <p className="mt-5">
+          That is the whole argument for online CECs. Not that classroom training is bad: hands-on
           certification training is worth doing properly and in person. It is that your{' '}
           <em>recurring</em> credit-keeping should not keep costing you days on site.
         </p>
@@ -327,9 +246,13 @@ export default async function RestorationTrainingCostPage() {
         secondaryLabel="See all pricing"
       />
 
-      <HomeFaqSection faqs={FAQ_ITEMS} />
+      <HomeFaqSection
+        faqs={FAQ_ITEMS}
+        title="Questions about training costs"
+        lead="What you are paying for, what it gets you, and where CARSI fits."
+      />
       <PlatformContextualNext current="/restoration-training-cost-australia" />
-      <StaticMarketingClosingCta />
+      <HomeFinalCtaSection />
     </>
   );
 }

@@ -2,7 +2,7 @@ import { RoleGuideHubViewTracker } from '@/components/analytics/RoleGuideHubView
 import { PlatformContextualNext } from '@/components/marketing/platform/PlatformPagePattern';
 import { RoleGuidesHubPathfinder } from '@/components/marketing/RoleGuidesHubPathfinder';
 import { RoleGuidesHubGrid, RoleGuidesHubHero } from '@/components/marketing/RoleGuidesHub';
-import { StaticMarketingClosingCta } from '@/components/marketing/StaticMarketingClosingCta';
+import { HomeFinalCtaSection } from '@/components/landing/HomeFinalCtaSection';
 import { getPublicSiteUrl } from '@/lib/env/public-url';
 import { ROLE_GUIDES_HUB_PATH } from '@/lib/marketing/role-guides-path';
 import { OG_IMAGES } from '@/lib/seo/og-image';
@@ -35,7 +35,7 @@ export default function ForRoleGuidesHubPage() {
       <RoleGuidesHubPathfinder />
       <RoleGuidesHubGrid />
       <PlatformContextualNext current={ROLE_GUIDES_HUB_PATH} />
-      <StaticMarketingClosingCta />
+      <HomeFinalCtaSection />
     </>
   );
 }

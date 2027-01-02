@@ -142,7 +142,6 @@ export default async function HospitalityIndustryPage() {
       />
 
       <IndustrySearchTopics
-        eyebrow="What crews search"
         title="Four hotel problems, four live courses"
         body="Start with these introductions for common hotel-site tasks. Where the IICRC has approved a course, its CEC hours are shown on the course page. Property procedures, site induction and role-specific competency checks still apply."
         topics={hospitalitySearchTopics}

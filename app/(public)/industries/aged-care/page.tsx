@@ -154,7 +154,6 @@ export default async function AgedCareIndustryPage() {
       />
 
       <IndustrySearchTopics
-        eyebrow="What crews search"
         title="Four aged-care problems, four live courses"
         body="Start with these introductions for common care-site tasks. Where the IICRC has approved a course, its CEC hours are shown on the course page. They supplement, but do not replace, provider induction, role-specific competency checks or infection-control procedures."
         topics={agedCareSearchTopics}

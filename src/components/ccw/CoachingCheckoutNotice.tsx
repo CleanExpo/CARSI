@@ -15,7 +15,7 @@ export function CoachingCheckoutNotice() {
   return (
     <p
       role="status"
-      className="w-full max-w-md rounded-xl border border-[#2490ed]/25 bg-[#eef5fb] px-4 py-3 text-sm text-slate-700"
+      className="w-full max-w-md rounded-2xl bg-[#e6f0fb] px-5 py-4 text-[15px] text-slate-900"
     >
       {message}
     </p>

@@ -5,7 +5,6 @@ import {
 import {
   HubCategoryPills,
   HubEmptyState,
-  HubPlaceholderCard,
   HubSectionLabel,
   HubSuggestBanner,
 } from '@/components/marketing/hub/HubUi';
@@ -121,9 +120,7 @@ function ChannelCard({ channel }: { channel: YouTubeChannel }) {
       href={channel.channel_url}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group flex flex-col gap-4 ${COMMUNITY_CARD_CLASS} ${
-        isCarsi ? 'border-[#2490ed]/35 bg-[#eef7ff]/60' : ''
-      }`}
+      className={`gap-4 ${COMMUNITY_CARD_CLASS}`}
     >
       <div className="flex items-start gap-4">
         {channel.thumbnail_url ? (
@@ -134,12 +131,8 @@ function ChannelCard({ channel }: { channel: YouTubeChannel }) {
             className="h-14 w-14 flex-shrink-0 rounded-full object-cover ring-2 ring-slate-200/80"
           />
         ) : (
-          <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-full bg-red-50 ring-2 ring-slate-200/80 dark:bg-[rgba(255,0,0,0.15)] dark:ring-white/10">
-            <svg
-              className="h-6 w-6 text-red-500 dark:text-red-400"
-              fill="currentColor"
-              viewBox="0 0 24 24"
-            >
+          <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-full bg-[#e6f0fb]">
+            <svg className="h-6 w-6 text-[#146fc2]" fill="currentColor" viewBox="0 0 24 24">
               <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1C4.5 20.4 12 20.4 12 20.4s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
             </svg>
           </div>
@@ -147,30 +140,30 @@ function ChannelCard({ channel }: { channel: YouTubeChannel }) {
 
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-base leading-snug font-semibold text-slate-950 transition-colors group-hover:text-[#146fc2]">
+            <h2 className="font-[family-name:var(--font-display)] text-xl leading-snug font-semibold tracking-[-0.01em] text-slate-950 transition-colors group-hover:text-[#146fc2]">
               {channel.name}
             </h2>
             {isCarsi && (
-              <span className="inline-flex items-center rounded-full bg-[#eef7ff] px-2.5 py-0.5 text-xs font-medium text-[#146fc2] dark:bg-[rgba(36,144,237,0.2)] dark:text-[#2490ed]">
-                CARSI Channel
+              <span className="inline-flex items-center rounded-full bg-[#146fc2] px-3 py-1 text-sm font-semibold text-white">
+                CARSI channel
               </span>
             )}
             {channel.featured && !isCarsi && (
-              <span className="inline-flex items-center rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-700 dark:bg-[rgba(234,179,8,0.15)] dark:text-blue-300">
+              <span className="inline-flex items-center rounded-full bg-[#e6f0fb] px-3 py-1 text-sm font-semibold text-[#0f5fa8]">
                 Featured
               </span>
             )}
           </div>
 
           {channel.custom_url && (
-            <p className="mt-0.5 text-xs text-slate-400">{channel.custom_url}</p>
+            <p className="mt-0.5 text-sm text-slate-600">{channel.custom_url}</p>
           )}
 
           {channel.subscriber_count !== null && (
-            <p className="mt-1 text-xs font-medium text-slate-500">
+            <p className="mt-1 text-sm font-medium text-slate-700">
               {formatSubscribers(channel.subscriber_count)}
               {channel.video_count !== null && (
-                <span className="ml-2 text-slate-400">· {channel.video_count} videos</span>
+                <span className="ml-2 text-slate-600">· {channel.video_count} videos</span>
               )}
             </p>
           )}
@@ -178,16 +171,15 @@ function ChannelCard({ channel }: { channel: YouTubeChannel }) {
       </div>
 
       {channel.description && (
-        <p className="line-clamp-2 text-sm leading-relaxed text-slate-500">{channel.description}</p>
+        <p className="line-clamp-2 text-[15px] leading-relaxed text-slate-600">
+          {channel.description}
+        </p>
       )}
 
       {channel.industry_categories.length > 0 && (
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-x-3 gap-y-1">
           {channel.industry_categories.slice(0, 4).map((cat) => (
-            <span
-              key={cat}
-              className="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-500 capitalize"
-            >
+            <span key={cat} className="text-sm text-slate-600 capitalize">
               {cat}
             </span>
           ))}
@@ -195,13 +187,13 @@ function ChannelCard({ channel }: { channel: YouTubeChannel }) {
       )}
 
       {channel.latest_upload_title && (
-        <div className="rounded-lg border border-slate-200/80 bg-[#fafbfc] px-3 py-2.5">
-          <p className="mb-1 text-xs text-slate-400">Latest video</p>
-          <p className="line-clamp-1 text-xs font-medium text-slate-600">
+        <div className="border-t border-slate-200 pt-4">
+          <p className="mb-1 text-sm text-slate-600">Latest video</p>
+          <p className="line-clamp-1 text-[15px] font-semibold text-slate-900">
             {channel.latest_upload_title}
           </p>
           {channel.latest_upload_date && (
-            <p className="mt-0.5 text-xs text-slate-400">
+            <p className="mt-0.5 text-sm text-slate-600">
               {new Date(channel.latest_upload_date).toLocaleDateString('en-AU', {
                 day: 'numeric',
                 month: 'short',
@@ -212,11 +204,9 @@ function ChannelCard({ channel }: { channel: YouTubeChannel }) {
         </div>
       )}
 
-      <div className="mt-auto flex items-center justify-between text-xs text-slate-400">
-        <span className="text-red-500/70 dark:text-[#ff4444]/60">youtube.com</span>
-        <span className="text-[#146fc2] transition-colors group-hover:text-[#2490ed] dark:text-[#7ec5ff]">
-          Visit channel ↗
-        </span>
+      <div className="mt-auto flex items-center justify-between text-sm text-slate-600">
+        <span>youtube.com</span>
+        <span className="font-semibold text-[#146fc2]">Visit channel ↗</span>
       </div>
     </a>
   );
@@ -232,7 +222,6 @@ export default async function YouTubePage({
 
   const carsiChannels = channels.filter((c) => c.is_carsi_channel);
   const industryChannels = channels.filter((c) => !c.is_carsi_channel);
-  const placeholderCount = channels.length === 0 ? 3 : 0;
 
   const breadcrumbs = [
     { name: 'Home', url: 'https://carsi.com.au' },
@@ -260,24 +249,27 @@ export default async function YouTubePage({
         ))}
 
       <CommunityHubShell
-        scene="youtube"
-        eyebrow="Community & resources"
-        title="Industry YouTube Channels"
-        description="YouTube channels for Australian restoration, HVAC, flooring, indoor air quality, and environmental professionals — curated and updated weekly by CARSI."
-        stats={[
-          { value: total > 0 ? String(total) : '—', label: 'Channels' },
-          {
-            value: synced_at
-              ? new Date(synced_at).toLocaleDateString('en-AU', {
-                  day: 'numeric',
-                  month: 'short',
-                })
-              : 'Weekly',
-            label: synced_at ? 'Stats updated' : 'Curated',
-          },
-          { value: 'AU', label: 'Trade focus' },
-          { value: 'Free', label: 'To watch' },
-        ]}
+        current="/youtube"
+        title="Industry YouTube channels"
+        description="Channels worth your time if you work in restoration, HVAC, flooring, indoor air quality or environmental services. Chosen by CARSI, free to watch."
+        stats={
+          total > 0
+            ? [
+                { value: String(total), label: 'Channels' },
+                ...(synced_at
+                  ? [
+                      {
+                        value: new Date(synced_at).toLocaleDateString('en-AU', {
+                          day: 'numeric',
+                          month: 'short',
+                        }),
+                        label: 'Stats updated',
+                      },
+                    ]
+                  : []),
+              ]
+            : undefined
+        }
       >
         <div className="mb-10">
           <HubCategoryPills basePath="/youtube" categories={CATEGORIES} activeCategory={category} />
@@ -285,7 +277,7 @@ export default async function YouTubePage({
 
         {carsiChannels.length > 0 && (
           <div className="mb-10">
-            <HubSectionLabel>CARSI Channel</HubSectionLabel>
+            <HubSectionLabel>CARSI on YouTube</HubSectionLabel>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               {carsiChannels.map((c) => (
                 <ChannelCard key={c.id} channel={c} />
@@ -294,35 +286,33 @@ export default async function YouTubePage({
           </div>
         )}
 
-        {channels.length === 0 && placeholderCount === 0 ? (
-          <HubEmptyState>
+        {channels.length === 0 ? (
+          <HubEmptyState
+            title={category ? `No channels in ${category} yet` : 'No channels to show right now'}
+            action={category ? { href: '/youtube', label: 'See every channel' } : undefined}
+          >
             {category
-              ? `No channels found in "${category}" — try a different category.`
-              : 'Channel data is loading.'}
+              ? 'Try another category, or suggest a channel that belongs here.'
+              : 'The directory fills up as channels are added. Suggest one below and we will take a look.'}
           </HubEmptyState>
-        ) : (
+        ) : null}
+
+        {industryChannels.length > 0 ? (
           <>
-            {industryChannels.length > 0 && (
-              <>
-                {carsiChannels.length > 0 && <HubSectionLabel>Industry Channels</HubSectionLabel>}
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                  {industryChannels.map((c) => (
-                    <ChannelCard key={c.id} channel={c} />
-                  ))}
-                  {Array.from({ length: placeholderCount }, (_, i) => (
-                    <HubPlaceholderCard key={`placeholder-${i}`} message="Loading channels..." />
-                  ))}
-                </div>
-              </>
-            )}
+            {carsiChannels.length > 0 && <HubSectionLabel>Industry channels</HubSectionLabel>}
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {industryChannels.map((c) => (
+                <ChannelCard key={c.id} channel={c} />
+              ))}
+            </div>
           </>
-        )}
+        ) : null}
 
         <HubSuggestBanner
           title="Know a channel we should add?"
           description="If you run or follow a great industry YouTube channel that belongs in this directory, let us know."
           href="/contact"
-          ctaLabel="Suggest a Channel"
+          ctaLabel="Suggest a channel"
         />
       </CommunityHubShell>
     </>

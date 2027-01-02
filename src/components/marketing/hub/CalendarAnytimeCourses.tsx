@@ -1,11 +1,7 @@
+import { ChevronDown } from 'lucide-react';
 import Link from 'next/link';
 
-import {
-  LANDING_DISPLAY_H2_CLASS,
-  LANDING_EYEBROW_CLASS,
-  LANDING_LEAD_CLASS,
-  PUBLIC_SHELL_INNER_CLASS,
-} from '@/components/landing/public-shell-width';
+import { PageSection, PANEL_BODY, PANEL_TITLE } from '@/components/marketing/page/PageSection';
 
 export type CalendarCourseRow = {
   slug: string;
@@ -28,50 +24,57 @@ export function CalendarAnytimeCourses({
   if (topics.length === 0) return null;
 
   return (
-    <section className="border-t border-slate-200/70 bg-white py-16 md:py-24">
-      <div className={PUBLIC_SHELL_INNER_CLASS}>
-        <p className={LANDING_EYEBROW_CLASS}>Start any time</p>
-        <h2 id="carsi-courses-heading" className={`mt-3 max-w-2xl ${LANDING_DISPLAY_H2_CLASS}`}>
-          CARSI Australian courses
-        </h2>
-        <p className={`mt-4 max-w-2xl ${LANDING_LEAD_CLASS}`}>
-          Self-paced training with no invented dates. {courseCount} course
-          {courseCount === 1 ? '' : 's'} produced for Australian standards, voltages and units.
-        </p>
-        <div className="mt-12 space-y-12">
-          {topics.map(({ topic, courses }) => (
-            <div key={topic}>
-              <h3 className="text-sm font-semibold text-slate-950">{topic}</h3>
-              <ul className="mt-5 divide-y divide-slate-200/80 border-y border-slate-200/80">
-                {courses.map((course, i) => (
-                  <li key={course.slug}>
-                    <Link
-                      href={course.href}
-                      className="group grid gap-3 py-5 sm:grid-cols-[4.5rem_1fr_auto] sm:items-baseline"
-                    >
-                      <span className="font-[family-name:var(--font-display)] text-[1.6rem] leading-none font-semibold text-slate-300 tabular-nums">
-                        {String(i + 1).padStart(2, '0')}
+    <PageSection
+      id="carsi-courses"
+      headingId="carsi-courses-heading"
+      title="CARSI Australian courses"
+      lead={`Self-paced training you can start any time. ${courseCount} course${courseCount === 1 ? '' : 's'} produced for Australian standards, voltages and units.`}
+    >
+      <div className="border-t border-slate-300">
+        {topics.map(({ topic, courses }, index) => (
+          <details key={topic} open={index === 0} className="group border-b border-slate-300">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 focus-visible:ring-2 focus-visible:ring-[#146fc2] focus-visible:outline-none [&::-webkit-details-marker]:hidden">
+              <h3 className={`transition-colors hover:text-[#146fc2] md:text-3xl ${PANEL_TITLE}`}>
+                {topic}
+              </h3>
+              <span className="flex shrink-0 items-center gap-4 text-[15px] text-slate-600">
+                {courses.length} course{courses.length === 1 ? '' : 's'}
+                <ChevronDown
+                  className="h-6 w-6 text-[#146fc2] transition-transform group-open:rotate-180 motion-reduce:transition-none"
+                  aria-hidden
+                />
+              </span>
+            </summary>
+            <ul className="pb-8">
+              {courses.map((course) => (
+                <li key={course.slug} className="border-t border-slate-200">
+                  <Link
+                    href={course.href}
+                    className="group/row grid gap-2 py-5 focus-visible:ring-2 focus-visible:ring-[#146fc2] focus-visible:outline-none sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-10"
+                  >
+                    <span>
+                      <span className="block text-lg font-semibold text-slate-950 group-hover/row:text-[#146fc2]">
+                        {course.title}
                       </span>
-                      <span>
-                        <span className="block font-[family-name:var(--font-display)] text-lg font-semibold text-slate-950 group-hover:text-[#146fc2]">
-                          {course.title}
+                      {course.summary ? (
+                        <span className={`mt-1 block max-w-3xl ${PANEL_BODY}`}>
+                          {course.summary}
                         </span>
-                        {course.summary ? (
-                          <span className="mt-1 block text-sm text-slate-500">{course.summary}</span>
-                        ) : null}
-                        <span className="mt-1 block text-xs text-slate-400">{course.availability}</span>
+                      ) : null}
+                      <span className="mt-1 block text-sm text-slate-600">
+                        {course.availability}
                       </span>
-                      <span className="text-sm font-semibold text-[#146fc2]">
-                        {course.isFree ? 'Free' : (course.priceLabel ?? 'Open')}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+                    </span>
+                    <span className="text-lg font-semibold text-[#146fc2]">
+                      {course.isFree ? 'Free' : (course.priceLabel ?? 'Open')}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ))}
       </div>
-    </section>
+    </PageSection>
   );
 }

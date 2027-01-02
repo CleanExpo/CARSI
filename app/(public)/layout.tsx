@@ -18,7 +18,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
       <main id="main-content" className={`public-motion ${PUBLIC_PAGE_FULL_CLASS}`}>
         {children}
       </main>
-      <PublicFooter tone="light" />
+      <PublicFooter />
       <FloatingChatGate />
     </div>
   );

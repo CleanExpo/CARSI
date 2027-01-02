@@ -1,19 +1,7 @@
 'use client';
 
-import { HeroScene } from '@/components/marketing/scene/PageScene';
-import {
-  ArrowRight,
-  Bot,
-  Compass,
-  LineChart,
-  Map,
-  MessageCircle,
-  Sparkles,
-  Target,
-  TrendingUp,
-} from 'lucide-react';
 import Link from 'next/link';
-import { Suspense } from 'react';
+import { Suspense, type ReactNode } from 'react';
 
 import { BusinessCoachingMonthlySubscribe } from '@/components/ccw/BusinessCoachingMonthlySubscribe';
 import {
@@ -24,19 +12,19 @@ import {
 import { CoachingCheckoutNotice } from '@/components/ccw/CoachingCheckoutNotice';
 import { CoachingClosingCta } from '@/components/ccw/CoachingClosingCta';
 import { HomeFaqSection } from '@/components/landing/HomeFaqSection';
-import { HomeTrustStrip } from '@/components/landing/HomeTrustStrip';
+import { BUTTON_ON_DARK } from '@/components/marketing/buttons';
+import { PageHero } from '@/components/marketing/page/PageHero';
 import {
-  LANDING_DISPLAY_H2_CLASS,
-  LANDING_EYEBROW_CLASS,
-  LANDING_LEAD_CLASS,
-  PUBLIC_SHELL_INNER_CLASS,
-} from '@/components/landing/public-shell-width';
-import { MarketingGrowthLinks } from '@/components/marketing/MarketingGrowthLinks';
+  PageSection,
+  PANEL_BODY,
+  PANEL_SOFT,
+  PANEL_TITLE,
+  SectionHead,
+} from '@/components/marketing/page/PageSection';
 import { PlatformContextualNext } from '@/components/marketing/platform/PlatformPagePattern';
 import { PlatformNav } from '@/components/marketing/PlatformNav';
 import { FAQSchema } from '@/components/seo/JsonLd';
 import {
-  businessCoachingPath,
   businessCoachingProductName,
   businessCoachingSeatPriceCents,
   formatAudFromCents,
@@ -46,56 +34,46 @@ import {
   carsiCoachingMonthlyPriceLabel,
   carsiCoachingMonthlyTagline,
   carsiCoachingProductName,
-  carsiCoachingWorkshopPath,
 } from '@/lib/marketing/carsi-coaching-monthly';
 import {
   carsiCoachingPortalPath,
   publicCoachingOffer,
 } from '@/lib/marketing/carsi-coaching-program';
-import { ccwRoadshowPath } from '@/lib/marketing/ccw-roadshow';
 
-const horizontalPillars = [
+const planPillars = [
   {
-    icon: Compass,
-    title: 'Your horizontal',
-    body: 'What you already bring — past jobs, education, hands-on skill, and the gear on the truck. We start there, not with a generic template.',
+    title: 'What you already have',
+    body: 'Past jobs, education, hands-on skill, and the gear on the truck. We start there, not with a generic template.',
   },
   {
-    icon: Map,
-    title: 'Your direction',
-    body: 'Where you want the business in 6, 12, 60 months — and what “good” looks like in plain language, not buzzwords.',
+    title: 'Where you want to go',
+    body: 'The business you want in 6, 12 and 60 months, and what “good” looks like, in plain language.',
   },
   {
-    icon: TrendingUp,
     title: 'Built for sale',
     body: 'Every business should be set up so it could be sold. That discipline forces clean systems, real numbers, and marketing that works without you chasing every lead.',
   },
   {
-    icon: Target,
     title: 'Use what you have',
-    body: 'More equipment is rarely the answer. We maximise what is already paid for — routes, reviews, website, SEO, and AI search visibility — before you spend again.',
+    body: 'More equipment is rarely the answer. We make the most of what is already paid for, like your routes, reviews, website and search visibility, before you spend again.',
   },
 ] as const;
 
-const programSteps = [
+const monthlySteps = [
   {
-    step: '01',
-    title: 'Onboarding & vision',
-    body: 'Capture your horizontal, your market, and your 6–12 month targets. Your plan lives in CARSI, not a forgotten Word doc.',
+    title: 'Tell us about the business',
+    body: 'Capture what you have, your market, and your 6 to 12 month targets. Your plan lives in CARSI, not a forgotten Word doc.',
   },
   {
-    step: '02',
-    title: 'LMS roadmap (weekly)',
-    body: 'Short, ordered actions in the platform — website fixes, Google Business Profile, content, quoting, cash flow, and CARSI training modules that match your gaps.',
+    title: 'Work through weekly actions',
+    body: 'Short, ordered steps in your portal: website fixes, Google Business Profile, content, quoting, cash flow, and CARSI training modules that match your gaps.',
   },
   {
-    step: '03',
-    title: 'AI in the business',
-    body: 'Practical AI for small operators: search visibility, content, customer comms, and admin — without replacing your judgement.',
+    title: 'Put AI to work',
+    body: 'Practical AI for small operators: search visibility, content, customer comms, and admin, without replacing your judgement.',
   },
   {
-    step: '04',
-    title: 'Monthly owner session',
+    title: 'Meet with Phill each month',
     body: 'At least one live session with Phill each month: review the month honestly, adjust the plan, and set the next month bespoke to your vision.',
   },
 ] as const;
@@ -152,233 +130,139 @@ const faqs = [
   },
 ] as const;
 
-export function CcwBusinessCoachingClient({ checkoutEnabled }: { checkoutEnabled: boolean }) {
+export function CcwBusinessCoachingClient({
+  checkoutEnabled,
+  children,
+}: {
+  checkoutEnabled: boolean;
+  /** Server-rendered bands shown before the questions: the program comparison and free tools. */
+  children?: ReactNode;
+}) {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-slate-200/70 bg-[#fafbfc]">
-        <div className={`relative ${PUBLIC_SHELL_INNER_CLASS} py-16 md:py-24`}>
-          <div>
-            <p className={LANDING_EYEBROW_CLASS}>Owner-operators · Cleaning & restoration</p>
-            <h1 className="mt-3 font-[family-name:var(--font-display)] text-[2.2rem] leading-[1.08] font-semibold tracking-[-0.03em] text-slate-950 md:text-[3.25rem]">
-              {carsiCoachingProductName}
-            </h1>
-            <p className={`mt-5 max-w-2xl ${LANDING_LEAD_CLASS}`}>
-              {carsiCoachingMonthlyTagline}
-            </p>
-            <p className="mt-4 text-lg font-semibold text-[#146fc2]">
-              {carsiCoachingMonthlyPriceLabel}
-            </p>
-            <div className="mt-8 flex flex-col items-start gap-4">
-              <Suspense fallback={null}>
-                <CoachingCheckoutNotice />
-              </Suspense>
-              <div className="w-full max-w-md">
-                <BusinessCoachingMonthlySubscribe
-                  checkoutEnabled={checkoutEnabled}
-                  placement="hero"
-                />
-              </div>
-              <p className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-600">
-                <Link
-                  href="#coaching-inclusions"
-                  className="font-medium text-[#146fc2] hover:underline"
-                >
-                  What&apos;s included
-                </Link>
-                <Link
-                  href="#coaching-addons"
-                  className="font-medium text-[#146fc2] hover:underline"
-                >
-                  {publicCoachingOffer().addOnsBookable ? 'Add-ons & prices' : 'Pricing'}
-                </Link>
-                <Link
-                  href={carsiCoachingPortalPath}
-                  className="font-medium text-[#146fc2] hover:underline"
-                >
-                  Member sign in
-                </Link>
+      <PageHero
+        title="Business coaching for cleaning and restoration owners"
+        lead={carsiCoachingMonthlyTagline}
+        actions={
+          <>
+            <Suspense fallback={null}>
+              <CoachingCheckoutNotice />
+            </Suspense>
+            <div className="w-full max-w-md rounded-[1.5rem] bg-white p-6">
+              <p className="text-base font-semibold text-slate-600">{carsiCoachingProductName}</p>
+              <p className="mt-1 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-[-0.025em] text-slate-950">
+                {carsiCoachingMonthlyPriceLabel}
               </p>
-              <PlatformNav current={carsiCoachingMonthlyPath} />
+              <BusinessCoachingMonthlySubscribe
+                checkoutEnabled={checkoutEnabled}
+                placement="hero"
+                className="mt-5"
+              />
             </div>
-          </div>
-        </div>
-        <HeroScene scene="owner" />
-      </section>
-      <HomeTrustStrip
-        stats={[
-          { value: 'LMS', label: 'Tracked progress' },
-          { value: '1×', label: 'Live session / month min.' },
-          { value: 'AI', label: 'Search & ops integration' },
-          { value: 'You', label: 'Custom plan — not a template' },
-        ]}
+            <div className="flex w-full flex-wrap gap-3">
+              <Link href="#coaching-inclusions" className={BUTTON_ON_DARK}>
+                What&apos;s included
+              </Link>
+              <Link href={carsiCoachingPortalPath} className={BUTTON_ON_DARK}>
+                Member sign in
+              </Link>
+            </div>
+          </>
+        }
       />
+      <PlatformNav current={carsiCoachingMonthlyPath} />
 
-      <section className="border-t border-slate-200/70 bg-white py-16 md:py-24">
-        <div className={PUBLIC_SHELL_INNER_CLASS}>
-          <p className={LANDING_EYEBROW_CLASS}>The model</p>
-          <h2 className={`mt-3 max-w-3xl ${LANDING_DISPLAY_H2_CLASS}`}>
-            Horizontal plus direction — every month on purpose
-          </h2>
-          <p className={`mt-4 max-w-2xl ${LANDING_LEAD_CLASS}`}>
-            Phill&apos;s coaching style maps what you already bring (your horizontal) against where
-            you want the business to go, then builds a plan you can actually execute in the
-            timeframe — marketing, systems, training, and AI — without defaulting to &ldquo;buy more
-            gear.&rdquo;
+      <PageSection
+        title="A plan for the business you have"
+        lead={
+          <p>
+            Phill maps what you already bring against where you want the business to go, then builds
+            a plan you can carry out in the time you have, without defaulting to &ldquo;buy more
+            gear&rdquo;.
           </p>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2">
-            {horizontalPillars.map(({ icon: Icon, title, body }) => (
-              <div
-                key={title}
-                className="rounded-2xl border border-slate-200/80 bg-[#fafbfc] p-6 shadow-sm"
-              >
-                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-white text-[#146fc2] shadow-sm">
-                  <Icon className="h-5 w-5" aria-hidden />
-                </div>
-                <h3 className="text-base font-semibold text-slate-950">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{body}</p>
-              </div>
-            ))}
-          </div>
+        }
+      >
+        <div className="grid gap-5 md:grid-cols-2">
+          {planPillars.map(({ title, body }) => (
+            <article key={title} className={PANEL_SOFT}>
+              <h3 className={PANEL_TITLE}>{title}</h3>
+              <p className={`mt-3 ${PANEL_BODY}`}>{body}</p>
+            </article>
+          ))}
         </div>
-      </section>
+      </PageSection>
 
-      <section className="border-t border-slate-200/70 bg-[#fafbfc] py-16 md:py-24">
-        <div className={PUBLIC_SHELL_INNER_CLASS}>
-          <p className={LANDING_EYEBROW_CLASS}>How it runs</p>
-          <h2 className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}>Online-first, so it scales</h2>
-          <p className={`mt-4 max-w-2xl ${LANDING_LEAD_CLASS}`}>
-            Most of the work happens in CARSI between sessions — clear steps, visible progress, and
-            training modules matched to your gaps. The monthly session is the grill: what worked,
-            what didn&apos;t, and what happens next.
-          </p>
-          <ol className="mt-10 grid gap-4 lg:grid-cols-2">
-            {programSteps.map(({ step, title, body }) => (
+      <PageSection tone="soft">
+        <div className="grid gap-10 lg:grid-cols-2 lg:gap-20">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <SectionHead title="How a month runs" size="md" />
+            <p className="mt-6 text-base leading-relaxed text-slate-600 md:text-lg">
+              Most of the work happens online between sessions: clear steps, visible progress, and
+              training matched to your gaps. In the monthly session you look at what worked, what
+              didn&apos;t, and what happens next.
+            </p>
+          </div>
+          <ol className="border-t border-slate-300">
+            {monthlySteps.map(({ title, body }, index) => (
               <li
-                key={step}
-                className="flex gap-4 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm"
+                key={title}
+                className="grid grid-cols-[3rem_1fr] gap-5 border-b border-slate-300 py-7"
               >
                 <span
-                  className="font-[family-name:var(--font-display)] text-2xl font-bold text-[#146fc2]/40 tabular-nums"
+                  className="font-[family-name:var(--font-display)] text-3xl leading-none font-semibold text-[#0f5fa8]"
                   aria-hidden
                 >
-                  {step}
+                  {index + 1}
                 </span>
                 <div>
-                  <h3 className="text-base font-semibold text-slate-950">{title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{body}</p>
+                  <h3 className={PANEL_TITLE}>{title}</h3>
+                  <p className={`mt-2 ${PANEL_BODY}`}>{body}</p>
                 </div>
               </li>
             ))}
           </ol>
-          <div className="mt-10 flex flex-wrap items-center gap-3 rounded-2xl border border-[#2490ed]/25 bg-[#eef5fb] px-5 py-4 text-sm text-slate-700">
-            <Bot className="h-5 w-5 shrink-0 text-[#146fc2]" aria-hidden />
+        </div>
+      </PageSection>
+
+      <BusinessCoachingInclusionsSection />
+      <BusinessCoachingAddOnsSection checkoutEnabled={checkoutEnabled} />
+
+      <PageSection>
+        <div className="grid gap-8 lg:grid-cols-2 lg:gap-20">
+          <SectionHead title="Half a million in gear, and still invisible online" size="md" />
+          <div className="text-base leading-relaxed text-slate-600 md:text-lg">
             <p>
-              <span className="font-semibold text-slate-900">AI &amp; discoverability:</span> fix
-              the basics (GBP, site structure, content) and show up where customers search —
-              including AI-assisted search — instead of paying for SEO with nothing to show after
-              eight months.
+              A young owner had put serious money into pressure washing. The website was thin,
+              social was set up wrong, and about $800 a month was going to SEO with almost no
+              traction. Coaching starts with the skill and gear already there and who the owner
+              wants to be known by, then rebuilds marketing and systems before another dollar goes
+              to ads or equipment.
             </p>
+            <ul className="mt-8 border-t border-slate-300 text-slate-900">
+              {[
+                'Numbers you can explain to a buyer or a bank',
+                'A website, social and SEO that match how you actually work',
+                'Monthly accountability with Phill, not a static course',
+              ].map((line) => (
+                <li key={line} className="border-b border-slate-300 py-4">
+                  {line}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
-      </section>
+      </PageSection>
 
-      <div id="coaching-inclusions">
-        <BusinessCoachingInclusionsSection />
-      </div>
-      <div id="coaching-addons">
-        <BusinessCoachingAddOnsSection checkoutEnabled={checkoutEnabled} />
-      </div>
-      <div id="coaching-portal">
-        <BusinessCoachingPortalSection />
-      </div>
+      <BusinessCoachingPortalSection />
 
-      <section className="border-t border-slate-200/70 bg-white py-16 md:py-24">
-        <div className={PUBLIC_SHELL_INNER_CLASS}>
-          <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
-            <div>
-              <p className={LANDING_EYEBROW_CLASS}>Real example</p>
-              <h2 className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}>
-                Half a million in gear — still invisible online
-              </h2>
-              <p className={`mt-4 ${LANDING_LEAD_CLASS}`}>
-                A young owner with serious pressure-washing investment but a thin website, social
-                set up wrong, and ~$800/month on SEO with almost no traction — and not even
-                registered for the search surfaces that matter today. Coaching starts with the
-                horizontal (skill + assets) and the direction (who you want to be known by), then
-                rebuilds marketing and systems before another dollar hits ads or equipment.
-              </p>
-              <ul className="mt-6 space-y-3 text-sm text-slate-600">
-                <li className="flex gap-2">
-                  <LineChart className="mt-0.5 h-4 w-4 shrink-0 text-[#146fc2]" aria-hidden />
-                  Numbers you can explain to a buyer or a bank
-                </li>
-                <li className="flex gap-2">
-                  <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#146fc2]" aria-hidden />
-                  Website, social, and SEO that match how you actually work
-                </li>
-                <li className="flex gap-2">
-                  <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#146fc2]" aria-hidden />
-                  Monthly accountability with Phill — not a static course
-                </li>
-              </ul>
-            </div>
-            <div className="rounded-2xl border border-slate-200/80 bg-[#fafbfc] p-8 shadow-lg">
-              <p className="text-sm font-semibold text-slate-950">Join Business Coaching</p>
-              <p className="mt-2 text-3xl font-bold tracking-tight text-[#146fc2]">
-                {carsiCoachingMonthlyPriceLabel}
-              </p>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Create an account or sign in, then subscribe through secure checkout. Your coaching
-                portal opens straight away.
-              </p>
-              <BusinessCoachingMonthlySubscribe
-                checkoutEnabled={checkoutEnabled}
-                placement="join"
-                className="mt-6"
-              />
-              <p className="mt-6 text-xs leading-relaxed text-slate-500">
-                Prefer a lower-cost group conversation? See{' '}
-                <Link href={businessCoachingPath} className="text-[#146fc2] hover:underline">
-                  Owner Circle
-                </Link>{' '}
-                ({formatAudFromCents(businessCoachingSeatPriceCents)}/seat). For a two-day
-                intensive, see{' '}
-                <Link href={ccwRoadshowPath} className="text-[#146fc2] hover:underline">
-                  Business Growth Days
-                </Link>
-                .
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-t border-slate-200/70 bg-[#fafbfc] py-12">
-        <div
-          className={`${PUBLIC_SHELL_INNER_CLASS} flex flex-wrap items-center justify-between gap-4`}
-        >
-          <div>
-            <p className="text-sm font-semibold text-slate-900">Hands-on carpet workshop</p>
-            <p className="mt-1 text-sm text-slate-600">
-              Two-day CARSI fibre &amp; chemistry workshop. The online course and participant manual
-              live on a separate page.
-            </p>
-          </div>
-          <Link
-            href={carsiCoachingWorkshopPath}
-            className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-[#146fc2] shadow-sm transition hover:border-[#2490ed]/40"
-          >
-            CARSI workshop materials
-            <ArrowRight className="h-4 w-4" aria-hidden />
-          </Link>
-        </div>
-      </section>
+      {children}
 
       <FAQSchema questions={[...faqs]} />
-      <HomeFaqSection faqs={[...faqs]} />
-      <div className={`${PUBLIC_SHELL_INNER_CLASS} py-12`}>
-        <MarketingGrowthLinks currentHref={carsiCoachingMonthlyPath} />
-      </div>
+      <HomeFaqSection
+        faqs={[...faqs]}
+        title="Questions owners ask about coaching"
+        lead="What you get, what it costs, and how to leave if it isn't for you."
+      />
       <PlatformContextualNext current={carsiCoachingMonthlyPath} />
       <CoachingClosingCta checkoutEnabled={checkoutEnabled} />
     </>

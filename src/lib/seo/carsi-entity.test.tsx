@@ -70,16 +70,13 @@ describe('CARSI entity consistency', () => {
     expectOrganizationMatchesEntity(buildOrganizationSchema() as unknown as Org);
   });
 
-  it.each(['chrome', 'light'] as const)(
-    'the %s footer prints the same address, email and profiles',
-    (tone) => {
-      const html = renderToStaticMarkup(createElement(PublicFooter, { tone }));
-      expect(html).toContain(postalAddressLine());
-      expect(html).toContain(`href="mailto:${CARSI_ENTITY.email}"`);
-      for (const url of sameAsUrls) expect(html).toContain(`href="${url}"`);
-      expect(publicEmails(html)).toEqual([CARSI_ENTITY.email]);
-    }
-  );
+  it('the footer prints the same address, email and profiles', () => {
+    const html = renderToStaticMarkup(createElement(PublicFooter));
+    expect(html).toContain(postalAddressLine());
+    expect(html).toContain(`href="mailto:${CARSI_ENTITY.email}"`);
+    for (const url of sameAsUrls) expect(html).toContain(`href="${url}"`);
+    expect(publicEmails(html)).toEqual([CARSI_ENTITY.email]);
+  });
 
   it('llms.txt prints the same email, address and profiles, and no other contact email', () => {
     const text = buildLlmsTxt({

@@ -153,7 +153,6 @@ export default async function HealthcareIndustryPage() {
       />
 
       <IndustrySearchTopics
-        eyebrow="What crews search"
         title="Four hospital-site problems, four live courses"
         body="Start with these introductions for common hospital-site tasks. Where the IICRC has approved a course, its CEC hours are shown on the course page. They supplement, but do not replace, facility induction, infection-control policy or role-specific competency assessment."
         topics={healthcareSearchTopics}

@@ -45,9 +45,9 @@ export function RoleGuidesHubPathfinder() {
       data-testid="role-guides-pathfinder"
     >
       <div className={PUBLIC_SHELL_INNER_CLASS}>
-        <p className="text-[11px] font-medium tracking-[0.24em] text-[#146fc2] uppercase">
+        <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-[-0.015em] text-slate-950 md:text-3xl">
           Choose your path
-        </p>
+        </h2>
         <p className={`mt-2 max-w-2xl text-sm text-slate-600 ${LANDING_LEAD_CLASS}`}>
           One starting point — whether you hire for a role, need a course this week, or want
           business coaching alongside training.

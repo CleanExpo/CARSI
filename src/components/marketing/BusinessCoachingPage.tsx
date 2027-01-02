@@ -43,46 +43,45 @@ export function BusinessCoachingContent() {
   const checkoutEnabled = isBusinessCoachingEnabled();
 
   return (
-    <MarketingPageShell className="py-12 sm:py-16">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        <p className={marketingEyebrowPill}>Small business · Cleaning & restoration</p>
-        <h1 className={`mt-4 text-3xl font-bold tracking-tight sm:text-4xl ${marketingTextStrong}`}>
-          {businessCoachingProductName}
-        </h1>
-        <p className={`mt-3 max-w-2xl text-base leading-relaxed ${marketingTextMuted}`}>
-          {businessCoachingTagline}
-        </p>
+    <>
+      <MarketingPageShell className="py-12 sm:py-16">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <p className={marketingEyebrowPill}>Small business · Cleaning & restoration</p>
+          <h1
+            className={`mt-4 text-3xl font-bold tracking-tight sm:text-4xl ${marketingTextStrong}`}
+          >
+            {businessCoachingProductName}
+          </h1>
+          <p className={`mt-3 max-w-2xl text-base leading-relaxed ${marketingTextMuted}`}>
+            {businessCoachingTagline}
+          </p>
 
-        <BusinessOffersCompare
-          offers={getBusinessOffers()}
-          currentId="owner-circle"
-          className="mt-8"
-        />
-
-        <div className="mt-10 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="space-y-4">
-            {pillars.map((p) => (
-              <div key={p.title} className={`p-5 ${marketingPanel}`}>
-                <h2 className={`text-base font-semibold ${marketingTextStrong}`}>{p.title}</h2>
-                <p className={`mt-2 text-sm leading-relaxed ${marketingTextMuted}`}>{p.body}</p>
+          <div className="mt-10 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+            <div className="space-y-4">
+              {pillars.map((p) => (
+                <div key={p.title} className={`p-5 ${marketingPanel}`}>
+                  <h2 className={`text-base font-semibold ${marketingTextStrong}`}>{p.title}</h2>
+                  <p className={`mt-2 text-sm leading-relaxed ${marketingTextMuted}`}>{p.body}</p>
+                </div>
+              ))}
+              <div className={`p-5 ${marketingPanel}`}>
+                <h2 className={`text-base font-semibold ${marketingTextStrong}`}>
+                  High-ticket add-ons
+                </h2>
+                <p className={`mt-2 text-sm leading-relaxed ${marketingTextMuted}`}>
+                  Intensive 1:1 or equipment-heavy programs are offered separately when they fit —
+                  not bundled into every seat. Owner Circle is the affordable entry point.
+                </p>
               </div>
-            ))}
-            <div className={`p-5 ${marketingPanel}`}>
-              <h2 className={`text-base font-semibold ${marketingTextStrong}`}>
-                High-ticket add-ons
-              </h2>
-              <p className={`mt-2 text-sm leading-relaxed ${marketingTextMuted}`}>
-                Intensive 1:1 or equipment-heavy programs are offered separately when they fit — not
-                bundled into every seat. Owner Circle is the affordable entry point.
-              </p>
             </div>
-          </div>
 
-          <Suspense fallback={<p className={marketingTextMuted}>Loading booking form…</p>}>
-            <BusinessCoachingBooking sessions={sessions} checkoutEnabled={checkoutEnabled} />
-          </Suspense>
+            <Suspense fallback={<p className={marketingTextMuted}>Loading booking form…</p>}>
+              <BusinessCoachingBooking sessions={sessions} checkoutEnabled={checkoutEnabled} />
+            </Suspense>
+          </div>
         </div>
-      </div>
-    </MarketingPageShell>
+      </MarketingPageShell>
+      <BusinessOffersCompare offers={getBusinessOffers()} currentId="owner-circle" />
+    </>
   );
 }

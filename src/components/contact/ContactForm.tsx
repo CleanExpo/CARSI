@@ -1,5 +1,6 @@
 'use client';
 
+import { BUTTON_BLUE } from '@/components/marketing/buttons';
 import { useState } from 'react';
 
 import { TurnstileWidget } from '@/components/security/TurnstileWidget';
@@ -44,7 +45,7 @@ export function ContactForm({ leadContext }: { leadContext?: ContactLeadContext 
   const [turnstileToken, setTurnstileToken] = useState('');
   const isDirectoryNotify = leadContext?.variant === 'directory-notify';
   const hasLeadContext = Boolean(
-    leadContext?.source || leadContext?.topic || leadContext?.pathway || leadContext?.intent,
+    leadContext?.source || leadContext?.topic || leadContext?.pathway || leadContext?.intent
   );
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
@@ -71,10 +72,10 @@ export function ContactForm({ leadContext }: { leadContext?: ContactLeadContext 
   }
 
   const fieldClass =
-    'w-full rounded-lg px-3 py-2.5 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-[#2490ed]/60 focus:ring-2 focus:ring-[#2490ed]/15';
+    'w-full rounded-xl px-4 py-3 text-base text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-[#2490ed]/60 focus:ring-2 focus:ring-[#2490ed]/15';
   const fieldStyle = {
     background: '#ffffff',
-    border: '1px solid rgba(15,23,42,0.14)',
+    border: '1px solid #7e8ea3',
     color: '#0f172a',
   };
   const labelStyle = { color: '#334155' };
@@ -148,9 +149,7 @@ export function ContactForm({ leadContext }: { leadContext?: ContactLeadContext 
                   <p className="text-[10px] font-semibold tracking-wide text-slate-700 uppercase">
                     {label}
                   </p>
-                  <p className="mt-1 text-xs leading-5 text-slate-700">
-                    {value}
-                  </p>
+                  <p className="mt-1 text-xs leading-5 text-slate-700">{value}</p>
                 </div>
               ))}
           </div>
@@ -159,8 +158,8 @@ export function ContactForm({ leadContext }: { leadContext?: ContactLeadContext 
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-1.5">
-          <label htmlFor="firstName" className="block text-xs font-medium" style={labelStyle}>
-            First Name
+          <label htmlFor="firstName" className="block text-[15px] font-semibold" style={labelStyle}>
+            First name
           </label>
           <input
             id="firstName"
@@ -177,8 +176,8 @@ export function ContactForm({ leadContext }: { leadContext?: ContactLeadContext 
           />
         </div>
         <div className="space-y-1.5">
-          <label htmlFor="lastName" className="block text-xs font-medium" style={labelStyle}>
-            Last Name
+          <label htmlFor="lastName" className="block text-[15px] font-semibold" style={labelStyle}>
+            Last name
           </label>
           <input
             id="lastName"
@@ -197,8 +196,8 @@ export function ContactForm({ leadContext }: { leadContext?: ContactLeadContext 
       </div>
 
       <div className="space-y-1.5">
-        <label htmlFor="email" className="block text-xs font-medium" style={labelStyle}>
-          Email Address
+        <label htmlFor="email" className="block text-[15px] font-semibold" style={labelStyle}>
+          Email address
         </label>
         <input
           id="email"
@@ -216,7 +215,7 @@ export function ContactForm({ leadContext }: { leadContext?: ContactLeadContext 
       </div>
 
       <div className="space-y-1.5">
-        <label htmlFor="message" className="block text-xs font-medium" style={labelStyle}>
+        <label htmlFor="message" className="block text-[15px] font-semibold" style={labelStyle}>
           Message
         </label>
         <textarea
@@ -236,7 +235,7 @@ export function ContactForm({ leadContext }: { leadContext?: ContactLeadContext 
       </div>
 
       {status === 'error' && (
-        <p className="text-xs text-red-700">
+        <p className="text-[15px] text-red-700">
           Something went wrong. Please try again or email support@carsi.com.au
         </p>
       )}
@@ -246,10 +245,13 @@ export function ContactForm({ leadContext }: { leadContext?: ContactLeadContext 
       <button
         type="submit"
         disabled={status === 'sending'}
-        className="min-h-12 rounded-lg px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md disabled:opacity-60"
-        style={{ background: '#146fc2' }}
+        className={`w-full disabled:opacity-60 sm:w-auto ${BUTTON_BLUE}`}
       >
-        {status === 'sending' ? 'Sending…' : isDirectoryNotify ? 'Join launch list' : 'Send Message'}
+        {status === 'sending'
+          ? 'Sending…'
+          : isDirectoryNotify
+            ? 'Join launch list'
+            : 'Send message'}
       </button>
     </form>
   );

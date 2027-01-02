@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 
 import { CcwBusinessCoachingClient } from '@/components/ccw/CcwBusinessCoachingClient';
-import { PUBLIC_SHELL_INNER_CLASS } from '@/components/landing/public-shell-width';
 import { BusinessOffersCompare } from '@/components/marketing/BusinessOffersCompare';
 import {
   carsiCoachingMonthlyPath,
@@ -66,16 +65,11 @@ export default function CcwTrainingPage() {
         })}
       />
       <Suspense fallback={<CcwCoachingFallback />}>
-        <CcwBusinessCoachingClient checkoutEnabled={checkoutEnabled} />
+        <CcwBusinessCoachingClient checkoutEnabled={checkoutEnabled}>
+          <BusinessOffersCompare offers={getBusinessOffers()} currentId="business-coaching" />
+          <CcwFreeTools />
+        </CcwBusinessCoachingClient>
       </Suspense>
-      <div className="border-t border-slate-200/70 bg-white py-12 md:py-16">
-        <BusinessOffersCompare
-          offers={getBusinessOffers()}
-          currentId="business-coaching"
-          className={PUBLIC_SHELL_INNER_CLASS}
-        />
-      </div>
-      <CcwFreeTools />
     </>
   );
 }

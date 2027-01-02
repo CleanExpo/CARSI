@@ -64,10 +64,16 @@ export function BusinessCoachingMonthlySubscribe({
   if (!checkoutEnabled) {
     return (
       <div className={className}>
-        <Button type="button" size="lg" className="w-full rounded-xl" variant="secondary" disabled>
+        <Button
+          type="button"
+          size="lg"
+          className="w-full rounded-full"
+          variant="secondary"
+          disabled
+        >
           Checkout opening soon
         </Button>
-        <p className="mt-3 text-center text-xs text-slate-500">
+        <p className="mt-3 text-center text-sm text-slate-600">
           Email{' '}
           <a href="mailto:support@carsi.com.au" className="text-[#146fc2] hover:underline">
             support@carsi.com.au
@@ -84,7 +90,7 @@ export function BusinessCoachingMonthlySubscribe({
         type="button"
         size="lg"
         variant="gradient"
-        className="w-full rounded-xl text-base font-semibold shadow-lg"
+        className="w-full rounded-full bg-[#146fc2] bg-none text-base font-semibold shadow-none hover:bg-[#0f5fa8]"
         disabled={loading}
         data-carsi-event={COACHING_CTA_EVENT}
         data-carsi-context={`coaching:checkout:${placement}`}
@@ -109,7 +115,7 @@ export function BusinessCoachingMonthlySubscribe({
           ) : null}
         </p>
       ) : null}
-      <p className="mt-3 text-center text-xs text-slate-500">
+      <p className="mt-3 text-center text-sm text-slate-600">
         Secure subscription via Stripe. GST included. Cancel anytime from billing.
       </p>
     </div>

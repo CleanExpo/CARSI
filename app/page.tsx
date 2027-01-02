@@ -104,7 +104,7 @@ export default async function Home() {
         <HomeFinalCtaSection />
       </main>
 
-      <PublicFooter tone="light" />
+      <PublicFooter />
       <FloatingChatGate />
     </div>
   );

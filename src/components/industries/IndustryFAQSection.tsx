@@ -1,4 +1,5 @@
 import { HomeFaqSection } from '@/components/landing/HomeFaqSection';
+import { industryNameInSentence } from '@/lib/marketing/industry-name';
 
 export type IndustryFaq = {
   question: string;
@@ -10,7 +11,13 @@ interface IndustryFAQSectionProps {
   faqs: IndustryFaq[];
 }
 
-export function IndustryFAQSection({ faqs }: IndustryFAQSectionProps) {
+export function IndustryFAQSection({ industryName, faqs }: IndustryFAQSectionProps) {
   if (faqs.length === 0) return null;
-  return <HomeFaqSection faqs={faqs} />;
+  return (
+    <HomeFaqSection
+      faqs={faqs}
+      title="Questions crews and managers ask"
+      lead={`Straight answers about ${industryNameInSentence(industryName)} training, records and CEC hours.`}
+    />
+  );
 }

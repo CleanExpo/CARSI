@@ -166,9 +166,9 @@ const DISCIPLINES: Array<string | undefined> = [
 
 // Reviewed: the permitted hero label, third-person IICRC facts and denials, and CEC wording that
 // names CARSI's provider standing or a per-course approval. Numbers are masked as #.
+// 2/01/2027: the FAQ no longer prints 01, 02 beside each question, so the two numbered forms of
+// the questions below are gone. The questions and answers themselves are unchanged.
 const REVIEWED_IICRC_SENTENCES = [
-  '#Which CARSI courses have IICRC CEC hours?',
-  '#Will a CARSI course make me IICRC certified?',
   'A course shows CEC hours only while it has an IICRC CEC approval in force.',
   'A reference map of the IICRC’s own certification disciplines.',
   'Approved IICRC CEC',

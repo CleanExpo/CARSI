@@ -96,7 +96,7 @@ const whyCards = [
   },
   {
     icon: Shield,
-    title: 'CEC hours stay fail-closed',
+    title: 'Only approved hours count',
     description:
       'The dashboard records IICRC CEC hours only for courses the IICRC has approved. Unapproved titles show no CEC claim.',
     color: '#009688',
@@ -128,9 +128,8 @@ export default async function FacilityManagementIndustryPage() {
       />
 
       <IndustrySearchTopics
-        eyebrow="What managers and crews need"
         title="Three site types, one training record"
-        body="Start with the live Track 1 course paths, then collect completions. These courses supplement site induction. They do not replace it."
+        body="Start with the courses for the sites you service, then collect completions. These courses supplement site induction. They do not replace it."
         topics={facilityManagementSearchTopics}
       />
 

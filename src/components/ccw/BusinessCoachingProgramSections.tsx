@@ -4,12 +4,13 @@ import { Check, Plus } from 'lucide-react';
 import Link from 'next/link';
 
 import { BusinessCoachingMonthlySubscribe } from '@/components/ccw/BusinessCoachingMonthlySubscribe';
+import { BUTTON_OUTLINE } from '@/components/marketing/buttons';
 import {
-  LANDING_DISPLAY_H2_CLASS,
-  LANDING_EYEBROW_CLASS,
-  LANDING_LEAD_CLASS,
-  PUBLIC_SHELL_INNER_CLASS,
-} from '@/components/landing/public-shell-width';
+  PageSection,
+  PANEL_BODY,
+  PANEL_WHITE,
+  SectionHead,
+} from '@/components/marketing/page/PageSection';
 import {
   carsiCoachingMonthlyPriceLabel,
   carsiCoachingProductName,
@@ -28,54 +29,39 @@ function BillingBadge({ billing }: { billing: string }) {
     from: 'From',
     quarterly: 'Quarterly',
   };
-  return (
-    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-slate-600 uppercase">
-      {labels[billing] ?? billing}
-    </span>
-  );
+  return <span className="text-sm text-slate-600">{labels[billing] ?? billing}</span>;
 }
 
 export function BusinessCoachingInclusionsSection() {
   return (
-    <section
-      className="border-t border-slate-200/70 bg-white py-16 md:py-24"
-      aria-labelledby="coaching-inclusions-heading"
+    <PageSection
+      id="coaching-inclusions"
+      headingId="coaching-inclusions-heading"
+      title={`Everything in ${carsiCoachingMonthlyPriceLabel}`}
+      lead="One subscription covers strategy, marketing, operations, training, AI, your monthly session with Phill, and full access to the Business Coaching Portal."
+      size="md"
     >
-      <div className={PUBLIC_SHELL_INNER_CLASS}>
-        <p className={LANDING_EYEBROW_CLASS}>What you get</p>
-        <h2 id="coaching-inclusions-heading" className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}>
-          Everything in {carsiCoachingMonthlyPriceLabel}
-        </h2>
-        <p className={`mt-4 max-w-2xl ${LANDING_LEAD_CLASS}`}>
-          One subscription covers strategy, marketing, operations, training, AI, your monthly
-          session with Phill, and full access to the Business Coaching Portal.
-        </p>
-
-        <div className="mt-12 space-y-10">
-          {carsiCoachingMonthlyInclusions.map((block) => (
-            <div key={block.category}>
-              <h3 className="text-sm font-semibold tracking-wide text-[#146fc2] uppercase">
-                {block.category}
-              </h3>
-              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                {block.items.map((item) => (
-                  <li
-                    key={item.title}
-                    className="flex gap-3 rounded-xl border border-slate-200/80 bg-[#fafbfc] p-4"
-                  >
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden />
-                    <div>
-                      <p className="text-sm font-semibold text-slate-950">{item.title}</p>
-                      <p className="mt-1 text-sm leading-relaxed text-slate-600">{item.detail}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+      <div className="border-t border-slate-300">
+        {carsiCoachingMonthlyInclusions.map((block) => (
+          <div
+            key={block.category}
+            className="grid gap-6 border-b border-slate-300 py-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] lg:gap-16"
+          >
+            <h3 className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-[-0.015em] text-slate-950 md:text-3xl">
+              {block.category}
+            </h3>
+            <ul className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+              {block.items.map((item) => (
+                <li key={item.title}>
+                  <p className="text-lg font-semibold text-slate-950">{item.title}</p>
+                  <p className={`mt-1 ${PANEL_BODY}`}>{item.detail}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
-    </section>
+    </PageSection>
   );
 }
 
@@ -84,34 +70,29 @@ export function BusinessCoachingAddOnsSection({ checkoutEnabled }: { checkoutEna
   const { addOns } = publicCoachingOffer();
 
   return (
-    <section
-      className="border-t border-slate-200/70 bg-[#fafbfc] py-16 md:py-24"
-      aria-labelledby="coaching-addons-heading"
-    >
-      <div className={PUBLIC_SHELL_INNER_CLASS}>
-        <p className={LANDING_EYEBROW_CLASS}>{addOns.length > 0 ? 'Add-ons' : 'Pricing'}</p>
-        <h2 id="coaching-addons-heading" className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}>
-          {addOns.length > 0 ? 'Optional extras with clear pricing' : 'One clear price'}
-        </h2>
-        <p className={`mt-4 max-w-2xl ${LANDING_LEAD_CLASS}`}>
-          The core program is {carsiCoachingMonthlyPriceLabel}.
-          {addOns.length > 0 ? ' Optional extras and their prices are below.' : null}
-        </p>
-
-        {addOns.length === 0 ? (
-          <div className="mt-10 max-w-md rounded-2xl border border-slate-200/80 bg-white p-8 shadow-sm">
-            <p className="text-sm font-semibold text-slate-950">{carsiCoachingProductName}</p>
-            <p className="mt-2 text-3xl font-bold tracking-tight text-[#146fc2]">
+    <PageSection id="coaching-addons" headingId="coaching-addons-heading" tone="blue">
+      {addOns.length === 0 ? (
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-20">
+          <div>
+            <SectionHead id="coaching-addons-heading" title="One clear price" />
+            <p className="mt-6 max-w-md text-base leading-relaxed text-slate-700 md:text-lg">
+              Create an account or sign in, then subscribe through secure checkout. Your coaching
+              portal opens straight away.
+            </p>
+          </div>
+          <div className={`${PANEL_WHITE} md:p-12`}>
+            <p className="text-base font-semibold text-slate-600">{carsiCoachingProductName}</p>
+            <p className="mt-3 font-[family-name:var(--font-display)] text-5xl leading-none font-semibold tracking-[-0.035em] text-slate-950 md:text-6xl">
               {carsiCoachingMonthlyPriceLabel}
             </p>
-            <ul className="mt-5 space-y-2 text-sm text-slate-600">
+            <ul className="mt-8 border-t border-slate-200 text-base text-slate-700">
               {[
                 'At least one live session with Phill each month',
                 'Your own plan and monthly actions',
                 'Full access to the coaching portal',
               ].map((line) => (
-                <li key={line} className="flex gap-2">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden />
+                <li key={line} className="flex gap-3 border-b border-slate-200 py-4">
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-[#146fc2]" aria-hidden />
                   {line}
                 </li>
               ))}
@@ -119,11 +100,19 @@ export function BusinessCoachingAddOnsSection({ checkoutEnabled }: { checkoutEna
             <BusinessCoachingMonthlySubscribe
               checkoutEnabled={checkoutEnabled}
               placement="pricing"
-              className="mt-6"
+              className="mt-8"
             />
           </div>
-        ) : (
-          <div className="mt-10 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
+        </div>
+      ) : (
+        <>
+          <SectionHead
+            id="coaching-addons-heading"
+            title="Optional extras with clear pricing"
+            lead={`The core program is ${carsiCoachingMonthlyPriceLabel}. Optional extras and their prices are below.`}
+            size="md"
+          />
+          <div className="mt-10 overflow-hidden rounded-[1.75rem] bg-white">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[640px] text-left text-sm">
                 <thead>
@@ -195,53 +184,35 @@ export function BusinessCoachingAddOnsSection({ checkoutEnabled }: { checkoutEna
               </table>
             </div>
           </div>
-        )}
-      </div>
-    </section>
+        </>
+      )}
+    </PageSection>
   );
 }
 
 export function BusinessCoachingPortalSection() {
   return (
-    <section
-      className="border-t border-slate-200/70 bg-white py-16 md:py-24"
-      aria-labelledby="coaching-portal-heading"
-    >
-      <div className={PUBLIC_SHELL_INNER_CLASS}>
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-start">
-          <div>
-            <p className={LANDING_EYEBROW_CLASS}>Subscriber portal</p>
-            <h2 id="coaching-portal-heading" className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}>
-              Business Coaching Portal
-            </h2>
-            <p className={`mt-4 ${LANDING_LEAD_CLASS}`}>
-              Subscribers get a dedicated coaching portal (separate from My Learning) for your plan,
-              monthly actions, and session prep between calls with Phill.
-            </p>
-            <Link
-              href={carsiCoachingPortalPath}
-              className="mt-6 inline-flex rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-[#146fc2] shadow-sm transition hover:border-[#2490ed]/40"
-            >
-              Already a member? Open the portal
-            </Link>
-          </div>
-
-          <div className="rounded-2xl border border-slate-200/80 bg-[#fafbfc] p-6 shadow-sm md:p-8">
-            <h3 className="text-sm font-semibold text-slate-950">Inside the portal</h3>
-            <ul className="mt-4 space-y-4">
-              {publicCoachingOffer().portalFeatures.map((f) => (
-                <li
-                  key={f.title}
-                  className="border-b border-slate-200/80 pb-4 last:border-0 last:pb-0"
-                >
-                  <p className="text-sm font-semibold text-slate-900">{f.title}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-slate-600">{f.detail}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
+    <PageSection id="coaching-portal" headingId="coaching-portal-heading" tone="soft">
+      <div className="grid gap-10 lg:grid-cols-2 lg:gap-20">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <SectionHead id="coaching-portal-heading" title="Inside your coaching portal" size="md" />
+          <p className="mt-6 text-base leading-relaxed text-slate-600 md:text-lg">
+            Subscribers get their own coaching portal, separate from My Learning, for the plan,
+            monthly actions, and session prep between calls with Phill.
+          </p>
+          <Link href={carsiCoachingPortalPath} className={`mt-8 ${BUTTON_OUTLINE}`}>
+            Already a member? Open the portal
+          </Link>
         </div>
+        <ul className="border-t border-slate-300">
+          {publicCoachingOffer().portalFeatures.map((f) => (
+            <li key={f.title} className="border-b border-slate-300 py-6">
+              <h3 className="text-lg font-semibold text-slate-950">{f.title}</h3>
+              <p className={`mt-1 ${PANEL_BODY}`}>{f.detail}</p>
+            </li>
+          ))}
+        </ul>
       </div>
-    </section>
+    </PageSection>
   );
 }

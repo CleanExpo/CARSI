@@ -1,8 +1,8 @@
-import { HeroScene } from '@/components/marketing/scene/PageScene';
-import { PUBLIC_SHELL_INNER_CLASS } from '@/components/landing/public-shell-width';
 import type { Metadata } from 'next';
 
 import { ContactForm, type ContactLeadContext } from '@/components/contact/ContactForm';
+import { PageHero } from '@/components/marketing/page/PageHero';
+import { PageSection, PANEL_TITLE, PANEL_WHITE } from '@/components/marketing/page/PageSection';
 import { CARSI_SOCIAL_PROFILES } from '@/lib/brand/social-profiles';
 import { resolveCcwInterestPageUrl } from '@/lib/marketing/ccw-roadshow';
 import { APPROVED_FOR_IICRC_CECS } from '@/lib/iicrc/approved-wording';
@@ -104,34 +104,26 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
   const isDirectoryNotify = leadContext?.variant === 'directory-notify';
 
   return (
-    <main id="main-content" className="min-h-screen bg-[#f6f8fb] text-slate-900">
-      <section className="relative overflow-hidden border-b border-slate-200/70 bg-white">
-        <div className={`relative ${PUBLIC_SHELL_INNER_CLASS} py-16 md:py-24`}>
-          <p className="text-[11px] font-medium tracking-[0.24em] text-[#146fc2] uppercase">
-            {isDirectoryNotify ? 'Professional directory' : 'Get in touch'}
-          </p>
-          <h1 className="mt-3 font-[family-name:var(--font-display)] text-[2.15rem] leading-[1.1] font-semibold tracking-[-0.02em] text-slate-950 md:text-[3.1rem]">
-            {isDirectoryNotify ? 'Join the launch list' : 'Contact CARSI'}
-          </h1>
-          <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-slate-600 md:text-base">
-            {isDirectoryNotify
-              ? 'Leave your details and we will notify you when verified NRPG professional listings go live on CARSI.'
-              : 'Have a question about courses, membership, IICRC CECs, or team training? Send the details and CARSI support will route it to the right conversation.'}
-          </p>
-        </div>
-        <HeroScene scene="contact" compact />
-      </section>
+    <>
+      <PageHero
+        title={isDirectoryNotify ? 'Join the launch list' : 'Contact CARSI'}
+        lead={
+          isDirectoryNotify
+            ? 'Leave your details and we will notify you when verified NRPG professional listings go live on CARSI.'
+            : 'Have a question about courses, membership, IICRC CECs, or team training? Send the details and CARSI support will route it to the right conversation.'
+        }
+      />
 
-      <div className="mx-auto max-w-5xl px-6 py-14">
-        <div className="grid gap-8 lg:grid-cols-[1fr_340px]">
-          <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+      <PageSection tone="soft">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-20">
+          <div className={`${PANEL_WHITE} md:p-12`}>
             <ContactForm leadContext={leadContext} />
-          </section>
+          </div>
 
-          <aside className="space-y-5">
+          <div className="space-y-10 text-base leading-relaxed text-slate-600">
             {leadContext ? (
-              <div className="rounded-xl border border-[#b8dbfb] bg-[#eef7ff] p-5">
-                <p className="text-[10px] font-semibold tracking-wide text-[#146fc2] uppercase">
+              <div>
+                <h2 className={PANEL_TITLE}>
                   {leadContext.source === 'professional-directory'
                     ? 'Directory enquiry'
                     : leadContext.source === 'facility-management'
@@ -139,11 +131,8 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                       : leadContext.source === 'ccw-roadshow'
                         ? 'CCW training enquiry'
                         : 'Start Smart enquiry'}
-                </p>
-                <h2 className="mt-2 text-sm font-semibold text-slate-950">
-                  Routed to the right conversation
                 </h2>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                <p className="mt-3">
                   {leadContext.source === 'professional-directory'
                     ? 'This enquiry is tagged for the professional directory launch list.'
                     : leadContext.source === 'facility-management'
@@ -155,61 +144,47 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
               </div>
             ) : null}
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <h2 className="text-sm font-semibold text-slate-950">Our details</h2>
-              <div className="mt-4 space-y-4 text-xs leading-relaxed text-slate-600">
-                <div>
-                  <p className="mb-1 font-semibold tracking-wide text-slate-700 uppercase">
-                    Address
-                  </p>
-                  <p>
-                    PO Box 4309
-                    <br />
-                    Forest Lake QLD 4078
-                    <br />
-                    Australia
-                  </p>
-                </div>
-                <div>
-                  <p className="mb-1 font-semibold tracking-wide text-slate-700 uppercase">Email</p>
-                  <p>Use the form and CARSI support will reply by email.</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="rounded-xl border border-[#b8dbfb] bg-[#eef7ff] p-5">
-              <p className="text-[10px] font-semibold tracking-wide text-[#146fc2] uppercase">
-                Fastest answer
-              </p>
-              <h2 className="mt-2 text-sm font-semibold text-slate-950">Ask Margot</h2>
-              <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                Have a question? Ask Margot, our online assistant — she answers instantly on the
-                bottom-right of every page. Look for the{' '}
-                <span className="font-semibold text-[#146fc2]">Ask Margot</span> button in the
-                corner to start a chat. Prefer to write? The form is here as your fallback and CARSI
-                support will reply by email.
+            <div>
+              <h2 className={PANEL_TITLE}>Need an answer now?</h2>
+              <p className="mt-3">
+                Ask Margot, our online assistant. Look for the{' '}
+                <span className="font-semibold text-slate-900">Ask Margot</span> button in the
+                bottom-right corner of every page. Prefer to write? Use the form and CARSI support
+                will reply by email.
               </p>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <h2 className="text-sm font-semibold text-slate-950">Connect with us</h2>
-              <div className="mt-4 grid gap-2">
+            <div>
+              <h2 className={PANEL_TITLE}>Postal address</h2>
+              <p className="mt-3">
+                PO Box 4309
+                <br />
+                Forest Lake QLD 4078
+                <br />
+                Australia
+              </p>
+            </div>
+
+            <div>
+              <h2 className={PANEL_TITLE}>Follow CARSI</h2>
+              <ul className="mt-2 flex flex-wrap gap-x-6">
                 {CARSI_SOCIAL_PROFILES.map((social) => (
-                  <a
-                    key={social.id}
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-[#2490ed]/35 hover:text-[#146fc2]"
-                  >
-                    {social.label}
-                  </a>
+                  <li key={social.id}>
+                    <a
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center font-semibold text-[#146fc2] underline-offset-4 hover:underline"
+                    >
+                      {social.label}
+                    </a>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
-          </aside>
+          </div>
         </div>
-      </div>
-    </main>
+      </PageSection>
+    </>
   );
 }

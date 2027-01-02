@@ -5,13 +5,8 @@ import {
   COMMUNITY_CARD_CLASS,
   CommunityHubShell,
 } from '@/components/marketing/hub/CommunityHubShell';
-import {
-  HubCategoryPills,
-  HubCtaBanner,
-  HubEmptyState,
-  HubPlaceholderCard,
-  HubSecondaryPills,
-} from '@/components/marketing/hub/HubUi';
+import { HubCategoryPills, HubEmptyState, HubFilterPills } from '@/components/marketing/hub/HubUi';
+import { BUTTON_WHITE } from '@/components/marketing/buttons';
 import { getBackendOrigin } from '@/lib/env/public-url';
 import { OG_IMAGES } from '@/lib/seo/og-image';
 import { OG_LOCALE_FIELDS } from '@/lib/seo/locale';
@@ -137,28 +132,23 @@ function JobCard({ job }: { job: JobSummary }) {
     : [job.location_city, job.location_state].filter(Boolean).join(', ') || 'Australia';
 
   return (
-    <Link
-      href={`/jobs/${job.id}`}
-      className={`group flex flex-col gap-3 ${COMMUNITY_CARD_CLASS}`}
-    >
+    <Link href={`/jobs/${job.id}`} className={`gap-4 ${COMMUNITY_CARD_CLASS}`}>
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0 flex-1">
-          <h3
-            className="truncate text-base leading-snug font-semibold text-slate-950 transition-colors group-hover:text-[#146fc2]"
-          >
+          <h3 className="font-[family-name:var(--font-display)] text-xl leading-snug font-semibold tracking-[-0.01em] text-slate-950 transition-colors group-hover:text-[#146fc2]">
             {job.title}
           </h3>
-          <p className="mt-0.5 truncate text-sm text-slate-500">{job.company_name}</p>
+          <p className="mt-1 truncate text-[15px] text-slate-600">{job.company_name}</p>
         </div>
         {job.featured && (
-          <span className="inline-flex flex-shrink-0 items-center rounded-full bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-700 dark:bg-[rgba(251,191,36,0.12)] dark:text-[#fbbf24]">
+          <span className="inline-flex flex-shrink-0 items-center rounded-full bg-[#e6f0fb] px-3 py-1 text-sm font-semibold text-[#0f5fa8]">
             Featured
           </span>
         )}
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-slate-500">
-        <span className="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-600">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[15px] text-slate-600">
+        <span className="font-semibold text-slate-900">
           {EMPLOYMENT_TYPE_LABELS[job.employment_type] ?? job.employment_type}
         </span>
         <span className="flex items-center gap-1.5">
@@ -171,12 +161,9 @@ function JobCard({ job }: { job: JobSummary }) {
       </div>
 
       {job.industry_categories.length > 0 && (
-        <div className="flex flex-wrap gap-1">
+        <div className="flex flex-wrap gap-x-3 gap-y-1">
           {job.industry_categories.slice(0, 3).map((cat) => (
-            <span
-              key={cat}
-              className="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-500"
-            >
+            <span key={cat} className="text-sm text-slate-600">
               {cat}
             </span>
           ))}
@@ -184,17 +171,15 @@ function JobCard({ job }: { job: JobSummary }) {
       )}
 
       <div className="mt-auto flex items-center justify-between gap-2">
-        <p className="text-xs text-slate-400">{timeAgo(job.created_at)}</p>
+        <p className="text-sm text-slate-600">{timeAgo(job.created_at)}</p>
         <div className="flex items-center gap-2">
           {job.source !== 'manual' && (
-            <span className="text-xs capitalize text-slate-400">via {job.source}</span>
+            <span className="text-sm text-slate-600 capitalize">via {job.source}</span>
           )}
           {job.apply_url ? (
-            <span className="text-xs font-medium text-[#146fc2] transition-colors group-hover:text-[#2490ed] dark:text-[#7ec5ff]">
-              Apply ↗
-            </span>
+            <span className="text-sm font-semibold text-[#146fc2]">Apply ↗</span>
           ) : (
-            <span className="text-xs text-slate-400">View →</span>
+            <span className="text-sm font-semibold text-[#146fc2]">View</span>
           )}
         </div>
       </div>
@@ -211,7 +196,6 @@ export default async function JobsPage({
   const page = Math.max(1, parseInt(pageStr ?? '1', 10) || 1);
   const { data: jobs, total } = await getJobs(category, state, page);
 
-  const placeholderCount = Math.max(0, 3 - jobs.length);
   const totalPages = Math.ceil(total / PAGE_SIZE);
 
   function buildPageUrl(p: number) {
@@ -233,16 +217,15 @@ export default async function JobsPage({
       <BreadcrumbSchema items={breadcrumbs} />
 
       <CommunityHubShell
-        scene="jobs"
-        eyebrow="Community & resources"
-        title="Industry Jobs"
-        description="Jobs across the Australian restoration, HVAC, flooring, and indoor environment industries. Posted directly by employers — no recruitment fees."
-        stats={[
-          { value: total > 0 ? String(total) : 'Open', label: 'Listings' },
-          { value: 'AU', label: 'States & remote' },
-          { value: 'Free', label: 'To post' },
-          { value: '30d', label: 'Listing window' },
-        ]}
+        current="/jobs"
+        title="Industry jobs"
+        description="Jobs across Australian restoration, HVAC, flooring and indoor environment work, posted directly by employers with no recruitment fees. Posting is free, reviewed within 24 hours and listed for 30 days."
+        actions={
+          <Link href="/jobs/submit" className={BUTTON_WHITE}>
+            Post a job for free
+          </Link>
+        }
+        stats={total > 0 ? [{ value: String(total), label: 'Open listings' }] : undefined}
       >
         <div className="mb-4">
           <HubCategoryPills
@@ -250,15 +233,16 @@ export default async function JobsPage({
             categories={CATEGORIES}
             activeCategory={category}
             queryParams={{ state }}
-            allLabel="All Categories"
+            allLabel="All categories"
           />
         </div>
 
         <div className="mb-10">
-          <HubSecondaryPills
+          <HubFilterPills
+            label="Filter by state"
             items={AU_STATES.map((st) => ({ value: st, label: st }))}
             activeValue={state}
-            allLabel="All States"
+            allLabel="All states"
             buildHref={(value) => {
               const params = new URLSearchParams();
               if (category) params.set('category', category);
@@ -269,29 +253,25 @@ export default async function JobsPage({
           />
         </div>
 
-        <HubCtaBanner
-          title="Hiring in the industry?"
-          description="Post a job for free — reviewed and live within 24 hours. 30-day listing."
-          href="/jobs/submit"
-          ctaLabel="Post a Job"
-        />
-
-        {jobs.length === 0 && placeholderCount === 0 ? (
-          <HubEmptyState>
+        {jobs.length === 0 ? (
+          <HubEmptyState
+            title={
+              category || state ? 'No listings match those filters' : 'No open listings right now'
+            }
+            action={
+              category || state
+                ? { href: '/jobs', label: 'See every listing' }
+                : { href: '/jobs/submit', label: 'Post the first job' }
+            }
+          >
             {category || state
-              ? 'No listings match your filters — try a different combination or post a job.'
-              : 'No listings yet — be the first to post a job above.'}
+              ? 'Try a different category or state, or clear the filters.'
+              : 'Hiring technicians, estimators or cleaners? Post the role here and it goes in front of people who already work in the industry.'}
           </HubEmptyState>
         ) : (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {jobs.map((job) => (
               <JobCard key={job.id} job={job} />
-            ))}
-            {Array.from({ length: placeholderCount }, (_, i) => (
-              <HubPlaceholderCard
-                key={`placeholder-${i}`}
-                message={`Job slot ${jobs.length + i + 1} — positions incoming`}
-              />
             ))}
           </div>
         )}
