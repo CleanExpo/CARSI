@@ -78,21 +78,21 @@
   },
   {
     "file": "app/(public)/testimonials/page.tsx",
-    "line": 20,
+    "line": 21,
     "contains": "earning IICRC CECs online",
     "class": "owned-elsewhere",
     "reason": "reviews thread owns testimonials (brief: do not touch reviews); reported to Phill"
   },
   {
     "file": "app/(public)/testimonials/page.tsx",
-    "line": 28,
+    "line": 29,
     "contains": "IICRC CEC knowledge",
     "class": "owned-elsewhere",
     "reason": "reviews thread owns testimonials; reported to Phill"
   },
   {
     "file": "app/(public)/testimonials/page.tsx",
-    "line": 53,
+    "line": 54,
     "contains": "IICRC CEC course content",
     "class": "owned-elsewhere",
     "reason": "reviews thread owns testimonials; reported to Phill"

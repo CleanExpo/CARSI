@@ -137,6 +137,8 @@ export default async function RestorationTrainingCostPage() {
 
       <PlatformPageHeroFromSurface
         current="/restoration-training-cost-australia"
+        scene="quoting"
+        inset="moisture-map"
         stats={[
           { value: `$${COMPARISON_TOTAL}`, label: 'One school course and exam' },
           { value: PER_COURSE_LABEL, label: 'One CARSI course' },
@@ -147,7 +149,7 @@ export default async function RestorationTrainingCostPage() {
       <PlatformPageSection
         id="different-purchases"
         title="First, the thing most comparisons get wrong"
-        layout="split"
+        scene="presenter"
       >
         <p>
           A certification course and a continuing education course are not competing products. You
@@ -222,7 +224,8 @@ export default async function RestorationTrainingCostPage() {
       <PlatformPageSection
         id="hidden-cost"
         title="The cost that never appears on the invoice"
-        layout="split"
+        scene="flood-crew"
+        photoSide="left"
       >
         <p>
           A three-day course costs you the fee plus three days you were not earning. We are not
@@ -252,7 +255,7 @@ export default async function RestorationTrainingCostPage() {
         lead="What you are paying for, what it gets you, and where CARSI fits."
       />
       <PlatformContextualNext current="/restoration-training-cost-australia" />
-      <HomeFinalCtaSection />
+      <HomeFinalCtaSection scene="drying-office" />
     </>
   );
 }

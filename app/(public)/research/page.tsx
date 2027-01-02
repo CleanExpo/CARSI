@@ -154,6 +154,8 @@ export default async function ResearchPage({
 
       <CommunityHubShell
         current="/research"
+        scene="moisture-map"
+        inset="slab-test"
         title="Research Articles"
         description={
           hasArticles

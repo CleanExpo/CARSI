@@ -14,6 +14,8 @@ import { CoachingClosingCta } from '@/components/ccw/CoachingClosingCta';
 import { HomeFaqSection } from '@/components/landing/HomeFaqSection';
 import { BUTTON_ON_DARK } from '@/components/marketing/buttons';
 import { PageHero } from '@/components/marketing/page/PageHero';
+import { PhotoSection, ScenePhoto } from '@/components/marketing/page/PagePhoto';
+import { PhillPortrait } from '@/components/marketing/about/PhillPortrait';
 import {
   PageSection,
   PANEL_BODY,
@@ -141,6 +143,8 @@ export function CcwBusinessCoachingClient({
   return (
     <>
       <PageHero
+        scene="office-plans"
+        inset="whole-job"
         title="Business coaching for cleaning and restoration owners"
         lead={carsiCoachingMonthlyTagline}
         actions={
@@ -182,6 +186,7 @@ export function CcwBusinessCoachingClient({
           </p>
         }
       >
+        <ScenePhoto scene="crew-plan" className="mb-5 aspect-[4/3] md:aspect-[21/8]" sizes="94vw" />
         <div className="grid gap-5 md:grid-cols-2">
           {planPillars.map(({ title, body }) => (
             <article key={title} className={PANEL_SOFT}>
@@ -201,6 +206,7 @@ export function CcwBusinessCoachingClient({
               training matched to your gaps. In the monthly session you look at what worked, what
               didn&apos;t, and what happens next.
             </p>
+            <PhillPortrait className="mt-8" />
           </div>
           <ol className="border-t border-slate-300">
             {monthlySteps.map(({ title, body }, index) => (
@@ -227,31 +233,29 @@ export function CcwBusinessCoachingClient({
       <BusinessCoachingInclusionsSection />
       <BusinessCoachingAddOnsSection checkoutEnabled={checkoutEnabled} />
 
-      <PageSection>
-        <div className="grid gap-8 lg:grid-cols-2 lg:gap-20">
-          <SectionHead title="Half a million in gear, and still invisible online" size="md" />
-          <div className="text-base leading-relaxed text-slate-600 md:text-lg">
-            <p>
-              A young owner had put serious money into pressure washing. The website was thin,
-              social was set up wrong, and about $800 a month was going to SEO with almost no
-              traction. Coaching starts with the skill and gear already there and who the owner
-              wants to be known by, then rebuilds marketing and systems before another dollar goes
-              to ads or equipment.
-            </p>
-            <ul className="mt-8 border-t border-slate-300 text-slate-900">
-              {[
-                'Numbers you can explain to a buyer or a bank',
-                'A website, social and SEO that match how you actually work',
-                'Monthly accountability with Phill, not a static course',
-              ].map((line) => (
-                <li key={line} className="border-b border-slate-300 py-4">
-                  {line}
-                </li>
-              ))}
-            </ul>
-          </div>
+      <PhotoSection scene="laptop-desk" side="left">
+        <SectionHead title="Half a million in gear, and still invisible online" size="md" />
+        <div className="mt-6 text-base leading-relaxed text-slate-600 md:text-lg">
+          <p>
+            A young owner had put serious money into pressure washing. The website was thin, social
+            was set up wrong, and about $800 a month was going to SEO with almost no traction.
+            Coaching starts with the skill and gear already there and who the owner wants to be
+            known by, then rebuilds marketing and systems before another dollar goes to ads or
+            equipment.
+          </p>
+          <ul className="mt-8 border-t border-slate-300 text-slate-900">
+            {[
+              'Numbers you can explain to a buyer or a bank',
+              'A website, social and SEO that match how you actually work',
+              'Monthly accountability with Phill, not a static course',
+            ].map((line) => (
+              <li key={line} className="border-b border-slate-300 py-4">
+                {line}
+              </li>
+            ))}
+          </ul>
         </div>
-      </PageSection>
+      </PhotoSection>
 
       <BusinessCoachingPortalSection />
 

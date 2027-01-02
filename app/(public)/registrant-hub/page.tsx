@@ -118,6 +118,8 @@ export default function RegistrantHubPage() {
 
       <PlatformPageHeroFromSurface
         current={REGISTRANT_HUB_PATH}
+        scene="slab-test"
+        inset="documents"
         actions={
           <>
             <Link href="#cec-planner" className={BUTTON_WHITE}>
@@ -306,7 +308,7 @@ export default function RegistrantHubPage() {
       <PlatformPageSection
         id="verify"
         title="How to check a restorer against the IICRC’s own register"
-        layout="split"
+        scene="supervisor"
       >
         <ol className="list-decimal space-y-3 pl-5 text-slate-700">
           <li>

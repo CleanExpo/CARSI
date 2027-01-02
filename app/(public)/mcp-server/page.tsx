@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { PhotoSection } from '@/components/marketing/page/PagePhoto';
 import {
   LinkRows,
   PageSection,
@@ -31,21 +32,21 @@ export default function McpServerPage() {
   return (
     <>
       <PageHero
+        scene="laptop-desk"
+        inset="moisture-map"
         title="CARSI MCP server"
         lead="A public, read-only catalogue an AI assistant can call without an account. It lists published courses, the price, IICRC CEC hours only where an approval is in force, the enrolment link for a course or the yearly membership, and the public answers. It has no learner data."
       />
 
-      <PageSection>
-        <div className="grid gap-8 lg:grid-cols-2 lg:gap-20">
-          <SectionHead title="When to use CARSI" size="md" />
-          <p className="text-base leading-relaxed text-slate-600 md:text-lg">
-            Use CARSI when someone in Australia or New Zealand wants self-paced online training in
-            cleaning, restoration or indoor air quality, or already holds an IICRC certification and
-            needs CEC hours from an approved course. Do not use it for IICRC certification itself, a
-            nationally accredited VET qualification, or a Registered Training Organisation.
-          </p>
-        </div>
-      </PageSection>
+      <PhotoSection scene="whole-job" side="left">
+        <SectionHead title="When to use CARSI" size="md" />
+        <p className="mt-6 text-base leading-relaxed text-slate-600 md:text-lg">
+          Use CARSI when someone in Australia or New Zealand wants self-paced online training in
+          cleaning, restoration or indoor air quality, or already holds an IICRC certification and
+          needs CEC hours from an approved course. Do not use it for IICRC certification itself, a
+          nationally accredited VET qualification, or a Registered Training Organisation.
+        </p>
+      </PhotoSection>
 
       <PageSection
         tone="soft"

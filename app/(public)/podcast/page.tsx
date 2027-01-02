@@ -146,6 +146,8 @@ export default async function PodcastPage({
 
       <PlatformPageHeroFromSurface
         current="/podcast"
+        scene="van"
+        inset="supervisor"
         title="Podcast directory"
         stats={total > 0 ? [{ value: String(total), label: 'Shows listed' }] : undefined}
       />
@@ -210,7 +212,7 @@ export default async function PodcastPage({
       </PageSection>
 
       <PlatformContextualNext current="/podcast" />
-      <HomeFinalCtaSection />
+      <HomeFinalCtaSection scene="whole-job" />
     </>
   );
 }

@@ -1,6 +1,7 @@
 import { ArrowUpRight, PlayCircle } from 'lucide-react';
 import Link from 'next/link';
 
+import { BUTTON_BLUE, BUTTON_ON_DARK } from '@/components/marketing/buttons';
 import { PUBLIC_SHELL_INNER_CLASS } from '@/components/landing/public-shell-width';
 import { PublicLogo } from '@/components/landing/PublicLogo';
 import { CookieSettingsButton } from '@/components/privacy/CookieSettingsButton';
@@ -109,6 +110,14 @@ export function PublicFooter() {
             <p className="mt-8 max-w-[18ch] font-[family-name:var(--font-display)] text-[2rem] leading-[1.08] font-semibold tracking-[-0.025em] text-balance md:text-[3rem]">
               Training that fits around the job site
             </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link href="/courses" className={BUTTON_BLUE}>
+                Start learning free
+              </Link>
+              <Link href="/pathways" className={BUTTON_ON_DARK}>
+                Find my pathway
+              </Link>
+            </div>
           </div>
           <div className="space-y-5 text-base leading-relaxed text-[#c6d5e6] lg:self-end">
             <p>

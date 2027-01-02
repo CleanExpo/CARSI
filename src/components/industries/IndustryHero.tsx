@@ -39,6 +39,8 @@ export function IndustryHero({
   disciplines,
   stats,
 }: IndustryHeroProps) {
+  // Equipment close-up in the corner, unless the industry's own photo is already one.
+  const inset: PageSceneKey = scene === 'industry:plumbing-trades' ? 'thermal' : 'youtube';
   return (
     <PageHero
       title={`${headline} ${headlineAccent}`}
@@ -61,6 +63,7 @@ export function IndustryHero({
       }
       stats={stats.slice(0, 4).map(({ value, label }) => ({ value, label }))}
       scene={scene}
+      inset={inset}
     />
   );
 }

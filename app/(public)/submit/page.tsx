@@ -78,6 +78,8 @@ export default function SubmitIndexPage() {
   return (
     <CommunityHubShell
       current="/submit"
+      scene="submit"
+      inset="fire-check"
       title="Submit to the hub"
       description="Help us build Australia’s most comprehensive resource directory for restoration, HVAC, and cleaning trade professionals. All submissions are reviewed before publication."
     >

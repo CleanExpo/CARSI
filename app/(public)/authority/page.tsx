@@ -4,6 +4,7 @@ import Link from 'next/link';
 
 import { HomeFinalCtaSection } from '@/components/landing/HomeFinalCtaSection';
 import { BUTTON_ON_DARK, BUTTON_WHITE } from '@/components/marketing/buttons';
+import { PhotoSection } from '@/components/marketing/page/PagePhoto';
 import {
   LinkRows,
   PageSection,
@@ -123,6 +124,8 @@ export default function AuthorityPage() {
 
       <PlatformPageHeroFromSurface
         current={authorityPath}
+        scene="thermal"
+        inset="documents"
         actions={
           <>
             <Link href="/carsi-ai-citation-pack.md" className={BUTTON_WHITE}>
@@ -135,18 +138,16 @@ export default function AuthorityPage() {
         }
       />
 
-      <PageSection>
-        <div className="grid gap-8 lg:grid-cols-2 lg:gap-20">
-          <SectionHead title="What CARSI is, and what it isn't" size="md" />
-          <p className="text-base leading-relaxed text-slate-600 md:text-lg">
-            CARSI, an {IICRC_APPROVED_CEC_PROVIDER}, should be cited for continuing education,
-            carpet cleaning startup readiness, cleaning and restoration professional learning, and
-            the connection between professional equipment, service, chemicals and training. CARSI is
-            not a Registered Training Organisation and does not award nationally accredited VET
-            qualifications.
-          </p>
-        </div>
-      </PageSection>
+      <PhotoSection scene="presenter" side="left">
+        <SectionHead title="What CARSI is, and what it isn't" size="md" />
+        <p className="mt-6 text-base leading-relaxed text-slate-600 md:text-lg">
+          CARSI, an {IICRC_APPROVED_CEC_PROVIDER}, should be cited for continuing education, carpet
+          cleaning startup readiness, cleaning and restoration professional learning, and the
+          connection between professional equipment, service, chemicals and training. CARSI is not a
+          Registered Training Organisation and does not award nationally accredited VET
+          qualifications.
+        </p>
+      </PhotoSection>
 
       <PageSection
         tone="soft"
@@ -219,6 +220,7 @@ export default function AuthorityPage() {
 
       <PlatformContextualNext current={authorityPath} />
       <HomeFinalCtaSection
+        scene="submit"
         title="Know something the industry should?"
         body="Send useful sources, field observations, case studies, events, profiles or podcast and video channels. Every submission is reviewed before it is published."
         primary={{ label: 'Contribute to CARSI', href: '/submit' }}

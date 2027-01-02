@@ -186,6 +186,8 @@ export default async function CalendarPage({
       <BreadcrumbSchema items={breadcrumbs} />
 
       <PageHero
+        scene="presenter"
+        inset="tower-glass"
         title="Events and courses for the trade"
         lead={
           <>
@@ -269,7 +271,7 @@ export default async function CalendarPage({
         primaryLabel="Submit event"
       />
 
-      <HomeFinalCtaSection />
+      <HomeFinalCtaSection scene="drying-office" />
     </>
   );
 }

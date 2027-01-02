@@ -250,6 +250,8 @@ export default async function YouTubePage({
 
       <CommunityHubShell
         current="/youtube"
+        scene="youtube"
+        inset="rug-wash"
         title="Industry YouTube channels"
         description="Channels worth your time if you work in restoration, HVAC, flooring, indoor air quality or environmental services. Chosen by CARSI, free to watch."
         stats={

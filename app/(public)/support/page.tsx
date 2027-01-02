@@ -17,12 +17,12 @@ export const metadata: Metadata = {
 
 export default function SupportPage() {
   return (
-    <LegalDocumentShell title="Support" updated="18 August 2026">
+    <LegalDocumentShell scene="drying-room" title="Support" updated="18 August 2026">
       <section>
         <h2 className={marketingLegalH2}>Contact us</h2>
         <p>
-          Email <span className={marketingTextStrong}>support@carsi.com.au</span> and we will
-          reply within 2 business days. CARSI operates on Australian Eastern time.
+          Email <span className={marketingTextStrong}>support@carsi.com.au</span> and we will reply
+          within 2 business days. CARSI operates on Australian Eastern time.
         </p>
         <p>
           You can also use the{' '}
@@ -41,16 +41,16 @@ export default function SupportPage() {
             <Link href="/dashboard/courses" className={marketingLink}>
               your courses
             </Link>
-            . Purchases attach to the email used at checkout, so a second email address is the
-            usual cause.
+            . Purchases attach to the email used at checkout, so a second email address is the usual
+            cause.
           </li>
           <li>
             Progress did not save: progress records when a lesson is marked complete. Re-open the
             lesson and complete it again; tell us if it still does not stick.
           </li>
           <li>
-            Video will not play: try another browser or network first, as most playback problems
-            are local. If it persists, send us the course and lesson name.
+            Video will not play: try another browser or network first, as most playback problems are
+            local. If it persists, send us the course and lesson name.
           </li>
         </ul>
       </section>
@@ -64,8 +64,8 @@ export default function SupportPage() {
             anyone can open without signing in.
           </li>
           <li>
-            An employer or client can verify a credential from that link alone — they do not need
-            a CARSI account.
+            An employer or client can verify a credential from that link alone — they do not need a
+            CARSI account.
           </li>
           <li>
             Name spelled incorrectly on a credential: email us and we will reissue it. Send the
@@ -78,13 +78,13 @@ export default function SupportPage() {
         <h2 className={marketingLegalH2}>Continuing education credits</h2>
         <p>
           CARSI is an {IICRC_APPROVED_CEC_PROVIDER} and issues its own CARSI Southern Hemisphere
-          Restoration Designations. IICRC certification is obtained through a school approved by the IICRC,
-          by sitting its examination — not from CARSI.
+          Restoration Designations. IICRC certification is obtained through a school approved by the
+          IICRC, by sitting its examination — not from CARSI.
         </p>
         <p>
-          Continuing education credits apply only to courses the IICRC has individually approved.
-          If you are taking a course specifically to maintain a certification you already hold,
-          email us before you enrol and we will confirm the current position for that course.
+          Continuing education credits apply only to courses the IICRC has individually approved. If
+          you are taking a course specifically to maintain a certification you already hold, email
+          us before you enrol and we will confirm the current position for that course.
         </p>
       </section>
 
@@ -92,8 +92,8 @@ export default function SupportPage() {
         <h2 className={marketingLegalH2}>Billing, invoices and refunds</h2>
         <ul className="list-disc space-y-2 pl-6">
           <li>
-            Email us for a tax invoice, including one addressed to a company name, and we will
-            send it to you.
+            Email us for a tax invoice, including one addressed to a company name, and we will send
+            it to you.
           </li>
           <li>
             Refunds are covered by our{' '}
@@ -104,8 +104,8 @@ export default function SupportPage() {
             course purchase, whether or not a membership is active.
           </li>
           <li>
-            Buying for a team: contact us for seat pricing rather than buying courses one at a
-            time, so the training records stay together.
+            Buying for a team: contact us for seat pricing rather than buying courses one at a time,
+            so the training records stay together.
           </li>
         </ul>
       </section>
@@ -115,8 +115,8 @@ export default function SupportPage() {
         <ul className="list-disc space-y-2 pl-6">
           <li>Forgotten password: use the reset link on the sign-in page.</li>
           <li>
-            Changing the email on an account: email us from the current address so we can confirm
-            it is you.
+            Changing the email on an account: email us from the current address so we can confirm it
+            is you.
           </li>
           <li>
             Closing an account or requesting your data: see the{' '}

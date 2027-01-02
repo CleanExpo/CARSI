@@ -4,13 +4,9 @@ import Link from 'next/link';
 import { HomeFinalCtaSection } from '@/components/landing/HomeFinalCtaSection';
 import { BUTTON_ON_DARK, BUTTON_WHITE } from '@/components/marketing/buttons';
 import { PageHero } from '@/components/marketing/page/PageHero';
-import {
-  PageSection,
-  PANEL_BODY,
-  PANEL_LINK,
-  PANEL_TITLE,
-  PANEL_WHITE,
-} from '@/components/marketing/page/PageSection';
+import { PhotoCards } from '@/components/marketing/page/PagePhoto';
+import { sceneForHref } from '@/lib/marketing/page-scenes';
+import { PageSection } from '@/components/marketing/page/PageSection';
 import {
   FROM_IICRC_APPROVED_CEC_PROVIDER,
   IICRC_APPROVED_CEC_PROVIDER,
@@ -27,6 +23,8 @@ export default function IndustriesPage() {
   return (
     <>
       <PageHero
+        scene="tower-glass"
+        inset="clinic"
         title="Industry Training Solutions"
         lead={
           <p>
@@ -51,27 +49,17 @@ export default function IndustriesPage() {
         title="Find your site"
         lead="Open your industry to see the problems crews meet there and the courses that cover them."
       >
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {industryHubCards.map((industry) => (
-            <li key={industry.slug}>
-              <Link
-                href={`/industries/${industry.slug}`}
-                className={`${PANEL_WHITE} ${PANEL_LINK}`}
-              >
-                <industry.Icon className="h-6 w-6 text-[#146fc2]" aria-hidden />
-                <h3 className={`mt-10 ${PANEL_TITLE} group-hover:text-[#0f5fa8]`}>
-                  {industry.label}
-                </h3>
-                <p className={`mt-2 ${PANEL_BODY}`}>{industry.description}</p>
-                <p className="mt-4 text-[15px] font-semibold text-slate-800">
-                  {industry.areas.join(', ')}
-                </p>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <PhotoCards
+          items={industryHubCards.map((industry) => ({
+            href: `/industries/${industry.slug}`,
+            title: industry.label,
+            body: industry.description,
+            photo: sceneForHref(`/industries/${industry.slug}`),
+          }))}
+        />
       </PageSection>
       <HomeFinalCtaSection
+        scene="crew-plan"
         title="Not sure where your crew fits?"
         body="Tell us the sites you work and CARSI will point you to the right courses."
         primary={{ label: 'Talk to CARSI', href: '/contact' }}

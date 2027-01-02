@@ -217,6 +217,8 @@ export default async function NewsPage({
 
       <CommunityHubShell
         current="/news"
+        scene="news"
+        inset="van"
         title="Industry news"
         description="News from trade publications, covering restoration, HVAC, flooring, indoor air quality and the wider Australian construction industry."
         stats={

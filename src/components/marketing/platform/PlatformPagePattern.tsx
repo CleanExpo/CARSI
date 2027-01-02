@@ -4,13 +4,14 @@ import type { ReactNode } from 'react';
 import { PUBLIC_SHELL_INNER_CLASS } from '@/components/landing/public-shell-width';
 import { BUTTON_BLUE, BUTTON_OUTLINE } from '@/components/marketing/buttons';
 import { PageHero, type HeroStat } from '@/components/marketing/page/PageHero';
+import { PhotoCards, PhotoSplit } from '@/components/marketing/page/PagePhoto';
 import {
-  LinkRows,
   PageSection,
   SectionHead,
   type SectionTone,
 } from '@/components/marketing/page/PageSection';
 import { PLATFORM_NAV, PlatformNav } from '@/components/marketing/PlatformNav';
+import { sceneForHref, type PageSceneKey } from '@/lib/marketing/page-scenes';
 import { platformRelatedLinks } from '@/lib/marketing/platform-related-links';
 import { platformSurfaceByHref } from '@/lib/marketing/platform-surface';
 
@@ -20,8 +21,12 @@ export function PlatformPageHeroFromSurface({
   title,
   actions,
   stats,
+  scene,
+  inset,
 }: {
   current: string;
+  scene: PageSceneKey;
+  inset?: PageSceneKey;
   /** Replaces the headline from `platform-surface.ts`. */
   title?: string;
   actions?: ReactNode;
@@ -38,6 +43,8 @@ export function PlatformPageHeroFromSurface({
         lead={surface.lead}
         actions={actions}
         stats={stats}
+        scene={scene}
+        inset={inset}
       />
       {PLATFORM_NAV.some((item) => item.href === current) ? (
         <PlatformNav current={current} />
@@ -52,6 +59,8 @@ export function PlatformPageSection({
   lead,
   tone = 'white',
   layout = 'stack',
+  scene,
+  photoSide,
   children,
 }: {
   id: string;
@@ -60,8 +69,24 @@ export function PlatformPageSection({
   tone?: SectionTone;
   /** `split` puts the heading on the left and the content on the right. */
   layout?: 'stack' | 'split';
+  /** Sets the heading and content beside a tall photo. Takes the place of `layout`. */
+  scene?: PageSceneKey;
+  photoSide?: 'left' | 'right';
   children?: ReactNode;
 }) {
+  if (scene) {
+    return (
+      <PageSection headingId={id} tone={tone}>
+        <PhotoSplit scene={scene} side={photoSide}>
+          <SectionHead id={id} title={title} size="md" />
+          {lead ? (
+            <p className="mt-5 text-base leading-relaxed text-slate-600 md:text-lg">{lead}</p>
+          ) : null}
+          <div className="mt-6 text-base leading-relaxed text-slate-600 md:text-lg">{children}</div>
+        </PhotoSplit>
+      </PageSection>
+    );
+  }
   if (layout === 'split') {
     return (
       <PageSection headingId={id} tone={tone}>
@@ -130,8 +155,13 @@ export function PlatformContextualNext({ current }: { current: string }) {
 
   return (
     <PageSection tone="soft" title="Where to go next">
-      <LinkRows
-        items={links.map((item) => ({ href: item.href, title: item.label, body: item.detail }))}
+      <PhotoCards
+        items={links.map((item) => ({
+          href: item.href,
+          title: item.label,
+          body: item.detail,
+          photo: sceneForHref(item.href),
+        }))}
       />
     </PageSection>
   );

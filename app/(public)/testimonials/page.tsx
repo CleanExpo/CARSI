@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { BUTTON_BLUE, BUTTON_OUTLINE } from '@/components/marketing/buttons';
-import { PageSection } from '@/components/marketing/page/PageSection';
+import { PhotoSection } from '@/components/marketing/page/PagePhoto';
+import { PageSection, SectionHead } from '@/components/marketing/page/PageSection';
 import {
   PlatformContextualNext,
   PlatformPageHeroFromSurface,
@@ -79,6 +80,8 @@ export default function TestimonialsPage() {
     <>
       <PlatformPageHeroFromSurface
         current="/testimonials"
+        scene="flood-crew"
+        inset="carpet-office"
         stats={[
           { value: '5.0', label: 'Average rating' },
           { value: String(TESTIMONIALS.length), label: 'Verified reviews' },
@@ -87,9 +90,9 @@ export default function TestimonialsPage() {
         ]}
       />
 
-      <PageSection tone="white">
+      <PhotoSection scene="thermal" side="left">
         <figure>
-          <blockquote className="max-w-[28ch] font-[family-name:var(--font-display)] text-[2rem] leading-[1.14] font-semibold tracking-[-0.025em] text-balance text-slate-950 md:max-w-none md:text-[3.4rem]">
+          <blockquote className="font-[family-name:var(--font-display)] text-[1.9rem] leading-[1.16] font-semibold tracking-[-0.025em] text-slate-950 md:text-[2.5rem]">
             &ldquo;{featured.quote}&rdquo;
           </blockquote>
           <figcaption className="mt-8 text-lg text-slate-600">
@@ -97,7 +100,7 @@ export default function TestimonialsPage() {
             {featured.company}
           </figcaption>
         </figure>
-      </PageSection>
+      </PhotoSection>
 
       <PageSection
         tone="soft"
@@ -111,11 +114,12 @@ export default function TestimonialsPage() {
         </div>
       </PageSection>
 
-      <PageSection
-        title="Share your experience"
-        lead="Have you trained with CARSI? We'd love to hear from you."
-      >
-        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <PhotoSection scene="crew-plan">
+        <SectionHead title="Share your experience" size="md" />
+        <p className="mt-5 text-base leading-relaxed text-slate-600 md:text-lg">
+          Have you trained with CARSI? We&apos;d love to hear from you.
+        </p>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Link href="/contact" className={BUTTON_BLUE}>
             Send feedback
           </Link>
@@ -136,10 +140,10 @@ export default function TestimonialsPage() {
             Review on LinkedIn
           </a>
         </div>
-      </PageSection>
+      </PhotoSection>
 
       <PlatformContextualNext current="/testimonials" />
-      <HomeFinalCtaSection />
+      <HomeFinalCtaSection scene="drying-office" />
     </>
   );
 }

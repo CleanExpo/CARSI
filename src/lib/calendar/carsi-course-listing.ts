@@ -81,7 +81,8 @@ export function buildCalendarCourseEntries(courses: CalendarCourse[]): CalendarC
         title: c.title,
         href: `/courses/${c.slug}`,
         summary: c.short_description?.trim() || null,
-        topic: c.category?.trim() || UNCATEGORISED_TOPIC,
+        // Imported courses carry every category in one 'A | B | C' string; the first is the main one.
+        topic: c.category?.split('|')[0].trim() || UNCATEGORISED_TOPIC,
         availability: 'Start any time — self-paced',
         isFree: priceIsFree(c),
         priceLabel: priceIsFree(c) ? null : formatAudPrice(c.price_aud),

@@ -7,10 +7,11 @@ import {
   BUTTON_WHITE,
 } from '@/components/marketing/buttons';
 import { PageHero } from '@/components/marketing/page/PageHero';
+import { ScenePhoto } from '@/components/marketing/page/PagePhoto';
+import { PhillPortrait } from '@/components/marketing/about/PhillPortrait';
 import {
   PageSection,
   PANEL_BODY,
-  PANEL_SOFT,
   PANEL_TITLE,
   PANEL_WHITE,
   SectionHead,
@@ -191,6 +192,8 @@ export function CarsiWorkshopPage({ access }: { access: WorkshopAccessState }) {
   return (
     <>
       <PageHero
+        scene="rug-wash"
+        inset="upholstery"
         title="CARSI Carpet Cleaning Workshop"
         lead={
           <>
@@ -223,28 +226,37 @@ export function CarsiWorkshopPage({ access }: { access: WorkshopAccessState }) {
       <PageSection headingId="workshop-agenda-heading" title="Two days on the tools">
         <div className="grid gap-5 lg:grid-cols-2">
           {[
-            { day: 'Day 1', topic: 'Carpet and stain fundamentals', lines: agendaDay1 },
+            {
+              day: 'Day 1',
+              topic: 'Carpet and stain fundamentals',
+              lines: agendaDay1,
+              scene: 'carpet-office' as const,
+            },
             {
               day: 'Day 2',
               topic: 'Upholstery, hard floors, business and maintenance',
               lines: agendaDay2,
+              scene: 'stone-floor' as const,
             },
-          ].map(({ day, topic, lines }) => (
-            <article key={day} className={`${PANEL_SOFT} md:p-12`}>
-              <h3 className="font-[family-name:var(--font-display)] text-4xl font-semibold tracking-[-0.025em] text-slate-950 md:text-5xl">
-                {day}
-              </h3>
-              <p className="mt-2 text-base text-slate-600">{topic}</p>
-              <ul className="mt-8 border-t border-slate-300">
-                {lines.map((line) => (
-                  <li
-                    key={line}
-                    className="border-b border-slate-300 py-4 text-base text-slate-800"
-                  >
-                    {line}
-                  </li>
-                ))}
-              </ul>
+          ].map(({ day, topic, lines, scene }) => (
+            <article key={day} className="overflow-hidden rounded-[2rem] bg-[#f1f5fa]">
+              <ScenePhoto scene={scene} className="aspect-[16/10] rounded-none" />
+              <div className="p-7 md:p-12">
+                <h3 className="font-[family-name:var(--font-display)] text-4xl font-semibold tracking-[-0.025em] text-slate-950 md:text-5xl">
+                  {day}
+                </h3>
+                <p className="mt-2 text-base text-slate-600">{topic}</p>
+                <ul className="mt-8 border-t border-slate-300">
+                  {lines.map((line) => (
+                    <li
+                      key={line}
+                      className="border-b border-slate-300 py-4 text-base text-slate-800"
+                    >
+                      {line}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </article>
           ))}
         </div>
@@ -278,6 +290,7 @@ export function CarsiWorkshopPage({ access }: { access: WorkshopAccessState }) {
               A CARSI original curriculum, written for Australian technicians and referenced to the
               ANSI/IICRC carpet, upholstery and hard-floor standards.
             </p>
+            <PhillPortrait className="mt-8" />
           </div>
           <dl className="border-t border-slate-300">
             {trainerMeta.map(({ term, text }) => (
@@ -312,6 +325,7 @@ export function CarsiWorkshopPage({ access }: { access: WorkshopAccessState }) {
       />
       <PlatformContextualNext current={CARSI_WORKSHOP_PATH} />
       <HomeFinalCtaSection
+        scene="office-plans"
         title="Want help with the business side?"
         body="Monthly coaching with Phill covers pricing, marketing and the numbers behind the jobs."
         primary={{ label: 'See Business Coaching', href: carsiCoachingMonthlyPath }}

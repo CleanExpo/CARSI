@@ -9,6 +9,8 @@ import { BusinessOffersCompare } from '@/components/marketing/BusinessOffersComp
 import { CcwFreeTools } from '@/components/marketing/CcwFreeTools';
 import { CcwRoadshowBooking } from '@/components/marketing/CcwRoadshowBooking';
 import { PageHero } from '@/components/marketing/page/PageHero';
+import { PhotoSection, ScenePhoto } from '@/components/marketing/page/PagePhoto';
+import type { PageSceneKey } from '@/lib/marketing/page-scenes';
 import {
   PageSection,
   PANEL_BODY,
@@ -50,6 +52,14 @@ import { getBusinessOffers } from '@/lib/marketing/business-offers';
 
 const siteUrl = getPublicSiteUrl();
 const canonical = `${siteUrl}${ccwRoadshowPath}`;
+
+const PILLAR_PHOTOS = ['rug-wash', 'hard-floor', 'quoting'] as const;
+
+const CITY_PHOTOS: Record<string, { scene: PageSceneKey; inset: PageSceneKey }> = {
+  all: { scene: 'presenter', inset: 'van' },
+  Melbourne: { scene: 'carpet-office', inset: 'presenter' },
+  Sydney: { scene: 'stone-floor', inset: 'rug-wash' },
+};
 
 const breadcrumbs = [
   { name: 'Home', url: siteUrl },
@@ -165,6 +175,8 @@ export function CcwRoadshowContent({ focusSlug }: { focusSlug?: CcwFocusCity }) 
         ]
       : faqs;
 
+  const heroPhotos = CITY_PHOTOS[focusEvent?.city ?? ''] ?? CITY_PHOTOS.all;
+
   // No strip of "to be announced" values: an ended sitting shows only its city's next dates, if any.
   const heroStats = nextDatesTba
     ? focusEvent && nextCitySitting
@@ -209,6 +221,8 @@ export function CcwRoadshowContent({ focusSlug }: { focusSlug?: CcwFocusCity }) 
       ))}
 
       <PageHero
+        scene={heroPhotos.scene}
+        inset={heroPhotos.inset}
         title={
           focusEvent?.bookingUrl && !nextDatesTba
             ? focusEvent.title
@@ -292,10 +306,17 @@ export function CcwRoadshowContent({ focusSlug }: { focusSlug?: CcwFocusCity }) 
         size="md"
       >
         <div className="grid gap-5 md:grid-cols-3">
-          {Object.values(ccwRoadshowCampaignPillars).map((pillar) => (
-            <article key={pillar.eyebrow} className={PANEL_WHITE}>
-              <h3 className={PANEL_TITLE}>{pillar.title}</h3>
-              <p className={`mt-4 ${PANEL_BODY}`}>{pillar.body}</p>
+          {Object.values(ccwRoadshowCampaignPillars).map((pillar, index) => (
+            <article key={pillar.eyebrow} className="overflow-hidden rounded-[1.75rem] bg-white">
+              <ScenePhoto
+                scene={PILLAR_PHOTOS[index % PILLAR_PHOTOS.length]}
+                className="aspect-[4/3] rounded-none"
+                sizes="(min-width: 768px) 30vw, 94vw"
+              />
+              <div className="p-7 md:p-8">
+                <h3 className={PANEL_TITLE}>{pillar.title}</h3>
+                <p className={`mt-4 ${PANEL_BODY}`}>{pillar.body}</p>
+              </div>
             </article>
           ))}
         </div>
@@ -393,28 +414,26 @@ export function CcwRoadshowContent({ focusSlug }: { focusSlug?: CcwFocusCity }) 
         </ol>
       </PageSection>
 
-      <PageSection tone="soft">
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-20">
-          <div>
-            <SectionHead title="Practical training inside Carpet Cleaners Warehouse" size="md" />
-            <p className="mt-6 text-base leading-relaxed text-slate-600 md:text-lg">
-              Not a hotel-room lecture. The days happen inside CCW locations so training connects to
-              equipment, chemical choices and the questions cleaners ask before they buy or quote.{' '}
-              {ccwRoadshowPresenter.value}
-            </p>
-          </div>
-          <ul className="border-t border-slate-300">
-            {ccwRoadshowFacilityAdvantages.map((item) => (
-              <li
-                key={item}
-                className="border-b border-slate-300 py-5 text-base leading-relaxed text-slate-700"
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
+      <PhotoSection scene="upholstery" tone="soft">
+        <div>
+          <SectionHead title="Practical training inside Carpet Cleaners Warehouse" size="md" />
+          <p className="mt-6 text-base leading-relaxed text-slate-600 md:text-lg">
+            Not a hotel-room lecture. The days happen inside CCW locations so training connects to
+            equipment, chemical choices and the questions cleaners ask before they buy or quote.{' '}
+            {ccwRoadshowPresenter.value}
+          </p>
         </div>
-      </PageSection>
+        <ul className="mt-8 border-t border-slate-300">
+          {ccwRoadshowFacilityAdvantages.map((item) => (
+            <li
+              key={item}
+              className="border-b border-slate-300 py-5 text-base leading-relaxed text-slate-700"
+            >
+              {item}
+            </li>
+          ))}
+        </ul>
+      </PhotoSection>
 
       <BusinessOffersCompare offers={getBusinessOffers(now)} currentId="growth-days" />
       <CcwFreeTools heading="CCW dilution tools" />
@@ -424,6 +443,7 @@ export function CcwRoadshowContent({ focusSlug }: { focusSlug?: CcwFocusCity }) 
         lead="Who the days suit, where they run and what they cover."
       />
       <HomeFinalCtaSection
+        scene="drying-office"
         title="Keep learning between events"
         body="Courses run online and at your own pace, so the next sitting is not the only way to start."
       />

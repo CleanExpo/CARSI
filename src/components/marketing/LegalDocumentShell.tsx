@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 
 import { PUBLIC_SHELL_INNER_CLASS } from '@/components/landing/public-shell-width';
 import { PageHero } from '@/components/marketing/page/PageHero';
+import type { PageSceneKey } from '@/lib/marketing/page-scenes';
 
 export const marketingLegalH2 =
   'font-[family-name:var(--font-display)] text-2xl leading-tight font-semibold tracking-[-0.015em] text-slate-950 md:text-[1.75rem]';
@@ -23,15 +24,17 @@ const PAGES = [
 export function LegalDocumentShell({
   title,
   updated,
+  scene = 'renewal',
   children,
 }: {
   title: string;
   updated: string;
+  scene?: PageSceneKey;
   children: ReactNode;
 }) {
   return (
     <>
-      <PageHero title={title} lead={`Last updated: ${updated}`} />
+      <PageHero title={title} lead={`Last updated: ${updated}`} scene={scene} compact />
       <div className="bg-white py-14 md:py-24">
         <div
           className={`${PUBLIC_SHELL_INNER_CLASS} grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.6fr)] lg:gap-20`}

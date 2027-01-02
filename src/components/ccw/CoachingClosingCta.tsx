@@ -6,9 +6,7 @@ import { coachingSupportMailtoUrl } from '@/lib/coaching-portal/support-contact'
 export function CoachingClosingCta({ checkoutEnabled }: { checkoutEnabled: boolean }) {
   return (
     <section aria-labelledby="coaching-closing-heading" className="bg-[#146fc2] py-20 md:py-28">
-      <div
-        className={`${PUBLIC_SHELL_INNER_CLASS} grid gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-end lg:gap-20`}
-      >
+      <div className={`${PUBLIC_SHELL_INNER_CLASS} grid gap-10 lg:grid-cols-2 lg:gap-20`}>
         <h2
           id="coaching-closing-heading"
           className="font-[family-name:var(--font-display)] text-[2.7rem] leading-[1] font-semibold tracking-[-0.035em] text-balance text-white md:text-[5.2rem]"

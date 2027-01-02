@@ -5,8 +5,9 @@ import { HomeFaqSection } from '@/components/landing/HomeFaqSection';
 import { HomeFinalCtaSection } from '@/components/landing/HomeFinalCtaSection';
 import { BUTTON_ON_DARK, BUTTON_WHITE } from '@/components/marketing/buttons';
 import { PageHero } from '@/components/marketing/page/PageHero';
+import { PhotoCards, PhotoSection } from '@/components/marketing/page/PagePhoto';
+import { getPageScene, sceneForHref, type PageSceneKey } from '@/lib/marketing/page-scenes';
 import {
-  LinkRows,
   PageSection,
   PANEL_BODY,
   PANEL_LINK,
@@ -90,6 +91,46 @@ function ReadinessCards() {
   );
 }
 
+/** Photos for each guide. A new guide gets the first set until it has its own. */
+const GUIDE_SCENES: Record<
+  string,
+  { scene: PageSceneKey; inset: PageSceneKey; steps: PageSceneKey }
+> = {
+  'no-experience': { scene: 'growth', inset: 'timber-floor', steps: 'presenter' },
+  'cleaners-adding-carpet-cleaning': {
+    scene: 'leather',
+    inset: 'rug-wash',
+    steps: 'carpet-office',
+  },
+  'buying-a-cleaning-business': { scene: 'office-plans', inset: 'van', steps: 'quoting' },
+  'equipment-before-you-buy': { scene: 'hard-floor', inset: 'vehicle', steps: 'drying-room' },
+  'chemistry-for-beginners': { scene: 'rug-wash', inset: 'upholstery', steps: 'leather' },
+  'quoting-and-pricing': { scene: 'quoting', inset: 'timber-floor', steps: 'supervisor' },
+  'certification-and-trust': { scene: 'presenter', inset: 'slab-test', steps: 'submit' },
+  'service-models': { scene: 'van', inset: 'stone-floor', steps: 'city-windows' },
+};
+
+function guideScenes(slug: string) {
+  return GUIDE_SCENES[slug] ?? GUIDE_SCENES['no-experience'];
+}
+
+function LeadPathCards({
+  items,
+}: {
+  items: readonly { href: string; title: string; body: string }[];
+}) {
+  return (
+    <PhotoCards
+      items={items.map(({ href, title, body }) => ({
+        href,
+        title,
+        body,
+        photo: sceneForHref(href),
+      }))}
+    />
+  );
+}
+
 export function StartSmartHub({ siteUrl }: { siteUrl: string }) {
   const canonical = `${siteUrl}${startSmartBasePath}`;
   const breadcrumbs = [
@@ -104,6 +145,8 @@ export function StartSmartHub({ siteUrl }: { siteUrl: string }) {
 
       <PlatformPageHeroFromSurface
         current={startSmartBasePath}
+        scene="carpet-office"
+        inset="timber-floor"
         actions={
           <>
             <Link href="#starting-point" className={BUTTON_WHITE}>
@@ -116,16 +159,14 @@ export function StartSmartHub({ siteUrl }: { siteUrl: string }) {
         }
       />
 
-      <PageSection>
-        <div className="grid gap-8 lg:grid-cols-2 lg:gap-20">
-          <SectionHead title="Easy to start, harder to do well" size="md" />
-          <p className="text-base leading-relaxed text-slate-600 md:text-lg">
-            Carpet cleaning can look like an easy-entry business, but professional results depend on
-            fibre knowledge, chemistry, equipment selection, quoting, safety and customer trust.
-            CARSI is the education step before the purchase, the pitch or the acquisition.
-          </p>
-        </div>
-      </PageSection>
+      <PhotoSection scene="rug-wash">
+        <SectionHead title="Easy to start, harder to do well" size="md" />
+        <p className="mt-6 text-base leading-relaxed text-slate-600 md:text-lg">
+          Carpet cleaning can look like an easy-entry business, but professional results depend on
+          fibre knowledge, chemistry, equipment selection, quoting, safety and customer trust. CARSI
+          is the education step before the purchase, the pitch or the acquisition.
+        </p>
+      </PhotoSection>
 
       <PageSection
         id="starting-point"
@@ -133,11 +174,13 @@ export function StartSmartHub({ siteUrl }: { siteUrl: string }) {
         title="Where are you starting from?"
         lead="Starting from zero, adding carpet cleaning to a cleaning business, buying a business, or choosing equipment. Pick the guide that matches the decision in front of you."
       >
-        <LinkRows
+        <PhotoCards
+          columns={4}
           items={startSmartPages.map((page) => ({
             href: `${startSmartBasePath}/${page.slug}`,
             title: page.shortTitle,
-            body: page.directAnswer,
+            body: page.audience,
+            photo: getPageScene(guideScenes(page.slug).scene),
           }))}
         />
       </PageSection>
@@ -151,27 +194,25 @@ export function StartSmartHub({ siteUrl }: { siteUrl: string }) {
         <ReadinessCards />
       </PageSection>
 
-      <PageSection>
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-20">
-          <SectionHead title="Four rules before you spend" size="md" />
-          <ol className="border-t border-slate-300">
-            {startSmartReadinessRules.map((rule, index) => (
-              <li
-                key={rule}
-                className="grid grid-cols-[3rem_1fr] gap-5 border-b border-slate-300 py-6 text-base leading-relaxed text-slate-800 md:text-lg"
+      <PhotoSection scene="vehicle" side="left">
+        <SectionHead title="Four rules before you spend" size="md" />
+        <ol className="mt-8 border-t border-slate-300">
+          {startSmartReadinessRules.map((rule, index) => (
+            <li
+              key={rule}
+              className="grid grid-cols-[3rem_1fr] gap-5 border-b border-slate-300 py-6 text-base leading-relaxed text-slate-800 md:text-lg"
+            >
+              <span
+                className="font-[family-name:var(--font-display)] text-3xl leading-none font-semibold text-[#0f5fa8]"
+                aria-hidden
               >
-                <span
-                  className="font-[family-name:var(--font-display)] text-3xl leading-none font-semibold text-[#0f5fa8]"
-                  aria-hidden
-                >
-                  {index + 1}
-                </span>
-                {rule}
-              </li>
-            ))}
-          </ol>
-        </div>
-      </PageSection>
+                {index + 1}
+              </span>
+              {rule}
+            </li>
+          ))}
+        </ol>
+      </PhotoSection>
 
       <PageSection
         id="start-smart-lead-paths"
@@ -179,7 +220,7 @@ export function StartSmartHub({ siteUrl }: { siteUrl: string }) {
         title="Ready for the next step?"
         lead="Learn online at your own pace, get on the tools at a workshop, or ask CARSI for guidance."
       >
-        <LinkRows items={startSmartLeadPaths} />
+        <LeadPathCards items={startSmartLeadPaths} />
       </PageSection>
 
       <HomeFaqSection
@@ -198,6 +239,7 @@ export function StartSmartHub({ siteUrl }: { siteUrl: string }) {
 
       <PlatformContextualNext current={startSmartBasePath} />
       <HomeFinalCtaSection
+        scene="stone-floor"
         title="Learn it before you buy it"
         body="Start a course tonight and make the equipment decision with the knowledge behind it."
       />
@@ -214,6 +256,7 @@ export function StartSmartDetail({ page, siteUrl }: { page: StartSmartPage; site
   ];
   const relatedPages = startSmartPages.filter((item) => item.slug !== page.slug).slice(0, 4);
   const pageFaqs = getStartSmartPageFaqs(page);
+  const photos = guideScenes(page.slug);
 
   return (
     <>
@@ -221,6 +264,8 @@ export function StartSmartDetail({ page, siteUrl }: { page: StartSmartPage; site
       <FAQSchema questions={pageFaqs} />
 
       <PageHero
+        scene={photos.scene}
+        inset={photos.inset}
         title={page.title}
         lead={page.description}
         actions={
@@ -304,27 +349,25 @@ export function StartSmartDetail({ page, siteUrl }: { page: StartSmartPage; site
         </div>
       </PageSection>
 
-      <PageSection tone="blue">
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-20">
-          <SectionHead title="What to do next, in order" size="md" />
-          <ol className="border-t border-[#b9d3ee]">
-            {page.actionSteps.map((step, index) => (
-              <li
-                key={step}
-                className="grid grid-cols-[3rem_1fr] gap-5 border-b border-[#b9d3ee] py-6 text-base leading-relaxed text-slate-800 md:text-lg"
+      <PhotoSection tone="blue" scene={photos.steps} side="left">
+        <SectionHead title="What to do next, in order" size="md" />
+        <ol className="mt-8 border-t border-[#b9d3ee]">
+          {page.actionSteps.map((step, index) => (
+            <li
+              key={step}
+              className="grid grid-cols-[3rem_1fr] gap-5 border-b border-[#b9d3ee] py-6 text-base leading-relaxed text-slate-800 md:text-lg"
+            >
+              <span
+                className="font-[family-name:var(--font-display)] text-3xl leading-none font-semibold text-[#0f5fa8]"
+                aria-hidden
               >
-                <span
-                  className="font-[family-name:var(--font-display)] text-3xl leading-none font-semibold text-[#0f5fa8]"
-                  aria-hidden
-                >
-                  {index + 1}
-                </span>
-                {step}
-              </li>
-            ))}
-          </ol>
-        </div>
-      </PageSection>
+                {index + 1}
+              </span>
+              {step}
+            </li>
+          ))}
+        </ol>
+      </PhotoSection>
 
       <HomeFaqSection
         faqs={pageFaqs}
@@ -333,7 +376,7 @@ export function StartSmartDetail({ page, siteUrl }: { page: StartSmartPage; site
       />
 
       <PageSection tone="soft" title="Ways CARSI can help">
-        <LinkRows items={getStartSmartLeadPathsForPage(page.slug)} />
+        <LeadPathCards items={getStartSmartLeadPathsForPage(page.slug)} />
       </PageSection>
 
       <PageSection title="Where this guidance comes from" size="md">
@@ -341,16 +384,18 @@ export function StartSmartDetail({ page, siteUrl }: { page: StartSmartPage; site
       </PageSection>
 
       <PageSection tone="soft" title="Other Start Smart guides">
-        <LinkRows
+        <PhotoCards
+          columns={4}
           items={relatedPages.map((related) => ({
             href: `${startSmartBasePath}/${related.slug}`,
             title: related.shortTitle,
-            body: related.description,
+            photo: getPageScene(guideScenes(related.slug).scene),
           }))}
         />
       </PageSection>
 
       <HomeFinalCtaSection
+        scene="drying-office"
         title={page.cta.title}
         body={page.cta.body}
         primary={{ label: page.cta.label, href: page.cta.href }}

@@ -218,6 +218,8 @@ export default async function JobsPage({
 
       <CommunityHubShell
         current="/jobs"
+        scene="jobs"
+        inset="contents"
         title="Industry jobs"
         description="Jobs across Australian restoration, HVAC, flooring and indoor environment work, posted directly by employers with no recruitment fees. Posting is free, reviewed within 24 hours and listed for 30 days."
         actions={

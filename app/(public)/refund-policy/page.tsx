@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function RefundPolicyPage() {
   return (
-    <LegalDocumentShell title="Refund Policy" updated="18 August 2026">
+    <LegalDocumentShell scene="quoting" title="Refund Policy" updated="18 August 2026">
       <section>
         <h2 className={marketingLegalH2}>1. Your rights under the Australian Consumer Law</h2>
         <p>
@@ -76,8 +76,8 @@ export default function RefundPolicyPage() {
         <ul className="list-disc space-y-2 pl-6">
           <li>Unassigned seats are refundable in full within 30 days of purchase.</li>
           <li>
-            Seats that have been assigned to a learner follow the individual course rules in
-            section 2, assessed per learner.
+            Seats that have been assigned to a learner follow the individual course rules in section
+            2, assessed per learner.
           </li>
           <li>
             If your team size changes, contact us before requesting a refund — transferring a seat
@@ -122,8 +122,8 @@ export default function RefundPolicyPage() {
           <li>We acknowledge refund requests within 2 business days.</li>
           <li>Approved refunds are returned to the original payment method.</li>
           <li>
-            Your bank or card issuer usually takes a further 5 to 10 business days to show the
-            money in your account.
+            Your bank or card issuer usually takes a further 5 to 10 business days to show the money
+            in your account.
           </li>
         </ul>
         <p>

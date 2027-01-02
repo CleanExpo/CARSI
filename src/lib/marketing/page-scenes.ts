@@ -153,8 +153,8 @@ const PAGE_SCENES = {
     alt: 'Cleaners working through a commercial kitchen',
   },
   'industry:government-defence': {
-    src: '/images/courses/intro-large-loss-drying.webp',
-    alt: 'Rows of large drying units staged in a warehouse',
+    src: '/images/courses/intro-applied-structural-drying.webp',
+    alt: 'Air movers and dehumidifiers drying a large stripped floor',
   },
   'industry:gyms-fitness': {
     src: '/images/courses/gym-cleaning.webp',
@@ -233,11 +233,124 @@ const PAGE_SCENES = {
     src: '/images/courses/carpet-cleaning-basics.webp',
     alt: 'Technician cleaning commercial carpet in a city office',
   },
+  // Shared photos, used beside text and in cards on more than one page.
+  'office-plans': {
+    src: '/images/courses/starting-a-business.webp',
+    alt: 'Person writing plans at a wooden desk with a laptop open',
+  },
+  'carpet-office': {
+    src: '/images/courses/intro-carpet-cleaning-drying.webp',
+    alt: 'Technician cleaning carpet in a bright office',
+    focus: '88% 50%',
+  },
+  'rug-wash': {
+    src: '/images/courses/rug-cleaning.webp',
+    alt: 'Technician washing a patterned rug on a workshop floor',
+  },
+  upholstery: {
+    src: '/images/courses/upholstery-cleaning.webp',
+    alt: 'Cleaner extracting upholstery in a hotel lounge',
+    focus: '50% 14%',
+  },
+  'timber-floor': {
+    src: '/images/courses/timber-floor-restoration.webp',
+    alt: 'Hand holding a moisture meter to a worn timber floor',
+  },
+  'stone-floor': {
+    src: '/images/courses/stone-tile-cleaning.webp',
+    alt: 'Cleaner polishing a stone floor beside tall windows',
+  },
+  'hard-floor': {
+    src: '/images/courses/hard-floor-cleaning.webp',
+    alt: 'Cleaner running a floor scrubber through a building lobby',
+    focus: '50% 14%',
+  },
+  vehicle: {
+    src: '/images/courses/vehicle-detailing.webp',
+    alt: 'Technician cleaning the inside of a car in a garage',
+  },
+  leather: {
+    src: '/images/courses/leather-cleaning.webp',
+    alt: 'Cleaners working in a bright living room',
+  },
+  'crew-plan': {
+    src: '/images/courses/hoarding-cleanup.webp',
+    alt: 'Crew standing in a cluttered living room going over a plan',
+    focus: '50% 20%',
+  },
+  contents: {
+    src: '/images/courses/contents-restoration.webp',
+    alt: 'Crew sorting and boxing household contents',
+    focus: '50% 20%',
+  },
+  'flood-crew': {
+    src: '/images/courses/flood-restoration.webp',
+    alt: 'Crew clearing flood water and mud from a house',
+  },
+  'fire-check': {
+    src: '/images/courses/fire-damage-assessment.webp',
+    alt: 'Assessor in a hard hat inspecting a burnt-out house',
+  },
+  thermal: {
+    src: '/images/courses/intro-infrared-thermography.webp',
+    alt: 'Gloved hand pointing a thermal camera at a wall',
+  },
+  'slab-test': {
+    src: '/images/courses/concrete-moisture-testing.webp',
+    alt: 'Technician kneeling to test a concrete slab',
+  },
+  'moisture-map': {
+    src: '/images/courses/intro-digital-moisture-mapping.webp',
+    alt: 'Technician holding a tablet that shows a moisture map',
+  },
+  'drying-office': {
+    src: '/images/courses/intro-drying-techniques.webp',
+    alt: 'Technician setting out air movers in a stripped office',
+  },
+  subfloor: {
+    src: '/images/courses/subfloor-drying.webp',
+    alt: 'Drying hoses run into an open subfloor',
+  },
+  'tower-glass': {
+    src: '/images/courses/glass-cleaning.webp',
+    alt: 'Rope access cleaners on a glass tower',
+  },
+  'city-windows': {
+    src: '/images/courses/window-cleaning.webp',
+    alt: 'Window cleaner working on a city tower',
+  },
+  'laptop-desk': {
+    src: '/images/courses/marketing-course.webp',
+    alt: 'Laptop and phone showing charts on a desk at dusk',
+  },
+  quoting: {
+    src: '/images/courses/pricing-quoting.webp',
+    alt: 'Calculator, paperwork and a tablet on a desk',
+  },
+  presenter: {
+    src: '/images/courses/communication-skills.webp',
+    alt: 'Crew in a training room listening to a presenter',
+  },
+  supervisor: {
+    src: '/images/courses/intro-project-management.webp',
+    alt: 'Supervisor in a hard hat planning a job on a tablet',
+  },
+  documents: {
+    src: '/images/courses/document-drying.webp',
+    alt: 'Wet documents laid out beside drying equipment',
+  },
+  clinic: {
+    src: '/images/courses/healthcare-cleaning.webp',
+    alt: 'Cleaners in protective clothing working in a hospital room',
+  },
 } as const satisfies Record<string, PageScene>;
 
 export type PageSceneKey = keyof typeof PAGE_SCENES;
 
-export const PAGE_SCENE_LIST = Object.entries(PAGE_SCENES).map(([key, scene]) => ({ key, ...scene }));
+export const PAGE_SCENE_LIST = Object.entries(PAGE_SCENES).map(([key, scene]) => ({
+  key,
+  ...scene,
+}));
 
 export function getPageScene(key: PageSceneKey): PageScene {
   return PAGE_SCENES[key];
@@ -253,4 +366,42 @@ export function getIndustryScene(slug: string): PageScene | null {
 export function roleGuideSceneKey(slug: string): PageSceneKey {
   const key = `role:${slug}`;
   return key in PAGE_SCENES ? (key as PageSceneKey) : 'team';
+}
+
+/** Photo for a card that links to another public page, so the card shows what is behind it. */
+const SCENE_BY_HREF: Record<string, PageSceneKey> = {
+  '/about': 'about',
+  '/authority': 'thermal',
+  '/calendar': 'presenter',
+  '/ccw-training': 'office-plans',
+  '/contact': 'office-plans',
+  '/courses': 'drying-office',
+  '/events/ccw-roadshow': 'van',
+  '/for': 'supervisor',
+  '/ideas': 'crew-plan',
+  '/iicrc-cec-courses': 'slab-test',
+  '/industries': 'tower-glass',
+  '/jobs': 'jobs',
+  '/news': 'news',
+  '/pathways': 'whole-job',
+  '/podcast': 'van',
+  '/pricing': 'quoting',
+  '/registrant-hub': 'documents',
+  '/research': 'moisture-map',
+  '/resources': 'resources',
+  '/restoration-training-cost-australia': 'quoting',
+  '/start-carpet-cleaning-business': 'carpet-office',
+  '/submit': 'submit',
+  '/testimonials': 'flood-crew',
+  '/workshops/carpet-cleaning': 'rug-wash',
+  '/youtube': 'youtube',
+};
+
+export function sceneForHref(href: string): PageScene {
+  const path = href.split(/[?#]/)[0];
+  const industry = path.match(/^\/industries\/([^/]+)$/);
+  return (
+    (industry ? getIndustryScene(industry[1]) : null) ??
+    getPageScene(SCENE_BY_HREF[path] ?? 'field')
+  );
 }

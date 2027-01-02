@@ -23,6 +23,7 @@ export function IndustryCTA({
 }: IndustryCTAProps) {
   return (
     <HomeFinalCtaSection
+      scene="team"
       title={price.startsWith('$') ? `${title}, ${price}` : `${title} ${price}`}
       body={description}
       primary={{ label: ctaText, href: ctaHref }}

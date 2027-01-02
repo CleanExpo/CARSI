@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 
 import { ContactForm, type ContactLeadContext } from '@/components/contact/ContactForm';
 import { PageHero } from '@/components/marketing/page/PageHero';
+import { PhotoCards } from '@/components/marketing/page/PagePhoto';
+import { sceneForHref } from '@/lib/marketing/page-scenes';
 import { PageSection, PANEL_TITLE, PANEL_WHITE } from '@/components/marketing/page/PageSection';
 import { CARSI_SOCIAL_PROFILES } from '@/lib/brand/social-profiles';
 import { resolveCcwInterestPageUrl } from '@/lib/marketing/ccw-roadshow';
@@ -106,6 +108,8 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
   return (
     <>
       <PageHero
+        scene="office-plans"
+        inset="van"
         title={isDirectoryNotify ? 'Join the launch list' : 'Contact CARSI'}
         lead={
           isDirectoryNotify
@@ -184,6 +188,24 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
             </div>
           </div>
         </div>
+      </PageSection>
+
+      <PageSection title="You might find it here first">
+        <PhotoCards
+          items={[
+            { href: '/courses', title: 'Courses', body: 'What each one covers and what it costs.' },
+            {
+              href: '/pricing',
+              title: 'Pricing',
+              body: 'Single courses, membership and team seats.',
+            },
+            {
+              href: '/industries',
+              title: 'Industries',
+              body: 'Training for the sites your crew works on.',
+            },
+          ].map((item) => ({ ...item, photo: sceneForHref(item.href) }))}
+        />
       </PageSection>
     </>
   );
