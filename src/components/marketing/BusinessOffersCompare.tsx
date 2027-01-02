@@ -2,7 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
 import type { BusinessOffer, BusinessOfferId } from '@/lib/marketing/business-offers';
-import { marketingPanel, marketingTextMuted, marketingTextStrong } from '@/lib/marketing/marketing-ui';
+import { PageSection, PANEL_WHITE } from '@/components/marketing/page/PageSection';
 
 /**
  * "Which one is right for you?" — the three CARSI business offers side by side, shown on each of
@@ -13,66 +13,61 @@ import { marketingPanel, marketingTextMuted, marketingTextStrong } from '@/lib/m
 export function BusinessOffersCompare({
   offers,
   currentId,
-  className = '',
 }: {
   offers: BusinessOffer[];
   currentId: BusinessOfferId;
-  className?: string;
 }) {
   return (
-    <section aria-labelledby="business-offers-compare-heading" className={className}>
-      <h2
-        id="business-offers-compare-heading"
-        className={`text-xl font-semibold tracking-tight ${marketingTextStrong}`}
-      >
-        Which one is right for you?
-      </h2>
-      <p className={`mt-2 max-w-2xl text-sm leading-relaxed ${marketingTextMuted}`}>
-        CARSI runs three separate business programs. Compare what each costs and how often you pay
-        before you book.
-      </p>
-      <ul className="mt-6 grid gap-4 md:grid-cols-3">
+    <PageSection
+      tone="blue"
+      headingId="business-offers-compare-heading"
+      title="Which one is right for you?"
+      lead="CARSI runs three separate business programs. Compare what each costs and how often you pay before you book."
+      size="md"
+    >
+      <ul className="grid gap-5 lg:grid-cols-3">
         {offers.map((offer) => {
           const isCurrent = offer.id === currentId;
           return (
             <li
               key={offer.id}
               aria-current={isCurrent ? 'page' : undefined}
-              className={`flex flex-col p-5 ${marketingPanel} ${
-                isCurrent ? 'ring-2 ring-[#2490ed]/60' : ''
-              }`}
+              className={`flex flex-col ${PANEL_WHITE} ${isCurrent ? 'ring-2 ring-[#146fc2]' : ''}`}
             >
-              {isCurrent ? (
-                <p className="text-[11px] font-semibold tracking-wide text-[#146fc2] uppercase">
-                  You are here
-                </p>
-              ) : null}
-              <h3 className={`mt-1 text-base font-semibold ${marketingTextStrong}`}>{offer.name}</h3>
-              <p className={`mt-3 text-lg font-bold ${marketingTextStrong}`}>{offer.priceLabel}</p>
-              <p className="mt-1 text-sm font-medium text-[#a85500]">{offer.cadence}</p>
-              <dl className={`mt-4 space-y-2 text-sm leading-relaxed ${marketingTextMuted}`}>
+              <h3 className="text-lg font-semibold text-slate-950">{offer.name}</h3>
+              <p className="mt-5 font-[family-name:var(--font-display)] text-3xl leading-tight font-semibold tracking-[-0.02em] text-slate-950">
+                {offer.priceLabel}
+              </p>
+              <p className="mt-1 text-[15px] font-semibold text-[#146fc2]">{offer.cadence}</p>
+              <dl className="mt-6 space-y-4 border-t border-slate-200 pt-6 text-[15px] leading-relaxed text-slate-600">
                 <div>
                   <dt className="sr-only">Format</dt>
                   <dd>{offer.format}</dd>
                 </div>
                 <div>
-                  <dt className={`font-medium ${marketingTextStrong}`}>Best for</dt>
+                  <dt className="font-semibold text-slate-950">Best for</dt>
                   <dd>{offer.bestFor}</dd>
                 </div>
               </dl>
-              {isCurrent ? null : (
-                <Link
-                  href={offer.href}
-                  className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-[#146fc2] hover:underline"
-                >
-                  See {offer.name}
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-                </Link>
-              )}
+              <div className="mt-auto pt-6">
+                {isCurrent ? (
+                  <p className="inline-flex min-h-11 items-center font-semibold text-slate-600">
+                    You are on this page
+                  </p>
+                ) : (
+                  <Link
+                    href={offer.href}
+                    className="inline-flex min-h-11 items-center gap-2 font-semibold text-[#146fc2] underline-offset-4 hover:underline"
+                  >
+                    See {offer.name}
+                    <ArrowRight className="h-4 w-4" aria-hidden />
+                  </Link>
+                )}
+              </div>
             </li>
           );
         })}
       </ul>
-    </section>
+    </PageSection>
   );
 }

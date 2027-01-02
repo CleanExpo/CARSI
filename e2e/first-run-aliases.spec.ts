@@ -41,7 +41,7 @@ test.describe('public first-run aliases', () => {
 
     await page.goto('/onboarding');
     await expect(page).toHaveURL(/\/pathways$/);
-    await expect(page.getByRole('heading', { name: 'A structured path, not a pile of courses' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Find your restoration training pathway' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Courses', exact: true }).first()).toBeVisible();
     await page.reload();
     await expect(page).toHaveURL(/\/pathways$/);

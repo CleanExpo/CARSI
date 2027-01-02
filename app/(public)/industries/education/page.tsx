@@ -63,7 +63,7 @@ const whyCards = [
     title: 'Parent Council Confidence',
     description:
       'Verifiable CARSI credentials document completed training for school board reporting.',
-    color: '#ed9d24',
+    color: '#2490ed',
   },
 ];
 
@@ -75,6 +75,7 @@ export default async function EducationIndustryPage() {
   return (
     <IndustryPageLayout>
       <IndustryHero
+        scene="industry:education"
         icon={GraduationCap}
         industryName="Education"
         accentColor={ACCENT_COLOR}

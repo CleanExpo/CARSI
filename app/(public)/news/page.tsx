@@ -4,12 +4,7 @@ import {
   COMMUNITY_CARD_CLASS,
   CommunityHubShell,
 } from '@/components/marketing/hub/CommunityHubShell';
-import {
-  HubCategoryPills,
-  HubEmptyState,
-  HubPlaceholderCard,
-  HubSectionLabel,
-} from '@/components/marketing/hub/HubUi';
+import { HubCategoryPills, HubEmptyState, HubSectionLabel } from '@/components/marketing/hub/HubUi';
 import { BreadcrumbSchema, NewsArticleSchema } from '@/components/seo';
 import { getBackendOrigin, getPublicSiteUrl } from '@/lib/env/public-url';
 import { OG_IMAGES } from '@/lib/seo/og-image';
@@ -130,20 +125,20 @@ function NewsCard({ article }: { article: NewsArticle }) {
       href={article.source_url}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group flex flex-col gap-3 ${COMMUNITY_CARD_CLASS}`}
+      className={`gap-3 ${COMMUNITY_CARD_CLASS}`}
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           {article.is_featured && (
-            <span className="inline-flex items-center rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
+            <span className="inline-flex items-center rounded-full bg-[#e6f0fb] px-3 py-1 text-sm font-semibold text-[#0f5fa8]">
               Featured
             </span>
           )}
           {article.source_name && (
-            <span className="text-xs text-slate-400">{article.source_name}</span>
+            <span className="text-sm text-slate-600">{article.source_name}</span>
           )}
         </div>
-        <span className="text-xs text-slate-400">{timeAgo(article.published_at)}</span>
+        <span className="text-sm text-slate-600">{timeAgo(article.published_at)}</span>
       </div>
 
       {article.image_url && (
@@ -157,36 +152,29 @@ function NewsCard({ article }: { article: NewsArticle }) {
         </div>
       )}
 
-      <h2
-        className="text-base leading-snug font-semibold text-slate-950 transition-colors group-hover:text-[#146fc2]"
-      >
+      <h2 className="font-[family-name:var(--font-display)] text-xl leading-snug font-semibold tracking-[-0.01em] text-slate-950 transition-colors group-hover:text-[#146fc2]">
         {title}
       </h2>
 
       {article.ai_summary && (
-        <p className="line-clamp-3 text-sm leading-relaxed text-slate-500">
+        <p className="line-clamp-3 text-[15px] leading-relaxed text-slate-600">
           {article.ai_summary}
         </p>
       )}
 
       {article.ai_tags.length > 0 && (
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-x-3 gap-y-1">
           {article.ai_tags.slice(0, 4).map((tag) => (
-            <span
-              key={tag}
-              className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] text-slate-500"
-            >
+            <span key={tag} className="text-sm text-slate-600">
               #{tag}
             </span>
           ))}
         </div>
       )}
 
-      <div className="mt-auto flex items-center justify-between text-xs text-slate-400">
+      <div className="mt-auto flex items-center justify-between text-sm text-slate-600">
         <span>{article.author ? `By ${article.author}` : ''}</span>
-        <span className="text-[#146fc2]/70 transition-colors group-hover:text-[#146fc2] dark:text-[#7ec5ff]/70 dark:group-hover:text-[#7ec5ff]">
-          Read article ↗
-        </span>
+        <span className="font-semibold text-[#146fc2]">Read article ↗</span>
       </div>
     </a>
   );
@@ -199,8 +187,6 @@ export default async function NewsPage({
 }) {
   const { category } = await searchParams;
   const { data: articles, total, last_updated } = await getNews(category);
-
-  const placeholderCount = articles.length === 0 ? 3 : 0;
 
   const featuredArticles = articles.filter((a) => a.is_featured);
   const regularArticles = articles.filter((a) => !a.is_featured);
@@ -230,25 +216,31 @@ export default async function NewsPage({
       ))}
 
       <CommunityHubShell
-        eyebrow="Community & resources"
-        title="Industry News"
-        description="AI-curated news from trade publications — restoration, HVAC, flooring, indoor air quality, and the broader Australian construction industry."
-        stats={[
-          { value: total > 0 ? String(total) : 'Live', label: 'Articles' },
-          {
-            value: last_updated
-              ? isToday(last_updated)
-                ? 'Today'
-                : new Date(last_updated).toLocaleDateString('en-AU', {
-                    day: 'numeric',
-                    month: 'short',
-                  })
-              : '—',
-            label: 'Last update',
-          },
-          { value: 'AU', label: 'Trade press' },
-          { value: '24/7', label: 'Feed' },
-        ]}
+        current="/news"
+        scene="news"
+        inset="van"
+        title="Industry news"
+        description="News from trade publications, covering restoration, HVAC, flooring, indoor air quality and the wider Australian construction industry."
+        stats={
+          total > 0
+            ? [
+                { value: String(total), label: 'Articles' },
+                ...(last_updated
+                  ? [
+                      {
+                        value: isToday(last_updated)
+                          ? 'Today'
+                          : new Date(last_updated).toLocaleDateString('en-AU', {
+                              day: 'numeric',
+                              month: 'short',
+                            }),
+                        label: 'Last update',
+                      },
+                    ]
+                  : []),
+              ]
+            : undefined
+        }
       >
         <div className="mb-10">
           <HubCategoryPills basePath="/news" categories={CATEGORIES} activeCategory={category} />
@@ -265,29 +257,29 @@ export default async function NewsPage({
           </section>
         ) : null}
 
-        {articles.length === 0 && placeholderCount === 0 ? (
-          <HubEmptyState>
+        {articles.length === 0 ? (
+          <HubEmptyState
+            title={category ? `Nothing in ${category} yet` : 'No articles to show right now'}
+            action={
+              category
+                ? { href: '/news', label: 'See all news' }
+                : { href: '/submit/news_source', label: 'Suggest a news source' }
+            }
+          >
             {category
-              ? `No news in "${category}" yet — the RSS pipeline will populate this shortly.`
-              : 'News articles are being ingested. Check back soon.'}
+              ? 'Try another category, or look through everything we have listed.'
+              : 'New stories appear here as trade publications release them. If there is a publication we should follow, tell us.'}
           </HubEmptyState>
         ) : (
           <>
-            {(regularArticles.length > 0 || !category) && (
-              <>
-                {featuredArticles.length > 0 && !category ? (
-                  <HubSectionLabel>Latest</HubSectionLabel>
-                ) : null}
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                  {(category ? articles : regularArticles).map((article) => (
-                    <NewsCard key={article.id} article={article} />
-                  ))}
-                  {Array.from({ length: placeholderCount }, (_, i) => (
-                    <HubPlaceholderCard key={`placeholder-${i}`} message="News articles loading..." />
-                  ))}
-                </div>
-              </>
-            )}
+            {featuredArticles.length > 0 && !category ? (
+              <HubSectionLabel>Latest</HubSectionLabel>
+            ) : null}
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {(category ? articles : regularArticles).map((article) => (
+                <NewsCard key={article.id} article={article} />
+              ))}
+            </div>
           </>
         )}
       </CommunityHubShell>

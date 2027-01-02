@@ -124,7 +124,7 @@ const whyCards = [
     title: 'Mould and indoor air quality',
     description:
       'Immunocompromised patients raise the stakes on containment and handover. Train on airborne spread, monitoring and clean-air close-out.',
-    color: '#ed9d24',
+    color: '#2490ed',
   },
 ];
 
@@ -133,6 +133,7 @@ export default async function HealthcareIndustryPage() {
     <IndustryPageLayout>
       <FAQSchema questions={faqs} />
       <IndustryHero
+        scene="industry:healthcare"
         icon={Stethoscope}
         industryName="Healthcare Industry"
         accentColor={ACCENT_COLOR}
@@ -152,7 +153,6 @@ export default async function HealthcareIndustryPage() {
       />
 
       <IndustrySearchTopics
-        eyebrow="What crews search"
         title="Four hospital-site problems, four live courses"
         body="Start with these introductions for common hospital-site tasks. Where the IICRC has approved a course, its CEC hours are shown on the course page. They supplement, but do not replace, facility induction, infection-control policy or role-specific competency assessment."
         topics={healthcareSearchTopics}

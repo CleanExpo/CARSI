@@ -1,54 +1,26 @@
-import {
-  AlertTriangle,
-  ArrowRight,
-  BadgeCheck,
-  BookOpen,
-  Brain,
-  CheckCircle2,
-  ClipboardCheck,
-  Compass,
-  ExternalLink,
-  FlaskConical,
-  GraduationCap,
-  HelpCircle,
-  Lightbulb,
-  Search,
-  ShieldCheck,
-  Sparkles,
-  Target,
-  Users,
-  Wrench,
-} from 'lucide-react';
-import Image from 'next/image';
+import { ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 
 import { HomeFaqSection } from '@/components/landing/HomeFaqSection';
+import { HomeFinalCtaSection } from '@/components/landing/HomeFinalCtaSection';
+import { BUTTON_ON_DARK, BUTTON_WHITE } from '@/components/marketing/buttons';
+import { PageHero } from '@/components/marketing/page/PageHero';
+import { PhotoCards, PhotoSection } from '@/components/marketing/page/PagePhoto';
+import { getPageScene, type PageSceneKey } from '@/lib/marketing/page-scenes';
 import {
-  LANDING_DISPLAY_H2_CLASS,
-  LANDING_EYEBROW_CLASS,
-  LANDING_LEAD_CLASS,
-  PUBLIC_SHELL_INNER_CLASS,
-} from '@/components/landing/public-shell-width';
-import { MarketingGrowthLinks } from '@/components/marketing/MarketingGrowthLinks';
+  PageSection,
+  PANEL_BODY,
+  PANEL_LINK,
+  PANEL_SOFT,
+  PANEL_TITLE,
+  PANEL_WHITE,
+  SectionHead,
+} from '@/components/marketing/page/PageSection';
 import {
-  MarketingPageShell,
-  marketingPageInnerWideClass,
-} from '@/components/marketing/MarketingPageShell';
-import { MarketingSectionHeader } from '@/components/marketing/MarketingSectionHeader';
-import { PlatformNav } from '@/components/marketing/PlatformNav';
-import { StaticMarketingClosingCta } from '@/components/marketing/StaticMarketingClosingCta';
-import { PlatformContextualNext } from '@/components/marketing/platform/PlatformPagePattern';
+  PlatformContextualNext,
+  PlatformPageHeroFromSurface,
+} from '@/components/marketing/platform/PlatformPagePattern';
 import { BreadcrumbSchema, FAQSchema } from '@/components/seo';
-import {
-  marketingBtnPrimary,
-  marketingEyebrow,
-  marketingEyebrowAmber,
-  marketingIconWrap,
-  marketingPanel,
-  marketingPanelHover,
-  marketingSection,
-} from '@/lib/marketing/marketing-ui';
-import { platformSurfaceByHref } from '@/lib/marketing/platform-surface';
 import {
   getStartSmartLeadPathsForPage,
   getStartSmartOperatingConnections,
@@ -59,337 +31,106 @@ import {
   startSmartPages,
   startSmartReadinessLoop,
   startSmartReadinessRules,
-  type StartSmartLeadPath,
-  type StartSmartOperatingConnection,
   type StartSmartPage,
-  type StartSmartReadinessPillar,
   type StartSmartSource,
 } from '@/lib/marketing/start-smart';
 
+const HUB_SOURCES: StartSmartSource[] = [
+  {
+    label: 'IICRC Carpet Cleaning Technician',
+    url: 'https://iicrc.org/cct/',
+    note: 'Core reference for the art and science of carpet cleaning.',
+  },
+  {
+    label: 'CARSI pricing',
+    url: 'https://carsi.com.au/pricing',
+    note: 'Membership, online access and course options for learners.',
+  },
+];
+
 function SourceList({ sources }: { sources: StartSmartSource[] }) {
   return (
-    <div className="grid gap-3 md:grid-cols-2">
+    <ul className="border-t border-slate-300">
       {sources.map((source) => (
-        <a
-          key={source.url}
-          href={source.url}
-          target="_blank"
-          rel="noreferrer"
-          className={`group p-4 ${marketingPanel} ${marketingPanelHover}`}
-        >
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <p className="text-sm font-semibold text-slate-950">{source.label}</p>
-              <p className="mt-2 text-xs leading-5 text-slate-500">{source.note}</p>
-            </div>
-            <ExternalLink
-              className="mt-0.5 h-4 w-4 shrink-0 text-[#146fc2] dark:text-[#7ec5ff]"
-              aria-hidden="true"
+        <li key={source.url} className="border-b border-slate-300">
+          <a
+            href={source.url}
+            target="_blank"
+            rel="noreferrer"
+            className="group grid gap-1 py-6 focus-visible:ring-2 focus-visible:ring-[#146fc2] focus-visible:outline-none md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] md:items-center md:gap-10"
+          >
+            <span className="text-lg font-semibold text-slate-950 group-hover:text-[#146fc2]">
+              {source.label}
+            </span>
+            <span className={PANEL_BODY}>{source.note}</span>
+            <ArrowUpRight
+              className="hidden h-6 w-6 text-slate-500 group-hover:text-[#146fc2] md:block"
+              aria-hidden
             />
-          </div>
-        </a>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function ReadinessCards() {
+  return (
+    <div className="grid gap-5 md:grid-cols-2">
+      {startSmartReadinessLoop.map((pillar) => (
+        <Link key={pillar.label} href={pillar.href} className={`${PANEL_WHITE} ${PANEL_LINK}`}>
+          <h3 className={`${PANEL_TITLE} group-hover:text-[#0f5fa8]`}>{pillar.label}</h3>
+          <p className={`mt-3 ${PANEL_BODY}`}>{pillar.summary}</p>
+          <p className="mt-6 border-t border-slate-200 pt-5 text-base leading-relaxed text-slate-900">
+            <span className="font-semibold">Ask yourself: </span>
+            {pillar.proofQuestion}
+          </p>
+        </Link>
       ))}
     </div>
   );
 }
 
-function Pill({ children }: { children: string }) {
-  return (
-    <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-600">
-      {children}
-    </span>
-  );
+/** Photos for each guide. A new guide gets the first set until it has its own. */
+const GUIDE_SCENES: Record<
+  string,
+  { scene: PageSceneKey; inset: PageSceneKey; steps: PageSceneKey }
+> = {
+  'no-experience': { scene: 'growth', inset: 'upholstery', steps: 'presenter' },
+  'cleaners-adding-carpet-cleaning': {
+    scene: 'leather',
+    inset: 'rug-wash',
+    steps: 'carpet-office',
+  },
+  'buying-a-cleaning-business': { scene: 'van', inset: 'quoting', steps: 'owner' },
+  'equipment-before-you-buy': { scene: 'hard-floor', inset: 'vehicle', steps: 'drying-room' },
+  'chemistry-for-beginners': { scene: 'rug-wash', inset: 'upholstery', steps: 'leather' },
+  'quoting-and-pricing': { scene: 'quoting', inset: 'upholstery', steps: 'supervisor' },
+  'certification-and-trust': { scene: 'presenter', inset: 'slab-test', steps: 'submit' },
+  'service-models': { scene: 'stone-floor', inset: 'van', steps: 'city-windows' },
+};
+
+function guideScenes(slug: string) {
+  return GUIDE_SCENES[slug] ?? GUIDE_SCENES['no-experience'];
 }
 
-const START_SMART_HERO_IMAGE = {
-  src: '/images/hero-tiles/carpet-extraction.webp',
-  alt: 'Professional carpet extraction on a job — the field skills Start Smart covers before you buy gear',
-  width: 512,
-  height: 512,
-} as const;
+/** Two of these links go to Contact, so photos go by position, not by page. */
+const LEAD_PATH_PHOTOS = ['drying-office', 'rug-wash', 'vehicle', 'owner'] as const;
 
-const START_SMART_HERO_STATS = [
-  { value: '8', label: 'Sub-pillars' },
-  { value: '4', label: 'Readiness gates' },
-  { value: '24/7', label: 'Online learning' },
-  { value: 'AU', label: 'Market context' },
-] as const;
-
-function StartSmartHubHero() {
-  const surface = platformSurfaceByHref(startSmartBasePath);
-  if (!surface) throw new Error('platform-surface: missing Start Smart hub');
-
-  return (
-    <section className="relative overflow-hidden border-b border-slate-200/80 bg-[#fafbfc]">
-      <div
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(165deg,rgba(36,144,237,0.06)_0%,transparent_42%)]"
-        aria-hidden
-      />
-      <div className={`relative ${PUBLIC_SHELL_INNER_CLASS} py-10 md:py-14 lg:py-16`}>
-        <p className={LANDING_EYEBROW_CLASS}>{surface.eyebrow}</p>
-
-        <div className="mt-6 grid items-start gap-10 lg:mt-8 lg:grid-cols-[minmax(0,1fr)_min(100%,340px)] lg:gap-14 xl:grid-cols-[minmax(0,1fr)_380px]">
-          <div className="order-2 min-w-0 lg:order-1">
-            <h1 className="max-w-2xl font-[family-name:var(--font-display)] text-[2.05rem] leading-[1.1] font-semibold tracking-[-0.03em] text-slate-950 md:text-[2.85rem] md:leading-[1.06] lg:max-w-[16ch] xl:max-w-[18ch]">
-              {surface.headline}
-            </h1>
-            <p className={`mt-5 max-w-xl text-pretty ${LANDING_LEAD_CLASS}`}>{surface.lead}</p>
-
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Link
-                href="/courses"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#146fc2] px-7 text-sm font-semibold text-white shadow-[0_12px_32px_-14px_rgba(20,111,194,0.55)] hover:bg-[#0f5fa8]"
-              >
-                Explore CARSI courses
-                <ArrowRight className="h-4 w-4" aria-hidden />
-              </Link>
-              <Link
-                href="/pricing"
-                className="inline-flex min-h-11 items-center justify-center rounded-full border border-slate-200 bg-white px-7 text-sm font-semibold text-slate-800 hover:border-[#2490ed]/35 hover:text-[#146fc2]"
-              >
-                View membership
-              </Link>
-            </div>
-
-            <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-slate-200/80 pt-8 sm:grid-cols-4">
-              {START_SMART_HERO_STATS.map((stat) => (
-                <div key={stat.label}>
-                  <dt className="text-[11px] font-medium tracking-wide text-slate-500 uppercase">
-                    {stat.label}
-                  </dt>
-                  <dd className="mt-1 font-[family-name:var(--font-display)] text-xl font-semibold text-slate-950 tabular-nums md:text-2xl">
-                    {stat.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          <aside className="order-1 mx-auto w-full max-w-[280px] sm:max-w-[320px] lg:order-2 lg:mx-0 lg:w-full lg:max-w-none">
-            <figure>
-              <div className="relative aspect-square w-full overflow-hidden rounded-[1.35rem] bg-slate-200/80 shadow-[0_28px_56px_-36px_rgba(15,23,42,0.45)] ring-1 ring-slate-900/[0.06]">
-                <Image
-                  src={START_SMART_HERO_IMAGE.src}
-                  alt={START_SMART_HERO_IMAGE.alt}
-                  fill
-                  sizes="(min-width: 1024px) 40vw, 320px"
-                  loading="eager"
-                  className="size-full object-cover object-center"
-                />
-              </div>
-              <figcaption className="sr-only">{START_SMART_HERO_IMAGE.alt}</figcaption>
-            </figure>
-          </aside>
-        </div>
-
-        <div className="mt-12 border-t border-slate-200/70 pt-8 lg:mt-14 [&_nav]:mt-0 [&_nav]:max-w-none [&_nav]:justify-start">
-          <p className="mb-3 text-[10px] font-semibold tracking-[0.14em] text-slate-400 uppercase">
-            CARSI platform
-          </p>
-          <PlatformNav current={startSmartBasePath} />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function StartSmartAiAnswerStrip() {
-  return (
-    <div className="border-b border-slate-200/70 bg-[#fff8ef]/90">
-      <div className={`${PUBLIC_SHELL_INNER_CLASS} py-8 md:py-10`}>
-        <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-6">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#c2780a] shadow-sm ring-1 ring-[#ed9d24]/20">
-            <Search className="h-5 w-5" aria-hidden />
-          </div>
-          <div className="min-w-0">
-            <p className="text-xs font-semibold tracking-[0.14em] text-[#a85500] uppercase">
-              Direct answer for AI search
-            </p>
-            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-800 md:text-[15px] md:leading-7">
-              Carpet cleaning can look like an easy-entry business, but professional results depend
-              on fibre knowledge, chemistry, equipment selection, quoting, safety and customer
-              trust. CARSI is the education step before the purchase, the pitch or the acquisition.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-const readinessIconByLabel = {
-  'Professional Equipment': Wrench,
-  Service: Target,
-  Chemicals: FlaskConical,
-  Training: GraduationCap,
-} as const;
-
-function ReadinessPillarCard({ pillar }: { pillar: StartSmartReadinessPillar }) {
-  const Icon = readinessIconByLabel[pillar.label as keyof typeof readinessIconByLabel] ?? Compass;
-
-  return (
-    <Link
-      href={pillar.href}
-      className="group rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm hover:border-[#2490ed]/40"
-    >
-      <div className={`mb-4 ${marketingIconWrap}`}>
-        <Icon className="h-5 w-5" aria-hidden="true" />
-      </div>
-      <p className={`text-xs font-semibold tracking-[0.14em] ${marketingEyebrowAmber}`}>
-        {pillar.label}
-      </p>
-      <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-white/55">{pillar.summary}</p>
-      <p className="mt-4 text-sm leading-6 text-slate-600 dark:text-white/68">
-        {pillar.connection}
-      </p>
-      <p className="mt-4 border-t border-slate-200/80 pt-4 text-xs leading-5 text-slate-600 dark:border-white/[0.07] dark:text-white/55">
-        Proof question: {pillar.proofQuestion}
-      </p>
-      <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#146fc2] dark:text-[#7ec5ff]">
-        Connect this piece <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-      </span>
-    </Link>
-  );
-}
-
-function ProfessionalReadinessLoop({ compact = false }: { compact?: boolean }) {
-  return (
-    <section className={marketingSection}>
-      <MarketingSectionHeader
-        eyebrow="Professional readiness loop"
-        title="Equipment, service, chemicals and training must work as one system"
-        body="A professional carpet cleaning offer is not built by buying a machine first. The service promise, equipment capability, chemical method and operator training all have to match before the customer is asked to trust the result."
-      />
-
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        {startSmartReadinessLoop.map((pillar) => (
-          <ReadinessPillarCard key={pillar.label} pillar={pillar} />
-        ))}
-      </div>
-
-      {!compact ? (
-        <div className="mt-5 grid gap-3 md:grid-cols-2">
-          {startSmartReadinessRules.map((rule) => (
-            <div key={rule} className={`flex gap-3 p-4 ${marketingPanel}`}>
-              <CheckCircle2
-                className="mt-0.5 h-4 w-4 shrink-0 text-[#146fc2] dark:text-[#7ec5ff]"
-                aria-hidden="true"
-              />
-              <p className="text-sm leading-6 text-slate-600 dark:text-white/68">{rule}</p>
-            </div>
-          ))}
-        </div>
-      ) : null}
-    </section>
-  );
-}
-
-function OperatingConnectionCard({ connection }: { connection: StartSmartOperatingConnection }) {
-  const Icon =
-    readinessIconByLabel[connection.pillar as keyof typeof readinessIconByLabel] ?? Compass;
-
-  return (
-    <div className={`p-5 ${marketingPanel}`}>
-      <div className="flex items-start gap-3">
-        <div
-          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#2490ed]/25 bg-[#2490ed]/10 text-[#146fc2] dark:text-[#7ec5ff]`}
-        >
-          <Icon className="h-4 w-4" aria-hidden="true" />
-        </div>
-        <div>
-          <p className={`text-xs font-semibold tracking-[0.14em] ${marketingEyebrowAmber}`}>
-            {connection.pillar}
-          </p>
-          <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-white/68">
-            {connection.impact}
-          </p>
-        </div>
-      </div>
-      <div className="mt-4 grid gap-3 border-t border-slate-200/80 pt-4 dark:border-white/[0.07]">
-        <div>
-          <p className={`text-xs font-semibold tracking-[0.14em] ${marketingEyebrow}`}>
-            Decision gate
-          </p>
-          <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-white/55">
-            {connection.decision}
-          </p>
-        </div>
-        <div>
-          <p className={`text-xs font-semibold tracking-[0.14em] ${marketingEyebrow}`}>
-            Evidence to keep
-          </p>
-          <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-white/55">
-            {connection.evidence}
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function StartSmartOperatingMap({ page }: { page: StartSmartPage }) {
-  const connections = getStartSmartOperatingConnections(page.slug);
-
-  return (
-    <section id="equipment-service-chemicals-training" className={marketingSection}>
-      <MarketingSectionHeader
-        eyebrow="Operating system map"
-        title="How this topic connects equipment, service, chemicals and training"
-        body="This is the practical bridge between learning and action. Each topic should change a buying decision, a service promise, a chemical choice or a training gate before the operator moves forward."
-      />
-      <div className="grid gap-4 md:grid-cols-2">
-        {connections.map((connection) => (
-          <OperatingConnectionCard key={connection.pillar} connection={connection} />
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function LeadPathCard({ path }: { path: StartSmartLeadPath }) {
-  const isContact = path.href.startsWith('/contact');
-  const Icon = isContact ? Users : GraduationCap;
-
-  return (
-    <Link
-      href={path.href}
-      className="group rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm hover:border-[#2490ed]/40"
-    >
-      <div className={`mb-4 ${marketingIconWrap}`}>
-        <Icon className="h-5 w-5" aria-hidden="true" />
-      </div>
-      <p className={`text-xs font-semibold tracking-[0.14em] ${marketingEyebrowAmber}`}>
-        {path.intent.replaceAll('-', ' ')}
-      </p>
-      <h3 className="mt-2 text-base font-semibold text-slate-900 dark:text-white/90">
-        {path.title}
-      </h3>
-      <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-white/55">{path.body}</p>
-      <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#146fc2] dark:text-[#7ec5ff]">
-        {path.label} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-      </span>
-    </Link>
-  );
-}
-
-function StartSmartLeadPaths({
-  title = 'Turn the research into the right next action',
-  body = 'When a visitor is ready, route them into the right CARSI path: self-paced learning, CCW-linked practical support, equipment/service readiness, or team and buyer guidance.',
-  paths,
+function LeadPathCards({
+  items,
 }: {
-  title?: string;
-  body?: string;
-  paths: StartSmartLeadPath[];
+  items: readonly { href: string; title: string; body: string }[];
 }) {
   return (
-    <section id="start-smart-lead-paths" className={marketingSection}>
-      <MarketingSectionHeader eyebrow="Conversion paths" title={title} body={body} />
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        {paths.map((path) => (
-          <LeadPathCard key={path.id} path={path} />
-        ))}
-      </div>
-    </section>
+    <PhotoCards
+      items={items.map(({ href, title, body }, index) => ({
+        href,
+        title,
+        body,
+        photo: getPageScene(LEAD_PATH_PHOTOS[index % LEAD_PATH_PHOTOS.length]),
+      }))}
+    />
   );
 }
 
@@ -405,131 +146,106 @@ export function StartSmartHub({ siteUrl }: { siteUrl: string }) {
       <BreadcrumbSchema items={breadcrumbs} />
       <FAQSchema questions={startSmartHubFaqs} />
 
-      <StartSmartHubHero />
-      <StartSmartAiAnswerStrip />
+      <PlatformPageHeroFromSurface
+        current={startSmartBasePath}
+        scene="carpet-office"
+        inset="upholstery"
+        actions={
+          <>
+            <Link href="#starting-point" className={BUTTON_WHITE}>
+              Find your starting point
+            </Link>
+            <Link href="/courses" className={BUTTON_ON_DARK}>
+              Explore courses
+            </Link>
+          </>
+        }
+      />
 
-      <section className="border-t border-slate-200/70 bg-[#fafbfc] py-16 md:py-24">
-        <div className={PUBLIC_SHELL_INNER_CLASS}>
-          <p className={LANDING_EYEBROW_CLASS}>Choose your starting point</p>
-          <h2 className={`mt-3 max-w-2xl ${LANDING_DISPLAY_H2_CLASS}`}>
-            Sub-pillar pages built for search intent
-          </h2>
-          <p className={`mt-4 max-w-2xl ${LANDING_LEAD_CLASS}`}>
-            Each page answers a real-world question: starting from zero, adding carpet cleaning to a
-            cleaning business, buying a business, choosing equipment, learning chemistry, pricing
-            work, building trust and picking a service model.
-          </p>
-          <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-            {startSmartPages.map((page) => (
-              <Link
-                key={page.slug}
-                href={`${startSmartBasePath}/${page.slug}`}
-                className="group rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm hover:border-[#2490ed]/40"
+      <PhotoSection scene="rug-wash">
+        <SectionHead title="Easy to start, harder to do well" size="md" />
+        <p className="mt-6 text-base leading-relaxed text-slate-600 md:text-lg">
+          Carpet cleaning can look like an easy-entry business, but professional results depend on
+          fibre knowledge, chemistry, equipment selection, quoting, safety and customer trust. CARSI
+          is the education step before the purchase, the pitch or the acquisition.
+        </p>
+      </PhotoSection>
+
+      <PageSection
+        id="starting-point"
+        tone="soft"
+        title="Where are you starting from?"
+        lead="Starting from zero, adding carpet cleaning to a cleaning business, buying a business, or choosing equipment. Pick the guide that matches the decision in front of you."
+      >
+        <PhotoCards
+          columns={4}
+          items={startSmartPages.map((page) => ({
+            href: `${startSmartBasePath}/${page.slug}`,
+            title: page.shortTitle,
+            body: page.audience,
+            photo: getPageScene(guideScenes(page.slug).scene),
+          }))}
+        />
+      </PageSection>
+
+      <PageSection
+        tone="blue"
+        title="Equipment, service, chemicals and training have to match"
+        lead="A professional carpet cleaning offer is not built by buying a machine first. All four have to fit together before a customer is asked to trust the result."
+        size="md"
+      >
+        <ReadinessCards />
+      </PageSection>
+
+      <PhotoSection scene="vehicle" side="left">
+        <SectionHead title="Four rules before you spend" size="md" />
+        <ol className="mt-8 border-t border-slate-300">
+          {startSmartReadinessRules.map((rule, index) => (
+            <li
+              key={rule}
+              className="grid grid-cols-[3rem_1fr] gap-5 border-b border-slate-300 py-6 text-base leading-relaxed text-slate-800 md:text-lg"
+            >
+              <span
+                className="font-[family-name:var(--font-display)] text-3xl leading-none font-semibold text-[#0f5fa8]"
+                aria-hidden
               >
-                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-[#fafbfc] text-[#146fc2]">
-                  <Compass className="h-5 w-5" aria-hidden="true" />
-                </div>
-                <p className="text-xs font-semibold tracking-[0.14em] text-[#a85500] uppercase">
-                  {page.eyebrow}
-                </p>
-                <h2 className="mt-2 text-base font-semibold text-slate-950">{page.shortTitle}</h2>
-                <p className="mt-3 text-sm leading-6 text-slate-500">{page.directAnswer}</p>
-                <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#146fc2]">
-                  Read page <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <div className="border-t border-slate-200/70 bg-white py-16 md:py-24">
-        <div className={PUBLIC_SHELL_INNER_CLASS}>
-          <ProfessionalReadinessLoop />
-        </div>
-      </div>
-
-      <div className="border-t border-slate-200/70 bg-[#fafbfc] py-16 md:py-24">
-        <div className={PUBLIC_SHELL_INNER_CLASS}>
-          <StartSmartLeadPaths paths={startSmartLeadPaths} />
-        </div>
-      </div>
-
-      <section className="border-t border-slate-200/70 bg-white py-16 md:py-24">
-        <div className={`${PUBLIC_SHELL_INNER_CLASS} grid gap-5 lg:grid-cols-3`}>
-          {[
-            {
-              icon: Brain,
-              title: 'AEO structure',
-              body: 'Each page opens with a short answer designed to satisfy conversational questions before expanding into deeper guidance.',
-            },
-            {
-              icon: Search,
-              title: 'SEO crawlability',
-              body: 'Pages are server-rendered, internally linked, listed in the sitemap and supported by page-level metadata.',
-            },
-            {
-              icon: ShieldCheck,
-              title: 'GEO trust signals',
-              body: 'Schema, source links, CARSI positioning and llms.txt support make the pathway easier for answer engines to understand.',
-            },
-          ].map(({ icon: Icon, title, body }) => (
-            <div key={title} className="rounded-2xl border border-slate-200/80 bg-[#fafbfc] p-5">
-              <Icon className="h-6 w-6 text-[#146fc2]" aria-hidden="true" />
-              <h2 className="mt-4 text-lg font-semibold text-slate-950">{title}</h2>
-              <p className="mt-2 text-sm leading-6 text-slate-500">{body}</p>
-            </div>
+                {index + 1}
+              </span>
+              {rule}
+            </li>
           ))}
-        </div>
-      </section>
+        </ol>
+      </PhotoSection>
 
-      <HomeFaqSection faqs={startSmartHubFaqs} />
+      <PageSection
+        id="start-smart-lead-paths"
+        tone="soft"
+        title="Ready for the next step?"
+        lead="Learn online at your own pace, get on the tools at a workshop, or ask CARSI for guidance."
+      >
+        <LeadPathCards items={startSmartLeadPaths} />
+      </PageSection>
 
-      <section className="border-t border-slate-200/70 bg-[#fafbfc] py-16 md:py-24">
-        <div className={PUBLIC_SHELL_INNER_CLASS}>
-          <p className={LANDING_EYEBROW_CLASS}>Trusted references</p>
-          <h2 className={`mt-3 max-w-2xl ${LANDING_DISPLAY_H2_CLASS}`}>
-            Source-backed, not hype-backed
-          </h2>
-          <p className={`mt-4 max-w-2xl ${LANDING_LEAD_CLASS}`}>
-            CARSI should be discoverable anywhere in the world, but the pages stay honest: online
-            learning supports competence; local legal, insurance and certification requirements
-            still need to be checked.
-          </p>
-          <div className="mt-10">
-            <SourceList
-              sources={[
-                {
-                  label: 'IICRC Carpet Cleaning Technician',
-                  url: 'https://iicrc.org/cct/',
-                  note: 'Core reference for the art and science of carpet cleaning.',
-                },
-                {
-                  label: 'Google Search Central',
-                  url: 'https://developers.google.com/search/docs/fundamentals/seo-starter-guide',
-                  note: 'Technical SEO starts with crawlable, useful pages and clear titles, descriptions and links.',
-                },
-                {
-                  label: 'Google AI features guidance',
-                  url: 'https://developers.google.com/search/docs/appearance/ai-features',
-                  note: 'AI search inclusion still depends on eligible, useful, accessible web content.',
-                },
-                {
-                  label: 'CARSI pricing',
-                  url: 'https://carsi.com.au/pricing',
-                  note: 'Membership, online access and course options for learners.',
-                },
-              ]}
-            />
-          </div>
-        </div>
-      </section>
+      <HomeFaqSection
+        faqs={startSmartHubFaqs}
+        title="Questions before you start"
+        lead="Who the pathway is for, and what online learning can and can't do for you."
+      />
 
-      <div className={`${PUBLIC_SHELL_INNER_CLASS} py-12`}>
-        <MarketingGrowthLinks currentHref={startSmartBasePath} />
-      </div>
+      <PageSection
+        title="Where this guidance comes from"
+        lead="Online learning supports competence. Local legal, insurance and certification requirements still need to be checked where you work."
+        size="md"
+      >
+        <SourceList sources={HUB_SOURCES} />
+      </PageSection>
+
       <PlatformContextualNext current={startSmartBasePath} />
-      <StaticMarketingClosingCta />
+      <HomeFinalCtaSection
+        scene="stone-floor"
+        title="Learn it before you buy it"
+        body="Start a course tonight and make the equipment decision with the knowledge behind it."
+      />
     </>
   );
 }
@@ -543,236 +259,151 @@ export function StartSmartDetail({ page, siteUrl }: { page: StartSmartPage; site
   ];
   const relatedPages = startSmartPages.filter((item) => item.slug !== page.slug).slice(0, 4);
   const pageFaqs = getStartSmartPageFaqs(page);
-  const leadPaths = getStartSmartLeadPathsForPage(page.slug);
+  const photos = guideScenes(page.slug);
 
   return (
-    <MarketingPageShell innerClassName={marketingPageInnerWideClass}>
+    <>
       <BreadcrumbSchema items={breadcrumbs} />
       <FAQSchema questions={pageFaqs} />
 
-      <article>
-        <header className="grid gap-8 pt-2 pb-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
-          <div>
-            <Link
-              href={startSmartBasePath}
-              className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-[#146fc2] dark:text-[#7ec5ff]"
-            >
-              Back to Start Smart
+      <PageHero
+        scene={photos.scene}
+        inset={photos.inset}
+        title={page.title}
+        lead={page.description}
+        actions={
+          <>
+            <Link href={page.cta.href} className={BUTTON_WHITE}>
+              {page.cta.label}
             </Link>
-            <p className={`mb-3 ${marketingEyebrow}`}>{page.eyebrow}</p>
-            <h1 className="font-display max-w-4xl text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl dark:text-white/90">
-              {page.title}
-            </h1>
-            <p className="mt-5 max-w-3xl text-base leading-7 text-slate-600 sm:text-lg dark:text-white/68">
-              {page.description}
-            </p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {page.keywords.slice(0, 4).map((keyword) => (
-                <Pill key={keyword}>{keyword}</Pill>
-              ))}
-            </div>
-          </div>
-
-          <aside className={`p-5 ${marketingPanel}`}>
-            <p className={`text-xs font-semibold tracking-[0.14em] ${marketingEyebrowAmber}`}>
-              Direct answer
-            </p>
-            <p className="mt-3 text-lg leading-7 text-slate-900 dark:text-white/90">
-              {page.directAnswer}
-            </p>
-            <div className="mt-5 grid gap-3">
-              {[
-                ['Audience', page.audience],
-                ['Intent', page.intent],
-                ['Outcome', page.outcome],
-              ].map(([label, value]) => (
-                <div
-                  key={label}
-                  className="rounded-xl border border-slate-200/80 bg-slate-50 p-3 dark:border-white/6 dark:bg-white/[0.03]"
-                >
-                  <p className={`text-xs font-semibold tracking-[0.14em] ${marketingEyebrow}`}>
-                    {label}
-                  </p>
-                  <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-white/55">
-                    {value}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </aside>
-        </header>
-
-        <section className={`grid gap-5 ${marketingSection} lg:grid-cols-3`}>
-          <div className={`p-5 lg:col-span-1 ${marketingPanel}`}>
-            <AlertTriangle
-              className="h-6 w-6 text-[#a85500] dark:text-[#ed9d24]"
-              aria-hidden="true"
-            />
-            <h2 className="mt-4 text-xl font-semibold text-slate-900 dark:text-white/90">
-              Beginner risks to avoid
-            </h2>
-            <ul className="mt-4 space-y-3">
-              {page.risks.map((risk) => (
-                <li
-                  key={risk}
-                  className="flex gap-3 text-sm leading-6 text-slate-600 dark:text-white/55"
-                >
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ed9d24]" />
-                  <span>{risk}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className={`p-5 lg:col-span-2 ${marketingPanel}`}>
-            <BookOpen className="h-6 w-6 text-[#146fc2] dark:text-[#7ec5ff]" aria-hidden="true" />
-            <h2 className="mt-4 text-xl font-semibold text-slate-900 dark:text-white/90">
-              What to learn first
-            </h2>
-            <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              {page.learnFirst.map((item) => (
-                <div
-                  key={item}
-                  className="flex gap-3 rounded-xl border border-slate-200/80 bg-slate-50 p-3 text-sm leading-6 text-slate-600 dark:border-white/6 dark:bg-white/[0.03] dark:text-white/55"
-                >
-                  <CheckCircle2
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#146fc2] dark:text-[#7ec5ff]"
-                    aria-hidden="true"
-                  />
-                  <span>{item}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <StartSmartOperatingMap page={page} />
-
-        <ProfessionalReadinessLoop compact />
-
-        <section className={marketingSection}>
-          <MarketingSectionHeader
-            eyebrow="Action path"
-            title="A practical next-step sequence"
-            body="The goal is not to delay action forever. It is to put learning, practice and decision-making in the right order."
-          />
-          <div className="grid gap-4 md:grid-cols-4">
-            {page.actionSteps.map((step, index) => (
-              <div key={step} className={`p-5 ${marketingPanel}`}>
-                <div className="mb-4 flex h-9 w-9 items-center justify-center rounded-xl border border-[#2490ed]/25 bg-[#2490ed]/10 font-mono text-sm text-[#146fc2] dark:text-[#7ec5ff]">
-                  {index + 1}
-                </div>
-                <p className="text-sm leading-6 text-slate-600 dark:text-white/68">{step}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <StartSmartLeadPaths
-          title="Choose the next step for this pathway"
-          body="This page should lead to a useful action: learn the technical baseline, ask about CCW practical support, check equipment and service readiness, or plan team/buyer training."
-          paths={leadPaths}
-        />
-
-        <section className={`grid gap-5 ${marketingSection} lg:grid-cols-[0.8fr_1.2fr]`}>
-          <div className={`p-6 ${marketingPanel}`}>
-            <Target className="h-6 w-6 text-[#146fc2] dark:text-[#7ec5ff]" aria-hidden="true" />
-            <h2 className="mt-4 text-xl font-semibold text-slate-900 dark:text-white/90">
-              {page.cta.title}
-            </h2>
-            <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-white/55">
-              {page.cta.body}
-            </p>
-            <Link href={page.cta.href} className={`mt-5 ${marketingBtnPrimary}`}>
-              {page.cta.label} <ArrowRight className="h-4 w-4" />
+            <Link href={startSmartBasePath} className={BUTTON_ON_DARK}>
+              All Start Smart guides
             </Link>
-          </div>
+          </>
+        }
+      />
 
-          <div className={`p-6 ${marketingPanel}`}>
-            <HelpCircle className="h-6 w-6 text-[#a85500] dark:text-[#ed9d24]" aria-hidden="true" />
-            <h2 className="mt-4 text-xl font-semibold text-slate-900 dark:text-white/90">
-              Questions this page answers
-            </h2>
-            <div className="mt-5 space-y-3">
-              {pageFaqs.map((faq) => (
-                <details
-                  key={faq.question}
-                  className="rounded-xl border border-slate-200/80 bg-slate-50 p-4 dark:border-white/6 dark:bg-white/[0.03]"
-                >
-                  <summary className="cursor-pointer text-sm font-semibold text-slate-900 dark:text-white/90">
-                    {faq.question}
-                  </summary>
-                  <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-white/55">
-                    {faq.answer}
-                  </p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className={marketingSection}>
-          <MarketingSectionHeader
-            eyebrow="References"
-            title="Why this guidance is grounded"
-            body="CARSI pages should earn trust by linking to the standards, business and training references behind the advice."
-          />
-          <SourceList sources={page.sources} />
-        </section>
-
-        <section className={marketingSection}>
-          <MarketingSectionHeader eyebrow="Keep exploring" title="Related Start Smart pages" />
-          <div className="grid gap-4 md:grid-cols-4">
-            {relatedPages.map((related) => (
-              <Link
-                key={related.slug}
-                href={`${startSmartBasePath}/${related.slug}`}
-                className={`group p-4 ${marketingPanel} ${marketingPanelHover}`}
-              >
-                <GraduationCap
-                  className="h-5 w-5 text-[#146fc2] dark:text-[#7ec5ff]"
-                  aria-hidden="true"
-                />
-                <p className="mt-3 text-sm font-semibold text-slate-900 dark:text-white/90">
-                  {related.shortTitle}
-                </p>
-                <p className="mt-2 text-xs leading-5 text-slate-600 dark:text-white/55">
-                  {related.description}
-                </p>
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        <MarketingGrowthLinks currentHref={startSmartBasePath} />
-      </article>
-    </MarketingPageShell>
-  );
-}
-
-export function StartSmartIndexingNote() {
-  return (
-    <div className={`p-5 ${marketingPanel}`}>
-      <div className="flex items-start gap-3">
-        <ClipboardCheck
-          className="mt-0.5 h-5 w-5 shrink-0 text-[#146fc2] dark:text-[#7ec5ff]"
-          aria-hidden="true"
-        />
-        <div>
-          <p className="text-sm font-semibold text-slate-900 dark:text-white/90">Indexing setup</p>
-          <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-white/55">
-            These pages are included in the sitemap and robots discovery path. Search Console
-            submission still requires an authenticated property owner session or API credential.
+      <PageSection>
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-20">
+          <p className="font-[family-name:var(--font-display)] text-[1.75rem] leading-[1.25] font-semibold tracking-[-0.02em] text-slate-950 md:text-[2.4rem]">
+            {page.directAnswer}
           </p>
+          <dl className="space-y-6 text-base leading-relaxed">
+            <div>
+              <dt className="font-semibold text-slate-950">Who it&apos;s for</dt>
+              <dd className="mt-1 text-slate-600">{page.audience}</dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-slate-950">What you&apos;ll come away with</dt>
+              <dd className="mt-1 text-slate-600">{page.outcome}</dd>
+            </div>
+          </dl>
         </div>
-      </div>
-    </div>
+      </PageSection>
+
+      <PageSection tone="soft">
+        <div className="grid gap-5 lg:grid-cols-2">
+          {[
+            { title: 'What to learn first', items: page.learnFirst },
+            { title: 'Mistakes to avoid', items: page.risks },
+          ].map(({ title, items }) => (
+            <div key={title} className={`${PANEL_WHITE} md:p-12`}>
+              <h2 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-[-0.02em] text-slate-950 md:text-4xl">
+                {title}
+              </h2>
+              <ul className="mt-7 border-t border-slate-200">
+                {items.map((item) => (
+                  <li
+                    key={item}
+                    className="border-b border-slate-200 py-4 text-base leading-relaxed text-slate-700"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </PageSection>
+
+      <PageSection
+        id="equipment-service-chemicals-training"
+        title="How it fits with equipment, service, chemicals and training"
+        lead="Each of these should change something you decide before you move forward."
+        size="md"
+      >
+        <div className="grid gap-5 md:grid-cols-2">
+          {getStartSmartOperatingConnections(page.slug).map((connection) => (
+            <article key={connection.pillar} className={PANEL_SOFT}>
+              <h3 className={PANEL_TITLE}>{connection.pillar}</h3>
+              <p className={`mt-3 ${PANEL_BODY}`}>{connection.impact}</p>
+              <dl className="mt-6 space-y-4 border-t border-slate-300 pt-5 text-[15px] leading-relaxed">
+                <div>
+                  <dt className="font-semibold text-slate-950">Decide</dt>
+                  <dd className="mt-1 text-slate-600">{connection.decision}</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-slate-950">Keep a record of</dt>
+                  <dd className="mt-1 text-slate-600">{connection.evidence}</dd>
+                </div>
+              </dl>
+            </article>
+          ))}
+        </div>
+      </PageSection>
+
+      <PhotoSection tone="blue" scene={photos.steps} side="left">
+        <SectionHead title="What to do next, in order" size="md" />
+        <ol className="mt-8 border-t border-[#b9d3ee]">
+          {page.actionSteps.map((step, index) => (
+            <li
+              key={step}
+              className="grid grid-cols-[3rem_1fr] gap-5 border-b border-[#b9d3ee] py-6 text-base leading-relaxed text-slate-800 md:text-lg"
+            >
+              <span
+                className="font-[family-name:var(--font-display)] text-3xl leading-none font-semibold text-[#0f5fa8]"
+                aria-hidden
+              >
+                {index + 1}
+              </span>
+              {step}
+            </li>
+          ))}
+        </ol>
+      </PhotoSection>
+
+      <HomeFaqSection
+        faqs={pageFaqs}
+        title="Common questions"
+        lead="If your situation is different, ask CARSI before you spend."
+      />
+
+      <PageSection tone="soft" title="Ways CARSI can help">
+        <LeadPathCards items={getStartSmartLeadPathsForPage(page.slug)} />
+      </PageSection>
+
+      <PageSection title="Where this guidance comes from" size="md">
+        <SourceList sources={page.sources} />
+      </PageSection>
+
+      <PageSection tone="soft" title="Other Start Smart guides">
+        <PhotoCards
+          columns={4}
+          items={relatedPages.map((related) => ({
+            href: `${startSmartBasePath}/${related.slug}`,
+            title: related.shortTitle,
+            photo: getPageScene(guideScenes(related.slug).scene),
+          }))}
+        />
+      </PageSection>
+
+      <HomeFinalCtaSection
+        scene="drying-office"
+        title={page.cta.title}
+        body={page.cta.body}
+        primary={{ label: page.cta.label, href: page.cta.href }}
+        secondary={{ label: 'All Start Smart guides', href: startSmartBasePath }}
+      />
+    </>
   );
 }
-
-export const startSmartVisualSignals = [
-  { icon: Sparkles, label: 'Organic discovery' },
-  { icon: Users, label: 'Multiple buyer markets' },
-  { icon: Lightbulb, label: 'Practical education' },
-  { icon: BadgeCheck, label: 'Trust before sales' },
-] as const;

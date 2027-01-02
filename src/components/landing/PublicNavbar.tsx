@@ -63,6 +63,7 @@ export function PublicNavbar({ tone = 'chrome' }: { tone?: 'chrome' | 'light' })
           <MobileNav items={navItems} tone={isLight ? 'light' : 'chrome'} />
         </div>
       </div>
+      <div className="public-scroll-progress" aria-hidden />
     </nav>
   );
 }

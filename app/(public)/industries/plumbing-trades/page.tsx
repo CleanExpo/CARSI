@@ -101,6 +101,7 @@ export default async function PlumbingTradesIndustryPage() {
     <IndustryPageLayout>
       <FAQSchema questions={faqs} />
       <IndustryHero
+        scene="industry:plumbing-trades"
         icon={Wrench}
         industryName="Plumbing & Trades"
         accentColor={ACCENT_COLOR}

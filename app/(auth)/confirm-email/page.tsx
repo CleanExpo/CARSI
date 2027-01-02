@@ -99,7 +99,7 @@ export default async function ConfirmEmailPage({
           <button
             type="submit"
             className="min-h-12 w-full rounded-lg py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
-            style={{ background: '#9a4a00' }}
+            style={{ background: '#146fc2' }}
           >
             Confirm my email
           </button>

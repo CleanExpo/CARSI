@@ -3,10 +3,13 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/components/landing/HomeFaqSection', () => ({ HomeFaqSection: () => null }));
 vi.mock('@/components/landing/HomeFinalCtaSection', () => ({ HomeFinalCtaSection: () => null }));
-vi.mock('@/components/landing/HomeTrustStrip', () => ({
-  HomeTrustStrip: ({ stats }: { stats: { value: string; label: string }[] }) =>
-    stats.map((stat) => `[stat ${stat.value} | ${stat.label}]`).join(''),
-}));
+/** The hero facts under the heading, as "value | label". */
+function heroStats(markup: string): string[] {
+  const hero = markup.slice(0, markup.indexOf('id="booking"'));
+  return [...hero.matchAll(/<dt[^>]*>(.*?)<\/dt><dd[^>]*>(.*?)<\/dd>/g)].map(
+    ([, label, value]) => `${value} | ${label}`
+  );
+}
 
 import { CcwRoadshowContent } from './CcwRoadshowPage';
 import { CcwRoadshowBooking } from './CcwRoadshowBooking';
@@ -72,7 +75,9 @@ describe('Event structured data on the roadshow pages', () => {
   it('marks up the upcoming July Melbourne sitting at its real venue with separate organisers', () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date('2026-07-01T00:00:00Z'));
-    const [block, ...rest] = eventBlocks(renderToStaticMarkup(<CcwRoadshowContent focusSlug="melbourne" />));
+    const [block, ...rest] = eventBlocks(
+      renderToStaticMarkup(<CcwRoadshowContent focusSlug="melbourne" />)
+    );
     expect(rest).toHaveLength(0);
     expect(block).toMatchObject({
       organizer: [{ name: 'CARSI' }, { name: 'Carpet Cleaners Warehouse' }],
@@ -93,30 +98,48 @@ describe('venue named for where training is held', () => {
 
   function faqAnswers(markup: string): string {
     return [...markup.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)]
-      .map((m) => JSON.parse(m[1]) as { '@type'?: string; mainEntity?: { acceptedAnswer?: { text?: string } }[] })
+      .map(
+        (m) =>
+          JSON.parse(m[1]) as {
+            '@type'?: string;
+            mainEntity?: { acceptedAnswer?: { text?: string } }[];
+          }
+      )
       .filter((block) => block['@type'] === 'FAQPage')
       .flatMap((block) => block.mainEntity ?? [])
       .map((q) => q.acceptedAnswer?.text ?? '')
       .join('\n');
   }
 
-  it.each([undefined, 'melbourne'])('names Club Kilsyth while the July sitting is ahead (%s)', (focusSlug) => {
-    vi.useFakeTimers();
-    vi.setSystemTime(new Date('2026-07-01T00:00:00Z'));
-    const answers = faqAnswers(renderToStaticMarkup(<CcwRoadshowContent focusSlug={focusSlug} />));
-    expect(answers).toContain('Melbourne is held at Club Kilsyth, 1-15 Canterbury Road, Bayswater North VIC 3153.');
-    expect(answers).not.toContain('Gatwick Road');
-  });
+  it.each([undefined, 'melbourne'])(
+    'names Club Kilsyth while the July sitting is ahead (%s)',
+    (focusSlug) => {
+      vi.useFakeTimers();
+      vi.setSystemTime(new Date('2026-07-01T00:00:00Z'));
+      const answers = faqAnswers(
+        renderToStaticMarkup(<CcwRoadshowContent focusSlug={focusSlug} />)
+      );
+      expect(answers).toContain(
+        'Melbourne is held at Club Kilsyth, 1-15 Canterbury Road, Bayswater North VIC 3153.'
+      );
+      expect(answers).not.toContain('Gatwick Road');
+    }
+  );
 
-  it.each([undefined, 'melbourne'])('names the CCW Melbourne store once nothing is ahead (%s)', (focusSlug) => {
-    vi.useFakeTimers();
-    vi.setSystemTime(new Date('2026-10-19T00:00:00Z'));
-    const answers = faqAnswers(renderToStaticMarkup(<CcwRoadshowContent focusSlug={focusSlug} />));
-    expect(answers).toContain(
-      'Melbourne is held at Carpet Cleaners Warehouse Melbourne, Unit 1/5 Gatwick Road, Bayswater North VIC 3153.'
-    );
-    expect(answers).not.toContain('Kilsyth');
-  });
+  it.each([undefined, 'melbourne'])(
+    'names the CCW Melbourne store once nothing is ahead (%s)',
+    (focusSlug) => {
+      vi.useFakeTimers();
+      vi.setSystemTime(new Date('2026-10-19T00:00:00Z'));
+      const answers = faqAnswers(
+        renderToStaticMarkup(<CcwRoadshowContent focusSlug={focusSlug} />)
+      );
+      expect(answers).toContain(
+        'Melbourne is held at Carpet Cleaners Warehouse Melbourne, Unit 1/5 Gatwick Road, Bayswater North VIC 3153.'
+      );
+      expect(answers).not.toContain('Kilsyth');
+    }
+  );
 
   it('points an ended sitting at the same city next sitting instead of announcing TBA', () => {
     vi.useFakeTimers();
@@ -130,7 +153,7 @@ describe('venue named for where training is held', () => {
     );
     expect(markup).toContain('View the next Brisbane sitting');
     expect(markup).toContain('href="/ccw-brisbane"');
-    expect(markup).toContain('[stat 9-10 October 2026 | Brisbane]');
+    expect(heroStats(markup)).toEqual(['9-10 October 2026 | Next in Brisbane']);
     expect(markup).not.toContain('<input');
   });
 });
@@ -151,7 +174,9 @@ describe('past sittings are not presented as upcoming', () => {
     expect(markup).toContain('Next Melbourne dates: to be announced');
     expect(markup).toContain('Register your interest');
     expect(markup).toContain(melbourneInterestHref);
-    expect(markup).toContain('Carpet Cleaners Warehouse Melbourne, Unit 1/5 Gatwick Road, Bayswater North VIC 3153');
+    expect(markup).toContain(
+      'Carpet Cleaners Warehouse Melbourne, Unit 1/5 Gatwick Road, Bayswater North VIC 3153'
+    );
     expect(markup).not.toContain(' · 22-23 July 2026');
     expect(markup).not.toContain('Claim your free entry token');
     expect(markup).not.toContain('<input');
@@ -171,29 +196,21 @@ describe('past sittings are not presented as upcoming', () => {
     expect(markup).not.toContain('Claim your free entry token');
   });
 
-  it('shows TBA, not the past sitting times or room size, in the stats strip', () => {
+  it('shows no times, entry or room size in the hero once every sitting has ended', () => {
     vi.useFakeTimers();
     vi.setSystemTime(afterEverySitting);
-    for (const [focusSlug, label] of [
-      ['melbourne', 'Melbourne'],
-      [undefined, 'National stops'],
-    ] as const) {
+    for (const focusSlug of ['melbourne', undefined]) {
       const markup = renderToStaticMarkup(<CcwRoadshowContent focusSlug={focusSlug} />);
-      expect(markup).toContain(`[stat Dates TBA | ${label}]`);
-      expect(markup).toContain('[stat TBA | Entry]');
-      expect(markup).toContain('[stat TBA | Times]');
-      expect(markup).toContain('[stat TBA | Room size]');
-      expect(markup).not.toMatch(/\[stat \d+ \| Room size\]/);
-      expect(markup).not.toMatch(/\[stat [^\]]*\| [^\]]*(am|pm)[^\]]*\]/);
+      expect(heroStats(markup)).toEqual([]);
     }
   });
 
-  it('keeps the real times and room size in the stats strip before the sitting ends', () => {
+  it('keeps the real times and room size in the hero before the sitting ends', () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date('2026-07-01T00:00:00Z'));
     const markup = renderToStaticMarkup(<CcwRoadshowContent focusSlug="melbourne" />);
-    expect(markup).toContain('[stat 2 days | 8.30am-4.30pm both days]');
-    expect(markup).toContain('[stat 20 | Room size]');
+    expect(heroStats(markup)).toContain('2 days | 8.30am-4.30pm both days');
+    expect(heroStats(markup)).toContain('20 | Room size');
   });
 
   it('still shows the July dates and the free-entry form before the sitting ends', () => {
@@ -232,9 +249,17 @@ describe('CCW free-entry offer only while a free sitting is ahead', () => {
 
   function costAnswer(markup: string): string {
     const faq = [...markup.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)]
-      .map((m) => JSON.parse(m[1]) as { '@type'?: string; mainEntity?: { name?: string; acceptedAnswer?: { text?: string } }[] })
+      .map(
+        (m) =>
+          JSON.parse(m[1]) as {
+            '@type'?: string;
+            mainEntity?: { name?: string; acceptedAnswer?: { text?: string } }[];
+          }
+      )
       .find((block) => block['@type'] === 'FAQPage');
-    return faq?.mainEntity?.find((q) => q.name === 'How much does it cost?')?.acceptedAnswer?.text ?? '';
+    return (
+      faq?.mainEntity?.find((q) => q.name === 'How much does it cost?')?.acceptedAnswer?.text ?? ''
+    );
   }
 
   const freeCopy = [
@@ -246,25 +271,31 @@ describe('CCW free-entry offer only while a free sitting is ahead', () => {
   ];
 
   it.each(['sydney', 'brisbane', 'brisbane-2026-10-09'])(
-    'allows the %s paid comparison while a free sitting is open elsewhere', (focusSlug) => {
+    'allows the %s paid comparison while a free sitting is open elsewhere',
+    (focusSlug) => {
       vi.useFakeTimers();
       vi.setSystemTime(new Date('2026-07-01T00:00:00Z'));
       const markup = renderToStaticMarkup(<CcwRoadshowContent focusSlug={focusSlug} />);
       const event = getCcwRoadshowEvent(focusSlug)!;
       expect(markup).toContain(`${event.city} is not part of the free CCW entry offer.`);
-      expect(markup).toContain(`Contact Carpet Cleaners Warehouse to book a place for ${event.dates}.`);
-    },
+      expect(markup).toContain(
+        `Contact Carpet Cleaners Warehouse to book a place for ${event.dates}.`
+      );
+    }
   );
 
   it.each(['sydney', 'brisbane', 'brisbane-2026-10-09'])(
-    'uses neutral paid copy for %s after the last free sitting ends', (focusSlug) => {
+    'uses neutral paid copy for %s after the last free sitting ends',
+    (focusSlug) => {
       vi.useFakeTimers();
       vi.setSystemTime(new Date('2026-09-01T00:00:00Z'));
       const markup = renderToStaticMarkup(<CcwRoadshowContent focusSlug={focusSlug} />);
       const event = getCcwRoadshowEvent(focusSlug)!;
-      expect(markup).toContain(`Contact Carpet Cleaners Warehouse to book a place for ${event.dates}.`);
+      expect(markup).toContain(
+        `Contact Carpet Cleaners Warehouse to book a place for ${event.dates}.`
+      );
       expect(markup).not.toMatch(/\bfree\b/i);
-    },
+    }
   );
 
   it.each([
@@ -274,7 +305,9 @@ describe('CCW free-entry offer only while a free sitting is ahead', () => {
   ] as const)('guards the booking comparison at %s (free open: %s)', (clock, freeOpen) => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date(clock));
-    const markup = renderToStaticMarkup(<CcwRoadshowBooking events={ccwRoadshowEvents} initialSlug="sydney" />);
+    const markup = renderToStaticMarkup(
+      <CcwRoadshowBooking events={ccwRoadshowEvents} initialSlug="sydney" />
+    );
     expect(markup).toContain('Book directly with Carpet Cleaners Warehouse.');
     expect(/\bfree\b/i.test(markup)).toBe(freeOpen);
     const page = renderToStaticMarkup(<CcwRoadshowContent focusSlug="sydney" />);
@@ -284,7 +317,9 @@ describe('CCW free-entry offer only while a free sitting is ahead', () => {
   it('does not show an ended free sitting as bookable even when passed directly to the booking component', () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date('2026-10-19T00:00:00Z'));
-    const markup = renderToStaticMarkup(<CcwRoadshowBooking events={ccwRoadshowEvents} initialSlug="melbourne" />);
+    const markup = renderToStaticMarkup(
+      <CcwRoadshowBooking events={ccwRoadshowEvents} initialSlug="melbourne" />
+    );
     expect(markup).not.toMatch(/\bfree\b/i);
     expect(markup).not.toContain('<form');
     expect(markup).toContain('Register your interest');

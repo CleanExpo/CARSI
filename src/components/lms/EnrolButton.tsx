@@ -567,7 +567,7 @@ export function EnrolButton({
           <Button
             onClick={() => void handleMemberEnrol()}
             disabled={loading || membershipChecking || prereqState === 'checking'}
-            className="min-h-12 w-full rounded-sm border border-[#ed9d24]/70 bg-[#ed9d24] font-semibold text-[#111111] shadow-[0_10px_24px_rgba(237,157,36,0.32)] transition-all hover:bg-[#f2ad4e] hover:shadow-[0_14px_28px_rgba(237,157,36,0.4)]"
+            className="min-h-12 w-full rounded-sm border border-[#146fc2] bg-[#146fc2] font-semibold text-white shadow-[0_10px_24px_rgba(36,144,237,0.32)] transition-all hover:bg-[#0f5fa8] hover:shadow-[0_14px_28px_rgba(36,144,237,0.4)]"
             size="lg"
           >
             {primaryLabel}

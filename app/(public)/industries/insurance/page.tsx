@@ -75,6 +75,7 @@ export default async function InsuranceIndustryPage() {
   return (
     <IndustryPageLayout>
       <IndustryHero
+        scene="industry:insurance"
         icon={FileCheck}
         industryName="Insurance"
         accentColor={ACCENT_COLOR}

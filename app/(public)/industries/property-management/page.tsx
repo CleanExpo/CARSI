@@ -61,9 +61,8 @@ const whyCards = [
   {
     icon: Droplets,
     title: 'Insurance Claims',
-    description:
-      'Training covers how to document water damage and mould for insurance claims.',
-    color: '#ed9d24',
+    description: 'Training covers how to document water damage and mould for insurance claims.',
+    color: '#2490ed',
   },
 ];
 
@@ -75,6 +74,7 @@ export default async function PropertyManagementIndustryPage() {
   return (
     <IndustryPageLayout>
       <IndustryHero
+        scene="industry:property-management"
         icon={Building}
         industryName="Property Management"
         accentColor={ACCENT_COLOR}

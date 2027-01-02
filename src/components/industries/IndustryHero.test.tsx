@@ -23,6 +23,7 @@ describe('IndustryHero discipline chips', () => {
     const html = renderToStaticMarkup(
       createElement(IndustryHero, {
         icon: Droplets,
+        scene: 'industry:childcare',
         industryName: 'Childcare',
         accentColor: '#e91e63',
         headline: 'Train the crew',

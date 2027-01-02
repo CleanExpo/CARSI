@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { LANDING_LEAD_CLASS } from '@/components/landing/public-shell-width';
+import { BUTTON_BLUE, BUTTON_OUTLINE } from '@/components/marketing/buttons';
+import { PhotoSection } from '@/components/marketing/page/PagePhoto';
+import { PageSection, SectionHead } from '@/components/marketing/page/PageSection';
 import {
-  PlatformBentoFeatured,
   PlatformContextualNext,
   PlatformPageHeroFromSurface,
-  PlatformPageSection,
 } from '@/components/marketing/platform/PlatformPagePattern';
-import { StaticMarketingClosingCta } from '@/components/marketing/StaticMarketingClosingCta';
+import { HomeFinalCtaSection } from '@/components/landing/HomeFinalCtaSection';
 import {
   TestimonialCard,
   type Testimonial,
@@ -80,8 +80,8 @@ export default function TestimonialsPage() {
     <>
       <PlatformPageHeroFromSurface
         current="/testimonials"
-        variant="centered"
-        glow="center"
+        scene="flood-crew"
+        inset="carpet-office"
         stats={[
           { value: '5.0', label: 'Average rating' },
           { value: String(TESTIMONIALS.length), label: 'Verified reviews' },
@@ -90,64 +90,44 @@ export default function TestimonialsPage() {
         ]}
       />
 
-      <PlatformPageSection
-        id="featured-review"
-        eyebrow="Featured"
-        title="From solo operators to national firms"
-        tone="muted"
-        layout="wide"
-      >
-        <PlatformBentoFeatured
-          featured={<TestimonialCard testimonial={featured} />}
-          aside={
-            <>
-              <p className={LANDING_LEAD_CLASS}>
-                Reviews span carpet cleaning, mould remediation, insurance restoration, and industry
-                media — grounded in practical field experience, not marketing filler.
-              </p>
-              <p className={`mt-4 text-sm text-slate-500`}>
-                Scroll the grid below for more voices, or share your own experience at the bottom.
-              </p>
-            </>
-          }
-        />
-      </PlatformPageSection>
+      <PhotoSection scene="thermal" side="left">
+        <figure>
+          <blockquote className="font-[family-name:var(--font-display)] text-[1.9rem] leading-[1.16] font-semibold tracking-[-0.025em] text-slate-950 md:text-[2.5rem]">
+            &ldquo;{featured.quote}&rdquo;
+          </blockquote>
+          <figcaption className="mt-8 text-lg text-slate-600">
+            <span className="font-semibold text-slate-950">{featured.name}</span>,{' '}
+            {featured.company}
+          </figcaption>
+        </figure>
+      </PhotoSection>
 
-      <PlatformPageSection
-        id="more-reviews"
-        eyebrow="The field"
-        title="More voices"
-        tone="white"
-        layout="wide"
+      <PageSection
+        tone="soft"
+        title="From solo operators to national firms"
+        lead="Reviews span carpet cleaning, mould remediation, insurance restoration and industry media."
       >
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="gap-5 space-y-5 md:columns-2 xl:columns-3">
           {rest.map((t) => (
             <TestimonialCard key={t.name} testimonial={t} />
           ))}
         </div>
-      </PlatformPageSection>
+      </PageSection>
 
-      <PlatformPageSection
-        id="share-feedback"
-        eyebrow="Your voice"
-        title="Share your experience"
-        lead="Have you trained with CARSI? We'd love to hear from you."
-        tone="accent"
-        align="center"
-        layout="wide"
-      >
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <Link
-            href="/contact"
-            className="inline-flex min-h-12 items-center rounded-full bg-[#146fc2] px-7 text-sm font-semibold text-white hover:bg-[#0f5fa8]"
-          >
+      <PhotoSection scene="crew-plan">
+        <SectionHead title="Share your experience" size="md" />
+        <p className="mt-5 text-base leading-relaxed text-slate-600 md:text-lg">
+          Have you trained with CARSI? We&apos;d love to hear from you.
+        </p>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Link href="/contact" className={BUTTON_BLUE}>
             Send feedback
           </Link>
           <a
             href={socialProfileUrl('facebook')}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-12 items-center rounded-full border border-slate-200 bg-white px-7 text-sm font-semibold text-slate-800 hover:border-[#2490ed]/40 hover:text-[#146fc2]"
+            className={BUTTON_OUTLINE}
           >
             Review on Facebook
           </a>
@@ -155,15 +135,15 @@ export default function TestimonialsPage() {
             href={socialProfileUrl('linkedin')}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-12 items-center rounded-full border border-slate-200 bg-white px-7 text-sm font-semibold text-slate-800 hover:border-[#2490ed]/40 hover:text-[#146fc2]"
+            className={BUTTON_OUTLINE}
           >
             Review on LinkedIn
           </a>
         </div>
-      </PlatformPageSection>
+      </PhotoSection>
 
       <PlatformContextualNext current="/testimonials" />
-      <StaticMarketingClosingCta />
+      <HomeFinalCtaSection scene="drying-office" />
     </>
   );
 }

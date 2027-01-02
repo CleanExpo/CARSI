@@ -31,11 +31,11 @@ export const metadata: Metadata = {
 // Page Configuration
 // ---------------------------------------------------------------------------
 
-const ACCENT_COLOR = '#ff7043';
+const ACCENT_COLOR = '#2490ed';
 
 const disciplines = [
-  { code: 'WRT', label: 'Water damage', color: '#ff7043' },
-  { code: 'ASD', label: 'Structural drying', color: '#f4511e' },
+  { code: 'WRT', label: 'Water damage', color: '#2490ed' },
+  { code: 'ASD', label: 'Structural drying', color: '#146fc2' },
   { code: 'AMRT', label: 'Mould remediation', color: '#e64a19' },
 ];
 
@@ -75,14 +75,14 @@ const whyCards = [
     title: 'Vendor Disclosure Compliance',
     description:
       'Known water damage and mould can be material facts that need to be disclosed. Restoration training covers how to identify and document these defects.',
-    color: '#ff7043',
+    color: '#2490ed',
   },
   {
     icon: TrendingUp,
     title: 'Pre-Sale Remediation Value',
     description:
       'Remediation completed and documented before listing can reduce building inspection surprises. Trained agents can brief vendors on required work and check that it was documented.',
-    color: '#f4511e',
+    color: '#146fc2',
   },
   {
     icon: Shield,
@@ -102,6 +102,7 @@ export default async function RealEstateIndustryPage() {
     <IndustryPageLayout>
       <FAQSchema questions={faqs} />
       <IndustryHero
+        scene="industry:real-estate"
         icon={Home}
         industryName="Real Estate & Property Sales"
         accentColor={ACCENT_COLOR}

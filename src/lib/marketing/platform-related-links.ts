@@ -45,7 +45,7 @@ export const PLATFORM_RELATED_BY_HREF: Record<string, PlatformRelatedLink[]> = {
     {
       href: '/ccw-training/partner-demo',
       label: 'Partner demo',
-      detail: 'Ten-minute walkthrough including marketing pack (A7)',
+      detail: 'Ten-minute walkthrough, including the marketing pack',
     },
     {
       href: '/events/ccw-roadshow',
@@ -78,21 +78,33 @@ export const PLATFORM_RELATED_BY_HREF: Record<string, PlatformRelatedLink[]> = {
       label: 'Training costs',
       detail: 'Price with sources, not guesswork',
     },
-    { href: authorityPath, label: 'Authority Hub', detail: 'Cited sources for buyer questions' },
+    {
+      href: authorityPath,
+      label: 'Authority Hub',
+      detail: 'Facts about CARSI and where they come from',
+    },
   ],
   [authorityPath]: [
     {
       href: ROLE_GUIDES_HUB_PATH,
       label: 'Role guides',
-      detail: 'Audience-specific course bundles',
+      detail: 'Courses and sources for each job title',
     },
     { href: '/research', label: 'Research library', detail: 'Published articles and case notes' },
     { href: '/submit', label: 'Submit evidence', detail: 'Field notes and corrections' },
   ],
   [ROLE_GUIDES_HUB_PATH]: [
-    { href: authorityPath, label: 'Authority Hub', detail: 'Citation packs and machine assets' },
+    {
+      href: authorityPath,
+      label: 'Authority Hub',
+      detail: 'Facts about CARSI you can check and cite',
+    },
     { href: '/courses', label: 'Live courses', detail: 'What each guide links to today' },
-    { href: '/industries', label: 'Industries hub', detail: 'Broader sector entry points' },
+    {
+      href: '/industries',
+      label: 'Industries hub',
+      detail: 'Training by the kind of site you work',
+    },
   ],
   '/testimonials': [
     { href: '/courses', label: 'Start learning', detail: 'Same platform these teams used' },
@@ -101,7 +113,11 @@ export const PLATFORM_RELATED_BY_HREF: Record<string, PlatformRelatedLink[]> = {
   ],
   '/podcast': [
     { href: '/courses', label: 'CARSI training', detail: 'Courses operators mention on shows' },
-    { href: authorityPath, label: 'Authority Hub', detail: 'Cite or submit industry media' },
+    {
+      href: authorityPath,
+      label: 'Authority Hub',
+      detail: 'Facts about CARSI you can check and cite',
+    },
     { href: '/contact', label: 'List your show', detail: 'Free directory for AU pros' },
   ],
 };

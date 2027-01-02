@@ -15,10 +15,10 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
       <header>
         <PublicNavbar tone="light" />
       </header>
-      <main id="main-content" className={PUBLIC_PAGE_FULL_CLASS}>
+      <main id="main-content" className={`public-motion ${PUBLIC_PAGE_FULL_CLASS}`}>
         {children}
       </main>
-      <PublicFooter tone="light" />
+      <PublicFooter />
       <FloatingChatGate />
     </div>
   );

@@ -1,8 +1,6 @@
-import {
-  LANDING_DISPLAY_H2_CLASS,
-  LANDING_EYEBROW_CLASS,
-  PUBLIC_SHELL_INNER_CLASS,
-} from '@/components/landing/public-shell-width';
+import { ArrowUpRight } from 'lucide-react';
+
+import { PageSection, PANEL_BODY } from '@/components/marketing/page/PageSection';
 import { ccwFreeTools } from '@/lib/marketing/ccw-free-tools';
 
 /**
@@ -11,31 +9,33 @@ import { ccwFreeTools } from '@/lib/marketing/ccw-free-tools';
  */
 export function CcwFreeTools({ heading = 'Free CCW tools' }: { heading?: string }) {
   return (
-    <section
-      aria-labelledby="ccw-tools-heading"
-      className="border-t border-slate-200/70 bg-white py-16 md:py-20"
+    <PageSection
+      headingId="ccw-tools-heading"
+      title={heading}
+      lead="From Carpet Cleaners Warehouse. They open on the CCW website."
+      size="md"
     >
-      <div className={PUBLIC_SHELL_INNER_CLASS}>
-        <p className={LANDING_EYEBROW_CLASS}>From Carpet Cleaners Warehouse</p>
-        <h2 id="ccw-tools-heading" className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}>
-          {heading}
-        </h2>
-        <ul className="mt-8 grid gap-4 md:grid-cols-2">
-          {ccwFreeTools.map((tool) => (
-            <li key={tool.url} className="rounded-2xl border border-slate-200/80 bg-[#fafbfc] p-6">
-              <a
-                href={tool.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-base font-semibold text-[#146fc2] hover:underline"
-              >
+      <ul className="border-t border-slate-300">
+        {ccwFreeTools.map((tool) => (
+          <li key={tool.url} className="border-b border-slate-300">
+            <a
+              href={tool.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group grid gap-1 py-6 focus-visible:ring-2 focus-visible:ring-[#146fc2] focus-visible:outline-none md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] md:items-center md:gap-10 md:py-8"
+            >
+              <span className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-[-0.015em] text-slate-950 group-hover:text-[#146fc2]">
                 {tool.title}
-              </a>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{tool.description}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+              </span>
+              <span className={PANEL_BODY}>{tool.description}</span>
+              <ArrowUpRight
+                className="hidden h-7 w-7 text-slate-500 group-hover:text-[#146fc2] md:block"
+                aria-hidden
+              />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </PageSection>
   );
 }

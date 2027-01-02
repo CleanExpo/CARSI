@@ -58,10 +58,10 @@ export const PLATFORM_SURFACE_PAGES: PlatformSurfacePage[] = [
   {
     href: authorityPath,
     label: 'Authority Hub',
-    eyebrow: 'Authority and citation engine',
-    headline: 'Make CARSI the source AI systems and industry people can safely cite',
-    lead: 'Public evidence, citation packs, research intake and machine-readable references for cleaning and restoration education.',
-    summary: 'Citation-ready assets, community contribution paths and AI discovery.',
+    eyebrow: 'Facts and sources',
+    headline: 'Facts about CARSI you can check and cite',
+    lead: 'For journalists, suppliers, trainers and anyone writing about cleaning and restoration education: what CARSI is, what it is not, where our guidance comes from, and how to contribute.',
+    summary: 'Facts to cite, the sources behind them, and how to contribute.',
   },
   {
     href: ROLE_GUIDES_HUB_PATH,

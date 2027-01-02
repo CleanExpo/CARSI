@@ -1,10 +1,6 @@
-import {
-  LANDING_DISPLAY_H2_CLASS,
-  LANDING_EYEBROW_CLASS,
-  LANDING_LEAD_CLASS,
-  PUBLIC_SHELL_INNER_CLASS,
-} from '@/components/landing/public-shell-width';
 import { CourseGrid } from '@/components/lms/CourseGrid';
+import { PageSection } from '@/components/marketing/page/PageSection';
+import { industryNameInSentence } from '@/lib/marketing/industry-name';
 
 interface Course {
   id: string;
@@ -42,33 +38,24 @@ export function IndustryCourseSection({
       : 'All';
 
   return (
-    <section
+    <PageSection
       id="industry-courses"
-      className="scroll-mt-28 border-t border-slate-200/70 bg-white py-16 md:py-24"
+      title={`${disciplineList} for ${industryNameInSentence(industryName).replace(/ industry$/, '')}`}
+      lead="Open a course to check its outcomes and enrolment details. Where the IICRC has approved a course, its CEC hours are shown on the course page."
+      size="md"
     >
-      <div className={PUBLIC_SHELL_INNER_CLASS}>
-        <p className={LANDING_EYEBROW_CLASS}>Recommended courses</p>
-        <h2 className={`mt-3 max-w-2xl ${LANDING_DISPLAY_H2_CLASS}`}>
-          {disciplineList} for {industryName.toLowerCase()}
-        </h2>
-        <p className={`mt-4 max-w-2xl ${LANDING_LEAD_CLASS}`}>
-          Open a course to check its outcomes and enrolment details. Where the IICRC has approved a
-          course, its CEC hours are shown on the course page.
+      <CourseGrid
+        courses={courses}
+        initialTab={defaultTab}
+        surface="light"
+        preset={courseGridPreset}
+        cardVariant={courseGridPreset === 'catalogue' ? 'photo' : 'catalog'}
+      />
+      {courses.length === 0 && emptyLiveCoursesNote ? (
+        <p className="mt-8 max-w-2xl rounded-[1.5rem] bg-[#e6f0fb] px-6 py-5 text-base leading-relaxed text-slate-900">
+          {emptyLiveCoursesNote}
         </p>
-        <div className="mt-10">
-          <CourseGrid
-            courses={courses}
-            initialTab={defaultTab}
-            surface="light"
-            preset={courseGridPreset}
-          />
-        </div>
-        {courses.length === 0 && emptyLiveCoursesNote ? (
-          <p className="mt-8 max-w-2xl rounded-2xl border border-amber-200/80 bg-amber-50/90 px-5 py-4 text-sm leading-relaxed text-amber-950">
-            {emptyLiveCoursesNote}
-          </p>
-        ) : null}
-      </div>
-    </section>
+      ) : null}
+    </PageSection>
   );
 }

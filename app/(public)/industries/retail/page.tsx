@@ -63,7 +63,7 @@ const whyCards = [
     title: 'Food Court Compliance',
     description:
       'Odour control training for food service areas, covering indoor air quality in food courts.',
-    color: '#ed9d24',
+    color: '#2490ed',
   },
 ];
 
@@ -75,6 +75,7 @@ export default async function RetailIndustryPage() {
   return (
     <IndustryPageLayout>
       <IndustryHero
+        scene="industry:retail"
         icon={Store}
         industryName="Retail & Shopping Centres"
         accentColor={ACCENT_COLOR}

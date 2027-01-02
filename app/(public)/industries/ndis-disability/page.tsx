@@ -101,6 +101,7 @@ export default async function NDISDisabilityIndustryPage() {
     <IndustryPageLayout>
       <FAQSchema questions={faqs} />
       <IndustryHero
+        scene="industry:ndis-disability"
         icon={Heart}
         industryName="NDIS & Disability Services"
         accentColor={ACCENT_COLOR}

@@ -1,10 +1,50 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 
+import { BUTTON_BLUE, BUTTON_OUTLINE } from '@/components/marketing/buttons';
+import { PANEL_TITLE, PANEL_WHITE } from '@/components/marketing/page/PageSection';
+
 const pillBase =
-  'inline-flex min-h-9 items-center rounded-full border px-3.5 text-[12px] font-medium transition';
-const pillActive = `${pillBase} border-[#146fc2] bg-[#146fc2] text-white`;
-const pillIdle = `${pillBase} border-slate-200 bg-white text-slate-600 hover:border-[#2490ed]/40 hover:text-[#146fc2]`;
+  'inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-[#146fc2] focus-visible:ring-offset-2 focus-visible:outline-none';
+const pillActive = `${pillBase} bg-[#146fc2] text-white`;
+const pillIdle = `${pillBase} bg-white text-slate-700 ring-1 ring-slate-200 hover:text-[#146fc2] hover:ring-[#146fc2]`;
+
+export function HubFilterPills({
+  items,
+  activeValue,
+  allLabel = 'All',
+  buildHref,
+  label,
+}: {
+  items: readonly { value: string; label: string }[];
+  activeValue?: string;
+  allLabel?: string;
+  buildHref: (value?: string) => string;
+  /** Names the row for screen readers. */
+  label: string;
+}) {
+  return (
+    <nav aria-label={label} className="flex flex-wrap gap-2">
+      <Link
+        href={buildHref()}
+        aria-current={!activeValue ? 'true' : undefined}
+        className={!activeValue ? pillActive : pillIdle}
+      >
+        {allLabel}
+      </Link>
+      {items.map((item) => (
+        <Link
+          key={item.value}
+          href={buildHref(item.value)}
+          aria-current={activeValue === item.value ? 'true' : undefined}
+          className={activeValue === item.value ? pillActive : pillIdle}
+        >
+          {item.label}
+        </Link>
+      ))}
+    </nav>
+  );
+}
 
 export function HubCategoryPills({
   basePath,
@@ -19,150 +59,49 @@ export function HubCategoryPills({
   queryParams?: Record<string, string | undefined>;
   allLabel?: string;
 }) {
-  const buildHref = (category?: string) => {
-    const params = new URLSearchParams();
-    if (category) params.set('category', category);
-    if (queryParams) {
-      for (const [key, value] of Object.entries(queryParams)) {
-        if (value) params.set(key, value);
-      }
-    }
-    const qs = params.toString();
-    return qs ? `${basePath}?${qs}` : basePath;
-  };
-
   return (
-    <div className="flex flex-wrap gap-2">
-      <Link href={buildHref()} className={!activeCategory ? pillActive : pillIdle}>
-        {allLabel}
-      </Link>
-      {categories.map((cat) => (
-        <Link
-          key={cat}
-          href={buildHref(cat)}
-          className={activeCategory === cat ? pillActive : pillIdle}
-        >
-          {cat}
-        </Link>
-      ))}
-    </div>
+    <HubFilterPills
+      label="Filter by category"
+      items={categories.map((cat) => ({ value: cat, label: cat }))}
+      activeValue={activeCategory}
+      allLabel={allLabel}
+      buildHref={(category) => {
+        const params = new URLSearchParams();
+        if (category) params.set('category', category);
+        for (const [key, value] of Object.entries(queryParams ?? {})) {
+          if (value) params.set(key, value);
+        }
+        const qs = params.toString();
+        return qs ? `${basePath}?${qs}` : basePath;
+      }}
+    />
   );
 }
 
-export function HubFilterPills({
-  items,
-  activeValue,
-  allLabel,
-  buildHref,
-}: {
-  items: { value: string; label: string }[];
-  activeValue?: string;
-  allLabel: string;
-  buildHref: (value?: string) => string;
-}) {
-  return (
-    <div className="flex flex-wrap gap-2">
-      <Link href={buildHref()} className={!activeValue ? pillActive : pillIdle}>
-        {allLabel}
-      </Link>
-      {items.map((item) => (
-        <Link
-          key={item.value}
-          href={buildHref(item.value)}
-          className={activeValue === item.value ? pillActive : pillIdle}
-        >
-          {item.label}
-        </Link>
-      ))}
-    </div>
-  );
-}
-
-export function HubSecondaryPills({
-  items,
-  activeValue,
-  allLabel,
-  buildHref,
-}: {
-  items: { value: string; label: string }[];
-  activeValue?: string;
-  allLabel: string;
-  buildHref: (value?: string) => string;
-}) {
-  return (
-    <div className="flex flex-wrap gap-2">
-      <Link href={buildHref()} className={!activeValue ? pillActive : pillIdle}>
-        {allLabel}
-      </Link>
-      {items.map((item) => (
-        <Link
-          key={item.value}
-          href={buildHref(item.value)}
-          className={activeValue === item.value ? pillActive : pillIdle}
-        >
-          {item.label}
-        </Link>
-      ))}
-    </div>
-  );
-}
-
-export function HubEmptyState({ children }: { children: ReactNode }) {
-  return (
-    <div className="rounded-2xl border border-slate-200/80 bg-white px-6 py-16 text-center">
-      <p className="text-sm leading-relaxed text-slate-500">{children}</p>
-    </div>
-  );
-}
-
-export function HubCtaBanner({
+/** Shown when a list has nothing in it. Says so, and offers somewhere to go. */
+export function HubEmptyState({
   title,
-  description,
-  href,
-  ctaLabel,
+  children,
+  action,
 }: {
   title: string;
-  description: string;
-  href: string;
-  ctaLabel: string;
+  children: ReactNode;
+  action?: { href: string; label: string };
 }) {
   return (
-    <div className="mb-10 flex flex-col items-start justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white p-6 sm:flex-row sm:items-center">
-      <div>
-        <p className="font-[family-name:var(--font-display)] text-lg font-semibold text-slate-950">
-          {title}
-        </p>
-        <p className="mt-1 text-sm text-slate-500">{description}</p>
-      </div>
-      <Link
-        href={href}
-        className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-[#146fc2] px-6 text-sm font-semibold text-white hover:bg-[#0f5fa8]"
-      >
-        {ctaLabel}
-      </Link>
+    <div className={`${PANEL_WHITE} md:p-14`}>
+      <h2 className={`max-w-xl md:text-4xl ${PANEL_TITLE}`}>{title}</h2>
+      <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600">{children}</p>
+      {action ? (
+        <Link href={action.href} className={`mt-7 ${BUTTON_BLUE}`}>
+          {action.label}
+        </Link>
+      ) : null}
     </div>
   );
 }
 
-export function HubPlaceholderCard({ message }: { message: string }) {
-  return (
-    <div className="flex flex-col gap-3 rounded-2xl border border-slate-200/80 bg-white p-6">
-      <div className="h-4 w-3/4 animate-pulse rounded bg-slate-200/80" />
-      <div className="h-3 w-1/2 animate-pulse rounded bg-slate-200/60" />
-      <div className="h-10 w-full animate-pulse rounded-lg bg-slate-200/50" />
-      <p className="mt-auto text-xs text-slate-400">{message}</p>
-    </div>
-  );
-}
-
-export function HubSectionLabel({ children }: { children: ReactNode }) {
-  return (
-    <h2 className="mb-5 text-[11px] font-medium tracking-[0.24em] text-[#146fc2] uppercase">
-      {children}
-    </h2>
-  );
-}
-
+/** Invitation to contribute, at the foot or head of a list. */
 export function HubSuggestBanner({
   title,
   description,
@@ -175,17 +114,18 @@ export function HubSuggestBanner({
   ctaLabel: string;
 }) {
   return (
-    <div className="mt-16 rounded-2xl border border-slate-200/80 bg-white p-8 text-center">
-      <h3 className="font-[family-name:var(--font-display)] text-xl font-semibold text-slate-950">
-        {title}
-      </h3>
-      <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-slate-500">{description}</p>
-      <Link
-        href={href}
-        className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full bg-[#146fc2] px-6 text-sm font-semibold text-white hover:bg-[#0f5fa8]"
-      >
+    <div className="mt-14 flex flex-col items-start gap-6 border-t border-slate-300 pt-10 md:flex-row md:items-center md:justify-between">
+      <div className="max-w-2xl">
+        <h2 className={PANEL_TITLE}>{title}</h2>
+        <p className="mt-2 text-base leading-relaxed text-slate-600">{description}</p>
+      </div>
+      <Link href={href} className={`shrink-0 ${BUTTON_OUTLINE}`}>
         {ctaLabel}
       </Link>
     </div>
   );
+}
+
+export function HubSectionLabel({ children }: { children: ReactNode }) {
+  return <h2 className={`mb-6 md:text-3xl ${PANEL_TITLE}`}>{children}</h2>;
 }

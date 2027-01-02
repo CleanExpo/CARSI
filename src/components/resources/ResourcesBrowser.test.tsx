@@ -8,7 +8,7 @@ import { PUBLIC_RESOURCES_MENU } from '@/lib/navigation/public-nav';
 import { FREE_RESOURCES, isBuildingCodeResource } from '@/lib/resources/free-resources';
 import { RESOURCE_CATEGORIES } from '@/lib/resources/categories';
 
-import { BUILDING_CODE_NOTE, ResourcesBrowser } from './ResourcesBrowser';
+import { BUILDING_CODE_NOTE, ResourcesBrowser, TOPIC_PREVIEW } from './ResourcesBrowser';
 
 (
   globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT?: boolean }
@@ -151,5 +151,34 @@ describe('ResourcesBrowser building-code caution and draft labels', () => {
       li.textContent?.includes('Draft proposal — not in force')
     );
     expect(labelled.length).toBe(drafts.length);
+  });
+
+  it('shows a few guides per topic, then all of them, and every match once filtered', async () => {
+    const counts = RESOURCE_CATEGORIES.map(
+      (c) => [c.id, FREE_RESOURCES.filter((r) => r.category === c.id).length] as const
+    );
+    const [id, total] = counts.reduce((a, b) => (b[1] > a[1] ? b : a));
+    const section = () => document.getElementById(id)!;
+    const shown = () => section().querySelectorAll('li:not([hidden])').length;
+    expect(total).toBeGreaterThan(TOPIC_PREVIEW + 1);
+    expect(shown()).toBe(TOPIC_PREVIEW);
+    // The rest stay in the page for search engines.
+    expect(section().querySelectorAll('li')).toHaveLength(total);
+
+    const button = section().querySelector('button')!;
+    expect(button.textContent).toContain(`Show all ${total} guides`);
+    await act(async () => {
+      button.click();
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+    });
+    expect(shown()).toBe(total);
+    expect(button.getAttribute('aria-expanded')).toBe('true');
+    expect(document.activeElement).toBe(section().querySelectorAll('li a')[TOPIC_PREVIEW]);
+    act(() => button.click());
+    expect(shown()).toBe(TOPIC_PREVIEW);
+
+    selectCategory(id);
+    expect(shown()).toBe(total);
+    expect(section().querySelector('button')).toBeNull();
   });
 });

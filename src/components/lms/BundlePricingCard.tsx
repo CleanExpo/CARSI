@@ -25,9 +25,9 @@ interface BundleProps {
 
 const tagColors: Record<string, { bg: string; text: string; border: string }> = {
   mining: {
-    bg: 'rgba(237,157,36,0.12)',
-    text: '#ed9d24',
-    border: 'rgba(237,157,36,0.3)',
+    bg: 'rgba(36,144,237,0.12)',
+    text: '#2490ed',
+    border: 'rgba(36,144,237,0.3)',
   },
   'commercial-cleaning': {
     bg: 'rgba(38,196,160,0.12)',
@@ -150,7 +150,7 @@ export function BundlePricingCard({ bundle }: BundleProps) {
               ${originalPrice.toFixed(0)}
             </span>
           )}
-          <span className="text-xl font-bold" style={{ color: '#ed9d24' }}>
+          <span className="text-xl font-bold" style={{ color: '#2490ed' }}>
             ${price.toFixed(0)} AUD
           </span>
           {savings != null && savings > 0 && (
@@ -171,8 +171,8 @@ export function BundlePricingCard({ bundle }: BundleProps) {
           href="/membership/enrol"
           className="flex w-full items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-all duration-150"
           style={{
-            background: 'linear-gradient(135deg, #ed9d24 0%, #d68820 100%)',
-            color: '#000',
+            background: '#146fc2',
+            color: '#fff',
           }}
         >
           Enrol in Bundle &rarr;

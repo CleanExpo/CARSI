@@ -10,9 +10,6 @@ export const PUBLIC_PAGE_FULL_CLASS = 'w-full';
 export const PUBLIC_CHROME_NAV_CLASS =
   'relative sticky top-0 z-50 border-b border-white/[0.08] bg-[#0f172a] bg-gradient-to-b from-[#152238] via-[#0f172a] to-[#0d1524] shadow-[0_8px_32px_-16px_rgba(15,23,42,0.55)] backdrop-blur-md';
 
-export const PUBLIC_CHROME_FOOTER_CLASS =
-  'border-t border-white/[0.08] bg-[#0b1220] bg-gradient-to-b from-[#0f172a] via-[#0d1524] to-[#0a101c]';
-
 export const PUBLIC_CHROME_LINK_CLASS =
   'rounded-md px-2 py-2 text-sm font-medium text-white/78 transition-colors duration-150 hover:bg-white/[0.08] hover:text-white focus-visible:ring-2 focus-visible:ring-[#2490ed]/45 focus-visible:outline-none';
 
@@ -27,9 +24,6 @@ export const PUBLIC_CHROME_AUTH_BAND_CLASS =
 /** Light professional chrome, used on the homepage and other light marketing surfaces. */
 export const PUBLIC_LIGHT_NAV_CLASS =
   'relative sticky top-0 z-50 border-b border-slate-200/80 bg-white/85 shadow-[0_8px_30px_-24px_rgba(15,23,42,0.18)] backdrop-blur-xl';
-
-export const PUBLIC_LIGHT_FOOTER_CLASS =
-  'relative overflow-hidden border-t border-slate-200/80 bg-white';
 
 export const PUBLIC_LIGHT_LINK_CLASS =
   'rounded-md px-2 py-2 text-sm font-medium text-slate-600 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-950 focus-visible:ring-2 focus-visible:ring-[#2490ed]/35 focus-visible:outline-none';

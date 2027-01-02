@@ -5,13 +5,8 @@ import { PublicFooter } from './PublicFooter';
 
 /**
  * The public footer carries the cross-sell to RestoreAssist, CARSI's sister
- * product. Two things are easy to get wrong and invisible once shipped.
- *
- * First, the footer renders in two tones and they are separate JSX trees, not
- * one component with a prop. A link added to `chrome` alone is simply absent
- * on every page that uses `light`, and nothing else in the suite notices.
- *
- * Second, the explainer link has to land on the product-overview video rather
+ * product. One thing is easy to get wrong and invisible
+ * once shipped: the explainer link has to land on the product-overview video rather
  * than the top of the RestoreAssist marketing home. That depends on the
  * `#overview` fragment surviving; drop it and the link still returns 200, so
  * only an assertion on the href catches it.
@@ -24,40 +19,30 @@ import { PublicFooter } from './PublicFooter';
 const RESTOREASSIST_HOME = 'https://restoreassist.app';
 const RESTOREASSIST_EXPLAINER = 'https://restoreassist.app/#overview';
 
-// Same per-tone shape as src/lib/marketing/legal-pages.test.tsx, which records
-// that an independent review once deleted the light strip's two links while
-// that suite still passed. Every current caller passes tone="light"
-// (app/page.tsx, app/(public)/layout.tsx), so a test that renders only the
-// default would prove nothing about the footer anyone actually sees.
-const TONES = ['chrome', 'light'] as const;
-
 describe('PublicFooter — RestoreAssist cross-sell', () => {
-  it.each(TONES)('the %s footer does not publish a staff login', (tone) => {
-    const html = renderToStaticMarkup(<PublicFooter tone={tone} />);
+  it('the footer does not publish a staff login', () => {
+    const html = renderToStaticMarkup(<PublicFooter />);
     expect(html).not.toContain('Staff login');
     expect(html).not.toContain('href="/admin"');
   });
 
-  it.each(TONES)('the %s footer links to RestoreAssist', (tone) => {
-    const html = renderToStaticMarkup(<PublicFooter tone={tone} />);
+  it('the footer links to RestoreAssist', () => {
+    const html = renderToStaticMarkup(<PublicFooter />);
     expect(html).toContain(`href="${RESTOREASSIST_HOME}"`);
   });
 
-  it.each(TONES)(
-    'the %s footer links straight to the explainer video, not the page top',
-    (tone) => {
-      const html = renderToStaticMarkup(<PublicFooter tone={tone} />);
-      expect(html).toContain(`href="${RESTOREASSIST_EXPLAINER}"`);
-    }
-  );
+  it('the footer links straight to the explainer video, not the page top', () => {
+    const html = renderToStaticMarkup(<PublicFooter />);
+    expect(html).toContain(`href="${RESTOREASSIST_EXPLAINER}"`);
+  });
 
-  it.each(TONES)('the %s footer labels the explainer link in words, not icon-only', (tone) => {
-    const html = renderToStaticMarkup(<PublicFooter tone={tone} />);
+  it('the footer labels the explainer link in words, not icon-only', () => {
+    const html = renderToStaticMarkup(<PublicFooter />);
     expect(html).toContain('Explainer videos');
   });
 
-  it.each(TONES)('the %s footer opens both RestoreAssist links in a new tab, safely', (tone) => {
-    const html = renderToStaticMarkup(<PublicFooter tone={tone} />);
+  it('the footer opens both RestoreAssist links in a new tab, safely', () => {
+    const html = renderToStaticMarkup(<PublicFooter />);
     // Every anchor pointing at restoreassist.app must carry both tokens: a bare
     // target="_blank" hands the opened page a live window.opener back into
     // carsi.com.au.

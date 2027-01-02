@@ -1264,3 +1264,372 @@ html[data-margot-open] .lesson-footer-nav {
     animation: none;
   }
 }
+
+/* ============================================
+   PUBLIC PAGE SCENES (photo heroes, photo bands and scroll reveals on public pages)
+   Scroll timelines only, so there is no scroll listener and no client JavaScript.
+   Everything is laid out in its final state first. Motion is added inside @supports and
+   prefers-reduced-motion: no-preference, so nothing can stay hidden where it does not run.
+   Reveals use the `translate` and `scale` properties and no forwards fill, so hover styles
+   work as normal once a card has settled.
+   ============================================ */
+/* Full-screen photo hero: the photo fills the section, the copy sits over its dark side. */
+section:has(> .hero-scene) {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: min(84svh, 54rem);
+  border: 0;
+  background: #fff;
+}
+section:has(> .hero-scene--compact) {
+  min-height: min(62svh, 38rem);
+}
+.hero-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.hero-scene__frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #071426;
+}
+/* Shade for legible copy, not decoration. */
+.hero-scene__frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgb(5 14 27 / 0.88), rgb(5 14 27 / 0.1) 70%),
+    linear-gradient(to right, rgb(5 14 27 / 0.82), rgb(5 14 27 / 0.45) 50%, rgb(5 14 27 / 0) 85%);
+}
+@media (max-width: 1023px) {
+  .hero-scene__frame::after {
+    background: linear-gradient(to top, rgb(5 14 27 / 0.94) 35%, rgb(5 14 27 / 0.5));
+  }
+}
+section:has(> .hero-scene) > [aria-hidden] {
+  display: none;
+}
+:has(> .hero-scene) > :not(.hero-scene) {
+  padding-block: clamp(6rem, 16svh, 10rem) clamp(2.5rem, 7svh, 4.5rem);
+
+  /* A form card inside a hero keeps its own light styling: mark it data-hero-card. */
+  h1:where(:not([data-hero-card] *, [data-hero-card])) {
+    max-width: 17ch;
+    font-size: clamp(2.6rem, 5.9vw, 5.5rem);
+    line-height: 1.01;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    color: #fff;
+  }
+  p:where(:not([data-hero-card] *, [data-hero-card])) {
+    color: #d3dfec;
+  }
+  p[class*='uppercase']:where(:not([data-hero-card] *, [data-hero-card])) {
+    color: #8cc8ff;
+  }
+  h1 ~ p:not([class*='border']):where(:not([data-hero-card] *, [data-hero-card])) {
+    max-width: 40rem;
+  }
+  p:not([class*='border']) a:where(:not([data-hero-card] *, [data-hero-card])),
+  a[class*='underline']:where(:not([data-hero-card] *, [data-hero-card])) {
+    color: #a9d6ff;
+  }
+  /* Secondary buttons, pills and figures become clear glass over the photo. */
+  :is(a, span, div, p)[class*='border']:not([class*='bg-[#146fc2]'], [class*='border-t ']):where(
+      :not([data-hero-card] *, [data-hero-card])
+    ) {
+    border-color: rgb(255 255 255 / 0.28);
+    background: rgb(8 22 40 / 0.5);
+    color: #fff;
+    box-shadow: none;
+    backdrop-filter: blur(10px);
+  }
+  :is(a)[class*='border']:where(:not([data-hero-card] *, [data-hero-card])):hover {
+    border-color: rgb(255 255 255 / 0.75);
+  }
+  p[class*='border']:where(:not([data-hero-card] *, [data-hero-card])) {
+    color: #ffe3b3;
+    border-color: rgb(255 211 138 / 0.45);
+  }
+  div[class*='border'] p:first-child:where(:not([data-hero-card] *, [data-hero-card])) {
+    color: #fff;
+  }
+  [class*='border-t ']:where(:not([data-hero-card] *, [data-hero-card])) {
+    border-color: rgb(255 255 255 / 0.18);
+  }
+  dt:where(:not([data-hero-card] *, [data-hero-card])) {
+    color: #b9cade;
+  }
+  dd:where(:not([data-hero-card] *, [data-hero-card])),
+  h1 span:where(:not([data-hero-card] *, [data-hero-card])) {
+    color: #fff;
+  }
+  nav:where(:not([data-hero-card] *, [data-hero-card])) {
+    justify-content: flex-start;
+  }
+}
+
+/* Homepage hero: shade for legible copy, heaviest behind the headline and the subject bar. */
+.home-hero-shade {
+  background:
+    linear-gradient(to top, rgb(5 14 27 / 0.95), rgb(5 14 27 / 0.55) 38%, rgb(5 14 27 / 0) 75%),
+    linear-gradient(to right, rgb(5 14 27 / 0.88), rgb(5 14 27 / 0.55) 48%, rgb(5 14 27 / 0) 88%);
+}
+@media (max-width: 1023px) {
+  .home-hero-shade {
+    background: linear-gradient(to top, rgb(5 14 27 / 0.97) 45%, rgb(5 14 27 / 0.62));
+  }
+}
+@keyframes home-hero-timer {
+  from {
+    transform: scaleX(0);
+  }
+}
+.home-hero-timer {
+  animation: home-hero-timer 5.5s linear;
+}
+
+/* Step cards that pin under the header and stack over each other as the page scrolls. */
+@media (min-width: 1024px) and (min-height: 700px) {
+  .stack-card {
+    position: sticky;
+    top: calc(5.5rem + var(--i) * 1.1rem);
+  }
+}
+
+/* Photo panels in a row: the one pointed at or focused opens up. */
+@media (min-width: 1024px) {
+  .panel-row > * {
+    flex: 1 1 0;
+    transition: flex-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .panel-row > :first-child,
+  .panel-row > :is(:hover, :focus-within) {
+    flex-grow: 2.6;
+  }
+  .panel-row:is(:hover, :focus-within) > :first-child:not(:hover, :focus-within) {
+    flex-grow: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel-row > * {
+    transition: none;
+  }
+}
+
+.scene-band {
+  position: relative;
+  background: #fff;
+}
+.scene-band__frame {
+  position: relative;
+  overflow: hidden;
+  height: clamp(18rem, 62vw, 40rem);
+  background: #dfe8f1;
+}
+
+.public-scroll-progress {
+  display: none;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    translate: 0 44px;
+  }
+}
+@keyframes hero-card {
+  to {
+    clip-path: inset(0 3.5% 5% round 2.5rem);
+  }
+}
+@keyframes hero-leave {
+  to {
+    opacity: 0;
+    translate: 0 -70px;
+  }
+}
+@keyframes portrait-rise {
+  from {
+    opacity: 0;
+    translate: 0 90px;
+  }
+}
+@keyframes portrait-drift {
+  to {
+    transform: translateY(var(--portrait-drift, 40px));
+  }
+}
+@keyframes scene-settle {
+  from {
+    scale: 1.22;
+  }
+  to {
+    scale: 1.04;
+  }
+}
+@keyframes scene-drift {
+  from {
+    scale: 1.16;
+    translate: 0 -5%;
+  }
+  to {
+    scale: 1.16;
+    translate: 0 5%;
+  }
+}
+@keyframes scene-hero-exit {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 9%;
+  }
+}
+@keyframes scene-band-open {
+  from {
+    clip-path: inset(8% 9% round 2.5rem);
+  }
+  to {
+    clip-path: inset(0 0 round 0);
+  }
+}
+/* Moves only. Never fade from 0 here: a browser that drops a frame of a scroll-linked animation
+   can leave the element unpainted, and content must not depend on that. */
+@keyframes public-rise {
+  from {
+    translate: 0 56px;
+  }
+}
+@keyframes public-progress {
+  from {
+    scale: 0 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-portrait {
+    animation: portrait-rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .about-portrait--low {
+    --portrait-drift: -110px;
+    animation-delay: 0.14s;
+  }
+  .hero-scene__image {
+    scale: 1.04;
+    animation: scene-settle 2.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  :has(> .hero-scene) > :not(.hero-scene) :is(h1, h1 ~ *, p:has(+ h1)) {
+    animation: hero-rise 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  :has(> .hero-scene) > :not(.hero-scene) h1 {
+    animation-delay: 0.08s;
+  }
+  :has(> .hero-scene) > :not(.hero-scene) h1 + * {
+    animation-delay: 0.2s;
+  }
+  :has(> .hero-scene) > :not(.hero-scene) h1 + * ~ * {
+    animation-delay: 0.32s;
+  }
+
+  @supports (animation-timeline: view()) {
+    .about-portrait {
+      animation:
+        portrait-rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) backwards,
+        portrait-drift linear both;
+      animation-timeline: auto, scroll(root);
+      animation-range:
+        normal,
+        0px 900px;
+    }
+    /* Scrolling away, the photo closes from edge to edge into a card and the copy lifts off. */
+    section:has(> .hero-scene) {
+      view-timeline: --hero block;
+    }
+    .hero-scene__frame {
+      animation: hero-card linear both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 55%;
+    }
+    .hero-scene__image {
+      animation:
+        scene-settle 2.6s cubic-bezier(0.16, 1, 0.3, 1) backwards,
+        scene-hero-exit linear both;
+      animation-timeline: auto, --hero;
+      animation-range: normal, exit;
+    }
+    :has(> .hero-scene) > :not(.hero-scene) {
+      animation: hero-leave linear both;
+      animation-timeline: --hero;
+      animation-range: exit 25% exit 85%;
+    }
+    .scene-drift,
+    .scene-band__image {
+      animation: scene-drift linear both;
+      animation-timeline: view();
+    }
+    .scene-band__frame {
+      animation: scene-band-open linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 48%;
+    }
+
+    /* Headings and cards rise as they enter. Forms and their wrappers never move. */
+    .public-motion section h2,
+    .public-motion
+      section
+      :is(.grid, ol, ul)
+      > :is(article, a, li, div):not(:has(form, input, select, textarea, iframe, video)) {
+      animation: public-rise cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      animation-timeline: view();
+      animation-range: entry 0px entry 200px;
+    }
+    /* Neighbours in a row land one after another. */
+    .public-motion section .grid > :nth-child(3n + 2) {
+      animation-range: entry 30px entry 250px;
+    }
+    .public-motion section .grid > :nth-child(3n + 3) {
+      animation-range: entry 60px entry 300px;
+    }
+    /* A card that is already moving carries its contents; they do not move again. */
+    .public-motion
+      section
+      :is(.grid, ol, ul)
+      > :is(article, a, li, div)
+      :is(h2, a, li, div, article),
+    .public-motion form *,
+    .public-motion [style*='opacity'],
+    .public-motion .about-hero :is(h2, li, div) {
+      animation-name: none;
+    }
+    .public-motion .about-hero .about-portrait {
+      animation-name: portrait-rise, portrait-drift;
+    }
+
+    .public-scroll-progress {
+      display: block;
+      position: absolute;
+      inset: auto 0 -1px 0;
+      height: 2px;
+      background: #2490ed;
+      transform-origin: 0 50%;
+      pointer-events: none;
+      animation: public-progress linear;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+/* A printed page has no scroll position, so nothing may wait for one. */
+@media print {
+  .public-motion *,
+  .hero-scene__frame,
+  .scene-band__frame {
+    animation: none !important;
+  }
+}

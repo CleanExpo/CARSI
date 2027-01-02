@@ -87,7 +87,7 @@ const whyCards = [
     title: 'Heritage Buildings',
     description:
       'Applied structural drying for heritage-listed government buildings. Fire and smoke response training for emergency teams.',
-    color: '#ed9d24',
+    color: '#2490ed',
   },
 ];
 
@@ -96,6 +96,7 @@ export default async function GovernmentDefenceIndustryPage() {
     <IndustryPageLayout>
       <FAQSchema questions={faqs} />
       <IndustryHero
+        scene="industry:government-defence"
         icon={Building2}
         industryName="Government & Defence"
         accentColor={ACCENT_COLOR}

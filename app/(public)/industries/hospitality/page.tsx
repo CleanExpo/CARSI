@@ -36,10 +36,10 @@ export const metadata: Metadata = buildIndustryMetadata(
   ]
 );
 
-const ACCENT_COLOR = '#ed9d24';
+const ACCENT_COLOR = '#2490ed';
 
 const topics = [
-  { label: 'Water damage', color: '#ed9d24' },
+  { label: 'Water damage', color: '#2490ed' },
   { label: 'Carpet care', color: '#d48b1e' },
   { label: 'Structural drying', color: '#bb7918' },
   { label: 'Odour control', color: '#a36712' },
@@ -99,7 +99,7 @@ const whyCards = [
     title: 'Rooms have to come back tonight',
     description:
       'A leaking guest bathroom cannot wait on a weekday classroom. Train extraction and drying so inventory returns before reviews pile up.',
-    color: '#ed9d24',
+    color: '#2490ed',
   },
   {
     icon: Footprints,
@@ -122,6 +122,7 @@ export default async function HospitalityIndustryPage() {
     <IndustryPageLayout>
       <FAQSchema questions={faqs} />
       <IndustryHero
+        scene="industry:hospitality"
         icon={Hotel}
         industryName="Hospitality & Tourism"
         accentColor={ACCENT_COLOR}
@@ -141,7 +142,6 @@ export default async function HospitalityIndustryPage() {
       />
 
       <IndustrySearchTopics
-        eyebrow="What crews search"
         title="Four hotel problems, four live courses"
         body="Start with these introductions for common hotel-site tasks. Where the IICRC has approved a course, its CEC hours are shown on the course page. Property procedures, site induction and role-specific competency checks still apply."
         topics={hospitalitySearchTopics}

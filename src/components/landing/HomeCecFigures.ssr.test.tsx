@@ -39,7 +39,7 @@ async function homepageMockupText(): Promise<string> {
   const { AnimatedHero } = await import('./AnimatedHero');
   const { HomeHowItWorksSection } = await import('./HomeHowItWorksSection');
   return [
-    text(renderToStaticMarkup(createElement(AnimatedHero, { benefits: [] }))),
+    text(renderToStaticMarkup(createElement(AnimatedHero))),
     text(renderToStaticMarkup(createElement(HomeHowItWorksSection))),
   ].join(' ');
 }

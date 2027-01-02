@@ -8,6 +8,12 @@ export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
 export default async function Image() {
+  // The reversed wordmark for dark grounds (src/components/landing/carsi-logo.ts). ImageResponse
+  // accepts an ArrayBuffer as src; the img type does not know that.
+  const logo = (await fetch(new URL('../public/logo/dark-logo.png', import.meta.url)).then((res) =>
+    res.arrayBuffer()
+  )) as unknown as string;
+
   return new ImageResponse(
     <div
       style={{
@@ -31,33 +37,7 @@ export default async function Image() {
           marginBottom: '40px',
         }}
       >
-        <div
-          style={{
-            width: '56px',
-            height: '56px',
-            borderRadius: '12px',
-            background: 'linear-gradient(135deg, #2490ed 0%, #38a8ff 100%)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            marginRight: '16px',
-            fontSize: '28px',
-            fontWeight: 'bold',
-            color: 'white',
-          }}
-        >
-          C
-        </div>
-        <span
-          style={{
-            fontSize: '32px',
-            fontWeight: '600',
-            color: 'rgba(255,255,255,0.9)',
-            letterSpacing: '-0.02em',
-          }}
-        >
-          CARSI
-        </span>
+        <img src={logo} width={199} height={56} alt="" />
       </div>
 
       {/* Headline */}
@@ -151,7 +131,7 @@ export default async function Image() {
           left: 0,
           right: 0,
           height: '4px',
-          background: 'linear-gradient(90deg, #2490ed 0%, #ed9d24 100%)',
+          background: 'linear-gradient(90deg, #146fc2 0%, #7cc4ff 100%)',
         }}
       />
     </div>,

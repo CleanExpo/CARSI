@@ -1,6 +1,6 @@
+import { HeroScene } from '@/components/marketing/scene/PageScene';
 import type { LucideIcon } from 'lucide-react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import Image from 'next/image';
 import Link from 'next/link';
 
 import {
@@ -8,7 +8,7 @@ import {
   LANDING_LEAD_CLASS,
   PUBLIC_SHELL_INNER_CLASS,
 } from '@/components/landing/public-shell-width';
-import type { AuthorityHeroImage } from '@/lib/marketing/authority-pages';
+import type { PageSceneKey } from '@/lib/marketing/page-scenes';
 import { ROLE_GUIDES_HUB_PATH } from '@/lib/marketing/role-guides-path';
 
 interface RoleGuideHeroProps {
@@ -18,7 +18,7 @@ interface RoleGuideHeroProps {
   headlineAccent: string;
   description: string;
   topics: string[];
-  heroImage: AuthorityHeroImage | null;
+  scene: PageSceneKey;
   stats: { value: string; label: string }[];
   sourcesUpdatedLabel: string;
   approvalLabel?: string;
@@ -31,17 +31,13 @@ export function RoleGuideHero({
   headlineAccent,
   description,
   topics,
-  heroImage,
+  scene,
   stats,
   sourcesUpdatedLabel,
   approvalLabel,
 }: RoleGuideHeroProps) {
   return (
     <section className="relative overflow-hidden border-b border-slate-200/80 bg-[#fafbfc]">
-      <div
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(165deg,rgba(36,144,237,0.06)_0%,transparent_42%)]"
-        aria-hidden
-      />
       <div className={`relative ${PUBLIC_SHELL_INNER_CLASS} py-10 md:py-14 lg:py-16`}>
         <Link
           href={ROLE_GUIDES_HUB_PATH}
@@ -51,7 +47,7 @@ export function RoleGuideHero({
           All role guides
         </Link>
 
-        <div className="mt-8 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_min(100%,340px)] lg:gap-14 xl:grid-cols-[minmax(0,1fr)_380px]">
+        <div className="mt-8">
           <div className="min-w-0">
             <p className={`${LANDING_EYEBROW_CLASS} inline-flex items-center gap-2`}>
               <Icon className="h-3.5 w-3.5" aria-hidden />
@@ -108,27 +104,9 @@ export function RoleGuideHero({
             </p>
           </div>
 
-          {heroImage ? (
-            <aside className="mx-auto w-full max-w-[280px] sm:max-w-[320px] lg:mx-0 lg:w-full lg:max-w-none">
-              <figure>
-                <div className="relative aspect-square w-full overflow-hidden rounded-[1.35rem] bg-slate-200/80 shadow-[0_28px_56px_-36px_rgba(15,23,42,0.45)] ring-1 ring-slate-900/[0.06]">
-                  <Image
-                    src={heroImage.src}
-                    alt={heroImage.alt}
-                    fill
-                    sizes="(min-width: 1024px) 40vw, 320px"
-                    loading="eager"
-                    className="size-full object-cover object-center"
-                  />
-                </div>
-                <figcaption className="mt-3 text-xs leading-relaxed text-slate-500">
-                  {heroImage.alt}
-                </figcaption>
-              </figure>
-            </aside>
-          ) : null}
         </div>
       </div>
+      <HeroScene scene={scene} />
     </section>
   );
 }

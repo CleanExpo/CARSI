@@ -216,7 +216,7 @@ export function LoginForm() {
           type="submit"
           disabled={isLoading}
           className="min-h-12 w-full rounded-lg py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50"
-          style={{ background: '#9a4a00' }}
+          style={{ background: '#146fc2' }}
         >
           {isLoading ? 'Signing in...' : 'Sign in'}
         </button>

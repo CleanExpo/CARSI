@@ -2,17 +2,15 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { HomeFinalCtaSection } from '@/components/landing/HomeFinalCtaSection';
-import { HomeTrustStrip } from '@/components/landing/HomeTrustStrip';
-import {
-  LANDING_DISPLAY_H2_CLASS,
-  LANDING_EYEBROW_CLASS,
-  LANDING_LEAD_CLASS,
-  PUBLIC_SHELL_INNER_CLASS,
-} from '@/components/landing/public-shell-width';
+import { BUTTON_ON_DARK, BUTTON_WHITE } from '@/components/marketing/buttons';
 import { CalendarAnytimeCourses } from '@/components/marketing/hub/CalendarAnytimeCourses';
 import { CalendarEventLedger, CalendarMonthJump } from '@/components/marketing/hub/CalendarAgenda';
 import { COMMUNITY_NAV } from '@/components/marketing/hub/community-nav';
-import { HubEmptyState, HubFilterPills, HubSecondaryPills } from '@/components/marketing/hub/HubUi';
+import { HubEmptyState, HubFilterPills } from '@/components/marketing/hub/HubUi';
+import { PageHero } from '@/components/marketing/page/PageHero';
+import { PageSection } from '@/components/marketing/page/PageSection';
+import { SectionNav } from '@/components/marketing/page/SectionNav';
+import { PlatformMidCtaBanner } from '@/components/marketing/platform/PlatformPagePattern';
 import { BreadcrumbSchema } from '@/components/seo';
 import {
   buildCalendarCourseEntries,
@@ -134,6 +132,14 @@ function groupByMonth(events: EventSummary[]): [string, EventSummary[]][] {
     .map(([key, list]) => [key, list.sort((a, b) => a.start_date.localeCompare(b.start_date))]);
 }
 
+function calendarHref(type?: string, category?: string): string {
+  const params = new URLSearchParams();
+  if (type) params.set('type', type);
+  if (category) params.set('category', category);
+  const qs = params.toString();
+  return qs ? `/calendar?${qs}` : '/calendar';
+}
+
 function nextEventCopy(event: EventSummary | undefined): string | null {
   if (!event) return null;
   const when = new Date(event.start_date).toLocaleDateString('en-AU', {
@@ -160,7 +166,6 @@ export default async function CalendarPage({
   }
   const courseTopics = groupCoursesByTopic(courseEntries);
   const grouped = groupByMonth(events);
-  const placeholderCount = courseEntries.length > 0 ? 0 : Math.max(0, 3 - events.length);
   const nextUp = events.slice().sort((a, b) => a.start_date.localeCompare(b.start_date))[0];
   const monthJumps = grouped.map(([key, list]) => ({
     key,
@@ -180,150 +185,93 @@ export default async function CalendarPage({
     <>
       <BreadcrumbSchema items={breadcrumbs} />
 
-      <section className="relative overflow-hidden border-b border-slate-200/70 bg-white">
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_80%_0%,rgba(36,144,237,0.12),transparent_58%)]"
-          aria-hidden
-        />
-        <div className={`relative ${PUBLIC_SHELL_INNER_CLASS} py-16 md:py-24`}>
-          <div className="grid items-end gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(240px,0.7fr)]">
-            <div>
-              <p className={LANDING_EYEBROW_CLASS}>Industry calendar</p>
-              <h1 className="mt-3 max-w-3xl font-[family-name:var(--font-display)] text-[2.15rem] leading-[1.1] font-semibold tracking-[-0.02em] text-slate-950 md:text-[3.1rem] md:leading-[1.06]">
-                Dated field days, then start-anytime courses
-              </h1>
-              <p className={`mt-5 max-w-2xl text-pretty ${LANDING_LEAD_CLASS}`}>
-                National conferences, training, webinars and workshops for restoration and indoor
-                environment crews — plus Australian-produced CARSI courses you can open tonight.
-              </p>
-              {nextEventCopy(nextUp) ? (
-                <p className="mt-6 max-w-xl text-sm font-medium text-slate-700">
-                  {nextEventCopy(nextUp)}
-                </p>
-              ) : null}
-              <nav className="mt-8 flex flex-wrap gap-2" aria-label="Community and resources">
-                {COMMUNITY_NAV.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`rounded-full border px-3 py-1.5 text-[11px] font-medium transition ${
-                      item.href === '/calendar'
-                        ? 'border-[#146fc2] bg-[#146fc2] text-white'
-                        : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-[#2490ed]/40 hover:text-[#146fc2]'
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </nav>
-            </div>
-            <div className="rounded-2xl border border-slate-200/80 bg-[#fafbfc] p-6">
-              <p className="text-[10px] font-semibold tracking-[0.18em] text-slate-400 uppercase">
-                Today · Australia
-              </p>
-              <p className="mt-3 font-[family-name:var(--font-display)] text-[3rem] leading-none font-semibold tracking-[-0.04em] text-slate-950 tabular-nums">
-                {new Date().toLocaleDateString('en-AU', { day: '2-digit' })}
-              </p>
-              <p className="mt-2 text-sm text-slate-500">
-                {new Date().toLocaleDateString('en-AU', {
-                  weekday: 'long',
-                  month: 'long',
-                  year: 'numeric',
-                })}
-              </p>
-              <p className="mt-5 text-xs leading-relaxed text-slate-400">
-                Dated listings stay on the rail. Self-paced CARSI courses never receive a made-up
-                start date.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <HomeTrustStrip
-        stats={[
-          { value: total > 0 ? String(total) : '—', label: 'Upcoming events' },
-          { value: String(courseEntries.length), label: 'Start-anytime courses' },
-          { value: String(monthJumps.length || '—'), label: 'Months on the rail' },
-          { value: 'Free', label: 'To list an event' },
-        ]}
+      <PageHero
+        scene="presenter"
+        inset="tower-glass"
+        title="Events and courses for the trade"
+        lead={
+          <>
+            <p>
+              National conferences, training, webinars and workshops for restoration and indoor
+              environment crews, plus Australian-produced CARSI courses you can open tonight.
+            </p>
+            {nextEventCopy(nextUp) ? (
+              <p className="font-semibold text-white">{nextEventCopy(nextUp)}</p>
+            ) : null}
+          </>
+        }
+        actions={
+          <>
+            <Link href="#carsi-courses" className={BUTTON_WHITE}>
+              Courses you can start now
+            </Link>
+            <Link href="/submit/event" className={BUTTON_ON_DARK}>
+              Submit an event
+            </Link>
+          </>
+        }
       />
+      <SectionNav items={COMMUNITY_NAV} current="/calendar" label="Community and resources" />
 
-      <section className="border-t border-slate-200/70 bg-white py-10 md:py-12">
-        <div className={PUBLIC_SHELL_INNER_CLASS}>
-          <div className="mb-5">
-            <HubFilterPills
-              items={EVENT_TYPES}
-              activeValue={type}
-              allLabel="All types"
-              buildHref={(value) => {
-                const params = new URLSearchParams();
-                if (value) params.set('type', value);
-                if (category) params.set('category', category);
-                const qs = params.toString();
-                return qs ? `/calendar?${qs}` : '/calendar';
-              }}
-            />
-          </div>
-          <HubSecondaryPills
+      <PageSection
+        tone="soft"
+        title="Upcoming events"
+        lead={
+          total > 0
+            ? `${total} dated event${total === 1 ? '' : 's'} listed. Filter by type or trade, or jump to a month.`
+            : 'Filter by event type or by trade.'
+        }
+      >
+        <div className="space-y-4">
+          <HubFilterPills
+            label="Filter by event type"
+            items={EVENT_TYPES}
+            activeValue={type}
+            allLabel="All types"
+            buildHref={(value) => calendarHref(value, category)}
+          />
+          <HubFilterPills
+            label="Filter by trade"
             items={INDUSTRY_SEGMENTS.map((seg) => ({ value: seg, label: seg }))}
             activeValue={category}
-            allLabel="All segments"
-            buildHref={(value) => {
-              const params = new URLSearchParams();
-              if (type) params.set('type', type);
-              if (value) params.set('category', value);
-              const qs = params.toString();
-              return qs ? `/calendar?${qs}` : '/calendar';
-            }}
+            allLabel="All trades"
+            buildHref={(value) => calendarHref(type, value)}
           />
+          <CalendarMonthJump months={monthJumps} />
         </div>
-      </section>
 
-      <section className="border-t border-slate-200/70 bg-[#fafbfc] py-16 md:py-24">
-        <div className={PUBLIC_SHELL_INNER_CLASS}>
-          <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <p className={LANDING_EYEBROW_CLASS}>Agenda</p>
-              <h2 className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}>The dated rail</h2>
-              <p className={`mt-4 max-w-xl ${LANDING_LEAD_CLASS}`}>
-                Jump a month, then read each listing as a date stamp plus the job-site context.
-              </p>
-            </div>
-            <CalendarMonthJump months={monthJumps} />
-          </div>
-
-          {grouped.length === 0 && placeholderCount === 0 ? (
-            <HubEmptyState>
+        <div className="mt-12">
+          {grouped.length === 0 ? (
+            <HubEmptyState
+              title={
+                type || category ? 'No events match those filters' : 'No dated events listed yet'
+              }
+              action={
+                type || category
+                  ? { href: '/calendar', label: 'See every event' }
+                  : { href: '/submit/event', label: 'Submit an event' }
+              }
+            >
               {type || category
-                ? 'No upcoming events match your filters — try a different combination.'
-                : 'No upcoming dated events yet — check back soon or submit yours below.'}
+                ? 'Try a different event type or trade, or clear the filters.'
+                : 'Running a conference, training day or webinar the trade should see? Listing it is free, and we review and publish within 24 hours.'}
             </HubEmptyState>
           ) : (
-            <CalendarEventLedger grouped={grouped} placeholderCount={placeholderCount} />
+            <CalendarEventLedger grouped={grouped} />
           )}
         </div>
-      </section>
+      </PageSection>
 
       <CalendarAnytimeCourses topics={courseTopics} courseCount={courseEntries.length} />
 
-      <section className="relative overflow-hidden border-t border-slate-200/70 bg-[#eef5fb] py-16 md:py-20">
-        <div className={`relative ${PUBLIC_SHELL_INNER_CLASS} text-center`}>
-          <p className={LANDING_EYEBROW_CLASS}>List an event</p>
-          <h2 className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}>Have a day the trade should see?</h2>
-          <p className={`mx-auto mt-4 max-w-lg ${LANDING_LEAD_CLASS}`}>
-            Submit it for free. We review and publish within 24 hours.
-          </p>
-          <Link
-            href="/submit/event"
-            className="mt-8 inline-flex min-h-12 items-center justify-center rounded-full bg-[#146fc2] px-8 text-sm font-semibold text-white shadow-[0_14px_40px_-16px_rgba(20,111,194,0.55)] transition hover:bg-[#0f5fa8]"
-          >
-            Submit event
-          </Link>
-        </div>
-      </section>
+      <PlatformMidCtaBanner
+        title="Have a day the trade should see?"
+        lead="Submit it for free. We review and publish within 24 hours."
+        primaryHref="/submit/event"
+        primaryLabel="Submit event"
+      />
 
-      <HomeFinalCtaSection />
+      <HomeFinalCtaSection scene="drying-office" />
     </>
   );
 }

@@ -532,13 +532,11 @@ describe('tracked source carries no retired provider wording', () => {
 });
 
 describe('rendered site-wide surfaces state the approved provider wording', () => {
-  it('the footer, in both tones', async () => {
+  it('the footer', async () => {
     const { PublicFooter } = await import('@/components/landing/PublicFooter');
-    for (const tone of ['chrome', 'light'] as const) {
-      const text = visibleText(renderToStaticMarkup(createElement(PublicFooter, { tone })));
-      expect(matchesIn(text)).toEqual([]);
-      expect(text).toContain(IICRC_APPROVED_CEC_PROVIDER);
-    }
+    const text = visibleText(renderToStaticMarkup(createElement(PublicFooter)));
+    expect(matchesIn(text)).toEqual([]);
+    expect(text).toContain(IICRC_APPROVED_CEC_PROVIDER);
   });
 
   it('the sign-in, register and password pages', async () => {

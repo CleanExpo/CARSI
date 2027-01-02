@@ -125,7 +125,7 @@ const whyCards = [
     title: 'Carpet and soft furnishings',
     description:
       'Corridors and dining rooms take daily traffic. Cleaning and drying those surfaces is part of the same site visit as a water loss.',
-    color: '#ed9d24',
+    color: '#2490ed',
   },
 ];
 
@@ -134,6 +134,7 @@ export default async function AgedCareIndustryPage() {
     <IndustryPageLayout>
       <FAQSchema questions={faqs} />
       <IndustryHero
+        scene="industry:aged-care"
         icon={HeartPulse}
         industryName="Aged Care Industry"
         accentColor={ACCENT_COLOR}
@@ -153,7 +154,6 @@ export default async function AgedCareIndustryPage() {
       />
 
       <IndustrySearchTopics
-        eyebrow="What crews search"
         title="Four aged-care problems, four live courses"
         body="Start with these introductions for common care-site tasks. Where the IICRC has approved a course, its CEC hours are shown on the course page. They supplement, but do not replace, provider induction, role-specific competency checks or infection-control procedures."
         topics={agedCareSearchTopics}

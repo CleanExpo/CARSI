@@ -91,7 +91,7 @@ const whyCards = [
     title: 'Team Development',
     description:
       'Build a skilled workforce with verifiable credentials. Track team CEC progress and maintain certification status across your organisation.',
-    color: '#ed9d24',
+    color: '#2490ed',
   },
 ];
 
@@ -100,6 +100,7 @@ export default async function CommercialCleaningIndustryPage() {
     <IndustryPageLayout>
       <FAQSchema questions={faqs} />
       <IndustryHero
+        scene="industry:commercial-cleaning"
         icon={Sparkles}
         industryName="Commercial Cleaning"
         accentColor={ACCENT_COLOR}

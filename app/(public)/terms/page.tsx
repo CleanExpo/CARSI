@@ -20,13 +20,13 @@ export const dynamic = 'force-dynamic';
 export default function TermsPage() {
   const abn = readCarsiAbn();
   return (
-    <LegalDocumentShell title="Terms of Service" updated="22 March 2026">
+    <LegalDocumentShell scene="contact" title="Terms of Service" updated="22 March 2026">
       <section>
         <h2 className={marketingLegalH2}>1. Acceptance of Terms</h2>
         <p>
           By accessing or using CARSI (&ldquo;the Service&rdquo;), operated by{' '}
-          {abn ? `${CARSI_SELLER_LEGAL_NAME} (ABN ${abn})` : CARSI_SELLER_LEGAL_NAME}, you agree to be
-          bound by these Terms of Service. If you do not agree to these terms, do not use the
+          {abn ? `${CARSI_SELLER_LEGAL_NAME} (ABN ${abn})` : CARSI_SELLER_LEGAL_NAME}, you agree to
+          be bound by these Terms of Service. If you do not agree to these terms, do not use the
           Service.
         </p>
       </section>
@@ -35,7 +35,8 @@ export default function TermsPage() {
         <h2 className={marketingLegalH2}>2. Description of Service</h2>
         <p>
           CARSI provides online education and training courses primarily for the restoration and
-          cleaning industry. {CARSI_PROVIDER_STATUS} Our courses include courses {APPROVED_FOR_IICRC_CECS}
+          cleaning industry. {CARSI_PROVIDER_STATUS} Our courses include courses{' '}
+          {APPROVED_FOR_IICRC_CECS}
           (Continuing Education Credits) and general professional development content.
         </p>
         <p>
@@ -49,7 +50,9 @@ export default function TermsPage() {
         <h2 className={marketingLegalH2}>3. User Accounts</h2>
         <ul className="list-disc space-y-2 pl-6">
           <li>You must provide accurate and complete registration information.</li>
-          <li>You are responsible for maintaining the confidentiality of your account credentials.</li>
+          <li>
+            You are responsible for maintaining the confidentiality of your account credentials.
+          </li>
           <li>You are responsible for all activities that occur under your account.</li>
           <li>You must notify us immediately of any unauthorised use of your account.</li>
         </ul>

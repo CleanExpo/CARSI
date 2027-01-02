@@ -1,14 +1,14 @@
-import type { Metadata } from 'next'
-import Link from 'next/link'
-import { OG_LOCALE_FIELDS } from '@/lib/seo/locale'
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { OG_LOCALE_FIELDS } from '@/lib/seo/locale';
 
-const pageUrl = 'https://carsi.com.au/avian-influenza-readiness'
+const pageUrl = 'https://carsi.com.au/avian-influenza-readiness';
 const heroImage =
-  'https://carsi.com.au/images/campaigns/avian-influenza/course/public-reporting-process-infographic.png'
+  'https://carsi.com.au/images/campaigns/avian-influenza/course/public-reporting-process-infographic.png';
 const heroImageWebp =
-  'https://carsi.com.au/images/campaigns/avian-influenza/course/public-reporting-process-infographic.webp'
-const datePublished = '2026-07-05T09:00:00+10:00'
-const dateModified = '2026-07-05T12:00:00+10:00'
+  'https://carsi.com.au/images/campaigns/avian-influenza/course/public-reporting-process-infographic.webp';
+const datePublished = '2026-07-05T09:00:00+10:00';
+const dateModified = '2026-07-05T12:00:00+10:00';
 
 export const metadata: Metadata = {
   title: 'Australian H5 Bird Flu Readiness | CARSI Training, IAQ & Restoration Guidance',
@@ -45,7 +45,14 @@ export const metadata: Metadata = {
     url: pageUrl,
     publishedTime: datePublished,
     modifiedTime: dateModified,
-    images: [{ url: heroImage, width: 1672, height: 941, alt: 'CARSI Australian H5 public reporting process infographic' }],
+    images: [
+      {
+        url: heroImage,
+        width: 1672,
+        height: 941,
+        alt: 'CARSI Australian H5 public reporting process infographic',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
@@ -54,14 +61,14 @@ export const metadata: Metadata = {
       'Report first, protect workers, document clearly. Official-source readiness guidance for Australian restoration and IAQ professionals.',
     images: [heroImage],
   },
-}
+};
 
 const officialSnapshot = [
   'The Australian Government has reported H5 bird flu detections in migratory seabirds.',
   'DAFF states there is no evidence of mass mortality and no evidence of infection in poultry or the wider agriculture industry.',
   'The Australian Centre for Disease Control states the current risk to people in Australia is considered low.',
   'The public action is to avoid contact, record what you see and report sick or dead birds or animals to the Emergency Animal Disease Hotline on 1800 675 888.',
-]
+];
 
 const courseModules = [
   'Australian H5 bird flu awareness for restoration, cleaning, IAQ and facility teams',
@@ -71,19 +78,31 @@ const courseModules = [
   'Cleaning before disinfection: product-label compliance and records',
   'RestoreAssist.app field reporting for photos, tasks, PPE, cleaning, exceptions and sign-off',
   'Professional restoration industry boundaries and insurer-ready reporting',
-]
+];
 
 const sourceLinks: [string, string][] = [
-  ['Australian Government bird flu campaign page', 'https://www.agriculture.gov.au/campaigns/birdflu'],
-  ['DAFF H5 bird flu testing update, 4 July 2026', 'https://www.agriculture.gov.au/about/news/h5-bird-flu-testing-update'],
+  [
+    'Australian Government bird flu campaign page',
+    'https://www.agriculture.gov.au/campaigns/birdflu',
+  ],
+  [
+    'DAFF H5 bird flu testing update, 4 July 2026',
+    'https://www.agriculture.gov.au/about/news/h5-bird-flu-testing-update',
+  ],
   ['Australian CDC bird flu guidance', 'https://www.cdc.gov.au/diseases/bird-flu-avian-influenza'],
-  ['Animal Health Australia avian influenza update', 'https://animalhealthaustralia.com.au/resources/threat-updates/avian-influenza/'],
+  [
+    'Animal Health Australia avian influenza update',
+    'https://animalhealthaustralia.com.au/resources/threat-updates/avian-influenza/',
+  ],
   ['Halosil official site', 'https://halosil.com/'],
   ['Halo Disinfection System', 'https://halosil.com/products/the-halo-disinfection-system/'],
   ['HaloMist official page', 'https://halosil.com/products/halomist/'],
-  ['Halosil restoration and remediation page', 'https://halosil.com/solutions/restoration-and-remediation/'],
+  [
+    'Halosil restoration and remediation page',
+    'https://halosil.com/solutions/restoration-and-remediation/',
+  ],
   ['Synthex marketing agency', 'https://synthex.social/'],
-]
+];
 
 const answerBlocks = [
   {
@@ -106,7 +125,7 @@ const answerBlocks = [
     answer:
       'CARSI does not claim that dry fogging, Halosil, HaloFogger, NeoSan or any product is required by Australian Government H5 control measures. Product discussion must remain label-led, SDS-led, authority-aware and evidence-backed.',
   },
-]
+];
 
 const backlinkEcosystem = [
   {
@@ -134,13 +153,13 @@ const backlinkEcosystem = [
     role: 'Marketing agency of record for this readiness campaign.',
     href: 'https://synthex.social/',
   },
-]
+];
 
 const faqItems = answerBlocks.map((item) => ({
   '@type': 'Question',
   name: item.question,
   acceptedAnswer: { '@type': 'Answer', text: item.answer },
-}))
+}));
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -169,8 +188,7 @@ const jsonLd = {
       url: heroImage,
       width: 1672,
       height: 941,
-      caption:
-        'CARSI Australian H5 public reporting process infographic.',
+      caption: 'CARSI Australian H5 public reporting process infographic.',
     },
     {
       '@type': 'Article',
@@ -194,7 +212,12 @@ const jsonLd = {
       alternateName: 'Cleaning and Restoration Science Institute',
       url: 'https://carsi.com.au/',
       contactPoint: [
-        { '@type': 'ContactPoint', contactType: 'customer support', areaServed: 'AU', url: 'https://carsi.com.au/contact' },
+        {
+          '@type': 'ContactPoint',
+          contactType: 'customer support',
+          areaServed: 'AU',
+          url: 'https://carsi.com.au/contact',
+        },
       ],
       sameAs: ['https://carsi.com.au/contact'],
     },
@@ -249,10 +272,10 @@ const jsonLd = {
       })),
     },
   ],
-}
+};
 
 function jsonLdString(data: unknown) {
-  return JSON.stringify(data).replace(/</g, '\\u003c')
+  return JSON.stringify(data).replace(/</g, '\\u003c');
 }
 
 function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
@@ -265,27 +288,28 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
     >
       {children}
     </a>
-  )
+  );
 }
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
-  return <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#146fc2]">{children}</p>
+  return (
+    <p className="text-xs font-semibold tracking-[0.2em] text-[#146fc2] uppercase">{children}</p>
+  );
 }
 
 export default function AvianInfluenzaReadinessPage() {
   return (
     <main className="min-h-screen bg-slate-50 font-sans text-slate-900">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }}
+      />
 
       {/* Masthead */}
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
           <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-md bg-[#146fc2] text-sm font-bold text-white">
-              C
-            </span>
             <div className="leading-tight">
-              <p className="text-sm font-bold tracking-tight">CARSI</p>
               <p className="text-xs text-slate-600">Cleaning and Restoration Science Institute</p>
             </div>
           </div>
@@ -303,17 +327,18 @@ export default function AvianInfluenzaReadinessPage() {
         <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
           <div>
             <SectionLabel>Public-interest readiness briefing</SectionLabel>
-            <h1 className="mt-4 text-pretty font-serif text-4xl font-semibold leading-[1.08] tracking-tight text-slate-900 md:text-5xl lg:text-6xl">
+            <h1 className="mt-4 font-serif text-4xl leading-[1.08] font-semibold tracking-tight text-pretty text-slate-900 md:text-5xl lg:text-6xl">
               Australian H5 bird flu readiness for restoration, cleaning and IAQ professionals
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-600">
-              CARSI is publishing this page to help professional restoration, cleaning, indoor air quality and facility
-              teams communicate clearly, act within scope and follow Australian Government advice without creating public
-              alarm.
+              CARSI is publishing this page to help professional restoration, cleaning, indoor air
+              quality and facility teams communicate clearly, act within scope and follow Australian
+              Government advice without creating public alarm.
             </p>
             <p className="mt-5 text-sm leading-relaxed text-slate-600">
-              <span className="font-semibold text-slate-900">Reviewed and source-checked:</span> 5 July 2026 ·
-              Publisher: CARSI · Marketing agency of record: Synthex · Campaign contact: Ivi Sims.
+              <span className="font-semibold text-slate-900">Reviewed and source-checked:</span> 5
+              July 2026 · Publisher: CARSI · Marketing agency of record: Synthex · Campaign contact:
+              Ivi Sims.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
@@ -343,9 +368,14 @@ export default function AvianInfluenzaReadinessPage() {
           </div>
 
           {/* Public action box — prominent, above the fold */}
-          <aside aria-label="Public action" className="rounded-xl border-2 border-amber-300 bg-amber-50 p-6 md:p-8">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-amber-900">If sick or dead birds are found</p>
-            <p className="mt-4 font-serif text-2xl font-semibold leading-snug text-amber-900 md:text-3xl">
+          <aside
+            aria-label="Public action"
+            className="rounded-xl border-2 border-amber-300 bg-amber-50 p-6 md:p-8"
+          >
+            <p className="text-xs font-bold tracking-[0.18em] text-amber-900 uppercase">
+              If sick or dead birds are found
+            </p>
+            <p className="mt-4 font-serif text-2xl leading-snug font-semibold text-amber-900 md:text-3xl">
               Do not touch. Record. Report.
             </p>
             <a
@@ -353,7 +383,7 @@ export default function AvianInfluenzaReadinessPage() {
               className="mt-5 flex items-center justify-between gap-3 rounded-lg bg-white px-5 py-4 text-left transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#146fc2]"
             >
               <span>
-                <span className="block text-xs font-semibold uppercase tracking-wide text-slate-600">
+                <span className="block text-xs font-semibold tracking-wide text-slate-600 uppercase">
                   24-hour Emergency Animal Disease Hotline
                 </span>
                 <span className="mt-1 block font-serif text-3xl font-bold tracking-tight text-slate-900">
@@ -362,8 +392,8 @@ export default function AvianInfluenzaReadinessPage() {
               </span>
             </a>
             <p className="mt-4 text-sm leading-relaxed text-amber-900">
-              Avoid contact, keep people and pets away, record the location and report sick or dead birds or animals to
-              the national hotline.
+              Avoid contact, keep people and pets away, record the location and report sick or dead
+              birds or animals to the national hotline.
             </p>
           </aside>
         </div>
@@ -394,7 +424,9 @@ export default function AvianInfluenzaReadinessPage() {
       {/* 3. Official-source snapshot */}
       <section className="mx-auto max-w-6xl px-6 py-14">
         <SectionLabel>Official-source snapshot</SectionLabel>
-        <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-slate-900">The message is measured</h2>
+        <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-slate-900">
+          The message is measured
+        </h2>
         <ul className="mt-8 grid gap-4 md:grid-cols-2">
           {officialSnapshot.map((item) => (
             <li
@@ -416,8 +448,13 @@ export default function AvianInfluenzaReadinessPage() {
           </h2>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {answerBlocks.map((item) => (
-              <article key={item.question} className="rounded-lg border border-slate-200 bg-slate-50 p-6">
-                <h3 className="font-serif text-lg font-semibold leading-snug text-slate-900">{item.question}</h3>
+              <article
+                key={item.question}
+                className="rounded-lg border border-slate-200 bg-slate-50 p-6"
+              >
+                <h3 className="font-serif text-lg leading-snug font-semibold text-slate-900">
+                  {item.question}
+                </h3>
                 <p className="mt-3 text-sm leading-relaxed text-slate-600">{item.answer}</p>
               </article>
             ))}
@@ -433,17 +470,21 @@ export default function AvianInfluenzaReadinessPage() {
         </h2>
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
           <div className="rounded-lg border border-slate-200 bg-white p-6">
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-[#146fc2]">What professionals can do</h3>
+            <h3 className="text-sm font-semibold tracking-wide text-[#146fc2] uppercase">
+              What professionals can do
+            </h3>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">
-              Professional Indoor Remediation and Air Quality members can assist with documentation, worker-safety
-              controls, cleaning records and client communication.
+              Professional Indoor Remediation and Air Quality members can assist with documentation,
+              worker-safety controls, cleaning records and client communication.
             </p>
           </div>
           <div className="rounded-lg border border-slate-200 bg-white p-6">
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-[#146fc2]">What they do not replace</h3>
+            <h3 className="text-sm font-semibold tracking-wide text-[#146fc2] uppercase">
+              What they do not replace
+            </h3>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">
-              They do not replace government, veterinary, wildlife or public-health authorities. All action stays within
-              professional scope and defers to official direction.
+              They do not replace government, veterinary, wildlife or public-health authorities. All
+              action stays within professional scope and defers to official direction.
             </p>
           </div>
         </div>
@@ -458,10 +499,10 @@ export default function AvianInfluenzaReadinessPage() {
           </h2>
           <div className="mt-8 rounded-lg border border-slate-200 bg-slate-50 p-6 md:p-8">
             <p className="text-sm leading-relaxed text-slate-600">
-              Product and dry-fogging discussion must remain label-led, SDS-led and authority-aware. CARSI does not claim
-              that dry fogging, Halosil, HaloFogger, NeoSan or any product is required by Australian Government H5 control
-              measures. Product discussion must remain evidence-backed and stay within manufacturer instructions and
-              official guidance.
+              Product and dry-fogging discussion must remain label-led, SDS-led and authority-aware.
+              CARSI does not claim that dry fogging, Halosil, HaloFogger, NeoSan or any product is
+              required by Australian Government H5 control measures. Product discussion must remain
+              evidence-backed and stay within manufacturer instructions and official guidance.
             </p>
           </div>
         </div>
@@ -475,20 +516,20 @@ export default function AvianInfluenzaReadinessPage() {
         </h2>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           <div className="rounded-lg border border-slate-200 bg-white p-5 text-sm leading-relaxed text-slate-600">
-            <span className="font-semibold text-slate-900">Publisher:</span> CARSI, the Cleaning and Restoration Science
-            Institute.
+            <span className="font-semibold text-slate-900">Publisher:</span> CARSI, the Cleaning and
+            Restoration Science Institute.
           </div>
           <div className="rounded-lg border border-slate-200 bg-white p-5 text-sm leading-relaxed text-slate-600">
-            <span className="font-semibold text-slate-900">Reviewer/contact:</span> Ivi Sims for IAQ and building
-            science campaign coordination.
+            <span className="font-semibold text-slate-900">Reviewer/contact:</span> Ivi Sims for IAQ
+            and building science campaign coordination.
           </div>
           <div className="rounded-lg border border-slate-200 bg-white p-5 text-sm leading-relaxed text-slate-600">
-            <span className="font-semibold text-slate-900">Agency of record:</span> Synthex for editorial, SEO, backlink
-            and campaign packaging.
+            <span className="font-semibold text-slate-900">Agency of record:</span> Synthex for
+            editorial, SEO, backlink and campaign packaging.
           </div>
           <div className="rounded-lg border border-slate-200 bg-white p-5 text-sm leading-relaxed text-slate-600">
-            <span className="font-semibold text-slate-900">Correction policy:</span> update this page when official
-            Australian Government or Australian CDC advice changes.
+            <span className="font-semibold text-slate-900">Correction policy:</span> update this
+            page when official Australian Government or Australian CDC advice changes.
           </div>
         </div>
       </section>
@@ -498,29 +539,39 @@ export default function AvianInfluenzaReadinessPage() {
         <div className="mx-auto grid max-w-6xl gap-6 px-6 py-14 lg:grid-cols-2">
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-6 md:p-8">
             <SectionLabel>Campaign contact</SectionLabel>
-            <h2 className="mt-3 font-serif text-2xl font-semibold tracking-tight text-slate-900">Ivi Sims</h2>
+            <h2 className="mt-3 font-serif text-2xl font-semibold tracking-tight text-slate-900">
+              Ivi Sims
+            </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">
-              Ivi Sims is the CARSI avian-influenza readiness point of contact. This campaign uses no false portrait and
-              no unapproved direct email.
+              Ivi Sims is the CARSI avian-influenza readiness point of contact. This campaign uses
+              no false portrait and no unapproved direct email.
             </p>
             <div className="mt-5 flex flex-col gap-2 text-sm">
-              <ExternalLink href="https://www.linkedin.com/in/ivi-sims-4940b833/">Ivi Sims on LinkedIn</ExternalLink>
+              <ExternalLink href="https://www.linkedin.com/in/ivi-sims-4940b833/">
+                Ivi Sims on LinkedIn
+              </ExternalLink>
               <ExternalLink href="https://carsi.com.au/contact">CARSI contact</ExternalLink>
             </div>
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-6 md:p-8">
             <SectionLabel>Marketing agency of record</SectionLabel>
-            <h2 className="mt-3 font-serif text-2xl font-semibold tracking-tight text-slate-900">Synthex</h2>
+            <h2 className="mt-3 font-serif text-2xl font-semibold tracking-tight text-slate-900">
+              Synthex
+            </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">
-              Synthex is the marketing agency of record for this CARSI readiness campaign. Synthex supports the campaign
-              system: editorial positioning, message discipline, backlink planning, social publishing, media packaging
-              and cross-brand campaign coordination.
+              Synthex is the marketing agency of record for this CARSI readiness campaign. Synthex
+              supports the campaign system: editorial positioning, message discipline, backlink
+              planning, social publishing, media packaging and cross-brand campaign coordination.
             </p>
             <div className="mt-5 flex flex-wrap gap-4 text-sm">
               <ExternalLink href="https://synthex.social/">Synthex</ExternalLink>
-              <ExternalLink href="https://carsi.com.au/avian-influenza-readiness">CARSI campaign hub</ExternalLink>
-              <ExternalLink href="https://restoreassist.app/">RestoreAssist.app documentation</ExternalLink>
+              <ExternalLink href="https://carsi.com.au/avian-influenza-readiness">
+                CARSI campaign hub
+              </ExternalLink>
+              <ExternalLink href="https://restoreassist.app/">
+                RestoreAssist.app documentation
+              </ExternalLink>
             </div>
           </div>
         </div>
@@ -582,7 +633,9 @@ export default function AvianInfluenzaReadinessPage() {
               rel="noopener noreferrer"
               className="group rounded-lg border border-slate-200 bg-white p-5 transition-colors hover:border-[#146fc2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#146fc2]"
             >
-              <span className="font-serif text-lg font-semibold text-slate-900">{partner.name}</span>
+              <span className="font-serif text-lg font-semibold text-slate-900">
+                {partner.name}
+              </span>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">{partner.role}</p>
             </a>
           ))}
@@ -593,8 +646,12 @@ export default function AvianInfluenzaReadinessPage() {
       <footer className="border-t border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-10 text-sm text-slate-600 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="font-semibold text-slate-900">CARSI — Cleaning and Restoration Science Institute</p>
-            <p className="mt-1">Calm, evidence-led readiness guidance. Campaign marketing by Synthex.</p>
+            <p className="font-semibold text-slate-900">
+              CARSI — Cleaning and Restoration Science Institute
+            </p>
+            <p className="mt-1">
+              Calm, evidence-led readiness guidance. Campaign marketing by Synthex.
+            </p>
           </div>
           <a
             href="tel:1800675888"
@@ -605,5 +662,5 @@ export default function AvianInfluenzaReadinessPage() {
         </div>
       </footer>
     </main>
-  )
+  );
 }

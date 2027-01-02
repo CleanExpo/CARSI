@@ -1,10 +1,13 @@
+import { ArrowUpRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { DISPLAY_XL } from '@/components/marketing/buttons';
 import {
   COMMUNITY_CARD_CLASS,
   CommunityHubShell,
 } from '@/components/marketing/hub/CommunityHubShell';
+import { PANEL_BODY, PANEL_TITLE } from '@/components/marketing/page/PageSection';
 
 export const metadata: Metadata = {
   title: 'Submit to CARSI Hub | Industry Resource Directory',
@@ -74,44 +77,33 @@ const SUBMISSION_TYPES: SubmissionType[] = [
 export default function SubmitIndexPage() {
   return (
     <CommunityHubShell
-      eyebrow="Community & resources"
-      title="Submit to the Hub"
+      current="/submit"
+      scene="submit"
+      inset="fire-check"
+      title="Submit to the hub"
       description="Help us build Australia’s most comprehensive resource directory for restoration, HVAC, and cleaning trade professionals. All submissions are reviewed before publication."
-      stats={[
-        { value: String(SUBMISSION_TYPES.length), label: 'Submission types' },
-        { value: '5d', label: 'Review window' },
-        { value: 'Free', label: 'To list' },
-        { value: 'AU', label: 'Trade focus' },
-      ]}
     >
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {SUBMISSION_TYPES.map((item, index) => (
-          <Link
-            key={item.type}
-            href={`/submit/${item.type}`}
-            className={`group flex flex-col ${COMMUNITY_CARD_CLASS}`}
-          >
-            <p className="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#146fc2]">
-              {String(index + 1).padStart(2, '0')}
-            </p>
-            <h2 className="mt-3 font-[family-name:var(--font-display)] text-lg font-semibold text-slate-950 group-hover:text-[#146fc2]">
-              {item.title}
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-500">{item.description}</p>
-            <p className="mt-2 text-xs leading-relaxed text-slate-400">{item.detail}</p>
-            <span className="mt-5 text-sm font-semibold text-[#146fc2]">Submit →</span>
-          </Link>
+      <h2 className={`text-slate-950 ${DISPLAY_XL}`}>What would you like to add?</h2>
+      <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {SUBMISSION_TYPES.map((item) => (
+          <li key={item.type}>
+            <Link href={`/submit/${item.type}`} className={COMMUNITY_CARD_CLASS}>
+              <ArrowUpRight
+                className="h-7 w-7 self-end text-slate-500 transition-colors group-hover:text-[#146fc2]"
+                aria-hidden
+              />
+              <h3 className={`mt-8 ${PANEL_TITLE}`}>{item.title}</h3>
+              <p className={`mt-3 ${PANEL_BODY}`}>{item.description}</p>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">{item.detail}</p>
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
 
-      <p className="mt-10 max-w-3xl text-sm leading-relaxed text-slate-500">
+      <p className="mt-12 max-w-3xl text-base leading-relaxed text-slate-600">
         All submissions are reviewed by the CARSI editorial team. We aim to respond within 5
-        business days. Approved listings are published free of charge. Commercial advertising
-        enquiries should be directed to{' '}
-        <Link
-          href="/contact"
-          className="font-semibold text-[#146fc2] underline-offset-4 hover:underline"
-        >
+        business days. Approved listings are published free of charge. For commercial advertising,{' '}
+        <Link href="/contact" className="font-semibold text-[#146fc2] underline underline-offset-4">
           contact CARSI
         </Link>
         .

@@ -16,7 +16,7 @@ export interface BoardMember {
   role: string;
   /** Short factual bio. Keep to sourced/known facts; leave brief until confirmed. */
   bio: string;
-  /** Path under /public (e.g. "/board/name.jpg"). Optional — a monogram shows if absent. */
+  /** Path under /public (e.g. "/board/name.jpg"). Without one, the hero shows no portrait. */
   photoUrl?: string;
   /** Optional professional link (LinkedIn, profile page). */
   profileUrl?: string;
@@ -28,23 +28,18 @@ export const BOARD_MEMBERS: BoardMember[] = [
     name: 'Philip McGurk',
     role: 'Founder',
     bio: `Founder of CARSI, leading the institute’s direction across course development, CARSI's standing as an ${IICRC_APPROVED_CEC_PROVIDER} and industry partnerships.`,
+    photoUrl: '/board/phill-mcgurk.webp',
   },
   {
     order: 2,
     name: 'Rana Muzamil',
     role: 'Technical Lead & Manager',
     bio: 'Technical Lead and Manager, responsible for the CARSI platform and the delivery of the online training system.',
+    photoUrl: '/board/rana-muzamil.webp',
   },
 ];
 
 /** Board members in display order. */
 export function getBoardMembers(): BoardMember[] {
   return [...BOARD_MEMBERS].sort((a, b) => a.order - b.order);
-}
-
-/** First-initial + surname monogram for members without a photo. */
-export function boardMemberMonogram(name: string): string {
-  const parts = name.trim().split(/\s+/);
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }

@@ -1,3 +1,4 @@
+import { roleGuideSceneKey } from '@/lib/marketing/page-scenes';
 import {
   Building2,
   ClipboardCheck,
@@ -151,7 +152,7 @@ export function AuthorityPageView({
         headlineAccent={entry.headlineAccent}
         description={entry.description}
         topics={entry.topics}
-        heroImage={entry.heroImage}
+        scene={roleGuideSceneKey(entry.slug)}
         stats={[
           { value: String(courses.length), label: 'Live courses linked below' },
           { value: String(entry.claims.length), label: 'Sourced rules and facts' },

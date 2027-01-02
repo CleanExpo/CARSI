@@ -43,42 +43,28 @@ describe('refund policy and support pages', () => {
     expect(html).toContain(IICRC_APPROVED_CEC_PROVIDER);
   });
 
-  // PublicFooter renders one of two independent markup trees and defaults to
-  // 'chrome', but every current public caller passes tone="light"
-  // (app/page.tsx and app/(public)/layout.tsx). A test that renders only the
-  // default therefore proves nothing about the footer users actually see: an
-  // independent review deleted the light strip's two links and this suite still
-  // passed. Both variants are asserted separately, by name, so a deletion from
-  // either one fails.
-  const TONES = ['chrome', 'light'] as const;
-
-  it.each(TONES)('the %s footer links to both new pages', (tone) => {
-    const html = renderToStaticMarkup(createElement(PublicFooter, { tone }));
+  it('the footer links to both new pages', () => {
+    const html = renderToStaticMarkup(createElement(PublicFooter));
     expect(html).toContain('href="/refund-policy"');
     expect(html).toContain('href="/support"');
     expect(html).toContain('Refund policy');
   });
 
-  it.each(TONES)('the %s footer keeps its existing legal links', (tone) => {
+  it('the footer keeps its existing legal links', () => {
     // Guards the edit itself: adding two links must not displace the two that
     // were already there.
-    const html = renderToStaticMarkup(createElement(PublicFooter, { tone }));
+    const html = renderToStaticMarkup(createElement(PublicFooter));
     expect(html).toContain('href="/privacy"');
     expect(html).toContain('href="/terms"');
-  });
-
-  it('the two footer variants really are distinct markup, so neither assertion is redundant', () => {
-    // If the variants ever collapse into one, the per-tone tests above stop
-    // being two checks and quietly become one. This fails when that happens.
-    const chrome = renderToStaticMarkup(createElement(PublicFooter, { tone: 'chrome' }));
-    const light = renderToStaticMarkup(createElement(PublicFooter, { tone: 'light' }));
-    expect(chrome).not.toEqual(light);
   });
 
   it('neither page links to a route that does not exist', () => {
     const refund = renderToStaticMarkup(createElement(RefundPolicyPage));
     const support = renderToStaticMarkup(createElement(SupportPage));
-    const hrefs = [...refund.matchAll(/href="(\/[^"]*)"/g), ...support.matchAll(/href="(\/[^"]*)"/g)]
+    const hrefs = [
+      ...refund.matchAll(/href="(\/[^"]*)"/g),
+      ...support.matchAll(/href="(\/[^"]*)"/g),
+    ]
       .map((m) => m[1])
       .filter((h) => !h.startsWith('/#'));
 

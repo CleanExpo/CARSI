@@ -65,8 +65,8 @@ describe('CARSI social profiles — one verified source of truth', () => {
     for (const p of CARSI_SOCIAL_PROFILES) expect(p.label.trim()).not.toBe('');
   });
 
-  it.each(['chrome', 'light'] as const)('the %s footer links exactly the constant', (tone) => {
-    const html = renderToStaticMarkup(<PublicFooter tone={tone} />);
+  it('the footer links exactly the constant', () => {
+    const html = renderToStaticMarkup(<PublicFooter />);
     expect(socialHrefs(html)).toEqual(expected);
   });
 

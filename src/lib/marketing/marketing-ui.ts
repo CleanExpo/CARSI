@@ -22,7 +22,7 @@ export const marketingEyebrowPill =
   'inline-flex items-center rounded-full border border-[#2490ed]/25 bg-[#eef7ff] px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-[#146fc2] uppercase dark:border-[#2490ed]/30 dark:bg-[#2490ed]/10 dark:text-[#7ec5ff]';
 
 export const marketingEyebrowAmber =
-  'text-[11px] font-semibold tracking-[0.18em] text-[#9a4a00] uppercase dark:text-[#ed9d24]/90';
+  'text-[11px] font-semibold tracking-[0.18em] text-[#146fc2] uppercase dark:text-[#7cc4ff]';
 
 export const marketingEyebrowEmerald =
   'text-[11px] font-semibold tracking-[0.18em] text-emerald-700 uppercase dark:text-[#34d399]';
@@ -46,7 +46,8 @@ export const marketingLabel =
 export const marketingPageGlow =
   'pointer-events-none fixed inset-0 z-0 bg-[#f6f8fb] dark:bg-[#080c14]';
 
-export const marketingBody = 'text-base leading-relaxed text-slate-600 sm:text-lg dark:text-white/75';
+export const marketingBody =
+  'text-base leading-relaxed text-slate-600 sm:text-lg dark:text-white/75';
 
 export const marketingBodySm = 'text-sm leading-relaxed text-slate-600 dark:text-white/65';
 
@@ -76,20 +77,17 @@ export const marketingHubCard = `${marketingPanel} ${marketingPanelHover}`;
 export const marketingFilterPillActive =
   'rounded-full bg-[#146fc2] px-4 py-1.5 text-sm font-semibold text-white shadow-sm';
 
-export const marketingFilterPillInactive =
-  `${marketingTopicPill} px-4 py-1.5 transition hover:border-[#2490ed]/35`;
+export const marketingFilterPillInactive = `${marketingTopicPill} px-4 py-1.5 transition hover:border-[#2490ed]/35`;
 
 export const marketingFilterPillMutedActive =
   'rounded-full border border-slate-300/90 bg-slate-100 px-4 py-1.5 text-sm font-semibold text-slate-800 dark:border-white/15 dark:bg-white/10 dark:text-white/80';
 
-export const marketingFilterPillMutedInactive =
-  `${marketingTopicPill} px-4 py-1.5 transition hover:border-[#2490ed]/30`;
+export const marketingFilterPillMutedInactive = `${marketingTopicPill} px-4 py-1.5 transition hover:border-[#2490ed]/30`;
 
 export const marketingEmptyState =
   'rounded-xl border border-dashed border-slate-300/90 bg-slate-50/50 p-12 text-center dark:border-white/10 dark:bg-white/[0.02]';
 
-export const marketingHubCtaBanner =
-  `${marketingPanel} flex flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6`;
+export const marketingHubCtaBanner = `${marketingPanel} flex flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6`;
 
 export const marketingHubPlaceholder =
   'flex flex-col gap-3 rounded-xl border border-dashed border-slate-300/90 bg-slate-50/50 p-5 dark:border-white/10 dark:bg-white/[0.02]';

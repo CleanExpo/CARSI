@@ -88,7 +88,7 @@ const whyCards = [
     title: 'Fleet Interior Maintenance',
     description:
       'Bus, coach and truck fleets get wet interiors and lingering odours. Vehicle drying and odour control training helps in-house teams deal with both and extend asset life.',
-    color: '#ed9d24',
+    color: '#2490ed',
   },
 ];
 
@@ -101,6 +101,7 @@ export default async function TransportLogisticsIndustryPage() {
     <IndustryPageLayout>
       <FAQSchema questions={faqs} />
       <IndustryHero
+        scene="industry:transport-logistics"
         icon={Truck}
         industryName="Transport & Logistics"
         accentColor={ACCENT_COLOR}

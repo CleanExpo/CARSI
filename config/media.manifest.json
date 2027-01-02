@@ -597,6 +597,13 @@
       "alt": "fire damage assessment"
     },
     {
+      "src": "/images/courses/flood-crew-extraction.webp",
+      "kind": "image",
+      "source": "client",
+      "credit": "CARSI self-hosted asset — flood-restoration.webp with the bucket label removed",
+      "alt": "flood crew extraction"
+    },
+    {
       "src": "/images/courses/flood-restoration.webp",
       "kind": "image",
       "source": "client",
@@ -1814,6 +1821,20 @@
       "credit": "CARSI, AI illustrations made with OpenAI gpt_image on the Higgsfield plan, not site photos; ElevenLabs computer voice",
       "alt": "Captioned lesson video: work van loaded with air movers and dehumidifiers",
       "poster": "/courses/introduction-to-water-damage-restoration/media/m8-poster.webp"
+    },
+    {
+      "src": "/board/phill-mcgurk.webp",
+      "kind": "image",
+      "source": "client",
+      "credit": "Supplied by Rana Muzamil for the About page; backdrop replaced",
+      "alt": "Portrait of Philip McGurk"
+    },
+    {
+      "src": "/board/rana-muzamil.webp",
+      "kind": "image",
+      "source": "client",
+      "credit": "Supplied by Rana Muzamil for the About page; backdrop replaced",
+      "alt": "Portrait of Rana Muzamil"
     }
   ]
 }

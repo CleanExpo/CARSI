@@ -5,11 +5,7 @@ import {
   COMMUNITY_CARD_CLASS,
   CommunityHubShell,
 } from '@/components/marketing/hub/CommunityHubShell';
-import {
-  HubCategoryPills,
-  HubEmptyState,
-  HubPlaceholderCard,
-} from '@/components/marketing/hub/HubUi';
+import { HubCategoryPills, HubEmptyState } from '@/components/marketing/hub/HubUi';
 import { BreadcrumbSchema } from '@/components/seo';
 import { getBackendOrigin, getPublicSiteUrl } from '@/lib/env/public-url';
 import { OG_IMAGES } from '@/lib/seo/og-image';
@@ -107,35 +103,25 @@ function formatDate(iso: string | null): string {
 
 function ArticleCard({ article }: { article: ArticleSummary }) {
   return (
-    <Link
-      href={`/research/${article.slug}`}
-      className={`group flex flex-col gap-3 ${COMMUNITY_CARD_CLASS}`}
-    >
+    <Link href={`/research/${article.slug}`} className={`gap-3 ${COMMUNITY_CARD_CLASS}`}>
       {article.category && (
-        <span className="inline-flex w-fit items-center rounded-full border border-[#2490ed]/25 bg-[#eef7ff] px-3 py-1 text-xs font-medium text-[#146fc2] dark:border-[#2490ed]/30 dark:bg-[#2490ed]/10 dark:text-[#7ec5ff]">
-          {article.category}
-        </span>
+        <span className="text-sm font-semibold text-[#146fc2]">{article.category}</span>
       )}
-      <h2
-        className="text-lg leading-snug font-semibold text-slate-950 transition-colors group-hover:text-[#146fc2]"
-      >
+      <h2 className="font-[family-name:var(--font-display)] text-xl leading-snug font-semibold tracking-[-0.01em] text-slate-950 transition-colors group-hover:text-[#146fc2]">
         {article.title}
       </h2>
       {article.excerpt && (
-        <p className="line-clamp-3 text-sm leading-relaxed text-slate-500">{article.excerpt}</p>
+        <p className="line-clamp-3 text-[15px] leading-relaxed text-slate-600">{article.excerpt}</p>
       )}
-      <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-400">
+      <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-600">
         {article.author_name && <span>By {article.author_name}</span>}
         {article.published_at && <span>{formatDate(article.published_at)}</span>}
         {article.view_count > 0 && <span>{article.view_count.toLocaleString('en-AU')} views</span>}
       </div>
       {article.tags.length > 0 && (
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-x-3 gap-y-1">
           {article.tags.slice(0, 4).map((tag) => (
-            <span
-              key={tag}
-              className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] text-slate-500"
-            >
+            <span key={tag} className="text-sm text-slate-600">
               #{tag}
             </span>
           ))}
@@ -153,7 +139,6 @@ export default async function ResearchPage({
   const { category } = await searchParams;
   const { data: articles, total } = await getArticles(category);
 
-  const placeholderCount = Math.max(0, 10 - articles.length);
   // An empty list (no articles yet, or the API was down or timed out) backs no claim about
   // sourcing or authorship, so the hero says only what is coming.
   const hasArticles = articles.length > 0;
@@ -168,7 +153,9 @@ export default async function ResearchPage({
       <BreadcrumbSchema items={breadcrumbs} />
 
       <CommunityHubShell
-        eyebrow="Community & resources"
+        current="/research"
+        scene="moisture-map"
+        inset="slab-test"
         title="Research Articles"
         description={
           hasArticles
@@ -181,31 +168,31 @@ export default async function ResearchPage({
                 { value: String(total), label: 'Articles' },
                 { value: 'Free', label: 'To read' },
               ]
-            : [{ value: '—', label: 'Articles' }]
+            : undefined
         }
       >
         <div className="mb-10">
-          <HubCategoryPills basePath="/research" categories={CATEGORIES} activeCategory={category} />
+          <HubCategoryPills
+            basePath="/research"
+            categories={CATEGORIES}
+            activeCategory={category}
+          />
         </div>
 
-        {articles.length === 0 && placeholderCount === 0 ? (
-          <HubEmptyState>
-            {category
-              ? `No articles in "${category}" yet — check back soon.`
-              : 'Research articles are on their way. Check back soon.'}
-          </HubEmptyState>
-        ) : (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {hasArticles ? (
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {articles.map((article) => (
               <ArticleCard key={article.id} article={article} />
             ))}
-            {Array.from({ length: placeholderCount }, (_, i) => (
-              <HubPlaceholderCard
-                key={`placeholder-${i}`}
-                message={`Article slot ${articles.length + i + 1} — content incoming`}
-              />
-            ))}
           </div>
+        ) : (
+          <HubEmptyState
+            title={category ? `Nothing in ${category} yet` : 'The first articles are on their way'}
+            action={{ href: '/submit/article', label: 'Submit an article' }}
+          >
+            If you have written up a job, a method or a finding the trade could use, send it in.
+            Every submission is reviewed before it is published.
+          </HubEmptyState>
         )}
       </CommunityHubShell>
     </>

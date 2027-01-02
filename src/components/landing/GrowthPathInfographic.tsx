@@ -73,11 +73,11 @@ export function GrowthPathInfographic({ className = '' }: { className?: string }
               </ul>
             </div>
 
-            <div className="rounded-xl bg-[#fff8ef] p-4">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#a85500] shadow-sm">
+            <div className="rounded-xl bg-[#eef5fd] p-4">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#146fc2] shadow-sm">
                 <CalendarDays className="h-4 w-4" aria-hidden />
               </span>
-              <p className="mt-3 text-[10px] font-semibold tracking-wide text-[#a85500] uppercase">
+              <p className="mt-3 text-[10px] font-semibold tracking-wide text-[#146fc2] uppercase">
                 In person
               </p>
               <p className="mt-1 font-[family-name:var(--font-display)] text-sm font-semibold text-slate-900">
@@ -85,11 +85,11 @@ export function GrowthPathInfographic({ className = '' }: { className?: string }
               </p>
               <ul className="mt-3 space-y-1.5 text-[11px] text-slate-500">
                 <li className="flex items-center gap-1.5">
-                  <MapPin className="h-3 w-3 text-[#a85500]" aria-hidden />
+                  <MapPin className="h-3 w-3 text-[#146fc2]" aria-hidden />
                   Melbourne · Sydney · Brisbane
                 </li>
                 <li className="flex items-center gap-1.5">
-                  <Users className="h-3 w-3 text-[#a85500]" aria-hidden />
+                  <Users className="h-3 w-3 text-[#146fc2]" aria-hidden />
                   CARSI roadshow events
                 </li>
               </ul>

@@ -1,4 +1,5 @@
 import { AnimatedHero } from '@/components/landing/AnimatedHero';
+import { HomeBeyondSection } from '@/components/landing/HomeBeyondSection';
 import { HomeCertificationsSection } from '@/components/landing/HomeCertificationsSection';
 import { HomeFaqSection } from '@/components/landing/HomeFaqSection';
 import { HomeFeaturedCoursesSection } from '@/components/landing/HomeFeaturedCoursesSection';
@@ -7,9 +8,8 @@ import { HomeGrowthSection } from '@/components/landing/HomeGrowthSection';
 import { HomeHowItWorksSection } from '@/components/landing/HomeHowItWorksSection';
 import { HomeIndustriesSection } from '@/components/landing/HomeIndustriesSection';
 import { HomePricingSection } from '@/components/landing/HomePricingSection';
-import { HomeStorySection } from '@/components/landing/HomeStorySection';
 import { HomeTestimonialsSection } from '@/components/landing/HomeTestimonialsSection';
-import { HomeTrustStrip } from '@/components/landing/HomeTrustStrip';
+import { HomeWhySection } from '@/components/landing/HomeWhySection';
 import { PublicFooter } from '@/components/landing/PublicFooter';
 import { PublicNavbar } from '@/components/landing/PublicNavbar';
 import FloatingChatGate from '@/components/lms/FloatingChatGate';
@@ -28,7 +28,6 @@ import { getHomepageFeaturedCourses } from '@/lib/server/public-courses-list';
 import { subscriptionsEnabled } from '@/lib/server/subscriptions-flag';
 import type { Metadata } from 'next';
 
-import { FROM_IICRC_APPROVED_CEC_PROVIDER } from '@/lib/iicrc/approved-wording';
 // ISR: serve a CDN-cached render, refreshed every 5 minutes, instead of SSR on every
 // request (issue #129). Build-safe via the build-phase guard in the catalogue readers;
 // publish busts the cache via revalidatePath in the admin workflow route.
@@ -51,25 +50,15 @@ async function getFeaturedCourses(): Promise<CourseListItem[]> {
   }
 }
 
-const benefits = [
-  '24/7 access, learn anytime, anywhere',
-  `Courses ${FROM_IICRC_APPROVED_CEC_PROVIDER}`,
-  'Beginner, intermediate, and advanced levels',
-  'Automatic credit tracking',
-  'Verifiable digital credentials',
-  'No travel, no downtime, no waiting',
-];
-
 export default async function Home() {
   const [featuredCourses, catalogueFacts] = await Promise.all([
     getFeaturedCourses(),
     getPublicCatalogueFacts(),
   ]);
+  const roadshowStops = upcomingRoadshowStops();
   const faqs = buildHomeFaqs(catalogueFacts);
   const disciplineCountLabel = restorationTopicCount(catalogueFacts);
   const stats = [
-    { value: '24/7', label: 'Study anytime' },
-    { value: '12+', label: 'Industries served' },
     {
       value:
         catalogueFacts.publishedCourseCount > 0
@@ -77,10 +66,8 @@ export default async function Home() {
           : '70+',
       label: 'Courses',
     },
-    {
-      value: formatCourseCountForCopy(disciplineCountLabel),
-      label: 'Restoration topics',
-    },
+    { value: '12+', label: 'Industries served' },
+    { value: '24/7', label: 'Study anytime' },
   ];
 
   return (
@@ -90,33 +77,34 @@ export default async function Home() {
         <PublicNavbar tone="light" />
       </header>
       <main id="main-content">
-      <AnimatedHero benefits={benefits} />
-      <HomeTrustStrip stats={stats} />
-      <HomeStorySection />
-
-      <HomeFeaturedCoursesSection
-        courses={featuredCourses}
-        courseCountLabel={
-          catalogueFacts.publishedCourseCount > 0
-            ? formatCourseCountForCopy(catalogueFacts.publishedCourseCount)
-            : undefined
-        }
-      />
-
-      <HomeHowItWorksSection />
-      <HomeTestimonialsSection />
-      <HomeCertificationsSection disciplineCountLabel={disciplineCountLabel} />
-      <HomePricingSection
-        subscriptionsEnabled={subscriptionsEnabled()}
-        perCoursePriceLabel={perCoursePriceLabel(catalogueFacts.minPaidCoursePriceAud) ?? undefined}
-      />
-      <HomeGrowthSection stops={upcomingRoadshowStops()} />
-      <HomeFaqSection faqs={faqs} />
-      <HomeIndustriesSection />
-      <HomeFinalCtaSection />
+        <AnimatedHero />
+        <HomeWhySection stats={stats} />
+        <HomeFeaturedCoursesSection
+          courses={featuredCourses}
+          courseCountLabel={
+            catalogueFacts.publishedCourseCount > 0
+              ? formatCourseCountForCopy(catalogueFacts.publishedCourseCount)
+              : undefined
+          }
+        />
+        <HomeHowItWorksSection />
+        <HomeCertificationsSection disciplineCountLabel={disciplineCountLabel} />
+        <HomeIndustriesSection />
+        <HomePricingSection
+          subscriptionsEnabled={subscriptionsEnabled()}
+          perCoursePriceLabel={
+            perCoursePriceLabel(catalogueFacts.minPaidCoursePriceAud) ?? undefined
+          }
+        />
+        <HomeTestimonialsSection />
+        <HomeBeyondSection />
+        {/* Growth Days appear only while a date is listed: an empty event ticket sells nothing. */}
+        {roadshowStops.length > 0 ? <HomeGrowthSection stops={roadshowStops} /> : null}
+        <HomeFaqSection faqs={faqs} />
+        <HomeFinalCtaSection />
       </main>
 
-      <PublicFooter tone="light" />
+      <PublicFooter />
       <FloatingChatGate />
     </div>
   );

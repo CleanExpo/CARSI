@@ -1,7 +1,6 @@
 import Link from 'next/link';
 
-import { LANDING_EYEBROW_CLASS } from '@/components/landing/public-shell-width';
-import { HubPlaceholderCard } from '@/components/marketing/hub/HubUi';
+import { PANEL_LINK, PANEL_TITLE, PANEL_WHITE } from '@/components/marketing/page/PageSection';
 
 export type CalendarEventRow = {
   id: string;
@@ -74,122 +73,74 @@ export function CalendarMonthJump({
 }) {
   if (months.length === 0) return null;
   return (
-    <nav aria-label="Jump to month" className="flex flex-wrap gap-2">
+    <nav aria-label="Jump to month" className="flex flex-wrap gap-x-6">
       {months.map((month) => (
         <a
           key={month.key}
           href={`#month-${month.key}`}
-          className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[12px] font-medium text-slate-600 transition hover:border-[#2490ed]/40 hover:text-[#146fc2]"
+          className="inline-flex min-h-11 items-center gap-2 font-semibold text-[#146fc2] underline-offset-4 hover:underline"
         >
           {month.label}
-          <span className="font-mono text-[10px] text-slate-400">
-            {String(month.count).padStart(2, '0')}
-          </span>
+          <span className="font-normal text-slate-600">{month.count}</span>
         </a>
       ))}
     </nav>
   );
 }
 
-export function CalendarEventLedger({
-  grouped,
-  placeholderCount,
-}: {
-  grouped: [string, CalendarEventRow[]][];
-  placeholderCount: number;
-}) {
-  if (grouped.length === 0 && placeholderCount === 0) return null;
-
+export function CalendarEventLedger({ grouped }: { grouped: [string, CalendarEventRow[]][] }) {
   return (
-    <div className="relative">
-      <div
-        className="pointer-events-none absolute top-3 bottom-3 left-[1.65rem] hidden w-px bg-slate-200/90 sm:block"
-        aria-hidden
-      />
-      <div className="space-y-14">
-        {grouped.map(([monthKey, monthEvents]) => (
-          <section key={monthKey} id={`month-${monthKey}`} className="scroll-mt-28">
-            <p className={`${LANDING_EYEBROW_CLASS} mb-6`}>
-              {new Date(monthEvents[0].start_date).toLocaleDateString('en-AU', {
-                month: 'long',
-                year: 'numeric',
-              })}
-            </p>
-            <ol className="space-y-4">
-              {monthEvents.map((event) => {
-                const stamp = dateStamp(event.start_date);
-                const today = isSameCalendarDay(event.start_date);
-                return (
-                  <li key={event.id}>
-                    <Link
-                      href={`/calendar/${event.id}`}
-                      className="group relative grid gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition hover:border-[#2490ed]/35 hover:shadow-[0_18px_40px_-24px_rgba(20,111,194,0.35)] sm:grid-cols-[5.5rem_1fr] sm:gap-8 sm:p-6"
-                    >
-                      <div className="relative z-10 flex h-[4.5rem] w-[4.5rem] flex-col items-center justify-center rounded-2xl border border-slate-200/80 bg-[#fafbfc] sm:mx-auto">
-                        <span className="text-[10px] font-semibold tracking-[0.16em] text-slate-400 uppercase">
-                          {stamp.weekday}
-                        </span>
-                        <span className="font-[family-name:var(--font-display)] text-[1.7rem] leading-none font-semibold text-slate-950 tabular-nums">
-                          {stamp.day}
-                        </span>
-                        <span className="mt-0.5 text-[10px] font-medium tracking-[0.12em] text-slate-400 uppercase">
-                          {stamp.month}
-                        </span>
-                      </div>
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] font-medium text-slate-600 capitalize">
-                            {TYPE_LABEL[event.event_type] ?? event.event_type.replace(/-/g, ' ')}
-                          </span>
-                          {today ? (
-                            <span className="rounded-full bg-[#146fc2] px-2.5 py-0.5 text-[11px] font-semibold text-white">
-                              Today
-                            </span>
-                          ) : null}
-                          {event.is_free ? (
-                            <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700">
-                              Free
-                            </span>
-                          ) : null}
-                          {event.featured ? (
-                            <span className="rounded-full bg-[#fff8ed] px-2.5 py-0.5 text-[11px] font-medium text-[#7a3500]">
-                              Featured
-                            </span>
-                          ) : null}
-                        </div>
-                        <h3 className="mt-3 font-[family-name:var(--font-display)] text-lg font-semibold tracking-[-0.01em] text-slate-950 group-hover:text-[#146fc2]">
-                          {event.title}
-                        </h3>
-                        <p className="mt-2 text-sm text-slate-500">
-                          {formatRange(event.start_date, event.end_date)}
-                          <span className="mx-2 text-slate-300" aria-hidden>
-                            ·
-                          </span>
-                          {locationOf(event)}
-                        </p>
-                        {event.organiser_name ? (
-                          <p className="mt-1 text-xs text-slate-400">By {event.organiser_name}</p>
-                        ) : null}
-                      </div>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ol>
-          </section>
-        ))}
-
-        {placeholderCount > 0 ? (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            {Array.from({ length: placeholderCount }, (_, i) => (
-              <HubPlaceholderCard
-                key={`placeholder-${i}`}
-                message={`Event slot ${i + 1} — calendar populating`}
-              />
-            ))}
-          </div>
-        ) : null}
-      </div>
+    <div className="space-y-16">
+      {grouped.map(([monthKey, monthEvents]) => (
+        <section key={monthKey} id={`month-${monthKey}`} className="scroll-mt-28">
+          <h3 className={`md:text-3xl ${PANEL_TITLE}`}>
+            {new Date(monthEvents[0].start_date).toLocaleDateString('en-AU', {
+              month: 'long',
+              year: 'numeric',
+            })}
+          </h3>
+          <ol className="mt-6 space-y-4">
+            {monthEvents.map((event) => {
+              const stamp = dateStamp(event.start_date);
+              const facts = [
+                TYPE_LABEL[event.event_type] ?? event.event_type.replace(/-/g, ' '),
+                isSameCalendarDay(event.start_date) ? 'Today' : null,
+                event.is_free ? 'Free' : null,
+                event.featured ? 'Featured' : null,
+              ].filter(Boolean);
+              return (
+                <li key={event.id}>
+                  <Link
+                    href={`/calendar/${event.id}`}
+                    className={`${PANEL_WHITE} ${PANEL_LINK} gap-5 sm:flex-row sm:items-center sm:gap-10`}
+                  >
+                    <span className="flex shrink-0 items-baseline gap-3 sm:w-28 sm:flex-col sm:gap-1">
+                      <span className="font-[family-name:var(--font-display)] text-5xl leading-none font-semibold tracking-[-0.03em] text-[#146fc2] tabular-nums">
+                        {stamp.day}
+                      </span>
+                      <span className="text-sm font-semibold text-slate-600">
+                        {stamp.weekday}, {stamp.month}
+                      </span>
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-sm font-semibold text-slate-600">
+                        {facts.join(', ')}
+                      </span>
+                      <span className={`mt-1 block group-hover:text-[#146fc2] ${PANEL_TITLE}`}>
+                        {event.title}
+                      </span>
+                      <span className="mt-2 block text-[15px] text-slate-600">
+                        {formatRange(event.start_date, event.end_date)}, {locationOf(event)}
+                        {event.organiser_name ? `. By ${event.organiser_name}` : ''}
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      ))}
     </div>
   );
 }

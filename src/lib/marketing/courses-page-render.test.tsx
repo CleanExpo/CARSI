@@ -166,9 +166,9 @@ const DISCIPLINES: Array<string | undefined> = [
 
 // Reviewed: the permitted hero label, third-person IICRC facts and denials, and CEC wording that
 // names CARSI's provider standing or a per-course approval. Numbers are masked as #.
+// 2/01/2027: the FAQ no longer prints 01, 02 beside each question, so the two numbered forms of
+// the questions below are gone. The questions and answers themselves are unchanged.
 const REVIEWED_IICRC_SENTENCES = [
-  '#Which CARSI courses have IICRC CEC hours?',
-  '#Will a CARSI course make me IICRC certified?',
   'A course shows CEC hours only while it has an IICRC CEC approval in force.',
   'A reference map of the IICRC’s own certification disciplines.',
   'Approved IICRC CEC',
@@ -207,8 +207,13 @@ const REVIEWED_SOURCE_SHA256: Record<string, string> = {
   // GP-880 re-pin: the duration shown and the structured-data duration come from
   // courseDurationLabel/courseDurationIso, so 12 courses show estimated minutes. No IICRC, CEC or
   // credential copy changed in this file.
+  // Page photo re-pin: the hero's decorative glow is replaced by <HeroScene> (import + one element).
+  // Layout only: no visible text, and no IICRC, CEC or credential sentence, was added or edited.
+  // Layout re-pin (page redesign): new hero, topic tiles and section order.
+  // No IICRC, CEC or credential sentence was added, removed or reworded; the reviewed sentences only moved.
+  // Colour re-pin: amber and orange accents became brand blue. No copy changed.
   'app/(public)/courses/page.tsx':
-    'fbff6261660ee2efbf0f0f21c733a8ae427cbaf62cedc01bb34de584a556252e',
+    '8f7a11f0e9a004abf0f38f0ab1d1ad5ed70ae0ab1998dd03009d8ccd3a04e05a',
   // BACKLOG #22 re-pin: adds the <CourseReferences> block only (import + one element). It adds no
   // IICRC, CEC, certification, accreditation or approval sentence: IICRC-naming sources are held
   // back from that block (src/lib/seo/course-references.ts NAMES_IICRC_RE) pending GP-639 review.
@@ -238,10 +243,15 @@ const REVIEWED_SOURCE_SHA256: Record<string, string> = {
   // GP-880 re-pin: the duration shown and the structured-data duration come from
   // courseDurationLabel/courseDurationIso, so 12 courses show estimated minutes. No IICRC, CEC or
   // credential copy changed in this file.
+  // Layout re-pin (page redesign): adds the 'photo' card variant and filter panel.
+  // No IICRC, CEC or credential sentence was added, removed or reworded; the other variants are unchanged.
+  // Also picks each card's stand-in photo so close cards differ. Images only, no copy.
+  // Colour re-pin: amber and orange accents became brand blue. No copy changed.
   'src/components/lms/CourseGrid.tsx':
-    '5609a67acc9c315c5cd630fac38cda2b9acd07bac4d1b68e77c264952c923b81',
+    '6dd994999f43e070d2c39cbcda19eb53ad36e8d60bf2089387cc8162e77c847e',
+  // Colour re-pin: amber and orange accents became brand blue. No copy changed.
   'src/components/lms/CourseSearchBar.tsx':
-    'f6e00b2daabe277f1d7c887b1f5357b01ec994cf7d870f489a810b51e16f8e52',
+    '0d0a3f5581541397bcd04d4db2e7e7af8046ed26609beea37ca38bb88b0bd34d',
   'src/lib/catalogue/discipline-param.ts':
     '1ec7861a70eaac64936bf93025a19a1ee38468c12d0545f8c317b5d33e26641e',
   'src/lib/cec-display.ts': '9b20d308d90bee310749664428d58fd21afc76d004e92108d3c68eba8a497ddc',

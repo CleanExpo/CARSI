@@ -1097,7 +1097,7 @@ export const startSmartHubFaqs = [
   {
     question: 'What is the CARSI Start Smart pathway?',
     answer:
-      'Start Smart is a CARSI content pathway for people researching carpet cleaning as a business, add-on service or acquisition. It explains the knowledge to build before spending money or taking customer work.',
+      'Start Smart is a set of CARSI guides for people researching carpet cleaning as a business, add-on service or acquisition. It explains the knowledge to build before spending money or taking customer work.',
   },
   {
     question: 'Who is this pathway for?',

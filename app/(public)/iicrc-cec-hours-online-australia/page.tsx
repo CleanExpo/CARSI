@@ -1,3 +1,4 @@
+import { HeroScene } from '@/components/marketing/scene/PageScene';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
@@ -125,6 +126,7 @@ export default async function IicrcCecHoursAustraliaPage() {
             holder needs. They are not IICRC certification. CARSI is an {IICRC_APPROVED_CEC_PROVIDER}.
           </p>
         </div>
+        <HeroScene scene="renewal" compact />
       </section>
 
       <section aria-label="Courses with current IICRC CEC approval" className="bg-[#fafbfc] py-12 md:py-16">

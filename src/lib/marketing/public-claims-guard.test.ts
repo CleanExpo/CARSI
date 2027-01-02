@@ -190,7 +190,8 @@ const POLICY_SENTENCES: { rule: string; file: string; sentence: string }[] = [
   {
     rule: 'Protect Your/Guest CTA',
     file: 'app/(public)/privacy/page.tsx',
-    sentence: 'We implement appropriate technical and organisational measures to protect your personal',
+    sentence:
+      'We implement appropriate technical and organisational measures to protect your personal',
   },
   {
     rule: 'Protect Your/Guest CTA',
@@ -291,8 +292,8 @@ describe('public claims guard', () => {
   it('flags a claim planted into the real footer source (JSX entities included)', () => {
     const footer = readFileSync(join(ROOT, 'src/components/landing/PublicFooter.tsx'), 'utf8');
     const planted = footer.replace(
-      '24/7 online.',
-      'Australia&apos;s industry training leader.\n24/7 online.'
+      'technicians, 24/7 online.',
+      'technicians.\nAustralia&apos;s industry training leader.\n24/7 online.'
     );
     expect(planted).not.toBe(footer);
     expect(findClaims(planted).length).toBeGreaterThan(findClaims(footer).length);
@@ -421,4 +422,3 @@ describe('public claims guard', () => {
     expect(hits).toEqual([]);
   });
 });
-
