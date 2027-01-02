@@ -32,12 +32,12 @@ const PRINCIPLES: readonly { title: string; body: string; scene: PageSceneKey }[
   {
     title: 'Built around real work',
     body: 'Every course is written for the jobs Australian crews actually do, in Australian conditions, to Australian standards.',
-    scene: 'whole-job',
+    scene: 'courses',
   },
   {
     title: 'Proof, not participation',
     body: 'Assessments lead to certificates and CARSI designations that employers, clients, and insurers can check for themselves.',
-    scene: 'courses',
+    scene: 'whole-job',
   },
   {
     title: 'One place for a career',

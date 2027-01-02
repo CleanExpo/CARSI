@@ -146,7 +146,7 @@ export default async function IicrcCecCoursesPage() {
             .
           </p>
         </div>
-        <HeroScene scene="cec-courses" />
+        <HeroScene scene="cec-courses" compact />
       </section>
 
       <section

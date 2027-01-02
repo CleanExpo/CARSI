@@ -1,3 +1,4 @@
+import { HeroScene } from '@/components/marketing/scene/PageScene';
 import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -19,10 +20,6 @@ export function RoleGuidesHubHero() {
 
   return (
     <section className="relative overflow-hidden border-b border-slate-200/80 bg-[#fafbfc]">
-      <div
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(165deg,rgba(36,144,237,0.06)_0%,transparent_42%)]"
-        aria-hidden
-      />
       <div className={`relative ${PUBLIC_SHELL_INNER_CLASS} py-10 md:py-14 lg:py-16`}>
         <p className={LANDING_EYEBROW_CLASS}>{surface.eyebrow}</p>
         <div className="mt-6 max-w-3xl">
@@ -55,6 +52,7 @@ export function RoleGuidesHubHero() {
           <PlatformNav current={ROLE_GUIDES_HUB_PATH} />
         </div>
       </div>
+      <HeroScene scene="ideas" />
     </section>
   );
 }

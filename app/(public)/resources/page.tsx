@@ -90,7 +90,7 @@ export default function FreeResourcesPage() {
             .
           </p>
         </div>
-        <HeroScene scene="resources" />
+        <HeroScene scene="resources" compact />
       </section>
 
       <div className={`${PUBLIC_SHELL_INNER_CLASS} py-10 md:py-14`}>

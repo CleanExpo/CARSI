@@ -9,20 +9,21 @@ import { getPageScene, type PageSceneKey } from '@/lib/marketing/page-scenes';
  */
 
 /**
- * Photo for a left-aligned hero. Put it as the last child of the hero `<section>`: from `lg` it
- * fills the right side and the copy makes room for it; below that it sits under the copy.
+ * Full-screen photo behind a hero. Put it as the last child of the hero `<section>`: globals.css
+ * sets the section to near full height, lays the copy over the photo and recolours it for dark.
+ * `compact` is for pages whose form or table should show without much scrolling.
  */
-export function HeroScene({ scene }: { scene: PageSceneKey }) {
+export function HeroScene({ scene, compact }: { scene: PageSceneKey; compact?: boolean }) {
   const { src, alt } = getPageScene(scene);
   return (
-    <div className="hero-scene">
+    <div className={`hero-scene ${compact ? 'hero-scene--compact' : ''}`}>
       <div className="hero-scene__frame">
         <Image
           src={src}
           alt={alt}
           fill
           priority
-          sizes="(min-width: 1024px) 46vw, 94vw"
+          sizes="100vw"
           className="hero-scene__image object-cover"
         />
       </div>

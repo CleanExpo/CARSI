@@ -1,3 +1,4 @@
+import { HeroScene } from '@/components/marketing/scene/PageScene';
 import { HomeFaqSection } from '@/components/landing/HomeFaqSection';
 import { HomeTrustStrip } from '@/components/landing/HomeTrustStrip';
 import {
@@ -26,7 +27,6 @@ import {
   ShieldCheck,
   Target,
 } from 'lucide-react';
-import Image from 'next/image';
 import Link from 'next/link';
 
 import { FROM_IICRC_APPROVED_CEC_PROVIDER } from '@/lib/iicrc/approved-wording';
@@ -106,12 +106,6 @@ const faq = [
       'No. It is a cohort course for roadshow attendees and is not sold or listed publicly.',
   },
 ] as const;
-
-/** Committed course art — square crop reads cleanly in the hero card. */
-const WORKSHOP_HERO_IMAGE = {
-  src: '/images/courses/upholstery-cleaning.webp',
-  alt: 'Hands-on upholstery and carpet cleaning practice during a CARSI workshop',
-} as const;
 
 const PARTICIPANT_MANUAL_HREF = '/api/lms/workshops/carpet-cleaning/participant-manual';
 const INSTRUCTOR_MANUAL_HREF = '/api/lms/workshops/carpet-cleaning/instructor-manual';
@@ -225,33 +219,29 @@ export function CarsiWorkshopPage({ access }: { access: WorkshopAccessState }) {
   return (
     <>
       <section className="relative overflow-hidden border-b border-slate-200/70 bg-[#f4f7fa]">
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_15%_0%,rgba(36,144,237,0.12),transparent_58%)]"
-          aria-hidden
-        />
         <div className={`relative ${PUBLIC_SHELL_INNER_CLASS} py-14 md:py-20`}>
-          <div className="grid items-start gap-10 lg:grid-cols-[1.05fr_auto] lg:gap-14">
-            <div className="text-center lg:text-left">
+          <div className="space-y-8">
+            <div>
               <p className={LANDING_EYEBROW_CLASS}>CARSI · 2 days · Hands-on</p>
-              <h1 className="mx-auto mt-3 max-w-3xl font-[family-name:var(--font-display)] text-[2.15rem] leading-[1.1] font-semibold tracking-[-0.02em] text-slate-950 md:text-[3.1rem] md:leading-[1.06] lg:mx-0">
+              <h1 className="mt-3 max-w-3xl font-[family-name:var(--font-display)] text-[2.15rem] leading-[1.1] font-semibold tracking-[-0.02em] text-slate-950 md:text-[3.1rem] md:leading-[1.06] lg:mx-0">
                 CARSI Carpet Cleaning Workshop
               </h1>
-              <p className={`mx-auto mt-5 max-w-2xl ${LANDING_LEAD_CLASS} lg:mx-0`}>
+              <p className={`mt-5 max-w-2xl ${LANDING_LEAD_CLASS} lg:mx-0`}>
                 {PILLAR_LINE}
               </p>
-              <p className="mx-auto mt-3 text-sm font-medium text-[#146fc2] lg:mx-0">
+              <p className="mt-3 text-sm font-medium text-[#146fc2] lg:mx-0">
                 {STANDARDS_LINE}
               </p>
-              <p className={`mx-auto mt-6 max-w-xl ${LANDING_LEAD_CLASS} lg:mx-0`}>
+              <p className={`mt-6 max-w-xl ${LANDING_LEAD_CLASS} lg:mx-0`}>
                 Two hands-on days with CARSI, then a 16-module online course and participant
                 manual for everyone who attended.
               </p>
-              <div className="mt-8 flex flex-col items-center gap-5 lg:items-start">
+              <div className="mt-8 flex flex-col items-start gap-5">
                 <a href="#materials" className={primaryLinkClass}>
                   Attendee access <ArrowRight className="h-4 w-4" aria-hidden />
                 </a>
                 <PlatformNav current={CARSI_WORKSHOP_PATH} />
-                <p className="max-w-md text-center text-sm text-slate-500 lg:text-left">
+                <p className="max-w-md text-sm text-slate-500">
                   Looking for monthly business coaching?{' '}
                   <Link
                     href={carsiCoachingMonthlyPath}
@@ -262,23 +252,10 @@ export function CarsiWorkshopPage({ access }: { access: WorkshopAccessState }) {
                 </p>
               </div>
             </div>
-            <figure className="mx-auto w-full max-w-[min(100%,22rem)] shrink-0 lg:mx-0">
-              <div className="relative aspect-square overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-100 shadow-[0_20px_50px_-28px_rgba(15,23,42,0.35)] ring-1 ring-slate-900/5">
-                <Image
-                  src={WORKSHOP_HERO_IMAGE.src}
-                  alt={WORKSHOP_HERO_IMAGE.alt}
-                  fill
-                  sizes="352px"
-                  loading="eager"
-                  className="absolute inset-0 h-full w-full object-cover object-center"
-                />
-              </div>
-              <figcaption className="mt-3 text-center text-xs leading-relaxed text-slate-500 lg:text-left">
-                {WORKSHOP_PARTNER_CREDIT}
-              </figcaption>
-            </figure>
+            <p className="text-xs leading-relaxed">{WORKSHOP_PARTNER_CREDIT}</p>
           </div>
         </div>
+        <HeroScene scene="industry:hospitality" />
       </section>
 
       <HomeTrustStrip

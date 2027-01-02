@@ -37,7 +37,7 @@ export function PlatformPageHero({
   stats,
 }: {
   current: string;
-  /** Photo beside a left-aligned hero. Not used with `aside` or the centred variant. */
+  /** Full-screen photo behind a left-aligned hero. Not used with `aside` or the centred variant. */
   scene?: PageSceneKey;
   eyebrow: string;
   title: string;
@@ -109,7 +109,7 @@ export function PlatformPageHero({
 
         {stats && stats.length > 0 ? (
           <div
-            className={`mt-12 grid grid-cols-2 gap-3 ${scene ? '' : 'md:grid-cols-4'} ${variant === 'ledger' ? '' : 'md:gap-4'}`}
+            className={`mt-12 grid grid-cols-2 gap-3 md:grid-cols-4 ${variant === 'ledger' ? '' : 'md:gap-4'}`}
           >
             {stats.map((stat) => (
               <div

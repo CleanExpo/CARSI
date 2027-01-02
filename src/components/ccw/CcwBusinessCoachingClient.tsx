@@ -1,6 +1,6 @@
 'use client';
 
-import { SceneBand } from '@/components/marketing/scene/PageScene';
+import { HeroScene } from '@/components/marketing/scene/PageScene';
 import {
   ArrowRight,
   Bot,
@@ -156,23 +156,19 @@ export function CcwBusinessCoachingClient({ checkoutEnabled }: { checkoutEnabled
   return (
     <>
       <section className="relative overflow-hidden border-b border-slate-200/70 bg-[#fafbfc]">
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(36,144,237,0.18),transparent_55%)]"
-          aria-hidden
-        />
         <div className={`relative ${PUBLIC_SHELL_INNER_CLASS} py-16 md:py-24`}>
-          <div className="mx-auto max-w-3xl text-center">
+          <div>
             <p className={LANDING_EYEBROW_CLASS}>Owner-operators · Cleaning & restoration</p>
             <h1 className="mt-3 font-[family-name:var(--font-display)] text-[2.2rem] leading-[1.08] font-semibold tracking-[-0.03em] text-slate-950 md:text-[3.25rem]">
               {carsiCoachingProductName}
             </h1>
-            <p className={`mx-auto mt-5 max-w-2xl ${LANDING_LEAD_CLASS}`}>
+            <p className={`mt-5 max-w-2xl ${LANDING_LEAD_CLASS}`}>
               {carsiCoachingMonthlyTagline}
             </p>
             <p className="mt-4 text-lg font-semibold text-[#146fc2]">
               {carsiCoachingMonthlyPriceLabel}
             </p>
-            <div className="mt-8 flex flex-col items-center gap-4">
+            <div className="mt-8 flex flex-col items-start gap-4">
               <Suspense fallback={null}>
                 <CoachingCheckoutNotice />
               </Suspense>
@@ -182,7 +178,7 @@ export function CcwBusinessCoachingClient({ checkoutEnabled }: { checkoutEnabled
                   placement="hero"
                 />
               </div>
-              <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-slate-600">
+              <p className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-600">
                 <Link
                   href="#coaching-inclusions"
                   className="font-medium text-[#146fc2] hover:underline"
@@ -206,9 +202,8 @@ export function CcwBusinessCoachingClient({ checkoutEnabled }: { checkoutEnabled
             </div>
           </div>
         </div>
+        <HeroScene scene="owner" />
       </section>
-      <SceneBand scene="owner" />
-
       <HomeTrustStrip
         stats={[
           { value: 'LMS', label: 'Tracked progress' },

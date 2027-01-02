@@ -119,7 +119,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
               : 'Have a question about courses, membership, IICRC CECs, or team training? Send the details and CARSI support will route it to the right conversation.'}
           </p>
         </div>
-        <HeroScene scene="contact" />
+        <HeroScene scene="contact" compact />
       </section>
 
       <div className="mx-auto max-w-5xl px-6 py-14">

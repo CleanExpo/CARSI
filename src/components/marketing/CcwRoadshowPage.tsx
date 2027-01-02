@@ -1,4 +1,4 @@
-import { SceneBand } from '@/components/marketing/scene/PageScene';
+import { HeroScene } from '@/components/marketing/scene/PageScene';
 import Link from 'next/link';
 import { ArrowRight, MapPin } from 'lucide-react';
 
@@ -183,10 +183,6 @@ export function CcwRoadshowContent({ focusSlug }: { focusSlug?: CcwFocusCity }) 
       ))}
 
       <section className="relative overflow-hidden border-b border-slate-200/70 bg-white">
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_85%_0%,rgba(36,144,237,0.12),transparent_58%)]"
-          aria-hidden
-        />
         <div className={`relative ${PUBLIC_SHELL_INNER_CLASS} py-16 md:py-24`}>
           <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(300px,0.85fr)] lg:gap-16">
             <div>
@@ -236,7 +232,7 @@ export function CcwRoadshowContent({ focusSlug }: { focusSlug?: CcwFocusCity }) 
                 </Link>
               </div>
             </div>
-            <div id="booking" className="lg:sticky lg:top-28">
+            <div id="booking" data-hero-card className="lg:sticky lg:top-28">
               {nextDatesTba ? (
                 <div className="rounded-2xl border border-slate-200/80 bg-white p-7 shadow-sm">
                   <CcwRegisterInterest city={focusEvent?.city} now={now} />
@@ -247,6 +243,7 @@ export function CcwRoadshowContent({ focusSlug }: { focusSlug?: CcwFocusCity }) 
             </div>
           </div>
         </div>
+        <HeroScene scene="growth" />
       </section>
 
       <HomeTrustStrip
@@ -334,8 +331,6 @@ export function CcwRoadshowContent({ focusSlug }: { focusSlug?: CcwFocusCity }) 
           </ol>
         </div>
       </section>
-
-      <SceneBand scene="growth" />
 
       <section
         id="program"

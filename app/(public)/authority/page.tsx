@@ -1,3 +1,4 @@
+import { HeroScene } from '@/components/marketing/scene/PageScene';
 import { MarketingGrowthLinks } from '@/components/marketing/MarketingGrowthLinks';
 import { PlatformContextualNext } from '@/components/marketing/platform/PlatformPagePattern';
 import { PlatformNav } from '@/components/marketing/PlatformNav';
@@ -30,7 +31,6 @@ import {
   Users,
 } from 'lucide-react';
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
@@ -45,13 +45,6 @@ import { IICRC_APPROVED_CEC_PROVIDER } from '@/lib/iicrc/approved-wording';
 import { OG_LOCALE_FIELDS } from '@/lib/seo/locale';
 const siteUrl = getPublicSiteUrl();
 
-const AUTHORITY_HERO_IMAGE = {
-  src: '/images/for/facility-managers.webp',
-  alt: 'Air movers set up for structural drying in a commercial building',
-  width: 512,
-  height: 512,
-} as const;
-
 const AUTHORITY_HERO_STATS = [
   { value: String(authorityTopics.length), label: 'Citation territories' },
   { value: String(authorityAssets.length), label: 'Machine assets' },
@@ -65,18 +58,14 @@ function AuthorityHubHero() {
 
   return (
     <section className="relative overflow-hidden border-b border-slate-200/80 bg-[#fafbfc]">
-      <div
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(165deg,rgba(36,144,237,0.06)_0%,transparent_42%)]"
-        aria-hidden
-      />
       <div className={`relative ${PUBLIC_SHELL_INNER_CLASS} py-10 md:py-14 lg:py-16`}>
         <p className={`${LANDING_EYEBROW_CLASS} inline-flex items-center gap-2`}>
           <SearchCheck className="h-3.5 w-3.5" aria-hidden />
           {surface.eyebrow}
         </p>
 
-        <div className="mt-6 grid items-start gap-10 lg:mt-8 lg:grid-cols-[minmax(0,1fr)_min(100%,340px)] lg:gap-14 xl:grid-cols-[minmax(0,1fr)_380px]">
-          <div className="order-2 min-w-0 lg:order-1">
+        <div className="mt-6">
+          <div className="min-w-0">
             <h1 className="max-w-2xl font-[family-name:var(--font-display)] text-[2.05rem] leading-[1.1] font-semibold tracking-[-0.03em] text-slate-950 md:text-[2.85rem] md:leading-[1.06] lg:max-w-[18ch] xl:max-w-[20ch]">
               {surface.headline}
             </h1>
@@ -117,21 +106,6 @@ function AuthorityHubHero() {
             </dl>
           </div>
 
-          <aside className="order-1 mx-auto w-full max-w-[280px] sm:max-w-[320px] lg:order-2 lg:mx-0 lg:w-full lg:max-w-none">
-            <figure>
-              <div className="relative aspect-square w-full overflow-hidden rounded-[1.35rem] bg-slate-200/80 shadow-[0_28px_56px_-36px_rgba(15,23,42,0.45)] ring-1 ring-slate-900/[0.06]">
-                <Image
-                  src={AUTHORITY_HERO_IMAGE.src}
-                  alt={AUTHORITY_HERO_IMAGE.alt}
-                  fill
-                  sizes="(min-width: 1024px) 40vw, 320px"
-                  loading="eager"
-                  className="size-full object-cover object-center"
-                />
-              </div>
-              <figcaption className="sr-only">{AUTHORITY_HERO_IMAGE.alt}</figcaption>
-            </figure>
-          </aside>
         </div>
 
         <div className="mt-12 border-t border-slate-200/70 pt-8 lg:mt-14 [&_nav]:mt-0 [&_nav]:max-w-none [&_nav]:justify-start">
@@ -141,6 +115,7 @@ function AuthorityHubHero() {
           <PlatformNav current={authorityPath} />
         </div>
       </div>
+      <HeroScene scene="research" />
     </section>
   );
 }

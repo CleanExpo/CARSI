@@ -1,4 +1,4 @@
-import { SceneBand } from '@/components/marketing/scene/PageScene';
+import { HeroScene } from '@/components/marketing/scene/PageScene';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
@@ -182,10 +182,6 @@ export default async function CalendarPage({
       <BreadcrumbSchema items={breadcrumbs} />
 
       <section className="relative overflow-hidden border-b border-slate-200/70 bg-white">
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_80%_0%,rgba(36,144,237,0.12),transparent_58%)]"
-          aria-hidden
-        />
         <div className={`relative ${PUBLIC_SHELL_INNER_CLASS} py-16 md:py-24`}>
           <div className="grid items-end gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(240px,0.7fr)]">
             <div>
@@ -239,9 +235,8 @@ export default async function CalendarPage({
             </div>
           </div>
         </div>
+        <HeroScene scene="drying-room" />
       </section>
-      <SceneBand scene="whole-job" />
-
       <HomeTrustStrip
         stats={[
           { value: total > 0 ? String(total) : '—', label: 'Upcoming events' },

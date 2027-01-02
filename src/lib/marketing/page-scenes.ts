@@ -14,24 +14,24 @@ const PAGE_SCENES = {
     alt: 'Restoration crew around a table while a team leader explains a job plan',
   },
   courses: {
-    src: '/images/courses/intro-water-damage-restoration.webp',
-    alt: 'Technician in blue overalls checking a wall with a moisture meter',
+    src: '/images/courses/intro-drying-techniques.webp',
+    alt: 'Technician setting out air movers in a stripped office',
   },
   pathways: {
     src: '/images/courses/communication-skills.webp',
     alt: 'Crew in a training room listening to a presenter',
   },
   contact: {
-    src: '/images/courses/customer-service.webp',
-    alt: 'Office worker on a headset beside a computer',
+    src: '/images/courses/administration-course.webp',
+    alt: 'Office desk with two screens, folders and a wall planner',
   },
   research: {
     src: '/images/courses/intro-digital-moisture-mapping.webp',
     alt: 'Technician holding a tablet that shows a moisture map',
   },
   news: {
-    src: '/images/courses/insurance-documentation.webp',
-    alt: 'Job folders, paperwork and a tablet on a desk',
+    src: '/images/courses/intro-hvac-drying.webp',
+    alt: 'Climate control plant inside a large technical facility',
   },
   jobs: {
     src: '/images/courses/wall-cavity-drying.webp',
@@ -82,8 +82,8 @@ const PAGE_SCENES = {
     alt: 'Technician cleaning commercial carpet in a city office',
   },
   'whole-job': {
-    src: '/images/courses/intro-drying-techniques.webp',
-    alt: 'Technician setting out air movers in a stripped office',
+    src: '/images/courses/intro-water-damage-restoration.webp',
+    alt: 'Technician in blue overalls checking a wall with a moisture meter',
   },
   owner: {
     src: '/images/courses/starting-a-business.webp',
@@ -154,8 +154,8 @@ const PAGE_SCENES = {
     alt: 'Cleaner extracting upholstery in a hotel lounge',
   },
   'industry:insurance': {
-    src: '/images/courses/insurance-documentation.webp',
-    alt: 'Job folders, paperwork and a tablet on a desk',
+    src: '/images/courses/fire-damage-assessment.webp',
+    alt: 'Assessor in a hard hat inspecting a burnt-out house',
   },
   'industry:mining': {
     src: '/images/courses/intro-safety-procedures.webp',
@@ -197,6 +197,30 @@ const PAGE_SCENES = {
     src: '/images/courses/emergency-response.webp',
     alt: 'Restoration van open in a suburban street',
   },
+  'role:nsw-builders': {
+    src: '/images/courses/risk-assessment.webp',
+    alt: 'Supervisor writing a checklist on a building site',
+  },
+  'role:insurance-claims-staff': {
+    src: '/images/courses/fire-damage-assessment.webp',
+    alt: 'Assessor in a hard hat inspecting a burnt-out house',
+  },
+  'role:facility-managers': {
+    src: '/images/courses/intro-hvac-drying.webp',
+    alt: 'Climate control plant inside a large technical facility',
+  },
+  'role:healthcare-facilities': {
+    src: '/images/courses/healthcare-cleaning.webp',
+    alt: 'Cleaners in protective clothing working in a hospital room',
+  },
+  'role:property-and-strata-managers': {
+    src: '/images/courses/pressure-washing.webp',
+    alt: 'Rope access crew washing the facade of an apartment tower',
+  },
+  'role:commercial-cleaning-contractors': {
+    src: '/images/courses/carpet-cleaning-basics.webp',
+    alt: 'Technician cleaning commercial carpet in a city office',
+  },
 } as const satisfies Record<string, { src: string; alt: string }>;
 
 export type PageSceneKey = keyof typeof PAGE_SCENES;
@@ -211,4 +235,10 @@ export function getPageScene(key: PageSceneKey): { src: string; alt: string } {
 export function getIndustryScene(slug: string): { src: string; alt: string } | null {
   const key = `industry:${slug}`;
   return key in PAGE_SCENES ? PAGE_SCENES[key as PageSceneKey] : null;
+}
+
+/** The scene for a role guide. A new guide without its own photo gets the training-room one. */
+export function roleGuideSceneKey(slug: string): PageSceneKey {
+  const key = `role:${slug}`;
+  return key in PAGE_SCENES ? (key as PageSceneKey) : 'team';
 }
