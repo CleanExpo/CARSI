@@ -252,10 +252,6 @@ const PAGE_SCENES = {
     alt: 'Cleaner extracting upholstery in a hotel lounge',
     focus: '50% 14%',
   },
-  'timber-floor': {
-    src: '/images/courses/timber-floor-restoration.webp',
-    alt: 'Hand holding a moisture meter to a worn timber floor',
-  },
   'stone-floor': {
     src: '/images/courses/stone-tile-cleaning.webp',
     alt: 'Cleaner polishing a stone floor beside tall windows',

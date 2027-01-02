@@ -44,7 +44,7 @@ const INDUSTRY_INSETS: Partial<Record<PageSceneKey, PageSceneKey>> = {
   'industry:strata': 'city-windows',
   'industry:mining': 'drying-room',
   'industry:construction': 'supervisor',
-  'industry:property-management': 'timber-floor',
+  'industry:property-management': 'youtube',
   'industry:real-estate': 'leather',
   'industry:emergency-management': 'van',
   'industry:caravan-parks': 'flood-crew',

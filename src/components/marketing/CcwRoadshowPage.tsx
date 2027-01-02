@@ -70,9 +70,9 @@ const CITY_PHOTOS: Record<string, CityPhotos> = {
     closing: 'drying-office',
   },
   Melbourne: {
-    scene: 'carpet-office',
+    scene: 'hard-floor',
     inset: 'presenter',
-    pillars: ['timber-floor', 'vehicle', 'laptop-desk'],
+    pillars: ['leather', 'vehicle', 'laptop-desk'],
     venue: 'rug-wash',
     closing: 'stone-floor',
   },

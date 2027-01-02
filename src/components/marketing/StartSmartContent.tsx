@@ -96,7 +96,7 @@ const GUIDE_SCENES: Record<
   string,
   { scene: PageSceneKey; inset: PageSceneKey; steps: PageSceneKey }
 > = {
-  'no-experience': { scene: 'growth', inset: 'timber-floor', steps: 'presenter' },
+  'no-experience': { scene: 'growth', inset: 'upholstery', steps: 'presenter' },
   'cleaners-adding-carpet-cleaning': {
     scene: 'leather',
     inset: 'rug-wash',
@@ -105,7 +105,7 @@ const GUIDE_SCENES: Record<
   'buying-a-cleaning-business': { scene: 'van', inset: 'quoting', steps: 'owner' },
   'equipment-before-you-buy': { scene: 'hard-floor', inset: 'vehicle', steps: 'drying-room' },
   'chemistry-for-beginners': { scene: 'rug-wash', inset: 'upholstery', steps: 'leather' },
-  'quoting-and-pricing': { scene: 'quoting', inset: 'timber-floor', steps: 'supervisor' },
+  'quoting-and-pricing': { scene: 'quoting', inset: 'upholstery', steps: 'supervisor' },
   'certification-and-trust': { scene: 'presenter', inset: 'slab-test', steps: 'submit' },
   'service-models': { scene: 'stone-floor', inset: 'van', steps: 'city-windows' },
 };
@@ -149,7 +149,7 @@ export function StartSmartHub({ siteUrl }: { siteUrl: string }) {
       <PlatformPageHeroFromSurface
         current={startSmartBasePath}
         scene="carpet-office"
-        inset="timber-floor"
+        inset="upholstery"
         actions={
           <>
             <Link href="#starting-point" className={BUTTON_WHITE}>

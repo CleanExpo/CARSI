@@ -20,7 +20,7 @@ export const dynamic = 'force-dynamic';
 export default function TermsPage() {
   const abn = readCarsiAbn();
   return (
-    <LegalDocumentShell scene="documents" title="Terms of Service" updated="22 March 2026">
+    <LegalDocumentShell scene="contact" title="Terms of Service" updated="22 March 2026">
       <section>
         <h2 className={marketingLegalH2}>1. Acceptance of Terms</h2>
         <p>
