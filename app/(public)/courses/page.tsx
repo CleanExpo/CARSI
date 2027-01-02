@@ -1,4 +1,3 @@
-import { HeroScene } from '@/components/marketing/scene/PageScene';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { cache } from 'react';
@@ -14,7 +13,9 @@ import {
 } from '@/components/landing/public-shell-width';
 import { BundlePricingCard } from '@/components/lms/BundlePricingCard';
 import { CourseGrid } from '@/components/lms/CourseGrid';
+import { CourseTopicTiles } from '@/components/lms/CourseTopicTiles';
 import { IICRCDisciplineMap } from '@/components/lms/diagrams/IICRCDisciplineMap';
+import { BUTTON_AMBER, BUTTON_ON_DARK, DISPLAY_XL } from '@/components/marketing/buttons';
 import { FAQSchema, ItemListSchema } from '@/components/seo';
 import { courseDurationIso } from '@/lib/course-duration-label';
 import { INDIVIDUAL_TIERS } from '@/lib/lms/pricing-tiers';
@@ -33,7 +34,7 @@ import {
 } from '@/lib/server/public-catalogue-facts';
 import { getPublishedCourseListItemsFromDatabase } from '@/lib/server/public-courses-list';
 import { subscriptionsEnabled } from '@/lib/server/subscriptions-flag';
-import { ArrowRight, Compass } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 
 import { APPROVED_FOR_IICRC_CECS_LABEL } from '@/lib/iicrc/approved-wording';
 export const revalidate = 300;
@@ -42,7 +43,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const { items } = await getCoursesCached();
   const facts = deriveCatalogueFactsFromCourseItems(items);
   return {
-    title: 'Restoration and Cleaning Courses',
+    title: 'Online Restoration and Cleaning Courses in Australia',
     description: coursesIndexMetaDescription(facts),
     alternates: { canonical: '/courses' },
   };
@@ -203,75 +204,50 @@ export default async function CoursesPage({
         />
       ) : null}
 
-      <section className="relative overflow-hidden border-b border-slate-200/70 bg-white">
-        <div className={`relative ${PUBLIC_SHELL_INNER_CLASS} py-16 md:py-24`}>
-          <p className={LANDING_EYEBROW_CLASS}>Course catalogue</p>
-          <h1
-            className={`mt-3 max-w-3xl font-[family-name:var(--font-display)] text-[2.15rem] leading-[1.1] font-semibold tracking-[-0.02em] text-slate-950 md:text-[3.1rem] md:leading-[1.06]`}
-          >
-            Restoration training you can start tonight
-          </h1>
-          <p className={`mt-5 max-w-2xl text-pretty ${LANDING_LEAD_CLASS}`}>
-            {catalogueAvailable
-              ? `${displayTotal} beginner, intermediate, and advanced course${displayTotal !== 1 ? 's' : ''}`
-              : 'Beginner, intermediate, and advanced courses'}{' '}
-            across water damage, carpet, structural drying, mould, fire and smoke, odour control and
-            commercial cleaning — produced for Australian conditions, studied around the roster.
-          </p>
-
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <a
-              href="#catalogue"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#146fc2] px-7 text-sm font-semibold text-white shadow-[0_14px_40px_-16px_rgba(20,111,194,0.55)] transition hover:bg-[#0f5fa8] focus-visible:ring-2 focus-visible:ring-[#2490ed]/45 focus-visible:outline-none"
-            >
-              Browse the catalogue
-              <ArrowRight className="h-4 w-4" aria-hidden />
-            </a>
-            <Link
-              href="/pathways"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-slate-200/90 bg-white px-7 text-sm font-semibold text-slate-800 transition hover:border-[#2490ed]/40 hover:text-[#146fc2] focus-visible:ring-2 focus-visible:ring-[#2490ed]/35 focus-visible:outline-none"
-            >
-              <Compass className="h-4 w-4" aria-hidden />
-              Guided pathway advisor
-            </Link>
-            {catalogueAvailable && cecApprovedCount > 0 ? (
-              <Link
-                href="/courses?discipline=iicrc-cec#catalogue"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#146fc2]/30 bg-white px-7 text-sm font-semibold text-[#146fc2] transition hover:border-[#146fc2]/60 focus-visible:ring-2 focus-visible:ring-[#2490ed]/35 focus-visible:outline-none"
-              >
-                {APPROVED_FOR_IICRC_CECS_LABEL} ({cecApprovedCount})
-              </Link>
-            ) : null}
-            <Link
-              href="/pricing"
-              className="inline-flex min-h-12 items-center justify-center text-sm font-semibold text-[#146fc2] underline-offset-4 hover:underline"
-            >
-              Membership covers every published course
-            </Link>
+      <section className="relative bg-[#071426] text-white">
+        <div className={`${PUBLIC_SHELL_INNER_CLASS} pt-14 pb-14 md:pt-20 md:pb-20`}>
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-end lg:gap-20">
+            <h1 className="font-[family-name:var(--font-display)] text-[2.75rem] leading-[1] font-semibold tracking-[-0.035em] text-balance md:text-[4.8rem]">
+              Restoration training you can start tonight
+            </h1>
+            <div>
+              <p className="text-base leading-relaxed text-pretty text-[#c6d5e6] md:text-lg">
+                {catalogueAvailable
+                  ? `${displayTotal} beginner, intermediate, and advanced course${displayTotal !== 1 ? 's' : ''}`
+                  : 'Beginner, intermediate, and advanced courses'}{' '}
+                across water damage, carpet, structural drying, mould, fire and smoke, odour control
+                and commercial cleaning — produced for Australian conditions, studied around the
+                roster.
+              </p>
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <a href="#catalogue" className={BUTTON_AMBER}>
+                  Browse the catalogue
+                  <ArrowRight className="h-4 w-4" aria-hidden />
+                </a>
+                {catalogueAvailable && cecApprovedCount > 0 ? (
+                  <Link
+                    href="/courses?discipline=iicrc-cec#catalogue"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/35 px-7 text-sm font-semibold text-white transition hover:border-white hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#071426] focus-visible:outline-none"
+                  >
+                    {APPROVED_FOR_IICRC_CECS_LABEL} ({cecApprovedCount})
+                  </Link>
+                ) : null}
+              </div>
+            </div>
           </div>
-
-          <p className="mt-8 max-w-2xl rounded-2xl border border-[#f2cf8f]/80 bg-[#fff8ed] px-5 py-4 text-sm leading-relaxed text-[#7a3500]">
-            CARSI courses carry CARSI Southern Hemisphere Restoration Designations. These are
-            CARSI-issued credentials, not IICRC certifications. IICRC certification is obtained
-            through schools and examinations approved by the IICRC.
-          </p>
+          <div className="mt-12 md:mt-16">
+            <CourseTopicTiles courses={displayCourses} />
+          </div>
         </div>
-        <HeroScene scene="courses" />
       </section>
 
       <HomeTrustStrip stats={stats} />
 
-      <section
-        id="catalogue"
-        className="relative border-t border-slate-200/70 bg-white py-16 md:py-24"
-      >
+      <section id="catalogue" className="relative scroll-mt-16 bg-white py-16 md:py-28">
         <div className={PUBLIC_SHELL_INNER_CLASS}>
-          <div className="mb-10 max-w-2xl">
-            <p className={LANDING_EYEBROW_CLASS}>All published courses</p>
-            <h2 className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}>
-              Filter by topic, then open a card
-            </h2>
-            <p className={`mt-4 ${LANDING_LEAD_CLASS}`}>
+          <div className="mb-12 grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-end lg:gap-20">
+            <h2 className={`text-slate-950 ${DISPLAY_XL}`}>Find the course for the job</h2>
+            <p className={`${LANDING_LEAD_CLASS} text-slate-600`}>
               Same cards as the homepage — price, duration, and CEC hours only when the IICRC has
               approved that course.
             </p>
@@ -282,6 +258,7 @@ export default async function CoursesPage({
               courses={displayCourses}
               initialTab={disciplineTab ?? 'All'}
               surface="light"
+              cardVariant="photo"
               syncTabToUrl
             />
           ) : (
@@ -289,6 +266,26 @@ export default async function CoursesPage({
               The course list could not be loaded right now. Please try again shortly.
             </p>
           )}
+          <div className="mt-16 grid gap-6 rounded-[2rem] bg-[#071426] p-7 text-white md:mt-24 md:p-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:items-center lg:gap-16">
+            <div>
+              <p className="font-[family-name:var(--font-display)] text-3xl leading-tight font-semibold tracking-[-0.02em] text-balance">
+                Membership covers every published course
+              </p>
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <Link href="/pricing" className={BUTTON_AMBER}>
+                  See pricing
+                </Link>
+                <Link href="/pathways" className={BUTTON_ON_DARK}>
+                  Guided pathway advisor
+                </Link>
+              </div>
+            </div>
+            <p className="text-[15px] leading-relaxed text-[#c6d5e6]">
+              CARSI courses carry CARSI Southern Hemisphere Restoration Designations. These are
+              CARSI-issued credentials, not IICRC certifications. IICRC certification is obtained
+              through schools and examinations approved by the IICRC.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -310,34 +307,43 @@ export default async function CoursesPage({
         </section>
       )}
 
-      <section className="relative border-t border-slate-200/70 bg-white py-16 md:py-24">
+      <section className="bg-[#f1f5fa] py-16 md:py-24">
         <div className={PUBLIC_SHELL_INNER_CLASS}>
-          <div className="mx-auto max-w-2xl text-center">
-            <p className={LANDING_EYEBROW_CLASS}>IICRC context</p>
-            <h2 className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}>
-              How IICRC certification disciplines fit together
-            </h2>
-            <p className={`mx-auto mt-4 ${LANDING_LEAD_CLASS}`}>
+          <CECCalculator />
+          <details className="group mt-8 rounded-[2rem] bg-white p-6 md:p-10">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 rounded-lg focus-visible:ring-2 focus-visible:ring-[#146fc2] focus-visible:outline-none [&::-webkit-details-marker]:hidden">
+              <span>
+                <span className="text-sm font-semibold text-[#146fc2]">IICRC context</span>
+                <h2 className="mt-1 font-[family-name:var(--font-display)] text-2xl leading-tight font-semibold tracking-[-0.015em] text-slate-950 md:text-3xl">
+                  How IICRC certification disciplines fit together
+                </h2>
+              </span>
+              <ChevronDown
+                className="h-6 w-6 shrink-0 text-slate-600 transition group-open:rotate-180"
+                aria-hidden
+              />
+            </summary>
+            <p className={`mt-5 max-w-3xl ${LANDING_LEAD_CLASS} text-slate-600`}>
               A reference map of the IICRC&rsquo;s own certification disciplines. These are
               certifications awarded by schools and examinations approved by the IICRC, not CARSI
               courses — CARSI courses carry CARSI Southern Hemisphere Restoration Designations.
             </p>
-          </div>
-          <div className="mt-10 rounded-2xl border border-slate-200/80 bg-[#fafbfc] p-6 shadow-sm md:p-10">
-            <IICRCDisciplineMap />
-          </div>
-        </div>
-      </section>
-
-      <section className="relative border-t border-slate-200/70 bg-[#fafbfc] py-16 md:py-20">
-        <div className={PUBLIC_SHELL_INNER_CLASS}>
-          <CECCalculator />
+            <div className="mt-8">
+              <IICRCDisciplineMap />
+            </div>
+          </details>
         </div>
       </section>
 
       {catalogueAvailable ? <FAQSchema questions={catalogueAnswers} /> : null}
       <HomeFaqSection faqs={catalogueAnswers} />
-      <HomeFinalCtaSection />
+      <HomeFinalCtaSection
+        title="Not sure which course comes first?"
+        body="Tell us the job in front of you and the pathway advisor names the first course and the one after it."
+        scene="whole-job"
+        primary={{ label: 'Find my pathway', href: '/pathways' }}
+        secondary={{ label: 'Compare pricing', href: '/pricing' }}
+      />
     </>
   );
 }

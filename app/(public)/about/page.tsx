@@ -1,6 +1,8 @@
+import { BUTTON_AMBER, BUTTON_ON_DARK, DISPLAY_XL } from '@/components/marketing/buttons';
 import { SceneBand } from '@/components/marketing/scene/PageScene';
 import type { Metadata } from 'next';
 import { ArrowRight } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
 
 import { HomeFinalCtaSection } from '@/components/landing/HomeFinalCtaSection';
@@ -57,18 +59,26 @@ const credentials = [
 ];
 
 const pillars = [
-  { title: 'Growth', body: 'Structured pathways from first course to verified competency.' },
-  { title: 'Support', body: '24/7 access that fits around on-call schedules and site work.' },
+  {
+    title: 'Growth',
+    photo: '/images/courses/moisture-meter-training.webp',
+    body: 'Structured pathways from first course to verified competency.',
+  },
+  {
+    title: 'Support',
+    photo: '/images/courses/emergency-response.webp',
+    body: '24/7 access that fits around on-call schedules and site work.',
+  },
   {
     title: 'Development',
+    photo: '/images/courses/intro-digital-moisture-mapping.webp',
     body: 'Practitioner-led content aligned with IICRC continuing education.',
   },
 ];
 
 const journey = ['Enrol', 'Learn', 'Quiz', 'Earn XP', 'Certificate', 'Share'];
 
-const H2 =
-  'mt-4 font-[family-name:var(--font-display)] text-[2.3rem] leading-[1.05] font-semibold tracking-[-0.03em] text-balance md:text-[3.75rem]';
+const H2 = `mt-4 ${DISPLAY_XL}`;
 
 export default async function AboutPage() {
   const facts = await getPublicCatalogueFacts();
@@ -116,17 +126,11 @@ export default async function AboutPage() {
               without leaving the job site, from an {IICRC_APPROVED_CEC_PROVIDER}.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="/courses"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#146fc2] px-7 text-sm font-semibold text-white transition hover:bg-[#0f5fa8] focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
-              >
+              <Link href="/courses" className={BUTTON_AMBER}>
                 Browse the catalogue
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
-              <Link
-                href="/contact"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/30 px-7 text-sm font-semibold text-white transition hover:border-white/70 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
-              >
+              <Link href="/contact" className={BUTTON_ON_DARK}>
                 Contact CARSI
               </Link>
             </div>
@@ -168,16 +172,25 @@ export default async function AboutPage() {
               </p>
             </div>
           </div>
-          <ol className="mt-16 grid gap-10 md:mt-24 md:grid-cols-3 md:gap-12">
+          <ul className="mt-16 grid gap-12 md:mt-24 md:grid-cols-3 md:gap-8">
             {pillars.map((pillar) => (
-              <li key={pillar.title} className="border-t-2 border-[#146fc2] pt-6">
+              <li key={pillar.title}>
+                <div className="relative mb-7 aspect-[4/3] overflow-hidden rounded-3xl bg-slate-200">
+                  <Image
+                    src={pillar.photo}
+                    alt=""
+                    fill
+                    sizes="(min-width: 768px) 30vw, 94vw"
+                    className="object-cover"
+                  />
+                </div>
                 <h3 className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-[-0.015em] text-slate-950 md:text-3xl">
                   {pillar.title}
                 </h3>
                 <p className="mt-3 text-base leading-relaxed text-slate-600">{pillar.body}</p>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </section>
 
@@ -270,9 +283,18 @@ export default async function AboutPage() {
             {disciplineRows.map((label) => (
               <li
                 key={label}
-                className="border-b border-slate-300 py-5 font-[family-name:var(--font-display)] text-2xl font-semibold tracking-[-0.015em] text-slate-950 md:text-4xl"
+                className="border-b border-slate-300 font-[family-name:var(--font-display)] text-2xl font-semibold tracking-[-0.015em] text-slate-950 md:text-4xl"
               >
-                {label}
+                <Link
+                  href="/courses#catalogue"
+                  className="group flex items-center justify-between gap-6 py-5 transition-colors hover:text-[#146fc2] focus-visible:ring-2 focus-visible:ring-[#146fc2] focus-visible:outline-none"
+                >
+                  {label}
+                  <ArrowRight
+                    className="h-6 w-6 shrink-0 text-slate-400 transition group-hover:translate-x-1 group-hover:text-[#146fc2]"
+                    aria-hidden
+                  />
+                </Link>
               </li>
             ))}
           </ul>
@@ -291,7 +313,13 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <HomeFinalCtaSection />
+      <HomeFinalCtaSection
+        title="Train without leaving the job site"
+        body="Start with a free course, or talk to us about training for your crew."
+        scene="team"
+        primary={{ label: 'Browse the catalogue', href: '/courses' }}
+        secondary={{ label: 'Contact CARSI', href: '/contact' }}
+      />
     </>
   );
 }

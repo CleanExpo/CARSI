@@ -1,8 +1,10 @@
 'use client';
 
-import { ExternalLink } from 'lucide-react';
+import { ArrowRight, Search } from 'lucide-react';
+import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
+import { disciplineTabToParam } from '@/lib/catalogue/discipline-param';
 import {
   FREE_RESOURCES,
   FREE_RESOURCE_JURISDICTIONS,
@@ -64,42 +66,47 @@ export const BUILDING_CODE_NOTE =
 const SELECT_CLASS =
   'min-h-11 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-800 focus-visible:ring-2 focus-visible:ring-[#2490ed]/40 focus-visible:outline-none';
 
-function ResourceCard({ item }: { item: FreeResource }) {
+/** Course tab that teaches the same subject, where there is one. */
+const RELATED_COURSES: Partial<Record<ResourceCategoryId, { label: string; tab: string }>> = {
+  'moisture-and-condensation': { label: 'Water damage and drying courses', tab: 'Water Damage' },
+  'ventilation-and-indoor-air': { label: 'Mould and air quality courses', tab: 'Mould' },
+  'flood-and-storm-resilience': { label: 'Water damage and drying courses', tab: 'Water Damage' },
+  'healthy-homes-nz': { label: 'Mould remediation courses', tab: 'Mould' },
+};
+
+function ResourceRow({ item }: { item: FreeResource }) {
   return (
-    <li className="flex flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-[0_10px_30px_-24px_rgba(15,23,42,0.25)]">
-      <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium">
-        <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-emerald-800">
-          {item.licence}
-        </span>
-        <span className="rounded-full bg-slate-100 px-2.5 py-1 text-slate-700">{item.format}</span>
-        <span className="rounded-full bg-slate-100 px-2.5 py-1 text-slate-700">
-          {item.jurisdiction}
-        </span>
+    <li className="group relative grid gap-3 border-b border-slate-300 py-6 md:grid-cols-[minmax(0,1fr)_auto] md:gap-8">
+      <div>
+        <h3 className="text-lg leading-snug font-semibold text-slate-950">
+          <a
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors group-hover:text-[#146fc2] after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-[#146fc2]"
+          >
+            {item.title}
+            <span className="sr-only"> (opens the publisher&rsquo;s site in a new tab)</span>
+          </a>
+        </h3>
+        <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-slate-700">{item.note}</p>
+        <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.publisher}</p>
+        <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-500">
+          {item.attribution}. Checked {formatReadDate(item.readDate)}.
+        </p>
+      </div>
+      <div className="flex flex-wrap items-start gap-2 text-xs font-semibold md:w-44 md:justify-end">
         {item.status ? (
-          <span className="rounded-full bg-amber-50 px-2.5 py-1 text-amber-900">
+          <span className="rounded-full bg-amber-100 px-3 py-1.5 text-amber-950">
             {RESOURCE_STATUS_LABEL[item.status]}
           </span>
         ) : null}
+        <span className="rounded-full bg-[#071426] px-3 py-1.5 text-white">{item.format}</span>
+        <span className="rounded-full bg-slate-200 px-3 py-1.5 text-slate-800">
+          {item.jurisdiction}
+        </span>
+        <span className="rounded-full bg-slate-200 px-3 py-1.5 text-slate-800">{item.licence}</span>
       </div>
-      <h3 className="mt-3 text-base leading-snug font-semibold text-slate-900">
-        <a
-          href={item.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-start gap-1.5 hover:text-[#146fc2] focus-visible:ring-2 focus-visible:ring-[#2490ed]/40 focus-visible:outline-none"
-        >
-          <span>
-            {item.title}
-            <span className="sr-only"> (opens the publisher&rsquo;s site in a new tab)</span>
-          </span>
-          <ExternalLink className="mt-1 h-4 w-4 shrink-0" aria-hidden />
-        </a>
-      </h3>
-      <p className="mt-1 text-sm text-slate-600">{item.publisher}</p>
-      <p className="mt-3 text-sm leading-relaxed text-slate-700">{item.note}</p>
-      <p className="mt-4 text-xs leading-relaxed text-slate-500">
-        {item.attribution}. Checked {formatReadDate(item.readDate)}.
-      </p>
     </li>
   );
 }
@@ -108,15 +115,19 @@ export function ResourcesBrowser() {
   const [category, setCategory] = useState<'all' | ResourceCategoryId>('all');
   const [jurisdiction, setJurisdiction] = useState<'all' | ResourceJurisdiction>('all');
 
-  const visible = useMemo(
-    () =>
-      FREE_RESOURCES.filter(
-        (item) =>
-          (category === 'all' || item.category === category) &&
-          (jurisdiction === 'all' || item.jurisdiction === jurisdiction)
-      ),
-    [category, jurisdiction]
-  );
+  const [query, setQuery] = useState('');
+
+  const visible = useMemo(() => {
+    const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+    return FREE_RESOURCES.filter(
+      (item) =>
+        (category === 'all' || item.category === category) &&
+        (jurisdiction === 'all' || item.jurisdiction === jurisdiction) &&
+        words.every((word) =>
+          `${item.title} ${item.publisher} ${item.note}`.toLowerCase().includes(word)
+        )
+    );
+  }, [category, jurisdiction, query]);
 
   const scrollTarget = useRef<ResourceCategoryId | null>(null);
   const shownCategories = useRef<ReadonlySet<ResourceCategoryId>>(new Set());
@@ -137,6 +148,7 @@ export function ResourcesBrowser() {
         focusHeading(`${id}-heading`);
         return;
       }
+      setQuery('');
       setCategory((c) => (c === 'all' || c === id ? c : 'all'));
       setJurisdiction((j) =>
         j === 'all' || FREE_RESOURCES.some((i) => i.category === id && i.jurisdiction === j)
@@ -156,6 +168,7 @@ export function ResourcesBrowser() {
       // The hub link ("All free resources") is this same route with no hash. Next's Link does
       // not remount the page, so clear the filters here or the list stays filtered.
       if (!url.hash) {
+        setQuery('');
         setCategory('all');
         setJurisdiction('all');
         focusHeading(RESOURCES_HEADING_ID);
@@ -197,85 +210,129 @@ export function ResourcesBrowser() {
   }, [groups]);
 
   return (
-    <div>
-      <div className="grid gap-4 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-2">
-        <div>
-          <label htmlFor="resource-category" className="mb-1 block text-sm font-medium">
-            Category
-          </label>
-          <select
-            id="resource-category"
-            className={SELECT_CLASS}
-            value={category}
-            onChange={(e) => setCategory(e.target.value as 'all' | ResourceCategoryId)}
-          >
-            <option value="all">All categories</option>
-            {RESOURCE_CATEGORIES.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.label}
-              </option>
-            ))}
-          </select>
+    <div className="grid gap-10 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-20">
+      <div className="lg:sticky lg:top-24 lg:self-start">
+        <label htmlFor="resource-search" className="mb-2 block text-sm font-semibold">
+          Search the guides
+        </label>
+        <div className="relative">
+          <Search
+            className="absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-slate-500"
+            aria-hidden
+          />
+          <input
+            id="resource-search"
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Mould, flood, timber"
+            className="min-h-12 w-full rounded-full border border-slate-300 bg-white pr-4 pl-11 text-base text-slate-900 placeholder:text-slate-500 focus-visible:ring-2 focus-visible:ring-[#146fc2] focus-visible:outline-none"
+          />
         </div>
-        <div>
-          <label htmlFor="resource-jurisdiction" className="mb-1 block text-sm font-medium">
-            Jurisdiction
-          </label>
-          <select
-            id="resource-jurisdiction"
-            className={SELECT_CLASS}
-            value={jurisdiction}
-            onChange={(e) => setJurisdiction(e.target.value as 'all' | ResourceJurisdiction)}
-          >
-            <option value="all">All jurisdictions</option>
-            {FREE_RESOURCE_JURISDICTIONS.map((j) => (
-              <option key={j} value={j}>
-                {j}
-              </option>
-            ))}
-          </select>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+          <div>
+            <label htmlFor="resource-category" className="mb-2 block text-sm font-semibold">
+              Topic
+            </label>
+            <select
+              id="resource-category"
+              className={SELECT_CLASS}
+              value={category}
+              onChange={(e) => setCategory(e.target.value as 'all' | ResourceCategoryId)}
+            >
+              <option value="all">All topics</option>
+              {RESOURCE_CATEGORIES.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.label}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="resource-jurisdiction" className="mb-2 block text-sm font-semibold">
+              State or country
+            </label>
+            <select
+              id="resource-jurisdiction"
+              className={SELECT_CLASS}
+              value={jurisdiction}
+              onChange={(e) => setJurisdiction(e.target.value as 'all' | ResourceJurisdiction)}
+            >
+              <option value="all">Everywhere</option>
+              {FREE_RESOURCE_JURISDICTIONS.map((j) => (
+                <option key={j} value={j}>
+                  {j}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
-      </div>
-
-      <p className="mt-4 text-sm text-slate-600" role="status">
-        Showing {visible.length} of {FREE_RESOURCES.length} resources
-      </p>
-
-      {groups.length === 0 ? (
-        <p className="mt-8 text-slate-700">
-          No resources match those filters. Try a different jurisdiction or category.
+        <p className="mt-5 text-sm text-slate-600" role="status">
+          Showing {visible.length} of {FREE_RESOURCES.length} resources
         </p>
-      ) : (
-        groups.map((group) => (
-          <section
-            key={group.category}
-            id={group.category}
-            aria-labelledby={`${group.category}-heading`}
-            className="mt-10 scroll-mt-24"
-          >
-            <h2
-              id={`${group.category}-heading`}
-              tabIndex={-1}
-              className="text-xl font-semibold text-slate-900 focus:outline-none"
+        <nav aria-label="Jump to a topic" className="mt-6 hidden lg:block">
+          {groups.map((group) => (
+            <a
+              key={group.category}
+              href={`#${group.category}`}
+              className="flex min-h-10 items-center justify-between gap-3 border-t border-slate-200 py-2 text-[15px] font-medium text-slate-700 transition hover:text-[#146fc2] focus-visible:ring-2 focus-visible:ring-[#146fc2] focus-visible:outline-none"
             >
               {resourceCategoryLabel(group.category)}
-            </h2>
-            {group.items.some(isBuildingCodeResource) ? (
-              <p
-                data-testid="building-code-note"
-                className="mt-3 max-w-3xl rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-950"
+              <span className="text-sm text-slate-500 tabular-nums">{group.items.length}</span>
+            </a>
+          ))}
+        </nav>
+      </div>
+
+      <div>
+        {groups.length === 0 ? (
+          <p className="text-lg text-slate-700">
+            No resources match those filters. Try a different word, topic or state.
+          </p>
+        ) : (
+          groups.map((group) => {
+            const related = RELATED_COURSES[group.category];
+            return (
+              <section
+                key={group.category}
+                id={group.category}
+                aria-labelledby={`${group.category}-heading`}
+                className="mb-20 scroll-mt-24 last:mb-0"
               >
-                {BUILDING_CODE_NOTE}
-              </p>
-            ) : null}
-            <ul className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-              {group.items.map((item) => (
-                <ResourceCard key={item.id} item={item} />
-              ))}
-            </ul>
-          </section>
-        ))
-      )}
+                <h2
+                  id={`${group.category}-heading`}
+                  tabIndex={-1}
+                  className="font-[family-name:var(--font-display)] text-3xl leading-tight font-semibold tracking-[-0.02em] text-slate-950 focus:outline-none md:text-[2.75rem]"
+                >
+                  {resourceCategoryLabel(group.category)}
+                </h2>
+                {related ? (
+                  <Link
+                    href={`/courses?discipline=${disciplineTabToParam(related.tab)}#catalogue`}
+                    className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-[#146fc2] underline-offset-4 hover:underline"
+                  >
+                    {related.label}
+                    <ArrowRight className="h-4 w-4" aria-hidden />
+                  </Link>
+                ) : null}
+                {group.items.some(isBuildingCodeResource) ? (
+                  <p
+                    data-testid="building-code-note"
+                    className="mt-3 max-w-3xl text-sm leading-relaxed text-amber-950"
+                  >
+                    {BUILDING_CODE_NOTE}
+                  </p>
+                ) : null}
+                <ul className="mt-6 border-t border-slate-300">
+                  {group.items.map((item) => (
+                    <ResourceRow key={item.id} item={item} />
+                  ))}
+                </ul>
+              </section>
+            );
+          })
+        )}
+      </div>
     </div>
   );
 }

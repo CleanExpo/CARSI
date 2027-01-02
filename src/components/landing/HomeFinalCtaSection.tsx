@@ -1,78 +1,54 @@
-'use client';
-
-import { SceneBackdrop } from '@/components/marketing/scene/PageScene';
-import { motion, useReducedMotion } from 'framer-motion';
-import {
-  LANDING_SPRING,
-  LANDING_VIEWPORT,
-  REVEAL_VISIBLE,
-  revealInitial,
-} from '@/components/landing/landing-motion';
-import { ArrowRight, Compass, Ticket } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
 import { PUBLIC_SHELL_INNER_CLASS } from '@/components/landing/public-shell-width';
-import { ccwRoadshowPath } from '@/lib/marketing/ccw-roadshow';
+import { BUTTON_AMBER, BUTTON_ON_DARK } from '@/components/marketing/buttons';
+import { SceneBackdrop } from '@/components/marketing/scene/PageScene';
+import type { PageSceneKey } from '@/lib/marketing/page-scenes';
 
-/**
- * Closing CTA over a darkened photo that drifts as the page scrolls.
- */
-export function HomeFinalCtaSection() {
-  const reduceMotion = useReducedMotion();
+type Action = { label: string; href: string };
 
+/** Closing call to action over a darkened photo that drifts as the page scrolls. */
+export function HomeFinalCtaSection({
+  title = 'Your next credential can start tonight',
+  body = 'Open the catalogue and start a free course now, or follow a structured pathway. No classroom required.',
+  scene = 'closing',
+  primary = { label: 'Browse the catalogue', href: '/courses' },
+  secondary = { label: 'Find my pathway', href: '/pathways' },
+}: {
+  title?: string;
+  body?: string;
+  scene?: PageSceneKey;
+  primary?: Action;
+  secondary?: Action;
+}) {
   return (
     <section
       aria-labelledby="home-final-cta-heading"
-      className="relative overflow-hidden bg-[#071426] py-24 md:py-36"
+      className="relative isolate flex min-h-[34rem] items-end overflow-hidden bg-[#071426] py-16 md:min-h-[42rem] md:py-24"
     >
-      <SceneBackdrop scene="closing" />
-
-      <div className={`relative ${PUBLIC_SHELL_INNER_CLASS}`}>
-        <motion.div
-          className="mx-auto max-w-2xl text-center"
-          initial={revealInitial(reduceMotion, 'md')}
-          whileInView={REVEAL_VISIBLE}
-          viewport={LANDING_VIEWPORT}
-          transition={LANDING_SPRING}
+      <SceneBackdrop scene={scene} />
+      <div
+        className={`relative grid gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-end lg:gap-20 ${PUBLIC_SHELL_INNER_CLASS}`}
+      >
+        <h2
+          id="home-final-cta-heading"
+          className="font-[family-name:var(--font-display)] text-[2.7rem] leading-[1] font-semibold tracking-[-0.035em] text-balance text-white md:text-[5.2rem]"
         >
-          <p className="text-[11px] font-medium tracking-[0.24em] text-[#9fd0fb] uppercase">
-            Get started
-          </p>
-          <h2
-            id="home-final-cta-heading"
-            className="mt-4 font-[family-name:var(--font-display)] text-[2rem] leading-[1.12] font-semibold tracking-[-0.02em] text-white md:text-[3.2rem] md:leading-[1.08]"
-          >
-            Your next credential can start tonight
-          </h2>
-          <p className="mx-auto mt-5 max-w-lg text-[15px] leading-relaxed text-white/80 md:text-base">
-            Open the catalogue and start a free course now, follow a structured pathway, or book a
-            Business Growth Day near you. No classroom required.
-          </p>
-
-          <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <Link
-              href="/courses"
-              className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#146fc2] px-8 text-sm font-semibold text-white shadow-[0_14px_40px_-16px_rgba(20,111,194,0.55)] transition hover:bg-[#0f5fa8] focus-visible:ring-2 focus-visible:ring-[#2490ed]/45 focus-visible:outline-none"
-            >
-              Browse the catalogue
-              <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden />
+          {title}
+        </h2>
+        <div>
+          <p className="max-w-md text-base leading-relaxed text-[#dce7f2] md:text-lg">{body}</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Link href={primary.href} className={BUTTON_AMBER}>
+              {primary.label}
+              <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
-            <Link
-              href={`${ccwRoadshowPath}#booking`}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-slate-200/90 bg-white px-7 text-sm font-semibold text-slate-800 transition hover:border-[#2490ed]/40 hover:text-[#146fc2] focus-visible:ring-2 focus-visible:ring-[#2490ed]/35 focus-visible:outline-none"
-            >
-              <Ticket className="h-4 w-4" aria-hidden />
-              Book Growth Days
-            </Link>
-            <Link
-              href="/pathways"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-slate-200/90 bg-white px-7 text-sm font-semibold text-slate-800 transition hover:border-[#2490ed]/40 hover:text-[#146fc2] focus-visible:ring-2 focus-visible:ring-[#2490ed]/35 focus-visible:outline-none"
-            >
-              <Compass className="h-4 w-4" aria-hidden />
-              Find my pathway
+            <Link href={secondary.href} className={BUTTON_ON_DARK}>
+              {secondary.label}
             </Link>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

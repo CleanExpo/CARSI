@@ -399,7 +399,7 @@ describe('industry metadata never brands CARSI training with the IICRC name', ()
  */
 describe('the /courses hero CEC link is pinned to the permitted label', () => {
   const HERO_CLASS =
-    'inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#146fc2]/30 bg-white px-7 text-sm font-semibold text-[#146fc2] transition hover:border-[#146fc2]/60 focus-visible:ring-2 focus-visible:ring-[#2490ed]/35 focus-visible:outline-none';
+    'inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/35 px-7 text-sm font-semibold text-white transition hover:border-white hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#071426] focus-visible:outline-none';
   const PINNED =
     '{catalogueAvailable && cecApprovedCount > 0 ? ( <Link href="/courses?discipline=iicrc-cec#catalogue" className="' +
     HERO_CLASS +
@@ -434,9 +434,9 @@ describe('the /courses hero CEC link is pinned to the permitted label', () => {
   // IICRC is pinned, and so is the count of the word itself: new IICRC copy there fails here
   // until it is reviewed and added.
   const HERO_IICRC_SENTENCES = [
+    'Same cards as the homepage — price, duration, and CEC hours only when the IICRC has approved that course.',
     'These are CARSI-issued credentials, not IICRC certifications.',
     'IICRC certification is obtained through schools and examinations approved by the IICRC.',
-    'Same cards as the homepage — price, duration, and CEC hours only when the IICRC has approved that course.',
     'How IICRC certification disciplines fit together',
     'A reference map of the IICRC&rsquo;s own certification disciplines.',
     'These are certifications awarded by schools and examinations approved by the IICRC, not CARSI courses — CARSI courses carry CARSI Southern Hemisphere Restoration Designations.',
@@ -485,9 +485,9 @@ describe('the /courses hero CEC link is pinned to the permitted label', () => {
     ],
     [
       'CSS-generated text in className',
-      'className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#146fc2]/30',
+      'className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/35',
       'className="before:content-[\'IICRC_' +
-        "certification_courses'] inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#146fc2]/30",
+        "certification_courses'] inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/35",
     ],
     [
       'a dropped gate',

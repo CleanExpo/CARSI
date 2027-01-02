@@ -1340,7 +1340,9 @@ section:has(> .hero-scene) > [aria-hidden] {
     color: #a9d6ff;
   }
   /* Secondary buttons, pills and figures become clear glass over the photo. */
-  :is(a, span, div, p)[class*='border']:not([class*='bg-[#146fc2]'], [class*='border-t ']):where(:not([data-hero-card] *, [data-hero-card])) {
+  :is(a, span, div, p)[class*='border']:not([class*='bg-[#146fc2]'], [class*='border-t ']):where(
+      :not([data-hero-card] *, [data-hero-card])
+    ) {
     border-color: rgb(255 255 255 / 0.28);
     background: rgb(8 22 40 / 0.5);
     color: #fff;
@@ -1369,6 +1371,54 @@ section:has(> .hero-scene) > [aria-hidden] {
   }
   nav:where(:not([data-hero-card] *, [data-hero-card])) {
     justify-content: flex-start;
+  }
+}
+
+/* Homepage hero: shade for legible copy, heaviest behind the headline and the subject bar. */
+.home-hero-shade {
+  background:
+    linear-gradient(to top, rgb(5 14 27 / 0.95), rgb(5 14 27 / 0.55) 38%, rgb(5 14 27 / 0) 75%),
+    linear-gradient(to right, rgb(5 14 27 / 0.88), rgb(5 14 27 / 0.55) 48%, rgb(5 14 27 / 0) 88%);
+}
+@media (max-width: 1023px) {
+  .home-hero-shade {
+    background: linear-gradient(to top, rgb(5 14 27 / 0.97) 45%, rgb(5 14 27 / 0.62));
+  }
+}
+@keyframes home-hero-timer {
+  from {
+    transform: scaleX(0);
+  }
+}
+.home-hero-timer {
+  animation: home-hero-timer 5.5s linear;
+}
+
+/* Step cards that pin under the header and stack over each other as the page scrolls. */
+@media (min-width: 1024px) and (min-height: 700px) {
+  .stack-card {
+    position: sticky;
+    top: calc(5.5rem + var(--i) * 1.1rem);
+  }
+}
+
+/* Photo panels in a row: the one pointed at or focused opens up. */
+@media (min-width: 1024px) {
+  .panel-row > * {
+    flex: 1 1 0;
+    transition: flex-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .panel-row > :first-child,
+  .panel-row > :is(:hover, :focus-within) {
+    flex-grow: 2.6;
+  }
+  .panel-row:is(:hover, :focus-within) > :first-child:not(:hover, :focus-within) {
+    flex-grow: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel-row > * {
+    transition: none;
   }
 }
 
@@ -1449,10 +1499,11 @@ section:has(> .hero-scene) > [aria-hidden] {
     clip-path: inset(0 0 round 0);
   }
 }
+/* Moves only. Never fade from 0 here: a browser that drops a frame of a scroll-linked animation
+   can leave the element unpainted, and content must not depend on that. */
 @keyframes public-rise {
   from {
-    opacity: 0;
-    translate: 0 36px;
+    translate: 0 56px;
   }
 }
 @keyframes public-progress {
@@ -1492,7 +1543,9 @@ section:has(> .hero-scene) > [aria-hidden] {
         portrait-rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) backwards,
         portrait-drift linear both;
       animation-timeline: auto, scroll(root);
-      animation-range: normal, 0px 900px;
+      animation-range:
+        normal,
+        0px 900px;
     }
     /* Scrolling away, the photo closes from edge to edge into a card and the copy lifts off. */
     section:has(> .hero-scene) {

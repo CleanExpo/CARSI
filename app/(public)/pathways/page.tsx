@@ -1,29 +1,26 @@
-import { HeroScene } from '@/components/marketing/scene/PageScene';
+import { ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { COURSE_CTA_EVENT } from '@/lib/analytics/carsi-events';
-import { Compass } from 'lucide-react';
 
 import { HomeFaqSection } from '@/components/landing/HomeFaqSection';
 import { HomeFinalCtaSection } from '@/components/landing/HomeFinalCtaSection';
-import { HomeTrustStrip } from '@/components/landing/HomeTrustStrip';
 import {
-  LANDING_DISPLAY_H2_CLASS,
-  LANDING_EYEBROW_CLASS,
   LANDING_LEAD_CLASS,
   PUBLIC_SHELL_INNER_CLASS,
 } from '@/components/landing/public-shell-width';
 import { LearningPathwayCard } from '@/components/lms/LearningPathwayCard';
-import { PathwayAdvisor } from '@/components/lms/PathwayAdvisor';
-import { StudentJourneyMap } from '@/components/lms/diagrams/StudentJourneyMap';
+import { JourneyLoopStrip, PathwayAdvisor } from '@/components/lms/PathwayAdvisor';
+import { DISPLAY_XL } from '@/components/marketing/buttons';
+import { FAQSchema } from '@/components/seo/JsonLd';
 import { getBackendOrigin } from '@/lib/env/public-url';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'CARSI Learning Pathways — Which Restoration Course Path Is Right for You?',
+  title: 'Restoration Training Pathways: Find the Right First Course',
   description:
-    'Explore structured CARSI pathways for water restoration, mould remediation, carpet cleaning and more. Find the right learning path for your career stage and build skills in a practical order.',
+    'Pick your situation and get a first course and a next step. Online training pathways for water damage, mould remediation, carpet cleaning, CEC renewal and teams in Australia.',
   alternates: { canonical: '/pathways' },
 };
 
@@ -68,104 +65,117 @@ const faqs = [
   },
 ];
 
+const PLANNING_LINKS = [
+  {
+    title: 'Training guides by role',
+    body: 'For builders, insurers, facility teams, healthcare, strata and cleaning contractors.',
+    href: '/role-guides',
+  },
+  {
+    title: 'What restoration training costs',
+    body: 'One published fee from another provider, checked at source, beside what a CARSI course costs.',
+    href: '/restoration-training-cost-australia',
+  },
+  {
+    title: 'Courses with CEC hours',
+    body: 'The courses that hold a current approval, with hours and expiry dates.',
+    href: '/iicrc-cec-courses',
+  },
+];
+
 export default async function PathwaysPage() {
   const { items: pathways, total } = await getPathways();
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-slate-200/70 bg-white">
-        <div className={`relative ${PUBLIC_SHELL_INNER_CLASS} py-16 md:py-24`}>
-          <p className={LANDING_EYEBROW_CLASS}>Pathways</p>
-          <h1 className="mt-3 max-w-3xl font-[family-name:var(--font-display)] text-[2.15rem] leading-[1.1] font-semibold tracking-[-0.02em] text-slate-950 md:text-[3.1rem] md:leading-[1.06]">
-            A structured path, not a pile of courses
-          </h1>
-          <p className={`mt-5 max-w-2xl text-pretty ${LANDING_LEAD_CLASS}`}>
-            Guided journeys for professional development, team readiness, and practical trade
-            confidence.
-            {total > 0 ? ` ${total} pathway${total !== 1 ? 's' : ''} available.` : ''}
-          </p>
-          <Link
-            href="/pathway"
-            data-carsi-event={COURSE_CTA_EVENT}
-            data-carsi-context="hub:pathways:planner"
-            className="mt-5 inline-block font-semibold text-[#095c9d] underline underline-offset-4"
-          >
-            Find training for your role and compare costs
-          </Link>
-        </div>
-        <HeroScene scene="pathways" />
-      </section>
+      <FAQSchema questions={faqs} />
 
-      <HomeTrustStrip
-        stats={[
-          { value: total > 0 ? String(total) : 'Advisor', label: 'Pathways' },
-          { value: 'Skills', label: 'Learning order' },
-          { value: 'Team', label: 'Ready crews' },
-          { value: '24/7', label: 'Study anytime' },
-        ]}
-      />
-
-      <section className="border-t border-slate-200/70 bg-[#fafbfc] py-16 md:py-20">
-        <div className={PUBLIC_SHELL_INNER_CLASS}>
-          <p className={LANDING_EYEBROW_CLASS}>Advisor</p>
-          <h2 className={`mt-3 mb-8 ${LANDING_DISPLAY_H2_CLASS}`}>Tell us the job, we name the path</h2>
-          <PathwayAdvisor />
+      <section className="bg-[#071426] text-white">
+        <div className={`${PUBLIC_SHELL_INNER_CLASS} pt-14 pb-16 md:pt-20 md:pb-28`}>
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-end lg:gap-20">
+            <h1 className="font-[family-name:var(--font-display)] text-[2.75rem] leading-[1] font-semibold tracking-[-0.035em] text-balance md:text-[4.8rem]">
+              Find your restoration training pathway
+            </h1>
+            <div>
+              <p className="text-base leading-relaxed text-pretty text-[#c6d5e6] md:text-lg">
+                A structured path, not a pile of courses. Pick the situation closest to yours and
+                get a first course, then the step after it.
+                {total > 0 ? ` ${total} pathway${total !== 1 ? 's' : ''} available.` : ''}
+              </p>
+              <Link
+                href="/pathway"
+                data-carsi-event={COURSE_CTA_EVENT}
+                data-carsi-context="hub:pathways:planner"
+                className="mt-4 inline-flex min-h-11 items-center font-semibold text-[#ffcf70] underline underline-offset-4 hover:text-white"
+              >
+                Find training for your role and compare costs
+              </Link>
+            </div>
+          </div>
+          <div className="mt-12 md:mt-16">
+            <PathwayAdvisor />
+          </div>
         </div>
       </section>
 
-      <section className="border-t border-slate-200/70 bg-white py-16 md:py-24">
-        <div className={PUBLIC_SHELL_INNER_CLASS}>
-          <p className={LANDING_EYEBROW_CLASS}>Catalogue</p>
-          <h2 className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}>Saved pathways</h2>
-          {pathways.length > 0 ? (
-            <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {pathways.length > 0 ? (
+        <section className="bg-[#f1f5fa] py-20 md:py-28">
+          <div className={PUBLIC_SHELL_INNER_CLASS}>
+            <h2 className={`text-slate-950 ${DISPLAY_XL}`}>All pathways</h2>
+            <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {pathways.map((p) => (
                 <LearningPathwayCard key={p.id} pathway={p} />
               ))}
             </div>
-          ) : (
-            <div className="mx-auto mt-12 max-w-xl text-center">
-              <Compass className="mx-auto h-8 w-8 text-[#146fc2]" aria-hidden />
-              <p className={`mt-4 ${LANDING_LEAD_CLASS}`}>
-                The advisor above is live now. Saved pathway cards appear here as courses are linked
-                to each journey.
-              </p>
-              <div className="mt-8 flex flex-wrap justify-center gap-3">
-                <Link
-                  href="/courses"
-                  className="inline-flex min-h-11 items-center rounded-full bg-[#146fc2] px-6 text-sm font-semibold text-white hover:bg-[#0f5fa8]"
-                >
-                  Browse courses
-                </Link>
-                <Link
-                  href="/pricing"
-                  className="inline-flex min-h-11 items-center rounded-full border border-slate-200 bg-white px-6 text-sm font-semibold text-slate-800"
-                >
-                  View pricing
-                </Link>
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
+          </div>
+        </section>
+      ) : null}
 
-      <section className="border-t border-slate-200/70 bg-[#fafbfc] py-16 md:py-24">
+      <section className="bg-white py-20 md:py-32">
         <div className={PUBLIC_SHELL_INNER_CLASS}>
-          <div className="mx-auto max-w-2xl text-center">
-            <p className={LANDING_EYEBROW_CLASS}>Journey</p>
-            <h2 className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}>From enrolment to credential</h2>
-            <p className={`mx-auto mt-4 ${LANDING_LEAD_CLASS}`}>
+          <div className="mb-14 grid gap-6 md:mb-20 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-end lg:gap-20">
+            <h2 className={`text-slate-950 ${DISPLAY_XL}`}>From enrolment to credential</h2>
+            <p className={`${LANDING_LEAD_CLASS} text-slate-600`}>
               First lesson through to a shareable digital certificate.
             </p>
           </div>
-          <div className="mt-10 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm md:p-10">
-            <StudentJourneyMap />
-          </div>
+          <JourneyLoopStrip />
+        </div>
+      </section>
+
+      <section className="bg-[#f1f5fa] py-20 md:py-28">
+        <div className={PUBLIC_SHELL_INNER_CLASS}>
+          <h2 className={`max-w-[16ch] text-slate-950 ${DISPLAY_XL}`}>Plan it before you pay</h2>
+          <ul className="mt-12 border-t border-slate-300">
+            {PLANNING_LINKS.map((link) => (
+              <li key={link.href} className="border-b border-slate-300">
+                <Link
+                  href={link.href}
+                  className="group grid gap-1 py-6 focus-visible:ring-2 focus-visible:ring-[#146fc2] focus-visible:outline-none md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] md:items-center md:gap-10 md:py-8"
+                >
+                  <span className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-[-0.015em] text-slate-950 transition-colors group-hover:text-[#146fc2] md:text-3xl">
+                    {link.title}
+                  </span>
+                  <span className="text-[15px] leading-relaxed text-slate-600">{link.body}</span>
+                  <ArrowUpRight
+                    className="hidden h-7 w-7 text-slate-500 transition group-hover:text-[#146fc2] md:block"
+                    aria-hidden
+                  />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       <HomeFaqSection faqs={faqs} />
-      <HomeFinalCtaSection />
+      <HomeFinalCtaSection
+        title="Start the first course tonight"
+        body="Free courses need only an account, with no card. Move on to the next one when the roster allows."
+        scene="pathways"
+        primary={{ label: 'Browse free courses', href: '/courses?discipline=free#catalogue' }}
+        secondary={{ label: 'See all courses', href: '/courses' }}
+      />
     </>
   );
 }

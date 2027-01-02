@@ -1,41 +1,29 @@
 'use client';
 
 import { motion, useReducedMotion } from 'framer-motion';
-import { useLandingReveal } from '@/components/landing/use-landing-reveal';
 import {
   LANDING_EASE,
   LANDING_SPRING_HEAVY,
   LANDING_VIEWPORT,
-  REVEAL_VISIBLE,
-  revealInitial,
-  revealTransition,
-  staggerDelay,
 } from '@/components/landing/landing-motion';
 import { useRef } from 'react';
 import { useScrollDepth } from '@/components/landing/use-scroll-depth';
 import { Award, BadgeCheck, ShieldCheck } from 'lucide-react';
 
-import {
-  LANDING_DISPLAY_H2_CLASS,
-  LANDING_EYEBROW_CLASS,
-  LANDING_LEAD_CLASS,
-  PUBLIC_SHELL_INNER_CLASS,
-} from '@/components/landing/public-shell-width';
+import { PUBLIC_SHELL_INNER_CLASS } from '@/components/landing/public-shell-width';
 
+import { DISPLAY_XL } from '@/components/marketing/buttons';
 import { CARSI_PROVIDER_STATUS } from '@/lib/iicrc/approved-wording';
 const ITEMS = [
   {
-    n: '01',
     title: 'IICRC CEC provider',
     body: `${CARSI_PROVIDER_STATUS} Where the IICRC has approved a course, its CEC hours are shown on the course and recorded in your learner dashboard when you pass.`,
   },
   {
-    n: '02',
     title: 'CARSI designations',
     body: 'Earn CARSI Southern Hemisphere Restoration Designations, credentials issued by CARSI for the work you complete on our platform.',
   },
   {
-    n: '03',
     title: 'Verified on completion',
     body: 'Certificates are issued when you pass and tracked in your learner dashboard for audits and recertification. CEC records are added for courses the IICRC has approved for CECs.',
   },
@@ -45,17 +33,12 @@ function CornerMark({ position }: { position: string }) {
   return <span className={`absolute h-3 w-3 border-[#146fc2]/30 ${position}`} aria-hidden />;
 }
 
-/**
- * Certificate exhibit. A life-like CARSI certificate is the centrepiece, with
- * the three credential facts presented as numbered annotations whose hairline
- * connectors point at the document, spec-sheet style.
- */
+/** A life-like CARSI certificate beside the three facts behind it. */
 export function HomeCertificationsSection({
   disciplineCountLabel = 7,
 }: {
   disciplineCountLabel?: number;
 }) {
-  const headerReveal = useLandingReveal();
   const reduceMotion = useReducedMotion();
   // The panel drifts slightly slower than the page as it passes: scroll-linked depth.
   const panelRef = useRef<HTMLDivElement>(null);
@@ -64,88 +47,36 @@ export function HomeCertificationsSection({
   return (
     <section
       aria-labelledby="home-certifications-heading"
-      className="relative overflow-hidden border-t border-slate-200/70 bg-[#fafbfc] py-16 md:py-24"
+      className="overflow-hidden bg-[#071426] py-20 text-white md:py-32"
     >
-      {/* Faint backdrop glow behind the certificate side */}
-      <div
-        className="pointer-events-none absolute top-1/2 right-[-10%] h-[36rem] w-[36rem] -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(36,144,237,0.10),transparent_70%)] blur-2xl"
-        aria-hidden
-      />
-
-      <div className={`relative ${PUBLIC_SHELL_INNER_CLASS}`}>
-        <motion.div {...headerReveal.group} className="max-w-xl">
-          <motion.p {...headerReveal.item} className={LANDING_EYEBROW_CLASS}>
-            Credentials
-          </motion.p>
-          <motion.h2
-            {...headerReveal.heading}
-            id="home-certifications-heading"
-            className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}
-          >
-            Credentials that hold up on the job site
-          </motion.h2>
-          <motion.p {...headerReveal.item} className={`mt-4 ${LANDING_LEAD_CLASS}`}>
-            Earn a CARSI designation, with training that spans {disciplineCountLabel} restoration
-            topics. Every certificate is issued with a verification record.
-          </motion.p>
-        </motion.div>
-
-        <div className="mt-14 grid items-center gap-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-6">
-          {/* Annotations with connectors */}
-          <ol className="order-2 space-y-10 lg:order-1 lg:space-y-12">
-            {ITEMS.map((item, index) => (
-              <motion.li
-                key={item.n}
-                className="flex items-start gap-5"
-                initial={revealInitial(reduceMotion, 'sm')}
-                whileInView={REVEAL_VISIBLE}
-                viewport={LANDING_VIEWPORT}
-                transition={revealTransition(index)}
-              >
-                <span
-                  className="font-[family-name:var(--font-display)] text-[1.6rem] leading-none font-semibold text-[#2490ed]/35 tabular-nums select-none"
-                  aria-hidden
+      <div className={PUBLIC_SHELL_INNER_CLASS}>
+        <div className="grid items-center gap-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-24">
+          <div className="order-2 lg:order-1">
+            <h2 id="home-certifications-heading" className={DISPLAY_XL}>
+              Credentials that hold up on the job site
+            </h2>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-[#c6d5e6] md:text-lg">
+              Earn a CARSI designation, with training that spans {disciplineCountLabel} restoration
+              topics. Every certificate is issued with a verification record.
+            </p>
+            <dl className="mt-12 divide-y divide-white/20 border-y border-white/20">
+              {ITEMS.map((item) => (
+                <div
+                  key={item.title}
+                  className="grid gap-2 py-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.3fr)] md:gap-8"
                 >
-                  {item.n}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-4">
-                    <h3 className="shrink-0 font-[family-name:var(--font-display)] text-lg font-semibold tracking-[-0.01em] text-slate-950">
-                      {item.title}
-                    </h3>
-                    {/* Connector hairline pointing at the certificate */}
-                    <span className="relative hidden h-px flex-1 lg:block" aria-hidden>
-                      <motion.span
-                        className="absolute inset-y-0 left-0 w-full origin-left bg-gradient-to-r from-slate-200 via-slate-300 to-[#2490ed]/50"
-                        initial={reduceMotion ? false : { scaleX: 0 }}
-                        whileInView={{ scaleX: 1 }}
-                        viewport={LANDING_VIEWPORT}
-                        transition={{
-                          duration: 0.7,
-                          ease: LANDING_EASE,
-                          delay: staggerDelay(index, 0.3),
-                        }}
-                      />
-                      <motion.span
-                        className="absolute top-1/2 right-0 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-[#2490ed]"
-                        initial={reduceMotion ? false : { opacity: 0, scale: 0 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={LANDING_VIEWPORT}
-                        transition={revealTransition(index, 0.9)}
-                      />
-                    </span>
-                  </div>
-                  <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-500">
-                    {item.body}
-                  </p>
+                  <dt className="font-[family-name:var(--font-display)] text-xl leading-snug font-semibold">
+                    {item.title}
+                  </dt>
+                  <dd className="text-[15px] leading-relaxed text-[#c6d5e6]">{item.body}</dd>
                 </div>
-              </motion.li>
-            ))}
-          </ol>
+              ))}
+            </dl>
+          </div>
 
           {/* The certificate */}
           <motion.div
-            className="relative order-1 mx-auto w-full max-w-[430px] lg:order-2"
+            className="relative order-1 mx-auto w-full max-w-[520px] text-slate-900 lg:order-2"
             ref={panelRef}
             style={{ y: panelDepth, willChange: 'transform' }}
             initial={reduceMotion ? false : { opacity: 0, scale: 0.94, rotate: 1.5 }}
@@ -153,11 +84,6 @@ export function HomeCertificationsSection({
             viewport={LANDING_VIEWPORT}
             transition={LANDING_SPRING_HEAVY}
           >
-            <div
-              className="pointer-events-none absolute -inset-8 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(36,144,237,0.14),transparent_65%)] blur-2xl"
-              aria-hidden
-            />
-
             <div className="relative rounded-2xl border border-slate-200/90 bg-white p-2.5 shadow-[0_40px_80px_-40px_rgba(15,23,42,0.35)]">
               <div className="relative overflow-hidden rounded-xl border border-slate-200/70 px-7 py-8 sm:px-9 sm:py-10">
                 {/* Corner marks */}
@@ -184,15 +110,15 @@ export function HomeCertificationsSection({
                       CARSI
                     </span>
                   </div>
-                  <p className="mt-4 text-[9px] font-semibold tracking-[0.32em] text-slate-400 uppercase">
+                  <p className="mt-4 text-[9px] font-semibold tracking-[0.32em] text-slate-600 uppercase">
                     Certificate of Designation
                   </p>
 
-                  <p className="mt-6 text-[11px] text-slate-400">This certifies that</p>
+                  <p className="mt-6 text-[11px] text-slate-600">This certifies that</p>
                   <p className="mt-1.5 font-[family-name:var(--font-display)] text-2xl font-semibold tracking-[-0.01em] text-slate-950">
                     Sam Taylor
                   </p>
-                  <p className="mt-3 text-[11px] text-slate-400">has earned the designation of</p>
+                  <p className="mt-3 text-[11px] text-slate-600">has earned the designation of</p>
                   <p className="mt-1 font-[family-name:var(--font-display)] text-[17px] font-semibold text-[#146fc2]">
                     CARSI Water Restoration Practitioner
                   </p>
@@ -202,7 +128,7 @@ export function HomeCertificationsSection({
                     aria-hidden
                   />
 
-                  <div className="mt-5 flex items-center justify-center gap-4 text-[10px] text-slate-400">
+                  <div className="mt-5 flex items-center justify-center gap-4 text-[10px] text-slate-600">
                     <span>Issued 12 Aug 2026</span>
                     <span className="h-3 w-px bg-slate-200" aria-hidden />
                     <span className="tabular-nums">ID CRD-2481</span>
@@ -229,7 +155,7 @@ export function HomeCertificationsSection({
                           transition={{ duration: 1.1, ease: LANDING_EASE, delay: 0.5 }}
                         />
                       </svg>
-                      <p className="mt-1 border-t border-slate-200 pt-1 text-[9px] tracking-[0.08em] text-slate-400 uppercase">
+                      <p className="mt-1 border-t border-slate-200 pt-1 text-[9px] tracking-[0.08em] text-slate-600 uppercase">
                         Director of Training
                       </p>
                     </div>

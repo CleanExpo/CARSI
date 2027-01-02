@@ -597,6 +597,13 @@
       "alt": "fire damage assessment"
     },
     {
+      "src": "/images/courses/flood-crew-extraction.webp",
+      "kind": "image",
+      "source": "client",
+      "credit": "CARSI self-hosted asset — flood-restoration.webp with the bucket label removed",
+      "alt": "flood crew extraction"
+    },
+    {
       "src": "/images/courses/flood-restoration.webp",
       "kind": "image",
       "source": "client",

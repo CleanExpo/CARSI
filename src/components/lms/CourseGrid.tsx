@@ -15,6 +15,7 @@ import type { LearningTimeEstimate } from '@/lib/lms/learning-time-estimates';
 import { isOnboardingCourse } from '@/lib/onboarding/enterprise';
 import { CataloguePagination } from './CataloguePagination';
 import { CourseCard } from './CourseCard';
+import { CoursePhotoCard } from './CoursePhotoCard';
 import { CourseGridSkeleton } from './CourseCardSkeleton';
 
 const smoothEase: [number, number, number, number] = [0.4, 0, 0.2, 1];
@@ -100,7 +101,7 @@ interface CourseGridProps {
   /** Light, dark, or follow global theme (default). */
   surface?: 'light' | 'dark' | 'auto';
   /** Card treatment. Premium matches learner Home / credentials. */
-  cardVariant?: 'catalog' | 'featured' | 'premium';
+  cardVariant?: 'catalog' | 'featured' | 'premium' | 'photo';
   /** Real recommendation slugs; hides the Recommended tab when empty. */
   recommendedSlugs?: readonly string[];
   /**
@@ -260,6 +261,9 @@ export function CourseGrid({
 }: CourseGridProps) {
   const reduceMotion = useReducedMotion();
   const embedded = preset === 'embedded';
+  // Photo cards come with a calmer toolbar: big topic pills, search, and the rest behind a button.
+  const photo = cardVariant === 'photo';
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const { theme } = useTheme();
   const isDark = surface === 'auto' ? theme === 'dark' : surface === 'dark';
   const controlClass = isDark
@@ -388,6 +392,76 @@ export function CourseGrid({
   ]);
 
   const paging = paginateCatalogueRows(filtered, page, pageSize);
+  const activeFilterCount = [levelFilter, priceFilter, cecFilter, durationFilter, tagFilter].filter(
+    (value) => value !== 'all'
+  ).length;
+  const filterSelects = (
+    <>
+      <select
+        value={levelFilter}
+        onChange={(e) => setLevelFilter(e.target.value)}
+        aria-label="Filter by level"
+        className={controlClass}
+      >
+        <option value="all">All levels</option>
+        {levelOptions.map((level) => (
+          <option key={level} value={level}>
+            {level[0]?.toUpperCase()}
+            {level.slice(1)}
+          </option>
+        ))}
+      </select>
+
+      <select
+        value={priceFilter}
+        onChange={(e) => setPriceFilter(e.target.value as PriceFilter)}
+        aria-label="Filter by price"
+        className={controlClass}
+      >
+        <option value="all">All pricing</option>
+        <option value="free">Free</option>
+        <option value="paid">Paid</option>
+      </select>
+
+      <select
+        value={cecFilter}
+        onChange={(e) => setCecFilter(e.target.value as CecFilter)}
+        aria-label="Filter by CEC availability"
+        className={controlClass}
+      >
+        <option value="all">Any CEC status</option>
+        <option value="has-cec">Approved IICRC CEC</option>
+      </select>
+
+      <select
+        value={durationFilter}
+        onChange={(e) => setDurationFilter(e.target.value as DurationFilter)}
+        aria-label="Filter by duration"
+        className={controlClass}
+      >
+        <option value="all">Any duration</option>
+        <option value="short">1h or less</option>
+        <option value="medium">1-3h</option>
+        <option value="long">3h+</option>
+      </select>
+
+      {tagOptions.length > 0 ? (
+        <select
+          value={tagFilter}
+          onChange={(e) => setTagFilter(e.target.value)}
+          aria-label="Filter by tag"
+          className={controlClass}
+        >
+          <option value="all">All tags</option>
+          {tagOptions.map((tag) => (
+            <option key={tag} value={tag}>
+              {tag}
+            </option>
+          ))}
+        </select>
+      ) : null}
+    </>
+  );
 
   return (
     <div>
@@ -395,9 +469,11 @@ export function CourseGrid({
       {!embedded ? (
         <div
           className={
-            isDark
-              ? 'scrollbar-hide mb-5 flex gap-2 overflow-x-auto rounded-xl border border-white/10 bg-white/[0.04] p-1'
-              : 'scrollbar-hide mb-5 flex gap-2 overflow-x-auto rounded-lg border border-slate-200 bg-white p-1'
+            photo
+              ? 'mb-6 flex flex-wrap gap-2'
+              : isDark
+                ? 'scrollbar-hide mb-5 flex gap-2 overflow-x-auto rounded-xl border border-white/10 bg-white/[0.04] p-1'
+                : 'scrollbar-hide mb-5 flex gap-2 overflow-x-auto rounded-lg border border-slate-200 bg-white p-1'
           }
           role="tablist"
           aria-label="Filter by topic"
@@ -412,15 +488,25 @@ export function CourseGrid({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => selectTab(tab)}
-                className="relative min-h-[44px] rounded-md px-4 py-2.5 text-sm font-semibold whitespace-nowrap transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2490ed]/40"
+                className={`relative min-h-[44px] px-4 py-2.5 text-sm font-semibold whitespace-nowrap transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2490ed]/40 ${
+                  photo
+                    ? `rounded-full border md:px-5 ${
+                        isActive
+                          ? 'border-[#071426] bg-[#071426] text-white'
+                          : 'border-slate-300 bg-white text-slate-800 hover:border-[#071426]'
+                      }`
+                    : 'rounded-md'
+                }`}
                 style={
-                  isActive
-                    ? { color: accentColor, background: `${accentColor}18` }
-                    : { color: isDark ? 'rgba(255,255,255,0.55)' : '#475569' }
+                  photo
+                    ? undefined
+                    : isActive
+                      ? { color: accentColor, background: `${accentColor}18` }
+                      : { color: isDark ? 'rgba(255,255,255,0.55)' : '#475569' }
                 }
               >
                 {tab}
-                {isActive && (
+                {isActive && !photo && (
                   <span
                     className="absolute right-0 bottom-0 left-0 h-0.5 rounded-full"
                     style={{ background: accentColor }}
@@ -438,14 +524,16 @@ export function CourseGrid({
       >
         <div
           className={
-            embedded
-              ? 'grid gap-3 md:grid-cols-[minmax(220px,1fr)_minmax(160px,0.5fr)]'
-              : tagOptions.length > 0
-                ? 'grid gap-3 md:grid-cols-2 xl:grid-cols-[minmax(220px,1.3fr)_repeat(5,minmax(130px,0.8fr))]'
-                : 'grid gap-3 md:grid-cols-2 xl:grid-cols-[minmax(220px,1.3fr)_repeat(4,minmax(130px,0.8fr))]'
+            photo
+              ? 'flex gap-3'
+              : embedded
+                ? 'grid gap-3 md:grid-cols-[minmax(220px,1fr)_minmax(160px,0.5fr)]'
+                : tagOptions.length > 0
+                  ? 'grid gap-3 md:grid-cols-2 xl:grid-cols-[minmax(220px,1.3fr)_repeat(5,minmax(130px,0.8fr))]'
+                  : 'grid gap-3 md:grid-cols-2 xl:grid-cols-[minmax(220px,1.3fr)_repeat(4,minmax(130px,0.8fr))]'
           }
         >
-          <div className="relative">
+          <div className={photo ? 'relative flex-1 lg:max-w-xl' : 'relative'}>
             <Search
               aria-hidden
               className="absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2"
@@ -465,72 +553,18 @@ export function CourseGrid({
             />
           </div>
 
-          {!embedded ? (
-            <>
-              <select
-                value={levelFilter}
-                onChange={(e) => setLevelFilter(e.target.value)}
-                aria-label="Filter by level"
-                className={controlClass}
-              >
-                <option value="all">All levels</option>
-                {levelOptions.map((level) => (
-                  <option key={level} value={level}>
-                    {level[0]?.toUpperCase()}
-                    {level.slice(1)}
-                  </option>
-                ))}
-              </select>
-
-              <select
-                value={priceFilter}
-                onChange={(e) => setPriceFilter(e.target.value as PriceFilter)}
-                aria-label="Filter by price"
-                className={controlClass}
-              >
-                <option value="all">All pricing</option>
-                <option value="free">Free</option>
-                <option value="paid">Paid</option>
-              </select>
-
-              <select
-                value={cecFilter}
-                onChange={(e) => setCecFilter(e.target.value as CecFilter)}
-                aria-label="Filter by CEC availability"
-                className={controlClass}
-              >
-                <option value="all">Any CEC status</option>
-                <option value="has-cec">Approved IICRC CEC</option>
-              </select>
-
-              <select
-                value={durationFilter}
-                onChange={(e) => setDurationFilter(e.target.value as DurationFilter)}
-                aria-label="Filter by duration"
-                className={controlClass}
-              >
-                <option value="all">Any duration</option>
-                <option value="short">1h or less</option>
-                <option value="medium">1-3h</option>
-                <option value="long">3h+</option>
-              </select>
-
-              {tagOptions.length > 0 ? (
-                <select
-                  value={tagFilter}
-                  onChange={(e) => setTagFilter(e.target.value)}
-                  aria-label="Filter by tag"
-                  className={controlClass}
-                >
-                  <option value="all">All tags</option>
-                  {tagOptions.map((tag) => (
-                    <option key={tag} value={tag}>
-                      {tag}
-                    </option>
-                  ))}
-                </select>
-              ) : null}
-            </>
+          {!embedded && !photo ? filterSelects : null}
+          {photo ? (
+            <button
+              type="button"
+              onClick={() => setFiltersOpen((open) => !open)}
+              aria-expanded={filtersOpen}
+              aria-controls="course-filters"
+              className="inline-flex h-11 shrink-0 items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 transition hover:border-[#071426] focus-visible:ring-2 focus-visible:ring-[#2490ed]/40 focus-visible:outline-none"
+            >
+              <SlidersHorizontal className="h-4 w-4" aria-hidden />
+              Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
+            </button>
           ) : null}
         </div>
 
@@ -540,7 +574,7 @@ export function CourseGrid({
               isDark ? 'text-white/55' : 'text-slate-600'
             }`}
           >
-            <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden />
+            {photo ? null : <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden />}
             {/* Announced as it changes: a screen-reader user cannot see the grid shrink. */}
             <span role="status">
               {filtered.length} course{filtered.length !== 1 ? 's' : ''}
@@ -564,17 +598,37 @@ export function CourseGrid({
         </div>
       </div>
 
+      {photo ? (
+        <div
+          id="course-filters"
+          hidden={!filtersOpen}
+          className="mb-8 grid gap-3 rounded-2xl bg-slate-100 p-4 sm:grid-cols-2 lg:grid-cols-5"
+          style={filtersOpen ? undefined : { display: 'none' }}
+        >
+          {filterSelects}
+        </div>
+      ) : null}
+
       {/* Grid */}
       <section aria-label="Course results" aria-busy={loading}>
         {loading ? (
           <CourseGridSkeleton />
         ) : filtered.length > 0 ? (
           <>
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4">
+            <div
+              className={
+                photo
+                  ? 'mt-10 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-16'
+                  : 'grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4'
+              }
+            >
               {paging.pageRows.map((course, i) => {
-                const card = (
-                  <CourseCard course={course} priorityImage={i < 4} variant={cardVariant} />
-                );
+                const card =
+                  cardVariant === 'photo' ? (
+                    <CoursePhotoCard course={course} eager={i < 3} />
+                  ) : (
+                    <CourseCard course={course} priorityImage={i < 4} variant={cardVariant} />
+                  );
                 if (embedded || reduceMotion) {
                   return <div key={course.id}>{card}</div>;
                 }

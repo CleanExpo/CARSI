@@ -1,7 +1,6 @@
 'use client';
 
 import { motion, useReducedMotion } from 'framer-motion';
-import { useLandingReveal } from '@/components/landing/use-landing-reveal';
 import {
   LANDING_VIEWPORT,
   REVEAL_VISIBLE,
@@ -12,11 +11,10 @@ import { ArrowRight, Check } from 'lucide-react';
 import Link from 'next/link';
 
 import {
-  LANDING_DISPLAY_H2_CLASS,
-  LANDING_EYEBROW_CLASS,
   LANDING_LEAD_CLASS,
   PUBLIC_SHELL_INNER_CLASS,
 } from '@/components/landing/public-shell-width';
+import { DISPLAY_XL } from '@/components/marketing/buttons';
 import { formatMembershipAud, INDIVIDUAL_MEMBERSHIP } from '@/lib/lms/membership-prices';
 import { INDIVIDUAL_TIERS, PER_COURSE_PRICE_FALLBACK_LABEL } from '@/lib/lms/pricing-tiers';
 import { FREE_OFFER } from '@/lib/pricing/free-offer';
@@ -72,7 +70,6 @@ export function HomePricingSection({
   /** "From $N" from the live catalogue; omitted when the lowest price is unknown. */
   perCoursePriceLabel?: string;
 }) {
-  const headerReveal = useLandingReveal();
   const reduceMotion = useReducedMotion();
   const { perCourse, yearly } = buildHomeTiers(subscriptionsEnabled);
 
@@ -118,40 +115,18 @@ export function HomePricingSection({
   return (
     <section
       aria-labelledby="home-pricing-heading"
-      className="relative overflow-hidden border-t border-slate-200/70 bg-[#fafbfc] py-16 md:py-24"
+      className="relative overflow-hidden bg-[#f1f5fa] py-20 md:py-32"
     >
-      {/* Soft stage: central glow and a faint masked grid */}
-      <div className="pointer-events-none absolute inset-0" aria-hidden>
-        <div className="absolute top-[38%] left-1/2 h-[34rem] w-[70rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(36,144,237,0.12),transparent_70%)] blur-[80px]" />
-        <div className="absolute inset-0 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_55%,black,transparent)] opacity-30">
-          <div
-            className="h-full w-full"
-            style={{
-              backgroundImage:
-                'linear-gradient(rgba(15,23,42,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(15,23,42,0.05) 1px, transparent 1px)',
-              backgroundSize: '56px 56px',
-            }}
-          />
-        </div>
-      </div>
-
       <div className={`relative ${PUBLIC_SHELL_INNER_CLASS}`}>
-        <motion.div {...headerReveal.group} className="max-w-xl">
-          <motion.p {...headerReveal.item} className={LANDING_EYEBROW_CLASS}>
-            Pricing
-          </motion.p>
-          <motion.h2
-            {...headerReveal.heading}
-            id="home-pricing-heading"
-            className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}
-          >
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-end lg:gap-20">
+          <h2 id="home-pricing-heading" className={`text-slate-950 ${DISPLAY_XL}`}>
             Pay for training, not for overheads
-          </motion.h2>
-          <motion.p {...headerReveal.item} className={`mt-4 ${LANDING_LEAD_CLASS}`}>
+          </h2>
+          <p className={`${LANDING_LEAD_CLASS} text-slate-600`}>
             Start free, buy single courses as you need them, or unlock the whole catalogue.
             Transparent AUD pricing with CEC tracking included on approved courses.
-          </motion.p>
-        </motion.div>
+          </p>
+        </div>
 
         <div className="mt-14 grid gap-8 md:grid-cols-3 md:gap-5 lg:gap-7">
           {tiers.map((tier, index) => {
@@ -187,8 +162,8 @@ export function HomePricingSection({
 
                   <div className="flex items-start justify-between gap-3">
                     <p
-                      className={`text-[11px] font-semibold tracking-[0.18em] uppercase ${
-                        isDark ? 'text-white/70' : 'text-slate-400'
+                      className={`text-base font-semibold ${
+                        isDark ? 'text-white/90' : 'text-slate-600'
                       }`}
                     >
                       {tier.name}
@@ -199,21 +174,21 @@ export function HomePricingSection({
                       </span>
                     ) : (
                       <span
-                        className="h-3.5 w-3.5 rounded-full border border-slate-200 bg-[#fafbfc]"
+                        className="h-3.5 w-3.5 rounded-full border border-slate-200 bg-[#f1f5fa]"
                         aria-hidden
                       />
                     )}
                   </div>
 
-                  <p className="mt-5 flex items-baseline gap-2">
+                  <p className="mt-5 flex flex-wrap items-baseline gap-x-2 gap-y-1">
                     <span
-                      className={`font-[family-name:var(--font-display)] text-[2.9rem] leading-none font-semibold tracking-[-0.03em] tabular-nums ${
+                      className={`font-[family-name:var(--font-display)] text-[3rem] leading-none font-semibold tracking-[-0.03em] whitespace-nowrap tabular-nums ${
                         isDark ? 'text-white' : 'text-slate-950'
                       }`}
                     >
                       {tier.price}
                     </span>
-                    <span className={`text-sm ${isDark ? 'text-white/60' : 'text-slate-400'}`}>
+                    <span className={`text-sm ${isDark ? 'text-white/90' : 'text-slate-600'}`}>
                       {tier.cadence}
                     </span>
                   </p>
@@ -222,15 +197,15 @@ export function HomePricingSection({
                     <Perforation
                       notchClass={
                         isDark
-                          ? 'bg-[#fafbfc] shadow-[inset_0_0_0_1px_rgba(15,23,42,0.06)]'
-                          : 'border border-slate-200/90 bg-[#fafbfc]'
+                          ? 'bg-[#f1f5fa] shadow-[inset_0_0_0_1px_rgba(15,23,42,0.06)]'
+                          : 'border border-slate-200/90 bg-[#f1f5fa]'
                       }
                     />
                   </div>
 
                   <p
-                    className={`text-sm leading-relaxed ${
-                      isDark ? 'text-white/80' : 'text-slate-500'
+                    className={`text-[15px] leading-relaxed ${
+                      isDark ? 'text-white/95' : 'text-slate-600'
                     }`}
                   >
                     {tier.description}
@@ -238,7 +213,7 @@ export function HomePricingSection({
 
                   <ul className="mt-5 space-y-2.5">
                     {tier.features.map((feature) => (
-                      <li key={feature} className="flex items-center gap-2.5 text-[13px]">
+                      <li key={feature} className="flex items-center gap-2.5 text-[15px]">
                         <span
                           className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full ${
                             isDark ? 'bg-white/15 text-white' : 'bg-[#eef5fb] text-[#146fc2]'
@@ -260,8 +235,8 @@ export function HomePricingSection({
                       aria-disabled="true"
                       className={`inline-flex min-h-12 w-full cursor-not-allowed items-center justify-center rounded-full text-sm font-semibold ${
                         isDark
-                          ? 'bg-white/15 text-white/60 ring-1 ring-white/20'
-                          : 'border border-slate-200 bg-slate-50 text-slate-400'
+                          ? 'bg-white/15 text-white/90 ring-1 ring-white/20'
+                          : 'border border-slate-200 bg-slate-50 text-slate-600'
                       }`}
                     >
                       {tier.cta}
@@ -289,7 +264,7 @@ export function HomePricingSection({
         </div>
 
         <div className="mt-10 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
-          <p className="text-xs text-slate-400">
+          <p className="text-sm text-slate-600">
             All prices in AUD, GST inclusive. Cancel the membership at any time.
           </p>
           <Link

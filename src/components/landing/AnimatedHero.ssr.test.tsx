@@ -29,7 +29,7 @@ vi.mock('next/link', () => ({
 
 async function heroHtml(): Promise<string> {
   const { AnimatedHero } = await import('./AnimatedHero');
-  return renderToStaticMarkup(createElement(AnimatedHero, { benefits: [] }));
+  return renderToStaticMarkup(createElement(AnimatedHero));
 }
 
 /**

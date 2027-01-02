@@ -1,346 +1,159 @@
 'use client';
 
-import { HeroTrainingInfographic } from '@/components/landing/HeroTrainingInfographic';
-import { PUBLIC_SHELL_INNER_CLASS } from '@/components/landing/public-shell-width';
-import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { useEffect, useState, type ReactNode } from 'react';
+
 import {
-  LANDING_SPRING,
   LANDING_VIEWPORT,
   REVEAL_VISIBLE,
   revealInitial,
   revealTransition,
 } from '@/components/landing/landing-motion';
-import { ArrowRight, BadgeCheck, Check, GraduationCap, TrendingUp } from 'lucide-react';
-import { carsiCoachingMonthlyPath } from '@/lib/marketing/carsi-coaching-monthly';
-import Link from 'next/link';
-import { useRef, type ReactNode } from 'react';
-
+import { PUBLIC_SHELL_INNER_CLASS } from '@/components/landing/public-shell-width';
+import { BUTTON_AMBER, BUTTON_ON_DARK } from '@/components/marketing/buttons';
+import { disciplineTabToParam } from '@/lib/catalogue/discipline-param';
 import { IICRC_APPROVED_CEC_PROVIDER } from '@/lib/iicrc/approved-wording';
-const easeOut = [0.16, 1, 0.3, 1] as const;
-const springSoft = { type: 'spring' as const, stiffness: 120, damping: 22, mass: 0.8 };
+import { TOPICS } from '@/lib/marketing/topics';
 
-const trustItems = [
-  'Free courses to start',
-  IICRC_APPROVED_CEC_PROVIDER,
-  'Certificates anyone can verify',
-];
-
-interface AnimatedHeroProps {
-  benefits: string[];
-}
+const SLIDE_MS = 5500;
 
 /**
- * Centered cinematic editorial hero. A full-viewport, single-column
- * composition with a staggered headline reveal and a scroll-linked product
- * panorama. Replaces the old side-by-side hero pattern entirely.
+ * Full-screen homepage hero. The subjects CARSI teaches run along the bottom; each one changes the
+ * job in the photo and opens its courses. It moves on by itself until the reader points at a
+ * subject, tabs to one or presses pause, and never under reduced motion.
  */
-export function AnimatedHero({ benefits: _benefits }: AnimatedHeroProps) {
+export function AnimatedHero() {
   const reduceMotion = useReducedMotion();
-  const sectionRef = useRef<HTMLElement>(null);
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [held, setHeld] = useState(false);
+  // Only the first photo is in the server HTML; the rest load once the page is running.
+  const [ready, setReady] = useState(false);
+  const playing = ready && !paused && !held && !reduceMotion;
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end start'],
-  });
+  useEffect(() => {
+    const timer = window.setTimeout(() => setReady(true), 600);
+    return () => window.clearTimeout(timer);
+  }, []);
 
-  const panoramaRotate = useTransform(scrollYProgress, [0, 0.6], reduceMotion ? [0, 0] : [8, 0]);
-  const panoramaLift = useTransform(scrollYProgress, [0, 0.6], reduceMotion ? [0, 0] : [0, -20]);
-  const contentDrift = useTransform(scrollYProgress, [0, 0.5], reduceMotion ? [0, 0] : [0, -36]);
-  const contentFade = useTransform(scrollYProgress, [0, 0.45], reduceMotion ? [1, 1] : [1, 0.35]);
-  // Ambient loops are CSS (compositor-only, see .landing-ambient in globals.css) and pause
-  // once the hero has scrolled away, so nothing animates while the reader is further down.
-  const heroOnScreen = useInView(sectionRef);
-  // The blurred glows are very large layers; their drift is driven by framer (measured
-  // cheaper than a CSS keyframe here) and stops as soon as the hero leaves the viewport.
-  const glowsAnimate = !reduceMotion && heroOnScreen;
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setTimeout(() => setActive((i) => (i + 1) % TOPICS.length), SLIDE_MS);
+    return () => window.clearTimeout(timer);
+  }, [playing, active]);
 
   return (
     <section
-      ref={sectionRef}
-      className="relative isolate overflow-hidden bg-[#fafbfc]"
+      className="relative isolate flex flex-col justify-end overflow-hidden bg-[#071426] text-white lg:min-h-[min(calc(100svh-4.5rem),62rem)]"
       aria-label="CARSI homepage hero"
-      data-ambient={heroOnScreen ? 'running' : 'paused'}
     >
-      {/* Layered light atmosphere: tinted plane, drifting aurora, halo rings, beam, grid, grain */}
-      <div className="pointer-events-none absolute inset-0" aria-hidden>
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,#ffffff_0%,#e9f3fc_26%,#d9e9f9_62%,#cde2f7_100%)]" />
-
-        {/* Aurora fields with slow ambient drift */}
-        <motion.div
-          className="absolute top-[-14%] left-1/2 h-[52rem] w-[84rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(36,144,237,0.42),transparent_72%)] blur-[70px]"
-          animate={glowsAnimate ? { scale: [1, 1.06, 1] } : undefined}
-          transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-        />
-        <motion.div
-          className="absolute top-[2%] left-[-16%] h-[38rem] w-[38rem] rounded-full bg-[radial-gradient(closest-side,rgba(56,189,248,0.34),transparent_70%)] blur-[80px]"
-          animate={glowsAnimate ? { y: [0, 30, 0], scale: [1, 1.08, 1] } : undefined}
-          transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
-        />
-        <motion.div
-          className="absolute top-[16%] right-[-14%] h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(closest-side,rgba(124,110,245,0.26),transparent_70%)] blur-[80px]"
-          animate={glowsAnimate ? { y: [0, -26, 0], scale: [1, 1.05, 1] } : undefined}
-          transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut', delay: 3 }}
-        />
-        <div className="absolute bottom-[-16%] left-1/2 h-[34rem] w-[68rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(36,144,237,0.30),transparent_70%)] blur-[90px]" />
-
-        {/* Concentric halo rings */}
-        <div className="absolute top-[30%] left-1/2 h-[46rem] w-[46rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#146fc2]/[0.14]" />
-        <div className="absolute top-[30%] left-1/2 h-[64rem] w-[64rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#146fc2]/[0.09]" />
-        <div className="absolute top-[30%] left-1/2 h-[82rem] w-[82rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#146fc2]/[0.05]" />
-
-        {/* Luminous horizon beam behind the panorama */}
-        <div className="absolute top-[62%] right-0 left-0">
-          <div className="mx-auto h-px max-w-4xl bg-gradient-to-r from-transparent via-[#2490ed]/70 to-transparent" />
-          <div className="mx-auto -mt-3 h-7 max-w-3xl bg-[radial-gradient(ellipse_at_center,rgba(36,144,237,0.32),transparent_70%)] blur-md" />
-        </div>
-
-        {/* Dotted grid, masked to the headline area */}
-        <div className="absolute inset-0 [mask-image:radial-gradient(ellipse_65%_55%_at_50%_28%,black,transparent)] opacity-[0.4]">
-          <div
-            className="h-full w-full"
-            style={{
-              backgroundImage:
-                'linear-gradient(rgba(15,23,42,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(15,23,42,0.05) 1px, transparent 1px)',
-              backgroundSize: '56px 56px',
-            }}
-          />
-        </div>
-
-        {/* Fine film grain for a physical, printed feel */}
-        <div
-          className="absolute inset-0 opacity-[0.05] mix-blend-multiply"
-          style={{
-            backgroundImage:
-              "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E\")",
-          }}
-        />
-
-        {/* Soft edge vignette keeps focus centred */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_130%_110%_at_50%_38%,transparent_72%,rgba(255,255,255,0.3)_100%)]" />
-      </div>
-
-      <div
-        className={`relative flex min-h-[min(92vh,980px)] flex-col items-center justify-center py-24 sm:py-28 ${PUBLIC_SHELL_INNER_CLASS}`}
-      >
-        <motion.div
-          className="mx-auto flex max-w-4xl flex-col items-center text-center"
-          style={{ y: contentDrift, opacity: contentFade }}
-        >
-          <motion.div
-            className="inline-flex items-center gap-2.5 rounded-full border border-slate-200/90 bg-white/80 py-1.5 pr-4 pl-1.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] backdrop-blur-sm"
-            initial={reduceMotion ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ ...springSoft, delay: 0.05 }}
-          >
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eef5fb] px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.08em] text-[#146fc2] uppercase">
-              <span className="relative flex h-1.5 w-1.5" aria-hidden>
-                <span className="absolute inline-flex h-full w-full rounded-full bg-[#2490ed] opacity-60 motion-safe:animate-ping" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#146fc2]" />
-              </span>
-              Approved
-            </span>
-            <span className="text-[12px] font-medium text-slate-600">
-              {IICRC_APPROVED_CEC_PROVIDER}, made in Australia
-            </span>
-          </motion.div>
-
-          {/* One text block, painted in the server HTML. Split words were each smaller
-              than the consent notice, so the notice became the largest paint. */}
-          <h1 className="mt-8 font-[family-name:var(--font-display)] text-[clamp(2.5rem,6.8vw,5.1rem)] leading-[1.1] font-semibold tracking-[-0.03em] text-slate-950">
-            Become the technician
-            <br />
-            every job site trusts.
-          </h1>
-
-          <motion.p
-            className="mt-7 max-w-2xl text-[16px] leading-relaxed text-slate-700 sm:text-lg"
-            initial={reduceMotion ? false : { y: 14 }}
-            animate={{ y: 0 }}
-            transition={{ ...springSoft, delay: 0.66 }}
-          >
-            <span className="font-medium text-slate-900">
-              CARSI trains Australia&apos;s cleaning and restoration professionals online.
-            </span>{' '}
-            Study around the roster, earn CARSI designations, and hold credentials any client,
-            employer, or insurer can verify in seconds.
-          </motion.p>
-
-          <motion.div
-            className="mt-10 flex flex-wrap items-center justify-center gap-3"
-            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ ...springSoft, delay: 0.74 }}
-          >
-            <Link
-              href="/courses"
-              className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#146fc2] px-8 text-sm font-semibold text-white shadow-[0_18px_45px_-18px_rgba(20,111,194,0.75),inset_0_1px_0_rgba(255,255,255,0.18)] transition hover:bg-[#0f5fa8] hover:shadow-[0_22px_50px_-18px_rgba(20,111,194,0.85),inset_0_1px_0_rgba(255,255,255,0.18)] focus-visible:ring-2 focus-visible:ring-[#2490ed]/45 focus-visible:outline-none motion-safe:hover:-translate-y-0.5"
-            >
-              Start learning free
-              <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden />
-            </Link>
-            <Link
-              href={carsiCoachingMonthlyPath}
-              className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#146fc2]/35 bg-white/90 px-7 text-sm font-semibold text-[#0f5fa8] shadow-[0_12px_32px_-20px_rgba(20,111,194,0.55)] backdrop-blur-sm transition hover:border-[#2490ed]/55 hover:bg-white focus-visible:ring-2 focus-visible:ring-[#2490ed]/35 focus-visible:outline-none motion-safe:hover:-translate-y-0.5"
-            >
-              <TrendingUp className="h-4 w-4 text-[#2490ed]" aria-hidden />
-              Business coaching
-              <span className="rounded-full bg-[#eef5fb] px-2 py-0.5 text-[11px] font-bold text-[#146fc2]">
-                $495/mo
-              </span>
-            </Link>
-            <Link
-              href="/pricing"
-              className="inline-flex min-h-12 items-center justify-center rounded-full border border-slate-200 bg-white/80 px-7 text-sm font-semibold text-slate-700 backdrop-blur-sm transition hover:border-[#2490ed]/50 hover:text-[#146fc2] focus-visible:ring-2 focus-visible:ring-[#2490ed]/35 focus-visible:outline-none motion-safe:hover:-translate-y-0.5"
-            >
-              View pricing
-            </Link>
-          </motion.div>
-
-          <motion.p
-            className="mt-4 text-xs text-slate-700"
-            initial={reduceMotion ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.9 }}
-          >
-            Free courses included. Business coaching is a separate monthly program.
-          </motion.p>
-
-          <motion.ul
-            className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13px] font-medium text-slate-700"
-            initial={reduceMotion ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 1.0 }}
-          >
-            {trustItems.map((item) => (
-              <li key={item} className="flex items-center gap-1.5">
-                <Check className="h-3.5 w-3.5 text-[#146fc2]" aria-hidden />
-                {item}
-              </li>
-            ))}
-          </motion.ul>
-        </motion.div>
-
-        {/* Product panorama: the wow moment */}
-        <motion.div
-          className="relative mx-auto mt-16 w-full max-w-5xl [perspective:2000px] sm:mt-20"
-          initial={reduceMotion ? false : { opacity: 0, y: 60, scale: 0.94 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ ...springSoft, delay: 0.7 }}
-        >
-          <div
-            className="pointer-events-none absolute -inset-x-10 -inset-y-16 -z-10 rounded-[3rem] bg-[conic-gradient(from_180deg_at_50%_50%,rgba(36,144,237,0.10),transparent_35%,transparent_65%,rgba(20,111,194,0.10))] blur-2xl"
-            aria-hidden
-          />
-          <div
-            className="pointer-events-none absolute -inset-16 -z-10 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(36,144,237,0.24),transparent_65%)] blur-3xl"
-            aria-hidden
-          />
-
-          <motion.div
-            style={{
-              rotateX: panoramaRotate,
-              y: panoramaLift,
-              transformStyle: 'preserve-3d',
-            }}
-            className="relative overflow-hidden rounded-[1.5rem] border border-slate-200/80 bg-white shadow-[0_60px_120px_-60px_rgba(15,23,42,0.35)]"
-          >
-            <div
-              className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px bg-gradient-to-r from-transparent via-white to-transparent"
-              aria-hidden
+      <div className="absolute inset-0 -z-10" aria-hidden>
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,#0b2038_0%,#071426_100%)]" />
+        {TOPICS.map((topic, i) =>
+          i === 0 || ready ? (
+            <Image
+              key={topic.tab}
+              src={topic.photo}
+              alt=""
+              fill
+              priority={i === 0}
+              sizes="100vw"
+              style={{ objectPosition: topic.focus }}
+              className={`object-cover transition-[opacity,scale] duration-[1400ms] ease-out motion-reduce:transition-none ${
+                i === active ? 'scale-100 opacity-100' : 'scale-110 opacity-0'
+              }`}
             />
-            <HeroTrainingInfographic />
-
-            {!reduceMotion ? (
-              <motion.div
-                className="pointer-events-none absolute inset-y-0 left-0 z-20 w-1/3 bg-gradient-to-r from-transparent via-white/50 to-transparent"
-                initial={{ x: '-120%' }}
-                animate={{ x: '380%' }}
-                transition={{ duration: 1.6, ease: easeOut, delay: 1.25 }}
-              />
-            ) : null}
-          </motion.div>
-
-          {/* Floating proof: verified certificate */}
-          <motion.div
-            className="absolute -top-10 -right-4 z-30 hidden w-60 lg:block xl:-right-14"
-            initial={reduceMotion ? false : { opacity: 0, y: 24, rotate: 6 }}
-            animate={{ opacity: 1, y: 0, rotate: 3 }}
-            transition={{ ...springSoft, delay: 1.4 }}
-          >
-            <div className="landing-ambient landing-ambient--float-up rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-[0_28px_60px_-26px_rgba(15,23,42,0.35)] backdrop-blur-sm">
-              <div className="flex items-center gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
-                  <BadgeCheck className="h-4 w-4" aria-hidden />
-                </span>
-                <div>
-                  <p className="text-[10px] font-semibold tracking-[0.12em] text-slate-600 uppercase">
-                    Certificate verified
-                  </p>
-                  <p className="text-[12px] font-semibold text-slate-900">
-                    Water Restoration Practitioner
-                  </p>
-                </div>
-              </div>
-              <div className="mt-3 flex items-center justify-between rounded-lg bg-[#f6f9fc] px-2.5 py-1.5">
-                <span className="text-[10px] font-medium text-slate-500 tabular-nums">
-                  ID CRD-2481
-                </span>
-                <span className="text-[10px] font-semibold text-emerald-700">Valid</span>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Floating proof: CEC hours toast */}
-          <motion.div
-            className="absolute -bottom-6 -left-4 z-30 hidden lg:block xl:-left-14"
-            initial={reduceMotion ? false : { opacity: 0, y: 24, rotate: -5 }}
-            animate={{ opacity: 1, y: 0, rotate: -2 }}
-            transition={{ ...springSoft, delay: 1.6 }}
-          >
-            <div className="landing-ambient landing-ambient--float-down flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white/90 py-3 pr-5 pl-3.5 shadow-[0_28px_60px_-26px_rgba(15,23,42,0.35)] backdrop-blur-sm">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#eef5fb] text-[#146fc2]">
-                <GraduationCap className="h-4 w-4" aria-hidden />
-              </span>
-              <div>
-                <p className="text-[12px] font-semibold text-slate-900 tabular-nums">
-                  Certificate issued
-                </p>
-                <p className="text-[10px] text-slate-600">Logged to your record automatically</p>
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
+          ) : null
+        )}
+        <div className="home-hero-shade absolute inset-0" />
       </div>
-    </section>
-  );
-}
 
-interface Stat {
-  value: string;
-  label: string;
-}
-
-interface AnimatedStatsProps {
-  stats: Stat[];
-}
-
-/** @deprecated Stats moved into {@link HomeTrustStrip}. Kept for import compatibility. */
-export function AnimatedStats({ stats }: AnimatedStatsProps) {
-  return (
-    <section className="border-y border-slate-200/80 bg-white py-10">
-      <div className={PUBLIC_SHELL_INNER_CLASS}>
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
-          {stats.map((stat) => (
-            <div key={stat.label} className="text-center sm:text-left">
-              <p className="font-[family-name:var(--font-display)] text-2xl font-bold text-[#146fc2] tabular-nums sm:text-3xl">
-                {stat.value}
-              </p>
-              <p className="mt-1 text-xs font-medium tracking-wider text-slate-500 uppercase">
-                {stat.label}
-              </p>
-            </div>
-          ))}
+      <div className={`${PUBLIC_SHELL_INNER_CLASS} pt-24 pb-10 lg:pt-16 lg:pb-8`}>
+        <p className="text-sm font-semibold text-[#ffcf70]">
+          Online restoration and cleaning training, made in Australia
+        </p>
+        {/* Painted in the server HTML: this headline is the largest paint. */}
+        <h1 className="mt-5 max-w-[15ch] font-[family-name:var(--font-display)] text-[clamp(2.75rem,min(7.4vw,11.5svh),6.9rem)] leading-[0.98] font-semibold tracking-[-0.04em] text-balance">
+          Become the technician every job site trusts.
+        </h1>
+        <p className="mt-6 max-w-xl text-base leading-relaxed text-pretty text-[#dce7f2] md:text-lg">
+          CARSI trains Australia&apos;s cleaning and restoration professionals online. Study around
+          the roster, earn CARSI designations, and hold credentials any client, employer, or insurer
+          can verify in seconds.
+        </p>
+        <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+          <Link href="/courses" className={BUTTON_AMBER}>
+            Start learning free
+            <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
+          <Link href="/pathways" className={BUTTON_ON_DARK}>
+            Find my pathway
+          </Link>
         </div>
+        <p className="mt-5 text-sm text-[#dce7f2]">
+          {IICRC_APPROVED_CEC_PROVIDER}. Free courses need no card.
+        </p>
+      </div>
+
+      <div className={`${PUBLIC_SHELL_INNER_CLASS} pb-8 lg:pb-6`}>
+        <div className="mb-2 flex items-center justify-between gap-4">
+          <h2 className="text-sm font-semibold text-white">What is the job?</h2>
+          <button
+            type="button"
+            onClick={() => setPaused((p) => !p)}
+            className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm text-[#dce7f2] transition hover:text-white focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-reduce:hidden"
+          >
+            {paused ? (
+              <Play className="h-3.5 w-3.5" aria-hidden />
+            ) : (
+              <Pause className="h-3.5 w-3.5" aria-hidden />
+            )}
+            {paused ? 'Play photos' : 'Pause photos'}
+          </button>
+        </div>
+        <ul
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5"
+          onMouseLeave={() => setHeld(false)}
+          onBlur={() => setHeld(false)}
+        >
+          {TOPICS.map((topic, i) => {
+            const pick = () => {
+              setActive(i);
+              setHeld(true);
+            };
+            return (
+              <li key={topic.tab} className={i === 4 ? 'sm:col-span-2 lg:col-span-1' : ''}>
+                <Link
+                  href={`/courses?discipline=${disciplineTabToParam(topic.tab)}#catalogue`}
+                  onMouseEnter={pick}
+                  onFocus={pick}
+                  className="group relative block h-full border-t border-white/30 py-4 pr-8 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none lg:py-5"
+                >
+                  <span
+                    key={i === active && playing ? 'run' : 'rest'}
+                    className={`absolute inset-x-0 -top-px h-[3px] origin-left bg-[#ffb224] ${
+                      i === active ? (playing ? 'home-hero-timer' : 'scale-x-100') : 'scale-x-0'
+                    }`}
+                    aria-hidden
+                  />
+                  <span className="block font-[family-name:var(--font-display)] text-xl leading-tight font-semibold">
+                    {topic.label}
+                  </span>
+                  <span className="mt-1.5 block text-sm leading-snug text-[#dce7f2]">
+                    {topic.line}
+                  </span>
+                  <ArrowUpRight
+                    className="absolute top-4 right-1 h-5 w-5 text-white/70 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#ffb224] lg:top-5"
+                    aria-hidden
+                  />
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );
@@ -364,57 +177,5 @@ export function AnimatedCard({ children, index }: AnimatedCardProps) {
     >
       {children}
     </motion.div>
-  );
-}
-
-interface AnimatedSectionProps {
-  label: string;
-  title: string;
-  children: ReactNode;
-  rightContent?: ReactNode;
-  className?: string;
-  minimalHeader?: boolean;
-}
-
-export function AnimatedSection({
-  label,
-  title,
-  children,
-  rightContent,
-  className = '',
-  minimalHeader = false,
-}: AnimatedSectionProps) {
-  const reduceMotion = useReducedMotion();
-  return (
-    <section
-      className={`relative border-t border-slate-200/70 bg-[#fafbfc] py-16 md:py-24 ${className}`}
-    >
-      <div className={PUBLIC_SHELL_INNER_CLASS}>
-        <motion.div
-          initial={revealInitial(reduceMotion, 'sm')}
-          whileInView={REVEAL_VISIBLE}
-          viewport={LANDING_VIEWPORT}
-          transition={LANDING_SPRING}
-          className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
-        >
-          <div>
-            <p className="mb-2 text-[11px] font-medium tracking-[0.2em] text-[#146fc2] uppercase">
-              {label}
-            </p>
-            <h2
-              className={
-                minimalHeader
-                  ? 'font-[family-name:var(--font-display)] text-2xl font-semibold tracking-[-0.02em] text-slate-950'
-                  : 'max-w-3xl font-[family-name:var(--font-display)] text-2xl font-semibold tracking-[-0.02em] text-slate-950 md:text-3xl'
-              }
-            >
-              {title}
-            </h2>
-          </div>
-          {rightContent ? <div className="shrink-0">{rightContent}</div> : null}
-        </motion.div>
-        {children}
-      </div>
-    </section>
   );
 }

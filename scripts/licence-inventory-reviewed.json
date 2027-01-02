@@ -160,7 +160,7 @@
   },
   {
     "file": "app/(public)/about/page.tsx",
-    "line": 47,
+    "line": 49,
     "contains": "Certified Forensic Operator (CFO) and a Certified Bio-Forensic Restoration Specialist (CBFRS)",
     "class": "legitimate",
     "reason": "the founder's own two personal credentials, spelled out (GP-886); not a CARSI course or a CARSI credential"

@@ -1,11 +1,6 @@
 import type { ReactNode } from 'react';
 
-import {
-  LANDING_DISPLAY_H2_CLASS,
-  LANDING_EYEBROW_CLASS,
-  LANDING_LEAD_CLASS,
-  PUBLIC_SHELL_INNER_CLASS,
-} from '@/components/landing/public-shell-width';
+import { PUBLIC_SHELL_INNER_CLASS } from '@/components/landing/public-shell-width';
 
 export const EVIDENCE_LINK_CLASS = 'font-semibold text-[#146fc2] underline underline-offset-4';
 
@@ -25,12 +20,16 @@ export function EvidencePage({
 }) {
   return (
     <article className="bg-white">
-      <header className="border-b border-slate-200/70">
-        <div className={`${PUBLIC_SHELL_INNER_CLASS} py-12 md:py-16`}>
-          <p className={LANDING_EYEBROW_CLASS}>{eyebrow}</p>
-          <h1 className={`${LANDING_DISPLAY_H2_CLASS} mt-4 max-w-3xl`}>{title}</h1>
-          <p className={`${LANDING_LEAD_CLASS} mt-5 max-w-3xl`}>{lead}</p>
-          <p className="mt-5 text-sm text-slate-600">{byline}</p>
+      <header className="bg-[#071426] text-white">
+        <div className={`${PUBLIC_SHELL_INNER_CLASS} pt-14 pb-14 md:pt-20 md:pb-20`}>
+          <p className="text-sm font-semibold text-[#ffcf70]">{eyebrow}</p>
+          <h1 className="mt-4 max-w-4xl font-[family-name:var(--font-display)] text-[2.5rem] leading-[1.02] font-semibold tracking-[-0.035em] text-balance md:text-[4.2rem]">
+            {title}
+          </h1>
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#c6d5e6] md:text-lg">
+            {lead}
+          </p>
+          <p className="mt-5 text-sm text-[#c6d5e6]">{byline}</p>
         </div>
       </header>
       <div className={`${PUBLIC_SHELL_INNER_CLASS} py-10 md:py-14`}>{children}</div>
@@ -40,8 +39,10 @@ export function EvidencePage({
 
 export function EvidenceSection({ heading, children }: { heading: string; children: ReactNode }) {
   return (
-    <section className="mt-10 max-w-3xl">
-      <h2 className="font-display text-2xl font-semibold text-slate-900">{heading}</h2>
+    <section className="mt-14 max-w-3xl first:mt-0">
+      <h2 className="font-[family-name:var(--font-display)] text-3xl leading-tight font-semibold tracking-[-0.02em] text-slate-950 md:text-4xl">
+        {heading}
+      </h2>
       <div className="mt-4 space-y-4 text-base leading-relaxed text-slate-700">{children}</div>
     </section>
   );

@@ -209,8 +209,10 @@ const REVIEWED_SOURCE_SHA256: Record<string, string> = {
   // credential copy changed in this file.
   // Page photo re-pin: the hero's decorative glow is replaced by <HeroScene> (import + one element).
   // Layout only: no visible text, and no IICRC, CEC or credential sentence, was added or edited.
+  // Layout re-pin (page redesign): new hero, topic tiles and section order.
+  // No IICRC, CEC or credential sentence was added, removed or reworded; the reviewed sentences only moved.
   'app/(public)/courses/page.tsx':
-    'bce4940fcc8c4ba47bc19688469a3e7d391ccd05c7b4a1e20841df289fb1ed8b',
+    '916065433d671a3f946196a57f52c0e8713c64b125db21504bfa3c60784a0475',
   // BACKLOG #22 re-pin: adds the <CourseReferences> block only (import + one element). It adds no
   // IICRC, CEC, certification, accreditation or approval sentence: IICRC-naming sources are held
   // back from that block (src/lib/seo/course-references.ts NAMES_IICRC_RE) pending GP-639 review.
@@ -240,8 +242,10 @@ const REVIEWED_SOURCE_SHA256: Record<string, string> = {
   // GP-880 re-pin: the duration shown and the structured-data duration come from
   // courseDurationLabel/courseDurationIso, so 12 courses show estimated minutes. No IICRC, CEC or
   // credential copy changed in this file.
+  // Layout re-pin (page redesign): adds the 'photo' card variant and filter panel.
+  // No IICRC, CEC or credential sentence was added, removed or reworded; the other variants are unchanged.
   'src/components/lms/CourseGrid.tsx':
-    '5609a67acc9c315c5cd630fac38cda2b9acd07bac4d1b68e77c264952c923b81',
+    'f05f7c7e13182375adfd443597ed7838e26c1e4d95151d1e614b9741ae714c68',
   'src/components/lms/CourseSearchBar.tsx':
     'f6e00b2daabe277f1d7c887b1f5357b01ec994cf7d870f489a810b51e16f8e52',
   'src/lib/catalogue/discipline-param.ts':
