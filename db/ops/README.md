@@ -39,6 +39,21 @@ order of strength:
 `db/ops/course_load.py`): see `docs/runbooks/course-go-live.md`. It uses the same `production-db`
 approvals, firewall step and queue as DB ops.
 
+**The private lesson copy** (`.github/workflows/lesson-copy.yml`, GP-853) is the only job here that
+hands lesson text to anyone. It copies 17 named courses for the IICRC applications, reads only, and
+follows these rules instead of the `read/` ones:
+
+- The text stays in memory. The only file written is already encrypted with the public key in
+  `lesson-copy-recipient.pem`; the private half is in the Mac mini's Keychain. The workflow names the
+  key's SHA-256, so a swapped key stops the job.
+- The log shows course slugs, counts and fixed sentences, also when it fails.
+- Quiz questions and answers are counted, never read. An email address or a personal or office phone
+  number in any lesson stops the run before encryption. Public service lines (13, 1300, 1800, 0800, 0508) do not.
+- Merging a change to that workflow file starts a run, which waits for approval like any other.
+  Every run and re-run needs its own approval. The encrypted file is kept for one day.
+- On the Mac mini, `python3 db/ops/lesson_copy_open.py collect <folder>` downloads and opens it, and
+  refuses a folder inside any git checkout. `check_no_lesson_copy.py` fails CI if a copy is committed.
+
 **Run one:** Actions → DB ops → Run workflow → pick the file path (e.g. `db/ops/read/04-water-go-live-preflight.sql`).
 The same files also work pasted into TablePlus.
 

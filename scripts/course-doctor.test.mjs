@@ -327,6 +327,7 @@ const PLANTS = {
   'check:course-visuals': (s) => ({ files: { 'scripts/course-visuals-baseline.json': withBaselineEntry({ slug: s, lessonId: 'zz-stale', lessonTitle: 'Stale entry', missing: 'image' }) }, path: 'zz-stale' }),
   lint: (s) => ({ files: { [D(s, 'zz-plant.ts')]: 'const unused = 1;\nexport const x: any = 2;\n' }, path: D(s, 'zz-plant.ts') }),
   'type-check': (s) => ({ files: { [D(s, 'zz-plant.ts')]: 'export const n: number = "text";\n' }, path: D(s, 'zz-plant.ts') }),
+  'check:no-lesson-copy': (s) => ({ files: { [D(s, 'zz-plant.live-copy.json')]: '{}\n' }, path: D(s, 'zz-plant.live-copy.json') }),
   'node scripts/check-secrets.mjs --all': (s) => ({ files: { [D(s, 'v1-draft/zz-plant.txt')]: `key=${AKIA}\n` }, path: D(s, 'v1-draft/zz-plant.txt') }),
   'check:course-diagrams': (s) => ({ files: { [`public/courses/${s}/diagrams/zz-plant.svg`]: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 100" width="800"><text x="790" y="50">This label runs far past the right edge of the picture</text></svg>\n' }, path: `public/courses/${s}/diagrams/zz-plant.svg` }),
   // A lesson id that is not a UUID in the draft catalogue: the unit test over every catalogue must fail naming the file.
