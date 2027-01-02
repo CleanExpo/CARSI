@@ -70,9 +70,8 @@ const PAGE_SCENES = {
     alt: 'Workshop with tools and safety gear stored on the wall',
   },
   podcast: {
-    src: '/images/courses/starting-a-business.webp',
-    alt: 'Business owner working through paperwork at a timber desk',
-    focus: '50% 14%',
+    src: '/images/courses/emergency-response.webp',
+    alt: 'Restoration van open in a suburban street',
   },
   'training-cost': {
     src: '/images/courses/pricing-quoting.webp',
@@ -95,8 +94,8 @@ const PAGE_SCENES = {
     alt: 'Technician in blue overalls checking a wall with a moisture meter',
   },
   owner: {
-    src: '/images/courses/starting-a-business.webp',
-    alt: 'Business owner working through paperwork at a timber desk',
+    src: '/images/courses/team-leadership.webp',
+    alt: 'Restoration crew around a table while a team leader explains a job plan',
     focus: '50% 14%',
   },
   field: {
