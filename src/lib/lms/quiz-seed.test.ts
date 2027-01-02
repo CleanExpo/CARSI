@@ -377,7 +377,25 @@ describe('what the run says about the database', () => {
   });
 
   it('the preview refuses a quiz no catalogue lesson opens, before the course is loaded', async () => {
-    const r = run(['--slug=carpet-cleaning-fundamentals', '--dry-run', '--allow-draft']);
+    // The real files, with the quiz lesson taken out of a copy of the catalogue.
+    const dir = mkdtempSync(join(tmpdir(), 'quiz-seed-'));
+    tmpDirs.push(dir);
+    for (const name of QUIZ_FILES) {
+      writeFileSync(join(dir, name), readFileSync(join(SEED_DIR, name), 'utf8'));
+    }
+    const catalogue = JSON.parse(readFileSync(join(SEED_DIR, 'courses-catalog.json'), 'utf8')) as {
+      courses: { slug: string; modules?: { lessons: Record<string, string | null>[] }[] }[];
+    };
+    for (const m of catalogue.courses.find((c) => c.slug === 'carpet-cleaning-fundamentals')!
+      .modules!) {
+      m.lessons = m.lessons.filter((l) => l.contentType !== 'quiz');
+    }
+    writeFileSync(join(dir, 'courses-catalog.json'), JSON.stringify(catalogue));
+    const r = run(
+      ['--slug=carpet-cleaning-fundamentals', '--dry-run', '--allow-draft'],
+      mockDb(),
+      dir
+    );
     expect(await r.done).toBe(1);
     expect(said(r)).toContain('No lesson in "carpet-cleaning-fundamentals" opens quiz');
     expect(r.getDb).not.toHaveBeenCalled();
@@ -412,7 +430,6 @@ describe('what the run says about the database', () => {
         .map((l) => l.contentBody);
       return file.quizzes.some((q) => !opened.includes(q.quizId)) ? [name] : [];
     });
-    // Carpet cleaning has no quiz lesson yet, so the loader and its preview refuse the file.
-    expect(unopened).toEqual(['carpet-cleaning-fundamentals-quiz.json']);
+    expect(unopened).toEqual([]);
   });
 });
