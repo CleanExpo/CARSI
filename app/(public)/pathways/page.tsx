@@ -91,7 +91,7 @@ export default async function PathwaysPage() {
 
       <PageHero
         scene="contents"
-        inset="moisture-map"
+        inset="thermal"
         title="Find your restoration training pathway"
         lead={`A structured path, not a pile of courses. Pick the situation closest to yours and get a first course, then the step after it.${
           total > 0 ? ` ${total} pathway${total !== 1 ? 's' : ''} available.` : ''
@@ -132,7 +132,7 @@ export default async function PathwaysPage() {
         </PageSection>
       ) : null}
 
-      <PhotoSection scene="whole-job" side="left">
+      <PhotoSection scene="presenter" side="left">
         <SectionHead title="From enrolment to credential" size="md" />
         <p className="mt-5 mb-8 text-base leading-relaxed text-slate-600 md:text-lg">
           First lesson through to a shareable digital certificate.
