@@ -64,7 +64,7 @@ export function IndustryCourseSection({
           />
         </div>
         {courses.length === 0 && emptyLiveCoursesNote ? (
-          <p className="mt-8 max-w-2xl rounded-2xl border border-amber-200/80 bg-amber-50/90 px-5 py-4 text-sm leading-relaxed text-amber-950">
+          <p className="mt-8 max-w-2xl rounded-2xl border border-blue-200/80 bg-blue-50/90 px-5 py-4 text-sm leading-relaxed text-blue-950">
             {emptyLiveCoursesNote}
           </p>
         ) : null}

@@ -29,10 +29,10 @@ export const metadata: Metadata = {
 // Page Configuration
 // ---------------------------------------------------------------------------
 
-const ACCENT_COLOR = '#ed9d24';
+const ACCENT_COLOR = '#2490ed';
 
 const disciplines = [
-  { code: 'WRT', label: 'Water damage', color: '#ed9d24' },
+  { code: 'WRT', label: 'Water damage', color: '#2490ed' },
   { code: 'AMRT', label: 'Mould remediation', color: '#d4891e' },
   { code: 'ASD', label: 'Structural drying', color: '#c77b1a' },
 ];
@@ -49,7 +49,7 @@ const whyCards = [
     title: 'Documented Training',
     description:
       'Mining operations have strict WHS obligations. Documented CARSI training shows what each site team member has studied, and when.',
-    color: '#ed9d24',
+    color: '#2490ed',
   },
   {
     icon: Droplets,

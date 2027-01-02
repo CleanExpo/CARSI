@@ -2,7 +2,6 @@
 
 import { ArrowRight, Check } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
-import Image from 'next/image';
 import Link from 'next/link';
 
 import {
@@ -63,43 +62,17 @@ export function HomeWhySection({ stats }: { stats: { value: string; label: strin
           </p>
         </div>
 
-        <div className="mt-12 grid gap-8 md:mt-16 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:gap-10">
-          <motion.figure
-            {...reveal(0)}
-            className="relative min-h-[22rem] overflow-hidden rounded-3xl bg-slate-200"
-          >
-            <Image
-              src="/images/courses/concrete-moisture-testing.webp"
-              alt="Technician kneeling to take a moisture reading from a concrete floor"
-              fill
-              sizes="(min-width: 1024px) 34vw, 94vw"
-              className="object-cover"
-            />
-            <div
-              className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-[#071426] to-transparent"
-              aria-hidden
-            />
-            <figcaption className="absolute inset-x-0 bottom-0 p-6 text-white md:p-8">
-              <p className="font-[family-name:var(--font-display)] text-2xl leading-tight font-semibold tracking-[-0.015em]">
-                Built around real work
-              </p>
-              <p className="mt-2 text-[15px] leading-relaxed text-[#dce7f2]">
-                Every course is written for the jobs Australian crews actually do, in Australian
-                conditions.
-              </p>
-            </figcaption>
-          </motion.figure>
-
+        <div className="mt-12 md:mt-16">
           <div>
             <div
-              className="hidden grid-cols-[9rem_minmax(0,1fr)_minmax(0,1.25fr)] md:grid"
+              className="hidden grid-cols-[minmax(9rem,0.7fr)_minmax(0,1fr)_minmax(0,1.25fr)] md:grid"
               aria-hidden
             >
               <span />
               <span className="self-end px-4 pb-2 text-[15px] font-semibold text-slate-600">
                 Classroom course
               </span>
-              <span className="rounded-t-3xl bg-[#071426] px-7 pt-6 pb-2 font-semibold text-[#ffcf70]">
+              <span className="rounded-t-3xl bg-[#146fc2] px-7 pt-6 pb-2 font-semibold text-white lg:px-10">
                 CARSI online
               </span>
             </div>
@@ -107,7 +80,7 @@ export function HomeWhySection({ stats }: { stats: { value: string; label: strin
               {ROWS.map((row, i) => (
                 <li
                   key={row.topic}
-                  className="mb-4 grid overflow-hidden rounded-3xl border border-slate-200 md:mb-0 md:grid-cols-[9rem_minmax(0,1fr)_minmax(0,1.25fr)] md:overflow-visible md:rounded-none md:border-0 md:border-t md:border-slate-200"
+                  className="mb-4 grid overflow-hidden rounded-3xl border border-slate-200 md:mb-0 md:grid-cols-[minmax(9rem,0.7fr)_minmax(0,1fr)_minmax(0,1.25fr)] md:overflow-visible md:rounded-none md:border-0 md:border-t md:border-slate-200"
                 >
                   <h3 className="px-5 pt-5 font-semibold text-slate-950 md:px-0 md:py-7">
                     {row.topic}
@@ -117,10 +90,10 @@ export function HomeWhySection({ stats }: { stats: { value: string; label: strin
                     {row.classroom}
                   </p>
                   <div
-                    className={`bg-[#071426] px-5 py-5 text-white md:px-7 md:py-7 ${i === ROWS.length - 1 ? 'md:rounded-b-3xl' : ''}`}
+                    className={`bg-[#146fc2] px-5 py-5 text-white md:px-7 md:py-7 lg:px-10 ${i === ROWS.length - 1 ? 'md:rounded-b-3xl' : ''}`}
                   >
                     <p className="flex gap-3 font-[family-name:var(--font-display)] text-xl leading-snug font-semibold tracking-[-0.01em]">
-                      <Check className="mt-1 h-5 w-5 shrink-0 text-[#ffb224]" aria-hidden />
+                      <Check className="mt-1 h-5 w-5 shrink-0 text-white" aria-hidden />
                       <span>
                         <span className="sr-only">CARSI online: </span>
                         {row.carsi}
@@ -131,8 +104,8 @@ export function HomeWhySection({ stats }: { stats: { value: string; label: strin
               ))}
             </ul>
             <p className="mt-6 text-[15px] leading-relaxed text-slate-600">
-              Finish a course and you get a certificate that employers, clients and insurers can
-              check online.
+              Every course is written for the jobs Australian crews actually do. Finish one and you
+              get a certificate that employers, clients and insurers can check online.
             </p>
           </div>
         </div>

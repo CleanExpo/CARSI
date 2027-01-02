@@ -168,7 +168,7 @@ export default async function JobDetailPage({ params }: { params: Promise<{ id: 
               </span>
             )}
             {job.featured && (
-              <span className="inline-flex items-center rounded-full bg-amber-100 px-3 py-1 text-xs font-medium text-amber-700 dark:bg-[rgba(251,191,36,0.12)] dark:text-[#fbbf24]">
+              <span className="inline-flex items-center rounded-full bg-blue-100 px-3 py-1 text-xs font-medium text-blue-700 dark:bg-[rgba(251,191,36,0.12)] dark:text-[#fbbf24]">
                 Featured
               </span>
             )}

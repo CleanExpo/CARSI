@@ -125,7 +125,7 @@ const whyCards = [
     title: 'Carpet and soft furnishings',
     description:
       'Corridors and dining rooms take daily traffic. Cleaning and drying those surfaces is part of the same site visit as a water loss.',
-    color: '#ed9d24',
+    color: '#2490ed',
   },
 ];
 

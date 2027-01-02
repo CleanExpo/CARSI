@@ -106,7 +106,7 @@ export default async function PathwaysPage() {
                 href="/pathway"
                 data-carsi-event={COURSE_CTA_EVENT}
                 data-carsi-context="hub:pathways:planner"
-                className="mt-4 inline-flex min-h-11 items-center font-semibold text-[#ffcf70] underline underline-offset-4 hover:text-white"
+                className="mt-4 inline-flex min-h-11 items-center font-semibold text-[#7cc4ff] underline underline-offset-4 hover:text-white"
               >
                 Find training for your role and compare costs
               </Link>
@@ -172,7 +172,6 @@ export default async function PathwaysPage() {
       <HomeFinalCtaSection
         title="Start the first course tonight"
         body="Free courses need only an account, with no card. Move on to the next one when the roster allows."
-        scene="pathways"
         primary={{ label: 'Browse free courses', href: '/courses?discipline=free#catalogue' }}
         secondary={{ label: 'See all courses', href: '/courses' }}
       />

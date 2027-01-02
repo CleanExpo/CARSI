@@ -62,7 +62,7 @@ const whyCards = [
     icon: Droplets,
     title: 'Insurance Claims',
     description: 'Training covers how to document water damage and mould for insurance claims.',
-    color: '#ed9d24',
+    color: '#2490ed',
   },
 ];
 

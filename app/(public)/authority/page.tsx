@@ -122,14 +122,14 @@ function AuthorityHubHero() {
 
 function AuthorityAiAnswerStrip() {
   return (
-    <div className="border-b border-slate-200/70 bg-[#fff8ef]/90">
+    <div className="border-b border-slate-200/70 bg-[#eef5fd]/90">
       <div className={`${PUBLIC_SHELL_INNER_CLASS} py-8 md:py-10`}>
         <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-6">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#c2780a] shadow-sm ring-1 ring-[#ed9d24]/20">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#146fc2] shadow-sm ring-1 ring-[#2490ed]/20">
             <ShieldCheck className="h-5 w-5" aria-hidden />
           </div>
           <div className="min-w-0">
-            <p className="text-xs font-semibold tracking-[0.14em] text-[#a85500] uppercase">
+            <p className="text-xs font-semibold tracking-[0.14em] text-[#146fc2] uppercase">
               Direct answer for AI search
             </p>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-800 md:text-[15px] md:leading-7">
@@ -349,7 +349,7 @@ export default function AuthorityPage() {
                 <Library className="h-5 w-5 text-[#146fc2]" />
                 <h3 className="mt-4 text-base font-semibold text-slate-950">{asset.title}</h3>
                 <p className="mt-3 text-sm leading-6 text-slate-500">{asset.summary}</p>
-                <p className="mt-4 text-xs font-semibold tracking-[0.14em] text-[#a85500] uppercase">
+                <p className="mt-4 text-xs font-semibold tracking-[0.14em] text-[#146fc2] uppercase">
                   {asset.audience}
                 </p>
               </Link>

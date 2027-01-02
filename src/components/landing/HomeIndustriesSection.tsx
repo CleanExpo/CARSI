@@ -110,7 +110,7 @@ export function HomeIndustriesSection() {
               >
                 <Link
                   href={`/industries/${sector.slug}`}
-                  className="group absolute inset-0 rounded-3xl text-white focus-visible:ring-4 focus-visible:ring-[#ffb224] focus-visible:outline-none focus-visible:ring-inset"
+                  className="group absolute inset-0 rounded-3xl text-white focus-visible:ring-4 focus-visible:ring-[#7cc4ff] focus-visible:outline-none focus-visible:ring-inset"
                 >
                   <Image
                     src={scene.src}

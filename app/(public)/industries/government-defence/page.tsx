@@ -87,7 +87,7 @@ const whyCards = [
     title: 'Heritage Buildings',
     description:
       'Applied structural drying for heritage-listed government buildings. Fire and smoke response training for emergency teams.',
-    color: '#ed9d24',
+    color: '#2490ed',
   },
 ];
 

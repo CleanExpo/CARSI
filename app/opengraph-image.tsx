@@ -131,7 +131,7 @@ export default async function Image() {
           left: 0,
           right: 0,
           height: '4px',
-          background: 'linear-gradient(90deg, #2490ed 0%, #ed9d24 100%)',
+          background: 'linear-gradient(90deg, #146fc2 0%, #7cc4ff 100%)',
         }}
       />
     </div>,

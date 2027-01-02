@@ -1,8 +1,6 @@
-import { BUTTON_AMBER, BUTTON_ON_DARK, DISPLAY_XL } from '@/components/marketing/buttons';
-import { SceneBand } from '@/components/marketing/scene/PageScene';
+import { BUTTON_BLUE, BUTTON_ON_DARK, DISPLAY_XL } from '@/components/marketing/buttons';
 import type { Metadata } from 'next';
 import { ArrowRight } from 'lucide-react';
-import Image from 'next/image';
 import Link from 'next/link';
 
 import { HomeFinalCtaSection } from '@/components/landing/HomeFinalCtaSection';
@@ -61,17 +59,14 @@ const credentials = [
 const pillars = [
   {
     title: 'Growth',
-    photo: '/images/courses/moisture-meter-training.webp',
     body: 'Structured pathways from first course to verified competency.',
   },
   {
     title: 'Support',
-    photo: '/images/courses/emergency-response.webp',
     body: '24/7 access that fits around on-call schedules and site work.',
   },
   {
     title: 'Development',
-    photo: '/images/courses/intro-digital-moisture-mapping.webp',
     body: 'Practitioner-led content aligned with IICRC continuing education.',
   },
 ];
@@ -126,7 +121,7 @@ export default async function AboutPage() {
               without leaving the job site, from an {IICRC_APPROVED_CEC_PROVIDER}.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link href="/courses" className={BUTTON_AMBER}>
+              <Link href="/courses" className={BUTTON_BLUE}>
                 Browse the catalogue
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
@@ -174,16 +169,7 @@ export default async function AboutPage() {
           </div>
           <ul className="mt-16 grid gap-12 md:mt-24 md:grid-cols-3 md:gap-8">
             {pillars.map((pillar) => (
-              <li key={pillar.title}>
-                <div className="relative mb-7 aspect-[4/3] overflow-hidden rounded-3xl bg-slate-200">
-                  <Image
-                    src={pillar.photo}
-                    alt=""
-                    fill
-                    sizes="(min-width: 768px) 30vw, 94vw"
-                    className="object-cover"
-                  />
-                </div>
+              <li key={pillar.title} className="border-t-2 border-[#146fc2] pt-6">
                 <h3 className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-[-0.015em] text-slate-950 md:text-3xl">
                   {pillar.title}
                 </h3>
@@ -246,7 +232,6 @@ export default async function AboutPage() {
             </p>
           </div>
         </div>
-        <SceneBand scene="field" />
       </section>
 
       <section className="bg-white py-20 md:py-32">
@@ -316,7 +301,6 @@ export default async function AboutPage() {
       <HomeFinalCtaSection
         title="Train without leaving the job site"
         body="Start with a free course, or talk to us about training for your crew."
-        scene="team"
         primary={{ label: 'Browse the catalogue', href: '/courses' }}
         secondary={{ label: 'Contact CARSI', href: '/contact' }}
       />

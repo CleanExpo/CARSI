@@ -9,7 +9,6 @@ import {
   useTransform,
 } from 'framer-motion';
 import { ArrowRight, BadgeCheck, Check, Play, Search, ShieldCheck } from 'lucide-react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 
@@ -67,7 +66,7 @@ function SearchVignette() {
             {chip}
           </span>
         ))}
-        <span className="rounded-full bg-[#ffb224] px-3.5 py-1.5 text-sm font-semibold text-[#071426]">
+        <span className="rounded-full bg-[#146fc2] px-3.5 py-1.5 text-sm font-semibold text-white">
           Free
         </span>
       </div>
@@ -165,25 +164,21 @@ const STEPS = [
   {
     title: 'Browse by need',
     text: 'Search by discipline, level, CEC hours, free courses, or course outcome.',
-    photo: '/images/courses/moisture-meter-training.webp',
     Vignette: SearchVignette,
   },
   {
     title: 'Learn around jobs',
     text: 'Resume lessons whenever the roster allows, on desktop or mobile.',
-    photo: '/images/courses/emergency-response.webp',
     Vignette: PlayerVignette,
   },
   {
     title: 'Track CECs',
     text: 'Keep progress and continuing education details visible in your dashboard.',
-    photo: '/images/courses/intro-applied-structural-drying.webp',
     Vignette: LedgerVignette,
   },
   {
     title: 'Share credentials',
     text: 'Use certificates and verification pages for employers, clients, or renewal.',
-    photo: '/images/courses/intro-water-damage-restoration.webp',
     Vignette: CredentialVignette,
   },
 ] as const;
@@ -216,15 +211,15 @@ export function HomeHowItWorksSection() {
         </div>
 
         <ol className="mt-14 space-y-6 md:mt-20">
-          {STEPS.map(({ title, text, photo, Vignette }, i) => (
+          {STEPS.map(({ title, text, Vignette }, i) => (
             <li
               key={title}
-              className="stack-card overflow-hidden rounded-[2rem] bg-[#071426] text-white md:rounded-[2.5rem] lg:grid lg:min-h-[30rem] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]"
+              className="stack-card overflow-hidden rounded-[2rem] bg-[#e6f0fb] text-slate-950 md:rounded-[2.5rem] lg:grid lg:min-h-[26rem] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]"
               style={{ '--i': i } as React.CSSProperties}
             >
               <div className="flex flex-col justify-between gap-10 p-8 md:p-12">
                 <span
-                  className="font-[family-name:var(--font-display)] text-6xl font-semibold text-[#ffb224] tabular-nums md:text-7xl"
+                  className="font-[family-name:var(--font-display)] text-6xl font-semibold text-[#146fc2] tabular-nums md:text-7xl"
                   aria-hidden
                 >
                   {i + 1}
@@ -234,26 +229,16 @@ export function HomeHowItWorksSection() {
                     <span className="sr-only">Step {i + 1}. </span>
                     {title}
                   </h3>
-                  <p className="mt-4 max-w-md text-base leading-relaxed text-[#c6d5e6] md:text-lg">
+                  <p className="mt-4 max-w-md text-base leading-relaxed text-slate-700 md:text-lg">
                     {text}
                   </p>
                 </div>
               </div>
               <div
-                className="relative flex min-h-[25rem] items-center justify-center p-6"
+                className={`flex min-h-[22rem] items-center justify-center p-6 ${i % 2 === 0 ? 'bg-[#146fc2]' : 'bg-[#071426]'}`}
                 aria-hidden
               >
-                <Image
-                  src={photo}
-                  alt=""
-                  fill
-                  sizes="(min-width: 1024px) 52vw, 94vw"
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-[#071426]/35" />
-                <div className="relative">
-                  <Vignette />
-                </div>
+                <Vignette />
               </div>
             </li>
           ))}

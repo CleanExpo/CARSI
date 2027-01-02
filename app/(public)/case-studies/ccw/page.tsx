@@ -262,7 +262,7 @@ export default function CcwCaseStudyPage() {
           className={`flex flex-col items-start gap-6 p-8 sm:p-10 ${marketingPanel}`}
           style={{
             backgroundImage:
-              'linear-gradient(135deg, rgba(36,144,237,0.08) 0%, transparent 55%), linear-gradient(225deg, rgba(237,157,36,0.06) 0%, transparent 50%)',
+              'linear-gradient(135deg, rgba(36,144,237,0.08) 0%, transparent 55%), linear-gradient(225deg, rgba(36,144,237,0.06) 0%, transparent 50%)',
           }}
         >
           <div className={marketingIconWrap}>

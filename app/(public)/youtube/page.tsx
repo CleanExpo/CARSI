@@ -156,7 +156,7 @@ function ChannelCard({ channel }: { channel: YouTubeChannel }) {
               </span>
             )}
             {channel.featured && !isCarsi && (
-              <span className="inline-flex items-center rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-700 dark:bg-[rgba(234,179,8,0.15)] dark:text-yellow-400">
+              <span className="inline-flex items-center rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-700 dark:bg-[rgba(234,179,8,0.15)] dark:text-blue-300">
                 Featured
               </span>
             )}

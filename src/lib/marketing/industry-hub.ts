@@ -110,7 +110,7 @@ export const industryHubCards: IndustryHubCard[] = [
     label: 'Mining & Resources',
     description: 'Mine camps, remote facilities',
     Icon: Pickaxe,
-    color: '#ed9d24',
+    color: '#2490ed',
     areas: ['Water damage', 'Structural drying', 'Mould'],
   },
   {
@@ -134,7 +134,7 @@ export const industryHubCards: IndustryHubCard[] = [
     label: 'Construction',
     description: 'Builders, construction sites',
     Icon: HardHat,
-    color: '#ff9800',
+    color: '#2490ed',
     areas: ['Water damage', 'Structural drying'],
   },
   {
@@ -174,7 +174,7 @@ export const industryHubCards: IndustryHubCard[] = [
     label: 'Real Estate & Property Sales',
     description: 'Real estate agents, conveyancers',
     Icon: Home,
-    color: '#ff7043',
+    color: '#2490ed',
     areas: ['Water damage', 'Structural drying', 'Mould'],
   },
   {

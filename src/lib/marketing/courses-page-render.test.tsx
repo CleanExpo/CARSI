@@ -211,8 +211,9 @@ const REVIEWED_SOURCE_SHA256: Record<string, string> = {
   // Layout only: no visible text, and no IICRC, CEC or credential sentence, was added or edited.
   // Layout re-pin (page redesign): new hero, topic tiles and section order.
   // No IICRC, CEC or credential sentence was added, removed or reworded; the reviewed sentences only moved.
+  // Colour re-pin: amber and orange accents became brand blue. No copy changed.
   'app/(public)/courses/page.tsx':
-    '916065433d671a3f946196a57f52c0e8713c64b125db21504bfa3c60784a0475',
+    '8f7a11f0e9a004abf0f38f0ab1d1ad5ed70ae0ab1998dd03009d8ccd3a04e05a',
   // BACKLOG #22 re-pin: adds the <CourseReferences> block only (import + one element). It adds no
   // IICRC, CEC, certification, accreditation or approval sentence: IICRC-naming sources are held
   // back from that block (src/lib/seo/course-references.ts NAMES_IICRC_RE) pending GP-639 review.
@@ -245,10 +246,12 @@ const REVIEWED_SOURCE_SHA256: Record<string, string> = {
   // Layout re-pin (page redesign): adds the 'photo' card variant and filter panel.
   // No IICRC, CEC or credential sentence was added, removed or reworded; the other variants are unchanged.
   // Also picks each card's stand-in photo so close cards differ. Images only, no copy.
+  // Colour re-pin: amber and orange accents became brand blue. No copy changed.
   'src/components/lms/CourseGrid.tsx':
-    '5924f71b43142384c9fdad8a3ce0740abbf9c99eff0e82938c7cc46ec3b57cd4',
+    '6dd994999f43e070d2c39cbcda19eb53ad36e8d60bf2089387cc8162e77c847e',
+  // Colour re-pin: amber and orange accents became brand blue. No copy changed.
   'src/components/lms/CourseSearchBar.tsx':
-    'f6e00b2daabe277f1d7c887b1f5357b01ec994cf7d870f489a810b51e16f8e52',
+    '0d0a3f5581541397bcd04d4db2e7e7af8046ed26609beea37ca38bb88b0bd34d',
   'src/lib/catalogue/discipline-param.ts':
     '1ec7861a70eaac64936bf93025a19a1ee38468c12d0545f8c317b5d33e26641e',
   'src/lib/cec-display.ts': '9b20d308d90bee310749664428d58fd21afc76d004e92108d3c68eba8a497ddc',

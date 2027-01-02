@@ -225,8 +225,8 @@ export function CourseSearchBar({
                         <span
                           className="rounded-sm px-2 py-0.5 text-xs font-medium"
                           style={{
-                            background: 'rgba(237,157,36,0.15)',
-                            color: '#ed9d24',
+                            background: 'rgba(36,144,237,0.15)',
+                            color: '#2490ed',
                           }}
                         >
                           Onboarding

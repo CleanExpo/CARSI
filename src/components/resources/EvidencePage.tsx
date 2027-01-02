@@ -22,7 +22,7 @@ export function EvidencePage({
     <article className="bg-white">
       <header className="bg-[#071426] text-white">
         <div className={`${PUBLIC_SHELL_INNER_CLASS} pt-14 pb-14 md:pt-20 md:pb-20`}>
-          <p className="text-sm font-semibold text-[#ffcf70]">{eyebrow}</p>
+          <p className="text-sm font-semibold text-[#7cc4ff]">{eyebrow}</p>
           <h1 className="mt-4 max-w-4xl font-[family-name:var(--font-display)] text-[2.5rem] leading-[1.02] font-semibold tracking-[-0.035em] text-balance md:text-[4.2rem]">
             {title}
           </h1>

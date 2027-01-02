@@ -124,7 +124,7 @@ const whyCards = [
     title: 'Mould and indoor air quality',
     description:
       'Immunocompromised patients raise the stakes on containment and handover. Train on airborne spread, monitoring and clean-air close-out.',
-    color: '#ed9d24',
+    color: '#2490ed',
   },
 ];
 

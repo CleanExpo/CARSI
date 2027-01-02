@@ -26,7 +26,7 @@ export function CourseTopicTiles({ courses }: { courses: CourseListItem[] }) {
           >
             <Link
               href={`/courses?discipline=${disciplineTabToParam(topic.tab)}#catalogue`}
-              className="group absolute inset-0 rounded-3xl text-white focus-visible:ring-4 focus-visible:ring-[#ffb224] focus-visible:outline-none focus-visible:ring-inset"
+              className="group absolute inset-0 rounded-3xl text-white focus-visible:ring-4 focus-visible:ring-[#7cc4ff] focus-visible:outline-none focus-visible:ring-inset"
             >
               <Image
                 src={topic.photo}
@@ -52,7 +52,7 @@ export function CourseTopicTiles({ courses }: { courses: CourseListItem[] }) {
                   ) : null}
                 </span>
                 <ArrowUpRight
-                  className="hidden h-6 w-6 shrink-0 transition group-hover:text-[#ffb224] sm:block"
+                  className="hidden h-6 w-6 shrink-0 transition group-hover:text-[#7cc4ff] sm:block"
                   aria-hidden
                 />
               </span>

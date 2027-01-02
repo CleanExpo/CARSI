@@ -88,7 +88,7 @@ const whyCards = [
     title: 'Fire Suppression Recovery',
     description:
       "Post-suppression cleanup requires specialist knowledge. CARSI's fire and smoke restoration training covers residue removal, air quality restoration, and equipment assessment after clean agent or water mist activation.",
-    color: '#ed9d24',
+    color: '#2490ed',
   },
 ];
 

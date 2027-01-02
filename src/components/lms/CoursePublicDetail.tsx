@@ -155,7 +155,7 @@ export function CoursePublicDetail({
                 {course.title}
               </h1>
               {designation ? (
-                <p className="mt-3 text-sm font-semibold text-[#a85500]">
+                <p className="mt-3 text-sm font-semibold text-[#146fc2]">
                   Earns the {designation.name}
                 </p>
               ) : null}

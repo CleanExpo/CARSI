@@ -44,7 +44,7 @@ export function CoursePhotoCard({
         <CoursePhoto course={course} fallback={photo} eager={eager} />
         <span
           className={`absolute top-4 left-4 rounded-full px-3.5 py-1.5 text-sm font-semibold tabular-nums ${
-            isFree ? 'bg-[#ffb224] text-[#071426]' : 'bg-white text-slate-950'
+            isFree ? 'bg-[#146fc2] text-white' : 'bg-white text-slate-950'
           }`}
         >
           {isFree ? 'Free' : `$${price.toFixed(0)}`}

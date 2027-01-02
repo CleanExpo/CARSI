@@ -95,7 +95,7 @@ export default function FreeResourcesPage() {
           <div className="mt-12 grid gap-4 md:mt-16 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-5">
             <Link
               href={EVIDENCE_CHECKLIST_PATH}
-              className="group relative flex min-h-[20rem] items-end overflow-hidden rounded-[2rem] focus-visible:ring-4 focus-visible:ring-[#ffb224] focus-visible:outline-none md:min-h-[26rem]"
+              className="group relative flex min-h-[20rem] items-end overflow-hidden rounded-[2rem] focus-visible:ring-4 focus-visible:ring-[#7cc4ff] focus-visible:outline-none md:min-h-[26rem]"
             >
               <Image
                 src="/images/courses/risk-assessment.webp"
@@ -109,13 +109,13 @@ export default function FreeResourcesPage() {
               <span className="absolute inset-0 bg-gradient-to-t from-[#071426] via-[#071426]/55 to-transparent" />
               <span className="relative flex w-full items-end justify-between gap-6 p-7 md:p-10">
                 <span>
-                  <span className="text-sm font-semibold text-[#ffcf70]">From CARSI</span>
+                  <span className="text-sm font-semibold text-[#7cc4ff]">From CARSI</span>
                   <span className="mt-2 block max-w-lg font-[family-name:var(--font-display)] text-3xl leading-[1.08] font-semibold tracking-[-0.02em] text-balance md:text-[2.75rem]">
                     A free one-page evidence checklist for restoration jobs
                   </span>
                 </span>
                 <ArrowUpRight
-                  className="h-8 w-8 shrink-0 transition group-hover:text-[#ffb224]"
+                  className="h-8 w-8 shrink-0 transition group-hover:text-[#7cc4ff]"
                   aria-hidden
                 />
               </span>
@@ -125,10 +125,10 @@ export default function FreeResourcesPage() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="group flex flex-col justify-between gap-8 rounded-[2rem] bg-[#12263f] p-7 transition-colors hover:bg-[#1a3557] focus-visible:ring-4 focus-visible:ring-[#ffb224] focus-visible:outline-none md:p-8"
+                  className="group flex flex-col justify-between gap-8 rounded-[2rem] bg-[#12263f] p-7 transition-colors hover:bg-[#1a3557] focus-visible:ring-4 focus-visible:ring-[#7cc4ff] focus-visible:outline-none md:p-8"
                 >
                   <ArrowUpRight
-                    className="h-7 w-7 self-end transition group-hover:text-[#ffb224]"
+                    className="h-7 w-7 self-end transition group-hover:text-[#7cc4ff]"
                     aria-hidden
                   />
                   <span>
@@ -173,7 +173,6 @@ export default function FreeResourcesPage() {
       <HomeFinalCtaSection
         title="Read the guide, then train for the job"
         body="The guides explain the building. CARSI courses teach the work, online and around your roster."
-        scene="cec-courses"
         primary={{ label: 'Browse the catalogue', href: '/courses' }}
         secondary={{ label: 'Find my pathway', href: '/pathways' }}
       />

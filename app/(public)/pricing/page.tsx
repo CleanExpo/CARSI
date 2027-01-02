@@ -106,7 +106,7 @@ export default async function PricingPage() {
                   ? 'Buy any course individually or unlock 100% access with yearly membership. Team seats are sold per course.'
                   : 'Buy any course individually. Free courses and resources — no card required. Team seats are sold per course. Yearly membership is coming soon.'}
             </p>
-            <p className="mt-4 max-w-2xl rounded-lg border border-[#f2cf8f] bg-[#fff8ed] px-4 py-3 text-sm leading-relaxed text-[#7a3500]">
+            <p className="mt-4 max-w-2xl rounded-lg border border-[#b8dbfb] bg-[#eef7ff] px-4 py-3 text-sm leading-relaxed text-[#146fc2]">
               CARSI courses carry CARSI Southern Hemisphere Restoration Designations. CARSI does not
               deliver IICRC certification. IICRC certifications are obtained through schools and
               examinations approved by the IICRC.
@@ -118,10 +118,10 @@ export default async function PricingPage() {
         <div className="mx-auto max-w-6xl px-4 pt-14 md:pt-20">
                     <section
             aria-label="Course guidance"
-            className="mb-10 grid gap-5 rounded-xl border border-[#f2cf8f] bg-[#fff8ed] p-6 shadow-sm md:grid-cols-[1fr_auto] md:items-center"
+            className="mb-10 grid gap-5 rounded-xl border border-[#b8dbfb] bg-[#eef7ff] p-6 shadow-sm md:grid-cols-[1fr_auto] md:items-center"
           >
             <div>
-              <p className="mb-2 text-[11px] font-semibold tracking-[0.18em] text-[#7a3500] uppercase">
+              <p className="mb-2 text-[11px] font-semibold tracking-[0.18em] text-[#146fc2] uppercase">
                 Not sure what to buy or learn first?
               </p>
               <h2 className="text-xl font-semibold text-slate-950">
@@ -132,14 +132,14 @@ export default async function PricingPage() {
                 multiple disciplines, or planning beginner through advanced study over time.{' '}
                 <Link
                   href="/restoration-training-cost-australia"
-                  className="font-medium text-[#7a3500] underline underline-offset-2 hover:text-[#5e2900]"
+                  className="font-medium text-[#146fc2] underline underline-offset-2 hover:text-[#0f5fa8]"
                 >
                   What training costs in Australia
                 </Link>{' '}
                 (certification versus continuing education) is a separate page.{' '}
                 <Link
                   href="/pathway"
-                  className="font-medium text-[#7a3500] underline underline-offset-2 hover:text-[#5e2900]"
+                  className="font-medium text-[#146fc2] underline underline-offset-2 hover:text-[#0f5fa8]"
                 >
                   Plan training for your role and compare annual costs
                 </Link>
@@ -147,7 +147,7 @@ export default async function PricingPage() {
             </div>
             <Link
               href="/pathways"
-              className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#9a4a00] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#7a3500]"
+              className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#146fc2] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0f5fa8]"
             >
               Find my pathway
             </Link>

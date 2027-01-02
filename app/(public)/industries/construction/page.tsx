@@ -28,11 +28,11 @@ export const metadata: Metadata = {
 // Page Configuration
 // ---------------------------------------------------------------------------
 
-const ACCENT_COLOR = '#ff9800';
+const ACCENT_COLOR = '#2490ed';
 
 const disciplines = [
-  { code: 'WRT', label: 'Water damage', color: '#ff9800' },
-  { code: 'ASD', label: 'Structural drying', color: '#f57c00' },
+  { code: 'WRT', label: 'Water damage', color: '#2490ed' },
+  { code: 'ASD', label: 'Structural drying', color: '#146fc2' },
   { code: 'AMRT', label: 'Mould remediation', color: '#e65100' },
 ];
 
@@ -48,20 +48,20 @@ const whyCards = [
     title: 'NCC Compliance',
     description:
       'Training supports National Construction Code obligations for moisture and mould management. Satisfy WHS Act requirements for hazard identification.',
-    color: '#ff9800',
+    color: '#2490ed',
   },
   {
     icon: Droplets,
     title: 'Moisture and Mould Control',
     description: 'Training covers moisture management and mould control during construction.',
-    color: '#f57c00',
+    color: '#146fc2',
   },
   {
     icon: HardHat,
     title: 'Verifiable Records',
     description:
       'Every completed course issues a verifiable CARSI credential. Builders set their own panel requirements, so check what each one asks for.',
-    color: '#ed9d24',
+    color: '#2490ed',
   },
 ];
 

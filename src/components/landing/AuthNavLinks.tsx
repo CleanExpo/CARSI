@@ -69,9 +69,7 @@ export function AuthNavLinks({
         className="mt-4 space-y-2 border-t pt-4"
         style={{ borderColor: 'rgba(15, 23, 42, 0.1)' }}
       >
-        <div
-          className="rounded-md px-4 py-2 text-center text-sm font-medium text-slate-700"
-        >
+        <div className="rounded-md px-4 py-2 text-center text-sm font-medium text-slate-700">
           {label}
         </div>
         <Link
@@ -91,7 +89,7 @@ export function AuthNavLinks({
             void signOut();
             onNavigate?.();
           }}
-          className="w-full min-h-11 rounded-md px-4 py-3 text-center text-base font-semibold text-slate-700 transition-colors duration-150 hover:bg-slate-100"
+          className="min-h-11 w-full rounded-md px-4 py-3 text-center text-base font-semibold text-slate-700 transition-colors duration-150 hover:bg-slate-100"
           style={{
             background: '#f8fafc',
             border: '1px solid rgba(15, 23, 42, 0.12)',
@@ -112,8 +110,8 @@ export function AuthNavLinks({
         <Link
           href="/courses"
           onClick={() => onNavigate?.()}
-          className="rounded-md px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:ring-[#ed9d24]/45 focus-visible:outline-none"
-          style={{ background: '#9a4a00' }}
+          className="rounded-md px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:ring-[#2490ed]/45 focus-visible:outline-none"
+          style={{ background: '#146fc2' }}
         >
           Get started
         </Link>
@@ -122,10 +120,7 @@ export function AuthNavLinks({
   }
 
   return (
-    <div
-      className="mt-4 space-y-2 border-t pt-4"
-      style={{ borderColor: 'rgba(15, 23, 42, 0.1)' }}
-    >
+    <div className="mt-4 space-y-2 border-t pt-4" style={{ borderColor: 'rgba(15, 23, 42, 0.1)' }}>
       <Link
         href="/login"
         onClick={() => onNavigate?.()}
@@ -141,7 +136,7 @@ export function AuthNavLinks({
         href="/courses"
         onClick={() => onNavigate?.()}
         className="block min-h-11 rounded-md px-4 py-3 text-center text-base font-semibold text-white transition-opacity duration-150 hover:opacity-90"
-        style={{ background: '#9a4a00' }}
+        style={{ background: '#146fc2' }}
       >
         Get started
       </Link>

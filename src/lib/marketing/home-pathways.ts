@@ -24,8 +24,8 @@ export const homePathwayItems: HomePathwayItem[] = [
     detail: '8 sub-pillars: equipment, chemistry, quoting and trust',
     cta: 'Explore pathway',
     icon: Compass,
-    accentClass: 'text-[#9a4a00] dark:text-[#f2b14f]',
-    borderHoverClass: 'hover:border-[#ed9d24]/40',
+    accentClass: 'text-[#146fc2] dark:text-[#7cc4ff]',
+    borderHoverClass: 'hover:border-[#2490ed]/40',
   },
   {
     href: `${ccwRoadshowPath}#booking`,

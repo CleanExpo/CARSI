@@ -151,7 +151,7 @@ function JobCard({ job }: { job: JobSummary }) {
           <p className="mt-0.5 truncate text-sm text-slate-500">{job.company_name}</p>
         </div>
         {job.featured && (
-          <span className="inline-flex flex-shrink-0 items-center rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-700 dark:bg-[rgba(251,191,36,0.12)] dark:text-[#fbbf24]">
+          <span className="inline-flex flex-shrink-0 items-center rounded-full bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-700 dark:bg-[rgba(251,191,36,0.12)] dark:text-[#fbbf24]">
             Featured
           </span>
         )}

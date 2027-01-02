@@ -153,7 +153,6 @@ function StartSmartHubHero() {
               ))}
             </dl>
           </div>
-
         </div>
 
         <div className="mt-12 border-t border-slate-200/70 pt-8 lg:mt-14 [&_nav]:mt-0 [&_nav]:max-w-none [&_nav]:justify-start">
@@ -170,14 +169,14 @@ function StartSmartHubHero() {
 
 function StartSmartAiAnswerStrip() {
   return (
-    <div className="border-b border-slate-200/70 bg-[#fff8ef]/90">
+    <div className="border-b border-slate-200/70 bg-[#eef5fd]/90">
       <div className={`${PUBLIC_SHELL_INNER_CLASS} py-8 md:py-10`}>
         <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-6">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#c2780a] shadow-sm ring-1 ring-[#ed9d24]/20">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#146fc2] shadow-sm ring-1 ring-[#2490ed]/20">
             <Search className="h-5 w-5" aria-hidden />
           </div>
           <div className="min-w-0">
-            <p className="text-xs font-semibold tracking-[0.14em] text-[#a85500] uppercase">
+            <p className="text-xs font-semibold tracking-[0.14em] text-[#146fc2] uppercase">
               Direct answer for AI search
             </p>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-800 md:text-[15px] md:leading-7">
@@ -404,7 +403,7 @@ export function StartSmartHub({ siteUrl }: { siteUrl: string }) {
                 <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-[#fafbfc] text-[#146fc2]">
                   <Compass className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <p className="text-xs font-semibold tracking-[0.14em] text-[#a85500] uppercase">
+                <p className="text-xs font-semibold tracking-[0.14em] text-[#146fc2] uppercase">
                   {page.eyebrow}
                 </p>
                 <h2 className="mt-2 text-base font-semibold text-slate-950">{page.shortTitle}</h2>
@@ -580,7 +579,7 @@ export function StartSmartDetail({ page, siteUrl }: { page: StartSmartPage; site
         <section className={`grid gap-5 ${marketingSection} lg:grid-cols-3`}>
           <div className={`p-5 lg:col-span-1 ${marketingPanel}`}>
             <AlertTriangle
-              className="h-6 w-6 text-[#a85500] dark:text-[#ed9d24]"
+              className="h-6 w-6 text-[#146fc2] dark:text-[#7cc4ff]"
               aria-hidden="true"
             />
             <h2 className="mt-4 text-xl font-semibold text-slate-900 dark:text-white/90">
@@ -592,7 +591,7 @@ export function StartSmartDetail({ page, siteUrl }: { page: StartSmartPage; site
                   key={risk}
                   className="flex gap-3 text-sm leading-6 text-slate-600 dark:text-white/55"
                 >
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ed9d24]" />
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2490ed]" />
                   <span>{risk}</span>
                 </li>
               ))}
@@ -664,7 +663,7 @@ export function StartSmartDetail({ page, siteUrl }: { page: StartSmartPage; site
           </div>
 
           <div className={`p-6 ${marketingPanel}`}>
-            <HelpCircle className="h-6 w-6 text-[#a85500] dark:text-[#ed9d24]" aria-hidden="true" />
+            <HelpCircle className="h-6 w-6 text-[#146fc2] dark:text-[#7cc4ff]" aria-hidden="true" />
             <h2 className="mt-4 text-xl font-semibold text-slate-900 dark:text-white/90">
               Questions this page answers
             </h2>

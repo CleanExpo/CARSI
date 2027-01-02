@@ -88,7 +88,7 @@ const whyCards = [
     title: 'Odour & Surface Control',
     description:
       'Organic odours and surface contamination in processing areas require specialist remediation. CARSI training covers odour control and carpet cleaning.',
-    color: '#ed9d24',
+    color: '#2490ed',
   },
 ];
 

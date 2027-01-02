@@ -135,7 +135,7 @@ export function GuestEnrolForm({
         window.location.origin,
         slug,
         undefined,
-        purchaseMode === 'team' ? { teamSeats } : undefined,
+        purchaseMode === 'team' ? { teamSeats } : undefined
       );
       // GP-783: a repeat of this purchase sends the same key, so it reuses the first Stripe session.
       const surveyField = purchaseSurveyCheckoutFieldFor(
@@ -184,10 +184,7 @@ export function GuestEnrolForm({
           purchase_mode: purchaseMode,
           value_aud: purchaseMode === 'team' ? priceAud * teamSeats : priceAud,
         });
-        sessionStorage.setItem(
-          'carsi_guest_checkout',
-          JSON.stringify({ email, fullName, slug }),
-        );
+        sessionStorage.setItem('carsi_guest_checkout', JSON.stringify({ email, fullName, slug }));
         window.location.href = data.checkout_url;
         return;
       }
@@ -280,7 +277,7 @@ export function GuestEnrolForm({
       <Button
         type="submit"
         disabled={loading}
-        className="w-full rounded-sm border border-[#ed9d24]/70 bg-[#ed9d24] font-semibold text-[#111111]"
+        className="w-full rounded-sm border border-[#146fc2] bg-[#146fc2] font-semibold text-[#ffffff]"
         size="lg"
       >
         {loading

@@ -91,7 +91,7 @@ const whyCards = [
     title: 'Team Development',
     description:
       'Build a skilled workforce with verifiable credentials. Track team CEC progress and maintain certification status across your organisation.',
-    color: '#ed9d24',
+    color: '#2490ed',
   },
 ];
 

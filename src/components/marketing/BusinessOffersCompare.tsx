@@ -2,7 +2,11 @@ import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
 import type { BusinessOffer, BusinessOfferId } from '@/lib/marketing/business-offers';
-import { marketingPanel, marketingTextMuted, marketingTextStrong } from '@/lib/marketing/marketing-ui';
+import {
+  marketingPanel,
+  marketingTextMuted,
+  marketingTextStrong,
+} from '@/lib/marketing/marketing-ui';
 
 /**
  * "Which one is right for you?" — the three CARSI business offers side by side, shown on each of
@@ -47,9 +51,11 @@ export function BusinessOffersCompare({
                   You are here
                 </p>
               ) : null}
-              <h3 className={`mt-1 text-base font-semibold ${marketingTextStrong}`}>{offer.name}</h3>
+              <h3 className={`mt-1 text-base font-semibold ${marketingTextStrong}`}>
+                {offer.name}
+              </h3>
               <p className={`mt-3 text-lg font-bold ${marketingTextStrong}`}>{offer.priceLabel}</p>
-              <p className="mt-1 text-sm font-medium text-[#a85500]">{offer.cadence}</p>
+              <p className="mt-1 text-sm font-medium text-[#146fc2]">{offer.cadence}</p>
               <dl className={`mt-4 space-y-2 text-sm leading-relaxed ${marketingTextMuted}`}>
                 <div>
                   <dt className="sr-only">Format</dt>

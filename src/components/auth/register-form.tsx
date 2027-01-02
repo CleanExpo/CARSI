@@ -117,7 +117,14 @@ export function RegisterForm() {
           const surveyField = purchaseSurveyCheckoutFieldFor(`${slug}:self:1`);
           const checkout = await apiClient.post<{ enrolled?: boolean; checkout_url?: string }>(
             '/api/lms/checkout',
-            { slug, success_url, cancel_url, customer_email: values.email, ...surveyField, ...analyticsConsentCheckoutField() }
+            {
+              slug,
+              success_url,
+              cancel_url,
+              customer_email: values.email,
+              ...surveyField,
+              ...analyticsConsentCheckoutField(),
+            }
           );
           const checkoutUrl = checkout.checkout_url;
           if (checkoutUrl) {
@@ -138,13 +145,14 @@ export function RegisterForm() {
             try {
               learnUrl = await confirmFreeEnrolment(slug);
             } catch {
-              const message = 'Account created, but enrolment did not finish. Press Enrol to try again.';
+              const message =
+                'Account created, but enrolment did not finish. Press Enrol to try again.';
               setError(message);
               toast({ title: message, variant: 'destructive' });
               window.setTimeout(() => {
                 window.location.href = new URL(
                   `/courses/${encodeURIComponent(slug)}`,
-                  window.location.origin,
+                  window.location.origin
                 ).href;
               }, 1500);
               return;
@@ -157,12 +165,9 @@ export function RegisterForm() {
           }
         } catch (checkoutErr) {
           if (checkoutErr instanceof ApiClientError && checkoutErr.status === 503) {
-            setError(
-              'Account created, but payments need STRIPE_SECRET_KEY.'
-            );
+            setError('Account created, but payments need STRIPE_SECRET_KEY.');
             toast({
-              title:
-                'Account created, but payments need STRIPE_SECRET_KEY.',
+              title: 'Account created, but payments need STRIPE_SECRET_KEY.',
               variant: 'destructive',
             });
           } else if (checkoutErr instanceof ApiClientError && checkoutErr.status === 404) {
@@ -297,7 +302,7 @@ export function RegisterForm() {
           type="submit"
           disabled={isLoading}
           className="min-h-12 w-full rounded-lg py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50"
-          style={{ background: '#9a4a00' }}
+          style={{ background: '#146fc2' }}
         >
           {isLoading ? 'Creating account...' : 'Create account'}
         </button>

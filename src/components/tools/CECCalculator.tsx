@@ -338,7 +338,7 @@ export function CECCalculator() {
                   IICRC certification is obtained only through IICRC-approved schools and
                   examinations; CARSI does not deliver it. CARSI courses build the underlying
                   knowledge. Once certified, the IICRC requires{' '}
-                  <strong style={{ color: '#ed9d24' }}>14 CECs</strong> every four years, or every
+                  <strong style={{ color: '#146fc2' }}>14 CECs</strong> every four years, or every
                   two years for Master and Inspector certifications.
                 </p>
               </div>
@@ -421,9 +421,9 @@ export function CECCalculator() {
                 </div>
                 <div
                   className="rounded-lg p-3 text-center"
-                  style={{ background: 'rgba(237,157,36,0.08)' }}
+                  style={{ background: 'rgba(36,144,237,0.08)' }}
                 >
-                  <p className="text-lg font-bold" style={{ color: '#ed9d24' }}>
+                  <p className="text-lg font-bold" style={{ color: '#146fc2' }}>
                     {result.coursesNeeded}
                   </p>
                   <p className="text-xs text-slate-600">

@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 
-import { BUTTON_AMBER, BUTTON_OUTLINE } from '@/components/marketing/buttons';
+import { BUTTON_BLUE, BUTTON_OUTLINE } from '@/components/marketing/buttons';
 import { customerJourneyLoopStages, pathwayAdvisorOptions } from '@/lib/customer-journey-loop';
 import { IICRC_DISCIPLINE_SHORT } from '@/lib/iicrc-discipline-display';
 
@@ -70,7 +70,7 @@ export function PathwayAdvisor() {
               onClick={() => setSelectedId(option.id)}
               aria-pressed={active}
               className={`flex min-h-16 flex-1 items-center justify-between gap-4 border-b border-white/20 py-3 text-left transition-colors first:border-t focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none ${
-                active ? 'text-[#ffb224]' : 'text-white hover:text-[#ffcf70]'
+                active ? 'text-[#7cc4ff]' : 'text-white hover:text-[#7cc4ff]'
               }`}
             >
               <span>
@@ -139,7 +139,7 @@ export function PathwayAdvisor() {
             {subjects.join(', ')}
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Link href={selected.primaryHref} className={BUTTON_AMBER}>
+            <Link href={selected.primaryHref} className={BUTTON_BLUE}>
               {selected.primaryLabel}
               <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>

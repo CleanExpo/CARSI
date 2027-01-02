@@ -114,7 +114,7 @@ export function HomeGrowthSection({ stops }: { stops: RoadshowStop[] }) {
       {/* Dual-tone stage: blue for online study, warm amber for in person */}
       <div className="pointer-events-none absolute inset-0" aria-hidden>
         <div className="absolute top-[-12%] left-[-8%] h-[32rem] w-[32rem] rounded-full bg-[radial-gradient(closest-side,rgba(36,144,237,0.10),transparent_70%)] blur-2xl" />
-        <div className="absolute right-[-10%] bottom-[-16%] h-[32rem] w-[32rem] rounded-full bg-[radial-gradient(closest-side,rgba(237,157,36,0.10),transparent_70%)] blur-2xl" />
+        <div className="absolute right-[-10%] bottom-[-16%] h-[32rem] w-[32rem] rounded-full bg-[radial-gradient(closest-side,rgba(36,144,237,0.10),transparent_70%)] blur-2xl" />
         <div className="absolute inset-0 [mask-image:radial-gradient(ellipse_55%_50%_at_38%_60%,black,transparent)] opacity-40">
           <div
             className="h-full w-full"
@@ -156,7 +156,7 @@ export function HomeGrowthSection({ stops }: { stops: RoadshowStop[] }) {
             transition={LANDING_SPRING_HEAVY}
           >
             <div
-              className="pointer-events-none absolute -inset-8 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(237,157,36,0.12),transparent_65%)] blur-2xl"
+              className="pointer-events-none absolute -inset-8 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(36,144,237,0.12),transparent_65%)] blur-2xl"
               aria-hidden
             />
 
@@ -170,7 +170,7 @@ export function HomeGrowthSection({ stops }: { stops: RoadshowStop[] }) {
                       <span className="font-normal text-slate-400">×</span> CCW
                     </span>
                   </div>
-                  <span className="rounded-full border border-[#ed9d24]/35 bg-[#fff8ef] px-2.5 py-1 text-[9px] font-semibold tracking-[0.14em] text-[#a85500] uppercase">
+                  <span className="rounded-full border border-[#2490ed]/35 bg-[#eef5fd] px-2.5 py-1 text-[9px] font-semibold tracking-[0.14em] text-[#146fc2] uppercase">
                     Live event
                   </span>
                 </div>
@@ -185,7 +185,7 @@ export function HomeGrowthSection({ stops }: { stops: RoadshowStop[] }) {
                 <div className="mt-5 space-y-2.5">
                   {visibleStops.length === 0 ? (
                     <p className="flex items-center gap-1.5 text-[13px] text-slate-500">
-                      <CalendarDays className="h-3.5 w-3.5 text-[#ed9d24]" aria-hidden />
+                      <CalendarDays className="h-3.5 w-3.5 text-[#2490ed]" aria-hidden />
                       {NO_UPCOMING_STOPS_COPY}
                     </p>
                   ) : (
@@ -203,7 +203,7 @@ export function HomeGrowthSection({ stops }: { stops: RoadshowStop[] }) {
                           aria-hidden
                         />
                         <span className="flex items-center gap-1.5 text-slate-500 tabular-nums">
-                          <CalendarDays className="h-3.5 w-3.5 text-[#ed9d24]" aria-hidden />
+                          <CalendarDays className="h-3.5 w-3.5 text-[#2490ed]" aria-hidden />
                           {formatStopDates(stop)}
                         </span>
                       </div>
@@ -284,7 +284,7 @@ export function HomeGrowthSection({ stops }: { stops: RoadshowStop[] }) {
               viewport={LANDING_VIEWPORT}
               transition={{ type: 'spring', stiffness: 220, damping: 15, delay: 0.7 }}
             >
-              <span className="inline-block rounded-md border-2 border-[#ed9d24]/55 bg-white/70 px-2.5 py-1 text-[10px] font-semibold tracking-[0.22em] text-[#c97b0a] uppercase shadow-[0_14px_28px_-16px_rgba(237,157,36,0.55)] backdrop-blur-sm">
+              <span className="inline-block rounded-md border-2 border-[#2490ed]/55 bg-white/70 px-2.5 py-1 text-[10px] font-semibold tracking-[0.22em] text-[#c97b0a] uppercase shadow-[0_14px_28px_-16px_rgba(36,144,237,0.55)] backdrop-blur-sm">
                 In person
               </span>
             </motion.div>
@@ -352,21 +352,21 @@ export function HomeGrowthSection({ stops }: { stops: RoadshowStop[] }) {
             >
               <Link
                 href={ccwWorkshopHref}
-                className="group mt-7 inline-flex max-w-full items-center gap-3.5 rounded-xl border border-dashed border-[#ed9d24]/50 bg-[#fff8ef] py-3 pr-4 pl-3.5 transition hover:border-[#ed9d24]/80 hover:bg-[#fff3e0] focus-visible:ring-2 focus-visible:ring-[#ed9d24]/45 focus-visible:outline-none"
+                className="group mt-7 inline-flex max-w-full items-center gap-3.5 rounded-xl border border-dashed border-[#2490ed]/50 bg-[#eef5fd] py-3 pr-4 pl-3.5 transition hover:border-[#2490ed]/80 hover:bg-[#fff3e0] focus-visible:ring-2 focus-visible:ring-[#2490ed]/45 focus-visible:outline-none"
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#ed9d24] to-[#c97b0a] text-white shadow-[0_10px_20px_-10px_rgba(237,157,36,0.7)]">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#2490ed] to-[#146fc2] text-white shadow-[0_10px_20px_-10px_rgba(36,144,237,0.7)]">
                   <Flag className="h-4 w-4" aria-hidden />
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-[9px] font-semibold tracking-[0.16em] text-[#a85500]/80 uppercase">
+                  <span className="block text-[9px] font-semibold tracking-[0.16em] text-[#146fc2]/80 uppercase">
                     Also on the circuit
                   </span>
-                  <span className="block truncate text-sm font-semibold text-slate-900 transition group-hover:text-[#a85500]">
+                  <span className="block truncate text-sm font-semibold text-slate-900 transition group-hover:text-[#146fc2]">
                     2-Day Carpet Cleaning Workshop
                   </span>
                 </span>
                 <ArrowRight
-                  className="h-4 w-4 shrink-0 text-[#a85500] transition group-hover:translate-x-0.5"
+                  className="h-4 w-4 shrink-0 text-[#146fc2] transition group-hover:translate-x-0.5"
                   aria-hidden
                 />
               </Link>

@@ -15,7 +15,7 @@ import { BundlePricingCard } from '@/components/lms/BundlePricingCard';
 import { CourseGrid } from '@/components/lms/CourseGrid';
 import { CourseTopicTiles } from '@/components/lms/CourseTopicTiles';
 import { IICRCDisciplineMap } from '@/components/lms/diagrams/IICRCDisciplineMap';
-import { BUTTON_AMBER, BUTTON_ON_DARK, DISPLAY_XL } from '@/components/marketing/buttons';
+import { BUTTON_BLUE, BUTTON_ON_DARK, DISPLAY_XL } from '@/components/marketing/buttons';
 import { FAQSchema, ItemListSchema } from '@/components/seo';
 import { courseDurationIso } from '@/lib/course-duration-label';
 import { INDIVIDUAL_TIERS } from '@/lib/lms/pricing-tiers';
@@ -220,7 +220,7 @@ export default async function CoursesPage({
                 roster.
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <a href="#catalogue" className={BUTTON_AMBER}>
+                <a href="#catalogue" className={BUTTON_BLUE}>
                   Browse the catalogue
                   <ArrowRight className="h-4 w-4" aria-hidden />
                 </a>
@@ -272,7 +272,7 @@ export default async function CoursesPage({
                 Membership covers every published course
               </p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <Link href="/pricing" className={BUTTON_AMBER}>
+                <Link href="/pricing" className={BUTTON_BLUE}>
                   See pricing
                 </Link>
                 <Link href="/pathways" className={BUTTON_ON_DARK}>
@@ -340,7 +340,6 @@ export default async function CoursesPage({
       <HomeFinalCtaSection
         title="Not sure which course comes first?"
         body="Tell us the job in front of you and the pathway advisor names the first course and the one after it."
-        scene="whole-job"
         primary={{ label: 'Find my pathway', href: '/pathways' }}
         secondary={{ label: 'Compare pricing', href: '/pricing' }}
       />

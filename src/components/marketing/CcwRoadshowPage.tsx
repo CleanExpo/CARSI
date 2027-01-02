@@ -58,26 +58,26 @@ const breadcrumbs = [
 /** The venue answer follows each city's next sitting, so the FAQ is built per render. */
 function buildFaqs(now: Date) {
   return [
-  {
-    question: 'Who should attend the CARSI Business Growth Days?',
-    answer:
-      'The days suit carpet cleaning operators, rug and stain removal technicians, tile cleaning teams, cleaners adding carpet cleaning, and owners looking for practical business growth support.',
-  },
-  {
-    question: 'How much does it cost?',
-    answer: getCcwRoadshowCostAnswer(now),
-  },
-  {
-    question: 'Where are the Melbourne, Sydney and Brisbane events held?',
-    answer: (['Melbourne', 'Sydney', 'Brisbane'] as const)
-      .map((city) => `${city} is held at ${formatCcwVenue(getCcwCityVenue(city, now))}.`)
-      .join(' '),
-  },
-  {
-    question: 'What topics are covered?',
-    answer:
-      'The program connects carpet cleaning, rug cleaning, stain removal, tile cleaning, professional equipment, chemistry, service design, quoting confidence, profitable service growth and practical CCW facility demonstrations.',
-  },
+    {
+      question: 'Who should attend the CARSI Business Growth Days?',
+      answer:
+        'The days suit carpet cleaning operators, rug and stain removal technicians, tile cleaning teams, cleaners adding carpet cleaning, and owners looking for practical business growth support.',
+    },
+    {
+      question: 'How much does it cost?',
+      answer: getCcwRoadshowCostAnswer(now),
+    },
+    {
+      question: 'Where are the Melbourne, Sydney and Brisbane events held?',
+      answer: (['Melbourne', 'Sydney', 'Brisbane'] as const)
+        .map((city) => `${city} is held at ${formatCcwVenue(getCcwCityVenue(city, now))}.`)
+        .join(' '),
+    },
+    {
+      question: 'What topics are covered?',
+      answer:
+        'The program connects carpet cleaning, rug cleaning, stain removal, tile cleaning, professional equipment, chemistry, service design, quoting confidence, profitable service growth and practical CCW facility demonstrations.',
+    },
   ];
 }
 
@@ -85,7 +85,7 @@ export type CcwFocusCity = string;
 
 function nextDatesAnnouncement(
   city?: CcwRoadshowEvent['city'],
-  next?: CcwRoadshowEvent | null,
+  next?: CcwRoadshowEvent | null
 ): string {
   return `${city ? `Next ${city} dates` : 'Next roadshow dates'}: ${next ? next.dates : 'to be announced'}`;
 }
@@ -142,7 +142,9 @@ export function CcwRoadshowContent({ focusSlug }: { focusSlug?: CcwFocusCity }) 
     return schema ? [schema] : [];
   });
   // A sitting that has ended is never presented as upcoming: no dates, no booking, no offer.
-  const upcomingEvents = ccwRoadshowEvents.filter((event) => !hasCcwRoadshowSessionEnded(event, now));
+  const upcomingEvents = ccwRoadshowEvents.filter(
+    (event) => !hasCcwRoadshowSessionEnded(event, now)
+  );
   const nextDatesTba = focusEvent
     ? hasCcwRoadshowSessionEnded(focusEvent, now)
     : upcomingEvents.length === 0;
@@ -154,12 +156,21 @@ export function CcwRoadshowContent({ focusSlug }: { focusSlug?: CcwFocusCity }) 
   // When the focused sitting has ended but its city has a later one, point at that sitting.
   const nextCitySitting =
     focusEvent && nextDatesTba ? getNextCcwCitySitting(focusEvent.city, now) : null;
-  const pageFaqs = focusEvent?.bookingUrl && !nextDatesTba ? [
-    faqs[0],
-    { question: 'How much does it cost?', answer: `Seats are booked through Carpet Cleaners Warehouse.${focusEvent.unitAmountCents !== undefined ? ` ${formatAudFromCents(focusEvent.unitAmountCents)} including GST per person.` : ''}${focusEvent.giftCardAmountCents !== undefined ? ` One ${formatAudFromCents(focusEvent.giftCardAmountCents)} CCW gift card per registration, redeemable after the course.` : ''}${focusEvent.maxRegistrationsPerCustomer !== undefined ? ` Maximum ${focusEvent.maxRegistrationsPerCustomer} registrations per customer.` : ''}` },
-    { question: 'Where and when is the Brisbane training?', answer: `${focusEvent.dateRangeLabel}. ${focusEvent.timeLabel}, at ${focusEvent.venueName}, ${focusEvent.streetAddress}, ${focusEvent.suburbStatePostcode}.` },
-    faqs[3],
-  ] : faqs;
+  const pageFaqs =
+    focusEvent?.bookingUrl && !nextDatesTba
+      ? [
+          faqs[0],
+          {
+            question: 'How much does it cost?',
+            answer: `Seats are booked through Carpet Cleaners Warehouse.${focusEvent.unitAmountCents !== undefined ? ` ${formatAudFromCents(focusEvent.unitAmountCents)} including GST per person.` : ''}${focusEvent.giftCardAmountCents !== undefined ? ` One ${formatAudFromCents(focusEvent.giftCardAmountCents)} CCW gift card per registration, redeemable after the course.` : ''}${focusEvent.maxRegistrationsPerCustomer !== undefined ? ` Maximum ${focusEvent.maxRegistrationsPerCustomer} registrations per customer.` : ''}`,
+          },
+          {
+            question: 'Where and when is the Brisbane training?',
+            answer: `${focusEvent.dateRangeLabel}. ${focusEvent.timeLabel}, at ${focusEvent.venueName}, ${focusEvent.streetAddress}, ${focusEvent.suburbStatePostcode}.`,
+          },
+          faqs[3],
+        ]
+      : faqs;
 
   return (
     <>
@@ -192,9 +203,13 @@ export function CcwRoadshowContent({ focusSlug }: { focusSlug?: CcwFocusCity }) 
                   : 'CARSI roadshow'}
               </p>
               <h1 className="mt-3 max-w-3xl font-[family-name:var(--font-display)] text-[2.15rem] leading-[1.1] font-semibold tracking-[-0.02em] text-slate-950 md:text-[3.1rem] md:leading-[1.06]">
-                {focusEvent?.bookingUrl && !nextDatesTba ? focusEvent.title : focusEvent ? `${focusEvent.city} growth days` : ccwRoadshowHeroHeadline}
+                {focusEvent?.bookingUrl && !nextDatesTba
+                  ? focusEvent.title
+                  : focusEvent
+                    ? `${focusEvent.city} growth days`
+                    : ccwRoadshowHeroHeadline}
               </h1>
-              <p className="mt-3 text-sm font-semibold text-[#a85500]">
+              <p className="mt-3 text-sm font-semibold text-[#146fc2]">
                 Two days with {ccwRoadshowPresenter.name}
                 {nextDatesTba
                   ? ` · ${nextDatesAnnouncement(focusEvent?.city, nextCitySitting)}`
@@ -209,7 +224,9 @@ export function CcwRoadshowContent({ focusSlug }: { focusSlug?: CcwFocusCity }) 
                 </p>
               ) : null}
               <p className={`mt-5 max-w-xl text-pretty ${LANDING_LEAD_CLASS}`}>
-                {focusEvent?.bookingUrl && !nextDatesTba ? focusEvent.description : 'Practical business-growth training inside Carpet Cleaners Warehouse locations. Connect training, equipment, chemistry, quoting and services that can grow profitably.'}
+                {focusEvent?.bookingUrl && !nextDatesTba
+                  ? focusEvent.description
+                  : 'Practical business-growth training inside Carpet Cleaners Warehouse locations. Connect training, equipment, chemistry, quoting and services that can grow profitably.'}
               </p>
               <div className="mt-6 flex flex-wrap gap-2">
                 {ccwRoadshowTopics.map((topic) => (
@@ -332,18 +349,15 @@ export function CcwRoadshowContent({ focusSlug }: { focusSlug?: CcwFocusCity }) 
         </div>
       </section>
 
-      <section
-        id="program"
-        className="border-t border-slate-200/70 bg-white py-16 md:py-24"
-      >
+      <section id="program" className="border-t border-slate-200/70 bg-white py-16 md:py-24">
         <div className={PUBLIC_SHELL_INNER_CLASS}>
           <p className={LANDING_EYEBROW_CLASS}>Why, who, what</p>
           <h2 className={`mt-3 max-w-2xl ${LANDING_DISPLAY_H2_CLASS}`}>
             Business improvement, not just a chemical day
           </h2>
           <p className={`mt-4 max-w-2xl ${LANDING_LEAD_CLASS}`}>
-            Two days with Phill, CARSI and the CCW team connecting services, equipment, chemicals and
-            real customer decisions into a plan you can use.
+            Two days with Phill, CARSI and the CCW team connecting services, equipment, chemicals
+            and real customer decisions into a plan you can use.
           </p>
           <div className="mt-12 grid gap-10 border-t border-slate-200/70 pt-10 md:grid-cols-3">
             {Object.values(ccwRoadshowCampaignPillars).map((pillar, i) => (
@@ -371,7 +385,9 @@ export function CcwRoadshowContent({ focusSlug }: { focusSlug?: CcwFocusCity }) 
         <div className={`${PUBLIC_SHELL_INNER_CLASS} grid gap-12 lg:grid-cols-[1.1fr_0.9fr]`}>
           <div>
             <p className={LANDING_EYEBROW_CLASS}>Walk away with</p>
-            <h2 className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}>Strategies you can use immediately</h2>
+            <h2 className={`mt-3 ${LANDING_DISPLAY_H2_CLASS}`}>
+              Strategies you can use immediately
+            </h2>
             <ul className="mt-10 space-y-4">
               {ccwRoadshowCampaignPillars.achieve.points.map((item) => (
                 <li
@@ -390,7 +406,8 @@ export function CcwRoadshowContent({ focusSlug }: { focusSlug?: CcwFocusCity }) 
               <>
                 <p className={LANDING_EYEBROW_CLASS}>Booked through CCW</p>
                 <h3 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-semibold text-slate-950">
-                  {focusEvent ? `${focusEvent.city} seats` : 'Seats'} are sold by Carpet Cleaners Warehouse
+                  {focusEvent ? `${focusEvent.city} seats` : 'Seats'} are sold by Carpet Cleaners
+                  Warehouse
                 </h3>
                 <p className={`mt-3 ${LANDING_LEAD_CLASS}`}>
                   {focusEvent
@@ -412,7 +429,10 @@ export function CcwRoadshowContent({ focusSlug }: { focusSlug?: CcwFocusCity }) 
                 </p>
                 <div className="mt-6 space-y-3">
                   {ccwRoadshowTicketPackages.map((pkg) => (
-                    <div key={pkg.id} className="rounded-xl border border-slate-200/80 bg-[#fafbfc] p-4">
+                    <div
+                      key={pkg.id}
+                      className="rounded-xl border border-slate-200/80 bg-[#fafbfc] p-4"
+                    >
                       <p className="text-sm font-semibold text-slate-950">{pkg.label}</p>
                       <p className="mt-1 font-[family-name:var(--font-display)] text-2xl font-semibold text-slate-950">
                         {formatAudFromCents(pkg.unitAmountCents)}
@@ -447,10 +467,7 @@ export function CcwRoadshowContent({ focusSlug }: { focusSlug?: CcwFocusCity }) 
           </p>
           <div className="mt-12 grid gap-6 sm:grid-cols-2">
             {ccwRoadshowFacilityAdvantages.map((item, i) => (
-              <div
-                key={item}
-                className="rounded-2xl border border-slate-200/80 bg-[#fafbfc] p-6"
-              >
+              <div key={item} className="rounded-2xl border border-slate-200/80 bg-[#fafbfc] p-6">
                 <p className="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#146fc2]">
                   {String(i + 1).padStart(2, '0')}
                 </p>

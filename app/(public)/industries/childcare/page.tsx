@@ -62,7 +62,7 @@ const whyCards = [
     title: 'Water Play Response',
     description:
       'Water damage from bathrooms, wet rooms, and water play areas is common. Trained staff know the first steps to take.',
-    color: '#ed9d24',
+    color: '#2490ed',
   },
 ];
 

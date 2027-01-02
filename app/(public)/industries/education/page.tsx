@@ -63,7 +63,7 @@ const whyCards = [
     title: 'Parent Council Confidence',
     description:
       'Verifiable CARSI credentials document completed training for school board reporting.',
-    color: '#ed9d24',
+    color: '#2490ed',
   },
 ];
 

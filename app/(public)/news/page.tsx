@@ -135,7 +135,7 @@ function NewsCard({ article }: { article: NewsArticle }) {
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           {article.is_featured && (
-            <span className="inline-flex items-center rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
+            <span className="inline-flex items-center rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-800 dark:bg-blue-500/15 dark:text-blue-300">
               Featured
             </span>
           )}
