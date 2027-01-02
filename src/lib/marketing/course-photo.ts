@@ -41,7 +41,60 @@ const RULES: readonly [RegExp, string][] = [
   [/business/i, 'starting-a-business'],
 ];
 
-export const COURSE_PHOTO_FILES = [...new Set(RULES.map(([, file]) => `${DIR}${file}.webp`))];
+/** Photos that can stand in for one another, so neighbouring cards do not show the same one. */
+const POOLS: readonly (readonly string[])[] = [
+  [
+    'intro-drying-techniques',
+    'intro-applied-structural-drying',
+    'moisture-meter-training',
+    'wall-cavity-drying',
+    'intro-water-extraction',
+    'subfloor-drying',
+    'intro-water-damage-restoration',
+    'concrete-moisture-testing',
+    'ventilation-equipment',
+    'emergency-response',
+  ],
+  [
+    'intro-applied-microbial-remediation',
+    'mould-remediation-level-2',
+    'containment-barriers',
+    'mould-remediation-level-3',
+    'mould-remediation-level-1',
+    'air-filtration-equipment',
+  ],
+  [
+    'intro-smoke-soot-restoration',
+    'fire-damage-assessment',
+    'soot-removal',
+    'contents-restoration',
+  ],
+  [
+    'office-cleaning',
+    'hard-floor-cleaning',
+    'window-cleaning',
+    'warehouse-cleaning',
+    'retail-cleaning',
+    'carpet-cleaning-basics',
+  ],
+  ['carpet-cleaning-basics', 'intro-carpet-cleaning-drying', 'rug-cleaning', 'upholstery-cleaning'],
+  ['whs-awareness', 'intro-safety-procedures', 'intro-ppe-equipment', 'risk-assessment'],
+  [
+    'team-leadership',
+    'starting-a-business',
+    'administration-course',
+    'communication-skills',
+    'pricing-quoting',
+    'customer-service',
+    'marketing-course',
+  ],
+];
+
+const toSrc = (file: string) => `${DIR}${file}.webp`;
+
+export const COURSE_PHOTO_FILES = [
+  ...new Set([...RULES.map(([, file]) => file), ...POOLS.flat()].map(toSrc)),
+];
 
 export function courseFallbackPhoto(course: { title: string; category?: string | null }): string {
   // The title says more than the category, so it is tried on its own first.
@@ -50,6 +103,31 @@ export function courseFallbackPhoto(course: { title: string; category?: string |
     if (hit) return `${DIR}${hit[1]}.webp`;
   }
   return `${DIR}team-leadership.webp`;
+}
+
+/** Two rows of the three-column grid: a photo does not come back within this many cards. */
+const REPEAT_GAP = 6;
+
+/**
+ * Stand-in photos for a list of cards, in order. A course keeps the photo of its own subject unless
+ * a card close by already shows it, then it takes another photo from the same group.
+ */
+export function courseListPhotos(
+  courses: readonly { title: string; category?: string | null; thumbnail_url?: string | null }[]
+): string[] {
+  const shown: string[] = [];
+  return courses.map((course) => {
+    const first = courseFallbackPhoto(course);
+    const pool = POOLS.find((files) => files.some((file) => toSrc(file) === first)) ?? [];
+    const options = [first, ...pool.map(toSrc)];
+    const recent = shown.slice(-REPEAT_GAP);
+    const pick =
+      options.find((src) => !recent.includes(src)) ??
+      // Every option is close by: take the one shown longest ago.
+      options.reduce((a, b) => (shown.lastIndexOf(b) < shown.lastIndexOf(a) ? b : a));
+    shown.push(course.thumbnail_url ? course.thumbnail_url : pick);
+    return pick;
+  });
 }
 
 /**

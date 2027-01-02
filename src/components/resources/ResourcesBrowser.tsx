@@ -4,6 +4,7 @@ import { ArrowRight, Search } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
+import { BUTTON_OUTLINE } from '@/components/marketing/buttons';
 import { disciplineTabToParam } from '@/lib/catalogue/discipline-param';
 import {
   FREE_RESOURCES,
@@ -74,9 +75,15 @@ const RELATED_COURSES: Partial<Record<ResourceCategoryId, { label: string; tab: 
   'healthy-homes-nz': { label: 'Mould remediation courses', tab: 'Mould' },
 };
 
-function ResourceRow({ item }: { item: FreeResource }) {
+/** Guides shown per topic before "Show all". A topic with one more than this shows them all. */
+export const TOPIC_PREVIEW = 4;
+
+function ResourceRow({ item, hidden }: { item: FreeResource; hidden?: boolean }) {
   return (
-    <li className="group relative grid gap-3 border-b border-slate-300 py-6 md:grid-cols-[minmax(0,1fr)_auto] md:gap-8">
+    <li
+      hidden={hidden}
+      className="group relative grid gap-3 border-b border-slate-300 py-6 md:grid-cols-[minmax(0,1fr)_auto] md:gap-8 [&[hidden]]:hidden"
+    >
       <div>
         <h3 className="text-lg leading-snug font-semibold text-slate-950">
           <a
@@ -116,6 +123,24 @@ export function ResourcesBrowser() {
   const [jurisdiction, setJurisdiction] = useState<'all' | ResourceJurisdiction>('all');
 
   const [query, setQuery] = useState('');
+  const [expanded, setExpanded] = useState<ReadonlySet<ResourceCategoryId>>(new Set());
+  // Someone who searched or filtered has already narrowed the list, so show every match.
+  const narrowed = category !== 'all' || jurisdiction !== 'all' || query.trim() !== '';
+
+  const toggleTopic = (id: ResourceCategoryId, open: boolean) => {
+    setExpanded((current) => {
+      const next = new Set(current);
+      if (open) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+    // The button moves when the list changes length, so take the reader to where they left off.
+    requestAnimationFrame(() => {
+      const section = document.getElementById(id);
+      if (open) section?.querySelectorAll<HTMLElement>('li a')[TOPIC_PREVIEW]?.focus();
+      else document.getElementById(`${id}-heading`)?.focus();
+    });
+  };
 
   const visible = useMemo(() => {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean);
@@ -268,7 +293,9 @@ export function ResourcesBrowser() {
           </div>
         </div>
         <p className="mt-5 text-sm text-slate-600" role="status">
-          Showing {visible.length} of {FREE_RESOURCES.length} resources
+          {narrowed
+            ? `Showing ${visible.length} of ${FREE_RESOURCES.length} resources`
+            : `${FREE_RESOURCES.length} resources in ${groups.length} topics`}
         </p>
         <nav aria-label="Jump to a topic" className="mt-6 hidden lg:block">
           {groups.map((group) => (
@@ -292,6 +319,8 @@ export function ResourcesBrowser() {
         ) : (
           groups.map((group) => {
             const related = RELATED_COURSES[group.category];
+            const long = !narrowed && group.items.length > TOPIC_PREVIEW + 1;
+            const open = expanded.has(group.category);
             return (
               <section
                 key={group.category}
@@ -323,11 +352,27 @@ export function ResourcesBrowser() {
                     {BUILDING_CODE_NOTE}
                   </p>
                 ) : null}
-                <ul className="mt-6 border-t border-slate-300">
-                  {group.items.map((item) => (
-                    <ResourceRow key={item.id} item={item} />
+                <ul id={`${group.category}-list`} className="mt-6 border-t border-slate-300">
+                  {group.items.map((item, i) => (
+                    <ResourceRow
+                      key={item.id}
+                      item={item}
+                      hidden={long && !open && i >= TOPIC_PREVIEW}
+                    />
                   ))}
                 </ul>
+                {long ? (
+                  <button
+                    type="button"
+                    aria-expanded={open}
+                    aria-controls={`${group.category}-list`}
+                    onClick={() => toggleTopic(group.category, !open)}
+                    className={`mt-8 ${BUTTON_OUTLINE}`}
+                  >
+                    {open ? 'Show fewer' : `Show all ${group.items.length} guides`}
+                    <span className="sr-only"> in {resourceCategoryLabel(group.category)}</span>
+                  </button>
+                ) : null}
               </section>
             );
           })

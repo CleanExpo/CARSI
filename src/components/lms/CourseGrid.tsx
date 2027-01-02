@@ -12,6 +12,7 @@ import {
 } from '@/lib/catalogue-pagination';
 import { disciplineTabToParam } from '@/lib/catalogue/discipline-param';
 import type { LearningTimeEstimate } from '@/lib/lms/learning-time-estimates';
+import { courseListPhotos } from '@/lib/marketing/course-photo';
 import { isOnboardingCourse } from '@/lib/onboarding/enterprise';
 import { CataloguePagination } from './CataloguePagination';
 import { CourseCard } from './CourseCard';
@@ -392,6 +393,7 @@ export function CourseGrid({
   ]);
 
   const paging = paginateCatalogueRows(filtered, page, pageSize);
+  const photos = cardVariant === 'photo' ? courseListPhotos(paging.pageRows) : [];
   const activeFilterCount = [levelFilter, priceFilter, cecFilter, durationFilter, tagFilter].filter(
     (value) => value !== 'all'
   ).length;
@@ -625,7 +627,7 @@ export function CourseGrid({
               {paging.pageRows.map((course, i) => {
                 const card =
                   cardVariant === 'photo' ? (
-                    <CoursePhotoCard course={course} eager={i < 3} />
+                    <CoursePhotoCard course={course} photo={photos[i]} eager={i < 3} />
                   ) : (
                     <CourseCard course={course} priorityImage={i < 4} variant={cardVariant} />
                   );

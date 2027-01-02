@@ -2,7 +2,12 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-import { cardSizedThumbnail, COURSE_PHOTO_FILES, courseFallbackPhoto } from './course-photo';
+import {
+  cardSizedThumbnail,
+  COURSE_PHOTO_FILES,
+  courseFallbackPhoto,
+  courseListPhotos,
+} from './course-photo';
 
 describe('course card photos', () => {
   const manifest = readFileSync('config/media.manifest.json', 'utf8');
@@ -22,6 +27,19 @@ describe('course card photos', () => {
     expect(courseFallbackPhoto({ title: 'Basics', category: 'Carpet Cleaning' })).toContain(
       'carpet-cleaning-basics'
     );
+  });
+
+  it('does not repeat a photo on cards that sit close together', () => {
+    const drying = courseListPhotos(Array.from({ length: 24 }, () => ({ title: 'Drying' })));
+    const other = courseListPhotos(Array.from({ length: 12 }, () => ({ title: 'x' })));
+    for (const list of [drying, other])
+      list.forEach((src, i) => expect(list.slice(Math.max(0, i - 5), i)).not.toContain(src));
+    expect(drying[0]).toBe(courseFallbackPhoto({ title: 'Drying' }));
+  });
+
+  it('keeps small groups apart from their neighbour', () => {
+    const list = courseListPhotos(Array.from({ length: 9 }, () => ({ title: 'Fire and smoke' })));
+    list.forEach((src, i) => expect(list.slice(Math.max(0, i - 3), i)).not.toContain(src));
   });
 
   it('asks Cloudinary for a card-sized image and leaves every other URL alone', () => {

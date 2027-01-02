@@ -244,8 +244,9 @@ const REVIEWED_SOURCE_SHA256: Record<string, string> = {
   // credential copy changed in this file.
   // Layout re-pin (page redesign): adds the 'photo' card variant and filter panel.
   // No IICRC, CEC or credential sentence was added, removed or reworded; the other variants are unchanged.
+  // Also picks each card's stand-in photo so close cards differ. Images only, no copy.
   'src/components/lms/CourseGrid.tsx':
-    'f05f7c7e13182375adfd443597ed7838e26c1e4d95151d1e614b9741ae714c68',
+    '5924f71b43142384c9fdad8a3ce0740abbf9c99eff0e82938c7cc46ec3b57cd4',
   'src/components/lms/CourseSearchBar.tsx':
     'f6e00b2daabe277f1d7c887b1f5357b01ec994cf7d870f489a810b51e16f8e52',
   'src/lib/catalogue/discipline-param.ts':

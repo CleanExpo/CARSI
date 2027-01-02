@@ -14,7 +14,15 @@ import { isOnboardingCourse, ONBOARDING_BRAND } from '@/lib/onboarding/enterpris
 import { resolveDashboardCourseHref } from '@/lib/onboarding/navigation';
 
 /** Public catalogue card: the photo, the title once, then what it costs and how long it takes. */
-export function CoursePhotoCard({ course, eager }: { course: CourseListItem; eager?: boolean }) {
+export function CoursePhotoCard({
+  course,
+  photo,
+  eager,
+}: {
+  course: CourseListItem;
+  photo?: string;
+  eager?: boolean;
+}) {
   const { courseLinkBase } = useCourseBrowseBase();
   const price = Number(course.price_aud);
   const isFree = course.is_free === true || price === 0;
@@ -33,7 +41,7 @@ export function CoursePhotoCard({ course, eager }: { course: CourseListItem; eag
   return (
     <article className="group relative flex h-full flex-col">
       <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-slate-200">
-        <CoursePhoto course={course} eager={eager} />
+        <CoursePhoto course={course} fallback={photo} eager={eager} />
         <span
           className={`absolute top-4 left-4 rounded-full px-3.5 py-1.5 text-sm font-semibold tabular-nums ${
             isFree ? 'bg-[#ffb224] text-[#071426]' : 'bg-white text-slate-950'

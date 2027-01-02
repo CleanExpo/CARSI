@@ -10,6 +10,7 @@ import {
 } from '@/components/landing/public-shell-width';
 import { CourseBrowseProvider } from '@/components/lms/CourseBrowseContext';
 import { CoursePhotoCard } from '@/components/lms/CoursePhotoCard';
+import { courseListPhotos } from '@/lib/marketing/course-photo';
 import { BUTTON_BLUE, DISPLAY_XL } from '@/components/marketing/buttons';
 import type { CourseListItem } from '@/lib/course-list-item';
 
@@ -24,6 +25,7 @@ export function HomeFeaturedCoursesSection({
   courseCountLabel,
 }: HomeFeaturedCoursesSectionProps) {
   if (courses.length === 0) return null;
+  const photos = courseListPhotos(courses);
 
   return (
     <section
@@ -55,7 +57,7 @@ export function HomeFeaturedCoursesSection({
           <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8">
             {courses.map((course, i) => (
               <AnimatedCard key={course.id} index={i}>
-                <CoursePhotoCard course={course} />
+                <CoursePhotoCard course={course} photo={photos[i]} />
               </AnimatedCard>
             ))}
           </div>
