@@ -18,17 +18,27 @@ const PHOTOS: Record<string, { src: string; focus?: string }> = {
 };
 const DEFAULT_PHOTO = { src: '/images/courses/communication-skills.webp', focus: undefined };
 
-/** The stages every pathway runs through, as one line of steps. */
+/** The stages every pathway runs through, as a numbered list. */
 export function JourneyLoopStrip() {
   return (
-    <ol className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+    <ol className="border-t border-slate-300">
       {customerJourneyLoopStages.map((stage, i) => (
-        <li key={stage.id} className="border-t-2 border-[#146fc2] pt-5">
-          <span className="text-sm font-semibold text-[#146fc2] tabular-nums">{i + 1}</span>
-          <h3 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold tracking-[-0.01em] text-slate-950">
+        <li
+          key={stage.id}
+          className="grid grid-cols-[3rem_1fr] items-baseline gap-x-5 border-b border-slate-300 py-5 sm:grid-cols-[3rem_9rem_1fr]"
+        >
+          <span
+            className="font-[family-name:var(--font-display)] text-3xl leading-none font-semibold text-[#0f5fa8]"
+            aria-hidden
+          >
+            {i + 1}
+          </span>
+          <h3 className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-[-0.015em] text-slate-950">
             {stage.title}
           </h3>
-          <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{stage.description}</p>
+          <p className="col-start-2 mt-1 text-[15px] leading-relaxed text-slate-600 sm:col-start-3 sm:mt-0">
+            {stage.description}
+          </p>
         </li>
       ))}
     </ol>
@@ -37,7 +47,7 @@ export function JourneyLoopStrip() {
 
 /**
  * "Which one are you?" The reader picks their situation and gets a first course and a next step.
- * Sits on a dark ground. recommendedDisciplines are routing codes: the panel prints the subject in
+ * Photo tiles on top, the chosen one's plan below. recommendedDisciplines are routing codes: the panel prints the subject in
  * plain English and never the code, because CARSI courses are not branded with IICRC acronyms.
  */
 export function PathwayAdvisor() {
@@ -56,33 +66,43 @@ export function PathwayAdvisor() {
   ];
 
   return (
-    <div
-      id="advisor"
-      className="grid scroll-mt-20 gap-6 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:gap-14"
-    >
-      <div role="group" aria-label="Choose your situation" className="flex flex-col">
+    <div>
+      <div
+        role="group"
+        aria-label="Choose your situation"
+        className="-mx-3 flex snap-x scroll-px-3 [scrollbar-width:none] gap-3 overflow-x-auto px-3 py-1 lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-4 lg:px-0"
+      >
         {pathwayAdvisorOptions.map((option) => {
           const active = option.id === selected.id;
+          const tile = PHOTOS[option.id] ?? DEFAULT_PHOTO;
           return (
             <button
               key={option.id}
               type="button"
               onClick={() => setSelectedId(option.id)}
               aria-pressed={active}
-              className={`flex min-h-16 flex-1 items-center justify-between gap-4 border-b border-white/20 py-3 text-left transition-colors first:border-t focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none ${
-                active ? 'text-[#7cc4ff]' : 'text-white hover:text-[#7cc4ff]'
+              className={`group relative flex h-56 w-44 shrink-0 snap-start flex-col justify-end overflow-hidden rounded-[1.75rem] bg-[#071426] p-5 text-left text-white transition-shadow focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[#146fc2] lg:h-72 lg:w-auto ${
+                active ? 'ring-4 ring-[#146fc2]' : ''
               }`}
             >
-              <span>
-                <span className="block font-[family-name:var(--font-display)] text-2xl leading-tight font-semibold tracking-[-0.015em] md:text-[2rem]">
-                  {option.label}
-                </span>
-                <span className="mt-1 block text-sm text-[#c6d5e6]">{option.eyebrow}</span>
-              </span>
-              <ArrowRight
-                className={`h-6 w-6 shrink-0 transition ${active ? '' : '-translate-x-2 opacity-0'}`}
+              <Image
+                src={tile.src}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 18vw, 11rem"
+                className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                style={{ objectPosition: tile.focus }}
+              />
+              <span
+                className={`absolute inset-0 bg-gradient-to-t from-15% via-55% to-transparent ${
+                  active ? 'from-[#0f5fa8] via-[#0f5fa8]/70' : 'from-[#071426] via-[#071426]/70'
+                }`}
                 aria-hidden
               />
+              <span className="relative block font-[family-name:var(--font-display)] text-2xl leading-tight font-semibold tracking-[-0.015em]">
+                {option.label}
+              </span>
+              <span className="relative mt-1 block text-sm">{option.eyebrow}</span>
             </button>
           );
         })}
@@ -90,30 +110,29 @@ export function PathwayAdvisor() {
 
       <div
         aria-live="polite"
-        className="overflow-hidden rounded-[2rem] bg-white text-slate-900 md:rounded-[2.5rem]"
+        className="mt-5 grid overflow-hidden rounded-[2rem] bg-white text-slate-900 lg:mt-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]"
       >
-        <div className="relative h-48 bg-slate-200 md:h-64">
+        <div className="relative hidden bg-slate-200 lg:block">
           <Image
             key={photo.src}
             src={photo.src}
             alt=""
             fill
-            priority
-            sizes="(min-width: 1024px) 54vw, 94vw"
+            sizes="(min-width: 1024px) 36vw, 1px"
             className="object-cover"
             style={{ objectPosition: photo.focus }}
           />
         </div>
-        <div className="p-6 md:p-10">
-          <h2 className="font-[family-name:var(--font-display)] text-3xl leading-[1.08] font-semibold tracking-[-0.02em] text-balance text-slate-950 md:text-[2.6rem]">
+        <div className="p-7 md:p-12">
+          <h3 className="font-[family-name:var(--font-display)] text-3xl leading-[1.08] font-semibold tracking-[-0.02em] text-balance text-slate-950 md:text-[2.6rem]">
             {selected.title}
-          </h2>
+          </h3>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600">
             {selected.summary}
           </p>
           <div className="mt-7 grid gap-7 md:grid-cols-2 md:gap-10">
             <div>
-              <h3 className="text-sm font-semibold text-slate-950">How to start</h3>
+              <h4 className="text-base font-semibold text-slate-950">How to start</h4>
               <p className="mt-2 text-[15px] leading-relaxed text-slate-600">
                 <strong className="font-semibold text-slate-900">First step:</strong>{' '}
                 {selected.firstAction}
@@ -123,7 +142,7 @@ export function PathwayAdvisor() {
               </p>
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-slate-950">Best for</h3>
+              <h4 className="text-base font-semibold text-slate-950">Best for</h4>
               <ul className="mt-2 space-y-1.5">
                 {selected.bestFor.map((item) => (
                   <li key={item} className="flex items-start gap-2 text-[15px] text-slate-600">

@@ -1,19 +1,18 @@
-import { ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { COURSE_CTA_EVENT } from '@/lib/analytics/carsi-events';
 
 import { HomeFaqSection } from '@/components/landing/HomeFaqSection';
 import { HomeFinalCtaSection } from '@/components/landing/HomeFinalCtaSection';
-import {
-  LANDING_LEAD_CLASS,
-  PUBLIC_SHELL_INNER_CLASS,
-} from '@/components/landing/public-shell-width';
 import { LearningPathwayCard } from '@/components/lms/LearningPathwayCard';
 import { JourneyLoopStrip, PathwayAdvisor } from '@/components/lms/PathwayAdvisor';
-import { DISPLAY_XL } from '@/components/marketing/buttons';
+import { BUTTON_ON_DARK, BUTTON_WHITE } from '@/components/marketing/buttons';
+import { PageHero } from '@/components/marketing/page/PageHero';
+import { PhotoCards, PhotoSection } from '@/components/marketing/page/PagePhoto';
+import { PageSection, SectionHead } from '@/components/marketing/page/PageSection';
 import { FAQSchema } from '@/components/seo/JsonLd';
 import { getBackendOrigin } from '@/lib/env/public-url';
+import { sceneForHref } from '@/lib/marketing/page-scenes';
 
 export const dynamic = 'force-dynamic';
 
@@ -90,86 +89,66 @@ export default async function PathwaysPage() {
     <>
       <FAQSchema questions={faqs} />
 
-      <section className="bg-[#071426] text-white">
-        <div className={`${PUBLIC_SHELL_INNER_CLASS} pt-14 pb-16 md:pt-20 md:pb-28`}>
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-end lg:gap-20">
-            <h1 className="font-[family-name:var(--font-display)] text-[2.75rem] leading-[1] font-semibold tracking-[-0.035em] text-balance md:text-[4.8rem]">
-              Find your restoration training pathway
-            </h1>
-            <div>
-              <p className="text-base leading-relaxed text-pretty text-[#c6d5e6] md:text-lg">
-                A structured path, not a pile of courses. Pick the situation closest to yours and
-                get a first course, then the step after it.
-                {total > 0 ? ` ${total} pathway${total !== 1 ? 's' : ''} available.` : ''}
-              </p>
-              <Link
-                href="/pathway"
-                data-carsi-event={COURSE_CTA_EVENT}
-                data-carsi-context="hub:pathways:planner"
-                className="mt-4 inline-flex min-h-11 items-center font-semibold text-[#7cc4ff] underline underline-offset-4 hover:text-white"
-              >
-                Find training for your role and compare costs
-              </Link>
-            </div>
-          </div>
-          <div className="mt-12 md:mt-16">
-            <PathwayAdvisor />
-          </div>
-        </div>
-      </section>
+      <PageHero
+        scene="contents"
+        inset="moisture-map"
+        title="Find your restoration training pathway"
+        lead={`A structured path, not a pile of courses. Pick the situation closest to yours and get a first course, then the step after it.${
+          total > 0 ? ` ${total} pathway${total !== 1 ? 's' : ''} available.` : ''
+        }`}
+        actions={
+          <>
+            <Link href="#advisor" className={BUTTON_WHITE}>
+              Find my first course
+            </Link>
+            <Link
+              href="/pathway"
+              data-carsi-event={COURSE_CTA_EVENT}
+              data-carsi-context="hub:pathways:planner"
+              className={BUTTON_ON_DARK}
+            >
+              Compare costs for your role
+            </Link>
+          </>
+        }
+      />
+
+      <PageSection
+        id="advisor"
+        tone="soft"
+        title="Which one sounds like you?"
+        lead="Choose one and the plan under it changes: where to start, what comes next and who it suits."
+      >
+        <PathwayAdvisor />
+      </PageSection>
 
       {pathways.length > 0 ? (
-        <section className="bg-[#f1f5fa] py-20 md:py-28">
-          <div className={PUBLIC_SHELL_INNER_CLASS}>
-            <h2 className={`text-slate-950 ${DISPLAY_XL}`}>All pathways</h2>
-            <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {pathways.map((p) => (
-                <LearningPathwayCard key={p.id} pathway={p} />
-              ))}
-            </div>
+        <PageSection title="All pathways">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {pathways.map((p) => (
+              <LearningPathwayCard key={p.id} pathway={p} />
+            ))}
           </div>
-        </section>
+        </PageSection>
       ) : null}
 
-      <section className="bg-white py-20 md:py-32">
-        <div className={PUBLIC_SHELL_INNER_CLASS}>
-          <div className="mb-14 grid gap-6 md:mb-20 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-end lg:gap-20">
-            <h2 className={`text-slate-950 ${DISPLAY_XL}`}>From enrolment to credential</h2>
-            <p className={`${LANDING_LEAD_CLASS} text-slate-600`}>
-              First lesson through to a shareable digital certificate.
-            </p>
-          </div>
-          <JourneyLoopStrip />
-        </div>
-      </section>
+      <PhotoSection scene="whole-job" side="left">
+        <SectionHead title="From enrolment to credential" size="md" />
+        <p className="mt-5 mb-8 text-base leading-relaxed text-slate-600 md:text-lg">
+          First lesson through to a shareable digital certificate.
+        </p>
+        <JourneyLoopStrip />
+      </PhotoSection>
 
-      <section className="bg-[#f1f5fa] py-20 md:py-28">
-        <div className={PUBLIC_SHELL_INNER_CLASS}>
-          <h2 className={`max-w-[16ch] text-slate-950 ${DISPLAY_XL}`}>Plan it before you pay</h2>
-          <ul className="mt-12 border-t border-slate-300">
-            {PLANNING_LINKS.map((link) => (
-              <li key={link.href} className="border-b border-slate-300">
-                <Link
-                  href={link.href}
-                  className="group grid gap-1 py-6 focus-visible:ring-2 focus-visible:ring-[#146fc2] focus-visible:outline-none md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] md:items-center md:gap-10 md:py-8"
-                >
-                  <span className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-[-0.015em] text-slate-950 transition-colors group-hover:text-[#146fc2] md:text-3xl">
-                    {link.title}
-                  </span>
-                  <span className="text-[15px] leading-relaxed text-slate-600">{link.body}</span>
-                  <ArrowUpRight
-                    className="hidden h-7 w-7 text-slate-500 transition group-hover:text-[#146fc2] md:block"
-                    aria-hidden
-                  />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <PageSection tone="blue" title="Plan it before you pay">
+        <PhotoCards
+          items={PLANNING_LINKS.map((link) => ({ ...link, photo: sceneForHref(link.href) }))}
+        />
+      </PageSection>
 
       <HomeFaqSection faqs={faqs} />
       <HomeFinalCtaSection
+        scene="carpet-office"
         title="Start the first course tonight"
         body="Free courses need only an account, with no card. Move on to the next one when the roster allows."
         primary={{ label: 'Browse free courses', href: '/courses?discipline=free#catalogue' }}
